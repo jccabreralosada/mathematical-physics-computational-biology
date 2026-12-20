@@ -1,0 +1,55 @@
+---
+title: "REEMPLAZAR — lección"
+id: MODULE_ID.U01.L01
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: draft
+study_minutes: 90
+levels: [fundamental, rigorous, advanced]
+prerequisites: []
+objectives: []
+sources: []
+assets: []
+labs: []
+disease_gates: []
+review:
+  academic: pending
+  technical: pending
+  accessibility: pending
+---
+::: {.lesson-meta}
+**Prerrequisitos · duración · objetivos:** completar con IDs y resultados medibles.
+:::
+
+## Objetivos de aprendizaje
+## Nivel fundamental
+### 1. Motivación histórica y pregunta científica
+### 2. Fundamentos iniciales
+## Nivel riguroso
+### 3. Formulación matemática y demostraciones
+### 4. Interpretación física o biológica
+### 5. Soluciones analíticas y aproximaciones
+### 6. Métodos numéricos
+## Nivel avanzado
+### 7. Implementación computacional
+### 8. Aplicación biológica y médica
+### 9. Aplicación interdisciplinaria
+### 10. Lecturas y recursos
+## Práctica
+### 11. Práctica guiada
+### 12. Práctica independiente
+
+<details>
+<summary>Consultar solución de práctica paso a paso después de resolver</summary>
+
+REEMPLAZAR — datos, pasos, cálculos, verificación y explicación.
+
+</details>
+
+### 13. Laboratorio
+### 14. Evaluación formal
+Sólo alcance, objetivos, criterios y rúbrica; nunca enunciados reservados ni soluciones formales.
+### 15. Cierre y continuidad
+Síntesis, glosario, errores frecuentes, repaso 1/7/21/60 días, enlaces anterior/siguiente.
+
+## Referencias

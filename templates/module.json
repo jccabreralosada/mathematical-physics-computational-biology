@@ -1,0 +1,15 @@
+{
+  "id": "MODULE_ID",
+  "title": "REEMPLAZAR",
+  "axis": "REEMPLAZAR",
+  "curriculum_version": "3.1",
+  "study_hours": 0,
+  "prerequisites": [],
+  "units": [],
+  "required_objectives": [],
+  "source_ids": [],
+  "project_ids": [],
+  "coverage": [],
+  "status": "draft",
+  "content_version": "0.1.0"
+}

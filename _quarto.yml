@@ -8,6 +8,7 @@ project:
     - study-guide.qmd
     - bibliography.qmd
     - glossary.qmd
+    - template-preview.qmd
 website:
   title: "Física matemática y biología computacional"
   site-url: https://jccabreralosada.github.io/mathematical-physics-computational-biology/
@@ -25,7 +26,7 @@ website:
         text: Acerca de
   search: true
   page-footer:
-    left: "Programa V3.1 · Piloto técnico en desarrollo"
+    left: "Programa V3.1 · Plataforma académica en construcción"
 format:
   html:
     theme: cosmo

@@ -16,3 +16,6 @@ python scripts/validate.py output
 quarto preview
 ```
 Los cambios se integran por PR y squash, no por push directo a main. El despliegue Pages utiliza un artefacto estático, sin servidor ni servicios adicionales de pago. La licencia del contenido original y código queda pendiente de aceptación expresa.
+
+## Plantilla académica
+La vista previa técnica es `template-preview.qmd`. Los archivos en `templates/` son esqueletos editoriales no renderizados; los contratos en `schemas/` se aplicarán a las fichas reales al incorporar módulos. Para aprobar una lección hace falta revisión científica, fuentes verificadas, ejecución de prácticas y validación visual; el CI de infraestructura no sustituye esos controles.

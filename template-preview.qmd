@@ -1,0 +1,74 @@
+---
+title: "Vista previa de la plantilla académica"
+subtitle: "Demostración de navegación y componentes editoriales"
+---
+::: {.callout-important}
+Esta página es una muestra técnica del diseño. No es una lección de M01 ni una actividad evaluable; no cuenta como contenido desarrollado.
+:::
+
+::: {.lesson-meta}
+**Identificación:** muestra editorial · **Nivel:** fundamental, riguroso y avanzado · **Estado:** ejemplo de interfaz
+:::
+
+## Objetivos y prerrequisitos
+
+La ficha de cada lección presenta objetivos verificables y conocimientos previos. El índice lateral permite localizar cada sección sin abandonar la lectura.
+
+## Nivel fundamental
+
+::: {.definition-block}
+**Definición — componente de muestra**
+
+La definición formal incluirá dominio, variables, unidades y ejemplos o contraejemplos. Para comprobar la representación tipográfica se usa la identidad elemental:
+
+\[
+(a+b)^2 = a^2+2ab+b^2.
+\]
+:::
+
+## Nivel riguroso
+
+::: {.proof-block}
+**Demostración — muestra de formato**
+
+\[
+\begin{aligned}
+(a+b)^2 &= (a+b)(a+b) \\
+&= a^2+ab+ba+b^2 \\
+&= a^2+2ab+b^2,
+\end{aligned}
+\]
+
+para números reales, usando distributividad y conmutatividad. El modelo de demostración de una lección real incluirá todas las hipótesis, dependencias y casos relevantes.
+:::
+
+## Nivel avanzado
+
+Las secciones avanzadas desarrollarán generalizaciones, métodos alternativos, fundamentos físicos y aplicaciones pertinentes, con sus límites explícitos.
+
+::: {.callout-note}
+## Relación con la biología y la medicina
+Los casos de enfermedad deberán presentar fisiología normal, mecanismos fisiopatológicos, mediciones, controles y limitaciones. La muestra no usa datos clínicos.
+:::
+
+## Práctica independiente
+
+**Ejemplo visual:** calcular el valor de la identidad anterior para los números 2 y 3.
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+1. Sustituir a por 2 y b por 3.
+2. Calcular el lado izquierdo: \((2+3)^2=25\).
+3. Calcular el derecho: \(4+12+9=25\).
+4. Comparar: ambos lados coinciden. Esto verifica el caso particular, no demuestra la identidad general.
+
+</details>
+
+## Laboratorio y recursos
+
+En la lección real se incluirán procedimiento, código, resultados interpretados, dependencias y descargas de notebooks. No se publicarán claves de evaluación formal.
+
+## Cierre y continuidad
+
+[Volver a la guía de estudio](study-guide.qmd) · [Consultar programa](curriculum.qmd)

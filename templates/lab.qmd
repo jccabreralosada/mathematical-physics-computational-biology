@@ -1,0 +1,13 @@
+---
+title: "REEMPLAZAR — laboratorio"
+status: draft
+---
+## Pregunta, hipótesis, criterio de éxito
+## Datos: accesión, licencia, unidad experimental, comparador y variables
+## Plan: controles, calidad, partición, incertidumbre y límites
+## Entorno reproducible: versiones, semilla, dependencias y comandos
+## Algoritmo desde cero y biblioteca
+## Resultados y comprobaciones contra baseline
+## Interpretación y limitaciones
+## Descarga local y Colab gratuito opcional
+## Referencias, evidencia y reproducibilidad
