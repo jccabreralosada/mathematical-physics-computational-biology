@@ -1,2 +1,18 @@
-# mathematical-physics-computational-biology
-Programa integral de física matemática, estadística, bioinformática y biología computacional.
+# Mathematical Physics and Computational Biology
+Programa académico V3.1: 40 módulos, 2.975 horas; **piloto técnico**, sin lecciones publicadas.
+
+- Sitio previsto: https://jccabreralosada.github.io/mathematical-physics-computational-biology/
+- Normas: [docs/governance](docs/governance/).
+- Manifiesto editorial: [modules/manifest.json](modules/manifest.json).
+
+## Ejecución local
+Instalar [Quarto 1.8.27](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.8.27) y Python 3.11+; no se requieren paquetes Python adicionales en esta fase.
+```sh
+python scripts/validate.py source
+python -m unittest discover -s tests
+quarto check
+quarto render
+python scripts/validate.py output
+quarto preview
+```
+Los cambios se integran por PR y squash, no por push directo a main. El despliegue Pages utiliza un artefacto estático, sin servidor ni servicios adicionales de pago. La licencia del contenido original y código queda pendiente de aceptación expresa.

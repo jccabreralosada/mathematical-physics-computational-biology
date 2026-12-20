@@ -1,0 +1,14 @@
+---
+title: "Física matemática y biología computacional"
+subtitle: "Programa integral autodidacta · V3.1"
+---
+::: {.callout-important}
+## Sitio piloto en construcción
+Esta versión comprueba la infraestructura. Todavía no contiene lecciones formales ni evaluaciones. El estudio comenzará después de validar los 40 módulos.
+:::
+
+De los fundamentos químicos, biológicos y matemáticos a la investigación matemática y la biología computacional avanzada, con aplicaciones en datos ómicos, medicina, física estadística y bioingeniería.
+
+- [Plan de estudios](curriculum.qmd): 40 módulos, 2.975 horas orientativas.
+- [Guía de estudio](study-guide.qmd): principios y metodología.
+- [Bibliografía](bibliography.qmd): política de fuentes y referencias.

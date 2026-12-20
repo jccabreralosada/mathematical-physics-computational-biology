@@ -1,0 +1,44 @@
+<!-- Copia pública de gobierno V1.0; archivos originales y catálogo privado no se publican. -->
+# Protocolo de bibliografía, citación y fuentes
+Mathematical Physics and Computational Biology · V1.0 · 19-12-2026
+
+## 1. Material de partida y acceso
+Reutilizar la auditoría V3.1, el catálogo y el plan de lecturas ya aprobados. No repetir innecesariamente el análisis de archivos comprimidos ni afirmar que se leyeron en detalle las 7.601 páginas/unidades de apoyo: la auditoría asistida recuperó 7.576 con texto, 25 sin suficiente texto. 1.477 entradas locales + 25 externas = 1.502 registros inventariados; no es número de libros únicos ni garantía de validez. 194 coincidencias por hash previamente detectadas entre documentos procesados. Los índices y muestras son orientativos. Antes de asignar una sección, leer realmente el capítulo o sección pertinente, cotejar teoremas, ecuaciones, figuras, ejercicios y condición de acceso.
+
+Archivos fuente preservados de V3.1 (privados en Biblioteca, no copiar automáticamente al sitio):
+- programa_integral_v3_1.md: currículo aprobado (incluido íntegro en curriculum.md).
+- auditoria_curricular_v3_1.md: matriz diplomado, UGR/UV y ampliaciones.
+- plan_lecturas_prioritarias_v3_1.md: referencias priorizadas por módulo y edición.
+- catalogo_bibliografico_v3_1.csv: rutas internas, fuentes, índices, hash, estados de revisión.
+- plantilla_academica_v3_1.md: anexa a academic_standard.md.
+
+### Inventario y catálogo
+Guardar copia privada autorizada o referencia estable con hash y versión. Material local: ZIP original, ruta exacta con niveles anidados, PDF/archivo, edición, ISBN/DOI si existe, título normalizado, autores, idioma, páginas impresa y PDF (1-indexadas), tipo y prioridad. Duplicados: seleccionar canónica por hash, no borrar originales. Fuentes externas: DOI, URL institucional, acceso (abierto, comercial, controlado, pendiente), última verificación. No publicar rutas del equipo/ZIP ni nombres personales cuando innecesarios. Catalogar títulos sin identificar como pendientes. Material de máster no equivale a permiso de publicación.
+
+## 2. Flujo de selección y comprobación
+1. Seleccionar fuentes núcleo, complementarias, avanzadas y de consulta desde plan V3.1. Consultar material local autorizado antes de generar.
+2. Confirmar autoría, título, edición y año, índice y localizador; diferenciar página PDF e impresa. Si sin acceso, no atribuir lectura ni inventar numeración; identificar alternativa abierta. Para web, material institucional y documentación oficial; para ciencia, revisión/estudio primario y fuente de datos.
+3. Leer los rangos utilizados en la lección; cotejar demostraciones, métodos y gráficos; marcar lectura real, parcial o índice/ficha. Corregir errores OCR con original visual, páginas de gráficos sin texto. Ante discrepancia, identificar hipótesis/ediciones; resolver o declarar.
+4. Producir exposición original autónoma y atribuir ideas, ecuaciones, teoremas, derivaciones, ejercicios y contexto. No usar un texto como plantilla a copiar. Revisar con al menos una comprobación independiente cuando sea posible (otro manual, cálculo, prueba, artículo); no atribuir confirmación externa inexistente.
+5. Registrar referencias y localizadores, fecha de revisión, responsable, estado, evidencia, permisos. Publicar metadatos y enlaces autorizados; nunca material protegido o clínico sensible. Volver a verificar enlaces/vigencia/versiones al editar.
+
+## 3. Citación y estilo
+BibTeX central y CSL autor-año (propuesta inicial APA 7; para fórmulas y teoremas citar localizador concreto). Usar claves estables sin rutas privadas: `authorYYYYshort` o `institutionYYYYtopic`, sufijos a,b si colisión; evitar duplicados por DOI/ISBN+edición. Citar en el lugar de uso, no sólo al final. Una referencia bibliográfica por edición, DOI y URL originales. Ejemplo ilustrativo de QMD: `[@perelson2002dynamics, pp. 28–36]`; verificar que página realmente sustente la afirmación antes de publicar. En una deducción, indicar «adaptación/desarrollo propio basado en ...»; si se emplea un teorema precedente, citar y enlazar lección. Citar número de capítulo, sección, teorema o ejercicio si verificable; distinguir paginación PDF de impresa en registro privado. No crear citas inexistentes.
+
+Cada lección: citas locales, fuentes principales y complementarias con edición/capítulos y acceso, referencias automáticas. Módulo: bibliografía consolidada, lecturas de repaso por unidad y recursos opcionales. Sitio: búsqueda/glosario y bibliografía global. No exigir pago para adquirir conceptos nucleares. Referencias en idioma original. Fuentes audiovisuales: título, autor/canal, fecha, URL, tramo si se verificó; descripción de utilidad, no prometer disponibilidad continua. Citar software y versión preferentemente artículo/DOI y documentación; registrar dataset con accesión, DOI, licencia, fecha y versión.
+
+## 4. Contratos previstos
+`references.bib`: claves y metadatos publicables. `source_registry.yml` (privado si contiene rutas): source_id, type, citation_key, authors, title, edition/year, publisher, DOI/ISBN, source_url, local_locator, pdf_pages, printed_pages, scope_verified, checked_at, access, provenance, license, reviewer, verification_note. Estado: cataloged → metadata_verified → section_verified → citation_reviewed; access_pending no equivale a sección verificada. `lesson_source_map.yml`: lesson_id, objective_id, claim_or_section, citation_key, locator, status, transformation (original/derivation/adaptation/quote), revision evidence. `assets.yml`: asset_id, file, source_url, author, license, attribution, modifications, synthetic, verification_note, alt, lesson IDs. `data.yml`: id/accession, URL, permission, cohort, unit, date, version, hash, redistribution allowed, input size, citation_key, small sample or synthetic alternative. Fuentes privadas: en público sólo referencia bibliográfica y localizador no confidencial.
+
+## 5. Derechos de autor y privacidad
+- Citar no equivale a permiso de redistribución. Usar texto y demostraciones redactados originalmente, ideas y hechos explicados de modo propio. Citas directas sólo breves, justificadas, marcadas y atribuidas conforme a permisos; no copiar capítulos, tablas de contenido extensas, bancos de ejercicios o solucionarios.
+- Ejercicios: referencia a edición, sección y número si puede verificarse; enunciado original o adaptación sustancial propia y solución propia. Enunciados originales de terceros sólo si licencia/permiso permite. No ocultar derivación de fuente. Si recurso comercial es inaccesible, incluir alternativa autocontenida.
+- Imágenes de libros/artículos sólo cuando permiso/licencia cubra reproducción y adaptación en web pública. Registrar prueba de licencia, atribución, cambios; no suponer que una captura de un PDF privado es publicable. CC BY-SA exige cumplir condiciones; restricciones NC/ND se evalúan según uso/adaptación; si dudoso, no usar. Preferir diagramas originales, SVG/código para esquemas, fuentes abiertas. Si se genera una ilustración, etiquetar y validar contra literatura; no simular dato experimental/biopsia real.
+- Datos humanos: público no equivale automáticamente a redistribuible; confirmar acceso, consentimiento y condiciones. Nada de raw controlado, credenciales, identificadores, notas clínicas o outputs sensibles en repos, logs, Colab o artefactos públicos. Si acceso insuficiente, procesados lícitos o simulación claramente etiquetada, con límites de inferencia. No automatizar descargas sensibles.
+- No adquirir libros o software sin autorización de costo. No usar buscadores informales como licencia. En duda, conservar referencia y crear recurso original.
+
+## 6. Cierre y auditoría
+Cada PR documenta source IDs, localizadores comprobados, estado de acceso, material consultado, referencias nuevas/corregidas, cambios en licencia, activos y chequeos. Los tests verificarán claves existentes, URLs/DOI bien formados, ausencia de referencias huérfanas y metadatos necesarios. La inspección científica coteja el contenido con fuente, no sólo la clave. Estado no verificado bloquea contenido obligatorio sustentado exclusivamente en él. Fuentes pendientes pueden figurar como lectura opcional identificada, no como evidencia. Revisión periódica de enlaces; si enlace cae, DOI/archivo autorizado alternativo, no inventar.
+
+## 7. Plan mínimo de recuperación ante falta de material
+Consultar el catálogo, identificar copia canónica, buscar fuente abierta legítima o pedir acceso al usuario. No sustituir silenciosamente una edición ni usar fuentes imposibles de comprobar. El plan V3.1 conserva 25 referencias adicionales para inmunología, fisiología, lupus/vasculitis y repertorio; no es suficiente para todas las lecciones: asignar nuevas revisadas por objetivos. Cada lección se construirá con sus fuentes realmente consultadas; no se declara revisada la totalidad de libros a partir de índices.

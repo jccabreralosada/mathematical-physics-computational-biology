@@ -1,0 +1,50 @@
+---
+title: "Plan de estudios V3.1"
+---
+
+**Estado: en construcción.** 40 módulos, 2.975 horas orientativas; 0 módulos publicados. No iniciar aún el estudio formal. El orden de esta tabla es de identificación, no de prerrequisitos.
+
+| ID | Módulo | Horas | Estado editorial |
+|---|---|---:|---|
+| M01 | Química y bioquímica | 25 | Planificado |
+| M02 | Biología celular | 25 | Planificado |
+| M03 | Biología molecular y genética | 40 | Planificado |
+| M04 | Evolución, microbiología y sistemas | 20 | Planificado |
+| M05 | Matemáticas, probabilidad y bioestadística | 45 | Planificado |
+| M06 | R y Python científico | 30 | Planificado |
+| M07 | Fundamentos bioinformáticos | 35 | Planificado |
+| M08 | Secuenciación y procesamiento | 25 | Planificado |
+| M09 | Genómica y pangenómica | 40 | Planificado |
+| M10 | Bulk RNA-seq | 30 | Planificado |
+| M11 | scRNA-seq | 40 | Planificado |
+| M12 | Proteómica y biología estructural | 25 | Planificado |
+| M13 | Metabolómica | 35 | Planificado |
+| M14 | Metagenómica y microbioma | 40 | Planificado |
+| M15 | Epigenómica y transcriptómica espacial | 20 | Planificado |
+| M16 | Enriquecimiento funcional | 25 | Planificado |
+| M17 | Redes biológicas | 30 | Planificado |
+| M18 | Machine learning biológico | 35 | Planificado |
+| M19 | Integración multiómica | 35 | Planificado |
+| M20 | Ingeniería e investigación | 80 | Planificado |
+| A01 | Análisis, álgebra lineal y matemática aplicada | 145 | Planificado |
+| A02 | Probabilidad rigurosa e inferencia estadística | 110 | Planificado |
+| A03 | Procesos estocásticos discretos y continuos | 120 | Planificado |
+| A04 | Cálculo estocástico, difusión e inferencia | 155 | Planificado |
+| A05 | Simulación numérica y Monte Carlo | 110 | Planificado |
+| A06 | Mecánica estadística, Ising y fenómenos críticos | 170 | Planificado |
+| A07 | Biofísica, no equilibrio, sistemas dinámicos y bioingeniería | 135 | Planificado |
+| A08 | Teoría matemática y espectral de grafos | 115 | Planificado |
+| A09 | Física estadística de redes y dinámica colectiva | 130 | Planificado |
+| A10 | Inferencia estadística de redes, modelos gráficos y aprendizaje sobre grafos | 115 | Planificado |
+| A11 | Modelos estadísticos y bayesianos jerárquicos | 110 | Planificado |
+| A12 | Bioestadística clínica, diseño, supervivencia y causalidad | 100 | Planificado |
+| A13 | Métodos multivariados, datos funcionales y composicionales | 95 | Planificado |
+| A14 | Series temporales, procesos espacio-temporales y estimación de señales | 95 | Planificado |
+| A15 | Seminario y proyecto de investigación matemática/computacional | 90 | Planificado |
+| B01 | Anatomía, histología y fisiología humana | 90 | Planificado |
+| B02 | Inmunología fundamental, celular y molecular | 110 | Planificado |
+| B03 | Fisiopatología, patología molecular y medicina de sistemas | 100 | Planificado |
+| B04 | Inmunología computacional, biofísica inmunitaria e inmunogenómica | 120 | Planificado |
+| B05 | Laboratorios y proyectos integradores de enfermedad | 80 | Planificado |
+
+Los temas, dependencias y proyectos se conservan en el currículo normativo versionado del repositorio público.
