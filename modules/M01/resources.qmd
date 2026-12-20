@@ -1,0 +1,17 @@
+---
+title: "M01 · Bibliografía y recursos"
+---
+## Lecturas principales
+- [OpenStax Chemistry 2e](https://openstax.org/books/chemistry-2e/pages/1-introduction): capítulos 2–3 (materia, concentración), 7 (enlace), 14 (ácido-base), 16 (energía libre).
+- [OpenStax Biology 2e](https://openstax.org/books/biology-2e/pages/1-introduction): capítulos 2–3 (química biológica), 6 (energía y enzimas), 7 (respiración).
+- [Nelson y Cox, Lehninger, 8.ª ed.](https://store.macmillanlearning.com/us/product/Lehninger-Principles-of-Biochemistry/p/1319228003): capítulos 2–8, 10–11, 13–14, 16, 19, 23. Localizadores verificados por índice editorial, no por lectura completa del texto ni páginas. Complementario; no es necesario comprarlo.
+
+## Herramientas y videos
+- PubChem: [glucosa](https://pubchem.ncbi.nlm.nih.gov/compound/5793), [ATP](https://pubchem.ncbi.nlm.nih.gov/compound/5957).
+- Reactome: [glucólisis](https://reactome.org/content/detail/R-HSA-70171), [TCA](https://www.reactome.org/content/detail/R-HSA-71403), [respiración](https://www.reactome.org/content/detail/R-HSA-1428517).
+- Khan Academy: [enzimas](https://www.khanacademy.org/science/high-school-biology/hs-energy-and-transport/v/enzymes), [glucólisis](https://www.khanacademy.org/v/glycolysis), [respiración](https://www.khanacademy.org/science/biology/v/introduction-to-cellular-respiration).
+- [Babraham Institute: cinética química](https://www.bioinformatics.babraham.ac.uk/training/Mathematical_Modelling/Introduction_to_Chemical_Kinetics.pdf).
+
+Las lecciones aportan localizadores más precisos. Las figuras y los ejercicios son originales; la bibliografía aportada por el estudiante se cotejará por edición y capítulo antes de declarar validación académica. No se redistribuyen libros.
+
+[Módulo](index.qmd)

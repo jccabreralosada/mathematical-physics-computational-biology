@@ -1,0 +1,237 @@
+{
+  "id": "M01",
+  "title": "Química y bioquímica",
+  "axis": "Fundamentos",
+  "curriculum_version": "3.1",
+  "study_hours": 25,
+  "prerequisites": [],
+  "units": [
+    {
+      "id": "M01.U01",
+      "title": "Materia, enlaces y agua",
+      "hours": 5.0,
+      "lesson_ids": [
+        "M01.U01.L01",
+        "M01.U01.L02"
+      ]
+    },
+    {
+      "id": "M01.U02",
+      "title": "Equilibrio y biomoléculas",
+      "hours": 5.5,
+      "lesson_ids": [
+        "M01.U02.L01",
+        "M01.U02.L02"
+      ]
+    },
+    {
+      "id": "M01.U03",
+      "title": "Información molecular y enzimas",
+      "hours": 6.0,
+      "lesson_ids": [
+        "M01.U03.L01",
+        "M01.U03.L02"
+      ]
+    },
+    {
+      "id": "M01.U04",
+      "title": "Bioenergética y metabolismo",
+      "hours": 8.5,
+      "lesson_ids": [
+        "M01.U04.L01",
+        "M01.U04.L02"
+      ]
+    }
+  ],
+  "required_objectives": [
+    "M01.U01.L01.O01",
+    "M01.U01.L01.O02",
+    "M01.U01.L01.O03",
+    "M01.U01.L02.O01",
+    "M01.U01.L02.O02",
+    "M01.U01.L02.O03",
+    "M01.U02.L01.O01",
+    "M01.U02.L01.O02",
+    "M01.U02.L01.O03",
+    "M01.U02.L02.O01",
+    "M01.U02.L02.O02",
+    "M01.U02.L02.O03",
+    "M01.U03.L01.O01",
+    "M01.U03.L01.O02",
+    "M01.U03.L01.O03",
+    "M01.U03.L02.O01",
+    "M01.U03.L02.O02",
+    "M01.U03.L02.O03",
+    "M01.U04.L01.O01",
+    "M01.U04.L01.O02",
+    "M01.U04.L01.O03",
+    "M01.U04.L02.O01",
+    "M01.U04.L02.O02",
+    "M01.U04.L02.O03"
+  ],
+  "source_ids": [
+    "babrahamkinetics",
+    "bio2",
+    "chem2",
+    "khanenz",
+    "khanglyco",
+    "khanresp",
+    "lehninger8",
+    "pubchematp",
+    "pubchemglucose",
+    "reactomeglycolysis",
+    "reactomeresp",
+    "reactometca"
+  ],
+  "project_ids": [
+    "M01.P01"
+  ],
+  "coverage": [
+    {
+      "topic": "Conservar átomos y carga; calcular cantidad y concentración",
+      "lesson_ids": [
+        "M01.U01.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar isótopos y señal instrumental",
+      "lesson_ids": [
+        "M01.U01.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir medida directa de inferencia",
+      "lesson_ids": [
+        "M01.U01.L01"
+      ]
+    },
+    {
+      "topic": "Explicar Lewis, geometría y polaridad",
+      "lesson_ids": [
+        "M01.U01.L02"
+      ]
+    },
+    {
+      "topic": "Relacionar interacciones con agua y estructura",
+      "lesson_ids": [
+        "M01.U01.L02"
+      ]
+    },
+    {
+      "topic": "Explicar límites del modelo de enlace",
+      "lesson_ids": [
+        "M01.U01.L02"
+      ]
+    },
+    {
+      "topic": "Derivar Henderson–Hasselbalch y calcular pH",
+      "lesson_ids": [
+        "M01.U02.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir equilibrio, actividad y capacidad",
+      "lesson_ids": [
+        "M01.U02.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar aproximaciones con controles",
+      "lesson_ids": [
+        "M01.U02.L01"
+      ]
+    },
+    {
+      "topic": "Identificar grupos funcionales y estereoquímica",
+      "lesson_ids": [
+        "M01.U02.L02"
+      ]
+    },
+    {
+      "topic": "Relacionar carbohidratos y lípidos con función",
+      "lesson_ids": [
+        "M01.U02.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir identificación química de señal",
+      "lesson_ids": [
+        "M01.U02.L02"
+      ]
+    },
+    {
+      "topic": "Explicar enlace peptídico, niveles y estructura",
+      "lesson_ids": [
+        "M01.U03.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir nucleótidos, ADN y ARN",
+      "lesson_ids": [
+        "M01.U03.L01"
+      ]
+    },
+    {
+      "topic": "Relacionar secuencia con evidencia estructural",
+      "lesson_ids": [
+        "M01.U03.L01"
+      ]
+    },
+    {
+      "topic": "Derivar Michaelis–Menten y verificar unidades",
+      "lesson_ids": [
+        "M01.U03.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir catálisis, equilibrio y regulación",
+      "lesson_ids": [
+        "M01.U03.L02"
+      ]
+    },
+    {
+      "topic": "Ajustar datos sintéticos e identificar límites",
+      "lesson_ids": [
+        "M01.U03.L02"
+      ]
+    },
+    {
+      "topic": "Derivar criterio de energía libre bajo hipótesis",
+      "lesson_ids": [
+        "M01.U04.L01"
+      ]
+    },
+    {
+      "topic": "Cerrar balance de glucólisis y redox",
+      "lesson_ids": [
+        "M01.U04.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir abundancia y flujo",
+      "lesson_ids": [
+        "M01.U04.L01"
+      ]
+    },
+    {
+      "topic": "Cerrar balances de TCA y respiración",
+      "lesson_ids": [
+        "M01.U04.L02"
+      ]
+    },
+    {
+      "topic": "Calcular energía de gradiente y rendimiento",
+      "lesson_ids": [
+        "M01.U04.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar regulación y flujo sin inferencia clínica",
+      "lesson_ids": [
+        "M01.U04.L02"
+      ]
+    }
+  ],
+  "status": "in_review",
+  "content_version": "0.1.0"
+}

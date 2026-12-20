@@ -1,1 +1,29 @@
-assets: []
+assets:
+  - path: assets/m01/polarity.png
+    lesson: M01.U01.L02
+    source: original, generado mediante scripts/figures_m01.py
+    license: pendiente de definición
+  - path: assets/m01/buffer.png
+    lesson: M01.U02.L01
+    source: original, generado mediante scripts/figures_m01.py
+    license: pendiente de definición
+  - path: assets/m01/bilayer.png
+    lesson: M01.U02.L02
+    source: original, generado mediante scripts/figures_m01.py
+    license: pendiente de definición
+  - path: assets/m01/building_blocks.png
+    lesson: M01.U03.L01
+    source: original, generado mediante scripts/figures_m01.py
+    license: pendiente de definición
+  - path: assets/m01/kinetics.png
+    lesson: M01.U03.L02
+    source: original, generado mediante scripts/figures_m01.py
+    license: pendiente de definición
+  - path: assets/m01/glycolysis.png
+    lesson: M01.U04.L01
+    source: original, generado mediante scripts/figures_m01.py
+    license: pendiente de definición
+  - path: assets/m01/respiration.png
+    lesson: M01.U04.L02
+    source: original, generado mediante scripts/figures_m01.py
+    license: pendiente de definición

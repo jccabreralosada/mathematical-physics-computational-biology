@@ -6,3 +6,5 @@ El sitio contendrá teoría, demostraciones cuando correspondan, ejemplos, ejerc
 El chat apoyará la evaluación y orientación. Los resultados individuales, evidencias y evaluaciones formales permanecerán privados. Los notebooks serán descargables para Jupyter local y, cuando sean compatibles, ejecutables en Colab gratuito.
 
 La [vista previa de la plantilla académica](template-preview.qmd) muestra la estructura de lectura, niveles, demostraciones y soluciones desplegables. Es sólo un ejemplo de interfaz, no una lección.
+
+[M01: primera unidad de construcción académica](modules/M01/index.qmd). Contenido en revisión; no inicia el estudio formal.

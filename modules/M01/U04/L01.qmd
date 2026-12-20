@@ -1,0 +1,133 @@
+---
+id: "M01.U04.L01"
+title: "Bioenergética, ATP, reacciones redox y glucólisis"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 240
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M01.U03.L02"]
+objectives: [{"id": "M01.U04.L01.O01", "level": "fundamental", "critical": true, "description": "Derivar criterio de energía libre bajo hipótesis"}, {"id": "M01.U04.L01.O02", "level": "rigorous", "critical": false, "description": "Cerrar balance de glucólisis y redox"}, {"id": "M01.U04.L01.O03", "level": "advanced", "critical": false, "description": "Distinguir abundancia y flujo"}]
+sources: ["chem2", "bio2", "reactomeglycolysis", "pubchematp", "khanglyco"]
+assets: ["assets/m01/glycolysis.png"]
+labs: ["M01.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+## Objetivos
+
+**M01.U04.L01 · 240 min.** Explicar primera y segunda leyes, derivar criterio de energía libre en condiciones definidas, distinguir redox y transferencia de fosforilo, recorrer diez reacciones de glucólisis y cerrar balance de carbono, ATP y NADH. Prerrequisitos: unidades 1–3.
+
+## Nivel fundamental
+
+### 1. Motivación
+La célula es un sistema abierto: transforma materia, intercambia calor, consume nutrientes y mantiene estructuras lejos del equilibrio. No viola la segunda ley; el sistema más su entorno deben respetarla. Comprender rutas permite formular hipótesis sobre metabolómica normal sin interpretar abundancias como flujos.
+
+### 2. Conceptos
+Energía interna $U$ es función de estado. Primera ley $\Delta U=Q+W$ con calor Q entrando y trabajo W sobre el sistema. Para sólo trabajo presión-volumen a presión externa constante, $W=-P_{ext}\Delta V$. Entalpía $H=U+PV$. Entropía $S$ caracteriza multiplicidad de configuraciones compatibles con la descripción macroscópica (se formalizará en A06); para proceso reversible $dS=\delta Q_{rev}/T$. Energía libre de Gibbs $G=H-TS$. En condiciones constantes de T, P, $\Delta G<0$ indica dirección espontánea bajo restricciones químicas, no velocidad. Metabolismo = reacciones de síntesis y degradación. Catabolismo libera energía libre aprovechable y anabolismo utiliza energía y precursores.
+
+ATP (adenosín trifosfato) incluye base adenina, ribosa y tres fosfatos ([PubChem 5957](https://pubchem.ncbi.nlm.nih.gov/compound/5957)). La hidrólisis idealizada $ATP+H_2O\rightarrow ADP+P_i$ tiene energía libre negativa con ciertas condiciones; la energía no proviene de romper enlace aislado (romper enlaces requiere energía), sino del balance completo de productos/reactivos, solvatación y condiciones. Las cargas y especies reales dependen de protonación y Mg. La convención bioquímica estándar transformada $\Delta G^{\circ\prime}$ fija pH de referencia; la energía real depende de actividades y temperatura.
+
+Oxidación = pérdida de electrones; reducción = ganancia. Los portadores NAD⁺ y NADH aceptan/entregan equivalentes reductores; FAD/FADH₂ también, frecuentemente asociados a enzimas. En gliceraldehído-3-fosfato deshidrogenasa, NAD⁺ acepta equivalente de dos electrones y un protón como hidruro (la ecuación global incluye otro H⁺). No confundir ATP con NADH: transfieren tipos de potencial químico diferentes.
+
+## Nivel riguroso
+
+### 3. Derivación termodinámica
+A T y P constantes, con sistema cerrado para un proceso a presión constante, sólo trabajo PV, el calor intercambiado por el sistema es $Q_p=\Delta H$. El entorno a T constante recibe $-Q_p$; su cambio de entropía es $-\Delta H/T$. De la segunda ley:
+
+$$\Delta S_{universo}=\Delta S_{sistema}-\frac{\Delta H}{T}\ge0.$$
+
+Como $T>0$, multiplicar por $-T$ invierte desigualdad:
+
+$$-T\Delta S_{universo}=\Delta H-T\Delta S=\Delta G\le0.$$
+
+En equilibrio reversible no hay fuerza termodinámica neta; en un sistema abierto debe incluir intercambios químicos y otras restricciones. Para reacción química, la energía libre molar de reacción se obtiene de potenciales químicos $\mu_i=\mu_i^\circ+RT\ln a_i$. Si $\nu_i$ positivo para productos y negativo para reactivos:
+
+$$\Delta_rG=\sum_i\nu_i\mu_i=\sum_i\nu_i\mu_i^\circ+RT\sum_i\nu_i\ln a_i=\Delta_rG^\circ+RT\ln Q_r,$$
+
+donde $Q_r=\prod_i a_i^{\nu_i}$. En equilibrio $\Delta_rG=0$ y $Q_r=K$, por lo que $\Delta_rG^\circ=-RT\ln K$. El log requiere argumento adimensional. No derivamos aquí la expresión de potencial químico desde mecánica estadística; es relación termodinámica que se fundamentará en A06.
+
+Si dos reacciones comparten intermedio y pueden acoplarse químicamente, sumar sus ecuaciones cancela el intermedio. Como G es función de estado, los cambios de energía libre se suman; p. ej. +13 y −30 kJ/mol dan −17 kJ/mol en condiciones coherentes. Que dos reacciones tengan suma favorable no demuestra que estén acopladas: hace falta mecanismo común.
+
+### 4. Ruta de glucólisis
+Ocurre en citosol, no utiliza O₂ directamente. Diez reacciones, divididas en fase de inversión (dos ATP consumidos) y fase de retorno (cuatro producidos). Nombres y balances [@bio2, §7.2]. Distinguimos pasos reversibles aproximados de pasos con fuerte direccionalidad en células; depende de condiciones.
+
+| Paso | Enzima | Conversión (por reacción) | Papel |
+|---:|---|---|---|
+| 1 | Hexoquinasa (glucoquinasa en contextos específicos) | Glucosa → glucosa-6-P | ATP→ADP; retiene en vía |
+| 2 | Fosfoglucosa isomerasa | G6P → fructosa-6-P | Isomerización |
+| 3 | Fosfofructoquinasa-1 | F6P → fructosa-1,6-bisP | ATP→ADP; control |
+| 4 | Aldolasa | F1,6BP → GAP + DHAP | 6 C → 3+3 |
+| 5 | Triosa fosfato isomerasa | DHAP ⇄ GAP | Dos GAP por glucosa |
+| 6 | GAP deshidrogenasa | GAP + Pi + NAD⁺ → 1,3-BPG + NADH (+ H⁺) | Oxidación y fosforilación |
+| 7 | Fosfoglicerato quinasa | 1,3-BPG → 3-PG | ADP→ATP |
+| 8 | Fosfoglicerato mutasa | 3-PG → 2-PG | Reubicación |
+| 9 | Enolasa | 2-PG → PEP + H₂O | Deshidratación |
+| 10 | Piruvato quinasa | PEP → piruvato | ADP→ATP |
+
+Los pasos 6–10 ocurren dos veces por glucosa. Los dos ATP de inversión se consumen en 1 y 3; $2\times2=4$ ATP se producen por glucosa en 7 y 10. En 6 se producen dos NADH. Por conservación de carbono, 6 C entran en glucosa y 2×3 en piruvato: no sale CO2 en glucólisis. Ecuación bioquímica convencional:
+
+$$\text{glucosa}+2ADP+2P_i+2NAD^+\rightarrow 2\text{piruvato}+2ATP+2NADH+2H^++2H_2O.$$
+
+Protones y cargas explícitas varían con convención de especies; esta ecuación sirve como balance bioquímico, no para fijar pH.
+
+![Mapa de inversión y retorno en glucólisis.](../../../assets/m01/glycolysis.png){fig-alt="Glucosa de seis carbonos invierte dos ATP, se divide en dos triosas y produce cuatro ATP, dos NADH y dos piruvatos."}
+
+### 5. Ejemplo analítico: regeneración de NAD⁺
+Si la respiración no reoxida suficientemente el NADH citosólico, la lactato deshidrogenasa puede reducir piruvato a lactato y oxidar NADH a NAD⁺. Por glucosa, 2 piruvatos consumen 2 NADH y producen 2 lactatos. El balance combinado de glucólisis y esta rama conserva carbono, genera neto 2 ATP y no acumula NADH. La fermentación no agrega ATP en esta conversión. Lactato también se produce en tejidos oxigenados; no equivale a ausencia absoluta de O₂.
+
+### 6. Método numérico
+Si el flujo hipotético de glucosa es $J$ mmol/min, en una ruta cerrada ideal a tasa estacionaria $J_{pir}=2J$, $J_{ATP,net}=2J$, $J_{NADH}=2J$. Para J=3, cada tasa es 6 mmol/min. Si hay ramas, acumulación o consumo alternativo, estas proporcionalidades requieren modificar balances. El ejemplo no modela regulación ni un organismo real.
+
+## Nivel avanzado
+
+### 7. Implementación
+En el [laboratorio](../lab.qmd), se registran cantidades por glucosa y se escala por flujo; se comprueba carbono, ATP bruto y neto y NADH. La matriz estequiométrica $S$ tendrá filas metabolitos y columnas reacciones; balances $dx/dt=Sv$ se formalizarán en M19/A07, sin asumir estado estacionario desde el inicio.
+
+### 8. Aplicación médica y biológica
+Células normales tienen capacidades metabólicas distintas. Eritrocitos maduros carecen de mitocondrias, por lo que dependen de rutas citosólicas (glucólisis) para producir ATP; otras células usan mitocondrias. Concentración de lactato en una muestra depende de producción, transporte, eliminación, tiempo de muestreo, tejido y conservación. No usarla como prueba aislada de enfermedad. Inmunometabolismo será abordado en B02/B04 con fisiología y mediciones.
+
+### 9. Interdisciplina
+Una red de transformación con balances es útil en ingeniería y flujos económicos; la conservación física de átomos y electrones no autoriza asumir conservación de precios o utilidades.
+
+### 10. Lecturas
+- OpenStax *Chemistry 2e*, [16.4 energía libre](https://openstax.org/books/chemistry-2e/pages/16-4-free-energy); *Biology 2e*, [cap. 6](https://openstax.org/books/biology-2e/pages/6-chapter-summary), [7.2 glucólisis](https://openstax.org/books/biology-2e/pages/7-2-glycolysis).
+- Reactome [R-HSA-70171](https://reactome.org/content/detail/R-HSA-70171), ruta humana citosólica (la descripción empieza en G6P; nuestro balance incluye entrada de glucosa en hexoquinasa).
+- Lehninger 8.ª caps. 13–14, índice. [Khan Academy: glucólisis, 13:30](https://www.khanacademy.org/v/glycolysis).
+
+## Práctica y cierre
+
+### 11. Guiada
+A T=300 K, $\Delta H=-20$ kJ/mol y $\Delta S=-0.03$ kJ mol⁻¹ K⁻¹; $T\Delta S=-9$ kJ/mol; $\Delta G=-20-(-9)=-11$ kJ/mol. Favorable en las condiciones, no necesariamente rápida.
+
+### 12. Independiente
+1. Con $\Delta H=10$ kJ/mol, $\Delta S=0.05$ kJ mol⁻¹ K⁻¹, calcula $\Delta G$ a 298 K. Explica unidades.
+2. Balancea ATP bruto, invertido, neto, NADH y piruvato para tres glucosas.
+3. Si tres glucosas terminan en lactato, ¿qué cambia en NADH neto?
+4. Si una muestra contiene más intermediario de glucólisis, ¿es suficiente para afirmar mayor flujo?
+
+<details>
+<summary>Soluciones paso a paso</summary>
+
+1. $T\Delta S=298\times0.05=14.9$ kJ/mol (K se cancela). $\Delta G=10-14.9=-4.9$ kJ/mol. Favorable, sin dato cinético.
+2. Inversión 2×3=6 ATP; producción 4×3=12 ATP; neto 12−6=6 ATP. NADH=2×3=6; piruvato=2×3=6. Carbono 18 a ambos lados.
+3. Se producen 6 piruvatos y 6 NADH; reducción de 6 piruvatos consume 6 NADH y genera 6 NAD⁺. Netos 0 NADH acumulado, 6 ATP.
+4. No. Si flujo entrante excede saliente, el intermediario se acumula; una concentración alta también puede acompañar bloqueo de salida, cambio de volumen o transporte. Se requieren mediciones de flujo o un modelo validado y datos adicionales.
+
+</details>
+
+### 13. Laboratorio
+Completa balance y energía libre con escenarios sin duplicar NADH como ATP directo.
+
+### 14. Evaluación
+Definir sistemas, hipótesis y unidades; derivar energía y balance; distinguir abundancia y flujo.
+
+### 15. Cierre
+*Gibbs free energy, redox, ATP, substrate-level phosphorylation, glycolysis*. Continúa con [respiración y regulación](L02.qmd).
+
+## Referencias
+
+Fuentes de fundamentación: [@chem2] [@bio2] [@reactomeglycolysis] [@pubchematp] [@khanglyco].
+
+[Volver a la unidad](index.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)

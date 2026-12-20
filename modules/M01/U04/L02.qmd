@@ -1,0 +1,136 @@
+---
+id: "M01.U04.L02"
+title: "Ciclo de Krebs, respiración mitocondrial y regulación metabólica"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 270
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M01.U04.L01"]
+objectives: [{"id": "M01.U04.L02.O01", "level": "fundamental", "critical": true, "description": "Cerrar balances de TCA y respiración"}, {"id": "M01.U04.L02.O02", "level": "rigorous", "critical": false, "description": "Calcular energía de gradiente y rendimiento"}, {"id": "M01.U04.L02.O03", "level": "advanced", "critical": false, "description": "Interpretar regulación y flujo sin inferencia clínica"}]
+sources: ["bio2", "reactometca", "reactomeresp", "khanresp"]
+assets: ["assets/m01/respiration.png"]
+labs: ["M01.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+## Objetivos
+
+**M01.U04.L02 · 270 min.** Explicar oxidación de piruvato, ciclo del ácido cítrico, transporte electrónico y gradiente electroquímico; calcular rendimientos bajo hipótesis; distinguir regulación de flujo, abundancia y estado celular; integrar el módulo.
+
+## Nivel fundamental
+
+### 1. Motivación
+La glucólisis conserva carbono en piruvato y recupera una fracción de energía libre en ATP y NADH. En muchas células eucariotas, las mitocondrias transforman acetil-CoA y transfieren electrones a oxígeno, usando gradientes para sintetizar ATP. La mitocondria no es una batería perfecta: fuga de protones, transporte y demanda modifican rendimiento.
+
+### 2. Normalidad celular
+La mitocondria posee membrana externa, espacio intermembrana, membrana interna (crestas) y matriz. En la matriz ocurre gran parte del ciclo de Krebs; complejo II (succinato deshidrogenasa) está en membrana interna. Los complejos respiratorios y ATP sintasa residen en la membrana interna. El piruvato se transporta a la matriz y se oxida mediante complejo piruvato deshidrogenasa:
+
+$$\mathrm{piruvato+CoA+NAD^+\rightarrow acetil\!\!-\!\!CoA+CO_2+NADH+H^+}.$$
+
+Tres carbonos del piruvato se distribuyen en un grupo acetilo (2 C) y CO₂ (1 C); CoA es portador, no parte del esqueleto de carbono que se oxida en el balance. Por glucosa ocurren dos conversiones. El ciclo de ácido cítrico (TCA, Krebs) regenera oxaloacetato; es vía anfibólica, participa en catabolismo y suministro de precursores biosintéticos.
+
+## Nivel riguroso
+
+### 3. Ciclo de Krebs
+| Paso | Enzima | Cambio carbonado | Producto energético por acetilo |
+|---|---|---|---|
+| 1 | Citrato sintasa | Acetilo 2C + oxaloacetato 4C → citrato 6C | Libera CoA |
+| 2 | Aconitasa | Citrato ⇄ isocitrato 6C | Ninguno |
+| 3 | Isocitrato deshidrogenasa | Isocitrato → α-cetoglutarato 5C + CO₂ | NADH |
+| 4 | α-cetoglutarato deshidrogenasa | α-KG → succinil-CoA 4C + CO₂ | NADH |
+| 5 | Succinil-CoA sintetasa | Succinil-CoA → succinato 4C | GTP o ATP |
+| 6 | Succinato deshidrogenasa | Succinato → fumarato 4C | Electrones a FAD unido y ubiquinona (equiv. FADH₂) |
+| 7 | Fumarasa | Fumarato → malato 4C | Adición de agua |
+| 8 | Malato deshidrogenasa | Malato → oxaloacetato 4C | NADH |
+
+Por acetilo: 2 CO₂, 3 NADH, 1 equivalente FADH₂ y 1 GTP/ATP. Se regenera oxaloacetato. Aunque entra un grupo acetilo de dos carbonos y salen dos CO₂, no se deduce que esos átomos recién ingresados sean los que salen en la primera vuelta: hay redistribución isotópica. Precursores pueden salir del ciclo; reacciones anapleróticas (p. ej., carboxilación de piruvato) reponen intermediarios.
+
+### 4. Cadena de transporte y fuerza protón-motriz
+Complejo I recibe electrones de NADH; complejo II transfiere desde succinato por FAD/centros Fe-S a ubiquinona. La ubiquinona transporta electrones dentro de membrana hacia III, citocromo c desde III hacia IV, y IV reduce O₂ a agua. I, III y IV contribuyen a trasladar protones; II no bombea. Las transferencias no son flujo libre de electrones por solución; ocurren a través de cofactores y según potenciales redox. En condiciones ideales se asocia oxidación de NADH matricial con aproximadamente 10 protones movidos al exterior, y entrada a nivel de ubiquinona como en succinato con aproximadamente 6.
+
+Derivación electroquímica. Para mol de especie i de carga z, potencial electroquímico $\tilde\mu=\mu^\circ+RT\ln a+zF\psi$; $R$ constante gas, $F$ constante Faraday, $\psi$ potencial eléctrico. Restar destino menos origen:
+
+$$\Delta\tilde\mu=RT\ln\left(\frac{a_{dest}}{a_{orig}}\right)+zF(\psi_{dest}-\psi_{orig}).$$
+
+Para H⁺ ($z=+1$), $\ln(a_{dest}/a_{orig})=-\ln10(pH_{dest}-pH_{orig})$. Sustituir:
+
+$$\Delta\tilde\mu_H=-RT\ln10\,\Delta pH+F\Delta\psi.$$
+
+Entrada a matriz más alcalina y eléctricamente negativa tiene $ΔpH>0$, $Δ\psi<0$: ambos aportes favorecen entrada. ATP sintasa aprovecha esa entrada mediante rotación acoplada y cambios conformacionales para sintetizar ATP. No todos los protones bombeados producen ATP útil: transportes y fugas consumen potencial. Validar signos según convención destino-origen. Esta expresión no deriva de mecánica cuántica; es termodinámica electroquímica, profundizada en A06–A07.
+
+![Cadena respiratoria esquemática y ATP sintasa.](../../../assets/m01/respiration.png){fig-alt="En membrana interna, I, III y IV bombean protones hacia espacio intermembrana; II entrega electrones a Q sin bombeo. H+ retorna por ATP sintasa a matriz."}
+
+### 5. Balance completo y cálculo
+Por glucosa, suponiendo oxidación completa y todas las unidades:
+
+| Etapa | ATP/GTP por sustrato | NADH | FADH₂ equivalente | CO₂ |
+|---|---:|---:|---:|---:|
+| Glucólisis | 2 | 2 (citosólicos) | 0 | 0 |
+| Piruvato → acetil-CoA | 0 | 2 | 0 | 2 |
+| Dos vueltas TCA | 2 | 6 | 2 | 4 |
+| Total antes de fosforilación oxidativa | 4 | 10 | 2 | 6 |
+
+Con valores orientativos 2,5 ATP por NADH matricial y 1,5 por equivalente a nivel Q, los 8 NADH de matriz producen ~20 ATP, dos equivalentes FADH₂ ~3. Si los dos citosólicos transfieren equivalentes mediante lanzadera malato-aspartato ideal, ~5 más: ATP total $4+20+3+5=32$. Si mediante glicerol-3-fosfato, ~3: total 30. Son estimaciones de contabilidad, no constantes universales; importan lanzaderas, fuga, demanda, estequiometría de ATP sintasa y transporte. Sin O₂ como aceptor final respiración aerobia se limita; reoxidación de NADH puede ocurrir mediante otras rutas en ciertos organismos o fermentación en células. La ecuación global ideal de oxidación completa es $C_6H_{12}O_6+6O_2\rightarrow6CO_2+6H_2O$; verifica C 6, H 12 y O 18 en cada lado. No convierte toda energía química a ATP.
+
+Ejemplo gradiente: $T=310$ K, $\Delta pH=0.5$, $\Delta\psi=-0.15$ V. Con $R=8.314$ J mol⁻¹ K⁻¹ y $F=96485$ C/mol, término químico $-8.314\times310\times2.3026\times0.5\approx-2967$ J/mol; eléctrico $96485(-0.15)=-14473$ J/mol (V·C=J). Total ≈−17,44 kJ/mol por mol de protones. Multiplicar por número de protones acoplados por ATP sólo da energía disponible ideal; no mide directamente eficiencia ni establece una razón fija.
+
+### 6. Regulación y métodos numéricos
+En metabolismo, regulación puede ocurrir en expresión, modificaciones covalentes, sustratos, cofactores, transporte y retroalimentación. Hexoquinasa en muchos tejidos es inhibida por G6P, PFK-1 responde a carga energética y metabolitos (ATP alto puede inhibir alostéricamente, AMP y fructosa-2,6-bisfosfato pueden activar según contexto), piruvato quinasa responde a regulación específica de isoforma. Piruvato deshidrogenasa se modula por estado energético y fosforilación; isocitrato y α-KG deshidrogenasas responden a señales de energía/redox. Respiración depende de disponibilidad de ADP, NADH, O₂ y gradiente; desacoplamiento disipa gradiente, no equivale a bloquear todas las reacciones.
+
+Balance simplificado de metabolito intermedio $x$: $dx/dt=J_{entrada}-J_{salida}$; derivación a partir de conservación de cantidad en volumen constante. En estado estacionario, $dx/dt=0$, por lo que flujos iguales; no exige que ambos sean cero, a diferencia de equilibrio termodinámico sin flujo neto. Si $J_{out}=kx$ y entrada constante I, $x^*=I/k$; se puede duplicar $I$ y $k$ y conservar $x^*$ mientras se duplica flujo. Esto explica por qué concentración no identifica flujo.
+
+## Nivel avanzado
+
+### 7. Aplicación computacional
+En [laboratorio](../lab.qmd), ajustar escenarios de flujo y balances, calcular gradiente y rendimiento, contrastar valores esperados. Una matriz de reacciones humanas puede explorarse en Reactome por compartimento; el mapa no es un conjunto de datos personales ni demuestra flujo. Para análisis avanzado, trazadores isotópicos y modelos con ecuaciones/mediciones son herramientas que se estudiarán después.
+
+### 8. Aplicación médica e inmunológica
+Células normales ajustan uso de sustratos a demanda y función; linfocitos activados cambian su programa metabólico en respuesta a señales inmunológicas. La biología de activación, tolerancia y enfermedad se estudiará en B02–B04; no extrapolar que una ruta elevada en expresión génica causa una enfermedad autoinmune ni que la glucólisis elevada es exclusiva de cáncer. Datos transcriptómicos, metabolómicos y ensayos de flujo tienen relaciones diferentes con regulación y fenotipo. En estudios comparativos debe documentarse unidad experimental (paciente, donante o cultivo), tiempo, lote, normalidad y controles.
+
+### 9. Comparación interdisciplinaria
+Sistemas de no equilibrio, motores moleculares y redes de flujos son problemas físicos y matemáticos. Un modelo económico de transferencias puede compartir balances pero no la fuerza protón-motriz ni la segunda ley como mecanismo directo.
+
+### 10. Lecturas
+- OpenStax *Biology 2e*, [7.3 piruvato y ciclo](https://openstax.org/books/biology-2e/pages/7-3-oxidation-of-pyruvate-and-the-citric-acid-cycle), [7.4 fosforilación oxidativa](https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation), [7.7 regulación](https://openstax.org/books/biology-2e/pages/7-7-regulation-of-cellular-respiration).
+- Reactome [TCA R-HSA-71403](https://www.reactome.org/content/detail/R-HSA-71403) y [respiración aerobia R-HSA-1428517](https://www.reactome.org/content/detail/R-HSA-1428517).
+- Lehninger 8.ª, caps. 16, 19, 23 (índice). Video [Khan Academy, introducción a respiración, 14:19](https://www.khanacademy.org/science/biology/v/introduction-to-cellular-respiration).
+
+## Práctica y cierre
+
+### 11. Guiada
+Para una glucosa, 2 piruvatos generan 2 acetilos y 2 CO₂; dos vueltas producen 4 CO₂ y 2 GTP. Total 6 CO₂; antes de cadena, 4 ATP/GTP netos, 10 NADH (2 citosólicos), 2 FAD equivalentes. Revisar que $2+2+6=10$ para NADH.
+
+### 12. Independiente
+1. Calcula balance de dos vueltas de TCA por un acetilo doble, luego por dos glucosas.
+2. Calcula ATP estimado con lanzadera glicerol-3-P para 3 glucosas.
+3. A 298 K, gradiente de 0,3 pH y −0,1 V hacia matriz: calcula energía molar.
+4. Dos sistemas estacionarios con $I=4,k=2$ y $I=8,k=4$ (unidades coherentes): compara x y flujo.
+5. Distingue inhibición de cadena y desacoplamiento sin extrapolar a terapia.
+
+<details>
+<summary>Soluciones paso a paso</summary>
+
+1. Por dos acetilos: multiplicar rendimientos individuales por 2: 4 CO₂, 6 NADH, 2 equivalentes FADH₂, 2 GTP/ATP. Dos glucosas dan cuatro acetilos; TCA produce 8 CO₂, 12 NADH, 4 equivalentes FADH₂ y 4 GTP/ATP; piruvato deshidrogenasa agrega 4 CO₂ y 4 NADH; glucólisis 4 ATP y 4 NADH. Total 12 CO₂, 20 NADH, 4 equivalentes y 8 ATP/GTP por sustrato.
+2. Estimación por glucosa $4+8(2.5)+4(1.5)=30$. Tres glucosas, 90 ATP aproximados. Cuatro equivalentes a nivel Q por glucosa incluyen dos provenientes de citosol y dos del ciclo.
+3. Término químico $-8.314(298)(2.3026)(0.3)=-1711$ J/mol; eléctrico $96485(-0.1)=-9648.5$ J/mol; total ≈−11.36 kJ/mol. El signo favorece entrada bajo convención elegida.
+4. $x_1^*=4/2=2$; $x_2^*=8/4=2$. Flujos de salida 2×2=4 y 4×2=8. Misma concentración, diferente flujo.
+5. Inhibición reduce el transporte electrónico por un bloqueo; desacoplamiento permite disipar gradiente independientemente de ATP sintasa, por lo que puede aumentar demanda respiratoria mientras se reduce rendimiento. El resultado concreto depende de condiciones y control.
+
+</details>
+
+### 13. Laboratorio
+Completa los escenarios de balances, gradientes y flujo. Presenta un informe corto con unidades, supuestos, comprobaciones y limitaciones.
+
+### 14. Evaluación
+Balance de materia/energía, explicación de mecanismo normal, comparación cuantitativa, interpretación de metabolitos; no se publican las preguntas formales.
+
+### 15. Cierre
+*Citric acid cycle, oxidative phosphorylation, proton motive force, steady state, metabolic flux*. Revisa [resúmenes de módulo](../review.qmd) y [bibliografía](../resources.qmd). No se ha iniciado el estudio formal.
+
+## Referencias
+
+Fuentes de fundamentación: [@bio2] [@reactometca] [@reactomeresp] [@khanresp].
+
+[Volver a la unidad](index.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)

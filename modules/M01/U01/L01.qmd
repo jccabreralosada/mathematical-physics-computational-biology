@@ -1,0 +1,127 @@
+---
+id: "M01.U01.L01"
+title: "Átomos, elementos, iones y medida química"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: []
+objectives: [{"id": "M01.U01.L01.O01", "level": "fundamental", "critical": true, "description": "Conservar átomos y carga; calcular cantidad y concentración"}, {"id": "M01.U01.L01.O02", "level": "rigorous", "critical": false, "description": "Interpretar isótopos y señal instrumental"}, {"id": "M01.U01.L01.O03", "level": "advanced", "critical": false, "description": "Distinguir medida directa de inferencia"}]
+sources: ["chem2"]
+assets: []
+labs: ["M01.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+## Objetivos y punto de partida
+
+**M01.U01.L01 · 150 min.** No requiere química previa. Al terminar podrás identificar partículas y composición isotópica, calcular cantidades de sustancia y concentraciones, conservar átomos y carga, y distinguir la magnitud medida de la inferida. Dedica aproximadamente 45 min a lectura, 45 a ejemplos y 60 a resolución y repaso. Los tiempos son orientativos.
+
+## Nivel fundamental
+
+### 1. Motivación: de la materia a una medición molecular
+
+Una célula es materia organizada que intercambia sustancias y energía con su entorno. Para comprender un dato de metabolómica, debemos saber qué entidad se mide: un compuesto neutro, un ion, una mezcla o una concentración. Dalton (principios del siglo XIX) propuso que la composición química se explicaba con unidades discretas; el trabajo posterior sobre electrones, núcleos e isótopos permitió corregir aquel modelo. No confundiremos la descripción química con una imagen literal del átomo [@chem2, caps. 2–3].
+
+### 2. Fundamentos iniciales
+
+::: {.definition-block}
+Un **elemento** se identifica por su número atómico $Z$, el número de protones. Un **átomo** es un sistema de núcleo y electrones; en un átomo neutro el número de electrones es $Z$. Un **ion** tiene carga neta distinta de cero. Un **isótopo** conserva $Z$ pero cambia el número de neutrones.
+:::
+
+| Partícula | Carga en unidades de $e$ | Ubicación |
+|---|---:|---|
+| Protón | +1 | Núcleo |
+| Neutrón | 0 | Núcleo |
+| Electrón | −1 | Distribución electrónica |
+
+El número másico $A=Z+N$ cuenta protones y neutrones. No es la masa isotópica exacta: la energía de enlace nuclear y las masas de constituyentes importan. En química se utiliza la unidad de masa atómica u y, a escala macroscópica, masa molar $M$ (g/mol). La tabla periódica ordena elementos por $Z$; grupos similares muestran patrones de electrones de valencia. El carbono (C), hidrógeno (H), oxígeno (O), nitrógeno (N), fósforo (P) y azufre (S) son especialmente importantes en biomoléculas. Ca, Na, K, Mg y Cl también cumplen funciones cruciales sin ser la base covalente de la mayoría de ellas.
+
+Una molécula tiene átomos unidos químicamente, p. ej. agua $H_2O$; un compuesto puede tener una red iónica sin moléculas discretas, p. ej. sal cristalina. Los subíndices cuentan átomos dentro de una fórmula. No confundir $2H_2O$ (dos entidades agua) con $H_2O_2$ (peróxido de hidrógeno).
+
+## Nivel riguroso
+
+### 3. Formulación y demostraciones
+
+Si un ion tiene $Z$ protones y $n_e$ electrones, su carga es la suma de contribuciones:
+
+$$q=Ze-n_e e=(Z-n_e)e.$$
+
+Así $Na^+$ ($Z=11$) tiene $n_e=10$; $Cl^-$ ($Z=17$) tiene 18. No significa que un núcleo haya perdido protones.
+
+El mol contiene exactamente $N_A=6.02214076\times10^{23}$ entidades especificadas. Si cada mol tiene masa $M$, la proporcionalidad da $m=nM$ y, despejando:
+
+$$n=\frac m M,\qquad N=nN_A,\qquad c=\frac n V.$$
+
+Con $n$ en mol y $V$ en litros, $c$ tiene unidades mol/L (M). Para diluir sin pérdida de soluto, $n_i=n_f$; al sustituir $n=cV$, obtenemos $c_iV_i=c_fV_f$. Se conserva soluto, no concentración; las unidades de ambos volúmenes deben ser compatibles.
+
+La media isotópica de un elemento es una media ponderada. Si $f_i$ es la fracción de átomos del isótopo de masa $m_i$ y $\sum_i f_i=1$, una muestra de $N$ átomos tiene masa total $\sum_i (N f_i)m_i$; al dividir entre $N$, $\bar m=\sum_i f_i m_i$. Las fracciones no son porcentajes: 1% es 0,01.
+
+La reacción $CH_4+2O_2\rightarrow CO_2+2H_2O$ conserva C, H y O porque los vectores de conteo a ambos lados son (1,4,4). Los coeficientes, no los subíndices, se ajustan al balancear. Este principio anticipa las matrices estequiométricas del metabolismo.
+
+### 4. Interpretación física
+
+Los electrones no orbitan como planetas; la mecánica cuántica describe estados mediante distribuciones. Las energías de los estados, la interacción electromagnética y la estructura de valencia explican tendencias químicas. No derivaremos aquí la ecuación de Schrödinger: la aproximación de capas y electrones de valencia sirve para interpretar enlaces, no para predecir espectros con precisión.
+
+### 5. Ejemplo analítico
+
+Preparar 100 mL de una solución ideal de glucosa 10 mmol/L requiere $n=0.010\,mol/L\times0.100\,L=0.0010\,mol$. PubChem CID 5793 da $M\approx180.16$ g/mol; $m=nM=0.18016$ g. El volumen es el volumen final, no necesariamente el volumen de disolvente agregado. Si pesamos 0,18 g con precisión de 0,01 g, reportar seis cifras sería falso.
+
+### 6. Método numérico y controles
+
+Para una mezcla idealizada de 99% carbono-12 ($12$ u) y 1% carbono-13 (aprox. $13.003$ u), la media es $12(0.99)+13.003(0.01)=12.01003$ u. El promedio debe estar dentro del intervalo de las masas; si queda fuera, hay error de normalización. En M01 no exigimos programar: el razonamiento aritmético precede al código.
+
+## Nivel avanzado
+
+### 7. Implementación
+
+En el [laboratorio integrador](../lab.qmd) se incluyen cálculos reproducibles. Una hoja de cálculo puede registrar columnas masa, volumen y concentración, con unidades explícitas; no se usa una columna de números sin unidad. Una medición instrumental crea incertidumbre de masa y volumen, no sólo redondeo.
+
+### 8. Aplicación biológica y médica
+
+En espectrometría de masas se mide la relación masa/carga de iones, $m/z$, no directamente la masa de un metabolito neutro. Protonación, pérdida de protones, aductos e isótopos cambian los picos observados. La intensidad puede depender de ionización y matriz; no es automáticamente concentración. Un dato sintético de dos picos separados aproximadamente 1 u puede motivar una hipótesis isotópica, no identificar por sí solo un compuesto ni una enfermedad. El metabolismo normal se estudia antes de interpretar muestras de pacientes.
+
+### 9. Aplicación interdisciplinaria
+
+Un balance de masa es análogo a un balance de inventario (entradas − salidas = cambio de cantidad). En economía se conservan unidades contables definidas, no átomos; el mecanismo físico es distinto.
+
+### 10. Lecturas
+
+- OpenStax *Chemistry 2e*, [cap. 2, secciones 2.1–2.3](https://openstax.org/books/chemistry-2e/pages/2-summary), [3.3, molaridad](https://openstax.org/books/chemistry-2e/pages/3-3-molarity).
+- PubChem, [D-glucosa, CID 5793](https://pubchem.ncbi.nlm.nih.gov/compound/5793) (fórmula, masa molar y representaciones). No tratar la ficha como medición propia.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+Un átomo $^{31}_{15}P$ tiene 15 protones y $31-15=16$ neutrones. Como átomo neutro tiene 15 electrones. Un ion formal $P^{3-}$ tendría 18 electrones. Esto es conteo de carga, no una afirmación acerca de la forma del fósforo libre en agua.
+
+### 12. Práctica independiente
+1. Calcula protones, neutrones y electrones de $^{24}_{12}Mg^{2+}$.
+2. De una solución 0,2 M, calcula el volumen para preparar 50 mL a 0,025 M.
+3. Una población hipotética de 80% isótopo 10 u y 20% isótopo 11 u: calcula media e interpreta.
+
+<details>
+<summary>Soluciones paso a paso</summary>
+
+1. $Z=12$, $N=A-Z=24-12=12$; carga +2 implica dos electrones menos que protones, $n_e=12-2=10$.
+2. $c_iV_i=c_fV_f$; $V_i=(0.025\times50)/0.2=6.25$ mL. Medir 6,25 mL de stock y completar hasta volumen final 50 mL. Revisión: dilución por factor 8.
+3. Convertir porcentajes a 0,8 y 0,2. $\bar m=0.8(10)+0.2(11)=8+2.2=10.2$ u. Está dentro del intervalo y cerca del isótopo más abundante.
+
+</details>
+
+### 13. Laboratorio
+Usa el ejercicio de soluciones e identificación de unidades del [laboratorio](../lab.qmd) y repite con 25 mL. No se requieren reactivos.
+
+### 14. Evaluación
+Se evalúan conservación de átomos y carga, unidades e interpretación de mediciones; las preguntas formales permanecen privadas.
+
+### 15. Síntesis
+Átomo ≠ ion; masa ≠ cantidad; concentración ≠ intensidad instrumental. Revisa estos conceptos antes de [enlaces y agua](L02.qmd). Glosario: *atomic number*, *isotope*, *molarity*, *mass-to-charge ratio*.
+
+## Referencias
+
+Fuentes de fundamentación: [@chem2].
+
+[Volver a la unidad](index.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
