@@ -1,0 +1,9 @@
+---
+title: "Acerca del programa"
+---
+Programa de formación personal, no acreditación universitaria ni entrenamiento clínico. La inmunología es un eje transversal, con aplicaciones en cáncer, infecciones y enfermedades autoinmunes, complementadas por ejemplos físicos, económicos y sociales.
+
+## Principios
+1. Ningún modelo matemático se estudiará exclusivamente desde su formalismo ni ninguna herramienta computacional se estudiará exclusivamente desde su implementación.
+2. Ningún modelo matemático de una enfermedad se estudiará sin comprender previamente la fisiología normal del sistema biológico que representa, los mecanismos fisiopatológicos implicados y las limitaciones de los datos empleados para modelarlo.
+3. Herramientas gratuitas, preferentemente de código abierto; cualquier gasto adicional requiere autorización expresa.

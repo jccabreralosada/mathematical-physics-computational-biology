@@ -1,0 +1,8 @@
+---
+title: "Guía de estudio"
+---
+El sitio contendrá teoría, demostraciones cuando correspondan, ejemplos, ejercicios con soluciones de práctica paso a paso, laboratorios reproducibles y referencias. Los niveles fundamental, riguroso y avanzado formarán una ruta integrada.
+
+El chat apoyará la evaluación y orientación. Los resultados individuales, evidencias y evaluaciones formales permanecerán privados. Los notebooks serán descargables para Jupyter local y, cuando sean compatibles, ejecutables en Colab gratuito.
+
+La plantilla académica definitiva y el sistema de evaluación se implementarán en fases posteriores.

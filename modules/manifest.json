@@ -1,0 +1,245 @@
+{
+  "curriculum_version": "3.1",
+  "modules": [
+    {
+      "id": "M01",
+      "title": "Química y bioquímica",
+      "hours": 25,
+      "status": "planned"
+    },
+    {
+      "id": "M02",
+      "title": "Biología celular",
+      "hours": 25,
+      "status": "planned"
+    },
+    {
+      "id": "M03",
+      "title": "Biología molecular y genética",
+      "hours": 40,
+      "status": "planned"
+    },
+    {
+      "id": "M04",
+      "title": "Evolución, microbiología y sistemas",
+      "hours": 20,
+      "status": "planned"
+    },
+    {
+      "id": "M05",
+      "title": "Matemáticas, probabilidad y bioestadística",
+      "hours": 45,
+      "status": "planned"
+    },
+    {
+      "id": "M06",
+      "title": "R y Python científico",
+      "hours": 30,
+      "status": "planned"
+    },
+    {
+      "id": "M07",
+      "title": "Fundamentos bioinformáticos",
+      "hours": 35,
+      "status": "planned"
+    },
+    {
+      "id": "M08",
+      "title": "Secuenciación y procesamiento",
+      "hours": 25,
+      "status": "planned"
+    },
+    {
+      "id": "M09",
+      "title": "Genómica y pangenómica",
+      "hours": 40,
+      "status": "planned"
+    },
+    {
+      "id": "M10",
+      "title": "Bulk RNA-seq",
+      "hours": 30,
+      "status": "planned"
+    },
+    {
+      "id": "M11",
+      "title": "scRNA-seq",
+      "hours": 40,
+      "status": "planned"
+    },
+    {
+      "id": "M12",
+      "title": "Proteómica y biología estructural",
+      "hours": 25,
+      "status": "planned"
+    },
+    {
+      "id": "M13",
+      "title": "Metabolómica",
+      "hours": 35,
+      "status": "planned"
+    },
+    {
+      "id": "M14",
+      "title": "Metagenómica y microbioma",
+      "hours": 40,
+      "status": "planned"
+    },
+    {
+      "id": "M15",
+      "title": "Epigenómica y transcriptómica espacial",
+      "hours": 20,
+      "status": "planned"
+    },
+    {
+      "id": "M16",
+      "title": "Enriquecimiento funcional",
+      "hours": 25,
+      "status": "planned"
+    },
+    {
+      "id": "M17",
+      "title": "Redes biológicas",
+      "hours": 30,
+      "status": "planned"
+    },
+    {
+      "id": "M18",
+      "title": "Machine learning biológico",
+      "hours": 35,
+      "status": "planned"
+    },
+    {
+      "id": "M19",
+      "title": "Integración multiómica",
+      "hours": 35,
+      "status": "planned"
+    },
+    {
+      "id": "M20",
+      "title": "Ingeniería e investigación",
+      "hours": 80,
+      "status": "planned"
+    },
+    {
+      "id": "A01",
+      "title": "Análisis, álgebra lineal y matemática aplicada",
+      "hours": 145,
+      "status": "planned"
+    },
+    {
+      "id": "A02",
+      "title": "Probabilidad rigurosa e inferencia estadística",
+      "hours": 110,
+      "status": "planned"
+    },
+    {
+      "id": "A03",
+      "title": "Procesos estocásticos discretos y continuos",
+      "hours": 120,
+      "status": "planned"
+    },
+    {
+      "id": "A04",
+      "title": "Cálculo estocástico, difusión e inferencia",
+      "hours": 155,
+      "status": "planned"
+    },
+    {
+      "id": "A05",
+      "title": "Simulación numérica y Monte Carlo",
+      "hours": 110,
+      "status": "planned"
+    },
+    {
+      "id": "A06",
+      "title": "Mecánica estadística, Ising y fenómenos críticos",
+      "hours": 170,
+      "status": "planned"
+    },
+    {
+      "id": "A07",
+      "title": "Biofísica, no equilibrio, sistemas dinámicos y bioingeniería",
+      "hours": 135,
+      "status": "planned"
+    },
+    {
+      "id": "A08",
+      "title": "Teoría matemática y espectral de grafos",
+      "hours": 115,
+      "status": "planned"
+    },
+    {
+      "id": "A09",
+      "title": "Física estadística de redes y dinámica colectiva",
+      "hours": 130,
+      "status": "planned"
+    },
+    {
+      "id": "A10",
+      "title": "Inferencia estadística de redes, modelos gráficos y aprendizaje sobre grafos",
+      "hours": 115,
+      "status": "planned"
+    },
+    {
+      "id": "A11",
+      "title": "Modelos estadísticos y bayesianos jerárquicos",
+      "hours": 110,
+      "status": "planned"
+    },
+    {
+      "id": "A12",
+      "title": "Bioestadística clínica, diseño, supervivencia y causalidad",
+      "hours": 100,
+      "status": "planned"
+    },
+    {
+      "id": "A13",
+      "title": "Métodos multivariados, datos funcionales y composicionales",
+      "hours": 95,
+      "status": "planned"
+    },
+    {
+      "id": "A14",
+      "title": "Series temporales, procesos espacio-temporales y estimación de señales",
+      "hours": 95,
+      "status": "planned"
+    },
+    {
+      "id": "A15",
+      "title": "Seminario y proyecto de investigación matemática/computacional",
+      "hours": 90,
+      "status": "planned"
+    },
+    {
+      "id": "B01",
+      "title": "Anatomía, histología y fisiología humana",
+      "hours": 90,
+      "status": "planned"
+    },
+    {
+      "id": "B02",
+      "title": "Inmunología fundamental, celular y molecular",
+      "hours": 110,
+      "status": "planned"
+    },
+    {
+      "id": "B03",
+      "title": "Fisiopatología, patología molecular y medicina de sistemas",
+      "hours": 100,
+      "status": "planned"
+    },
+    {
+      "id": "B04",
+      "title": "Inmunología computacional, biofísica inmunitaria e inmunogenómica",
+      "hours": 120,
+      "status": "planned"
+    },
+    {
+      "id": "B05",
+      "title": "Laboratorios y proyectos integradores de enfermedad",
+      "hours": 80,
+      "status": "planned"
+    }
+  ]
+}

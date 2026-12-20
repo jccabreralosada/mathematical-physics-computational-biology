@@ -1,0 +1,14 @@
+_site/
+.quarto/
+.jupyter_cache/
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+.env
+.env.*
+*.pem
+*.key
+*.zip
+*.pdf
+.Rhistory
+.RData

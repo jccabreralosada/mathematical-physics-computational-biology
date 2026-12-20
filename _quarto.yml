@@ -1,0 +1,37 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - about.qmd
+    - curriculum.qmd
+    - study-guide.qmd
+    - bibliography.qmd
+    - glossary.qmd
+website:
+  title: "Física matemática y biología computacional"
+  site-url: https://jccabreralosada.github.io/mathematical-physics-computational-biology/
+  navbar:
+    left:
+      - href: curriculum.qmd
+        text: Programa
+      - href: study-guide.qmd
+        text: Guía de estudio
+      - href: bibliography.qmd
+        text: Bibliografía
+      - href: glossary.qmd
+        text: Glosario
+      - href: about.qmd
+        text: Acerca de
+  search: true
+  page-footer:
+    left: "Programa V3.1 · Piloto técnico en desarrollo"
+format:
+  html:
+    theme: cosmo
+    css: assets/styles/site.css
+    toc: true
+    html-math-method: mathjax
+lang: es
+execute:
+  enabled: false
