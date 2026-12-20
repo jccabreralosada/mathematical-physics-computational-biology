@@ -1,0 +1,21 @@
+---
+title: "M01 · Laboratorio integrador"
+---
+[Descargar notebook Jupyter](../../labs/M01/M01.ipynb) · [Código Python](../../labs/M01/model.py) · [Instrucciones](../../labs/M01/README.md).
+
+El notebook no necesita paquetes de terceros para sus cálculos. Descarga y abre en Jupyter local o súbelo manualmente a Colab gratuito; no requiere cuenta de pago ni datos de pacientes. Ejecuta en orden. Las salidas son sintéticas.
+
+## Actividades
+1. Calcula una dilución y verifica conservación del soluto.
+2. Compara fracción de especies alrededor del pKa y equilibrio de ácido débil.
+3. Invierte y complementa una secuencia de ADN.
+4. Ajusta una curva de velocidad; explica el error residual y los supuestos.
+5. Verifica balance de carbono, ATP y NADH; compara lanzaderas.
+6. Calcula energía electroquímica y compara dos estados estacionarios.
+
+Resultados de control: 6,25 mL de stock, fracción 0,5 en pH=pKa, ajuste sintético Km=2 y Vmax=12, 30–32 ATP estimados por glucosa. Cambia los parámetros y explica cada resultado. Entrega posterior: notebook ejecutado, unidades, comprobaciones y limitaciones. No constituye evaluación formal.
+
+[Módulo](index.qmd)
+
+## Proyecto M01.P01: estructuras y rutas
+Construye una lámina propia con las estructuras de glucosa, un aminoácido y un fosfolípido (identifica grupos, enlaces y polaridad), y un mapa desde glucosa hasta CO₂ con compartimentos, balance de átomos y equivalentes reductores. Contrasta la identidad con PubChem y las rutas con Reactome; distingue datos de su interpretación. Entrega lámina y referencias, junto con el notebook y discusión de supuestos. La evaluación y defensa se harán en chat.

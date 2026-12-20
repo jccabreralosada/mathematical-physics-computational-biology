@@ -1,0 +1,117 @@
+---
+id: "M01.U03.L02"
+title: "Enzimas: catálisis, cinética y regulación"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 180
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M01.U03.L01"]
+objectives: [{"id": "M01.U03.L02.O01", "level": "fundamental", "critical": true, "description": "Derivar Michaelis–Menten y verificar unidades"}, {"id": "M01.U03.L02.O02", "level": "rigorous", "critical": false, "description": "Distinguir catálisis, equilibrio y regulación"}, {"id": "M01.U03.L02.O03", "level": "advanced", "critical": false, "description": "Ajustar datos sintéticos e identificar límites"}]
+sources: ["bio2", "babrahamkinetics", "khanenz"]
+assets: ["assets/m01/kinetics.png"]
+labs: ["M01.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+## Objetivos
+
+**M01.U03.L02 · 180 min.** Distinguir cinética de equilibrio, explicar catálisis y regulación enzimática, derivar Michaelis–Menten y analizar sus límites; comparar datos sintéticos con predicciones.
+
+## Nivel fundamental
+
+### 1. Motivación
+Una transformación termodinámicamente favorable puede ser prácticamente lenta. Las enzimas hacen posible el flujo selectivo de reacciones celulares, no crean energía ni cambian el equilibrio de una reacción aislada. Michaelis y Menten describieron saturación en 1913; Briggs y Haldane extendieron el análisis con una aproximación estacionaria. Es un modelo, no una ley universal de todas las enzimas.
+
+### 2. Fundamentos
+La energía de activación o barrera cinética separa reactivo y estado de transición. Un catalizador ofrece una vía alternativa, reduce barreras cinéticas y acelera llegada al equilibrio. Enzimas son catalizadores biológicos (proteínas y también ciertos ARN). El sustrato se une al sitio activo; orientación, catálisis ácido-base, metal, formación de intermedios y estabilización del estado de transición pueden contribuir. La especificidad no implica ausencia de otros sustratos. Cofactor puede ser ión/metalo o molécula orgánica (coenzima); un grupo prostético permanece asociado estrechamente. Ajuste inducido y selección conformacional son descripciones de dinámica molecular.
+
+Una velocidad de reacción $v$ es cambio de concentración por tiempo (mol L⁻¹ s⁻¹). Una concentración no es una velocidad. Medir velocidad inicial requiere múltiples tiempos en intervalo aproximadamente lineal, sustrato casi constante y producto insignificante. La temperatura y pH alteran estados y velocidades; no se asume que una enzima conserve actividad a cualquier temperatura.
+
+## Nivel riguroso
+
+### 3. Derivación completa del modelo elemental
+
+Supongamos esquema de un único sustrato:
+
+$$E+S \underset{k_{-1}}{\overset{k_1}{\rightleftharpoons}} ES\overset{k_{cat}}{\longrightarrow} E+P.$$
+
+$k_1$ tiene unidades concentración⁻¹ tiempo⁻¹; $k_{-1}$ y $k_{cat}$, tiempo⁻¹. Ley de acción de masas: tasa asociación $k_1[E][S]$, pérdidas $(k_{-1}+k_{cat})[ES]$. Conservación de enzima $[E]_T=[E]+[ES]$; la velocidad de producto es $v=k_{cat}[ES]$. Tras transitorio inicial, aproximar $d[ES]/dt\approx0$:
+
+$$0=k_1([E]_T-[ES])[S]-(k_{-1}+k_{cat})[ES].$$
+
+Expandir:
+$$k_1[E]_T[S]=[ES](k_1[S]+k_{-1}+k_{cat}).$$
+
+Dividir entre $k_1$ y reordenar:
+$$[ES]=\frac{[E]_T[S]}{[S]+(k_{-1}+k_{cat})/k_1}.$$
+
+Definir $K_M=(k_{-1}+k_{cat})/k_1$ (concentración), $V_{max}=k_{cat}[E]_T$ (concentración/tiempo) y sustituir:
+
+$$v=\frac{V_{max}[S]}{K_M+[S]}.$$
+
+Hipótesis: enzima total conservada, concentración de sustrato libre aproximadamente constante durante medición inicial, producto no impulsa reacción inversa relevante, estado cuasiestacionario de complejo, mezcla homogénea sin transporte limitante. $K_M$ no es en general constante de disociación $K_D=k_{-1}/k_1$; sólo se aproxima si $k_{cat}\ll k_{-1}$ bajo este esquema.
+
+### 4. Interpretación física/biológica
+Si $[S]=K_M$, $v=V_{max}/2$. Para $[S]\ll K_M$, reemplazar denominador por $K_M$ da $v\approx(V_{max}/K_M)[S]$; si $[S]\gg K_M$, dividir numerador/denominador por $[S]$ da $V_{max}/(1+K_M/[S])\to V_{max}$. La tasa se satura porque hay un número finito de sitios activos. El cociente $k_{cat}/K_M$ caracteriza eficiencia en régimen diluido. Una enzima alostérica puede comportarse cooperativamente y requerir otro modelo.
+
+![Velocidad Michaelis–Menten y mitad de saturación.](../../../assets/m01/kinetics.png){fig-alt="Curva calculada con Vmax de 12 micromolar por minuto y Km de 2 milimolar; alcanza 6 a 2 milimolar."}
+
+### 5. Inhibición y ejemplo analítico
+En inhibición competitiva reversible ideal, inhibidor y sustrato compiten por enzima libre; $K_{M,ap}=K_M(1+[I]/K_I)$, y $V_{max}$ no cambia. Esto supone unión mutuamente excluyente y modelo específico. En no competitiva pura, $V_{max}$ disminuye y $K_M$ permanece; en inhibición mixta ambos pueden cambiar; acompetitiva disminuye ambos en ese submodelo. No diagnosticar mecanismo sólo por una curva.
+
+Ejemplo: $K_M=2$ mM, $V_{max}=12$ μM/min. A 0,5 mM, $v=12(0.5)/2.5=2.4$ μM/min; a 2, 6; a 10, 10. Si el inhibidor competitivo eleva $K_M$ a 4, a 2 mM la tasa cae a $12(2)/(4+2)=4$. A sustrato muy alto, ambas curvas tienden al mismo máximo ideal.
+
+### 6. Ajuste e incertidumbre
+Medir v en varias concentraciones incluyendo bajo, medio y alto sustrato. Con datos idealizados, una cuadrícula de $(V_{max},K_M)$ puede minimizar suma de residuos al cuadrado. La suma $\sum_i (v_i-v(S_i))^2$ depende de unidades; el mejor ajuste no garantiza mecanismo. Datos que no alcanzan saturación producen parámetros correlacionados y poco identificables. Una transformación recíproca amplifica ruido cerca de cero; preferir ajuste no lineal cuando se estudie inferencia. La figura de esta lección fue calculada, no ajustada a datos reales.
+
+## Nivel avanzado
+
+### 7. Implementación
+El [notebook](../lab.qmd) evalúa la función, comprueba límites y realiza búsqueda de cuadrícula sobre datos sintéticos conocidos. No necesitas saber Python para repetir los cálculos en papel. Se discute por qué el ajuste de una curva no equivale a medir abundancia de enzimas.
+
+### 8. Aplicación biomédica
+En el estado normal, las enzimas responden a concentraciones, cofactores, pH, modificaciones y compartimentos. Una diferencia de ARN de un gen en un experimento omics no determina directamente la cantidad de enzima activa ni $V_{max}$; abundancia proteica tampoco determina sola actividad. Se requiere medición funcional y controles de muestra y tiempo. En investigación de enfermedad, comparar contra normalidad y mecanismos, sin emitir recomendaciones terapéuticas.
+
+### 9. Aplicación interdisciplinaria
+Saturaciones se observan en modelos de tráfico, economía y transporte; una función hiperbólica similar no significa que exista un complejo enzima-sustrato. Contrastar unidades, conservación y mecanismos.
+
+### 10. Lecturas
+OpenStax *Biology 2e*, [6.5 enzimas](https://openstax.org/books/biology-2e/pages/6-5-enzymes); Babraham Institute, *Introduction to modelling in biology*, [cinética de Briggs–Haldane, p. 28 del PDF](https://www.bioinformatics.babraham.ac.uk/training/Mathematical_Modelling/Introduction_to_Chemical_Kinetics.pdf#page=28); Lehninger 8.ª, cap. 6 (índice). Video complementario: [Khan Academy, Enzymes, 8:13](https://www.khanacademy.org/science/high-school-biology/hs-energy-and-transport/v/enzymes) — revisar sitio si cambia.
+
+## Práctica y cierre
+
+### 11. Guiada
+Si $[E]_T=0.1$ μM y $k_{cat}=20$ s⁻¹, $V_{max}=2$ μM/s. Con $K_M=1$ mM y $[S]=3$ mM, $v=2\times3/(1+3)=1.5$ μM/s. Razón de concentraciones sin unidades. No mezclar μM con mM dentro del denominador.
+
+### 12. Independiente
+1. Para $V_{max}=8$ μM/s y $K_M=4$ mM, calcula v a 1, 4 y 16 mM.
+2. Si una enzima pasa a la mitad de concentración, manteniendo constantes cinéticos, ¿qué cambia?
+3. Si $k_{-1}=2$ s⁻¹, $k_{cat}=8$ s⁻¹, $k_1=5$ mM⁻¹ s⁻¹, compara $K_M$ y $K_D$.
+4. ¿Por qué una enzima no cambia el equilibrio termodinámico?
+
+<details>
+<summary>Soluciones</summary>
+
+1. A 1 mM: 8×1/(4+1)=1,6. A 4: 8×4/8=4. A 16: 8×16/20=6,4. Unidades μM/s.
+2. $V_{max}=k_{cat}[E]_T$ pasa a la mitad. $K_M$ depende de constantes del mecanismo, no directamente de concentración enzimática.
+3. $K_M=(2+8)/5=2$ mM; $K_D=2/5=0,4$ mM. No son iguales porque la conversión a producto no es despreciable.
+4. Cambia trayectorias y barreras, no energías libres de estados inicial y final en las mismas condiciones. Acelera las reacciones en ambas direcciones compatibles con equilibrio; no cambia $K$.
+
+</details>
+
+### 13. Laboratorio
+Ejecuta el modelo enzimático y la búsqueda de parámetros; reporta limitaciones.
+
+### 14. Evaluación
+Derivación, unidades, límites, interpretación, reproducibilidad.
+
+### 15. Cierre
+*Active site, catalyst, substrate, steady state, saturation*. Siguiente: [bioenergética y glucólisis](../U04/L01.qmd).
+
+## Referencias
+
+Fuentes de fundamentación: [@bio2] [@babrahamkinetics] [@khanenz].
+
+[Volver a la unidad](index.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)

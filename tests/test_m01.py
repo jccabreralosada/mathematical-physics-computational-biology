@@ -1,0 +1,24 @@
+import importlib.util
+import math
+import unittest
+from pathlib import Path
+p=Path(__file__).resolve().parents[1]/'labs/M01/model.py'
+spec=importlib.util.spec_from_file_location('model',p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+class M01Tests(unittest.TestCase):
+    def test_dilution(self): self.assertAlmostEqual(m.dilution(.2,.025,50),6.25)
+    def test_fraction(self): self.assertEqual(m.fraction(6,6),.5);self.assertAlmostEqual(m.fraction(7,6),10/11)
+    def test_buffer(self): self.assertAlmostEqual(m.buffer(5,3,7),5.367976785)
+    def test_weak_acid(self):
+        x=m.weak_acid(1e-5,.1);self.assertAlmostEqual(x*x/(.1-x),1e-5,places=12)
+    def test_complement(self): self.assertEqual(m.complement('AGTCC'),'GGACT')
+    def test_velocity(self): self.assertAlmostEqual(m.velocity(2,2,12),6);self.assertEqual(m.velocity(0,2,12),0)
+    def test_fit(self):
+        ss=[.2,.5,1,2,4,10]; ys=[m.velocity(s,2,12) for s in ss];err,k,v=m.fit_grid(ss,ys);self.assertAlmostEqual(err,0);self.assertEqual((k,v),(2,12))
+    def test_metabolism(self):
+        b=m.metabolic_balance(3);self.assertEqual(b['pyruvate']*3,b['glucose']*6);self.assertEqual(b['atp_gross']-b['atp_invest'],b['atp_glycolysis']);self.assertEqual(b['co2'],18)
+    def test_shuttles(self): self.assertEqual(m.atp_estimate(1,'malate_aspartate'),32);self.assertEqual(m.atp_estimate(1,'glycerol_phosphate'),30)
+    def test_proton(self): self.assertAlmostEqual(m.proton_energy(310,.5,-.15),-17.44,places=2)
+    def test_flow(self): self.assertEqual(m.steady_state(4,2),(2,4));self.assertEqual(m.steady_state(8,4),(2,8))
+    def test_invalid(self):
+        with self.assertRaises(ValueError):m.buffer(5,0,2)
+        with self.assertRaises(ValueError):m.velocity(-1,2,12)

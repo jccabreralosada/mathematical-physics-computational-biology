@@ -1,0 +1,114 @@
+---
+id: "M01.U01.L02"
+title: "Enlaces, geometría, polaridad y agua"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M01.U01.L01"]
+objectives: [{"id": "M01.U01.L02.O01", "level": "fundamental", "critical": true, "description": "Explicar Lewis, geometría y polaridad"}, {"id": "M01.U01.L02.O02", "level": "rigorous", "critical": false, "description": "Relacionar interacciones con agua y estructura"}, {"id": "M01.U01.L02.O03", "level": "advanced", "critical": false, "description": "Explicar límites del modelo de enlace"}]
+sources: ["chem2", "bio2"]
+assets: ["assets/m01/polarity.png"]
+labs: ["M01.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+## Objetivos
+
+**M01.U01.L02 · 150 min.** Prerrequisito: L01. Distinguir interacciones covalentes, iónicas y no covalentes; construir estructuras de Lewis simples; explicar polaridad por geometría; conectar hidratación y efecto hidrofóbico con estructura y función.
+
+## Nivel fundamental
+
+### 1. Motivación
+Las moléculas celulares no interactúan al azar sin restricciones. Carga, geometría, energía y el agua determinan qué configuraciones son relativamente favorables. Conocerlas evita interpretar una asociación entre dos señales ómicas como si fuese un enlace molecular.
+
+### 2. Conceptos
+Un enlace covalente comparte densidad electrónica entre núcleos. En un modelo iónico idealizado, cargas opuestas se atraen; los sólidos iónicos son redes, y sus iones en agua están hidratados. La electronegatividad es la tendencia relativa de un átomo enlazado a atraer densidad electrónica. Si el enlace tiene distribución desigual, se representa con cargas parciales $\delta^+$ y $\delta^-$, no cargas enteras. Un enlace simple tiene dos electrones en la descripción de Lewis; uno doble, cuatro. Los pares libres no forman directamente enlaces covalentes. Lewis es una representación de contabilidad, no un mapa exacto de densidad. La regla del octeto funciona para muchos compuestos de segunda fila, con excepciones.
+
+| Interacción | Qué la origina | Ejemplo normal |
+|---|---|---|
+| Covalente | Densidad electrónica y atracción núcleos-electrones | Enlace C–C |
+| Iónica/electrostática | Cargas opuestas | Grupos cargados en proteínas |
+| Puente de hidrógeno | Donante X–H y aceptor con densidad electrónica | Agua, bases de ácidos nucleicos |
+| Dispersión | Fluctuaciones correlacionadas de carga | Contactos entre grupos apolares |
+| Efecto hidrofóbico | Cambio de energía libre conjunta soluto-agua | Autoorganización de membranas |
+
+El efecto hidrofóbico no es un enlace químico individual. Al agrupar superficies apolares puede reducirse la exposición al agua y cambiar favorablemente la energía libre, dependiendo del tamaño, temperatura y contexto.
+
+## Nivel riguroso
+
+### 3. Formulación física
+Para dos cargas puntuales en un medio homogéneo de permitividad $\varepsilon$:
+
+$$U(r)=\frac{q_1q_2}{4\pi\varepsilon r},\quad F_r=-\frac{dU}{dr}=\frac{q_1q_2}{4\pi\varepsilon r^2}.$$
+
+La segunda expresión se obtiene derivando $r^{-1}$, cuya derivada es $-r^{-2}$; los dos signos negativos se cancelan. El signo positivo indica fuerza radial repulsiva, el negativo atractiva. Es un modelo electrostático clásico; no explica por sí solo el enlace covalente, incluye medio continuo y omite apantallamiento iónico, orientación y fluctuaciones.
+
+Modelo vectorial de dipolo: para dos cargas $+q$ y $-q$ a distancia $d$, $\mathbf p=q(\mathbf r_+-\mathbf r_-)$ tiene magnitud $qd$. En una molécula angular con dos contribuciones iguales $p$ y ángulo $\theta$ entre ellas, las componentes perpendiculares al bisector se cancelan; las paralelas suman
+
+$$p_{net}=2p\cos(\theta/2).$$
+
+Si $\theta=180^\circ$, el coseno es cero; si $\theta=104.5^\circ$, $p_{net}\approx1.22p$. La dirección del dipolo físico va de negativo a positivo; las flechas químicas convencionales suelen señalar hacia el extremo electronegativo. Nuestro esquema muestra la magnitud y cancelación, no dirección química.
+
+![Geometría de agua angular y dióxido de carbono lineal, con cancelación de contribuciones en CO2.](../../../assets/m01/polarity.png){fig-alt="Agua angular: las contribuciones de enlaces no se cancelan; CO2 lineal y simétrico: se cancelan."}
+
+### 4. Interpretación física y biológica
+La molécula de agua tiene dos enlaces O–H y dos pares libres en O, con geometría angular y distribución polar. En CO2 los enlaces C=O son polares pero la molécula lineal simétrica tiene dipolo neto cero. Polaridad de enlace ≠ polaridad molecular. En el modelo de repulsión de pares electrónicos de valencia (VSEPR), las regiones de densidad se sitúan separadas; cuatro regiones producen geometría electrónica aproximadamente tetraédrica. En agua sólo dos son enlaces; la geometría molecular es angular. La red dinámica de puentes de hidrógeno favorece cohesión y alta capacidad calorífica; solutos cargados se hidratan. La estructura de un canal de membrana puede hacer favorable el paso de una especie concreta y desfavorable para otra.
+
+### 5. Ejemplos y aproximaciones
+En agua, 2(1 electrón de H)+6 de O = 8 electrones de valencia. Dos enlaces consumen 4 electrones, restan 4 en dos pares libres de O. En CO2, $4+2(6)=16$ electrones de valencia: dos dobles enlaces usan 8 electrones y los 8 restantes ocupan dos pares libres en cada O. En CH4, cuatro enlaces simples alrededor de carbono usan los ocho electrones y la geometría tetraédrica cancela dipolos equivalentes.
+
+Para una atracción iónica ideal de energía $U=-K/r$ con $K>0$, al duplicar $r$ se obtiene $U(2r)=-K/(2r)=U(r)/2$; la magnitud de fuerza cae a un cuarto por depender de $r^{-2}$.
+
+### 6. Método numérico
+El modelo vectorial se puede comprobar con $\theta=0,90,180$ grados: $2p,\sqrt2p,0$. Los modelos reales de fuerza molecular requieren parámetros experimentales o cálculo cuántico; no se deducen únicamente de electronegatividades. No simular trayectorias en esta lección.
+
+## Nivel avanzado
+
+### 7. Aplicación computacional
+En un esquema de estructuras con nodos átomo y aristas enlace, la topología ayuda a identificar vecinos, pero no reemplaza coordenadas tridimensionales ni carga. Una misma fórmula puede corresponder a distintos grafos. Esto anticipa grafos químicos (A08), estructura molecular (M12) y campos de fuerza (A07).
+
+### 8. Aplicación biomédica
+En proteínas normales, la distribución de cargas y grupos apolares contribuye a plegamiento y reconocimiento molecular. Un cambio de entorno salino o pH puede modificar interacciones. La afinidad de un anticuerpo por un antígeno depende de múltiples interacciones, desolvatación, geometría y entropía; no es correcto contar puentes de hidrógeno como si aportaran una energía fija y aditiva. No se infiere autoinmunidad sin fisiología e inmunología posteriores.
+
+### 9. Comparación interdisciplinaria
+En física, el modelo de cargas puntuales es el de Coulomb. Los análogos en redes sociales con una fuerza de atracción no son potenciales electrostáticos medidos y no deben interpretarse como tales.
+
+### 10. Lecturas
+OpenStax *Chemistry 2e*, [7.1–7.3 y resumen cap. 7](https://openstax.org/books/chemistry-2e/pages/7-summary), [7.6 geometría y polaridad](https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity). Lehninger 8.ª ed., cap. 2, agua (índice editorial verificado).
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+Para $NH_3$: N tiene cinco electrones de valencia y tres H aportan tres. Se forman tres enlaces (seis electrones) y queda un par libre. Cuatro regiones producen disposición tetraédrica de pares; tres núcleos H forman una pirámide trigonal. No se cancelan simétricamente las contribuciones, por lo que es polar.
+
+### 12. Práctica independiente
+1. Dibuja Lewis de $H_2O$, identifica pares libres y diferencia las geometrías electrónica y molecular.
+2. Evalúa $p_{net}/p$ para 60° y 180°.
+3. Justifica por qué un lípido apolar no puede describirse como una partícula con carga negativa que repele agua.
+
+<details>
+<summary>Soluciones paso a paso</summary>
+
+1. Contar ocho electrones de valencia. Colocar O central y enlazar dos H con pares compartidos (4 e). Colocar los 4 e restantes como dos pares libres. Cuatro regiones, geometría electrónica tetraédrica; dos enlaces visibles, geometría molecular angular.
+2. $2\cos(60/2)=2\cos30=\sqrt3\approx1.732$; para 180°, $2\cos90=0$. Verificar simetría.
+3. Una superficie apolar carece de carga neta necesaria para esa supuesta repulsión. El efecto depende de las configuraciones del agua y soluto, la solvatación y el balance de energía libre. Puede coexistir con interacciones de dispersión.
+
+</details>
+
+### 13. Laboratorio
+Inspecciona el esquema de polaridad y reproduce sus cálculos vectoriales con calculadora. No modela una nube electrónica o un experimento.
+
+### 14. Evaluación
+Justificar estructura, carga y geometría; explicar límite del modelo. Sin banco formal público.
+
+### 15. Síntesis
+Los enlaces y geometría explican las propiedades de agua y son base de [pH y equilibrio](../U02/L01.qmd). Vocabulario: *covalent bond*, *hydrogen bond*, *dipole moment*, *hydrophobic effect*.
+
+## Referencias
+
+Fuentes de fundamentación: [@chem2] [@bio2].
+
+[Volver a la unidad](index.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)

@@ -1,0 +1,113 @@
+---
+id: "M01.U03.L01"
+title: "Aminoácidos, proteínas, nucleótidos y estructura"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 180
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M01.U02.L02"]
+objectives: [{"id": "M01.U03.L01.O01", "level": "fundamental", "critical": true, "description": "Explicar enlace peptídico, niveles y estructura"}, {"id": "M01.U03.L01.O02", "level": "rigorous", "critical": false, "description": "Distinguir nucleótidos, ADN y ARN"}, {"id": "M01.U03.L01.O03", "level": "advanced", "critical": false, "description": "Relacionar secuencia con evidencia estructural"}]
+sources: ["bio2"]
+assets: ["assets/m01/building_blocks.png"]
+labs: ["M01.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+## Objetivos
+
+**M01.U03.L01 · 180 min.** Interpretar estructura de aminoácidos, enlace peptídico, niveles proteicos y nucleótidos; distinguir secuencia, estructura, función y evidencia experimental; conocer enlaces de ADN y ARN.
+
+## Nivel fundamental
+
+### 1. Motivación
+La información química se materializa en secuencias y estructuras. Una secuencia de aminoácidos no determina automáticamente una actividad medida en un tejido; el medio, modificaciones y complejos importan. En datos proteómicos, un péptido medido no siempre identifica inequívocamente una proteína.
+
+### 2. Componentes
+Un α-aminoácido posee carbono α unido a amino, carboxilo, H y cadena lateral R (glicina tiene dos H). A pH cercano a neutro, aminoácidos libres suelen presentar $NH_3^+$ y $COO^-$ simultáneamente; las cadenas laterales pueden aportar otras cargas. Clasificaciones orientativas: Gly/Ala/Val/Leu/Ile/Met/Pro/Phe/Trp mayormente apolares; Ser/Thr/Asn/Gln/Cys/Tyr polares sin carga neta típica; Asp/Glu ácidos; Lys/Arg básicos, His titula cerca de pH fisiológico. La clasificación depende del entorno y no reemplaza pKa.
+
+El enlace peptídico une carbono carbonílico de un residuo a N del siguiente. La resonancia le confiere carácter parcial de doble enlace y restringe rotación. Un polipéptido se lee N→C. En la reacción formal condensan amino y carboxilo; en ribosomas, aminoácidos activados en ARNt permiten síntesis impulsada por reacciones acopladas (M03).
+
+| Nivel de organización | Significado |
+|---|---|
+| Primaria | Secuencia y conectividad covalente de residuos |
+| Secundaria | Motivos locales: hélice α, lámina β, giros; puentes de H del esqueleto |
+| Terciaria | Forma tridimensional de una cadena o dominio |
+| Cuaternaria | Asociación de varias cadenas o subunidades (si existe) |
+
+La desnaturalización cambia conformación y función; no implica necesariamente hidrólisis de enlaces peptídicos. No todas las proteínas tienen una estructura rígida, pueden tener regiones desordenadas y estados alternantes. Puentes disulfuro entre cisteínas contribuyen a estabilidad según ambiente redox.
+
+Nucleósido = base + pentosa; nucleótido = nucleósido + uno o más fosfatos. Purinas A y G; pirimidinas C, T y U. ADN usa desoxirribosa (2'–H) y típicamente T; ARN usa ribosa (2'–OH) y U. La cadena posee un esqueleto con enlaces fosfodiéster 3'–5', con direccionalidad 5'→3'. En doble hélice de ADN las hebras son antiparalelas; A–T y G–C forman pares complementarios típicos, con apilamiento de bases que también contribuye a estabilidad. ARN puede formar estructuras secundarias intramoleculares.
+
+![Esquema original de un residuo aminoácido y un nucleótido.](../../../assets/m01/building_blocks.png){fig-alt="Comparación conceptual de carbono alfa unido a amino, carboxilo, H y R, y nucleótido formado por base, pentosa y fosfato."}
+
+## Nivel riguroso
+
+### 3. Carga y conteo
+Para aminoácido sin grupos laterales ionizables y con dos disociaciones del sistema diprótico, a baja pH predomina forma cargada +1, intermedia 0, alta −1. En punto isoeléctrico (idealizado) carga neta media cero: concentraciones de formas + y − iguales. Sean $K_1=[H^+][Z]/[C^+]$ y $K_2=[H^+][A^-]/[Z]$. Multiplicar: $K_1K_2=[H^+]^2[A^-]/[C^+]$. Si $[A^-]=[C^+]$, $[H^+]^2=K_1K_2$. Tomar raíz y logaritmo:
+
+$$pI=(pK_1+pK_2)/2.$$
+
+Esta derivación no se aplica sin cambios a cadenas laterales ionizables ni a proteínas con múltiples grupos. Carga neta cero no significa ausencia de cargas locales.
+
+Como en polímeros lineales, $n$ residuos contienen $n-1$ enlaces peptídicos y, al construir la fórmula ideal desde aminoácidos libres, se restan $n-1$ moléculas de agua (proteína sin modificaciones, enlaces extra o ciclación).
+
+### 4. Interpretación y evidencia
+Un sitio de unión puede situar residuos lejanos en secuencia próximos espacialmente. Los puentes de H hacen patrones, fuerzas de dispersión ajustan empaquetamiento, desolvatación contribuye a estabilidad; cambios conformacionales pueden ser funcionales. Estructura inferida por difracción de rayos X depende de cristal, resolución y refinamiento; RMN y crio-EM aportan distintas evidencias. Predicción computacional no es medición experimental. Para ADN, el apareamiento permite copiar información, pero replicación requiere enzimas y dNTP (M03).
+
+### 5. Ejemplo analítico
+Péptido Gly-Ala: glicina $C_2H_5NO_2$, alanina $C_3H_7NO_2$; sumar $C_5H_{12}N_2O_4$ y restar $H_2O$: $C_5H_{10}N_2O_3$. Ala-Gly tiene la misma composición, distinta secuencia. Para un aminoácido modelo con pKa 2,3 y 9,7, pI=(12)/2=6,0 bajo idealización. En ADN, la complementaria antiparalela de 5'–ACGTTA–3' es 3'–TGCAAT–5'; si se escribe 5'→3': 5'–TAACGT–3'.
+
+### 6. Método numérico
+Una secuencia se representa como cadena de símbolos; longitud y conteo son deterministas. Dos secuencias con misma composición pueden tener funciones distintas. No predecir estructura sumando masas sin considerar orden. En M03 se formaliza complementación, códigos y lectura de secuencias; aquí basta manipulación manual.
+
+## Nivel avanzado
+
+### 7. Implementación
+Una tabla de residuos con pKa permite aproximar carga media sumando fracciones protonadas/desprotonadas según grupo. Un modelo independiente de sitios ignora interacciones cooperativas y microambiente. El [laboratorio](../lab.qmd) incluye complementación y conteo simples sin bibliotecas.
+
+### 8. Aplicación clínica y ómica
+En inmunología normal, anticuerpos son proteínas con cadenas y dominios; la secuencia y estructura de regiones de unión influyen en reconocimiento. La modificación postraduccional de una proteína puede cambiar movilidad y señal. Para inferir función de una variante se necesita contexto estructural, experimental y fisiológico; no se deduce enfermedad a partir de composición sola. El estudio específico de lupus y vasculitis espera las puertas biomédicas.
+
+### 9. Aplicación comparativa
+Una cadena puede representarse por un grafo; contactos espaciales forman otro grafo. Los nodos y aristas dependen del modelo. No confundir interacción entre proteínas de distintas células con contacto atómico.
+
+### 10. Lecturas
+OpenStax *Biology 2e*, [3.4 proteínas](https://openstax.org/books/biology-2e/pages/3-4-proteins), [3.5 ácidos nucleicos](https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids). Lehninger 8.ª, caps. 3–5 y 8. Klug/Cummings, genética, será fuente complementaria previa comprobación de edición y capítulos locales.
+
+## Práctica y cierre
+
+### 11. Guiada
+Secuencia de cuatro residuos sin modificaciones: cuatro monómeros, tres enlaces peptídicos. Si masas molares libres son 75, 89, 105 y 121 g/mol, suma=390; restar 3(18.015)=54.045; masa aproximada 335.955 g/mol. La fórmula no especifica secuencia.
+
+### 12. Independiente
+1. Para polipéptido lineal de ocho residuos, ¿cuántos enlaces peptídicos? ¿Qué se resta al sumar masas libres?
+2. Deriva el pI ideal para pKa 2,1 y 9,3.
+3. Obtén complemento 5'→3' de 5'–AGTCC–3'.
+4. Distingue desnaturalización e hidrólisis.
+
+<details>
+<summary>Soluciones paso a paso</summary>
+
+1. $n-1=7$ enlaces; siete aguas: 7×18,015=126,105 g/mol. No incluye disulfuros/modificaciones.
+2. Igualar cantidades de forma + y − en modelo diprótico. $[H^+]^2=K_1K_2$; al tomar log negativo, 2pI=pKa1+pKa2. pI=(2,1+9,3)/2=5,7.
+3. Complemento alineado: 3'–TCAGG–5'. Invertir para lectura 5'→3': 5'–GGACT–3'.
+4. Desnaturalización altera conformación, generalmente sin cortar cadena peptídica. Hidrólisis usa agua para romper enlaces covalentes; fragmenta la cadena. Pueden coexistir pero son conceptos distintos.
+
+</details>
+
+### 13. Laboratorio
+Comprueba complementación y estequiometría en el notebook.
+
+### 14. Evaluación
+Composición, carga, estructura-función y orientación de cadenas.
+
+### 15. Cierre
+*Peptide bond, protein fold, nucleotide, phosphodiester, antiparallel*. Continúa con [enzimas](L02.qmd).
+
+## Referencias
+
+Fuentes de fundamentación: [@bio2].
+
+[Volver a la unidad](index.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)

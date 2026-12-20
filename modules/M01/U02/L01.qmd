@@ -1,0 +1,109 @@
+---
+id: "M01.U02.L01"
+title: "Ácidos, bases, equilibrio y tampones"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M01.U01.L02"]
+objectives: [{"id": "M01.U02.L01.O01", "level": "fundamental", "critical": true, "description": "Derivar Henderson–Hasselbalch y calcular pH"}, {"id": "M01.U02.L01.O02", "level": "rigorous", "critical": false, "description": "Distinguir equilibrio, actividad y capacidad"}, {"id": "M01.U02.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar aproximaciones con controles"}]
+sources: ["chem2"]
+assets: ["assets/m01/buffer.png"]
+labs: ["M01.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+## Objetivos
+
+**M01.U02.L01 · 150 min.** Explicar equilibrio dinámico, pH, pKa y especies conjugadas; derivar la relación de Henderson–Hasselbalch; distinguir concentración, actividad y capacidad amortiguadora. Prerrequisito: U01.
+
+## Nivel fundamental
+
+### 1. Motivación
+En la célula, la concentración de protones afecta las cargas de proteínas, el reconocimiento molecular y las velocidades enzimáticas. El pH es logarítmico: pasar de 7 a 6 aumenta aproximadamente diez veces la actividad de protones. Un pH aislado no mide el estado completo de un sistema fisiológico.
+
+### 2. Definiciones
+Ácido de Brønsted: donante de protón; base: aceptor. En agua, un protón se representa mediante hidronio $H_3O^+$. Un par conjugado difiere en un protón: $HA/A^-$. Un ácido fuerte se disocia casi completamente en condiciones diluidas; uno débil se encuentra distribuido entre formas. Fuerte no significa concentrado. Equilibrio químico implica tasas directa e inversa iguales, no cese de reacción. Se define rigurosamente:
+
+$$\mathrm{pH}=-\log_{10}a_{H^+},\qquad \mathrm{p}K_a=-\log_{10}K_a.$$
+
+La actividad $a$ es adimensional; en solución diluida se aproxima por concentración dividida por 1 mol/L. Un logaritmo es el exponente: $\log_{10}(10^{-4})=-4$. La escala no representa una diferencia lineal.
+
+## Nivel riguroso
+
+### 3. Derivaciones
+Para $HA+H_2O\rightleftharpoons H_3O^++A^-$, en solución diluida $K_a\approx a_{H^+}a_{A^-}/a_{HA}$ (actividad de agua aproximadamente constante). Despejar $a_{H^+}=K_a\,a_{HA}/a_{A^-}$. Tomar $-\log_{10}$:
+
+$$
+\begin{aligned}
+-\log a_{H^+}&=-\log K_a-\log(a_{HA}/a_{A^-})\\
+&=\mathrm{p}K_a+\log(a_{A^-}/a_{HA}).
+\end{aligned}
+$$
+
+Al aproximar razón de actividades por razón de concentraciones, se llega a Henderson–Hasselbalch [@chem2, §14.6]. Es una relación de especies en equilibrio, no justifica sustituir indiscriminadamente concentraciones iniciales por finales. Si $r=10^{\mathrm{pH}-\mathrm{p}K_a}$, la fracción desprotonada es $f=[A^-]/([HA]+[A^-])=r/(1+r)$. Derivación: dividir numerador y denominador entre $[HA]$. En pH=pKa ambas fracciones son 1/2.
+
+Autoionización $2H_2O\rightleftharpoons H_3O^++OH^-$: $K_w=a_{H^+}a_{OH^-}$. Aplicar $-\log$ a producto da pH+pOH=pKw, aproximadamente 14 a 25 °C. Neutralidad significa actividades iguales (pH=pKw/2), no universalmente pH 7.
+
+![Fracción desprotonada en función de pH menos pKa.](../../../assets/m01/buffer.png){fig-alt="Curva sigmoidal entre cero y uno, con fracción 0,5 cuando pH es igual a pKa."}
+
+### 4. Interpretación
+Un tampón contiene ácido débil y su conjugado en cantidades apreciables. Si entra una pequeña cantidad de ácido fuerte, $A^-+H^+\rightarrow HA$ consume protones; si entra base fuerte, $HA+OH^-\rightarrow A^-+H_2O$. Su capacidad es finita; a igual relación de especies, mayor cantidad total suele permitir mayor amortiguación. No significa que el pH sea fijo. A concentración elevada o en medios complejos aparecen coeficientes de actividad, equilibrios adicionales y cambios de temperatura.
+
+### 5. Ejemplo analítico
+Tampón hipotético de pKa 4,76 con 5 mmol de $HA$ y 5 mmol de $A^-$ en 100 mL: pH=4,76. Añadir 1 mmol de ácido fuerte: antes de reequilibrar, $A^-$ disminuye a 4, $HA$ aumenta a 6. La razón es 4/6; suponiendo aproximadamente válidos esos moles y volumen común, pH=4,76+log(2/3)=4,584. Si se agregan 5 mmol o más se agota la reserva base y debe resolver otro equilibrio. No usar esta aproximación allí.
+
+Ácido débil solo, concentración formal $C$ y disociación $x$ en solución diluida sin autoionización significativa: $K_a=x^2/(C-x)$; multiplicar: $x^2+K_ax-K_a C=0$. La raíz física es $(-K_a+\sqrt{K_a^2+4K_a C})/2$; la otra es negativa. Aproximación $x\approx\sqrt{K_a C}$ si $x\ll C$; verificar después la fracción $x/C$.
+
+### 6. Método numérico
+Calcular curva con pH-pKa en una malla de −3 a 3. En los extremos $f\to0$ o $1$; en cero $f=0.5$. Se muestra la curva en el gráfico; los datos proceden de la ecuación, no del laboratorio físico. En el [notebook](../lab.qmd) se comparan aproximación y solución exacta de ácido débil.
+
+## Nivel avanzado
+
+### 7. Implementación
+En pseudocódigo: recibir pKa y pH; calcular r=10**(pH-pKa); calcular f=r/(1+r); verificar 0≤f≤1; graficar. Para valores extremos se puede usar la forma equivalente $1/(1+10^{pKa-pH})$ con cuidado de overflow. La medida de pH usa calibración, temperatura y condiciones de muestra; no se sustituye por intensidad de espectrometría.
+
+### 8. Aplicación médica y biológica
+El equilibrio bicarbonato/CO2 es parte de la homeostasis ácido-base normal; un sistema abierto con ventilación y regulación renal no se describe completamente por un tampón cerrado. La respiración y el riñón se estudian en B01 y B03. Otro ejemplo: el pH de compartimentos celulares afecta la protonación de residuos; el cambio de carga puede alterar estructura y actividad. No usar este módulo para interpretar pruebas clínicas individuales.
+
+### 9. Aplicación comparativa
+Una escala logarítmica convierte razones multiplicativas en diferencias aditivas, como en transformaciones de concentraciones o precios. Esto no implica que el mecanismo de un precio sea químico.
+
+### 10. Lecturas
+OpenStax *Chemistry 2e*, [14.2 pH](https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh), [14.6 tampones](https://openstax.org/books/chemistry-2e/pages/14-6-buffers). Lehninger 8.ª, cap. 2.
+
+## Práctica y cierre
+
+### 11. Guiada
+Si $a_{H^+}=10^{-5}$, pH=5. Para $a_{H^+}=10^{-7}$, pH=7; la primera actividad es $10^{-5}/10^{-7}=10^2=100$ veces mayor. No 2 veces.
+
+### 12. Independiente
+1. Con pKa 6, calcula fracción desprotonada a pH 5, 6 y 7.
+2. Tampón con 8 mmol conjugado y 2 mmol ácido, pKa 5. Añades 1 mmol ácido: calcula pH aproximado antes y después.
+3. Para ácido débil $K_a=10^{-5}$, $C=0.1$ M, estima disociación; verifica aproximación.
+
+<details>
+<summary>Solución detallada</summary>
+
+1. A pH5, r=0,1: f=0,1/1,1=0,0909. A pH6, r=1: f=0,5. A pH7, r=10: f=10/11=0,9091. El pKa no es el pH universal de neutralidad.
+2. Inicial $5+\log(8/2)=5.6021$. Después se consume 1 mmol de base y se forma 1 de ácido: 7 y 3; $5+\log(7/3)=5.3680$. Baja el pH; la especie base aún existe.
+3. $x\approx\sqrt{10^{-5}0.1}=\sqrt{10^{-6}}=10^{-3}$ M. $x/C=0,01$, aproximadamente 1%, pequeño. pH≈3. La expresión exacta da cerca de $0.000995$ M; la diferencia es pequeña.
+
+</details>
+
+### 13. Laboratorio
+Completa la sección de tampones del [laboratorio integrador](../lab.qmd).
+
+### 14. Evaluación
+Derivación, cálculo, supuestos, conservación de materia y lectura crítica de pH.
+
+### 15. Cierre
+pH, pKa, *conjugate acid/base*, *buffer capacity*. Siguiente: [química orgánica](L02.qmd).
+
+## Referencias
+
+Fuentes de fundamentación: [@chem2].
+
+[Volver a la unidad](index.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)

@@ -6,7 +6,7 @@ title: "Plan de estudios V3.1"
 
 | ID | Módulo | Horas | Estado editorial |
 |---|---|---:|---|
-| M01 | Química y bioquímica | 25 | Planificado |
+| M01 | [Química y bioquímica](modules/M01/index.qmd) | 25 | En revisión |
 | M02 | Biología celular | 25 | Planificado |
 | M03 | Biología molecular y genética | 40 | Planificado |
 | M04 | Evolución, microbiología y sistemas | 20 | Planificado |

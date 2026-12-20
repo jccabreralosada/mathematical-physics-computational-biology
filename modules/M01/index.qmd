@@ -1,0 +1,22 @@
+---
+title: "M01 · Química y bioquímica"
+---
+::: {.callout-important}
+## En revisión
+Material de referencia en desarrollo. No habilita el inicio formal del programa ni sustituye la revisión académica.
+:::
+
+**25 horas · 4 unidades · 8 lecciones · 24 objetivos.** No se presupone química previa. Se empieza por la materia y se llega a los balances y la interpretación de datos moleculares. Los tres niveles son una secuencia, no cursos independientes. Alterna lectura, resolución sin consultar, laboratorio y repaso; los tiempos de cada lección incluyen esas actividades.
+
+## Ruta
+- [Materia, enlaces y agua](U01/index.qmd) — 5 h
+- [Equilibrio y biomoléculas](U02/index.qmd) — 5.5 h
+- [Información molecular y enzimas](U03/index.qmd) — 6 h
+- [Bioenergética y metabolismo](U04/index.qmd) — 8.5 h
+## Material de estudio
+- [Laboratorio integrador](lab.qmd): cálculos reproducibles y escenarios.
+- [Resumen por unidad y glosario](review.qmd).
+- [Bibliografía y recursos](resources.qmd).
+- Evaluación formal independiente y retención en chat, una vez autorizado el estudio; rúbrica general 25/15/25/20/15, mínimo 90 y objetivos críticos. No se publican claves.
+
+En este módulo se estudia la química normal y modelos sintéticos. Las aplicaciones de enfermedad requieren fisiología, inmunología, fisiopatología, datos y modelos según las puertas del programa.

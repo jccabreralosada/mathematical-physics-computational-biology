@@ -9,6 +9,11 @@ project:
     - bibliography.qmd
     - glossary.qmd
     - template-preview.qmd
+    - modules/M01/**/*.qmd
+  resources:
+    - labs/M01/M01.ipynb
+    - labs/M01/model.py
+    - labs/M01/README.md
 website:
   title: "Física matemática y biología computacional"
   site-url: https://jccabreralosada.github.io/mathematical-physics-computational-biology/

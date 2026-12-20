@@ -1,0 +1,117 @@
+---
+id: "M01.U02.L02"
+title: "Química del carbono, carbohidratos y lípidos"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 180
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M01.U02.L01"]
+objectives: [{"id": "M01.U02.L02.O01", "level": "fundamental", "critical": true, "description": "Identificar grupos funcionales y estereoquímica"}, {"id": "M01.U02.L02.O02", "level": "rigorous", "critical": false, "description": "Relacionar carbohidratos y lípidos con función"}, {"id": "M01.U02.L02.O03", "level": "advanced", "critical": false, "description": "Distinguir identificación química de señal"}]
+sources: ["bio2", "pubchemglucose"]
+assets: ["assets/m01/bilayer.png"]
+labs: ["M01.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+## Objetivos
+
+**M01.U02.L02 · 180 min.** Reconocer grupos funcionales y estereoquímica elemental, relacionar monosacáridos y polisacáridos, distinguir clases de lípidos y explicar autoorganización de bicapas. Prerrequisitos: U01, U02.L01.
+
+## Nivel fundamental
+
+### 1. Motivación
+El carbono permite cadenas, anillos y ramificaciones porque puede establecer cuatro enlaces covalentes en estructuras orgánicas comunes. Sustancias con idéntica fórmula molecular pueden tener propiedades distintas: la configuración y los enlaces importan tanto como los elementos.
+
+### 2. Grupos funcionales
+
+| Grupo | Patrón simplificado | Propiedad/reactividad |
+|---|---|---|
+| Hidroxilo | R–OH | Polar, puentes de H |
+| Carbonilo | C=O | Aldehído terminal, cetona interna |
+| Carboxilo | R–COOH | Puede donar protón; carboxilato |
+| Amino | R–NH₂ | Puede aceptar protón |
+| Fosfato | éster de ácido fosfórico | A menudo carga negativa en medios biológicos |
+| Sulfhidrilo | R–SH | Puede participar en enlaces disulfuro |
+| Metilo | R–CH₃ | Apolar en muchos contextos |
+| Éster | R–C(=O)–O–R' | Hidrolizable, frecuente en lípidos |
+
+R representa el resto molecular, no elemento ni dato perdido. La carga efectiva depende del pH y el entorno. Un carbono con cuatro sustituyentes distintos puede ser centro estereogénico; dos configuraciones especulares no superponibles son enantiómeros. Los diastereómeros no son imágenes especulares. D/L indica configuración relativa, no signo automático de rotación óptica. No confundir enlace simple (permite muchas conformaciones) con configuración que requiere reorganización de enlaces para interconvertir.
+
+Los carbohidratos contienen grupos hidroxilo y carbonilo en la forma abierta de muchos monosacáridos; glucosa (aldosa) y fructosa (cetosa) tienen fórmula $C_6H_{12}O_6$. En agua, muchas moléculas forman anillos: ataque de hidroxilo a carbonilo crea hemiacetal/hemicetal; el carbono anomérico adquiere configuración α o β. Glucosa se une a otras unidades mediante enlaces glucosídicos. Sacarosa, lactosa y maltosa son disacáridos; almidón y glucógeno almacenan glucosa, celulosa cumple función estructural.
+
+Lípidos: familia química definida en buena parte por comportamiento de solubilidad, no por ser un polímero único. Ácidos grasos tienen cadena hidrocarbonada y carboxilo; saturados sin dobles C=C, insaturados con uno o más. Cis introduce un codo típico, trans puede permitir empaquetamiento más recto. Triacilglicerol: glicerol + tres acilos, reserva de energía. Fosfolípidos: cabeza polar y colas apolares; colesterol: estructura esteroidea con hidroxilo y anillos, modula propiedades de bicapas. Esfingolípidos incorporan esqueleto de esfingosina.
+
+![Esquema de organización de fosfolípidos en agua.](../../../assets/m01/bilayer.png){fig-alt="Bicapa con cabezas polares hacia medios acuosos y dos colas apolares hacia el interior; esquema no a escala."}
+
+## Nivel riguroso
+
+### 3. Composición y balance
+Una condensación idealizada entre dos glucosas:
+
+$$2 C_6H_{12}O_6\rightarrow C_{12}H_{22}O_{11}+H_2O.$$
+
+Se conserva C (12), H (24) y O (12). Generalizar para cadena lineal de $n$ glucosas: hay $n-1$ enlaces entre unidades (cada enlace une dos segmentos y disminuye el número de componentes en uno); se pierden $n-1$ aguas. Al restar, C=$6n$, H=$12n-2(n-1)=10n+2$, O=$6n-(n-1)=5n+1$. No describe polímeros cíclicos, ramificaciones con enlaces adicionales, extremos modificados ni mecanismo celular. En células, síntesis requiere azúcares activados y enzimas, no deshidratación espontánea por mezclar glucosa.
+
+Esterificación esquemática: $RCOOH+R'OH\rightleftharpoons RCOOR'+H_2O$. El mecanismo biológico emplea grupos acilo activados; la hidrólisis rompe el enlace con participación de agua. Los ácidos grasos liberados y triacilglicéridos no son equivalentes en carga o solubilidad.
+
+### 4. Interpretación estructura-función
+Glucógeno contiene cadenas α(1→4) y puntos de ramificación α(1→6). Las múltiples terminaciones permiten procesar muchas unidades a la vez. Celulosa tiene enlaces β(1→4), cadenas extendidas y redes de interacciones. Cambiar sólo la configuración modifica el reconocimiento por enzimas. La bicapa surge de la competencia entre hidratación de cabezas, interacción de colas, entropía y curvatura. La permeabilidad de una molécula depende de tamaño, polaridad y carga, no sólo masa. El colesterol modula el orden de membrana de forma dependiente de composición y temperatura.
+
+### 5. Ejemplos analíticos
+Un trisacárido lineal idealizado de tres glucosas: 3 unidades menos 2 aguas: $C_{18}H_{32}O_{16}$. Un mono- y un disacárido no se distinguen por el nombre "azúcar" sino por estructura. Compara 18:0 y 18:1: la notación indica 18 carbonos, cero y un doble enlace, respectivamente; 18:1 no especifica posición ni cis/trans.
+
+### 6. Método numérico
+Un listado de lípidos puede contener cadena total y número total de dobles enlaces (p. ej. PC 34:1); múltiples isómeros encajan con esa descripción. Sin fragmentación o evidencia ortogonal no escoger arbitrariamente la posición del doble enlace. Representa entidades como tabla con id, fórmula, grupo, nivel de identificación. Distinción será relevante en M13.
+
+## Nivel avanzado
+
+### 7. Aplicación computacional
+PubChem proporciona representaciones como SMILES (cadena codificada del grafo), InChI y estructura visual. Abre [CID 5793](https://pubchem.ncbi.nlm.nih.gov/compound/5793), examina fórmula y compares representaciones; un identificador no indica abundancia en una muestra. No se requiere software especializado: registra qué campo es fórmula y cuál codifica conectividad/estereoquímica.
+
+### 8. Aplicación biológica y médica
+Glucoconjugados de membranas normales participan en reconocimiento y adhesión. El patrón de glicanos puede cambiar según célula y estado, e influir en interacciones inmunes; medir un glicano no demuestra su función causal. El perfil lipídico de una muestra es distinto de la composición exacta de cada membrana. Los casos de enfermedad y comparadores se desarrollarán tras B01–B03.
+
+### 9. Comparación interdisciplinaria
+En física estadística, autoorganización de moléculas anfifílicas corresponde a competencia energética y entrópica; el modelo de Ising no describe directamente una bicapa sin especificar grados de libertad y parámetros. En economía, analogías de agregación no implican interacciones moleculares.
+
+### 10. Lecturas
+- OpenStax *Biology 2e*, [2.3 carbono](https://openstax.org/books/biology-2e/pages/2-3-carbon), [3.2 carbohidratos](https://openstax.org/books/biology-2e/pages/3-2-carbohydrates), [3.3 lípidos](https://openstax.org/books/biology-2e/pages/3-3-lipids).
+- Lehninger 8.ª, caps. 7, 10–11 (índice), PubChem CID 5793.
+
+## Práctica y cierre
+
+### 11. Guiada
+En ácido láctico, $CH_3CH(OH)COOH$, reconocer metilo, hidroxilo y carboxilo. El carbono central está unido a H, OH, CH3 y COOH: cuatro sustituyentes diferentes. En un medio dado el carboxilo puede desprotonarse; esa forma es lactato, no otra conectividad.
+
+### 12. Independiente
+1. Escribe fórmula ideal de cadena lineal de cinco glucosas por condensación.
+2. Distingue 16:0 de 18:2; ¿puedes determinar geometría de dobles enlaces?
+3. Explica cómo la diferencia α/β afecta estructura sin suponer que cambia composición elemental.
+4. Dibuja bicapa y explica por qué un ion requiere con frecuencia transporte facilitado.
+
+<details>
+<summary>Solución paso a paso</summary>
+
+1. Cinco glucosas: C30 H60 O30. Enlaces=4; restar 4 H2O: H=60−8=52, O=30−4=26. Fórmula C30H52O26.
+2. 16:0 = 16 carbonos saturado; 18:2 = 18 carbonos con dos dobles. Posición y configuración no se determinan con ese código.
+3. La configuración cambia orientación del enlace glucosídico y disposición espacial, no los recuentos de átomos. Las cadenas y enzimas reconocen geometría 3D; por eso función y degradabilidad difieren.
+4. Cabezas polares expuestas al agua, colas al interior. Un ion hidratado debe perder parte de hidratación para entrar al núcleo apolar, con costo energético; canales/transportadores pueden cambiar la trayectoria energética. No afirmar impermeabilidad absoluta.
+
+</details>
+
+### 13. Laboratorio
+Construye una ficha de tres sustancias a partir de fórmula y grupos funcionales; incluye una ambigüedad molecular y su control. Revisa [laboratorio](../lab.qmd).
+
+### 14. Evaluación
+Identificar grupos y conexiones estructura-función, balance y límites de identificación.
+
+### 15. Cierre
+*Functional group, stereoisomer, glycosidic bond, fatty acid, bilayer*. Continúa con [proteínas y nucleótidos](../U03/L01.qmd).
+
+## Referencias
+
+Fuentes de fundamentación: [@bio2] [@pubchemglucose].
+
+[Volver a la unidad](index.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
