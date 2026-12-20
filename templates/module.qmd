@@ -1,0 +1,16 @@
+---
+title: "REEMPLAZAR — título de módulo"
+id: MODULE_ID
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: draft
+---
+## Pregunta científica y objetivos
+## Prerrequisitos y puertas
+## Mapa de unidades y cobertura
+## Secuencia de aprendizaje y horas
+## Laboratorios, proyectos y criterios críticos
+## Evaluación formal (sin soluciones)
+## Repaso por unidades
+## Formulario, glosario y errores frecuentes
+## Bibliografía por tema y descargas

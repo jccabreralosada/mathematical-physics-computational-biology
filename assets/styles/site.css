@@ -1,5 +1,24 @@
-:root { --bs-body-font-size: 1.05rem; }
-main { line-height: 1.7; }
-.callout { margin-block: 1.5rem; }
-table { font-size: .95rem; }
-a:focus-visible, button:focus-visible { outline: 3px solid #276fbf; outline-offset: 3px; }
+:root {
+  --bs-body-font-size: 1.06rem;
+  --academic-ink: #182b38;
+  --academic-accent: #176d73;
+  --academic-rule: #d7e3e5;
+}
+body { color: var(--academic-ink); background: #fff; }
+.navbar { background: #12313e !important; }
+.navbar .navbar-brand, .navbar a.nav-link { color: #f4faf9 !important; }
+main { line-height: 1.78; }
+h1, h2, h3 { letter-spacing: -.025em; color: #173d4b; }
+h2 { margin-top: 2.6rem; padding-bottom: .5rem; border-bottom: 1px solid var(--academic-rule); }
+h3 { margin-top: 1.8rem; }
+.callout { margin-block: 1.5rem; border-radius: .5rem; }
+.lesson-meta { background: #eef5f5; padding: 1rem 1.25rem; border-radius: .5rem; margin-bottom: 1.75rem; }
+.definition-block, .proof-block { padding: 1rem 1.2rem; border-left: 4px solid var(--academic-accent); background: #f0f7f6; margin-block: 1.4rem; }
+.proof-block { border-left-color: #8a6619; background: #f9f6ec; }
+details { border: 1px solid #b9d2d4; border-radius: .5rem; padding: .8rem 1rem; margin-block: 1rem; background: #f7faf9; }
+summary { color: #135e64; font-weight: 600; cursor: pointer; }
+details[open] summary { margin-bottom: .8rem; }
+table { font-size: .96rem; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #276fbf; outline-offset: 3px; }
+#TOC { font-size: .9rem; }
+@media(max-width: 768px) { main { line-height: 1.65; } .lesson-meta, .definition-block, .proof-block { padding: .85rem; } .math.display { overflow-x:auto; } }

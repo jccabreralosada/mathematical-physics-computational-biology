@@ -1,0 +1,13 @@
+---
+title: "REEMPLAZAR — unidad"
+id: MODULE_ID.U01
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: draft
+---
+## Objetivos y conocimientos previos
+## Notación y conceptos
+## Secuencia de lecciones
+## Práctica de transferencia
+## Síntesis, evaluación y continuidad
+## Referencias y recursos

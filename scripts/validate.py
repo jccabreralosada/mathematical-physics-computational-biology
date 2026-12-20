@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ('index','about','curriculum','study-guide','bibliography','glossary')
+PAGES = ('index','about','curriculum','study-guide','bibliography','glossary','template-preview')
 GOV = ('project_instructions','technical_architecture','academic_standard','bibliography_protocol','assessment_protocol','development_workflow','curriculum','content_development_roadmap')
 BASE = '/mathematical-physics-computational-biology/'
 DENY = re.compile(r'(^|/)(\.env(?:\..*)?|events|assessments|evidence|snapshots|catalog|\.git|\.ssh)(/|$)|\.(pdf|zip|pem|key|docx|pptx)$',re.I)
@@ -27,7 +27,14 @@ def source():
         require(f"| {m['id']} | {m['title']} | {m['hours']} | Planificado |" in table,'curriculum table mismatch: '+m['id'])
     for name in GOV: require((ROOT/f'docs/governance/{name}.md').is_file(),'missing governance '+name)
     for name in PAGES: require((ROOT/f'{name}.qmd').is_file(),'missing page '+name)
-    print('40 planned modules; 2975 hours; 8 governance documents; 6 pages')
+    for name in ('module','unit','lesson','lab'):
+        require((ROOT/f'templates/{name}.qmd').is_file(),'missing template '+name)
+    for name in ('module','lesson'):
+        require(json.loads((ROOT/f'schemas/{name}.schema.json').read_text())['type']=='object','invalid schema '+name)
+    lesson=(ROOT/'templates/lesson.qmd').read_text()
+    for i in range(1,16): require(f'### {i}.' in lesson,'missing lesson section '+str(i))
+    require('<details>' in lesson and '<summary>' in lesson,'missing practice solution')
+    print('40 planned modules; 2975 hours; 8 governance documents; 7 pages')
 def safety():
     for p in ROOT.rglob('*'):
         rel=p.relative_to(ROOT).as_posix()
