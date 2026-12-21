@@ -1,0 +1,32 @@
+---
+title: "Herencia mendeliana y genética humana"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M03](../index.qmd) › U05
+:::
+
+<!-- study-location:end -->
+
+**M03.U05 · 7 horas orientativas.**
+
+- [Mendel, segregación, ligamiento y extensiones](L01.qmd) (210 min)
+- [Genética humana, genealogías y complejidad](L02.qmd) (210 min)
+
+Reconstruye mecanismos, deducciones y controles sin apuntes; contrasta las limitaciones.
+
+[Resumen](../review.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Epigenética, cromatina y memoria celular](../U04/L02.qmd)
+
+[Siguiente: L01 · Mendel, segregación, ligamiento y extensiones →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

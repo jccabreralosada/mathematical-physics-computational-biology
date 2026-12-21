@@ -1,0 +1,2 @@
+# Laboratorio M03
+Python 3, biblioteca estándar. Abre M03.ipynb en Jupyter local o súbelo manualmente a Google Colab gratuito. Ejecuta de arriba abajo. Contiene las funciones de model.py y seis bloques de ejercicios reproducibles. Los datos son sintéticos, excepto las coordenadas públicas de referencia de HBB (NCBI Gene 3043, GRCh38.p14); no se obtienen muestras clínicas ni secuencias reales. No es un protocolo experimental. El proyecto y las soluciones se encuentran en el sitio del módulo.

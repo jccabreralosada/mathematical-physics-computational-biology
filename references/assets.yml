@@ -107,3 +107,51 @@ assets:
     lesson: M02.U05.L02
     source: original, generado mediante scripts/figures_m02.py
     license: pendiente de definición
+  - path: assets/m03/dna.png
+    lesson: M03.U01.L01
+    source: original, generado mediante scripts/figures_m03.py
+    license: pendiente de definición
+  - path: assets/m03/chromatin.png
+    lesson: M03.U01.L02
+    source: original, generado mediante scripts/figures_m03.py
+    license: pendiente de definición
+  - path: assets/m03/replication.png
+    lesson: M03.U02.L01
+    source: original, generado mediante scripts/figures_m03.py
+    license: pendiente de definición
+  - path: assets/m03/repair.png
+    lesson: M03.U02.L02
+    source: original, generado mediante scripts/figures_m03.py
+    license: pendiente de definición
+  - path: assets/m03/transcription.png
+    lesson: M03.U03.L01
+    source: original, generado mediante scripts/figures_m03.py
+    license: pendiente de definición
+  - path: assets/m03/translation.png
+    lesson: M03.U03.L02
+    source: original, generado mediante scripts/figures_m03.py
+    license: pendiente de definición
+  - path: assets/m03/regulation.png
+    lesson: M03.U04.L01
+    source: original, generado mediante scripts/figures_m03.py
+    license: pendiente de definición
+  - path: assets/m03/epigenetics.png
+    lesson: M03.U04.L02
+    source: original, generado mediante scripts/figures_m03.py
+    license: pendiente de definición
+  - path: assets/m03/mendel.png
+    lesson: M03.U05.L01
+    source: original, generado mediante scripts/figures_m03.py
+    license: pendiente de definición
+  - path: assets/m03/pedigree.png
+    lesson: M03.U05.L02
+    source: original, generado mediante scripts/figures_m03.py
+    license: pendiente de definición
+  - path: assets/m03/pcr.png
+    lesson: M03.U06.L01
+    source: original, generado mediante scripts/figures_m03.py
+    license: pendiente de definición
+  - path: assets/m03/crispr.png
+    lesson: M03.U06.L02
+    source: original, generado mediante scripts/figures_m03.py
+    license: pendiente de definición

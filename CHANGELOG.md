@@ -54,3 +54,9 @@
 - U03.L01: flechas RE/Golgi separadas y retorno COPI explícito; endocitosis y reciclaje diferenciados; aclaración de la leyenda.
 - U05.L01: se sustituye el bucle de autorrenovación por los tres destinos de división, con probabilidades y cambios netos coherentes con el modelo de balance.
 - No se modifican objetivos, ecuaciones de balance ni horas.
+
+## M03 v0.1.0 — biología molecular y genética (2026-12-21)
+- Seis unidades, doce lecciones, 36 objetivos y 40 horas; explicaciones ampliadas, derivaciones, doce figuras originales y prácticas con solución.
+- Laboratorio Python y notebook reproducible; proyecto de anotación pública HBB sin datos de pacientes.
+- Fuentes por unidad, navegación jerárquica y secuencial, revisión de construcción y pruebas ampliadas.
+- M03 continúa en revisión; no habilita estudio formal ni cambia el currículo.

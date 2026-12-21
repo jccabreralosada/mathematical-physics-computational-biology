@@ -1,0 +1,39 @@
+import unittest
+import json
+from pathlib import Path
+from labs.M03.model import *
+
+class M03Tests(unittest.TestCase):
+    def test_sequence(self):
+        self.assertEqual(reverse_complement("ATGCCG"), "CGGCAT")
+        self.assertAlmostEqual(gc("ATGCCG"), 2/3)
+        self.assertEqual(transcript("TTACGCCAT",True),"AUGGCGUAA")
+        self.assertEqual(translate("AUGGCUUAA"),"MA")
+        self.assertEqual(translate("TAAGGG"),"")
+        with self.assertRaises(ValueError): translate("AT")
+        self.assertEqual(interval(101,106),(100,106))
+        self.assertEqual(overlap((100,106),(103,110)),3)
+    def test_replication(self):
+        self.assertEqual([hybrid(n) for n in range(1,4)],[1,.5,.25])
+        self.assertAlmostEqual(error_probability(1000,.0001),1-.9999**1000)
+        self.assertEqual(error_probability(0,1),0)
+        self.assertAlmostEqual(vaf([.4,.6],[1,0],[3,2]),1/6)
+    def test_expression(self):
+        self.assertEqual(relaxation(0,6,.3,0),0)
+        self.assertAlmostEqual(relaxation(0,6,.3,100),20)
+        self.assertEqual(hill(2,2,3),.5)
+        self.assertAlmostEqual(methylation(.2,.3,.1,100),.75)
+    def test_genetics(self):
+        self.assertEqual(cross("Aa","Aa"),{"AA":.25,"Aa":.5,"aa":.25})
+        self.assertEqual(linkage(.1)["AB"],.45)
+        self.assertEqual(linkage(.1,False)["AB"],.05)
+        self.assertAlmostEqual(sum(linkage(.2).values()),1)
+        self.assertAlmostEqual(bayes(.1,.8,.2),4/13)
+        self.assertAlmostEqual(binomial(4,2,.25),.2109375)
+    def test_measurement(self):
+        self.assertEqual(amplification(100,1,5),3200)
+        self.assertEqual(relative_cq(-2),4)
+    def test_notebook(self):
+        nb=json.loads((Path(__file__).parents[1]/"labs/M03/M03.ipynb").read_text())
+        self.assertEqual(sum(c["cell_type"]=="code" for c in nb["cells"]),7)
+        self.assertTrue(all(c["execution_count"] for c in nb["cells"] if c["cell_type"]=="code"))

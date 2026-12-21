@@ -1,0 +1,46 @@
+---
+title: "Bibliografía y recursos M03"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M03](index.qmd) › Bibliografía y recursos
+:::
+
+<!-- study-location:end -->
+
+## Lecturas por unidad
+
+Las páginas de Klug corresponden a la paginación impresa de *Conceptos de genética*, 8.ª edición (2006); se consultaron los apartados pertinentes, no se reproduce el libro.
+
+| Unidad | Bibliografía privada de consulta | Recursos abiertos |
+|---|---|---|
+| U01 | Cap. 10, pp. 265–302; cap. 12, pp. 329–350 | [OpenStax 14](https://openstax.org/books/biology-2e/pages/14-introduction), [NCBI HBB](https://www.ncbi.nlm.nih.gov/gene/3043) |
+| U02 | Cap. 11, pp. 303–328; cap. 15, pp. 415–450 | [OpenStax 14.3](https://openstax.org/books/biology-2e/pages/14-3-basics-of-dna-replication), [DNA repair](https://www.ncbi.nlm.nih.gov/books/NBK560563/) |
+| U03 | Cap. 13, pp. 351–382; cap. 14, pp. 383–414 | [OpenStax 15](https://openstax.org/books/biology-2e/pages/15-introduction) |
+| U04 | Caps. 16–17, pp. 451–500 | [OpenStax 16](https://openstax.org/books/biology-2e/pages/16-introduction), [NHGRI epigenómica](https://www.genome.gov/about-genomics/fact-sheets/Epigenomics-Fact-Sheet) |
+| U05 | Caps. 3–5, pp. 43–152; cap. 8, pp. 213–244 | [OpenStax 12](https://openstax.org/books/biology-2e/pages/12-introduction), [OpenStax 13.1](https://openstax.org/books/biology-2e/pages/13-1-chromosomal-theory-and-genetic-linkage) |
+| U06 | Cap. 19, pp. 529–562, contexto de tecnologías de ADN; completar con recursos modernos | [NHGRI PCR](https://www.genome.gov/about-genomics/fact-sheets/Polymerase-Chain-Reaction-Fact-Sheet), [NHGRI edición](https://www.genome.gov/about-genomics/policy-issues/what-is-Genome-Editing) |
+
+**Texto complementario:** Alberts et al., *Essential Cell Biology*, 6.ª edición, secciones de ADN, expresión y control génico; consultar [índice editorial](https://seagull.wwnorton.com/essentialcellbiology/toc). No se afirma acceso al texto completo. No es obligatorio adquirirlo.
+
+## Artículo y recursos multimedia
+
+- Meselson y Stahl (1958), [The replication of DNA in Escherichia coli](https://pmc.ncbi.nlm.nih.gov/articles/PMC528642/). Reconstruye las predicciones de los modelos conservativo, dispersivo y semiconservativo; examina cómo las observaciones discriminan entre hipótesis. No es una guía experimental.
+- [Glosario parlante del NHGRI en español](https://www.genome.gov/es/genetics-glossary): explicaciones y audio; busca ADN, alelo, codón, empalme alternativo y epigenética. Compáralos con tus definiciones y esquemas.
+- Los capítulos abiertos de OpenStax proporcionan ilustraciones, recursos de aprendizaje y preguntas adicionales. Distingue diagramas explicativos de evidencia experimental.
+
+El módulo utiliza figuras originales y ejemplos sintéticos; las citas fundamentan los mecanismos y no implican reproducción de los textos. No se publican los libros privados. La edición genética se aborda conceptualmente, no como protocolo.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Repaso y formulario](review.qmd)
+
+[Consultar el programa completo →](../../curriculum.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

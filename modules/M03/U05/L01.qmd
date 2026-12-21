@@ -1,0 +1,124 @@
+---
+id: "M03.U05.L01"
+title: "Mendel, segregación, ligamiento y extensiones"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 210
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M03.U04.L02"]
+objectives: [{"id": "M03.U05.L01.O01", "level": "fundamental", "critical": true, "description": "Relacionar meiosis con segregación y fenotipo"}, {"id": "M03.U05.L01.O02", "level": "rigorous", "critical": false, "description": "Derivar probabilidades mendelianas y recombinación"}, {"id": "M03.U05.L01.O03", "level": "advanced", "critical": false, "description": "Evaluar hipótesis de independencia y desviaciones"}]
+sources: ["bio2", "klug2006"]
+assets: ["assets/m03/mendel.png"]
+labs: ["M03.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M03](../index.qmd) › [U05](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M03.U05.L01 · 210 min orientativos.** Incluye teoría, ejercicios, práctica y repaso.
+
+- Relacionar meiosis con segregación y fenotipo.
+- Derivar probabilidades mendelianas y recombinación.
+- Evaluar hipótesis de independencia y desviaciones.
+
+## Nivel fundamental
+
+### 1. Motivación
+La genética mendeliana conecta transmisión de alelos en meiosis con proporciones observables en descendencia. Mendel eligió caracteres definidos de plantas y realizó cruces controlados; pudo proponer reglas de transmisión sin observar ADN. Hoy explicamos segregación por cromosomas homólogos y distribución a gametos. No es una teoría de que todos los rasgos humanos sean simples ni de que la dominancia indique superioridad biológica.
+
+### 2. Vocabulario y bases
+En un organismo diploide, un locus autosómico típico tiene dos copias; homocigoto AA o aa posee mismos alelos, heterocigoto Aa posee distintos. Dominancia completa significa que el fenotipo definido de Aa coincide con AA en condiciones de observación; recesividad caracteriza la otra relación fenotípica. Un alelo dominante no es necesariamente frecuente, beneficioso ni más expresado en términos moleculares. Dominancia incompleta produce un heterocigoto con fenotipo intermedio (según rasgo medido), codominancia expresa diferencias distinguibles de ambos alelos. En grupo sanguíneo ABO, alelos A y B pueden determinar antígenos distintos expresados a la vez; el sistema incluye más complejidad y contexto, no se usa la lección para decisiones clínicas. Epistasis describe influencia de un locus sobre efecto fenotípico de otro. Alelos múltiples pueden existir en población aunque un individuo diploide porte como máximo dos copias de ese locus bajo modelo simple.
+
+### 3. Segregación y fecundación
+Durante meiosis I se separan homólogos y en II cromátidas. Para Aa, sin no disyunción, distorsión ni selección, gametos contienen A o a con igual probabilidad. En cruce Aa×Aa, gametos parentales se combinan de manera independiente bajo fecundación aleatoria. No se «mezclan» alelos para crear uno intermedio. Las cuatro parejas ordenadas (A,A), (A,a), (a,A),(a,a) son igualmente probables, cada 1/4. Aa aparece en dos parejas, por tanto distribución 1/4 AA, 1/2 Aa, 1/4 aa. Para dominancia completa y penetrancia total, fenotipo dominante 3/4 y recesivo 1/4. Son probabilidades por descendiente, no garantía de exactamente 3 entre cuatro.
+
+![Cuadro de Punnett de Aa × Aa. Cada celda es un evento de fecundación ideal con probabilidad 1/4; no representa cuatro hijos obligatorios.](../../../assets/m03/mendel.png){fig-alt="Matriz dos por dos con gametos A y a y genotipos AA, Aa, Aa, aa."}
+
+## Nivel riguroso
+
+### 4. Reglas de probabilidad y cruce dihíbrido
+Si eventos mutuamente excluyentes ocurren con probabilidades p1,p2, la probabilidad de unión es suma. Para eventos independientes P(A∩B)=P(A)P(B). En AaBb×AaBb con dos loci que segregan independientemente, P(A_)=3/4, P(B_)=3/4; P(A_B_)=9/16. A_bb: 3/4×1/4=3/16. aaB_: 3/16; aabb: 1/16. Suman 1. Este 9:3:3:1 requiere dominancia completa en ambos loci y ausencia de epistasis y selección. Para cruzamiento triple independiente, P(aabbcc)=(1/4)^3=1/64 bajo heterocigotos en ambos padres. La independencia se justifica por orientación independiente de cromosomas distintos y transmisión sin sesgo (o aproximación de loci muy separados), no por mera presencia de genes diferentes.
+
+### 5. Número de descendientes de cierto fenotipo
+Con probabilidad p constante e independencia de n descendientes, la probabilidad de exactamente k es $\binom nk p^k(1-p)^{n-k}$. La derivación cuenta secuencias de k éxitos: elegir k posiciones entre n, cada patrón tiene probabilidad producto. $\binom nk=n!/[k!(n-k)!]$ porque permutaciones de k éxitos y n−k fracasos no distinguen patrón. Para n=4, p=1/4, exactamente uno: 4(1/4)(3/4)^3=27/64≈0,422. Al menos uno: complemento de ninguno $1-(3/4)^4=175/256≈0,684$. La expectativa np=1 no implica que el valor más probable sea cierto. En casos humanos reales, se requieren datos genéticos, supuestos y contexto; no se usan ejemplos para asesoramiento.
+
+### 6. Ligamiento y recombinación
+Si dos loci están en el mismo cromosoma, haplotipos corresponden a variantes de una misma copia; genotipo AaBb no especifica fase AB/ab o Ab/aB. En heterocigoto AB/ab, si fracción de gametos recombinantes r, sin selección ni sesgo, AB y ab cada (1−r)/2; Ab y aB cada r/2. En testcross ideal con ab/ab, genotipos descendientes informan gametos del heterocigoto. Para 82 AB,78 ab,20 Ab,20 aB, total 200; r̂=40/200=0,20. En intervalo corto, 100r aproxima distancia en centimorgan; múltiples intercambios pueden restaurar combinación parental, subestimando eventos. r esperado no supera 0,5 en modelo clásico de segregación aleatoria; observaciones finitas pueden exceder por azar o diseño. Distancia genética no equivale a distancia física.
+
+**Cruce de prueba y fase.** Supón que los dos tipos más abundantes en descendencia de testcross son Ab y aB, con números 45 y 47, mientras AB y ab son 4 y 4. Bajo modelo sin selección y recombinación inferior a 0,5, la fase parental más compatible es Ab/aB, y r̂=8/100=0,08. Con esa fase, las probabilidades esperadas para Ab y aB serían 0,46 cada una, y para AB y ab 0,04 cada una. No se puede identificar fase si las cuatro combinaciones son aproximadamente equiprobables sin información adicional. Recombinar no cambia la secuencia de cada alelo en el modelo, solo la asociación de variantes. Cuando se usan marcadores moleculares, errores de genotipado, parentesco, interferencia y selección pueden alterar frecuencias observadas. En un doble intercambio entre marcadores extremos, las combinaciones externas pueden parecer parentales; por eso distancias genéticas grandes no se estiman linealmente a partir de fracción de gametos recombinantes.
+
+## Nivel avanzado
+
+### 7. Epistasis, penetrancia y expresividad
+Para dos genes independientes, si aa impide producción de un precursor requerido, fenotipos aaB_ y aabb pueden coincidir. Partir 9:3:3:1, combinar últimos grupos 3+1=4 → 9:3:4. No cambia segregación ni requiere ligamiento; cambia mapa genotipo-fenotipo. Penetrancia de genotipo es probabilidad de observar fenotipo definido en condiciones, edad y población específicas. Expresividad es grado o tipo entre quienes lo manifiestan. Si P(fenotipo|Aa)=0,7, no se puede agrupar heterocigotos automáticamente con AA. El modelo probabilístico completo suma P(fenotipo|g)P(g) para genotipos excluyentes. Rasgos cuantitativos pueden depender de múltiples loci y ambiente.
+
+### 8. Evidencia y validación
+Observaciones de frecuencia difieren de probabilidad por azar, supervivencia diferencial, sesgo de observación, error genotípico y codificación fenotípica. Un desvío de proporciones no identifica mecanismo sin alternativas. En un cruce de 100 observaciones con p=0,25, expectativa 25 y desviación estándar $\sqrt{100(0,25)(0,75)}=4,33$. Observar 29 no es necesariamente incompatibilidad. En M05 y A11 se estudian inferencia, contraste, tamaño muestral y múltiples hipótesis. En estudios genéticos reales familias comparten antecedentes; no considerar hermanos independientes para toda variable sin modelo.
+
+### 9. Límites
+Dominancia no se deduce solo de frecuencia alélica. Los gametos de una meiosis comparten cromosomas y no equivalen a muestreo independiente. Medir recombinación entre marcadores no cuenta todos los entrecruzamientos. Las categorías fenotípicas dependen de medición y contexto. No usar cuadros simples para rasgos multifactoriales.
+
+## Práctica y cierre
+
+### 10. Ejercicio guiado
+En AaBb×Aabb con independencia, calcula P(aaBb) y P(fenotipo doble dominante) si dominancia completa.
+<details>
+<summary>Solución paso a paso</summary>
+
+Locus A Aa×Aa: P(aa)=1/4, P(A_)=3/4. Locus B Bb×bb: P(Bb)=1/2, P(B_)=1/2. P(aaBb)=1/4×1/2=1/8. P(A_B_)=3/4×1/2=3/8. Verificar que producto requiere independencia.
+</details>
+
+### 11. Ejercicios independientes
+1. En Aa×Aa, probabilidad de cero aa en tres descendientes independientes.
+2. Testcross AB/ab con r=0,10: proporción de cuatro haplotipos.
+<details>
+<summary>Soluciones</summary>
+
+1. $(3/4)^3=27/64≈0,422$.
+2. AB,ab 0,45 cada; Ab,aB 0,05 cada; suma uno.
+</details>
+
+### 12. Integración
+Cruce AaBb×AaBb arroja tres fenotipos en proporción aproximadamente 9:3:4. ¿Es evidencia única de epistasis?
+<details>
+<summary>Solución razonada</summary>
+
+Es compatible con un modelo donde aa enmascara B, pero también clasificación, fenotipos no distinguibles o selección pueden generar agrupación. Verificar genotipos en cada clase, replicación, función de productos y alternativas. Comparar expectativa y variabilidad; no afirmar mecanismo solo por proporción.
+</details>
+
+### 13. Laboratorio
+Enumera gametos y productos de cruces, y modifica r en el [notebook](../lab.qmd). Comprueba normalización y diferencia entre fase acoplada y repulsión.
+
+### 14. Evaluación
+Deriva probabilidades desde meiosis, relaciona segregación con fenotipo y explica límites de ligamiento.
+
+### 15. Cierre
+*Allele, segregation, independent assortment, linkage, recombination, epistasis*. Continúa con genética humana.
+
+Fuentes de fundamentación: [@bio2] [@klug2006].
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U05 · Herencia mendeliana y genética humana](index.qmd)
+
+[Siguiente: L02 · Genética humana, genealogías y complejidad →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

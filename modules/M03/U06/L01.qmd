@@ -1,0 +1,131 @@
+---
+id: "M03.U06.L01"
+title: "PCR, cuantificación y controles moleculares"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 180
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M03.U05.L02"]
+objectives: [{"id": "M03.U06.L01.O01", "level": "fundamental", "critical": true, "description": "Explicar el mecanismo conceptual de amplificación"}, {"id": "M03.U06.L01.O02", "level": "rigorous", "critical": false, "description": "Derivar crecimiento y relaciones de Cq"}, {"id": "M03.U06.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar controles y límites de una medición"}]
+sources: ["bio2", "klug2006", "nhgri_pcr"]
+assets: ["assets/m03/pcr.png"]
+labs: ["M03.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M03](../index.qmd) › [U06](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M03.U06.L01 · 180 min orientativos.** Incluye teoría, ejercicios, práctica y repaso.
+
+- Explicar el mecanismo conceptual de amplificación.
+- Derivar crecimiento y relaciones de Cq.
+- Interpretar controles y límites de una medición.
+
+## Nivel fundamental
+
+### 1. Motivación
+La PCR (reacción en cadena de la polimerasa) permite amplificar una región de ADN mediante copia repetida de fragmentos delimitados. El interés aquí es entender la física y el modelo de medición, no ejecutar un protocolo experimental. En biología computacional muchos datos se generan después de amplificación; sus sesgos se propagan al análisis. Distinguir detección, cuantificación y validez del producto es fundamental.
+
+### 2. Principio molecular
+Cada ronda conceptual altera las condiciones térmicas para separar las cadenas, permitir asociación de oligonucleótidos complementarios (cebadores) y extender ADN nuevo mediante polimerasa. Los cebadores delimitan extremos y proporcionan 3′-OH; están orientados de modo que copia de ambas hebras produce un segmento delimitado. En rondas iniciales pueden aparecer productos de longitudes diferentes; el fragmento definido por ambos extremos se acumula luego. Temperatura, complementariedad, cinética y competencia condicionan especificidad; no proporciona certeza de identificar secuencia por presencia de producto. Un control de tamaño informa longitud, pero no necesariamente identidad. RT-PCR en contexto de ARN usa retrotranscripción para generar ADN complementario; qPCR registra señal de amplificación en tiempo real, y RT-qPCR combina ambas. El acrónimo RT puede confundirse con real-time; especificar método.
+
+![Curvas teóricas de amplificación a dos cantidades iniciales con la misma eficiencia. La línea horizontal indica umbral ideal de señal, no dato experimental.](../../../assets/m03/pcr.png){fig-alt="Curvas exponenciales de cantidades iniciales 10 y 100, a igual eficiencia; cruzan un umbral en ciclos diferentes."}
+
+## Nivel riguroso
+
+### 3. Modelo de amplificación
+Sea N_n número esperado de moléculas amplificables al ciclo n. Si una fracción efectiva E de moléculas produce una nueva por ciclo, con 0≤E≤1, $N_{n+1}=N_n+EN_n=(1+E)N_n$. Por inducción $N_n=N_0(1+E)^n$. E=1 es duplicación ideal; E=0 no crecimiento. Con N0=100,E=0,8,n=5, N=100×1,8⁵=1889,57. El valor fraccionario representa media del modelo, no molécula parcial. Las fases iniciales y limitación de reactivos, inhibición y saturación pueden violar exponencial. Si eficiencia cambia E_i, $N_n=N_0\prod_{i=0}^{n-1}(1+E_i)$; no se sustituye sin justificación por media aritmética de eficiencias. Se analiza aquí únicamente comportamiento matemático sintético.
+
+### 4. Umbral cuantitativo
+Supongamos señal proporcional a moléculas después de restar fondo: $F_n=cN_n$ con c>0. Definimos umbral F*, equivalente N*=F*/c, y Cq como ciclo ideal (real o interpolado) donde se alcanza umbral:
+$$N_*=N_0(1+E)^{Cq},$$
+$$Cq=\frac{\ln(N_*/N_0)}{\ln(1+E)}$$
+para E>0, N*>N0>0. Consecuencia: a igual E, umbral y respuesta, mayor N0 implica menor Cq. Para muestras A,B:
+$$\frac{N_{0,A}}{N_{0,B}}=(1+E)^{Cq_B-Cq_A}.$$
+Con E=1 y Cq_A=20,Cq_B=23, A tiene 8 veces más cantidad inicial amplificable en modelo. No implica ocho veces más células. Si eficiencias difieren, la relación no depende solo de diferencia de ciclos. Un Cq no detectado no equivale a cero ni debe imputarse arbitrariamente al último ciclo.
+
+### 5. Normalización relativa
+Para abundancia relativa de ARN, se compara objetivo T con referencia R y ambas condiciones A,B. Si eficiencias iguales de duplicación ideal y umbrales/respuesta por ensayo constantes entre condiciones, $\Delta Cq_A=Cq_{T,A}-Cq_{R,A}$, análogo B. Cociente de cocientes:
+$$\frac{T_A/R_A}{T_B/R_B}=2^{-\Delta\Delta Cq},\quad \Delta\Delta Cq=\Delta Cq_A-\Delta Cq_B.$$
+Derivación: T_A/T_B=2^{Cq_{T,B}-Cq_{T,A}}, R_A/R_B=2^{Cq_{R,B}-Cq_{R,A}}. Dividir, sumar exponentes y reorganizar produce fórmula. Ejemplo A: T=21,R=19, delta=2; B: T=24,R=20, delta=4; diferencial −2, factor relativo 4. No se usa referencia sin demostrar estabilidad; diferencias de extracción, eficiencia de transcripción inversa y composición pueden sesgar. Si solo se conoce Cq y no validez del ensayo, cálculo no prueba expresión diferencial.
+
+### 6. Calibración y controles
+En modelo de eficiencia constante, $Cq=\ln N_*/\ln(1+E)-\ln N_0/\ln(1+E)$. Si eje x=log₁₀ N0, pendiente $s=-\ln10/\ln(1+E)$, entonces $E=10^{-1/s}-1$. Una pendiente −3,322 en ideal duplica. Desviaciones de linealidad pueden ser inhibición, fondo o saturación. La incertidumbre se evalúa con replicación, rango validado, controles y método, no por fórmula sola. Conceptualmente un control sin molde evalúa señal por contaminación/productos no objetivo; control sin retrotranscripción examina contribución genómica en ensayo de ARN; control positivo comprueba capacidad de detectar señal adecuada; referencias y controles internos ayudan a identificar matriz y normalización. Resultados discordantes requieren investigación, no se reinterpretan como éxito. No se enseñan parámetros operativos de laboratorio ni diseño de cebadores.
+
+**Error de un ciclo en el modelo.** Si se transforma una diferencia de Cq en razón por (1+E)^d, un error aditivo de un ciclo multiplica o divide la estimación por 1+E, independientemente del valor de d. En modelo ideal E=1, una discrepancia de un ciclo supone factor dos. Si el contraste d es 3, razón esperada 8, pero valores 2 y 4 darían 4 y 16. Esto muestra que error en escala de ciclos se vuelve multiplicativo en escala de cantidad. No es un intervalo de confianza, porque no se ha especificado una distribución de error. De modo semejante, en escala log₂ el efecto se expresa aditivamente. Una medición cercana al fondo puede tener incertidumbre grande y resultados no detectados; no se fuerza a seguir el modelo exponencial. Las prácticas numéricas se limitan a cantidades ficticias y no determinan qué procedimiento se debe usar en un laboratorio.
+
+## Nivel avanzado
+
+### 7. Fluctuaciones y sesgo de amplificación
+Una molécula que aporta descendientes en varias rondas crea correlación entre copias. Muchas lecturas pueden proceder de pocos originales; el número de lecturas no siempre mide número de moléculas independientes. A igual N0, dos regiones con E=0,8 y E=0,9, tras 10 rondas idealizadas tienen razón $(1,9/1,8)^{10}\approx1,72$ a favor de segunda. Pequeña diferencia de eficiencia se magnifica. Este modelo explica por qué se valida el ensayo y controla amplificación antes de cuantificar, sin convertir valores sintéticos en parámetros de ejecución.
+
+### 8. Aplicaciones y evidencia
+PCR puede apoyar identificación de regiones o generación de material para análisis; identidad debe verificarse mediante evidencia específica. qPCR mide señal y su relación calibrada con cantidad de moléculas que llegan al ensayo, no función génica ni estado clínico. Secuenciación y bibliotecas de M08 incorporan sesgos de preparación, duplicados y cobertura. En estudios de expresión se distingue réplica técnica de biológica; muchas réplicas técnicas no sustituyen sujetos o muestras independientes. 
+
+### 9. Límites
+No se aplica $2^{-\Delta\Delta Cq}$ sin eficiencias y referencias apropiadas. La ecuación de amplificación no predice saturación ni detecta especificidad. Una señal ausente no prueba que no exista objetivo. La lección no proporciona protocolo experimental ni asesoramiento diagnóstico.
+
+## Práctica y cierre
+
+### 10. Ejercicio guiado
+Dos muestras tienen Cq 18 y 21, eficiencia ideal igual E=0,9. Calcula cociente inicial.
+<details>
+<summary>Solución paso a paso</summary>
+
+Cruzan mismo umbral; N_A(1,9)^18=N_B(1,9)^21. Dividir por N_B(1,9)^18: N_A/N_B=(1,9)^3=6,859. Con E=1 sería 8; no sustituir automáticamente por 2.
+</details>
+
+### 11. Ejercicios independientes
+1. N0=20,E=0,5,n=4: cantidad esperada.
+2. A: CqT=22,R=20; B: CqT=25,R=21; bajo ideal, factor relativo A/B.
+<details>
+<summary>Soluciones</summary>
+
+1. 20×1,5⁴=101,25.
+2. Delta A=2; B=4; delta-delta=-2; 2²=4. Solo relativo bajo condiciones.
+</details>
+
+### 12. Integración
+Una muestra presenta Cq más bajo pero control de referencia cambia y hay señal en control sin molde. ¿Puede concluirse mayor expresión?
+<details>
+<summary>Solución razonada</summary>
+
+No. La referencia variable cuestiona normalización y señal sin molde cuestiona especificidad/contaminación. Se debe revisar validez y controles, no aplicar cálculos a un ensayo no validado. Cq por sí solo no mide expresión relativa fiable.
+</details>
+
+### 13. Laboratorio
+Ejecuta simulaciones de amplificación y umbral en el [notebook](../lab.qmd). Son ejercicios numéricos exclusivamente; no datos de laboratorio ni instrucciones experimentales.
+
+### 14. Evaluación
+Explica el mecanismo conceptual, deriva razón de umbrales, justifica supuestos y límites de cuantificación.
+
+### 15. Cierre
+*PCR, reverse transcription, Cq, amplification efficiency, reference gene*. Continúa con edición y evidencia funcional.
+
+Fuentes de fundamentación: [@bio2] [@klug2006] [@nhgri_pcr].
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U06 · Herramientas moleculares y proyecto integrador](index.qmd)
+
+[Siguiente: L02 · CRISPR, evidencia funcional y anotación de genes →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

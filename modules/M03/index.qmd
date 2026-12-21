@@ -1,0 +1,47 @@
+---
+title: "M03 · Biología molecular y genética"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › M03
+:::
+
+<!-- study-location:end -->
+
+::: {.callout-important}
+## En revisión
+Material de referencia en desarrollo. No habilita el inicio formal del programa ni sustituye la revisión académica.
+:::
+
+**40 horas · 6 unidades · 12 lecciones · 36 objetivos.** Prerrequisitos: [M01](../M01/index.qmd) y [M02](../M02/index.qmd). Del ADN y cromosomas a los mecanismos de expresión, regulación, transmisión y estudio molecular.
+
+## Ruta
+- [Información hereditaria y arquitectura del genoma](U01/index.qmd) — 6 h
+- [Replicación, mutación y reparación](U02/index.qmd) — 7 h
+- [Expresión de la información genética](U03/index.qmd) — 7 h
+- [Regulación de genes y epigenética](U04/index.qmd) — 7 h
+- [Herencia mendeliana y genética humana](U05/index.qmd) — 7 h
+- [Herramientas moleculares y proyecto integrador](U06/index.qmd) — 6 h
+
+## Material de estudio
+
+- [Laboratorio y proyecto de anotación de un gen](lab.qmd).
+- [Repaso y formulario](review.qmd).
+- [Bibliografía y recursos](resources.qmd).
+- Evaluación formal independiente por chat y retención, después de autorizar el estudio; rúbrica 25/15/25/20/15, mínimo 90 y objetivos críticos.
+
+No hay datos clínicos, experimentos de edición ni interpretación diagnóstica. Las aplicaciones patológicas se reservan para las puertas fisiológicas e inmunológicas del currículo.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Bibliografía y recursos](../M02/resources.qmd)
+
+[Siguiente: U01 · Información hereditaria y arquitectura del genoma →](U01/index.qmd)
+
+[Programa completo](../../curriculum.qmd)
+:::
+
+<!-- study-navigation:end -->

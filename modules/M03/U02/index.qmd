@@ -1,0 +1,32 @@
+---
+title: "Replicación, mutación y reparación"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M03](../index.qmd) › U02
+:::
+
+<!-- study-location:end -->
+
+**M03.U02 · 7 horas orientativas.**
+
+- [Replicación del ADN y fidelidad](L01.qmd) (210 min)
+- [Variantes genómicas y reparación del ADN](L02.qmd) (210 min)
+
+Reconstruye mecanismos, deducciones y controles sin apuntes; contrasta las limitaciones.
+
+[Resumen](../review.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Cromosomas, cromatina y organización de genes](../U01/L02.qmd)
+
+[Siguiente: L01 · Replicación del ADN y fidelidad →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

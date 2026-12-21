@@ -1,0 +1,126 @@
+---
+id: "M03.U01.L02"
+title: "Cromosomas, cromatina y organización de genes"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 180
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M03.U01.L01"]
+objectives: [{"id": "M03.U01.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir cromosomas, genes, transcritos y regiones reguladoras"}, {"id": "M03.U01.L02.O02", "level": "rigorous", "critical": false, "description": "Calcular compactación y traducir coordenadas"}, {"id": "M03.U01.L02.O03", "level": "advanced", "critical": false, "description": "Interpretar mapas genómicos y accesibilidad"}]
+sources: ["bio2", "klug2006", "alberts6", "ncbi_hbb"]
+assets: ["assets/m03/chromatin.png"]
+labs: ["M03.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M03](../index.qmd) › [U01](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M03.U01.L02 · 180 min orientativos.** Incluye teoría, ejercicios, práctica y repaso.
+
+- Distinguir cromosomas, genes, transcritos y regiones reguladoras.
+- Calcular compactación y traducir coordenadas.
+- Interpretar mapas genómicos y accesibilidad.
+
+## Nivel fundamental
+
+### 1. Motivación
+Un cromosoma no consiste en una lista de genes separados sin interacción: es ADN organizado con proteínas, topología, regiones regulatorias y restricciones espaciales. En una célula somática humana diploide típica hay 46 cromosomas nucleares en G1; esta cuenta varía según tipo, etapa, dotación y anomalías. El genoma nuclear haploide es del orden de miles de millones de pares de bases; el ADN mitocondrial posee organización distinta. Un ensamblaje de referencia es una representación computacional de secuencias; no es el genoma exacto de cada individuo.
+
+### 2. Cromosomas y cromatina
+Un locus es una ubicación genómica; una región homóloga ocupa posiciones correspondientes aunque sus alelos difieran. Cromatina es el complejo de ADN, histonas y otras proteínas asociadas. El nucleosoma contiene aproximadamente 147 bp de ADN enrollado alrededor de un octámero: dos copias de H2A, H2B, H3 y H4. El ADN enlazador conecta nucleosomas y H1 puede contribuir a organización. Las cargas básicas de histonas y el fosfato negativo facilitan asociación; la estructura no es un carrete rígido universal. La cromatina se pliega de forma variable y heterogénea; no se presupone una fibra regular de 30 nm en toda célula. Regiones accesibles e inaccesibles cambian con identidad y ciclo celular. Centrómero y telómero (extremos) tienen funciones especiales en segregación y estabilidad, no son simples límites de genes.
+
+![Relación jerárquica ADN, nucleosoma, cromatina y cromosoma; las flechas indican empaquetamiento de escala, no una secuencia obligatoria de plegamiento.](../../../assets/m03/chromatin.png){fig-alt="Cuatro niveles de organización del ADN con recuadros y flechas rotuladas."}
+
+Un gen codificante eucariota suele contener región transcrita con exones e intrones. Exones son regiones retenidas en un transcrito maduro concreto; pueden contener regiones no traducidas (UTR). La secuencia codificante CDS es parte de ese ARN; entre inicio y terminación contiene codones. Un promotor ayuda a iniciar transcripción, y potenciadores pueden actuar a distancia según contexto. Ni todos los genes codifican proteínas ni todas las regiones regulatorias están dentro del intervalo anotado.
+
+## Nivel riguroso
+
+### 3. Escala de compactación y topología
+Para $3,1\times10^9$ bp (orden de magnitud haploide ilustrativo), longitud B-ADN extendida $L=3,1\times10^9(0,34$ nm$)=1,054$ m; dos copias corresponden aproximadamente a 2,1 m. Un núcleo de diámetro 10 µm es $10^{-5}$ m: $2,1/10^{-5}=2,1\times10^5$, cociente de longitudes ilustrativo, no factor volumétrico ni número de plegados. La longitud no cabe como segmento recto, pero una cadena flexible puede ocupar volumen pequeño. La topología del ADN circular cerrado o dominio con extremos restringidos permite definir número de enlace $Lk$ de las cadenas, giro $Tw$ y contorsión $Wr$, con $Lk=Tw+Wr$. Si $Lk$ no cambia, una variación de giro se compensa con cambio de contorsión; topoisomerasas modifican $Lk$ mediante cambios controlados en continuidad de cadenas. Un ADN lineal con extremos libres no conserva necesariamente el mismo número de enlace. Se retomará topología y mecánica de polímeros más adelante.
+
+### 4. Intervalos y orientación
+Los genomas se almacenan como secuencias orientadas. En una representación 1-based cerrada, intervalo [a,b] incluye ambos extremos, longitud $b-a+1$. En convención 0-based semiabierta [s,e), posiciones válidas son s hasta e−1, longitud $e-s$. Correspondencia: $s=a-1,e=b$. Si a=101 y b=180, contiene 80 bases; en 0-based [100,180). No se cambia b. Un gen en hebra inversa puede tener coordenadas ordenadas de menor a mayor pero la transcripción va hacia coordenadas decrecientes. Extraer segmento de referencia y realizar complemento inverso da secuencia orientada del transcrito antes del procesamiento. Se preserva ensamblaje, versión de secuencia y convención al comunicar coordenadas.
+
+### 5. Exones, intrones y diferentes productos
+Supón tres exones transcritos E1 de 90 nt, E2 de 60 y E3 de 120; dos intrones de 200 y 400. Longitud transcrita inicial simplificada 870 nt; maduro E1+E2+E3 270 nt sin cola poli(A) añadida. Una isoforma E1+E3 tiene 210 nt. Si E2 es codificante y su exclusión deja intacta fase, 60 nt equivale a 20 codones; si se elimina una región no múltiplo de tres dentro de CDS puede desplazar marco. No se infiere proteína contando todos los nt del ARN: las UTR no se traducen como CDS principal, y los codones de terminación no son aminoácidos. La accesibilidad de cromatina puede facilitar unión de reguladores, pero no asegura un ARNm abundante.
+
+### 6. Medición estructura-función
+Microscopía y citogenética caracterizan cromosomas visibles; técnicas de secuenciación recuperan intervalos y variantes. Ensayos de accesibilidad (ATAC-seq, desarrollado en M15) usan preferencia de una transposasa por ADN accesible; la inserción se detecta indirectamente por secuenciación. Contactos cromatínicos se estiman con capturas de proximidad (Hi-C); un contacto frecuente es estadístico, no una distancia exacta ni un enlace permanente. Anotaciones de genes combinan evidencia experimental y predicción; pueden cambiar con versión y especie. Las operaciones matemáticas de intervalo no prueban que una región esté activa.
+
+**Estructura de un registro y su geometría.** En un gen ficticio de hebra positiva con exones [100,160), [220,280), [400,490), longitud exónica es 60+60+90=210 nt; longitud del intervalo cubierto es 490−100=390 bp. Los huecos intermedios suman 180 bp. En un transcrito con primer exón parcialmente UTR (30 nt) y último exón con 30 nt UTR, CDS simplificada mide 150 nt incluyendo stop; 150/3=50 codones, 49 aminoácidos si uno es stop. Si se salta el segundo exón, CDS pierde 60 nt y podría conservar marco, pero puede cambiar inicio o parada. Las uniones en ARN son nuevas adyacencias respecto al genoma. Una variante de coordenada 205 no pertenece a exones descritos; puede estar en intrón, sin que ello demuestre ausencia de función. En un registro real las fases GFF y coordenadas de CDS deben consultarse por isoforma, no inferirse de la longitud global. El ejemplo se construye desde geometría elemental precisamente para preparar anotación computacional posterior.
+
+## Nivel avanzado
+
+### 7. Índices y reproducibilidad de una anotación
+Consulta [HBB en NCBI Gene](https://www.ncbi.nlm.nih.gov/gene/3043). Es un gen codificante humano en 11p15.4 y tiene tres exones anotados en su registro. Para GRCh38.p14 el intervalo del registro consultado es NC_000011.10:5225464–5227071 en hebra complementaria; longitud $5227071-5225464+1=1608$ bp. Es intervalo genómico del registro, no la longitud de ARN ni proteína. Hay diferencias de ensamblaje y anotación entre GRCh37 y GRCh38; registra acceso, versión y fecha. Un símbolo de gen es legible pero no sustituye un identificador estable ni una versión molecular.
+
+### 8. Aplicación en genética computacional
+Una variante puede solapar varios transcritos o regiones con consecuencias diferentes. Si dos intervalos semiabiertos [a,b) y [c,d) intersectan, la longitud es $\max(0,\min(b,d)-\max(a,c))$. Se obtiene al escoger límite izquierdo máximo y derecho mínimo; si derecho ≤ izquierdo, el conjunto es vacío. Para [100,180) y [160,220) la intersección [160,180) tiene 20 bases. Este cálculo fundamentará BED/GFF, anotación de variantes y enriquecimientos posteriores. La intersección geométrica no demuestra regulación, causalidad o efecto proteico.
+
+### 9. Límites
+Cromatina abierta no equivale a gen expresado; gen expresado no equivale a proteína activa. No mezcles coordenadas de ensamblajes. La definición de gen/isoforma se especifica por registro y anotación; anotaciones incompletas o discrepantes no son necesariamente errores experimentales. Las regiones repetitivas y homólogas pueden dificultar medición.
+
+## Práctica y cierre
+
+### 10. Ejercicio guiado
+Transforma [501,580] 1-based a 0-based, calcula la longitud, y determina intersección con [550,610).
+<details>
+<summary>Solución paso a paso</summary>
+
+Inicio=501−1=500, fin=580, intervalo [500,580). Longitud=80. Máximo de inicios=550; mínimo de finales=580. Intersección [550,580), longitud 30. Verifica que la posición 580 en convención 0-based no forma parte del primer intervalo.
+</details>
+
+### 11. Ejercicios independientes
+1. Para 1500 bp calcula longitud B-ADN; relación respecto a un tamaño de 100 nm.
+2. Dos exones de 100 y 140 nt separados por intrón 350 nt: da longitud inicial y madura simplificada.
+<details>
+<summary>Soluciones</summary>
+
+1. 1500×0,34=510 nm, cociente 5,1. No equivale a volumen ni conformación real.
+2. Inicial=100+350+140=590 nt; madura=240 nt, sin incluir modificaciones o cola. No puedes inferir CDS sin anotación.
+</details>
+
+### 12. Integración
+Un gen en hebra inversa aparece en [1000,2000] y una variante en posición 1000. ¿Está al inicio de la transcripción?
+<details>
+<summary>Solución razonada</summary>
+
+La posición pertenece al intervalo, pero si la transcripción va por hebra inversa, el extremo hacia coordenadas mayores corresponde al lado 5′. Posición 1000 está hacia el extremo 3′ del intervalo. No identificamos promotor ni consecuencia sin anotación de transcrito y región.
+</details>
+
+### 13. Laboratorio
+Verifica longitudes y solapamientos con las funciones del [notebook](../lab.qmd). Documenta una anotación de HBB sin descargar datos personales.
+
+### 14. Evaluación
+Diferencia ADN, cromatina, locus, transcrito y CDS. Justifica conversiones de coordenadas y explica qué mide cada método.
+
+### 15. Cierre
+*Chromatin, nucleosome, locus, transcript, exon, genome assembly*. Continúa con replicación.
+
+Fuentes de fundamentación: [@bio2] [@klug2006] [@alberts6] [@ncbi_hbb].
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · ADN, ARN y evidencia de la información genética](L01.qmd)
+
+[Siguiente: U02 · Replicación, mutación y reparación →](../U02/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -1,0 +1,124 @@
+---
+id: "M03.U06.L02"
+title: "CRISPR, evidencia funcional y anotación de genes"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 180
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M03.U06.L01"]
+objectives: [{"id": "M03.U06.L02.O01", "level": "fundamental", "critical": true, "description": "Explicar reconocimiento y reparación en edición conceptual"}, {"id": "M03.U06.L02.O02", "level": "rigorous", "critical": false, "description": "Calcular proporciones y límites de evidencia"}, {"id": "M03.U06.L02.O03", "level": "advanced", "critical": false, "description": "Documentar un gen humano sin interpretación clínica"}]
+sources: ["bio2", "nhgri_editing", "ncbi_hbb"]
+assets: ["assets/m03/crispr.png"]
+labs: ["M03.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M03](../index.qmd) › [U06](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M03.U06.L02 · 180 min orientativos.** Incluye teoría, ejercicios, práctica y repaso.
+
+- Explicar reconocimiento y reparación en edición conceptual.
+- Calcular proporciones y límites de evidencia.
+- Documentar un gen humano sin interpretación clínica.
+
+## Nivel fundamental
+
+### 1. Motivación
+Una herramienta de edición genómica permite estudiar causalidad molecular mediante perturbación de una región. No equivale a medir una asociación, y editar un ADN no garantiza el fenotipo esperado. El objetivo de esta lección es comprender principios, tipos de evidencia y responsabilidad científica, no diseñar o ejecutar edición. Las perturbaciones reales requieren infraestructura, autorizaciones y controles especializados. Nuestro proyecto será únicamente una anotación pública de un gen humano normal con secuencias sintéticas de práctica.
+
+### 2. De un sistema natural a reconocimiento programable
+CRISPR designa arreglos repetitivos y espaciadores presentes en sistemas de defensa adaptativa de algunas bacterias y arqueas. En un proceso natural, fragmentos de elementos genéticos externos pueden quedar registrados como espaciadores; transcripción y procesamiento producen ARN asociados a proteínas Cas que reconocen secuencias complementarias según sistema. El reconocimiento combina complementariedad y requisitos de contexto. En variantes de tecnologías de edición, una nucleasa como Cas9 puede reconocer ADN dirigido por ARN guía y producir una rotura de ambas cadenas; hay sistemas con requisitos distintos y otras funciones. PAM es un motivo adyacente reconocido por ciertos sistemas, no parte del ARN que se aparea con el objetivo. No se requiere estudiar secuencias de guía concretas, reglas de diseño ni parámetros operativos. La reparación celular condiciona resultados: unión de extremos puede conservar secuencia o modificarla, reparación usando molde puede producir cambios diferentes. También existen herramientas de regulación sin corte y tecnologías de modificación sin rotura clásica; cada una tiene mecanismos y límites propios.
+
+![Reconocimiento conceptual, perturbación y resultados posibles de reparación. Las flechas son eventos alternativos, no instrucciones ni garantía de edición.](../../../assets/m03/crispr.png){fig-alt="Complejo de reconocimiento conceptual, perturbación y ramas de reparación con conservación o modificación de secuencia, seguido de evaluación."}
+
+## Nivel riguroso
+
+### 3. De perturbación a hipótesis funcional
+Si un producto proteico participa en proceso normal, una perturbación puede modificar abundancia o actividad; medir fenotipo antes/después y comparar con controles ayuda a evaluar su papel. Perturbar secuencia en una CDS puede alterar marco, pero también quedar sin cambio o afectar procesamiento. Una perturbación de regulación puede cambiar expresión sin cortar ADN. La identidad de secuencia objetivo y el estado real de los productos deben verificarse independientemente. La inferencia se complica por cambios no previstos, respuestas a daño, compensación, población mixta y selección de células. Los controles conceptuales incluyen comparación apropiada sin perturbación objetivo y evidencia independiente del mecanismo; un solo ensayo no demuestra causalidad. Rescate de función en investigación, cuando es posible y seguro, aporta evidencia adicional, pero puede alterar dosis o introducir artefactos. No se dan procedimientos experimentales.
+
+### 4. Fracción de resultados e incertidumbre
+Se considera un ejemplo ficticio de clasificación de lecturas donde 60 son clase A conservada, 25 B alterada y 15 C no clasificada. Proporción B sobre todas 0,25; entre clasificadas $25/(60+25)=0,2941$. Estas son cantidades diferentes; excluir C cambia denominador y puede sesgar si C no es aleatoria. Para n lecturas independientes con probabilidad p de resultado B, K suma indicadores, E[K]=np, Var[K]=np(1−p); Var[K/n]=p(1−p)/n. Con p=0,25,n=100, desviación ≈0,0433. Las lecturas de una molécula no son independientes y clases pueden confundirse. El cálculo no evalúa eficacia real, seguridad, tipo de cambio, ni permite diseñar intervenciones.
+
+### 5. De genotipo a función: un modelo de mezcla
+Supón población ficticia formada por dos estados, con fracción f del estado alterado y actividad media A1 por célula, resto A0. Promedio $\bar A=fA_1+(1-f)A_0$ si pesos por célula iguales. Para f=0,4, A1=2, A0=10, media 6,8. Un cambio medio no determina f o A1 separadamente. Si observamos 6,8 y conocemos A0=10, ecuación $f(A_1-10)=-3,2$. Con f=0,8, A1=6 también da 6,8. Identificabilidad requiere medir composición y actividad específica. Si f se estima por lecturas alélicas no se equivale automáticamente a fracción de células portadoras; número de copias y distribución influyen (U02.L02).
+
+### 6. Reproducibilidad y anotación
+Una relación gen-proteína requiere identificadores inequívocos: organismo, ensamblaje, cromosoma, hebra, gen, transcrito, CDS, versión y proteína. Para HBB consulta NCBI Gene ID 3043; revisa ubicación, tres exones, transcritos RefSeq y producto anotado. Anota fecha de consulta y versión de cada registro; no copies libros ni datos personales. Una secuencia FASTA comienza con cabecera y líneas de bases; para esta práctica las secuencias del notebook son inventadas (no guías ni objetivo de edición). Traducción de una CDS requiere orientación, marco y tabla genética; no concatenar gen completo. Si comparas variantes inventadas, declara referencia y convención, calcula únicamente cambio de codón bajo modelo. No se realiza edición ni se proponen dianas.
+
+**Qué significa una observación funcional.** Si un gen participa en producción molecular normal, una alteración de secuencia puede cambiar cantidad de ARN, composición de isoformas, estabilidad de proteína o actividad. Las cuatro observaciones no son intercambiables. Un fenotipo celular puede aparecer por pérdida directa del producto, respuesta general a daño, cambios de composición o adaptación; se requiere un mapa explícito: mecanismo propuesto → variable observable → instrumento → control → interpretación. Ejemplo sin intervención real: en una comparación ficticia donde la abundancia de ARN se reduce a la mitad, comprobar que la proteína no cambia pondría en cuestión una hipótesis de efecto proporcional inmediato; no descartaría otros efectos. Registrar una anotación pública es distinto de identificar una intervención: el objetivo del proyecto es comprender estructura y referencia, ensamblaje y producto. No se usan datos privados, guías de ARN, parámetros operativos ni objetivos de modificación.
+
+## Nivel avanzado
+
+### 7. Evidencia causal y límites éticos
+Un fenotipo emergente no determina causa única: se necesitan convergencia de evidencia molecular, función, tiempo, replicación biológica y diseño. Una manipulación puede tener consecuencias no previstas; datos de edición no garantizan beneficio o seguridad. En humanos se distinguen investigación somática y cambios heredables; implicaciones de consentimiento, justicia, privacidad y generaciones futuras son diferentes. No extrapolar resultados de modelos a terapia. Los análisis futuros en cáncer o inmunología requerirán fisiología, fisiopatología, diseño y evidencia específica. La precisión de una tecnología no sustituye evaluación ética ni autorización de investigación.
+
+### 8. Proyecto de transición a bioinformática
+La ficha de HBB conectará ADN genómico, exones, transcriptos, CDS y proteína. Registra fuentes y unidades, reproduce una aritmética de intervalo, compara hebra codificante y molde mediante una secuencia inventada, traduce codones y explica limitaciones de la anotación. Para una variante ficticia en ese fragmento inventado, describe consecuencia de codón, no predigas enfermedad. En M07 se aprenderá a manejar datos de secuencias con formatos y alineamientos formales; M08 sobre medición y calidad. El proyecto adopta un mapa desde mecanismo normal a dato, en coherencia con los principios del currículo.
+
+### 9. Límites
+No confundir reconocimiento complementario con especificidad absoluta. Una rotura no implica edición definida; una modificación detectada no implica función alterada ni seguridad. No comparar proporciones sin denominadores y controles. No generar guías, protocolos, diseño de perturbaciones o datos identificables de personas.
+
+## Práctica y cierre
+
+### 10. Ejercicio guiado
+Un conjunto sintético incluye 120 lecturas, 84 clasificadas como referencia, 24 como diferentes, 12 inciertas. Calcula ambas proporciones diferentes.
+<details>
+<summary>Solución paso a paso</summary>
+
+Sobre total, 24/120=0,20. Sobre clasificadas, total 84+24=108, 24/108=0,2222. No sabemos qué contienen las 12 inciertas; diferencia refleja denominador, no mejora de resultado.
+</details>
+
+### 11. Ejercicios independientes
+1. Si f=0,25, A0=12,A1=4, calcula actividad media.
+2. Un fragmento sintético CDS 5′-ATGGAATAA-3′. Compara con 5′-ATGGAGTAA-3′.
+<details>
+<summary>Soluciones</summary>
+
+1. 0,25×4+0,75×12=10. No se deduce unívocamente f de media sin A0 y A1.
+2. AUG GAA UAA y AUG GAG UAA: M E stop en ambos con código estándar; sustitución sinónima. No prueba igualdad de ARN, estabilidad o función.
+</details>
+
+### 12. Integración
+Una perturbación produce cambio de ARN, pero no de actividad proteica. ¿Qué hipótesis distingues?
+<details>
+<summary>Solución razonada</summary>
+
+Puede existir compensación por traducción, degradación, isoformas o reserva proteica; el ensayo de actividad podría medir otra función o mezcla. Documentar secuencia y producto, medir proteínas y actividad en contexto comparable, controles y temporalidad. No se afirma eficacia de tecnología ni efecto clínico.
+</details>
+
+### 13. Laboratorio
+Completa el [proyecto integrador](../lab.qmd) con registro público y secuencias inventadas. No requiere laboratorio, credenciales, datos personales ni servicios pagos.
+
+### 14. Evaluación
+Reconstruye reconocimiento y reparación en términos conceptuales, calcula proporciones, distingue evidencia causal y documenta un gen humano.
+
+### 15. Cierre
+*Genome editing, CRISPR, repair outcome, gene annotation, functional evidence*. Repasa M03 antes de iniciar evolución; el estudio formal permanece pendiente hasta autorización.
+
+Fuentes de fundamentación: [@bio2] [@nhgri_editing] [@ncbi_hbb].
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · PCR, cuantificación y controles moleculares](L01.qmd)
+
+[Siguiente: Laboratorio y proyecto →](../lab.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

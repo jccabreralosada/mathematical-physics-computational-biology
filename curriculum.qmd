@@ -10,7 +10,7 @@ title: "Plan de estudios V3.1"
 |---|---|---:|---|
 | M01 | [Química y bioquímica](modules/M01/index.qmd) | 25 | En revisión |
 | M02 | [Biología celular](modules/M02/index.qmd) | 25 | En revisión |
-| M03 | Biología molecular y genética | 40 | Planificado |
+| M03 | [Biología molecular y genética](modules/M03/index.qmd) | 40 | En revisión |
 | M04 | Evolución, microbiología y sistemas | 20 | Planificado |
 | M05 | Matemáticas, probabilidad y bioestadística | 45 | Planificado |
 | M06 | R y Python científico | 30 | Planificado |

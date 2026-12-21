@@ -1,0 +1,32 @@
+---
+title: "Expresión de la información genética"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M03](../index.qmd) › U03
+:::
+
+<!-- study-location:end -->
+
+**M03.U03 · 7 horas orientativas.**
+
+- [Transcripción y procesamiento del ARN](L01.qmd) (210 min)
+- [Código genético, traducción y proteínas](L02.qmd) (210 min)
+
+Reconstruye mecanismos, deducciones y controles sin apuntes; contrasta las limitaciones.
+
+[Resumen](../review.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Variantes genómicas y reparación del ADN](../U02/L02.qmd)
+
+[Siguiente: L01 · Transcripción y procesamiento del ARN →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

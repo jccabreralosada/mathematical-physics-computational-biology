@@ -1,0 +1,128 @@
+---
+id: "M03.U04.L02"
+title: "Epigenética, cromatina y memoria celular"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 210
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M03.U04.L01"]
+objectives: [{"id": "M03.U04.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir secuencia, estado epigenético y regulación"}, {"id": "M03.U04.L02.O02", "level": "rigorous", "critical": false, "description": "Calcular proporciones de metilación y modelos de recambio"}, {"id": "M03.U04.L02.O03", "level": "advanced", "critical": false, "description": "Interpretar mediciones y confusores"}]
+sources: ["bio2", "klug2006", "nhgri_epigenetics"]
+assets: ["assets/m03/epigenetics.png"]
+labs: ["M03.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M03](../index.qmd) › [U04](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M03.U04.L02 · 210 min orientativos.** Incluye teoría, ejercicios, práctica y repaso.
+
+- Distinguir secuencia, estado epigenético y regulación.
+- Calcular proporciones de metilación y modelos de recambio.
+- Interpretar mediciones y confusores.
+
+## Nivel fundamental
+
+### 1. Motivación
+Células con genomas muy parecidos mantienen identidades distintas a través de ciclos de vida. La epigenética estudia cómo estados de regulación y organización cromatínica se establecen y mantienen sin cambiar necesariamente la secuencia. Definiciones históricas enfatizan herencia a través de divisiones; otras usan un significado operativo más amplio de mecanismos cromatínicos. No toda modificación transitoria es memoria heredable. Distinguir estado medido, mecanismo y persistencia permite interpretar datos.
+
+### 2. Mecanismos de modificación
+En mamíferos, metilación del ADN ocurre principalmente en citosinas de dinucleótidos CpG (5-metilcitosina). En promotores ricos en CpG, metilación puede asociarse con represión, pero en cuerpos génicos y otros contextos la relación varía. Metiltransferasas de novo pueden establecer marcas, enzimas de mantenimiento como DNMT1 contribuyen a restaurarlas tras replicación reconociendo estados hemimetilados junto a colaboradores; enzimas TET oxidan metilcitosina y participan en desmetilación. Pérdida pasiva por replicación sin mantenimiento y procesos activos son distintos. 
+
+Histonas pueden modificarse en residuos: acetilación de lisinas neutraliza carga positiva y crea sitios reconocidos por proteínas, modificando interacciones; metilación puede asociarse a estados diferentes según residuo y contexto (por ejemplo H3K4me3 suele asociarse a promotores activos; H3K27me3 a represión Polycomb). No existe equivalencia universal de «metilación = apagado». Complejos escritores, borradores y lectores depositan, retiran o reconocen modificaciones; remodeladores dependientes de ATP alteran posición o composición de nucleosomas. ARN no codificante puede contribuir a reclutamiento de complejos. El estado aparece por interacción entre señales, secuencia y ambiente.
+
+![Esquema de mantenimiento de metilación tras replicación y alternativa de pérdida pasiva. Los puntos representan marcas químicas, no cambios de base.](../../../assets/m03/epigenetics.png){fig-alt="ADN marcado en ambas hebras, tras replicación hemimetilado, y resultados alternativos de mantenimiento o dilución."}
+
+Impronta genómica implica expresión dependiente de origen parental en ciertos loci, asociada a marcas establecidas durante formación de gametos; no es una ley general para todos los genes. Inactivación del X es un mecanismo de compensación de dosis en muchos mamíferos; elección, propagación y mantenimiento son complejos, algunos genes escapan y no todos los contextos siguen la misma regla. Reprogramación en gametogénesis y desarrollo puede borrar muchas marcas; memoria celular no es lo mismo que transmisión transgeneracional.
+
+## Nivel riguroso
+
+### 3. Modelo de dilución pasiva
+Define f_n como fracción de citosinas relevantes marcadas después de n rondas, contadas sobre ambas hebras. Si ADN duplica, cada citosina antigua persiste y nueva complementaria nace sin marca. Sin mantenimiento, nueva cantidad de sitios es doble y marcas se conservan: $f_{n+1}=f_n/2$. Por inducción $f_n=f_0/2^n$. Con f0=0,8 y n=3, f=0,10. Si cada nueva citosina frente a marcada recibe marca con probabilidad m (mantenimiento ideal) y no hay otros procesos, marcas esperadas se multiplican por 1+m; sitios por 2, luego $f_{n+1}=(1+m)f_n/2$. Para m=0,9, cada ronda conserva 0,95 de fracción; tras tres, 0,8×0,95³≈0,686. No representa patrón individual ni corrección de sitios no marcados. Este modelo exige división sincronizada y ausencia de establecimiento y pérdidas adicionales.
+
+### 4. Modelo de transición continuo
+Sea f fracción marcada de sitios comparables, tasa de adquisición a por sitio no marcado y pérdida b por marcado. En dt, incremento esperado a(1−f)dt y decremento bfdt, entonces $\dot f=a-(a+b)f$. Para a+b>0, $f_*=a/(a+b)$. Definiendo u=f−f*, $\dot u=-(a+b)u$, solución $f(t)=f_*+(f_0-f_*)e^{-(a+b)t}$. Si a=0,03 y b=0,01 h⁻¹, f*=0,75 y tiempo característico 25 h. Desde 0,25 a 50 h, $0,75-0,5e^{-2}=0,6823$. Para 0≤f0≤1, solución convexa entre f0 y f*, por lo que se conserva intervalo físico. Si ambas tasas cero, f constante; no usar fórmula de equilibrio dividiendo por cero. No equivale al modelo discreto de división, pues resume transiciones sin distinguir ciclo.
+
+### 5. Estimación de metilación
+Un ensayo de bisulfito clásico convierte muchas citosinas no metiladas en una forma leída como T, mientras 5mC permanece como C; otros estados como 5hmC pueden no distinguirse sin variantes del método. Con 80 lecturas C y 20 T en un sitio, estimación ideal beta=80/(80+20)=0,8 tras calidad y conversión adecuadas. Si n lecturas son independientes, desviación estándar binomial aproximada $\sqrt{0,8(0,2)/100}=0,04$. Cobertura baja, conversión incompleta, sesgos y heterogeneidad entre moléculas afectan. Esta proporción no identifica qué células portan marcas. Una variante genética que elimina CpG puede alterar lectura y comparabilidad; se requiere contexto.
+
+### 6. Mezclas y heterogeneidad
+Para dos poblaciones con proporción q y metilaciones f1,f2 y contribución molecular igual, medida agregada $\bar f=q f_1+(1-q)f_2$. Si f1=0,9,f2=0,1; q de 0,2 a 0,6, media pasa de 0,26 a 0,58 sin cambio de estado dentro de población. En datos de tejidos, cambios de composición, estado y dosis pueden coexistir. La misma ecuación de mezcla conecta M02 y futuro M15; deconvolución requiere información adicional. No se debe etiquetar toda diferencia epigenética como efecto causal.
+
+**Mantenimiento frente a nueva adquisición.** En el modelo discreto, supongamos una ronda de duplicación y f0=0,4 de marcas. Sin mantenimiento se observa 0,2. Si se recupera 0,32, el modelo sin otros procesos daría 0,32=0,4(1+m)/2, luego m=0,6. Sin embargo, una fracción de nuevas marcas de novo también podría elevar 0,2 a 0,32. El parámetro de mantenimiento inferido no es identificable si ambos procesos actúan. Una observación por molécula o por estado de pares CpG, curso temporal y medidas independientes de actividad de enzimas ayudarían a distinguir mecanismos. En estudios epigenómicos, accesibilidad y metilación se generan con resoluciones diferentes: región amplia enriquecida para marca de histona no corresponde directamente a proporción de citosinas marcadas. Para comparar, definir unidad genómica, método y denominador. Una ventana con más CpG puede contribuir más observaciones aunque su longitud sea idéntica a otra.
+
+## Nivel avanzado
+
+### 7. Tecnología y evidencia
+Accesibilidad, modificación de histonas, metilación y contacto de cromatina son observables distintos. ATAC-seq detecta inserciones de transposasa, ChIP-seq enriquecimiento inmunoprecipitado, secuenciación tras bisulfito estima ciertos estados de citosina. Control de conversión, anticuerpo, fondo y profundidad depende de ensayo; control biológico y réplicas son esenciales. Un gráfico de picos no demuestra que una región controle un gen. Comparar con expresión, localización y perturbación temporal ayuda a distinguir asociación y mecanismo. Los métodos y formatos se trabajan con más detalle en M15.
+
+### 8. Aplicaciones y conexión con memoria
+Una marca persistente puede contribuir a mantener un estado regulatorio, pero también ser resultado de actividad transcripcional. Modelo lineal tiene un equilibrio único; para explicar memoria de dos estados estables se necesitaría realimentación no lineal o mecanismos adicionales. Por ejemplo, si f* idéntico para f0 distintos, las soluciones convergen y pierden diferencia exponencialmente, de modo que este modelo no produce memoria indefinida. La identidad depende de redes, nicho y cromatina, como en M02. No se interpretan perfiles de enfermedad hasta fisiología, inmunología y diseño.
+
+### 9. Límites
+No se deduce herencia de marcas a través de generaciones por observar estabilidad en un cultivo. No todo cambio de acetilación causa transcripción. La relación marca-función es dependiente del locus y tipo celular. Las fracciones agregadas no identifican distribución dentro de células.
+
+## Práctica y cierre
+
+### 10. Ejercicio guiado
+Inicial f0=0,6, m=0,8 y tres divisiones. Calcula fracción esperada y compara con ausencia de mantenimiento.
+<details>
+<summary>Solución paso a paso</summary>
+
+Factor=(1+0,8)/2=0,9. f3=0,6×0,9³=0,4374. Sin mantenimiento f3=0,6/8=0,075. No se añadió metilación de novo ni pérdida activa.
+</details>
+
+### 11. Ejercicios independientes
+1. Para a=0,08,b=0,02 por día, calcula f* y tiempo característico.
+2. En 40 C y 60 T, estima fracción y explica dos fuentes de error.
+<details>
+<summary>Soluciones</summary>
+
+1. f*=0,08/0,10=0,8, tiempo 10 días.
+2. 40/100=0,4; conversión incompleta, cobertura sesgada, variantes CpG o mezcla pueden distorsionar. No se infiere actividad génica por esta medida.
+</details>
+
+### 12. Integración
+Una población pasa de metilación 0,3 a 0,6. ¿Prueba cambio de estado intracelular?
+<details>
+<summary>Solución razonada</summary>
+
+No. Si f1=0,8,f2=0,2, q inicial=(0,3−0,2)/0,6=1/6 y final=(0,6−0,2)/0,6=2/3, la composición explica el cambio con estados constantes. Comparar poblaciones aisladas y medidas de composición, controlando método y réplicas.
+</details>
+
+### 13. Laboratorio
+Simula dilución y transición continua con el [notebook](../lab.qmd). Distingue parámetros de división y tasas por tiempo.
+
+### 14. Evaluación
+Explica mecanismos de marcas, deriva balances y diferencia memoria, composición y causalidad.
+
+### 15. Cierre
+*DNA methylation, histone modification, chromatin accessibility, imprinting, epigenetic memory*. Continúa con herencia mendeliana.
+
+Fuentes de fundamentación: [@bio2] [@klug2006] [@nhgri_epigenetics].
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Regulación génica en procariotas y eucariotas](L01.qmd)
+
+[Siguiente: U05 · Herencia mendeliana y genética humana →](../U05/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

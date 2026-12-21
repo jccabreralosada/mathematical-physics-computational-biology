@@ -1,0 +1,50 @@
+---
+title: "Repaso y formulario M03"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M03](index.qmd) › Repaso y formulario
+:::
+
+<!-- study-location:end -->
+
+| Unidad | Reconstruye sin apuntes | Glosario |
+|---|---|---|
+| U01 | Orientación 5′–3′, complementariedad, escalas de organización y anotación | locus, cromatina, exón, intrón, CDS, UTR |
+| U02 | Replicación semiconservativa, orígenes, reparación y clases de variantes | horquilla, ligasa, indel, VAF, mismatch |
+| U03 | Transcripción, procesamiento, traducción, modelos de abundancia | ARN molde, codón, ribosoma, isoforma |
+| U04 | Promotores, reguladores, ocupación, memoria epigenética | enhancer, factor de transcripción, metilación, accesibilidad |
+| U05 | Segregación, ligamiento, penetrancia e inferencia de pedigrí | genotipo, haplotipo, recombinación, penetrancia |
+| U06 | Amplificación ideal, cuantificación relativa, edición y evidencia | PCR, Cq, CRISPR, referencia, control |
+
+## Formulario razonado
+
+- Contenido GC: $(N_G+N_C)/N$, fracción de bases, no contenido de genes.
+- Intervalo cerrado 1-based $[a,b]$ tiene $b-a+1$ bases; representación 0-based semiabierta $[a-1,b)$.
+- Replicación ideal: fracción híbrida $2^{1-n}$ para $n\ge1$ generaciones con cambio de marcador; probabilidad de al menos un error independiente $1-(1-p)^N$.
+- Fracción alélica ideal: $\sum_i w_i A_i/\sum_i w_i C_i$; $A_i$ copias alternativas y $C_i$ copias totales.
+- ARN: $\dot m=\alpha-\gamma m$, $m_*=\alpha/\gamma$; $m(t)=m_*+(m_0-m_*)e^{-\gamma t}$. Proteína: $\dot P=\beta m-\delta P$, $P_*=\beta m_*/\delta$.
+- Ocupación tipo Hill: $\theta=L^h/(K^h+L^h)$; $h$ fenomenológico.
+- Metilación poblacional ideal: $\dot x=k_+(1-x)-k_-x$, equilibrio $k_+/(k_++k_-)$.
+- Ligamiento: haplotipos parentales $(1-r)/2$, recombinantes $r/2$, $0\le r\le 1/2$.
+- Bayes: $P(G\mid E)=P(E\mid G)P(G)/P(E)$.
+- Binomial: $P(X=k)=\binom nk p^k(1-p)^{n-k}$, media $np$, varianza $np(1-p)$.
+- Modelo de amplificación: $N_c=N_0(1+E)^c$, y, bajo eficiencias iguales e ideales, cambio relativo $2^{-\Delta\Delta Cq}$. No inferir abundancia sin calibración y controles.
+
+## Repaso activo
+
+Dibuja la doble hebra y determina el sentido de síntesis. Reconstruye las alternativas a la replicación semiconservativa. Diferencia lesión de variante estable; transcrito de proteína; asociación de causalidad. Explica cómo dos isoformas comparten exones y cómo una coordenada depende del ensamblaje. Deriva el equilibrio de expresión y los límites de la ocupación. Obtén las probabilidades de un cruce desde gametos, no desde una proporción memorizada. Explica cuándo una medición molecular podría ser compatible con varios mecanismos. Revisa cada ejercicio independiente antes de abrir la solución.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Laboratorio y proyecto](lab.qmd)
+
+[Siguiente: Bibliografía y recursos →](resources.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->
