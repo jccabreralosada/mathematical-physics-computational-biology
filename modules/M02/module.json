@@ -1,0 +1,296 @@
+{
+  "id": "M02",
+  "title": "Biología celular",
+  "axis": "Fundamentos",
+  "curriculum_version": "3.1",
+  "study_hours": 25,
+  "prerequisites": [
+    {
+      "id": "M01",
+      "gate": "M01-g",
+      "objective_ids": [
+        "M01.U01.L02.O01",
+        "M01.U02.L01.O01",
+        "M01.U02.L02.O02",
+        "M01.U03.L01.O01",
+        "M01.U04.L02.O01"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "M02.U01",
+      "title": "La vida y la organización celular",
+      "hours": 5,
+      "lesson_ids": [
+        "M02.U01.L01",
+        "M02.U01.L02"
+      ]
+    },
+    {
+      "id": "M02.U02",
+      "title": "Membrana y biofísica del transporte",
+      "hours": 5,
+      "lesson_ids": [
+        "M02.U02.L01",
+        "M02.U02.L02"
+      ]
+    },
+    {
+      "id": "M02.U03",
+      "title": "Compartimentos, movimiento y señales",
+      "hours": 5,
+      "lesson_ids": [
+        "M02.U03.L01",
+        "M02.U03.L02"
+      ]
+    },
+    {
+      "id": "M02.U04",
+      "title": "Reproducción y transmisión cromosómica",
+      "hours": 5,
+      "lesson_ids": [
+        "M02.U04.L01",
+        "M02.U04.L02"
+      ]
+    },
+    {
+      "id": "M02.U05",
+      "title": "Identidad, muerte y desregulación",
+      "hours": 5,
+      "lesson_ids": [
+        "M02.U05.L01",
+        "M02.U05.L02"
+      ]
+    }
+  ],
+  "required_objectives": [
+    "M02.U01.L01.O01",
+    "M02.U01.L01.O02",
+    "M02.U01.L01.O03",
+    "M02.U01.L02.O01",
+    "M02.U01.L02.O02",
+    "M02.U01.L02.O03",
+    "M02.U02.L01.O01",
+    "M02.U02.L01.O02",
+    "M02.U02.L01.O03",
+    "M02.U02.L02.O01",
+    "M02.U02.L02.O02",
+    "M02.U02.L02.O03",
+    "M02.U03.L01.O01",
+    "M02.U03.L01.O02",
+    "M02.U03.L01.O03",
+    "M02.U03.L02.O01",
+    "M02.U03.L02.O02",
+    "M02.U03.L02.O03",
+    "M02.U04.L01.O01",
+    "M02.U04.L01.O02",
+    "M02.U04.L01.O03",
+    "M02.U04.L02.O01",
+    "M02.U04.L02.O02",
+    "M02.U04.L02.O03",
+    "M02.U05.L01.O01",
+    "M02.U05.L01.O02",
+    "M02.U05.L01.O03",
+    "M02.U05.L02.O01",
+    "M02.U05.L02.O02",
+    "M02.U05.L02.O03"
+  ],
+  "source_ids": [
+    "alberts6",
+    "apoptosis_alberts",
+    "bio2",
+    "hhmi_cycle",
+    "hpa_cell",
+    "klug2006",
+    "nih_stem",
+    "szostak2001"
+  ],
+  "project_ids": [
+    "M02.P01"
+  ],
+  "coverage": [
+    {
+      "topic": "Distinguir propiedades de la vida y evidencias de su origen",
+      "lesson_ids": [
+        "M02.U01.L01"
+      ]
+    },
+    {
+      "topic": "Explicar hipótesis de protocélulas y escala superficie-volumen",
+      "lesson_ids": [
+        "M02.U01.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir evidencias, hipótesis y límites de medición",
+      "lesson_ids": [
+        "M02.U01.L01"
+      ]
+    },
+    {
+      "topic": "Comparar procariotas y eucariotas y su organización",
+      "lesson_ids": [
+        "M02.U01.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar resolución, escala y endosimbiosis",
+      "lesson_ids": [
+        "M02.U01.L02"
+      ]
+    },
+    {
+      "topic": "Vincular estructura con observables celulares",
+      "lesson_ids": [
+        "M02.U01.L02"
+      ]
+    },
+    {
+      "topic": "Explicar estructura y selectividad de membrana",
+      "lesson_ids": [
+        "M02.U02.L01"
+      ]
+    },
+    {
+      "topic": "Derivar difusión unidimensional y balance osmótico ideal",
+      "lesson_ids": [
+        "M02.U02.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar permeabilidad, tonicidad y mediciones",
+      "lesson_ids": [
+        "M02.U02.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir canales, transportadores, bombas y vesículas",
+      "lesson_ids": [
+        "M02.U02.L02"
+      ]
+    },
+    {
+      "topic": "Derivar Nernst, energía de transporte acoplado y capacitancia",
+      "lesson_ids": [
+        "M02.U02.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar gradientes y límites de inferencia",
+      "lesson_ids": [
+        "M02.U02.L02"
+      ]
+    },
+    {
+      "topic": "Relacionar organelos, organización y función",
+      "lesson_ids": [
+        "M02.U03.L01"
+      ]
+    },
+    {
+      "topic": "Explicar tráfico, motores y modelo de transporte y recambio",
+      "lesson_ids": [
+        "M02.U03.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar evidencia de localización de proteínas",
+      "lesson_ids": [
+        "M02.U03.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir señales, receptores y respuestas",
+      "lesson_ids": [
+        "M02.U03.L02"
+      ]
+    },
+    {
+      "topic": "Derivar unión receptor-ligando y dinámica de señal simple",
+      "lesson_ids": [
+        "M02.U03.L02"
+      ]
+    },
+    {
+      "topic": "Analizar especificidad, regulación y datos de señalización",
+      "lesson_ids": [
+        "M02.U03.L02"
+      ]
+    },
+    {
+      "topic": "Explicar fases, checkpoints y división mitótica",
+      "lesson_ids": [
+        "M02.U04.L01"
+      ]
+    },
+    {
+      "topic": "Verificar contabilidad cromosómica y dinámica de crecimiento",
+      "lesson_ids": [
+        "M02.U04.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar datos de ciclo y limitaciones",
+      "lesson_ids": [
+        "M02.U04.L01"
+      ]
+    },
+    {
+      "topic": "Explicar homologación, recombinación y meiosis I/II",
+      "lesson_ids": [
+        "M02.U04.L02"
+      ]
+    },
+    {
+      "topic": "Demostrar conteos y combinatoria de segregación ideal",
+      "lesson_ids": [
+        "M02.U04.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir diversidad, no disyunción y evidencia genética",
+      "lesson_ids": [
+        "M02.U04.L02"
+      ]
+    },
+    {
+      "topic": "Explicar potencia, autorrenovación y diferenciación",
+      "lesson_ids": [
+        "M02.U05.L01"
+      ]
+    },
+    {
+      "topic": "Derivar modelo de recambio y transición celular",
+      "lesson_ids": [
+        "M02.U05.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar heterogeneidad y datos de célula única",
+      "lesson_ids": [
+        "M02.U05.L01"
+      ]
+    },
+    {
+      "topic": "Explicar apoptosis normal y mecanismos de control de crecimiento",
+      "lesson_ids": [
+        "M02.U05.L02"
+      ]
+    },
+    {
+      "topic": "Relacionar pérdida de regulación y modelo de proliferación/muerte",
+      "lesson_ids": [
+        "M02.U05.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir indicadores, mecanismos y datos de cáncer",
+      "lesson_ids": [
+        "M02.U05.L02"
+      ]
+    }
+  ],
+  "status": "in_review",
+  "content_version": "0.1.0"
+}

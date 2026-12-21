@@ -1,0 +1,146 @@
+---
+id: "M02.U04.L01"
+title: "Ciclo celular y mitosis"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M02.U03.L02"]
+objectives: [{"id": "M02.U04.L01.O01", "level": "fundamental", "critical": true, "description": "Explicar fases, checkpoints y división mitótica"}, {"id": "M02.U04.L01.O02", "level": "rigorous", "critical": false, "description": "Verificar contabilidad cromosómica y dinámica de crecimiento"}, {"id": "M02.U04.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar datos de ciclo y limitaciones"}]
+sources: ["bio2", "klug2006", "hhmi_cycle"]
+assets: ["assets/m02/cycle.png", "assets/m02/dna_content.png"]
+labs: ["M02.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M02](../index.qmd) › [U04](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M02.U04.L01 · 150 min orientativos.** El tiempo incluye lectura, ejercicios y repaso; no omitas contenido si necesitas más tiempo.
+
+- Explicar fases, checkpoints y división mitótica.
+- Verificar contabilidad cromosómica y dinámica de crecimiento.
+- Interpretar datos de ciclo y limitaciones.
+
+## Nivel fundamental
+
+### 1. Motivación
+Una célula que se divide no fabrica dos copias por simple aumento de tamaño. Debe duplicar su ADN, distribuir las copias a destinos distintos, repartir componentes celulares y reconstruir dos fronteras. El ciclo celular es la secuencia coordinada de eventos que permite estas operaciones. Por ejemplo, en la renovación de un epitelio se debe equilibrar el número de nuevas células con las que se pierden sin perder la organización del tejido. Un marcador de proliferación no mide directamente ese equilibrio.
+
+### 2. Fases, estructuras y vocabulario
+Un cromosoma es una molécula de ADN asociada a proteínas y organizada como unidad de segregación. Una cromátida es una de las copias de un cromosoma replicado. Los cromosomas homólogos son los correspondientes a un mismo tipo cromosómico de ambos progenitores; no son necesariamente idénticos en secuencia. El centrómero es la región en la cual se ensambla el cinetocoro, complejo de interacción con microtúbulos. Cohesinas mantienen unidas las cromátidas hermanas después de replicación.
+
+En una célula diploide típica, G1 comprende crecimiento, síntesis de componentes y evaluación de señales. La fase S duplica el ADN mediante orígenes de replicación; se coordina para que cada región se replique normalmente una vez por ciclo. G2 incluye preparación para división y verificación de integridad. G1, S y G2 constituyen interfase: no es reposo, aunque los cromosomas no tengan la condensación típica de metafase. M incluye mitosis (división nuclear) y citocinesis (separación del citoplasma). G0 describe estados fuera del ciclo proliferativo, reversibles en algunas células y muy persistentes en otras.
+
+![Fases del ciclo y controles de transición.](../../../assets/m02/cycle.png){fig-alt="Cuatro etapas G1, S, G2 y M con flechas de progresión y controles antes de S y de segregación."}
+
+La mitosis se organiza en etapas útiles aunque la transición sea continua:
+
+| Etapa | Mecanismo | Resultado |
+|---|---|---|
+| Profase | Condensación, organización del huso | Cromosomas individualizables |
+| Prometafase | En muchas células se desorganiza la envoltura nuclear; captura de cinetocoros | Unión dinámica al huso |
+| Metafase | Bi-orientación de cromátidas hermanas | Cromosomas alineados |
+| Anafase | Separación de hermanas tras pérdida de cohesión | Dos conjuntos se alejan |
+| Telofase | Reconstrucción de núcleos, descondensación | Dos núcleos |
+| Citocinesis | Anillo de actomiosina en células animales; placa celular en vegetales | Separación física |
+
+El huso no es un conjunto de cuerdas rígidas: los microtúbulos crecen y decrecen, interactúan con motores y transmiten fuerzas. La unión a polos opuestos y la corrección de uniones defectuosas preparan una segregación fiel. No se debe confundir mitosis, que conserva típicamente la dotación cromosómica, con meiosis.
+
+## Nivel riguroso
+
+### 3. Regulación: lógica molecular
+Las quinasas dependientes de ciclinas (CDK) transfieren fosfato a sustratos y cambian su actividad. Las concentraciones de ciclinas y el estado de fosforilación de las CDK varían durante el ciclo. Como ejemplo de mamíferos, señales mitogénicas favorecen actividad ciclina D/CDK4-6; la fosforilación de RB facilita actividad de factores E2F y expresión de genes de fase S. No equivale a que una ciclina sea suficiente por sí sola para producir división. Daño en ADN puede activar respuestas que incluyen p53 y expresión de p21, inhibidor de CDK; la transición se retarda si se mantienen señales de daño.
+
+El punto de control del ensamblaje del huso retrasa la anafase ante cinetocoros que no están debidamente unidos. Cuando desaparece la inhibición apropiada, APC/C ubiquitina reguladores: la degradación de securina permite a separasa cortar cohesina; la degradación de ciclinas mitóticas contribuye a la salida de mitosis. La irreversibilidad práctica de ciertos pasos emerge de la destrucción de proteínas y de circuitos de realimentación; no es simplemente un reloj.
+
+### 4. Contabilidad cromosómica
+Definimos $n$ como número de cromosomas de un juego haploide y $C$ como cantidad de ADN nuclear de ese juego sin replicar. Para un organismo modelo con $2n=6$, en G1 hay seis cromosomas, seis cromátidas y $2C$ de ADN. Si cada cromosoma replica su ADN se forman dos cromátidas por cromosoma pero los homólogos siguen siendo dos juegos: G2 tiene seis cromosomas, doce cromátidas, $4C$. Cada cromátida separada se cuenta como un cromosoma en anafase; transitoriamente se cuentan doce cromosomas en la célula aún no dividida, seis destinados a cada polo. Tras citocinesis cada hija tiene seis cromosomas y $2C$. No digas que S duplica ploidía.
+
+![Contenido relativo de ADN en fases del ciclo.](../../../assets/m02/dna_content.png){fig-alt="Histograma sintético con picos 2C y 4C y una distribución intermedia S; no corresponde a datos experimentales."}
+
+### 5. Ejemplo cuantitativo: crecimiento
+Si una población homogénea no pierde células y cada célula tiene una tasa constante de división efectiva, se propone $dN/dt=rN$. Separando variables para $N>0$, $dN/N=r\,dt$ e integrando entre 0 y $t$,
+
+$$\ln[N(t)/N_0]=rt,\qquad N(t)=N_0e^{rt}.$$
+
+Cuando el número se duplica, $2=e^{rT_d}$, así que $T_d=\ln2/r$. Para 800 células y $T_d=24$ h, $r=0,02888$ h$^{-1}$ y tras 36 h $N=800\,2^{1,5}\simeq2263$. Es una esperanza continua, no una predicción de número entero exacto. Si hay células quiescentes, división no sincronizada, limitación de recursos o muerte, la tasa efectiva puede cambiar. Medir únicamente dos recuentos no identifica por separado división y pérdida.
+
+### 6. Método numérico y experimental
+Citometría de flujo de ADN: un fluoróforo que se une al ADN genera señal aproximadamente proporcional al contenido dentro de condiciones controladas. Se mide intensidad por evento, se excluyen restos y dobles mediante información de área/altura o anchura de pulso y se calibra respecto de una población conocida. Un pico alrededor de $2C$ reúne G1 y potencialmente G0; $4C$ reúne G2/M y puede incluir dobles si no se excluyen. Entre picos se encuentra una población compatible con S. Una incorporación de EdU puede aportar evidencia de síntesis, mientras fosfo-histona H3 puede ayudar a distinguir mitosis. Ninguno es perfecto fuera de condiciones de validación.
+
+## Nivel avanzado
+
+### 7. Lectura de evidencia
+En cultivo asincrónico, 60 % de eventos 2C, 25 % intermedios y 15 % 4C no prueban duraciones de 60 %, 25 %, 15 % del ciclo. En una población que crece exponencialmente, las células recién nacidas son más abundantes que las de edad próxima a división. Para un ciclo determinista de duración $T$, la densidad normalizada de edades $a$ es proporcional a $e^{-ra}$, con $r=\ln2/T$; al integrar de 0 a $T$ el factor de normalización resulta $2r$. La fracción acumulada hasta edad $a$ es $2(1-e^{-ra})$. Para un 60 % acumulado, $e^{-ra}=0,7$ y $a/T=-\ln(0,7)/\ln2\simeq0,515$. Esta relación depende de estabilidad, ausencia de muerte, ciclo determinista y clasificación exacta; no debe aplicarse a muestras arbitrarias.
+
+### 8. Conexiones y aplicación
+Tanto transcripción de genes del ciclo como marcadores proteicos y contenido de ADN aportan capas complementarias. Un aumento de expresión de genes de S en una muestra mezclada puede representar un cambio en proporción de células, no una regulación dentro de cada célula. Más adelante M03 estudiará replicación; los módulos ómicos distinguirán composición, ruido y señal. Antes de interpretar alteraciones en cáncer se necesita dominar fisiología del tejido, controles de medición y contexto patológico.
+
+### 9. Límites y errores
+No se identifica una célula diploide solo por el pico 2C sin una referencia de ploidía. No se confunde una célula tetraploide con una célula diploide en G2; ambas pueden tener cantidad de ADN similar. Las divisiones de células diferenciadas y las de microorganismos tienen particularidades; el esquema describe principalmente células eucariotas animales típicas. Las fases y proteínas concretas no son universales en todos los organismos.
+
+## Práctica y cierre
+
+### 10. Ejercicio guiado
+Una célula con 2n=10 tiene ADN de 8 pg en G1. ¿Cuántas cromátidas y cuánto ADN en G2 y cada hija?
+<details>
+<summary>Solución paso a paso</summary>
+
+En G1: 10 cromosomas de una cromátida. En S se duplica cada molécula, no cambia el número de unidades centroméricas. G2: 10 cromosomas, 20 cromátidas, 16 pg. Anafase: dos grupos de 10; no se sintetiza ADN para ello. Tras citocinesis cada hija tiene 10 cromosomas de una cromátida y 8 pg si la división es normal.
+</details>
+
+### 11. Ejercicios independientes
+1. Calcula $T_d$ si 1 000 células llegan a 1 800 en 18 h bajo crecimiento exponencial.
+2. Una citometría muestra exceso de eventos 4C. Propón dos explicaciones y dos controles.
+
+<details>
+<summary>Soluciones</summary>
+
+1. $r=\ln(1800/1000)/18=0,03266$ h$^{-1}$; $T_d=\ln2/r=21,2$ h. La estimación es neta.
+2. Pueden acumularse células en G2/M o aparecer agregados de dos células G1. Control de singletes con geometría de pulso y marcador mitótico ayudan a separar interpretaciones; verificar viabilidad y referencia de ADN.
+</details>
+
+### 12. Integración
+Se cultivan 2 000 células; 24 h después hay 3 000. En un segundo cultivo hay también 3 000, pero más eventos 4C. ¿Es suficiente para decir que ambos tienen igual dinámica?
+<details>
+<summary>Solución razonada</summary>
+
+El cociente es 1,5 y $r_{\rm net}=\ln1,5/24=0,0169$ h$^{-1}$ en ambos si se supone exponencial. La misma tasa neta puede ocultar diferentes tasas de división y pérdida. Los eventos 4C pueden deberse a diferente distribución de fases o artefactos. Controles de singletes, seguimiento de células vivas, medidas de muerte y marcadores de fase permitirían discriminar.
+</details>
+
+### 13. Laboratorio
+Explora el modelo de crecimiento en el [laboratorio](../lab.qmd) variando el tiempo y la tasa neta; comprueba unidades y compara con un modelo de división discreta.
+
+### 14. Evaluación
+Explica el orden causal de las transiciones, realiza conteos sin confundir ploidía y contenido de ADN y justifica al menos un control experimental.
+
+### 15. Cierre
+*Cell cycle, chromatid, centromere, kinetochore, checkpoint, doubling time*. Continúa con meiosis para contrastar estrategias de segregación.
+
+Fuentes de fundamentación: [@bio2] [@klug2006] [@hhmi_cycle] .
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U04 · Reproducción y transmisión cromosómica](index.qmd)
+
+[Siguiente: L02 · Meiosis, recombinación y diversidad →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -1,5 +1,5 @@
 # Mathematical Physics and Computational Biology
-Programa académico V3.1: 40 módulos, 2.975 horas; M01 desarrollado y en revisión; los demás módulos planificados.
+Programa académico V3.1: 40 módulos, 2.975 horas; M01 y M02 desarrollados y en revisión; 38 módulos planificados.
 
 - Sitio previsto: https://jccabreralosada.github.io/mathematical-physics-computational-biology/
 - Normas: [docs/governance](docs/governance/).

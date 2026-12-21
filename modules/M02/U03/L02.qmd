@@ -1,0 +1,157 @@
+---
+id: "M02.U03.L02"
+title: "Comunicación y señalización celular"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M02.U03.L01"]
+objectives: [{"id": "M02.U03.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir señales, receptores y respuestas"}, {"id": "M02.U03.L02.O02", "level": "rigorous", "critical": false, "description": "Derivar unión receptor-ligando y dinámica de señal simple"}, {"id": "M02.U03.L02.O03", "level": "advanced", "critical": false, "description": "Analizar especificidad, regulación y datos de señalización"}]
+sources: ["bio2", "alberts6"]
+assets: ["assets/m02/signaling.png", "assets/m02/occupancy.png"]
+labs: ["M02.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M02](../index.qmd) › [U03](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M02.U03.L02 · 150 min orientativos.** El tiempo incluye lectura, ejercicios y repaso; no omitas contenido si necesitas más tiempo.
+
+- Distinguir señales, receptores y respuestas.
+- Derivar unión receptor-ligando y dinámica de señal simple.
+- Analizar especificidad, regulación y datos de señalización.
+
+## Nivel fundamental
+
+### 1. Motivación: detectar, procesar y responder
+
+Una célula de un tejido no funciona aislada. Debe interpretar mensajes de vecinas, matriz extracelular y medio interno. La señalización relaciona detección molecular con respuestas específicas: cambios de enzimas, movimiento, secreción, expresión o ciclo celular. No es una cadena universal de flechas activadoras; los efectos dependen de receptor, estado celular, tiempo y combinaciones de señales.
+
+### 2. Fundamentos de comunicación
+
+En señalización autocrina, una célula produce señales que pueden actuar sobre ella misma; paracrina actúa localmente, endocrina emplea circulación u otro transporte a distancia, y sináptica comunica de forma localizada tras transmisión neuronal. Señales por contacto directo incluyen proteínas de membrana que interaccionan con la célula vecina; uniones comunicantes pueden transmitir iones y moléculas pequeñas entre células según contexto. Estas categorías no son mutuamente exclusivas para una molécula. Un ligando se une a un receptor o sitio; no toda unión produce activación. Un agonista favorece respuesta de receptor, un antagonista puede bloquearla sin activar por sí mismo; no implican recomendaciones de fármacos.
+
+Receptores de membrana reciben mucha señal hidrófila que no atraviesa fácilmente bicapa. Canales controlados por ligando modifican flujo iónico; receptores acoplados a proteína G (GPCR) cambian conformación y favorecen intercambio GDP por GTP en proteína G heterotrimérica. Las subunidades activas regulan efectores (p. ej. adenilato ciclasa); la hidrólisis de GTP contribuye a apagar ciclo. Receptores con actividad tirosina quinasa (RTK) frecuentemente sufren reorganización o dimerización tras unión, fosforilan sitios que reclutan proteínas de señalización. No todas las familias de RTK tienen el mismo mecanismo exacto; otras clases de receptores usan quinasas asociadas, no poseen actividad intrínseca. Receptores intracelulares pueden unir ligandos que atraviesan membrana por propiedades de transporte, y muchos regulan transcripción.
+
+Un segundo mensajero es una molécula o ion intracelular que transmite información de receptor: cAMP, Ca²⁺, IP₃ y DAG son ejemplos. En una vía modelo, GPCR estimula adenilato ciclasa, aumenta cAMP, activa determinadas quinasas; fosfodiesterasas degradan cAMP. En otra vía, fosfolipasa C escinde PIP₂ produciendo IP₃ y DAG; IP₃ puede abrir canales de Ca²⁺ en RE y DAG participa en activación de ciertas proteínas. Ca²⁺ libre bajo en citosol normalmente cambia por canales, bombas y tampones; no es que "aumenta calcio" equivalga a señal idéntica en todo tejido.
+
+La fosforilación es modificación covalente de un sustrato por quinasa con transferencia de fosforilo, frecuentemente desde ATP. Fosfatasas eliminan fosfato mediante química diferente. Una fosforilación puede activar o inhibir según posición, proteína y contexto. Las cascadas se organizan con adaptadores y andamiajes que localizan componentes. Una señal puede amplificarse (un receptor activo afecta varias moléculas), integrarse con otras, retroalimentarse, apagarse o adaptarse. La duración y frecuencia pueden importar tanto como amplitud. [@bio2, cap. 9].
+
+![Diagrama de señalización: ligando, receptor, transducción y respuesta. Flechas sólidas indican secuencia de influencia; símbolo de bloqueo indica retroalimentación negativa esquemática.](../../../assets/m02/signaling.png){fig-alt="Señal extracelular se une a receptor de membrana; cadena hacia mensajero y efector conduce a respuesta. Una flecha de retorno con barra indica inhibición representativa."}
+
+## Nivel riguroso
+
+### 3. Unión receptor-ligando: afinidad y ocupación
+
+Modelo de un receptor R y ligando libre L, unión reversible $R+L\rightleftharpoons RL$. Acción de masas: $d[RL]/dt=k_{on}[R][L]-k_{off}[RL]$. En equilibrio dígase K_D=koff/kon, con unidad concentración si kon en M⁻¹s⁻¹ y koff s⁻¹. De igualdad de tasas se obtiene $[RL]=[R][L]/K_D$. Conservación $R_T=[R]+[RL]$. Sustituir $[R]=R_T-[RL]$ y despejar:
+
+$$K_D[RL]=(R_T-[RL])[L],$$
+$$[RL](K_D+[L])=R_T[L],$$
+$$\theta=[RL]/R_T=[L]/(K_D+[L]).$$
+
+θ es fracción de receptores ocupada, no probabilidad de expresar un gen. Si L=KD, θ=1/2, si L→0, θ→0 y si L→∞, θ→1. Un KD menor implica ocupación mayor a igual L libre bajo este modelo. Si conocemos ligando total pero unión consume fracción considerable, no debe confundirse L libre con total. Con $L_T=L+[RL]$ y $x=[RL]$, el equilibrio da $K_D x=(R_T-x)(L_T-x)$. Expandir:
+$$x^2-(R_T+L_T+K_D)x+R_TL_T=0.$$
+La raíz físicamente admisible está entre cero y min(RT,LT); la menor de las raíces positivas es la que cumple el balance para KD>0. En exceso de ligando, L libre se aproxima a LT y se recupera hipérbola. M05 y A11 introducirán estimación de parámetros; no ajustar con una sola concentración.
+
+Con cooperatividad, la ecuación empírica de Hill $\theta=L^h/(K_{1/2}^h+L^h)$ describe curvas sigmoides si h>1. No es una derivación general de número de sitios ni h equivale necesariamente al número real de ligandos. Si L=K1/2, θ=1/2; para h=1 recupera hipérbola. Si una respuesta tiene amplificación, su EC50 (concentración para mitad del efecto en una definición dada) no tiene que ser igual a KD. Medición de unión y respuesta son observables distintos.
+
+![Ocupación modelo para receptor con KD=1 y 10 nM. La línea vertical en cada mitad corresponde a su KD; curvas calculadas, no ensayos reales.](../../../assets/m02/occupancy.png){fig-alt="Dos curvas de ocupación que saturan cerca de uno, una alcanza mitad a 1 nM y otra a 10 nM."}
+
+### 4. Dinámica de transducción, respuesta y apagado
+
+Si la concentración de mensajero M se produce a tasa u(t) activada por receptor y se degrada proporcionalmente a M, $dM/dt=u(t)-kM$. Para señal sostenida u=u0, solución con M0 conocida es $M(t)=u_0/k+(M_0-u_0/k)e^{-kt}$ (derivación: restar estacionario y separar variables). Si señal termina a t0, u=0 y $M(t)=M(t_0)e^{-k(t-t_0)}$. La señal intracelular no cambia instantáneamente a su estacionario, y su descenso tiene memoria temporal. k es tasa efectiva, no necesariamente constante universal de una fosfodiesterasa.
+
+Para estados de proteína no fosforilada P y fosforilada P*, si total P_T fijo, tasa de activación $k_a(P_T-P^*)$ y desactivación $k_dP^*$, entonces $dP^*/dt=k_aP_T-(k_a+k_d)P^*$. En estacionario la fracción es $k_a/(k_a+k_d)$ y tiempo de relajación $1/(k_a+k_d)$. Deducir integrando la desviación de modo análogo. Aumentar simultáneamente ambas tasas por factor a>1 conserva fracción y acelera respuesta a cambios. Por tanto imagen de fosfoproteína estacionaria no prueba idénticas tasas de recambio. Saturación y retroalimentación pueden generar conductas distintas; el modelo lineal no describe biestabilidad ni adaptación perfecta por sí solo.
+
+Una retroalimentación negativa consiste en que respuesta inhibe una etapa que contribuye a generarla; puede limitar amplitud, ruido o duración, según escalas, y con retardos puede incluso generar oscilaciones. Retroalimentación positiva puede reforzar estado y, combinada con no linealidad, permitir umbrales o múltiples estados estables. Estas son posibilidades, no consecuencias automáticas de dibujar una flecha. A07 y A08 desarrollarán sistemas dinámicos y redes con hipótesis explícitas.
+
+### 5. Ejemplos analíticos
+
+R_T=2 nM, KD=5 nM, L libre=20 nM en exceso: θ=20/25=0,8; RL≈1,6 nM. Si L_T=2 nM, utilizar L libre=2 sin balance sobreestima ocupación. Con RT=LT=2 y KD=5: coeficiente de x es −9, constante 4; raíz menor $(9-\sqrt{81-16})/2=(9-\sqrt{65})/2≈0,469$ nM. θ=0,2345. Comprobación: quedan 1,531 nM libres de cada especie y su producto dividido por 0,469≈5 nM. La aproximación LT=2 daría 0,286.
+
+Para señal u0=3 µM/min y k=0,5 min⁻¹, M*=6 µM. Partiendo de cero, M(2)=6(1−e⁻¹)=3,79 µM. Si se apaga en t=2, a t=4 M=3,79e⁻¹=1,39 µM. El tiempo característico 2 min permite predecir duración. Una medición a 2 y otra a 4 podrían diferir por tiempo, no por dosis.
+
+### 6. Método numérico y diseño
+
+Realiza un barrido de concentraciones en escala logarítmica que cubra por debajo y encima del KD. Para la cuadrática con ligando total, utilizar raíz racionalizada para reducir cancelación cuando una raíz es muy pequeña: $x=2R_TL_T/(b+\sqrt{b^2-4R_TL_T})$ con b=RT+LT+KD. Comprueba balance, límites y θ en [0,1]. En el notebook se simula pulso de señal y respuesta exacta por tramos; no se necesita paquete estadístico. Una curva de dosis-respuesta empírica requiere réplicas, fondo, rango dinámico y tiempos controlados.
+
+## Nivel avanzado
+
+### 7. Implementación y redes
+
+Un grafo dirigido puede representar ligando→receptor→quinasa→proteína diana. Signo de arista indica activación/inhibición bajo contexto, no coeficiente de correlación. Diferenciar arista bioquímica (fosforilación comprobada) de arista inferida por coexpresión. Para distinguir relación causal, perturbar una etapa y medir consecuencia manteniendo controles; efectos indirectos y compensación son posibles. Un perfil temporal de fosfoproteómica permite observar cambios de modificación después de estímulo; cuantificación de fosfosito debe distinguirse de abundancia total de proteína. M16–M17 desarrollarán enriquecimiento y redes.
+
+### 8. Aplicación inmune y médica
+
+En un linfocito normal, interacción de receptores con ligandos y moléculas de coestimulación puede desencadenar cascadas con fosforilaciones, adaptación y regulación transcripcional. Diferentes señales y estado previo del linfocito determinan activación, tolerancia o diferenciación. No se deduce autoinmunidad porque un gen de señalización esté sobreexpresado. Una firma de interferón puede reflejar heterogeneidad celular, estado temporal y contexto; antes de interpretar datos de lupus o infección se estudian fisiología, inmunología, criterios clínicos y diseño. B02 y B03 desarrollarán mecanismos y comparadores; aquí se fundamenta comunicación normal.
+
+### 9. Aplicación interdisciplinaria
+
+Un sistema de control de producción o una red económica puede responder de modo saturable y presentar retroalimentación. El formalismo de ecuaciones dinámicas se transfiere si variables y escalas son explícitas. Una curva sigmoide social no es evidencia de receptores cooperativos.
+
+### 10. Lecturas
+
+OpenStax Biology 2e [9.1](https://openstax.org/books/biology-2e/pages/9-1-signaling-molecules-and-cellular-receptors), [9.2](https://openstax.org/books/biology-2e/pages/9-2-propagation-of-the-signal), [9.3](https://openstax.org/books/biology-2e/pages/9-3-response-to-the-signal). Essential Cell Biology 6.ª ed., cap. 16 (índice).
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Ligando libre 3 nM, KD 1 nM: θ=3/(1+3)=0,75. Si RT=8 nM, RL=6 nM requeriría que hubiera suficiente ligando total; si LT=3 nM no se cumple. Con ka=0,3 s⁻¹, kd=0,1 s⁻¹, fracción fosforilada estacionaria=0,75 y τ=2,5 s. Coincidencia numérica de fracciones no prueba relación entre mecanismos.
+
+### 12. Práctica independiente
+
+1. RT=0,1 µM, KD=2 µM y ligando libre 2 y 8 µM, calcula ocupación y complejo.
+2. Si RT=LT=1 nM y KD=1 nM, calcula x con balance exacto.
+3. Mensajero inicialmente 4 µM, sin producción y k=0,25 min⁻¹: tiempo para mitad y valor a 8 min.
+4. Una señal de fosfoproteína aumenta con dosis, pero ARNm no cambia. Propón interpretaciones y controles.
+
+<details>
+<summary>Soluciones razonadas</summary>
+
+1. A 2, θ=2/(2+2)=0,5; RL=0,05 µM. A 8 θ=8/10=0,8, RL=0,08 µM. Se supone libre, no total.
+2. b=3, producto RT LT=1. x=(3−√5)/2=0,382 nM; libres 0,618, cociente (0,618²)/0,382≈1 nM. Menor que ambos totales.
+3. t½=ln2/0,25=2,77 min. A 8, M=4e⁻²=0,541 µM. No ha caído a cero en tiempo finito.
+4. Modificación postraduccional puede cambiar sin transcripción; proteína total, accesibilidad o tiempo también influyen. Medir proteína no modificada, fosfosito, controles y tiempos; no concluir mecanismo único.
+
+</details>
+
+### 13. Laboratorio
+
+Actividad 8: unión exacta y aproximada, saturación y pulso. Interpreta respuesta y límites.
+
+### 14. Evaluación formal
+
+Explicar receptores, cascadas, balances de ocupación y señal; distinguir experimentos de unión y respuesta.
+
+### 15. Cierre
+
+*Ligand, receptor, second messenger, kinase, phosphatase, feedback, binding affinity, occupancy.* Continúa con ciclo celular.
+
+Fuentes de fundamentación: [@bio2] [@alberts6] .
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Organelos, tráfico y citoesqueleto](L01.qmd)
+
+[Siguiente: U04 · Reproducción y transmisión cromosómica →](../U04/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

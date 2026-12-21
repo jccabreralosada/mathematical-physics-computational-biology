@@ -1,0 +1,136 @@
+---
+id: "M02.U05.L02"
+title: "Apoptosis, regulación del crecimiento y cáncer"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M02.U05.L01"]
+objectives: [{"id": "M02.U05.L02.O01", "level": "fundamental", "critical": true, "description": "Explicar apoptosis normal y mecanismos de control de crecimiento"}, {"id": "M02.U05.L02.O02", "level": "rigorous", "critical": false, "description": "Relacionar pérdida de regulación y modelo de proliferación/muerte"}, {"id": "M02.U05.L02.O03", "level": "advanced", "critical": false, "description": "Distinguir indicadores, mecanismos y datos de cáncer"}]
+sources: ["bio2", "klug2006", "apoptosis_alberts", "hhmi_cycle"]
+assets: ["assets/m02/apoptosis.png", "assets/m02/growth.png"]
+labs: ["M02.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M02](../index.qmd) › [U05](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M02.U05.L02 · 150 min orientativos.** El tiempo incluye lectura, ejercicios y repaso; no omitas contenido si necesitas más tiempo.
+
+- Explicar apoptosis normal y mecanismos de control de crecimiento.
+- Relacionar pérdida de regulación y modelo de proliferación/muerte.
+- Distinguir indicadores, mecanismos y datos de cáncer.
+
+## Nivel fundamental
+
+### 1. Motivación
+El organismo no puede conservar cada célula que produce. Durante desarrollo, renovación y respuestas a daño, determinados mecanismos eliminan células de manera regulada. La apoptosis es una modalidad de muerte celular regulada que suele implicar activación de caspasas, cambios de membrana, condensación cromatínica y eliminación por otras células. Conocer la fisiología normal de estas rutas es requisito para entender cómo la pérdida de regulación contribuye a patologías. En esta lección se trata solo la relación conceptual con cáncer; el análisis de enfermedades, datos clínicos y decisiones se reserva a módulos posteriores.
+
+### 2. Rutas y estructuras
+Una caspasa es una proteasa de cisteína que corta determinados enlaces peptídicos después de residuos de aspartato en sus sustratos reconocidos. Muchas se sintetizan como precursores inactivos. Las iniciadoras se activan en complejos de señalización y las efectoras cortan múltiples sustratos que contribuyen a cambios celulares.
+
+En la vía intrínseca, señales como daño intenso o pérdida de soporte trófico pueden modificar el equilibrio de proteínas de la familia BCL-2. Proteínas BH3-only pueden favorecer activación de BAX y BAK o antagonizar protectoras como BCL-2. BAX/BAK promueven permeabilización de membrana externa mitocondrial (MOMP). Citocromo c se libera al citosol y, junto a APAF-1 y nucleótidos, favorece ensamblaje de apoptosoma, activación de caspasa 9 e iniciación de caspasas efectoras, como 3 y 7. Citocromo c participa normalmente en cadena respiratoria (M01); su localización cambia su papel funcional.
+
+En la vía extrínseca, ligandos de determinados receptores de muerte pueden favorecer ensamblaje de complejos con adaptadores como FADD y activación de caspasa 8, que puede activar efectoras y conectar con vía mitocondrial mediante BID. Los receptores y señales también pueden tener otros resultados según contexto. Inhibidores, disponibilidad de proteínas y el estado metabólico modulan el proceso. Las flechas del esquema representan relaciones causales simplificadas, no un orden universal ni contacto físico directo para cada interacción.
+
+![Vías intrínseca y extrínseca de apoptosis.](../../../assets/m02/apoptosis.png){fig-alt="Dos vías convergen en caspasas efectoras; señales internas pasan por BAX/BAK, citocromo c y caspasa 9; receptores y caspasa 8 representan vía externa."}
+
+Durante apoptosis, fosfatidilserina puede exponerse en cara externa de membrana, favoreciendo reconocimiento de restos. Fagocitos y células vecinas retiran material mediante eferocitosis. La eliminación oportuna normalmente limita liberación de contenido y puede promover programas de resolución; si la eliminación falla, células apoptóticas pueden perder integridad. Es una conexión fisiológica con inmunología que se desarrollará antes de estudiar autoinmunidad.
+
+## Nivel riguroso
+
+### 3. Muerte y evidencia experimental
+La muerte accidental por lesión extrema puede producir pérdida rápida de integridad y liberación de contenido (morfología necrótica). Existen además modalidades reguladas con ruptura de membrana, como necroptosis, piroptosis y ferroptosis; los mecanismos son distintos y no se clasifican simplemente como apoptosis o accidente. La clasificación requiere evidencia mecanística y temporal, no una sola imagen.
+
+Anexina V puede unirse a fosfatidilserina expuesta en condiciones apropiadas de calcio; colorantes impermeantes a membrana intacta como propidio permiten detectar permeabilidad. Anexina positiva y propidio negativo es compatible con una fase de apoptosis, pero no demuestra causalidad ni exclusividad. Doble positividad puede ocurrir en pérdida avanzada de integridad u otros procesos. Ensayos de actividad o corte de caspasas, morfología y seguimiento temporal aportan evidencia. Controles sin tinción, tinciones individuales, compensación espectral, control de viabilidad y perturbaciones de mecanismo son relevantes. Una medida puntual de porcentaje no identifica una tasa de muerte.
+
+### 4. Balance de proliferación y pérdida
+Sea $N(t)$ el número de células viables de una población ideal, con tasa de división $b$ y tasa de pérdida $d$, constantes por célula y por tiempo. En intervalo pequeño $\Delta t$, el incremento medio es $bN\Delta t-dN\Delta t+o(\Delta t)$. Al dividir por $\Delta t$ y tomar límite obtenemos
+
+$$\frac{dN}{dt}=(b-d)N=rN.$$
+
+Integrando como en U04, $N(t)=N_0e^{(b-d)t}$. Si $b=d$, la media permanece constante pero hay recambio. Si $b>d$ aumenta; si $b<d$ disminuye. Para $b=0,4$ y $d=0,3$ día$^{-1}$, $r=0,1$ día$^{-1}$; tras 10 días $N/N_0=e^1=2,718$. Con $b=0,15$ y $d=0,05$ día$^{-1}$ la misma curva media no implica la misma cantidad de eventos.
+
+![Crecimiento neto para distintas tasas ideales de división y pérdida.](../../../assets/m02/growth.png){fig-alt="Tres curvas de población relativa: positiva, constante y decreciente según b menos d; datos simulados."}
+
+### 5. Estimación y ambigüedad
+Si $N(0)=1000$ y $N(4)=1500$, $r=\ln(1,5)/4=0,1014$ día$^{-1}$. Para todo $d\ge0$ y $b=d+r$ se produce idéntica observación bajo el modelo. Es un problema de identificabilidad estructural: incluso observaciones perfectas de $N(t)$ no separan ambos parámetros sin información extra. Las fracciones de células con marcador de muerte dependen de la duración de detectabilidad. Si se producen $dN$ eventos por día y el estado detectable dura $\tau$ días, una aproximación de flujo estacionario da número detectable $dN\tau$. Obtener una fracción $f\simeq d\tau$ requiere población casi constante durante $\tau$, detección perfecta y duración conocida. No usar esta fórmula como estimador universal.
+
+### 6. Regulación normal y proliferación
+Protooncogenes codifican componentes normales que pueden favorecer proliferación o supervivencia cuando hay estímulos adecuados; determinadas alteraciones pueden convertirlos en oncogenes con actividad inapropiada. Genes supresores tumorales codifican funciones que limitan proliferación, sostienen integridad o contribuyen a eliminar células dañadas. RB regula transición G1/S, y p53 puede coordinar arresto, reparación, senescencia o muerte según señales. La senescencia es un arresto relativamente persistente con cambios celulares; no es sinónimo de apoptosis. Una mutación en una proteína de control no determina por sí sola una trayectoria patológica homogénea: importan otros cambios, tejido, ambiente y selección.
+
+## Nivel avanzado
+
+### 7. De la normalidad a la hipótesis patológica
+Cáncer es un conjunto heterogéneo de enfermedades en que poblaciones celulares adquieren características que favorecen expansión anómala y, en tumores malignos, invasión y potencial diseminación. No es solo división rápida; pueden cambiar supervivencia, regulación metabólica, comunicación y relaciones con el sistema inmune y la matriz. Variación heredable entre células y diferencias de éxito reproductivo pueden producir selección clonal. En un modelo sin interacción, dos clones crecen con tasas $r_1,r_2$. Su cociente cumple $N_2(t)/N_1(t)=[N_2(0)/N_1(0)]e^{(r_2-r_1)t}$. Si empiezan con cociente 0,1 y diferencia 0,05 día$^{-1}$, tras 20 días el cociente es $0,1e^1=0,272$. No significa que ese cambio sea clínicamente predecible, ni que la tasa sea constante en tejido real.
+
+### 8. Observables y aplicaciones futuras
+Expresión de genes de proliferación o apoptosis, copias de ADN, variantes, fosforilación, recuento celular y localización tisular son observaciones diferentes. ARN de caspasa no mide caspasa activa; se requiere actividad o evidencia proteica específica. Un cambio de expresión agregado puede deberse a proporciones celulares (U05.L01). En un tejido la falta de eliminación de células o restos puede modificar señales inmunológicas, pero no se concluye que observar un marcador permita identificar cáncer, autoinmunidad o infección. Antes de estudios de cáncer se integrarán histología, inmunología, fisiopatología, diseño de investigación, incertidumbre y calidad de datos. La lección tampoco establece mecanismos clínicos para lupus o vasculitis.
+
+### 9. Límites
+La tasa exponencial describe una fase idealizada; agotamiento de nutrientes, densidad, competencia, entorno y variabilidad cambian parámetros. Un cultivo puede perder células por desprendimiento o lavado sin muerte, y un ensayo de viabilidad puede reflejar metabolismo en vez de número. Los experimentos que inhiben caspasas pueden alterar muerte y no restaurar función normal. Formulación matemática y mecanismo deben contrastarse por observaciones independientes.
+
+## Práctica y cierre
+
+### 10. Ejercicio guiado
+Población de 500 con $b=0,25$, $d=0,1$ día$^{-1}$. Obtén número esperado a 6 días y tiempo de duplicación.
+<details>
+<summary>Solución paso a paso</summary>
+
+$r=0,15$ día$^{-1}$. Exponente $rt=0,9$ adimensional. $N=500e^{0,9}=1229,8$. Para duplicación $e^{rT}=2$, luego $T=\ln2/0,15=4,62$ días. No redondear durante el cálculo; redondear número al reportarlo.
+</details>
+
+### 11. Ejercicios independientes
+1. ¿Qué ocurre si $b=d=0,3$? Contrasta con $b=d=0$.
+2. Se observan 10 % de eventos anexina positiva, propidio negativo. ¿Qué se puede concluir?
+<details>
+<summary>Soluciones</summary>
+
+1. Ambos dan $r=0$ y $N=N_0$; el primero tiene división y pérdida continuas en esperanza, el segundo no. Una curva de número no distingue los casos.
+2. La fracción es compatible con exposición de fosfatidilserina conservando exclusión del colorante en el ensayo; no equivale a tasa, ni confirma apoptosis. Se necesita seguimiento y marcadores de mecanismo, controles de tinción y clasificación.
+</details>
+
+### 12. Integración
+Dos condiciones crecen a 0,08 día$^{-1}$. Una presenta más marcadores de muerte. Formula una hipótesis y un experimento que pueda refutarla.
+<details>
+<summary>Solución razonada</summary>
+
+Una hipótesis bajo el modelo es que ambas tienen la misma diferencia $b-d$ pero la primera tiene $b$ y $d$ mayores. La fracción marcada podría ser mayor también por detectabilidad prolongada. Seguimiento temporal de células individuales con recuento de divisiones, muertes verificadas por mecanismos y pérdidas físicas, idénticas condiciones de adquisición y réplicas biológicas contrastaría los balances. No afirmar causalidad ni extrapolar a pacientes.
+</details>
+
+### 13. Laboratorio
+Usa los escenarios del [laboratorio](../lab.qmd) con igual tasa neta y diferentes tasas individuales. Añade qué observable complementario permitiría identificar las tasas.
+
+### 14. Evaluación
+Reconstruye vía intrínseca y extrínseca, justifica controles para inferir muerte, deduce crecimiento neto e indica por qué no basta para inferir mecanismos patológicos.
+
+### 15. Cierre
+*Apoptosis, caspase, efferocytosis, tumor suppressor, oncogene, net growth, identifiability*. Revisa el módulo completo antes de avanzar a genética.
+
+Fuentes de fundamentación: [@bio2] [@klug2006] [@apoptosis_alberts] [@hhmi_cycle] .
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Diferenciación, células madre y homeostasis](L01.qmd)
+
+[Siguiente: Laboratorio y proyecto →](../lab.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

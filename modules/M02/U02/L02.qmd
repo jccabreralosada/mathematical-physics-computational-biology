@@ -1,0 +1,169 @@
+---
+id: "M02.U02.L02"
+title: "Potencial electroquímico y transporte activo"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M02.U02.L01"]
+objectives: [{"id": "M02.U02.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir canales, transportadores, bombas y vesículas"}, {"id": "M02.U02.L02.O02", "level": "rigorous", "critical": false, "description": "Derivar Nernst, energía de transporte acoplado y capacitancia"}, {"id": "M02.U02.L02.O03", "level": "advanced", "critical": false, "description": "Interpretar gradientes y límites de inferencia"}]
+sources: ["bio2", "alberts6"]
+assets: ["assets/m02/transport.png", "assets/m02/nernst.png"]
+labs: ["M02.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M02](../index.qmd) › [U02](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M02.U02.L02 · 150 min orientativos.** El tiempo incluye lectura, ejercicios y repaso; no omitas contenido si necesitas más tiempo.
+
+- Distinguir canales, transportadores, bombas y vesículas.
+- Derivar Nernst, energía de transporte acoplado y capacitancia.
+- Interpretar gradientes y límites de inferencia.
+
+## Nivel fundamental
+
+### 1. Motivación
+
+La célula no sólo permite que las moléculas se distribuyan según concentración. Mantener gradientes iónicos requiere energía; el movimiento de iones genera corrientes y cambios de potencial. Esta lección enlaza la química de potencial electroquímico de M01 con fenómenos de membrana que serán fundamentales para fisiología y bioingeniería.
+
+### 2. Fundamentos: canales, bombas y tráfico
+
+Un canal selectivo tiene filtro y compuerta. Puede responder a voltaje, ligando, tensión mecánica u otros estímulos. El flujo de iones por el canal abierto sigue su gradiente electroquímico. Un transportador utiliza ciclos conformacionales, tiende a saturarse con concentración de soluto y puede ser pasivo o acoplado. Un uniportador mueve una especie; un simportador mueve dos o más especies en la misma dirección, antiportador en direcciones opuestas. No todo simporte es necesariamente activo: el carácter energético depende de los gradientes y acoplamiento.
+
+En transporte activo primario, la transformación de ATP u otra fuente directa acopla cambios conformacionales que mueven especies contra gradientes. Na⁺/K⁺-ATPasa en células animales intercambia típicamente tres Na⁺ hacia el exterior por dos K⁺ hacia el interior por ATP hidrolizado. Su ciclo incluye unión, fosforilación, cambio conformacional, liberación y retorno; la selectividad y alternancia evitan un poro abierto continuo. Es electrogénica: por ciclo, sale carga positiva neta de +e. Mantiene gradientes de Na/K junto con flujos de canales y otras vías. No atribuir todo potencial de membrana directamente a esa carga neta; la permeabilidad selectiva y los gradientes son contribuciones esenciales.
+
+En transporte activo secundario, una especie desciende su gradiente y el proceso acoplado puede impulsar otra contra el suyo. Por ejemplo, el cotransporte Na⁺/glucosa en ciertos epitelios aprovecha entrada favorable de Na⁺. La energía última depende de cómo se mantenga el gradiente, frecuentemente mediante ATPasa. No confundir transportador con canal: un flujo de glucosa saturable puede ser pasivo si es a favor de gradiente (p. ej. GLUT).
+
+El tráfico vesicular mueve material mediante deformación y fusión de membranas. Endocitosis introduce carga y parte de membrana; puede involucrar receptores y vesículas recubiertas. Fagocitosis incorpora partículas grandes por reorganización de actina; pinocitosis incorpora fluido y solutos. Exocitosis fusiona vesículas con membrana plasmática, libera contenido luminal y agrega lípidos/proteínas. Se requiere maquinaria y energía para tráfico, no es difusión simple. La célula regula áreas y composición mediante reciclaje, degradación y síntesis. [@bio2, §§5.3–5.4].
+
+![Mecanismos de transporte. Flechas identifican dirección de solutos; el panel de bomba indica gasto de ATP, el simporte utiliza un gradiente.](../../../assets/m02/transport.png){fig-alt="Tres paneles: canal pasivo con ion descendiendo gradiente, bomba Na/K con tres Na hacia fuera y dos K hacia dentro, y simporte de Na y glucosa hacia interior."}
+
+## Nivel riguroso
+
+### 3. Potencial electroquímico y deducción de Nernst
+
+Para especie de carga z, actividad a y potencial eléctrico ψ, el potencial electroquímico molar de M01 es $\tilde\mu=\mu^\circ+RT\ln a+zF\psi$. Considera transferencia exterior→interior, misma T y estado estándar. Restar:
+
+$$\Delta\tilde\mu=RT\ln(a_i/a_o)+zF(\psi_i-\psi_o).$$
+
+Definimos $V_m=\psi_i-\psi_o$. En equilibrio de esa única especie (sin flujo neto, paso pasivo reversible), $\Delta\tilde\mu=0$. Despejar para $z\ne0$:
+
+$$E_z=\frac{RT}{zF}\ln(a_o/a_i).$$
+
+E es el potencial de equilibrio de esa especie, no necesariamente el potencial medido de toda la membrana. A 310 K, RT/F≈0,0267 V; para log base diez se multiplica por ln10≈2,303 y resulta 61,5 mV/z por década de actividad. Para un catión con más concentración interna E es negativo; para un anión se invierte el signo por z. La actividad adimensional puede aproximarse por concentración normalizada en soluciones ideales.
+
+Sustituyendo E, $\Delta\tilde\mu=zF(V_m-E_z)$. Para z positivo, V_m menor que E favorece entrada (Δμ negativo); V_m mayor favorece salida. Para z negativo se invierte. No confundir energía por mol con voltaje. Una corriente iónica convencional de salida puede definirse $I_z=g_z(V_m-E_z)$ (S·V=A) en un modelo óhmico de conductancia g; su signo se refiere a carga positiva neta hacia fuera. Para aniones el signo de flujo de partículas puede ser opuesto al de corriente. Esta relación es aproximación lineal de conductancia, no ley para todo canal.
+
+#### Membrana como capacitor y corriente
+
+Una bicapa separa cargas como dieléctrico. En aproximación de placas paralelas de área A y separación d, densidad de carga σ=Q/A produce campo ideal $E=\sigma/\varepsilon$ entre placas (Gauss, sin bordes); diferencia de potencial de magnitud Ed; entonces $Q/V=\varepsilon A/d=C$. Así capacidad por área $C/A=\varepsilon/d$. Con carga interior Q, $Q=CV_m$ tomando referencia apropiada; con capacitancia constante, $dQ/dt=C\,dV_m/dt$. Si corriente positiva hacia fuera reduce carga interior, balance:
+
+$$C\frac{dV_m}{dt}=-\sum_z I_z+I_{in}.$$
+
+Iin representa corriente impuesta hacia dentro. Para un canal de fuga único con E constante, Iin=0, modelo lineal: $C\,d(V_m-E)/dt=-g(V_m-E)$. Integrando,
+
+$$V_m(t)=E+[V_m(0)-E]e^{-t/\tau},\quad \tau=C/g.$$
+
+Unidades F/S=s. Es un modelo RC de célula isopotencial sin cambios de concentraciones, regulación ni conductancias dependientes de tiempo; no predice potenciales de acción. En una célula real, cargas superficiales muy pequeñas respecto de iones totales bastan para modificar el potencial. Electronegatividad global de soluciones a granel y separación de carga cerca de membrana son compatibles.
+
+![Potenciales de equilibrio calculados a 310 K como función de actividad exterior/interior. Signos opuestos para z=+1 y z=−1.](../../../assets/m02/nernst.png){fig-alt="Dos rectas opuestas en eje horizontal logaritmo base diez de razón exterior/interior y eje vertical mV; ambas pasan por cero en razón uno."}
+
+### 4. Acoplamiento y energía de bombas
+
+Para simporte ideal con estequiometría m iones Na por glucosa neutra, ambos exterior→interior, energía molar de un ciclo es $m\Delta\tilde\mu_{Na}+\Delta\mu_G$. Si glucosa se acumula dentro, $\Delta\mu_G=RT\ln(a_{G,i}/a_{G,o})$ es positiva. En equilibrio reversible de ciclo acoplado, suma cero; despejar:
+
+$$\ln(a_{G,i}/a_{G,o})=-m\Delta\tilde\mu_{Na}/RT.$$
+
+Representa una cota termodinámica ideal si acoplamiento estricto y gradientes externos sostenidos. Fugas, reacciones metabólicas, transportadores alternativos y cinética cambian el valor real. Para bomba Na/K, sumar tres transferencias Na interior→exterior y dos K exterior→interior y $\Delta G$ de hidrólisis de ATP en las mismas condiciones y estequiometría. El ciclo es favorable si suma negativa, no porque "ATP siempre empuja" cualquier gradiente.
+
+### 5. Ejemplos analíticos
+
+Con K exterior 5 mM, interior 140 mM, a 310 K: $E_K=26,7\ln(5/140)$ mV ≈−89,0 mV. Si V_m=−60 mV, V_m−E=+29 mV, favorece salida de K⁺; a −100 mV, entrada. Para Na exterior 145, interior 15, E≈+60,6 mV; V_m=−60 hace Δμ negativa: $96485(-0,1206)/1000=-11,64$ kJ/mol. Dos Na que entran aportarían −23,3 kJ/mol en este ejemplo ideal. Si una glucosa neutra entra contra gradiente de diez veces, coste $RT\ln10\simeq5,94$ kJ/mol a 310 K. La suma es favorable, pero no afirma que cualquier transportador use dos Na ni que las concentraciones sean las de una célula específica.
+
+Para C=20 pF y g=2 nS, τ=20×10⁻¹²/(2×10⁻⁹)=0,010 s. Si E=−80 mV y V0=−40, a 10 ms V=−80+40e⁻¹≈−65,3 mV. A t=0 se recupera −40 y a infinito −80.
+
+### 6. Método numérico
+
+Euler para fuga: $V_{n+1}=V_n-(\Delta t/\tau)(V_n-E)$. La desviación se multiplica por $(1-\Delta t/\tau)$. Para convergencia requiere módulo menor a uno, es decir 0<dt<2τ. Para acercamiento monótono sin cambio de signo, dt≤τ; para precisión normalmente dt mucho menor. Contrasta con solución exacta en notebook. Un dt=3τ produce factor −2 y divergencia, una falla numérica no inestabilidad física del modelo.
+
+## Nivel avanzado
+
+### 7. Implementación experimental
+
+En pinzamiento de voltaje se controla diferencia de potencial y se mide corriente necesaria para sostenerla, bajo configuración experimental. Una curva corriente-voltaje puede mostrar potencial de reversión; su interpretación requiere qué especies transporta el canal y gradientes. Una conductancia macroscópica puede depender del número de canales, conductancia individual y probabilidad de apertura. Cambiar concentración exterior y comprobar desplazamiento de E esperado es una forma de contrastar selectividad. Una proteína expresada en RNA-seq no demuestra corriente. Para vesículas, etiquetar carga y observar internalización requiere distinguir adhesión superficial, fusión y degradación.
+
+### 8. Aplicación biológica y médica
+
+El potencial de membrana, Ca²⁺ intracelular y gradientes regulan excitabilidad, secreción, motilidad e inmunidad. En una célula inmune, entrada regulada de Ca²⁺ puede participar en transducción de señal; la concentración libre de Ca²⁺ está modulada por bombas y compartimentos, no sólo Nernst. El estudio de neurona, músculo, epitelio renal y leucocitos vendrá con fisiología normal. Un valor de expresión de canal en un tejido mixto no prueba alteración eléctrica. Se necesita tipo celular, localización, estado del canal y medidas funcionales. No se ofrecen indicaciones clínicas.
+
+### 9. Comparación
+
+El circuito RC puede modelar otros sistemas lineales con almacenamiento y disipación. En economía una variable de ajuste exponencial también puede tener tiempo característico, pero la capacitancia y corriente no se traducen sin definir relaciones observables.
+
+### 10. Lecturas
+
+OpenStax [5.3](https://openstax.org/books/biology-2e/pages/5-3-active-transport), [5.4](https://openstax.org/books/biology-2e/pages/5-4-bulk-transport); Essential Cell Biology, caps. 11–12, índice. Revisar M01.U04.L02 para signos y energía electroquímica.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Cl⁻ con a_o/a_i=10, z=−1, a 310 K: E=−61,5 mV. A V=−80, Δμ=zF(V−E) es positivo (−1×−18,5 mV×F), por tanto entrada de Cl⁻ desfavorable bajo dichos gradientes. Corriente de salida convencional negativa correspondería a salida de carga negativa o entrada de carga positiva según definición; en este caso modelo óhmico I=g(V−E)<0 y flujo de Cl⁻ hacia fuera es consistente. Comprueba signos por energía, no por memoria.
+
+### 12. Práctica independiente
+
+1. Na con a_o/a_i=5 a 310 K, calcula E y energía de entrada a −70 mV.
+2. Calcula carga neta trasladada hacia fuera por 1000 ciclos de Na/K.
+3. C=10 pF, g=1 nS, E=−70 mV, V0=−30 mV: V a 20 ms. Comprueba con límite.
+4. Explica por qué bloquear ATPasa no implica desaparición instantánea de gradientes.
+
+<details>
+<summary>Soluciones paso a paso</summary>
+
+1. E=26,7 ln5=42,98 mV. Δμ=F(−0,070−0,04298)≈−10,90 kJ/mol, entrada favorable.
+2. Por ciclo salen 3 cargas positivas y entran 2, neto +e hacia fuera. 1000e≈1,602×10⁻¹⁶ C. No es un cálculo de potencial sin C y otras corrientes.
+3. τ=10 pF/1 nS=10 ms. t/τ=2; V=−70+40e⁻²≈−64,59 mV. Entre V0 y E, decrece hacia E.
+4. Las concentraciones son reservorios con cantidades finitas. Al bloquear una contribución activa, otros flujos cambian gradientes en el tiempo; no hay salto instantáneo de todos los moles. El potencial puede cambiar en escala distinta.
+
+</details>
+
+### 13. Laboratorio
+
+Actividades 5 y 6 del [laboratorio](../lab.qmd): Nernst, simporte, capacitor y relajación.
+
+### 14. Evaluación formal
+
+Se exige deducir energía y Nernst con convención coherente, distinguir mecanismos activos/pasivos y comprobar estabilidad.
+
+### 15. Cierre
+
+*Ion channel, carrier, pump, symporter, electrochemical potential, membrane capacitance, vesicular transport.* El siguiente capítulo conecta transporte y compartimentos.
+
+Fuentes de fundamentación: [@bio2] [@alberts6] .
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Membrana, difusión y ósmosis](L01.qmd)
+
+[Siguiente: U03 · Compartimentos, movimiento y señales →](../U03/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -1,0 +1,52 @@
+---
+title: "Laboratorio y proyecto M02"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M02](index.qmd) › Laboratorio y proyecto
+:::
+
+<!-- study-location:end -->
+
+**M02.LAB01 · M02.P01.** Las actividades se integran en las 25 horas del módulo. No son evaluación formal ni usan datos de pacientes.
+
+[Descargar notebook autocontenido](../../labs/M02/M02.ipynb) · [Código Python](../../labs/M02/model.py) · [Instrucciones](../../labs/M02/README.md). Abre el notebook en Jupyter local o súbelo manualmente a Google Colab gratuito. No se requiere instalar bibliotecas adicionales.
+
+## Prácticas
+
+1. **Escala y difusión** (U01–U02). Ejecuta los ejemplos de radios y comprueba A/V. Duplica radio, calcula tiempo característico r/(3P); contrasta caminata 1D y MSD: 100 pasos de longitud 1 dan esperanza 100, no un valor exacto en muestra finita.
+2. **Transporte** (U02). Calcula potencial de equilibrio de Na y anión; comprueba energía nula introduciendo el potencial calculado. Cambia voltaje en ±10 mV y explica el signo de energía para entrada, no simplemente el signo del potencial. Para 10 mol/m³ de diferencia calcula presión ideal y explica por qué no es automáticamente la presión real de una célula.
+3. **Señal** (U03). Para KD=1 nM y 10 nM compara curvas a ligando libre fijo; determina cuándo se alcanza 50 %. Estudia el valor estacionario de un mensajero con activación 2 y decaimiento 0,5. ¿Qué ocurre si duplicas ambas tasas?
+4. **La división** (U04). Enumera las 8 combinaciones para tres pares; verifica la probabilidad ideal 1/8 y explica por qué las cuatro células resultantes de una meiosis no son independientes. Calcula crecimiento para 36 h y verifica la duplicación.
+5. **Homeostasis** (U05). Compara entrada/pérdida 50/0,1 y 100/0,2 desde 250. Calcula el equilibrio de 500 para ambos y el déficit después de 5 días. Las curvas de crecimiento de dos sistemas con tasa neta 0,1/día coinciden aunque los flujos difieran.
+
+<details>
+<summary>Comprobaciones razonadas</summary>
+
+1. A/V=3/r; radios 5 y 15 dan 0,6 y 0,2 µm⁻¹. El tiempo característico escala con r. En caminata, los términos cruzados tienen esperanza cero.
+2. Nernst 145/12 para Na a 310 K: aproximadamente +66,6 mV; para Cl 120/10 aproximadamente −66,4 mV. La energía de entrada es zF(V−E); a V=E se anula. Presión ideal RT·10 ≈ 25,8 kPa.
+3. KD es la concentración a mitad de ocupación, no el tiempo de respuesta. Estado estacionario 2/0,5=4. Duplicar tasas conserva equilibrio y reduce tiempo característico a la mitad.
+4. Hay 2³ configuraciones; los productos comparten la orientación del mismo evento. 800·2^1,5≈2263.
+5. Déficits 250 exp(−0,5)≈151,6 y 250 exp(−1)≈92,0. Crecimiento neto depende de diferencia de tasas; se necesita medir división y pérdida separadamente.
+
+</details>
+
+## Proyecto integrador · mapa celular comparado
+
+Selecciona dos tipos celulares normales (por ejemplo, epitelial intestinal y neurona). Construye fichas con origen e identidad, barreras, organelos, organización espacial, mecanismo de transporte, señalización, división y recambio. Utiliza imágenes de referencia del [Human Protein Atlas](https://www.proteinatlas.org/humanproteome/subcellular) como consulta, cita tejido, método y proteína; no copies imágenes sin verificar autorización. Explica qué se observa directamente y qué se infiere, y propone controles para al menos dos mediciones. Modela una magnitud con unidades y datos explícitamente sintéticos. Compara predicciones y explica límites; no diagnostiques ni simules un paciente.
+
+Entrega un cuaderno reproducible y una breve discusión: pregunta, mecanismo normal, supuestos, cálculo, evidencia, controles, limitaciones y referencias. La evaluación formal se administrará por chat según protocolo, únicamente después de autorizar el estudio.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Apoptosis, regulación del crecimiento y cáncer](U05/L02.qmd)
+
+[Siguiente: Repaso y formulario →](review.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

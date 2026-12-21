@@ -43,3 +43,67 @@ assets:
     lesson: M01.U04.L02
     source: original, generado mediante scripts/figures_m01_depth.py
     license: pendiente de definición
+  - path: assets/m02/scale.png
+    lesson: M02.U01.L01
+    source: original, generado mediante scripts/figures_m02.py
+    license: pendiente de definición
+  - path: assets/m02/cell_types.png
+    lesson: M02.U01.L02
+    source: original, generado mediante scripts/figures_m02.py
+    license: pendiente de definición
+  - path: assets/m02/membrane.png
+    lesson: M02.U02.L01
+    source: original, generado mediante scripts/figures_m02.py
+    license: pendiente de definición
+  - path: assets/m02/diffusion.png
+    lesson: M02.U02.L01
+    source: original, generado mediante scripts/figures_m02.py
+    license: pendiente de definición
+  - path: assets/m02/transport.png
+    lesson: M02.U02.L02
+    source: original, generado mediante scripts/figures_m02.py
+    license: pendiente de definición
+  - path: assets/m02/nernst.png
+    lesson: M02.U02.L02
+    source: original, generado mediante scripts/figures_m02.py
+    license: pendiente de definición
+  - path: assets/m02/organelles.png
+    lesson: M02.U03.L01
+    source: original, generado mediante scripts/figures_m02.py
+    license: pendiente de definición
+  - path: assets/m02/traffic.png
+    lesson: M02.U03.L01
+    source: original, generado mediante scripts/figures_m02.py
+    license: pendiente de definición
+  - path: assets/m02/signaling.png
+    lesson: M02.U03.L02
+    source: original, generado mediante scripts/figures_m02.py
+    license: pendiente de definición
+  - path: assets/m02/occupancy.png
+    lesson: M02.U03.L02
+    source: original, generado mediante scripts/figures_m02.py
+    license: pendiente de definición
+  - path: assets/m02/cycle.png
+    lesson: M02.U04.L01
+    source: original, generado mediante scripts/figures_m02.py
+    license: pendiente de definición
+  - path: assets/m02/dna_content.png
+    lesson: M02.U04.L01
+    source: original, generado mediante scripts/figures_m02.py
+    license: pendiente de definición
+  - path: assets/m02/meiosis.png
+    lesson: M02.U04.L02
+    source: original, generado mediante scripts/figures_m02.py
+    license: pendiente de definición
+  - path: assets/m02/differentiation.png
+    lesson: M02.U05.L01
+    source: original, generado mediante scripts/figures_m02.py
+    license: pendiente de definición
+  - path: assets/m02/apoptosis.png
+    lesson: M02.U05.L02
+    source: original, generado mediante scripts/figures_m02.py
+    license: pendiente de definición
+  - path: assets/m02/growth.png
+    lesson: M02.U05.L02
+    source: original, generado mediante scripts/figures_m02.py
+    license: pendiente de definición

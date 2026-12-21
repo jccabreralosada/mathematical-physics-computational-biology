@@ -1,0 +1,161 @@
+---
+id: "M02.U02.L01"
+title: "Membrana, difusión y ósmosis"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M02.U01.L02"]
+objectives: [{"id": "M02.U02.L01.O01", "level": "fundamental", "critical": true, "description": "Explicar estructura y selectividad de membrana"}, {"id": "M02.U02.L01.O02", "level": "rigorous", "critical": false, "description": "Derivar difusión unidimensional y balance osmótico ideal"}, {"id": "M02.U02.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar permeabilidad, tonicidad y mediciones"}]
+sources: ["bio2", "alberts6"]
+assets: ["assets/m02/membrane.png", "assets/m02/diffusion.png"]
+labs: ["M02.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M02](../index.qmd) › [U02](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M02.U02.L01 · 150 min orientativos.** El tiempo incluye lectura, ejercicios y repaso; no omitas contenido si necesitas más tiempo.
+
+- Explicar estructura y selectividad de membrana.
+- Derivar difusión unidimensional y balance osmótico ideal.
+- Interpretar permeabilidad, tonicidad y mediciones.
+
+## Nivel fundamental
+
+### 1. Motivación: frontera dinámica
+
+¿Por qué una célula mantiene una composición diferente al medio si las moléculas se mueven térmicamente? La membrana plasmática es una barrera selectiva y el sitio de intercambio regulado. Su función no se entiende sólo enumerando lípidos y proteínas: necesitamos relacionar energía libre de transferencia, difusión y conservación de cantidades. La base química viene de M01 (polaridad, lípidos y gradientes).
+
+### 2. Fundamentos de estructura y transporte pasivo
+
+La bicapa es una organización de moléculas anfipáticas con cabezas hidratadas hacia los medios acuosos y cadenas hidrocarbonadas orientadas hacia el interior. Las colas suelen interactuar por dispersión y su exposición al agua tiene coste de energía libre. Las membranas naturales contienen mezclas de fosfolípidos, glicolípidos, esteroles y proteínas. El modelo del mosaico fluido explica movilidad lateral y distribución heterogénea; no implica difusión idéntica en toda superficie. El citoesqueleto, dominios locales y complejos limitan movimientos. El colesterol modula orden y permeabilidad de membranas animales según temperatura y composición; no es correcto decir que siempre aumenta o siempre reduce fluidez. Las dos hojas presentan asimetría; glicanos de glicoproteínas y glicolípidos se orientan típicamente hacia cara externa y contribuyen a reconocimiento y protección.
+
+Una proteína integral puede tener dominios transmembrana hidrofóbicos y dominios acuosos; una periférica se asocia a otra proteína o a lípidos. Proteínas ancladas por lípidos constituyen otra modalidad. Un canal forma una vía acuosa selectiva que puede abrirse/cerrarse. Un transportador une solutos y cambia conformación para exponer el sitio alternadamente a ambos lados. No son agujeros inespecíficos; diferencias de tamaño, carga, coordinación e hidratación influyen en paso. La difusión simple puede permitir gases como O₂ y CO₂ en membranas; iones y muchos solutos polares requieren proteínas. El agua cruza por diferentes vías, incluidas acuaporinas, dependiendo de membrana. [@bio2, §§5.1–5.2].
+
+![Membrana esquemática: cabezas hacia fase acuosa, colas al interior, proteína de canal y glicano exterior. Segmentos representan composición, no caminos de transporte salvo la flecha señalada.](../../../assets/m02/membrane.png){fig-alt="Bicapa de dos filas de cabezas polares, colas internas y canal insertado que marca paso de agua o soluto adecuado; glicano del lado externo."}
+
+**Transporte pasivo** es desplazamiento neto en dirección favorable de potencial químico/electroquímico, sin aporte directo de energía acoplada para llevar la especie contra su gradiente. Las partículas siguen moviéndose en ambas direcciones y al equilibrio se igualan flujos. El movimiento térmico aleatorio de una partícula no tiene un propósito. El flujo neto emerge de una asimetría en distribución o condiciones.
+
+La ósmosis es flujo de solvente a través de una barrera selectiva debido a diferencia de potencial químico. Para agua, solutos impermeantes reducen actividad de agua y favorecen el movimiento hacia el lado con menor potencial de agua si no hay diferencia de presión que lo compense. Osmolaridad es concentración de partículas osmóticamente activas por volumen, no masa ni molaridad del compuesto. Idealmente 0,1 M glucosa aporta ≈0,1 Osm/L; NaCl 0,1 M completamente disociado ≈0,2 Osm/L. En soluciones reales hay desviaciones. Tonicidad describe efecto sostenido sobre volumen celular, depende también de si solutos atraviesan membrana. Una solución isoosmótica no es necesariamente isotónica si contiene solutos permeables.
+
+## Nivel riguroso
+
+### 3. Derivación de difusión, flujo y balance
+
+Modelo unidimensional: moléculas hacen pasos independientes de longitud $\ell$ hacia izquierda/derecha con probabilidad 1/2 cada tiempo $\tau$. En una malla con concentración $c_i$, flujo neto de partículas (en unidades consistentes por área y tiempo) entre celdas i e i+1 es proporcional al exceso de partículas que cruzan hacia la derecha, $\ell(c_i-c_{i+1})/(2\tau)$. Escribir $c_{i+1}-c_i\simeq\ell\,dc/dx$ da
+
+$$J=-D\frac{dc}{dx},\quad D=\frac{\ell^2}{2\tau}.$$
+
+El signo negativo indica flujo hacia menor concentración. Es una deducción de una caminata discreta ideal en medio homogéneo, sin deriva, no una ley universal en medios activos o heterogéneos. D tiene unidad m²/s, c mol/m³, J mol/(m²·s). Para una pequeña lámina de área A, ancho dx, conservación sin reacción exige $A\,dx\,\partial c/\partial t=A[J(x)-J(x+dx)]$. Dividir y pasar al límite:
+
+$$\frac{\partial c}{\partial t}=-\frac{\partial J}{\partial x}
+=D\frac{\partial^2c}{\partial x^2}.$$
+
+La última igualdad supone D constante. Si hay producción o consumo, añade términos con dimensión concentración/tiempo. Para estado estacionario entre paredes a x=0 y x=L con concentración fijada, $\partial c/\partial t=0$, luego $c''=0$. Integrar dos veces da $c(x)=c_0+(c_L-c_0)x/L$. Sustituyendo se obtiene $J=D(c_0-c_L)/L$. Para membrana plana ideal con coeficiente de partición K entre membrana y agua, si el soluto está en equilibrio local en ambas interfaces y D constante dentro de membrana, se define permeabilidad $P=KD/L$ (m/s), y $J=P(c_{ext}-c_{int})$ para flujo positivo hacia dentro. K incorpora afinidad por el medio; no puede inferirse D separadamente con sólo P.
+
+Para una esfera bien mezclada con volumen V fijo y área A constante, exterior mantenido en $c_e$, balance $V dc_i/dt=AP(c_e-c_i)$. Sea $u=c_i-c_e$; entonces $du/dt=-(AP/V)u$. Separar variables e integrar, incluyendo solución constante si u=0:
+
+$$c_i(t)=c_e+(c_i(0)-c_e)e^{-t/\tau_m},$$
+$$\tau_m=\frac{V}{AP}=\frac{r}{3P}.$$
+
+La escala de relajación aumenta con tamaño. Como P≥0, la diferencia decrece. Si P=0, no hay flujo y la concentración se mantiene; la fórmula con tiempo infinito se interpreta mediante límite. No es válida si cambia volumen, existen transportadores saturables, reacción, transporte activo o mezcla interna no rápida.
+
+![Relajación de concentración interior calculada para dos radios a igual permeabilidad y exterior constante. Las líneas distinguen radios, no poblaciones observadas.](../../../assets/m02/diffusion.png){fig-alt="Dos curvas exponenciales hacia concentración exterior 1; la célula de radio menor se acerca más rápido al mismo valor."}
+
+### 4. Fundamento osmótico y casos normales
+
+Considere dos soluciones separadas por membrana permeable únicamente a agua, a temperatura T. Para agua, variación molar de potencial por presión se aproxima como $\bar V_w\Delta P$, y por actividad como $RT\ln(a_{w,2}/a_{w,1})$. Al equilibrio el total es cero. Para solución ideal muy diluida, actividad de agua ≈ fracción molar de agua $1-x_s$. Usando $\ln(1-x_s)\simeq-x_s$ y $x_s/\bar V_w\simeq c_s$ en el límite diluido, se obtiene diferencia de presión osmótica ideal $\Delta\pi\simeq RT(c_{s,2}-c_{s,1})$. Para un lado solvente puro es $\pi\simeq RTC_s$ (van 't Hoff). Se contabilizan partículas efectivas. En SI c en mol/m³ y RT en J/mol, π en J/m³=Pa. La aproximación no es exacta para soluciones concentradas, no ideales o membranas parcialmente permeables.
+
+Una célula animal en medio con mayor concentración de soluto no penetrante pierde agua, reduce volumen; con menor concentración gana agua. Una pared vegetal restringe expansión y permite presión de turgencia. En una célula animal con cantidad fija de soluto impermeante n y exterior osmolaridad constante Cext, despreciando presión mecánica y otros solutos, equilibrio ideal exige $n/V_f=Cext$, por lo que $V_f/V_0=C_{int,0}/Cext$. No implica que sobreviva a cambios arbitrarios ni describe respuestas reguladoras de volumen. El modelo permite calcular tendencias, no recomendaciones médicas.
+
+### 5. Ejemplos y aproximaciones
+
+Si D=10⁻⁹ m²/s, L=10 µm=10⁻⁵ m, c0=2 y cL=1 mol/m³, entonces J=10⁻⁹(1)/10⁻⁵=10⁻⁴ mol/m²/s. Con área 100 µm²=10⁻¹⁰ m², tasa J A=10⁻¹⁴ mol/s. Revisa signo si se intercambian condiciones. Una diferencia de concentración nula da flujo neto cero, no partículas inmóviles.
+
+Para radio 6 µm y P=0,2 µm/s, $\tau_m=6/(3\cdot0,2)=10$ s. Si exterior 1 mM e interior 0, a 10 s $c_i=1-e^{-1}=0,632$ mM, a 30 s ≈0,950. A igualdad de P, radio 3 µm da τ=5 s. En la práctica, P puede variar si cambia número de canales o estado de membrana. Para osmosis, interior inicial 300 mOsm/L impermeantes y exterior 400 mOsm/L, Vfinal/Vinicial=0,75 en modelo ideal de volumen osmóticamente activo. Si hay volumen celular no osmótico o regulación, cambia.
+
+### 6. Método numérico
+
+Discretiza ecuación de difusión con diferencias centrales $c''_i\simeq(c_{i+1}-2c_i+c_{i-1})/\Delta x^2$. Euler explícito da $c_i^{n+1}=c_i^n+\alpha(c_{i+1}^n-2c_i^n+c_{i-1}^n)$ con $\alpha=D\Delta t/\Delta x^2$. Para $\alpha\in[0,1/2]$, cada nuevo valor es combinación convexa de tres anteriores; no crea nuevos máximos ni valores negativos si los previos son no negativos. Esto es una condición suficiente de estabilidad máxima en 1D para este esquema simple. Si α>1/2 el peso central es negativo; puede generar oscilaciones. En el laboratorio se calcula la solución exponencial exacta y un esquema conservativo de difusión para contrastar. No usar un paso de tiempo sólo por conveniencia computacional.
+
+## Nivel avanzado
+
+### 7. Implementación y evidencia experimental
+
+FRAP (recuperación de fluorescencia tras fotoblanqueo) permite estudiar movilidad de moléculas marcadas: una zona pierde fluorescencia y se observa su recuperación por redistribución. Recuperación depende de difusión, fracción móvil, unión y geometría; no es una medición directa universal de D. Un modelo de recuperación exponencial simple puede servir de aproximación, no identificar por sí solo mecanismos. En transporte, un ensayo de soluto marcado mide acumulación o tasa de cambio, y se requiere separar unión superficial de entrada. Mantén concentración externa, área o número de células, temperatura y tiempo de medición comparables.
+
+### 8. Aplicación médica y biológica
+
+Los epitelios normales tienen polaridad apical/basolateral y transportadores distintos; así pueden generar flujos dirigidos de solutos y agua. Un tejido tiene múltiples barreras, no una esfera sola. En células inmunes, cambios de forma y regulación de volumen acompañan migración; los perfiles de ARN pueden indicar transportadores potenciales pero no su actividad. Estas relaciones preparan fisiología de riñón, vascular e inmunología; sin conocer normalidad, no se interpreta edema o lesión a partir de osmolaridad aislada.
+
+### 9. Comparación interdisciplinaria
+
+La difusión se utiliza para calor, dispersión de partículas y modelos de movimiento; su forma matemática puede transferirse a otros contextos, pero el coeficiente de difusión social/económico no posee el significado molecular de D. Especificar escala y mecanismo antes de interpretar.
+
+### 10. Lecturas
+
+OpenStax Biology 2e [5.1](https://openstax.org/books/biology-2e/pages/5-1-components-and-structure), [5.2](https://openstax.org/books/biology-2e/pages/5-2-passive-transport); Essential Cell Biology, caps. 11–12 por índice. Las deducciones matemáticas se desarrollan aquí y se retoman en A07.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Con r=9 µm y P=0,3 µm/s, V/AP=r/(3P)=10 s. Exterior 2 mM, interior 1 mM: a 10 s interior =2+(1−2)e⁻¹=1,632 mM. La diferencia se reduce a 36,8%. Si c externa fuera menor, la misma solución se aproximaría desde arriba. La tasa inicial AP(c_e−c_i) cambia signo, no la constante temporal.
+
+### 12. Práctica independiente
+
+1. Con r=12 µm, P=0,1 µm/s, c externa 5 mM e interna 1, calcula τ y c a t=τ.
+2. Exterior 240 mOsm/L, interior 300 mOsm/L impermeantes. Predice volumen relativo. ¿Por qué depende de permeabilidad?
+3. Para D=2 µm²/s, dx=1 µm, dt=0,4 s, evalúa α y propón paso admisible.
+4. Explica por qué un canal abierto no hace falta que hidrolice ATP para permitir flujo favorable.
+
+<details>
+<summary>Solución razonada</summary>
+
+1. τ=12/(0,3)=40 s. $c=5+(1-5)e^{-1}=3,5285$ mM. Está entre 1 y 5; a tiempo infinito se aproxima a 5.
+2. Vfinal/V0=300/240=1,25. Aumenta volumen un 25% según el modelo. Si el soluto externo puede cruzar, su contribución sostenida a tonicidad cambia; no se puede usar osmolaridad total indiscriminadamente.
+3. α=2(0,4)/1²=0,8, mayor a 0,5. Elegir dt≤0,25 s; p. ej. 0,2 s da α=0,4; valor central tiene peso 0,2 y vecinos 0,4 cada uno.
+4. La apertura reduce la barrera cinética. El gradiente electroquímico aporta dirección energética; apertura y regulación pueden requerir otras señales, pero flujo por canal es pasivo en ese sentido.
+
+</details>
+
+### 13. Laboratorio
+
+Actividades 3 y 4: permeabilidad y relajación, ósmosis y modelo de difusión. Analiza unidades y compara estabilidad.
+
+### 14. Evaluación formal
+
+Deducir Fick y balance, comprobar escalas, distinguir permeabilidad, osmosis y tonicidad; evaluar supuestos y modelo numérico.
+
+### 15. Cierre
+
+*Fluid mosaic, permeability, passive transport, diffusion, osmosis, tonicity, aquaporin.* Continúa con transporte de iones y energía.
+
+Fuentes de fundamentación: [@bio2] [@alberts6] .
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U02 · Membrana y biofísica del transporte](index.qmd)
+
+[Siguiente: L02 · Potencial electroquímico y transporte activo →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

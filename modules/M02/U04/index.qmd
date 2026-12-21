@@ -1,0 +1,32 @@
+---
+title: "Reproducción y transmisión cromosómica"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M02](../index.qmd) › U04
+:::
+
+<!-- study-location:end -->
+
+**M02.U04 · 5 horas orientativas.**
+
+- [Ciclo celular y mitosis](L01.qmd) (150 min)
+- [Meiosis, recombinación y diversidad](L02.qmd) (150 min)
+
+Al finalizar, reconstruye el mecanismo y los balances sin apuntes; explica qué medición permitiría contrastarlos.
+
+[Resumen](../review.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Comunicación y señalización celular](../U03/L02.qmd)
+
+[Siguiente: L01 · Ciclo celular y mitosis →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

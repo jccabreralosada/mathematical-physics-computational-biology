@@ -10,10 +10,14 @@ project:
     - glossary.qmd
     - template-preview.qmd
     - modules/M01/**/*.qmd
+    - modules/M02/**/*.qmd
   resources:
     - labs/M01/M01.ipynb
     - labs/M01/model.py
     - labs/M01/README.md
+    - labs/M02/M02.ipynb
+    - labs/M02/model.py
+    - labs/M02/README.md
 website:
   title: "Física matemática y biología computacional"
   site-url: https://jccabreralosada.github.io/mathematical-physics-computational-biology/
@@ -78,6 +82,56 @@ website:
                     href: modules/M01/review.qmd
                   - text: "Bibliografía y recursos"
                     href: modules/M01/resources.qmd
+              - section: "M02 · Biología celular"
+                contents:
+                  - text: "Índice del módulo"
+                    href: modules/M02/index.qmd
+                  - section: "U01 · La vida y la organización celular"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M02/U01/index.qmd
+                      - text: "L01 · Origen de la vida y teoría celular"
+                        href: modules/M02/U01/L01.qmd
+                      - text: "L02 · Procariotas, eucariotas y microscopía"
+                        href: modules/M02/U01/L02.qmd
+                  - section: "U02 · Membrana y biofísica del transporte"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M02/U02/index.qmd
+                      - text: "L01 · Membrana, difusión y ósmosis"
+                        href: modules/M02/U02/L01.qmd
+                      - text: "L02 · Potencial electroquímico y transporte activo"
+                        href: modules/M02/U02/L02.qmd
+                  - section: "U03 · Compartimentos, movimiento y señales"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M02/U03/index.qmd
+                      - text: "L01 · Organelos, tráfico y citoesqueleto"
+                        href: modules/M02/U03/L01.qmd
+                      - text: "L02 · Comunicación y señalización celular"
+                        href: modules/M02/U03/L02.qmd
+                  - section: "U04 · Reproducción y transmisión cromosómica"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M02/U04/index.qmd
+                      - text: "L01 · Ciclo celular y mitosis"
+                        href: modules/M02/U04/L01.qmd
+                      - text: "L02 · Meiosis, recombinación y diversidad"
+                        href: modules/M02/U04/L02.qmd
+                  - section: "U05 · Identidad, muerte y desregulación"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M02/U05/index.qmd
+                      - text: "L01 · Diferenciación, células madre y homeostasis"
+                        href: modules/M02/U05/L01.qmd
+                      - text: "L02 · Apoptosis, regulación del crecimiento y cáncer"
+                        href: modules/M02/U05/L02.qmd
+                  - text: "Laboratorio y proyecto"
+                    href: modules/M02/lab.qmd
+                  - text: "Repaso y formulario"
+                    href: modules/M02/review.qmd
+                  - text: "Bibliografía y recursos"
+                    href: modules/M02/resources.qmd
           - text: "Formación científica avanzada (A01–A15) · planificado"
             href: curriculum.qmd#bloque-a
           - text: "Formación biomédica e inmunología (B01–B05) · planificado"

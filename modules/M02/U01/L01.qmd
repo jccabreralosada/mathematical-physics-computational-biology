@@ -1,0 +1,168 @@
+---
+id: "M02.U01.L01"
+title: "Origen de la vida y teoría celular"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M01.U04.L02"]
+objectives: [{"id": "M02.U01.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir propiedades de la vida y evidencias de su origen"}, {"id": "M02.U01.L01.O02", "level": "rigorous", "critical": false, "description": "Explicar hipótesis de protocélulas y escala superficie-volumen"}, {"id": "M02.U01.L01.O03", "level": "advanced", "critical": false, "description": "Distinguir evidencias, hipótesis y límites de medición"}]
+sources: ["bio2", "szostak2001", "alberts6"]
+assets: ["assets/m02/scale.png"]
+labs: ["M02.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M02](../index.qmd) › [U01](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M02.U01.L01 · 150 min orientativos.** El tiempo incluye lectura, ejercicios y repaso; no omitas contenido si necesitas más tiempo.
+
+- Distinguir propiedades de la vida y evidencias de su origen.
+- Explicar hipótesis de protocélulas y escala superficie-volumen.
+- Distinguir evidencias, hipótesis y límites de medición.
+
+## Nivel fundamental
+
+### 1. Motivación histórica y pregunta científica
+
+La biología celular estudia la unidad en la que se realizan procesos vitales como intercambio de materia, transformación de energía, mantenimiento de una organización interna, transmisión de información y reproducción. La cuestión de qué es estar vivo se vuelve más concreta si preguntamos qué mecanismos hacen posibles esos procesos. Una molécula aislada puede participar en una reacción, pero una célula contiene redes de procesos que se sostienen mutuamente.
+
+La microscopía permitió pasar de mirar un organismo entero a observar unidades repetidas. Hooke describió cavidades de corcho en el siglo XVII; eran paredes de células vegetales muertas, no una observación completa de su funcionamiento. Leeuwenhoek observó microorganismos vivos. Schleiden y Schwann formularon en el siglo XIX una teoría general de organización celular, que se completó con la evidencia de continuidad mediante división de células preexistentes. La teoría explica cómo se mantienen los linajes celulares actuales, pero no responde por sí sola cómo se formaron las primeras células. [@bio2, cap. 4].
+
+### 2. Fundamentos: organización, información y evolución
+
+::: {.definition-block}
+Una célula es una unidad organizada delimitada por una membrana, que contiene un sistema de información genética y maquinaria molecular, con procesos de intercambio, metabolismo y mantenimiento. En los organismos actuales las células se originan de células anteriores. La capacidad de dividirse no es requisito de cada célula individual durante toda su vida.
+:::
+
+Una organización viva no es meramente compleja. Los cristales pueden crecer y ordenarse sin tener una red de metabolismo ni un sistema de información heredable como el celular. Un eritrocito maduro humano carece de núcleo y no se divide, pero pertenece a un linaje celular y conserva membrana, metabolismo y funciones. Los virus contienen información genética y evolucionan, pero dependen de maquinaria de células huésped para replicarse; no se clasifican como células. Estos ejemplos impiden usar una sola propiedad como criterio absoluto.
+
+La membrana establece un **interior** y un **exterior**. No equivale a una pared hermética: el intercambio controlado permite conseguir nutrientes, expulsar productos y mantener gradientes. El citoplasma es el contenido celular fuera del núcleo en las células que lo poseen; el citosol es la fase acuosa donde se encuentran solutos y macromoléculas, no toda la célula. El genoma proporciona información que puede copiarse y expresarse. Ribosomas generan cadenas polipeptídicas a partir de información de ARN en células con maquinaria de traducción; las proteínas y ARN desempeñan funciones estructurales y catalíticas.
+
+Homeostasis significa mantener determinadas variables dentro de regímenes funcionales mediante regulación, no hacer que todas permanezcan constantes. Una célula que conserve ATP aproximadamente constante puede sintetizarlo y consumirlo rápidamente. El equilibrio termodinámico no permite sostener indefinidamente flujos netos; una célula abierta emplea intercambios para mantener estados lejos del equilibrio (M01.U04). La evolución, por su parte, actúa sobre poblaciones de entidades con variaciones heredables que influyen en su éxito reproductivo. No requiere intención ni un progreso hacia organismos "superiores".
+
+#### Hipótesis sobre el origen de la vida
+
+Separar cuatro preguntas: (i) de dónde surgieron moléculas orgánicas; (ii) cómo aparecieron sistemas con capacidad de mantener y copiar información; (iii) cómo se compartimentalizaron; (iv) cómo se acoplaron replicación, metabolismo y herencia. Estas preguntas no obligan a una secuencia histórica única.
+
+- **Química prebiótica.** Experimentos con mezclas y fuentes de energía muestran que bajo algunas condiciones pueden obtenerse moléculas orgánicas sin organismos. El experimento de Miller y Urey (1953) ilustró esa posibilidad; no produjo células ni prueba que la composición de su aparato reproduzca toda la Tierra primitiva.
+- **Mundo de ARN.** El ARN puede almacenar información por secuencia y ciertos ARN catalizan reacciones (ribozimas). Ello motiva la hipótesis de una etapa en la que moléculas de ARN cumplían funciones de herencia y catálisis. Requiere explicar disponibilidad de precursores, enlaces, replicación suficientemente fiel y funcionamiento en un entorno químico concreto. No significa que el ARN moderno se haya formado de una vez.
+- **Metabolismo primero y acoplamiento.** Redes de reacciones en superficies minerales, gradientes y ambientes geoquímicos ofrecen hipótesis de transformación de energía y síntesis. Deben explicar cómo aparece herencia y cómo las redes persisten bajo dilución y reacciones laterales.
+- **Protocélulas.** Moléculas anfipáticas pueden formar vesículas que encierran solutos por autoorganización. Una vesícula es un modelo de frontera, no una célula viva completa. La integración de compartimento, replicación y crecimiento sigue siendo una pregunta de investigación [@szostak2001].
+
+El último ancestro común universal (LUCA) es un ancestro inferido de los linajes celulares actuales, no necesariamente el primer ser vivo. Las semejanzas moleculares compartidas informan reconstrucciones evolutivas, pero no constituyen una película del pasado. Evidencias geológicas, químicas y filogenéticas tienen escalas y limitaciones distintas. Son hipótesis que se contrastan, no una afirmación de que toda transición histórica esté resuelta.
+
+## Nivel riguroso
+
+### 3. Formulación matemática: geometría y disponibilidad de materia
+
+Una esfera de radio positivo r tiene área superficial $A=4\pi r^2$ y volumen $V=4\pi r^3/3$. La superficie se obtiene integrando circunferencias elementales con factor geométrico; el volumen puede deducirse sumando capas esféricas de grosor diferencial:
+
+$$V(r)=\int_0^r 4\pi s^2\,ds=\frac{4\pi r^3}{3}.$$
+
+La relación área/volumen es
+
+$$\frac{A}{V}=\frac{4\pi r^2}{4\pi r^3/3}=\frac{3}{r}.$$
+
+Tiene dimensión longitud inversa. Si la entrada total de nutriente se aproxima como $jA$ (j: mol por área y tiempo), y consumo homogéneo como $qV$ (q: mol por volumen y tiempo), el balance es $dn/dt=jA-qV$. En estado estacionario ideal se requiere $jA=qV$, o $q=3j/r$. Si se mantiene j, aumentar r reduce la capacidad de entrada por volumen. Esto no demuestra un radio universal de células: geometría, transporte, reservas, demanda y estructuras internas cambian j y q. Es un argumento físico de escala, no una ley biológica sin excepciones.
+
+![Relación superficie/volumen para esferas, calculada con 3/r. Una célula más grande tiene menos área por unidad de volumen; no se representan datos experimentales.](../../../assets/m02/scale.png){fig-alt="Gráfico decreciente de área dividida por volumen frente al radio en micrómetros; la curva se reduce a la mitad al duplicar el radio."}
+
+### 4. Interpretación física: una membrana y un interior organizado
+
+Si se agregan anfípatas al agua, configuraciones con colas apolares menos expuestas pueden ser energéticamente favorables por el balance de energía libre del sistema. Algunas se curvan y cierran para evitar bordes expuestos. No todas las composiciones forman vesículas: depende de geometría molecular, sal, temperatura y concentración. Una vesícula puede concentrar ciertas sustancias si se incorporan o producen más rápido de lo que salen. La membrana conserva un espacio en el que reacciones se encuentran con mayor frecuencia, pero una frontera demasiado impermeable impediría entrada de recursos.
+
+Un sistema de replicadores sin frontera puede perder productos por difusión. En cambio, compartimentos con diferencias heredables de contenido podrían crecer o persistir de modo diferente. Para que eso sea selección sobre protocélulas hace falta un vínculo entre contenido heredable y éxito de propagación del compartimento, no sólo vesículas de distintos tamaños. El modelo de física estadística posterior distinguirá fluctuaciones y procesos deterministas. En esta lección la base es conceptual y geométrica.
+
+### 5. Solución analítica y casos límite
+
+Ejemplo: comparar radios 2 y 10 µm. Para 2, A=16π ≈50,27 µm² y V=32π/3≈33,51 µm³. A/V=1,5 µm⁻¹. Para 10, A=400π≈1256,64 y V=4000π/3≈4188,79; A/V=0,3 µm⁻¹. El segundo radio es cinco veces mayor, la superficie 25 veces y el volumen 125 veces. No concluyas que la célula grande tiene menos área absoluta: tiene más, pero relativamente menos por volumen. La relación diverge si r tiende a cero; ese límite matemático no describe una célula por debajo de escalas moleculares. Microvellosidades, forma extendida y sistemas de transporte alteran la comparación.
+
+El volumen de una vesícula de 1 µm de radio es unos 4,19 µm³. Un micrómetro cúbico equivale a $10^{-15}$ L. A 1 µM de moléculas y mezcla ideal, el número promedio es $10^{-6}(4,19\times10^{-15})(6,022\times10^{23})\approx2523$. A 1 nM serían unas 2,52 moléculas en promedio. No existen 0,52 moléculas de una especie individual: las concentraciones a número bajo son descripciones de promedios. Esto anticipa por qué modelos estocásticos de reacciones pueden ser necesarios.
+
+### 6. Método numérico y controles
+
+En el laboratorio se varía r y se calculan A, V y A/V; prueba r=1, 2, 4 y verifica que duplicar multiplica A por 4, V por 8 y divide A/V por 2. Rechaza radio cero o negativo como entrada. Para un caso no esférico no reutilices fórmula: para cubo de arista a, seis caras de área a² dan A/V=6/a. A igual volumen, la forma modifica superficie. No todos los problemas requieren simulación: aquí la fórmula exacta sirve de referencia computacional.
+
+## Nivel avanzado
+
+### 7. Implementación y pregunta de investigación
+
+Una hipótesis de compartimentalización puede probarse con vesículas modelo y un soluto fluorescente. Define primero cantidades: tamaño, concentración interna, tasa de pérdida, tiempo. Un diseño compara vesículas de composición idéntica y radios distintos, con controles de fluorescencia libre, fondo y estabilidad. La señal total puede crecer con volumen aunque concentración sea menor; debe especificarse qué se normaliza. Una simulación geométrica no demuestra que un material forme vesículas. Los resultados de experimentos prebióticos se interpretan respecto a condiciones del protocolo.
+
+### 8. Aplicación biológica y biomédica
+
+Las células inmunitarias mantienen gradientes y metabolismo; su estado de activación modifica tamaño, síntesis y demanda. Un aumento de área o ARN total no prueba por sí solo activación de una vía. En bioingeniería, el tamaño de un agregado celular influye en accesibilidad de nutrientes y oxígeno; forma, difusión y consumo generan heterogeneidad espacial. Para modelar un tejido necesitamos geometría, condiciones de frontera y mediciones. No se aplica el balance de esfera directamente a cáncer o autoinmunidad: se estudiarán normalidad, mecanismos y datos antes de formular modelos patológicos.
+
+### 9. Aplicación interdisciplinaria
+
+Una empresa que crece en volumen de operaciones puede requerir mayor capacidad de intercambio; el argumento de superficie relativa ilustra un límite de escala en redes, pero las transacciones no obedecen la difusión molecular. Una analogía sólo es útil si declara qué variables se corresponden y qué leyes son distintas.
+
+### 10. Lecturas y recursos
+
+- OpenStax Biology 2e [4.1](https://openstax.org/books/biology-2e/pages/4-1-studying-cells) y [4.2](https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells).
+- Szostak, Bartel y Luisi (2001), [Synthesizing life](https://pubmed.ncbi.nlm.nih.gov/11201752/): artículo de perspectiva, no protocolo histórico confirmado.
+- Essential Cell Biology, 6.ª ed., cap. 1 (índice editorial cotejado; lectura complementaria).
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Una esfera de r=3 µm tiene A=36π µm² y V=36π µm³. Dividiendo A/V=1 µm⁻¹. Si r=6, A=144π y V=288π; cociente 0,5 µm⁻¹. Para j=2 mol/(m²·s) hipotéticos y q=1 mol/(m³·s), no insertes radios en µm: primero convertir r a m. La comparación evita mezclar escalas entre j y q.
+
+### 12. Práctica independiente
+
+1. Calcula A/V de 0,5 y 5 µm y compara.
+2. ¿Un liposoma con ARN que no se replica demuestra un sistema vivo? Justifica.
+3. En volumen 2 µm³ y concentración 10 nM, calcula número medio de moléculas.
+4. Propón cómo distinguir fuga de contenido de fotoblanqueo en un ensayo fluorescente.
+
+<details>
+<summary>Solución razonada</summary>
+
+1. Sustituir en 3/r: 6 y 0,6 µm⁻¹. Factor 10. Área absoluta en el segundo es 100 veces mayor, volumen 1000 veces.
+2. No. Presenta frontera e información potencial, pero no se ha demostrado replicación, mantenimiento metabólico, herencia o crecimiento acoplado. Es un componente de hipótesis de protocélula.
+3. $2\mu m^3=2\times10^{-15}$ L; $10$ nM=$10^{-8}$ mol/L. Producto $2\times10^{-23}$ mol; multiplicar por Avogadro = 12,04 moléculas de promedio. Cada compartimento concreto tiene número entero.
+4. Mantén vesículas comparables sin exposición repetida para estimar pérdida asociada a iluminación; mide fluorescencia del exterior, controles de fondo y calibración. Una señal que cae dentro y aumenta fuera sería compatible con fuga, pero también verifica destrucción de fluoróforo y cambio de volumen.
+
+</details>
+
+### 13. Laboratorio
+
+Actividad 1 del [laboratorio](../lab.qmd): escala y cantidad molecular. Compara el modelo de esfera con una célula de forma irregular.
+
+### 14. Evaluación formal
+
+Demostrar diferencia entre propiedades celulares, hipótesis del origen, evidencia y balance dimensional; sin preguntas reservadas.
+
+### 15. Cierre y continuidad
+
+Reescribe de memoria el argumento superficie/volumen y explica por qué la teoría celular no resuelve el origen. Glosario: *cell theory, protocell, homeostasis, last universal common ancestor, surface-to-volume ratio*. Continúa con organización y microscopía.
+
+Fuentes de fundamentación: [@bio2] [@szostak2001] [@alberts6] .
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U01 · La vida y la organización celular](index.qmd)
+
+[Siguiente: L02 · Procariotas, eucariotas y microscopía →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

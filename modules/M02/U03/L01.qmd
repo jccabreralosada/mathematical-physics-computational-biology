@@ -1,0 +1,157 @@
+---
+id: "M02.U03.L01"
+title: "Organelos, tráfico y citoesqueleto"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M02.U02.L02"]
+objectives: [{"id": "M02.U03.L01.O01", "level": "fundamental", "critical": true, "description": "Relacionar organelos, organización y función"}, {"id": "M02.U03.L01.O02", "level": "rigorous", "critical": false, "description": "Explicar tráfico, motores y modelo de transporte y recambio"}, {"id": "M02.U03.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar evidencia de localización de proteínas"}]
+sources: ["bio2", "klug2006", "hpa_cell"]
+assets: ["assets/m02/organelles.png", "assets/m02/traffic.png"]
+labs: ["M02.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M02](../index.qmd) › [U03](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M02.U03.L01 · 150 min orientativos.** El tiempo incluye lectura, ejercicios y repaso; no omitas contenido si necesitas más tiempo.
+
+- Relacionar organelos, organización y función.
+- Explicar tráfico, motores y modelo de transporte y recambio.
+- Interpretar evidencia de localización de proteínas.
+
+## Nivel fundamental
+
+### 1. Motivación: una célula no es una mezcla homogénea
+
+Para que un sistema químico complejo funcione necesita separar procesos incompatibles y acercar moléculas que cooperan. La compartimentalización celular crea entornos de pH, composición, sustratos, proteínas y potencial distintos. En M01 vimos que los balances de oxidación de glucosa dependen del citosol y matriz mitocondrial. Ahora examinamos cómo la organización espacial se construye y mantiene. No confundir organelos (estructuras celulares especializadas) con órganos del cuerpo.
+
+### 2. Organelos y citoesqueleto: mecanismo y relación estructura-función
+
+La envoltura del núcleo consiste en dos membranas; la externa continúa con el retículo endoplasmático (RE). Los complejos de poro nuclear permiten difusión de moléculas pequeñas y transporte selectivo de macromoléculas. La cromatina contiene ADN y proteínas; regula accesibilidad y organización de información. El nucléolo es un compartimento sin membrana donde se sintetiza y procesa gran parte del ARN ribosomal y se ensamblan precursores de subunidades, no el lugar de toda traducción. Transcribir ARN ocurre principalmente en núcleo, traducir proteínas citosólicas ocurre en ribosomas fuera de él. El detalle molecular será M03.
+
+Los ribosomas libres sintetizan muchas proteínas citosólicas y proteínas destinadas a núcleo, mitocondrias y peroxisomas mediante señales de destino apropiadas. Ribosomas unidos al RE sintetizan muchas proteínas secretadas, luminales o de membrana del sistema endomembranoso. No hay dos tipos esencialmente distintos de ribosoma por estar asociado o libre. Una secuencia señal emergente y maquinaria de reconocimiento dirigen el complejo ribosoma-polipéptido al RE para translocación/inserción. El RE rugoso participa en plegamiento, formación de disulfuros, modificaciones como N-glicosilación y control de calidad; RE liso participa en síntesis lipídica, manejo de Ca²⁺ y metabolismo de ciertas moléculas, según tipo celular.
+
+En Golgi, cisternas organizadas presentan lado cis receptor de tráfico desde RE y lado trans de clasificación. Las modificaciones de glicanos y proteínas son específicas de sustrato y compartimento; el Golgi no sintetiza todos los componentes de una proteína. Vesículas y maduración cisternal contribuyen al tráfico. Proteínas de retorno recuperan componentes y mantienen composición de compartimentos. La red trans-Golgi distribuye hacia membrana, secreción o sistemas endosoma/lisosoma. Endosomas clasifican carga internalizada; pueden reciclar receptores de membrana o madurar hacia compartimentos de degradación. Lisosomas poseen hidrolasas que funcionan en medio ácido mantenido por bombas de protones. Degradan macromoléculas e incorporan material por autofagia, que entrega componentes celulares al sistema lisosomal. Autofagia normal participa en recambio y adaptación, no es sinónimo de muerte celular.
+
+Mitocondrias tienen membrana externa e interna, espacio intermembrana y matriz. Sus funciones exceden ATP: metabolismo, balance redox, Ca²⁺ y participación en muerte regulada. Son dinámicas y pueden fusionarse/dividirse; cantidad y morfología dependen de contexto. Peroxisomas son compartimentos con enzimas oxidativas, importan proteínas y participan entre otras funciones en oxidación de ciertos lípidos y manejo de peróxido por catalasa. No son lisosomas ni mitocondrias pequeñas. En plantas, cloroplastos poseen membranas de tilacoides y estroma; convierten energía lumínica en potencial químico y fijan carbono. Vacuolas almacenan solutos, participan en degradación, pH y turgencia. No todas las células poseen igual inventario.
+
+![Esquema de organelos animales y relaciones espaciales. Los tamaños y posiciones no son universales ni representan una micrografía.](../../../assets/m02/organelles.png){fig-alt="Célula con núcleo, retículo, Golgi, mitocondria, endosoma, lisosoma y peroxisoma; etiquetas identifican cada estructura."}
+
+El citoesqueleto es una red dinámica de polímeros proteicos:
+
+| Tipo | Construcción | Papel típico |
+|---|---|---|
+| Microfilamentos de actina | Monómeros de actina, filamento polar | Corteza, contracción, protrusión, citocinesis |
+| Microtúbulos | Dímeros alfa/beta-tubulina, tubos polares | Transporte largo, huso mitótico, cilios |
+| Filamentos intermedios | Familias de proteínas fibrosas, no polaridad para motores típicos | Resistencia a tensión, lámina nuclear |
+
+Actina puede polimerizar en extremos y reorganizar rápidamente la corteza celular. Miosinas convierten energía química de ATP en cambios conformacionales y desplazamiento respecto a actina. Microtúbulos muestran inestabilidad dinámica (alternancia de crecimiento y acortamiento), asociada al estado de nucleótido de tubulina y regulación. Quinesinas y dineínas son motores sobre microtúbulos; su dirección depende de familia, típicamente muchas quinesinas hacia extremo + y dineína citoplasmática hacia −. Cilios móviles contienen organización de microtúbulos y dineínas; su deslizamiento acoplado produce flexión. Los cilios primarios frecuentemente participan en sensado y tienen organización distinta. Filamentos intermedios resisten deformación y conectan estructuras; no actúan típicamente como carriles de motores.
+
+## Nivel riguroso
+
+### 3. Tráfico dirigido: topología, direccionamiento y energía
+
+Una proteína secretada entra al lumen del RE; al brotar vesícula en su membrana, el lumen de la vesícula conserva orientación; al fusionarse con Golgi, el contenido queda en lumen. Al fusionar una vesícula secretora con membrana plasmática, el lado luminal pasa a ser exterior. Una proteína transmembrana conserva orientación de dominios en esta ruta, salvo procesos especiales. Esta relación topológica explica por qué glicanos sintetizados en lumen terminan expuestos al exterior.
+
+Transporte vesicular implica selección de carga, curvatura, escisión, desplazamiento, reconocimiento y fusión. Cubiertas como COPII se asocian típicamente a salida de RE hacia Golgi; COPI a rutas retrógradas/reciclaje y tráfico intra-Golgi; clatrina a determinadas rutas endocíticas y de clasificación. Rab GTPasas y factores de anclaje ayudan a especificidad; SNAREs participan en aproximar y fusionar membranas. La hidrólisis de nucleótidos y trabajo de motores permiten ciclos direccionales; el estado estacionario depende de recambio y regulación, no de una formación irreversible de todos los organelos.
+
+![Ruta vesicular simplificada. Flechas oscuras: ruta secretora; discontinuas: recuperación y rutas de clasificación; etiquetas indican compartimentos, no una reacción química única.](../../../assets/m02/traffic.png){fig-alt="Diagrama desde RE a Golgi, membrana y exterior, con tráfico a endosoma/lisosoma y rutas de retorno. Las flechas no implican todos los intermediarios."}
+
+### 4. Modelo físico: difusión frente a transporte activo
+
+De la caminata aleatoria 1D, cada paso X_j toma ±ℓ con probabilidad mitad; esperanza cero y varianza ℓ². La posición tras n pasos es suma. Por independencia, $\mathbb E[x_n^2]=n\ell^2$: al expandir cuadrado, los términos cruzados tienen esperanza $\mathbb E[X_i]\mathbb E[X_j]=0$. Con t=nτ y D=ℓ²/(2τ), resulta $\mathbb E[x^2]=2Dt$. En tres dimensiones isotrópicas, sumar las tres contribuciones da $\mathbb E[r^2]=6Dt$. Esta deducción define desplazamiento cuadrático medio, no tiempo exacto para encontrar un blanco. La raíz cuadrática media es $\sqrt{2Dt}$ en 1D; una escala para recorrer distancia L es $L^2/(2D)$. En entorno celular puede haber obstáculos, unión, difusión anómala y geometría finita.
+
+Un motor que se desplaza a velocidad media v en carril aproximadamente recto tiene escala $t=L/v$, si no hay pausas, reversión ni desprendimiento. Comparar L²/(2D) con L/v: igualando para L>0, distancia de cruce $L=2D/v$. Para distancias grandes, el tiempo difusivo escala cuadráticamente mientras el dirigido escala linealmente. Eso no significa que todo transporte activo supere siempre a difusión; motores necesitan rutas, energía y carga apropiada. La comparación de escalas ayuda a entender neuronas y distribución de organelos.
+
+### 5. Ejemplo cuantitativo: tráfico y recambio
+
+Con D=0,1 µm²/s de una partícula modelo y v=1 µm/s, para L=10 µm, tiempo difusivo característico=100/0,2=500 s; dirigido=10 s. A L=0,1 µm, difusivo 0,01/0,2=0,05 s y dirigido 0,1 s. Cruce estimado L=0,2 µm. No se trata de tiempos exactos de primer paso: geometría y capturas cambian distribuciones.
+
+Considera cantidad de proteína en un compartimento N (moléculas o cantidad molar), entrada constante u, salida por degradación/transferencia con tasa proporcional kN. Como en M01, $dN/dt=u-kN$. El estacionario es $u/k$, y la diferencia decrece como exp(−kt). Si u=100 moléculas/min, k=0,2 min⁻¹, estacionario=500; semivida de una cohorte sin aporte es t½=ln2/k=3,47 min (de $N(t)/N(0)=1/2$ y despejar log). Dos condiciones con u=100,k=0,2 y u=200,k=0,4 dan igual N pero distinta tasa de reemplazo. Una imagen estática de intensidad idéntica no prueba dinámica igual.
+
+### 6. Método numérico
+
+El laboratorio usa recorrido Browniano discreto, semilla fija, muchas trayectorias independientes y compara media del desplazamiento cuadrado con nℓ². Una trayectoria sola no verifica expectativa. Calcula además tiempo dirigido y escala difusiva; comprobar unidades. Para un modelo de recambio, integra exactamente y compara con tasas estacionarias. Parámetros son didácticos; no están calibrados a organelos reales.
+
+## Nivel avanzado
+
+### 7. Localización y datos de proteínas
+
+La inmunofluorescencia y microscopía en vivo pueden seguir marcadores de organelos y cambios en su distribución. El Human Protein Atlas informa localizaciones y confianza; compara proteína de membrana, nuclear y de citoesqueleto. Pregunta si señal es específica, dónde se observó y si existe colocalización aparente. RNA-seq mide transcritos; no demuestra destino de proteína. Proteómica de fracciones puede mostrar enriquecimiento de un compartimento, pero contaminación cruzada y recuperación desigual exigen controles con marcadores conocidos. Técnicas de proximidad pueden detectar vecinos sin demostrar interacción directa. Los modelos de red de tráfico necesitan tasas y perturbaciones, no sólo grafos de proximidad.
+
+### 8. Aplicación biológica e inmunológica
+
+Un macrófago normal fagocita partículas: actina remodela membrana, se internaliza carga y el compartimento madura hacia degradación. Carga derivada puede procesarse y participar en presentación antigénica según contexto; el mecanismo de MHC, linajes y tolerancia se estudiará en B02. Secreción de moléculas señalizadoras depende de tránsito por organelos en rutas pertinentes. Alteraciones de tráfico pueden modificar exposición de proteínas o recambio, pero una asociación clínica necesita fisiopatología específica y evidencias. No deducir lupus, vasculitis o infección a partir de localización de un único marcador.
+
+### 9. Aplicación interdisciplinaria
+
+Redes de distribución distinguen almacenes, rutas, tasas y stocks. La analogía permite diseñar balances y detectar cuellos de botella, pero la direccionalidad de motores depende de maquinaria, ATP y filamentos; las rutas de una ciudad obedecen otras restricciones. Una arista de un grafo de localización no representa necesariamente un flujo.
+
+### 10. Lecturas
+
+OpenStax [4.3](https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells), [4.4](https://openstax.org/books/biology-2e/pages/4-4-the-endomembrane-system-and-proteins), [4.5](https://openstax.org/books/biology-2e/pages/4-5-the-cytoskeleton). Klug y colaboradores, cap. 2 pp. 20–23. Essential Cell Biology caps. 15 y 17, índice; Human Protein Atlas recurso subcelular.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Una proteína de membrana tiene dominio A luminal en RE y B citosólico. Tras tráfico RE→Golgi→membrana, A queda expuesto al exterior, B en citosol. Sigue topología de la vesícula: lumen no se mezcla con citosol durante gemación/fusión. Una proteína citosólica no adquiere glicosilación luminal sólo por encontrarse cerca del RE.
+
+### 12. Práctica independiente
+
+1. Reconstruye la ruta de una hidrolasa lisosomal y distingue degradación de secreción.
+2. D=0,5 µm²/s, v=0,8 µm/s, L=20 µm: compara tiempos y cruce.
+3. Cohorte de 1000 proteínas, k=0,1 min⁻¹, sin síntesis: cantidad a 10 min y semivida.
+4. Explica por qué un aumento de señal en Golgi no prueba mayor tasa de secreción.
+
+<details>
+<summary>Solución razonada</summary>
+
+1. Síntesis de proteína con señales pertinentes en RE, plegamiento, clasificación en Golgi, tráfico endosomal y destino lisosomal. En mamíferos muchas hidrolasas reciben señales de manosa-6-fosfato para clasificación; no son todas. Secreción conduce a exterior; el lisosoma mantiene enzimas para degradar carga interna. Puede haber rutas alternativas.
+2. Difusión L²/(2D)=400/1=400 s; motor L/v=25 s. Cruce 2D/v=1,25 µm. No son tiempos de búsqueda exactos.
+3. N=1000e⁻¹=367,9 de media; t½=ln2/0,1=6,93 min. En células individuales los conteos son enteros.
+4. Podría aumentar entrada, disminuir salida o degradación, aumentar tamaño o cambiar epítopo. Medir dinámica de salida, entrada, síntesis, normalización y marcadores de compartimento antes de inferir flujo.
+
+</details>
+
+### 13. Laboratorio
+
+Actividad 7: tiempos de difusión y transporte dirigido, recambio y mapa de tráfico.
+
+### 14. Evaluación formal
+
+Evidencia estructura-función, topología, dirección y balance cuantitativo. No se difunden claves.
+
+### 15. Cierre
+
+*Endoplasmic reticulum, Golgi apparatus, endosome, lysosome, cytoskeleton, molecular motor, trafficking, turnover.* Continúa con señalización.
+
+Fuentes de fundamentación: [@bio2] [@klug2006] [@hpa_cell] .
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U03 · Compartimentos, movimiento y señales](index.qmd)
+
+[Siguiente: L02 · Comunicación y señalización celular →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

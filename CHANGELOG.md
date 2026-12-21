@@ -43,3 +43,9 @@
 - Las ocho lecciones se amplían con fundamentos, mecanismos, derivaciones y problemas de transferencia con soluciones razonadas.
 - Cuatro figuras originales calculadas, ampliación del laboratorio y notebook ejecutado, formulario y casos límite.
 - Se incorpora el criterio de capítulo autocontenido en el estándar académico; no se cambia el currículo, estado in_review ni se inicia M02.
+
+
+## M02 — Biología celular
+- 5 unidades, 10 lecciones, 30 objetivos y 25 horas orientativas; 16 figuras originales, laboratorio autocontenido y proyecto comparativo.
+- Navegación secuencial M01–M02; manifiesto, guía, bibliografía y validaciones ampliadas sin alterar currículo V3.1 ni datos de progreso.
+- Material en revisión; sin autorización de estudio formal.
