@@ -101,6 +101,11 @@ main .table-responsive { max-width: 100%; overflow-x: auto; }
 .quarto-secondary-nav .quarto-btn-toggle, .quarto-secondary-nav .aa-DetachedSearchButton {
   color: #f4faf9 !important;
 }
+/* The native toolbar title is an h1, not merely a link. Override the academic heading color here only. */
+.quarto-secondary-nav .quarto-secondary-nav-title,
+.quarto-secondary-nav a .quarto-secondary-nav-title {
+  color: #f4faf9 !important;
+}
 .quarto-secondary-nav .quarto-btn-toggle {
   min-width: 44px; min-height: 44px;
   display: inline-grid; place-items: center;
