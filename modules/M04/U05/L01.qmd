@@ -1,0 +1,125 @@
+---
+id: "M04.U05.L01"
+title: "Microbiota y ecología de comunidades"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 120
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M04.U04.L02"]
+objectives: [{"id": "M04.U05.L01.O01", "level": "fundamental", "critical": true, "description": "Explicar nicho, microbiota y relaciones con huésped"}, {"id": "M04.U05.L01.O02", "level": "rigorous", "critical": false, "description": "Derivar composiciones y propiedades de diversidad"}, {"id": "M04.U05.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar datos ómicos relativos y límites causales"}]
+sources: ["microbiology", "bio2", "hmp2012"]
+assets: ["assets/m04/composition.png"]
+labs: ["M04.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M04](../index.qmd) › [U05](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M04.U05.L01 · 120 min orientativos.** Incluye teoría, resolución, laboratorio y repaso.
+
+- Explicar nicho, microbiota y relaciones con huésped.
+- Derivar composiciones y propiedades de diversidad.
+- Interpretar datos ómicos relativos y límites causales.
+
+## Nivel fundamental
+
+### 1. Motivación: el huésped como ecosistema
+Microbiota es el conjunto de microorganismos presentes en un ambiente definido; microbioma puede comprender microorganismos, sus genomas, funciones y entorno, según definición declarada. No existe una microbiota humana única e invariable. Intestino, piel, boca y otros nichos tienen condiciones de humedad, nutrientes, oxígeno, pH, tránsito y barreras diferentes. Comunidades varían entre individuos, a lo largo del tiempo y por región del cuerpo. El ser humano no es simplemente contenedor de especies: epitelios, secreciones, dieta, metabolismo y sistema inmune interactúan con comunidad. Distingue comunidad, población, taxón (una categoría biológica) y función microbiana.
+
+### 2. Interacciones ecológicas y fisiología normal
+Mutualismo beneficia a ambos participantes en contexto dado; comensalismo beneficia a uno sin efecto relevante detectable en otro; parasitismo beneficia a uno a costa de otro. Competencia ocurre cuando ambas poblaciones pierden beneficio por recurso compartido; facilitación cuando una modifica entorno favoreciendo otra. Estas relaciones dependen de escala, recursos y condiciones; una especie puede cambiar de relación. En intestino normal, algunos microorganismos transforman componentes alimentarios que el huésped no degrada directamente; productos metabólicos pueden ser utilizados por otros microorganismos y células del huésped. Moco, uniones epiteliales y recambio regulan contacto; señales inmunes mantienen vigilancia y tolerancia. Colonización no es sinónimo de infección, ni abundancia equivale a actividad biológica.
+
+## Nivel riguroso
+
+### 3. Datos absolutos y composición
+Sea $x_i\ge0$ cantidad absoluta de taxón i y total $T=\sum_i x_i>0$. Definimos proporción $p_i=x_i/T$. Suma uno por división. Si multiplicamos todas cantidades por c>0, $p'_i=cx_i/(cT)=p_i$. Por tanto las proporciones son invariantes al escalado global; no permiten identificar carga total. Ejemplo: muestra A con 100,100 unidades, B con 100,300. Proporción primer taxón cae de 1/2 a 1/4 sin cambiar su cantidad. Otra muestra 50,150 produce misma composición que B con carga mitad. Este problema es composicionalidad. Un incremento relativo puede reflejar disminución de otros componentes.
+
+![Barras calculadas: taxón 1 verde y taxón 2 naranja; cantidades absolutas frente a proporciones.](../../../assets/m04/composition.png){fig-alt="Barras calculadas: taxón 1 verde y taxón 2 naranja; cantidades absolutas frente a proporciones."}
+
+### 4. Diversidad alfa, beta y entropía
+Diversidad alfa describe diversidad dentro de muestra; riqueza S es número de categorías observadas con p>0. No mide equidad: dos muestras con 2 taxones 99/1 y 50/50 tienen S=2. Entropía de Shannon $H=-\sum_{i:p_i>0}p_i\ln p_i$ en nats si log natural; término de p=0 se define por límite p ln p→0. Motivación: sorpresa de evento de probabilidad p es $-\ln p$; independencia multiplica probabilidad y suma sorpresa; esperanza ponderada da H. Si solo un taxón, H=0. Para distribución uniforme en S taxones, H=−S(1/S)ln(1/S)=ln S.
+
+Prueba de cota superior para p positivas sobre S taxones: para x>0, $\ln x\le x-1$ porque función x−1−ln x tiene derivada 1−1/x, mínimo global en x=1, valor cero. Aplicar x=1/(Sp_i), multiplicar por p_i y sumar:
+
+$$H-\ln S=\sum p_i\ln(1/(Sp_i))\le\sum (1/S-p_i)=0.$$
+
+Como −ln p_i≥0, $0\le H\le\ln S$. Igualdad superior solo uniforme. Índice de Simpson de concentración D=$\sum_i p_i^2$ es probabilidad de que dos sorteos independientes sean mismo taxón; diversidad de Gini–Simpson=1−D. Shannon no es entropía física termodinámica sin modelo que relacione estados y energía.
+
+### 5. Diferencias entre comunidades
+Diversidad beta describe diferencias entre muestras, no un único índice. Para conteos no negativos x,y, disimilitud Bray–Curtis $B=\sum_i|x_i-y_i|/\sum_i(x_i+y_i)$ si denominador positivo. Numerador no supera denominador porque |x−y|≤x+y para no negativos; B entre cero y uno. Si x=y, B=0; si soportes disjuntos, cada término igual a suma y B=1. No siempre es métrica (triangular falla: x=(1,0), y=(1,1), z=(0,1); B(x,z)=1>1/3+1/3). Si usamos composiciones ambos suman uno, B es mitad de distancia L1. Jaccard de presencia/ausencia = 1−intersección/unión si unión no vacía; ignora abundancias.
+
+### 6. Cómo se generan datos
+Secuenciación de marcadores como 16S rRNA informa composición bacteriana/arqueal mediante regiones amplificadas y clasificación; metagenómica shotgun intenta observar fragmentos de ADN de comunidad, y metatranscriptómica ARN; metabolómica mide moléculas pequeñas. Cada tecnología observa entidades distintas. Extracción, número de copias del marcador, profundidad, referencia, contaminantes y lotes afectan distribución de lecturas. Un cero puede ser ausencia real o no detección. DNA no equivale a expresión ni metabolismo. Lecturas de misma muestra no son réplicas biológicas. Para contrastar sujetos, preservar ID de sujeto, sitio, fecha y lote. M14 profundiza en pipeline y A13 en datos composicionales.
+
+## Nivel avanzado
+
+### 7. Razones y escala
+Para dos taxones positivos, $p_i/p_j=x_i/x_j$ porque cancela T. Log-ratio $\ln(p_i/p_j)$ convierte cambios multiplicativos a aditivos. Si x_i duplica e x_j constante, diferencia log-ratio=ln2 aunque p_i no duplique. Si x_j cambia también, interpretación relativa; cero hace log no definido. Pseudoconteos pueden alterar resultados, especialmente categorías raras: no existe constante universal. Análisis composicional formal se reserva A13.
+
+### 8. Evidencia científica e inmunología
+El Human Microbiome Project caracterizó la variación de comunidades en personas consideradas sanas; es ejemplo de diversidad entre sitios e individuos y de diferencia entre taxones y capacidad funcional. No implica una composición ideal universal. El epitelio y la inmunidad contribuyen al equilibrio normal; asociación entre microbiota y lupus, vasculitis, cáncer u otras enfermedades no demuestra causa ni efecto sin diseño y fisiopatología. El estudio específico se hará tras B01–B03, incluyendo heterogeneidad, confusión, temporalidad y datos.
+
+### 9. Transferencia
+Composiciones aparecen en presupuesto económico, fracciones de energía o mezclas químicas. Si una categoría aumenta proporcionalmente otras deben reducirse en suma, aunque ninguna cantidad absoluta baje. Esta restricción algebraica es compartida, no los mecanismos.
+
+## Práctica y cierre
+
+### 10. Ejemplo guiado
+x=(10,30), y=(20,20). Ambos total 40. p=(0,25,0,75), q=(0,5,0,5). H(x)=−0,25 ln0,25−0,75 ln0,75≈0,5623; H(y)=ln2≈0,6931. Bray–Curtis=(10+10)/80=0,25. Riqueza igual pero equidad y composición distintas.
+
+### 11. Ejercicios independientes
+1. x=(20,80), y=(40,160): proporciones, riqueza y Bray–Curtis absoluto y relativo.
+2. p=(0,5,0,25,0,25): Shannon y Simpson concentración.
+3. Dos grupos de sujetos medidos en lotes distintos muestran diferencia relativa; propone alternativas.
+
+<details>
+<summary>Soluciones paso a paso</summary>
+
+1. Ambos (0,2,0,8), riqueza 2. Bray–Curtis absoluto=(20+80)/(100+200)=1/3; relativo=0. No detectamos escala por proporciones.
+2. Shannon=−0,5 ln0,5−2·0,25 ln0,25≈1,0397 nats. Concentración=0,25+0,0625+0,0625=0,375.
+3. Lote puede explicar diferencias de extracción o clasificación; composición relativa puede variar por otros taxones; sitio, medicación y selección de sujetos pueden confundir. Necesitamos diseño comparable, carga absoluta si relevante y modelo de sujetos independientes; no afirmar causalidad.
+
+</details>
+
+### 12. Integración
+Para una comunidad normal describe barrera, recursos, interacciones, medición y limitaciones. Incluye una pregunta sobre función que no pueda responderse solo con marcador taxonómico.
+
+### 13. Laboratorio
+Calcula diversidad de comunidades sintéticas, comprueba invariancia de escala y contraejemplo de Bray–Curtis.
+
+### 14. Evaluación
+Derivar cota Shannon y explicar composición, carga y función; distinguir evidencia de asociación.
+
+### 15. Cierre
+Glosario: microbiota, microbiome, richness, evenness, compositional data, alpha/beta diversity. Repasa cómo la medida condiciona interpretación.
+
+
+## Referencias
+
+Fuentes de fundamentación: [@microbiology] [@bio2] [@hmp2012]. Las lecturas específicas se encuentran en [Bibliografía y recursos](../resources.qmd).
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U05 · Microbiota, homeostasis y sistemas](index.qmd)
+
+[Siguiente: L02 · Homeostasis, retroalimentación y estabilidad →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

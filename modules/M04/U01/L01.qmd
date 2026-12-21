@@ -1,0 +1,136 @@
+---
+id: "M04.U01.L01"
+title: "Frecuencias alélicas y equilibrio de Hardy–Weinberg"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 120
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M03.U06.L02"]
+objectives: [{"id": "M04.U01.L01.O01", "level": "fundamental", "critical": true, "description": "Calcular frecuencias alélicas y genotípicas"}, {"id": "M04.U01.L01.O02", "level": "rigorous", "critical": false, "description": "Demostrar el equilibrio de Hardy–Weinberg"}, {"id": "M04.U01.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar discrepancias y mezcla poblacional"}]
+sources: ["bio2", "klug2006", "berkeley_evo"]
+assets: ["assets/m04/hardy.png"]
+labs: ["M04.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M04](../index.qmd) › [U01](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M04.U01.L01 · 120 min orientativos.** Incluye teoría, resolución, laboratorio y repaso.
+
+- Calcular frecuencias alélicas y genotípicas.
+- Demostrar el equilibrio de Hardy–Weinberg.
+- Interpretar discrepancias y mezcla poblacional.
+
+## Nivel fundamental
+
+### 1. Motivación: variación, herencia y cambio
+La evolución biológica explica cómo cambian características heredables de poblaciones a lo largo de generaciones y cómo surgen linajes a partir de antepasados compartidos. Darwin y Wallace formularon la selección natural en el siglo XIX; la genética mendeliana permitió comprender la transmisión de variantes sin que se diluyan necesariamente. La síntesis evolutiva integró esas ideas con la genética de poblaciones. En M03 estudiaste la probabilidad de transmitir un alelo en una familia; aquí preguntamos qué proporción de copias de un locus de toda una población corresponde a cada variante. Separa el cambio fisiológico de un individuo, el cambio de composición de una población y la divergencia entre linajes.
+
+Una población (population) reúne individuos de una especie en espacio y tiempo definidos, entre quienes puede haber reproducción o intercambio de genes. Es una definición operativa: para analizar datos hay que especificar los límites espaciales y temporales. El acervo génico (gene pool) comprende las variantes genéticas de esa población. La frecuencia alélica es fracción de copias de un locus que llevan un alelo; la genotípica es fracción de individuos de un genotipo. No son intercambiables.
+
+### 2. Contar copias
+Supongamos un autosoma diploide con alelos A y a. Cada individuo aporta dos copias. En 36 AA, 48 Aa y 16 aa, tenemos 100 individuos y 200 copias. Los AA aportan 72 copias A, los Aa 48 y los aa ninguna. Por tanto p=120/200=0,60. Para a, q=80/200=0,40. La frecuencia Aa es 48/100=0,48. La frecuencia de heterocigotos no es la frecuencia del alelo menos abundante.
+
+En general, con conteos $n_{AA},n_{Aa},n_{aa}$ y $N=n_{AA}+n_{Aa}+n_{aa}>0$,
+
+$$p=\frac{2n_{AA}+n_{Aa}}{2N},\qquad q=\frac{2n_{aa}+n_{Aa}}{2N}.$$
+
+Sumar numeradores produce $2N$, luego $p+q=1$. Frecuencias adimensionales en [0,1]. Con más de dos alelos, cada copia pertenece a exactamente una categoría, por lo que la suma sigue siendo uno. Para haploides se cuentan N copias; cromosomas sexuales o alteraciones de número de copias exigen denominadores apropiados.
+
+## Nivel riguroso
+
+### 3. Hardy–Weinberg: enunciado y demostración
+Modelo ideal: población diploide infinita, generaciones discretas, apareamiento aleatorio respecto al locus, frecuencias iguales en los dos conjuntos de gametos, segregación mendeliana, ausencia de selección, migración y mutación. La independencia de gametos permite multiplicar probabilidades. Si X,Y son alelos de los dos gametos de un cigoto, $P(X=A,Y=A)=p^2$, $P(X=a,Y=a)=q^2$. Aa reúne dos eventos mutuamente excluyentes, $P(A,a)+P(a,A)=pq+qp=2pq$.
+
+$$f_{AA}=p^2,\quad f_{Aa}=2pq,\quad f_{aa}=q^2.$$
+
+La normalización se obtiene de $(p+q)^2=1$. En la siguiente generación, contar A da $p'=f_{AA}+f_{Aa}/2=p^2+pq=p(p+q)=p$; análogamente $q'=q$. Se demuestran dos afirmaciones distintas: unión aleatoria produce proporciones de equilibrio en una generación; sin fuerzas que alteren p, se conservan frecuencias entre generaciones. No se demuestra que toda población compatible esté libre de selección, ni que apareamiento cree alelos ausentes.
+
+![Curvas calculadas: AA sólida, Aa discontinua, aa punteada; eje p de frecuencia A.](../../../assets/m04/hardy.png){fig-alt="Curvas calculadas: AA sólida, Aa discontinua, aa punteada; eje p de frecuencia A."}
+
+### 4. Conteos esperados y estructura poblacional
+Con N=100, p=0,6, esperados 36,48,16. En una muestra de 45 AA,30 Aa,25 aa, p=(90+30)/200=0,6, pero H observada 0,30. Una mezcla de dos poblaciones que se aparean internamente puede explicar la diferencia sin selección: si mitad tiene p=0,9 y mitad 0,3, media 0,6 y H promedio $(2·0,9·0,1+2·0,3·0,7)/2=0,30$. En general con pesos $w_i$, $ \bar p=\sum_i w_ip_i$, $\sum_i w_i=1$,
+
+$$2\bar p(1-\bar p)-\sum_i 2w_ip_i(1-p_i)$$
+$$=2(\sum_i w_ip_i^2-\bar p^2).$$
+
+El paréntesis equivale a $\sum_i w_i(p_i-\bar p)^2$, no negativo. Se prueba el déficit de heterocigotos por mezcla (efecto Wahlund). No es prueba única de estructura.
+
+### 5. Discrepancia entre modelo y observación
+La discrepancia de Pearson suma $(O-E)^2/E$ por categoría con esperado positivo. Para 45,30,25 frente a 36,48,16: 81/36+324/48+81/16=14,0625. No es probabilidad ni diagnóstico. Bajo muestreo independiente, esperados suficientemente grandes y nulo correcto, la referencia asintótica para dos alelos con p estimado tiene un grado de libertad: tres conteos menos una restricción de suma y un parámetro ajustado. La justificación asintótica se reserva a M05/A02; en variantes raras conviene un método exacto. Datos faltantes, errores de genotipado y parentesco alteran interpretación.
+
+### 6. Implementación y controles
+El algoritmo toma tres enteros no negativos, valida N positivo, calcula p y el vector de esperados. No redondear antes de calcular discrepancia. Si p=0 y solo hay aa, esperados AA/Aa son cero: no dividir por cero. Complejidad constante por locus. Comprueba que esperados suman N y que p reconstruida coincide con la original.
+
+## Nivel avanzado
+
+### 7. Apareamiento no aleatorio
+Un modelo con F (exceso de homocigosis respecto al modelo nulo) define $f_{AA}=p^2+Fpq$, $f_{Aa}=2pq(1-F)$ y $f_{aa}=q^2+Fpq$ para $0\le F\le1$. La suma es uno y $p'=p^2+Fpq+pq(1-F)=p$. Cambiar proporciones genotípicas no implica cambiar frecuencias alélicas. F así calculado no es por sí solo estimación causal de parentesco.
+
+### 8. Aplicación ómica y puente inmunitario
+Contar reads alternativas (VAF de M03) no equivale a contar alelos de individuos. Para estimar p se requieren llamadas genotípicas y muestras definidas; cobertura, calidad, ploidía y parentesco afectan el modelo de medición. Un filtro que excluye heterocigotos puede crear déficit. En B02 se estudiará cómo loci inmunitarios con muchos alelos requieren vocabulario y métodos adicionales; no inferimos mecanismo clínico desde una frecuencia.
+
+### 9. Transferencia
+Un modelo nulo de independencia también es útil en física o en mezcla de grupos en economía, pero ni los agentes económicos ni los espines son gametos. Una discrepancia no identifica por sí sola cuál hipótesis falla.
+
+## Práctica y cierre
+
+### 10. Ejemplo guiado
+En 50 individuos hay 20 AA,20 Aa,10 aa. Copias A=40+20=60 de 100: p=0,6; q=0,4. Esperados 18,24,8. H observada=0,4, esperada=0,48. Discrepancia=4/18+16/24+4/8=1,389. No afirmar mecanismo causal.
+
+### 11. Ejercicios independientes
+1. Para 80 AA,40 Aa,80 aa, calcula p, H esperada y observada y discrepancia.
+2. Dos grupos de igual peso tienen p=0,2 y 0,8. Deriva diferencia de heterocigosis agregada.
+3. Explica por qué p=0,5 no significa que mitad de individuos sean AA.
+
+<details>
+<summary>Soluciones paso a paso</summary>
+
+1. N=200, A=160+40=200; p=200/400=0,5. H esperada=2·0,25=0,5, observada=40/200=0,2. Esperados 50,100,50; discrepancia=900/50+3600/100+900/50=72.
+2. Media=0,5; H agregada esperada=0,5. Internamente H=2·0,2·0,8=0,32 para ambos. Diferencia=0,18, igual a 2·[(0,2−0,5)²+(0,8−0,5)²]/2.
+3. AA aporta dos A; Aa aporta uno. En unión aleatoria AA=0,25 y Aa=0,5, luego p=0,25+0,25=0,5.
+
+</details>
+
+### 12. Integración
+Explica qué cambia al muestrear una familia, una población estructurada y células de un individuo; especifica unidad, denominador y predicción.
+
+### 13. Laboratorio
+Práctica U01: reconstruir p y esperados con Python, probar extremos, comparar mezcla y modelo homogéneo.
+
+### 14. Evaluación
+Reconstruir demostración y contraejemplo de mezcla, justificar hipótesis y unidades. Evaluación formal por chat según protocolo.
+
+### 15. Cierre
+Glosario: gene pool, allele frequency, genotype frequency, heterozygosity, random mating. Errores: contar personas como copias, igualar desviación a selección. Repasa en 1 y 7 días; después se rompe el supuesto de igual éxito reproductivo.
+
+
+## Referencias
+
+Fuentes de fundamentación: [@bio2] [@klug2006] [@berkeley_evo]. Las lecturas específicas se encuentran en [Bibliografía y recursos](../resources.qmd).
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U01 · Genética de poblaciones y selección](index.qmd)
+
+[Siguiente: L02 · Selección natural y evolución molecular →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

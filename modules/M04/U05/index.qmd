@@ -1,0 +1,30 @@
+---
+title: "Microbiota, homeostasis y sistemas"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M04](../index.qmd) › U05
+:::
+
+<!-- study-location:end -->
+
+**M04.U05 · 4 horas orientativas.**
+
+- [Microbiota y ecología de comunidades](L01.qmd) (120 min)
+- [Homeostasis, retroalimentación y estabilidad](L02.qmd) (120 min)
+
+Reconstruye definiciones y derivaciones sin apuntes, completa ejercicios y contrasta resultados. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Virus, huésped y medición molecular](../U04/L02.qmd)
+
+[Siguiente: L01 · Microbiota y ecología de comunidades →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

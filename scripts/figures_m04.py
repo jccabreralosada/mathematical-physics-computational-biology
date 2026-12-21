@@ -1,0 +1,95 @@
+"""Original M04 schematic and calculated figures."""
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from labs.M04.model import *
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.patches import FancyBboxPatch, Circle, FancyArrowPatch, Ellipse
+OUT=Path(__file__).resolve().parents[1]/"assets/m04"
+OUT.mkdir(exist_ok=True)
+C="#216b72"; B="#24465b"; O="#ad6436"; G="#8b969f"
+plt.rcParams.update({"font.size":11,"axes.labelcolor":B,"text.color":B,"axes.spines.top":False,"axes.spines.right":False,"figure.facecolor":"white"})
+def save(fig,name):
+    fig.savefig(OUT/(name+".png"),dpi=110,bbox_inches="tight",pad_inches=.16)
+    plt.close(fig)
+def plot(title,xlab,ylab):
+    f,a=plt.subplots(figsize=(7.0,3.3),layout="constrained");a.set(title=title,xlabel=xlab,ylabel=ylab);a.grid(alpha=.2);return f,a
+def canvas(title):
+    f,a=plt.subplots(figsize=(7.4,3.5));a.set(xlim=(0,10),ylim=(0,5));a.axis("off");a.set_title(title,weight="bold",pad=12);return f,a
+def box(a,x,y,w,h,t,c=C):
+    a.add_patch(FancyBboxPatch((x,y),w,h,boxstyle="round,pad=0.06",fc="white",ec=c,lw=1.8))
+    a.text(x+w/2,y+h/2,t,ha="center",va="center",fontsize=11)
+def arrow(a,x1,y1,x2,y2,c=B,style="-"):
+    a.add_patch(FancyArrowPatch((x1,y1),(x2,y2),arrowstyle="-|>",mutation_scale=14,color=c,lw=1.5,linestyle=style,shrinkA=0,shrinkB=0))
+p=np.linspace(0,1,101)
+f,a=plot("Proporciones de Hardy–Weinberg","Frecuencia A (p)","Frecuencia genotípica")
+for y,t,c,ls in [(p*p,"AA",C,"-"),(2*p*(1-p),"Aa",O,"--"),((1-p)**2,"aa",B,":")]:a.plot(p,y,label=t,color=c,ls=ls,lw=2.5)
+a.legend();save(f,"hardy")
+f,a=plot("Selección con ventaja del heterocigoto","Generación","Frecuencia A")
+for start,c in [(.1,C),(.9,O)]:
+    vals=[start]
+    for _ in range(35): vals.append(selection(vals[-1],.9,1,.7))
+    a.plot(vals,label=f"p inicial={start}",color=c,lw=2)
+a.axhline(.75,color=B,ls="--",label="Equilibrio 0,75");a.set_ylim(0,1);a.legend();save(f,"selection")
+f,axes=plt.subplots(1,2,figsize=(8,3.4),sharey=True,layout="constrained")
+for ax,N in zip(axes,(20,200)):
+    for i in range(6):ax.plot(drift(.5,N,35,20+i),lw=1.2,alpha=.85)
+    ax.set(title=f"N={N} diploides",xlabel="Generación",ylim=(0,1));ax.grid(alpha=.15)
+axes[0].set_ylabel("Frecuencia A");save(f,"drift")
+f,a=canvas("Aislamiento geográfico y divergencia")
+box(a,.4,2,2.1,1.1,"Población\nancestral");box(a,3.9,3.35,2.3,1,"Población A");box(a,3.9,.6,2.3,1,"Población B")
+arrow(a,2.58,2.8,3.84,3.8);arrow(a,2.58,2.28,3.84,1.1)
+a.plot([3.6,7],[2.5,2.5],color=G,ls="--");a.text(5.3,2.7,"Barrera espacial",ha="center")
+box(a,7.55,3.35,2.0,1,"Linaje A");box(a,7.55,.6,2.0,1,"Linaje B")
+arrow(a,6.29,3.85,7.46,3.85);arrow(a,6.29,1.1,7.46,1.1)
+a.text(7.6,.15,"Divergencia no garantiza especiación",ha="center",fontsize=10)
+save(f,"speciation")
+f,a=canvas("Árbol génico: duplicación y especiación")
+a.plot([.8,2],[2.5,2.5],color=B,lw=2);a.plot([2,2],[1.05,3.95],color=B,lw=2)
+for y,tag in [(3.95,"Gen X"),(1.05,"Gen Y")]:
+    a.plot([2,4.8],[y,y],color=B,lw=2);a.plot([4.8,4.8],[y-.55,y+.55],color=C,lw=2)
+    for dy,s in [(.55,"especie A"),(-.55,"especie B")]:
+        a.plot([4.8,7.2],[y+dy,y+dy],color=C,lw=2);a.text(7.35,y+dy,f"{tag} · {s}",va="center")
+a.text(1.05,2.71,"Duplicación",ha="center",fontsize=10);a.text(4.8,2.5,"Especiaciones",ha="center");save(f,"homology")
+f,a=plot("UPGMA: árbol ultramétrico del ejemplo","Altura desde la raíz (unidades)","")
+a.set(xlim=(-.15,4.5),ylim=(-.6,3.6),yticks=[0,1,2,3],yticklabels=["D","C","B","A"])
+for y,x in [(3,3),(2,3),(1,2),(0,2)]:a.plot([x,4],[y,y],color=C,lw=2)
+for x,y0,y1 in [(3,2,3),(2,0,1),(0,.5,2.5)]:a.plot([x,x],[y0,y1],color=B,lw=2)
+a.plot([0,3],[2.5,2.5],color=B,lw=2);a.plot([0,2],[.5,.5],color=B,lw=2)
+save(f,"tree")
+f,a=canvas("Envolturas bacterianas: cortes esquemáticos")
+for x,typ in [(2.5,"Grampositiva típica"),(7.5,"Gramnegativa típica")]:
+    a.text(x,4.55,typ,ha="center",weight="bold")
+    # layers drawn as horizontal strips, outside top
+    for y,h,c,label in ([(2.6,.95,O,"Peptidoglucano grueso"),(1.8,.36,C,"Membrana interna")] if x<5 else [(3.35,.36,B,"Membrana externa"),(2.64,.24,O,""),(1.8,.36,C,"Membrana interna")]):
+        a.add_patch(plt.Rectangle((x-1.85,y),3.7,h,color=c,alpha=.8));a.text(x,y+h/2,label,ha="center",va="center",fontsize=9,color="white" if h>.3 else "white")
+    a.text(x,1.18,"Citoplasma",ha="center");a.text(x,4,"Exterior",ha="center")
+    if x>5:a.text(x,2.36,"Peptidoglucano fino",ha="center",fontsize=9)
+a.text(5,.35,"Colores = capas distintas; espesor ilustrativo, no a escala",ha="center",fontsize=10)
+save(f,"microbes")
+f,a=canvas("Virión: organización estructural (no a escala)")
+for x,env in [(2.5,False),(7.5,True)]:
+    if env:a.add_patch(Circle((x,2.5),1.65,fc="#d9e8ec",ec=B,lw=2))
+    a.add_patch(Circle((x,2.5),1.16,fc="#d9eeee",ec=C,lw=2))
+    t=np.linspace(-.8,.8,80);a.plot(x+t,2.5+.3*np.sin(t*10),color=O,lw=2.8)
+    a.text(x,.53,"Con envoltura" if env else "Sin envoltura",ha="center",weight="bold")
+a.text(5,4.63,"Azul oscuro: envoltura · verde azulado: cápside · naranja: genoma",ha="center",fontsize=10)
+save(f,"virus")
+f,axs=plt.subplots(1,2,figsize=(7.7,3.5),layout="constrained")
+for ax,ys,title,ylab in [(axs[0],[[100,100],[100,300]],"Cantidades absolutas","Unidades"),(axs[1],[[.5,.5],[.25,.75]],"Composición","Fracción")]:
+    ax.bar(["A","B"],[y[0] for y in ys],color=C,label="Taxón 1")
+    ax.bar(["A","B"],[y[1] for y in ys],bottom=[y[0] for y in ys],color=O,label="Taxón 2")
+    ax.set(title=title,ylabel=ylab);ax.legend(fontsize=9)
+save(f,"composition")
+f,a=canvas("Realimentación negativa: señal y corrección")
+box(a,.5,2.2,2.2,1,"Variable x");box(a,3.9,2.2,2.2,1,"Sensor y\ncontrol");box(a,7.3,2.2,2.2,1,"Efector")
+arrow(a,2.8,2.7,3.8,2.7);arrow(a,6.2,2.7,7.2,2.7)
+a.plot([8.4,8.4,1.6],[2.13,1.0,1.0],color=C,lw=1.7);arrow(a,1.6,1,1.6,2.12,C)
+a.text(5,1.18,"Acción que contrarresta el desvío",ha="center",fontsize=10)
+arrow(a,5,4.3,5,3.3,O);a.text(5,4.45,"Referencia",ha="center")
+arrow(a,1.6,4.2,1.6,3.3,O);a.text(1.6,4.38,"Perturbación",ha="center")
+a.text(5,.35,"Flechas = influencia o señal; no transporte material",ha="center",fontsize=10)
+save(f,"feedback")

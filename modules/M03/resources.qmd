@@ -38,7 +38,7 @@ El módulo utiliza figuras originales y ejemplos sintéticos; las citas fundamen
 ::: {.study-navigation}
 [← Anterior: Repaso y formulario](review.qmd)
 
-[Consultar el programa completo →](../../curriculum.qmd)
+[Siguiente: M04 · Evolución, microbiología y sistemas →](../M04/index.qmd)
 
 [Volver al índice del módulo](index.qmd)
 :::

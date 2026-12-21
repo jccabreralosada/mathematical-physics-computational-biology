@@ -1,0 +1,30 @@
+---
+title: "Genética de poblaciones y selección"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M04](../index.qmd) › U01
+:::
+
+<!-- study-location:end -->
+
+**M04.U01 · 4 horas orientativas.**
+
+- [Frecuencias alélicas y equilibrio de Hardy–Weinberg](L01.qmd) (120 min)
+- [Selección natural y evolución molecular](L02.qmd) (120 min)
+
+Reconstruye definiciones y derivaciones sin apuntes, completa ejercicios y contrasta resultados. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: M04 · Evolución, microbiología y sistemas](../index.qmd)
+
+[Siguiente: L01 · Frecuencias alélicas y equilibrio de Hardy–Weinberg →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

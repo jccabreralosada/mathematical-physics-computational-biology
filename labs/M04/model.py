@@ -1,0 +1,155 @@
+"""M04 reproducible mathematical models; no biological experiments."""
+from math import exp, log, log1p, sqrt, isfinite
+from random import Random
+
+def prob(p):
+    if not 0 <= p <= 1:
+        raise ValueError("Probability outside [0,1]")
+    return p
+
+def allele_frequency(aa_major, hetero, aa_minor):
+    counts = (aa_major, hetero, aa_minor)
+    if any(type(x) != int or x < 0 for x in counts) or not sum(counts):
+        raise ValueError("Nonnegative integer counts, positive total")
+    return (2*aa_major + hetero)/(2*sum(counts))
+
+def hardy(p):
+    q = 1-prob(p)
+    return p*p, 2*p*q, q*q
+
+def selection(p, wAA, wAa, waa):
+    aa, ab, bb = hardy(p)
+    if min(wAA,wAa,waa)<0:
+        raise ValueError("Negative fitness")
+    total = aa*wAA+ab*wAa+bb*waa
+    if not total:
+        raise ValueError("Zero mean fitness")
+    return (aa*wAA+ab*wAa/2)/total
+
+def mutation(p,u,v):
+    return prob(p)*(1-prob(u))+(1-p)*prob(v)
+
+def migration(p,source,m):
+    return (1-prob(m))*prob(p)+m*prob(source)
+
+def drift(p,N,steps,seed):
+    if type(N)!=int or N<=0 or type(steps)!=int or steps<0:
+        raise ValueError("Positive integer N and nonnegative steps")
+    rng=Random(seed); out=[prob(p)]
+    for _ in range(steps):
+        p=sum(rng.random()<p for _ in range(2*N))/(2*N)
+        out.append(p)
+    return out
+
+def expected_heterozygosity(p,N,t):
+    if N<=0 or t<0:
+        raise ValueError("N and time")
+    return 2*prob(p)*(1-p)*(1-1/(2*N))**t
+
+def fst(ps):
+    if not ps: raise ValueError("Empty groups")
+    values=[prob(p) for p in ps]
+    mean=sum(values)/len(values)
+    ht=2*mean*(1-mean)
+    if ht==0: raise ValueError("No total diversity")
+    hs=sum(2*p*(1-p) for p in values)/len(values)
+    return (ht-hs)/ht
+
+def hamming(a,b):
+    if not a or len(a)!=len(b):
+        raise ValueError("Equal, positive lengths required")
+    return sum(x!=y for x,y in zip(a,b))
+
+def jc(p):
+    if not 0<=p<.75: raise ValueError("Jukes-Cantor domain [0,.75)")
+    return -.75*log1p(-4*p/3)
+
+def align(a,b,match=1,mismatch=-1,gap=-2):
+    """Global alignment; tie order diagonal, up, left. Linear gap cost."""
+    if '-' in a or '-' in b: raise ValueError("Unaligned strings expected")
+    m,n=len(a),len(b)
+    f=[[0]*(n+1) for _ in range(m+1)]
+    for i in range(m+1): f[i][0]=i*gap
+    for j in range(n+1): f[0][j]=j*gap
+    for i in range(1,m+1):
+        for j in range(1,n+1):
+            f[i][j]=max(f[i-1][j-1]+(match if a[i-1]==b[j-1] else mismatch),f[i-1][j]+gap,f[i][j-1]+gap)
+    x=[];y=[];i=m;j=n
+    while i or j:
+        if i and j and f[i][j]==f[i-1][j-1]+(match if a[i-1]==b[j-1] else mismatch):
+            x.append(a[i-1]); y.append(b[j-1]); i-=1;j-=1
+        elif i and f[i][j]==f[i-1][j]+gap:
+            x.append(a[i-1]);y.append('-');i-=1
+        else:
+            x.append('-');y.append(b[j-1]);j-=1
+    return f[m][n],''.join(reversed(x)),''.join(reversed(y))
+
+def upgma(labels, matrix):
+    """Return Newick tree and joins; matrix should describe pair distances."""
+    n=len(labels)
+    if not n or len(set(labels))!=n or any(not s.isalnum() for s in labels):
+        raise ValueError("Unique alphanumeric labels")
+    if len(matrix)!=n or any(len(row)!=n for row in matrix):
+        raise ValueError("Matrix shape")
+    if any(not isfinite(matrix[i][j]) or matrix[i][j]<0 or matrix[i][j]!=matrix[j][i] for i in range(n) for j in range(n)) or any(matrix[i][i]!=0 for i in range(n)):
+        raise ValueError("Symmetric finite distance matrix with zero diagonal")
+    groups={i:([i],labels[i],0.) for i in range(n)}
+    joins=[]; next_id=n
+    while len(groups)>1:
+        candidates=[]
+        for i in groups:
+            for j in groups:
+                if i<j:
+                    a,b=groups[i][0],groups[j][0]
+                    d=sum(matrix[u][v] for u in a for v in b)/(len(a)*len(b))
+                    candidates.append((d,i,j))
+        d,i,j=min(candidates)
+        a,sa,ha=groups.pop(i);b,sb,hb=groups.pop(j);h=d/2
+        joins.append((a,b,h))
+        groups[next_id]=(a+b,f"({sa}:{h-ha:.8g},{sb}:{h-hb:.8g})",h)
+        next_id+=1
+    return next(iter(groups.values()))[1]+';', joins
+
+def exponential(n0,r,t):
+    if n0<0 or t<0: raise ValueError("Nonnegative N and time")
+    return n0*exp(r*t)
+
+def logistic(n0,r,K,t):
+    if n0<0 or r<=0 or K<=0 or t<0: raise ValueError("Invalid parameters")
+    return 0. if n0==0 else K/(1+(K/n0-1)*exp(-r*t))
+
+def marker_fraction(r,u,v):
+    prob(r);prob(u);prob(v)
+    if u==v: raise ValueError("Not identifiable")
+    return (r-v)/(u-v)  # intentionally not clipped
+
+def composition(xs):
+    if not xs or any(x<0 for x in xs) or sum(xs)<=0: raise ValueError("Nonempty nonnegative vector")
+    return [x/sum(xs) for x in xs]
+
+def shannon(xs):
+    return -sum(p*log(p) for p in composition(xs) if p)
+
+def simpson(xs):
+    return sum(p*p for p in composition(xs))
+
+def bray(x,y):
+    if len(x)!=len(y) or any(v<0 for v in [*x,*y]) or sum(x)+sum(y)==0:
+        raise ValueError("Comparable nonnegative vectors")
+    return sum(abs(a-b) for a,b in zip(x,y))/(sum(x)+sum(y))
+
+def relaxation(e0,rate,t,d=0):
+    if rate<=0 or t<0: raise ValueError("Positive rate, nonnegative time")
+    eq=d/rate
+    return eq+(e0-eq)*exp(-rate*t)
+
+def euler(e0,rate,h,steps):
+    if rate<=0 or h<=0 or steps<0: raise ValueError("Invalid parameters")
+    vals=[e0]
+    for _ in range(steps): vals.append((1-rate*h)*vals[-1])
+    return vals
+
+# Reference canonical protein sequences; UniProt P04406, P16858 (UniRef100_P16858).
+# Accessed 2026-12-21, terms https://www.uniprot.org/help/license .
+HUMAN = "MGKVKVGVNG FGRIGRLVTR AAFNSGKVDI VAINDPFIDL NYMVYMFQYD STHGKFHGTV KAENGKLVIN GNPITIFQER DPSKIKWGDA GAEYVVESTG VFTTMEKAGA HLQGGAKRVI ISAPSADAPM FVMGVNHEKY DNSLKIISNA SCTTNCLAPL AKVIHDNFGI VEGLMTTVHA ITATQKTVDG PSGKLWRDGR GALQNIIPAS TGAAKAVGKV IPELNGKLTG MAFRVPTANV SVVDLTCRLE KPAKYDDIKK VVKQASEGPL KGILGYTEHQ VVSSDFNSDT HSSTFDAGAG IALNDHFVKL ISWYDNEFGY SNRVVDLMAH MASKE".replace(" ","")
+MOUSE = "MVKVGVNGFG RIGRLVTRAA ICSGKVEIVA INDPFIDLNY MVYMFQYDST HGKFNGTVKA ENGKLVINGK PITIFQERDP TNIKWGEAGA EYVVESTGVF TTMEKAGAHL KGGAKRVIIS APSADAPMFV MGVNHEKYDN SLKIVSNASC TTNCLAPLAK VIHDNFGIVE GLMTTVHAIT ATQKTVDGPS GKLWRDGRGA AQNIIPASTG AAKAVGKVIP ELNGKLTGMA FRVPTPNVSV VDLTCRLEKP AKYDDIKKVV KQASEGPLKG ILGYTEDQVV SCDFNSNSHS STFDAGAGIA LNDNFVKLIS WYDNEYGYSN RVVDLMAYMA SKE".replace(" ","")
