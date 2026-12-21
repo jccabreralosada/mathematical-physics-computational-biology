@@ -116,7 +116,7 @@ Se cultivan 2 000 células; 24 h después hay 3 000. En un segundo cultivo hay t
 <details>
 <summary>Solución razonada</summary>
 
-El cociente es 1,5 y $r_{\rm net}=\ln1,5/24=0,0169$ h$^{-1}$ en ambos si se supone exponencial. La misma tasa neta puede ocultar diferentes tasas de división y pérdida. Los eventos 4C pueden deberse a diferente distribución de fases o artefactos. Controles de singletes, seguimiento de células vivas, medidas de muerte y marcadores de fase permitirían discriminar.
+El cociente es 1,5 y $r_{\mathrm{net}}=\frac{\ln(1{,}5)}{24}=0{,}0169$ h$^{-1}$ en ambos si se supone exponencial. La misma tasa neta puede ocultar diferentes tasas de división y pérdida. Los eventos 4C pueden deberse a diferente distribución de fases o artefactos. Controles de singletes, seguimiento de células vivas, medidas de muerte y marcadores de fase permitirían discriminar.
 </details>
 
 ### 13. Laboratorio
