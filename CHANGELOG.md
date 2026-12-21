@@ -49,3 +49,8 @@
 - 5 unidades, 10 lecciones, 30 objetivos y 25 horas orientativas; 16 figuras originales, laboratorio autocontenido y proyecto comparativo.
 - Navegación secuencial M01–M02; manifiesto, guía, bibliografía y validaciones ampliadas sin alterar currículo V3.1 ni datos de progreso.
 - Material en revisión; sin autorización de estudio formal.
+
+## M02 — correcciones de figuras (2026-12-21)
+- U03.L01: flechas RE/Golgi separadas y retorno COPI explícito; endocitosis y reciclaje diferenciados; aclaración de la leyenda.
+- U05.L01: se sustituye el bucle de autorrenovación por los tres destinos de división, con probabilidades y cambios netos coherentes con el modelo de balance.
+- No se modifican objetivos, ecuaciones de balance ni horas.
