@@ -1,0 +1,120 @@
+---
+id: "M05.U08.L01"
+title: "PCA: geometría, espectro y reconstrucción"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 120
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M05.U07.L02"]
+objectives: [{"id": "M05.U08.L01.O01", "level": "fundamental", "critical": true, "description": "Explicar centrado, escalado y scores"}, {"id": "M05.U08.L01.O02", "level": "rigorous", "critical": false, "description": "Demostrar máxima varianza y reconstrucción óptima"}, {"id": "M05.U08.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar alta dimensión, lote y estabilidad"}]
+sources: ["strang2010", "isl2021", "msmb2019"]
+assets: ["assets/m05/pca.png"]
+labs: ["M05.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M05](../index.qmd) › [U08](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M05.U08.L01 · 120 min orientativos.** Tiempo flexible: lectura, demostraciones, práctica y repaso.
+
+- Explicar centrado, escalado y scores.
+- Demostrar máxima varianza y reconstrucción óptima.
+- Interpretar alta dimensión, lote y estabilidad.
+
+## Nivel fundamental
+
+### 1. Motivación: muchas variables, pocas direcciones
+
+PCA (análisis de componentes principales) construye direcciones ortogonales de variación máxima en datos cuantitativos. No requiere etiquetas, no clasifica enfermedades ni identifica causas. Si filas son n donantes, columnas p genes, el objetivo puede ser visualizar lotes, controlar calidad o explorar variación. No confundir unidades de observación y variables. Con alta dimensión, p≫n, hay muchas direcciones no identificables con muestra. PCA pertenece a análisis exploratorio y puede usar datos transformados según mecanismo; no define por sí sola transformación apropiada.
+
+### 2. Centrado, escalado y covarianza
+Matriz X n×p. Media por columna μ̂_j=n⁻¹Σ_i x_ij; Z_ij=x_ij−μ̂_j. Si se estandariza, dividir por s_j (positivo) obteniendo matriz de correlación ZᵀZ/(n−1). Centrar evita que nivel absoluto determine dirección. Escalar equipara varianza marginal; puede amplificar ruido de variables poco informativas. Decidir según unidades y objetivo. Covarianza C=ZᵀZ/(n−1) es simétrica semidefinida positiva (U02). 
+
+![Datos centrados y ejes propios; PC2 no tiene variación en el ejemplo.](../../../assets/m05/pca.png){fig-alt="Datos centrados y ejes propios; PC2 no tiene variación en el ejemplo."}
+
+## Nivel riguroso
+
+### 3. Máxima varianza: demostración
+Para una dirección unitaria v, scores t=Zv; su media cero porque columnas centradas. Var muestral t=tᵀt/(n−1)=vᵀCv. Maximizar sobre ||v||=1. Teorema espectral U02: C=QΛQᵀ con λ₁≥…≥λ_p≥0; en coordenadas a=Qᵀv, suma a_i²=1. Var=Σλ_i a_i²≤λ₁, igualdad en v=q₁. Segunda dirección ortogonal a q₁ impone a₁=0, máximo λ₂; iterar. Scores de direcciones distintas no correlacionados: Cov(t_i,t_j)=q_iᵀCq_j=λ_j q_iᵀq_j=0. No implica independencia en general. Fracción varianza explicada por componente k=λ_k/Σλ_j si suma positiva. Signos de q arbitrarios; si igualdad de autovalores, orientación dentro de subespacio arbitraria.
+
+### 4. Reconstrucción y error
+Tomar Q_k columnas de k primeras direcciones; aproximar Ẑ=ZQ_kQ_kᵀ, proyección ortogonal de cada fila. Para cualquier matriz W de k columnas ortonormales, minimizar error Frobenius ||Z−ZWWᵀ||_F² equivale a maximizar ||ZW||_F²=(n−1)tr(WᵀCW), por Pitágoras fila a fila. En base Q, definir h_i=Σ_j(q_iᵀw_j)²; 0≤h_i≤1 por proyección y Σh_i=k. Entonces Σλ_i h_i≤Σ_{i≤k}λ_i: transferir peso de índices j>k a índices ≤k no disminuye suma; como pesos primeros ≤1, hay sitio suficiente por suma k. Se alcanza con Q_k. Error mínimo=(n−1)Σ_{j>k}λ_j. Recuperar X aproximada sumando medias; si escalada, deshacer escala. Esta es óptima para pérdida cuadrática, no necesariamente preserva información de clases o mecanismos.
+
+### 5. Cálculo de un ejemplo
+Datos centrados (-2,-1), (0,0), (2,1). C=[[4,2],[2,1]]: sumas 8,4,2 divididas n−1=2. λ=5,0; q₁=(2,1)/√5, q₂=(−1,2)/√5. Scores primeros (−√5,0,√5), segundos cero. Var scores=5 y proporción 1. Reconstruir fila 3: √5·(2,1)/√5=(2,1). Si se agrega ruido ortogonal, λ₂>0; medir pérdida. Si estandarizamos s=(2,1), filas (-1,-1),(0,0),(1,1), C correlación [[1,1],[1,1]], λ=2,0 y nueva dirección. 
+
+### 6. Cómputo y control
+SVD de Z=UΣVᵀ da direcciones V y scores UΣ; λ=s²/(n−1). Para p≫n conviene SVD delgada sin construir p×p. Rango ≤min(n−1,p) porque columnas centradas. Comprobar centrado, norma, covarianza de scores diagonal y reconstrucción. Si uso predictivo, ajustar medias, escalas y PCA solo en entrenamiento, aplicar al test sin recalcular (evitar fuga). Número componentes mediante gráfico scree, error de reconstrucción y validación; porcentaje fijo no garantiza señal de interés.
+
+## Nivel avanzado
+
+### 7. Estabilidad y alta dimensión
+Con λ₁ cercana a λ₂, pequeñas perturbaciones de C pueden rotar autovectores; interpretar subespacio más que componente individual. Si p≫n, direcciones de muestra pueden ser ruidosas y correlaciones espurias. Validar estabilidad por remuestreo de donantes, comparación de subespacios y replicación externa. PCA robusta/no lineal y operadores espectrales serán objeto de A08/A13. No elegir automáticamente componente de mayor varianza como señal biológica.
+
+### 8. Aplicación
+En ómicas, colorear scores por lote, profundidad, donante y condición previamente conocida; observar separación no prueba efecto causal. Si PC1 domina por lote, investigar diseño, no borrar componente indiscriminadamente (puede contener señal real confundida). Una carga (loading) puede referirse a q_j o a correlación variable-score según software; documentar convención y signo.
+
+### 9. Transferencia
+Modos de fluctuación en física y factores de covarianza económica comparten técnica; las componentes maximizan varianza de datos, no son modos dinámicos salvo hipótesis adicionales.
+
+## Práctica y cierre
+
+### 10. Ejemplo guiado
+C=[[3,1],[1,3]], λ=4,2; q₁=(1,1)/√2, q₂=(1,−1)/√2. Fracción PC1=4/6=2/3. Para x=(2,0) centrada, score1=√2, reconstrucción=(1,1), residuo=(1,−1), error²=2; score2=√2, su cuadrado 2.
+
+### 11. Ejercicios independientes
+1. C diagonal (9,4,1), proporciones PC1 y PC1+PC2.
+2. n=6,p=1000 centrado: máximo rango.
+3. C=I₂: ¿PC1 única? Justifica.
+
+<details>
+<summary>Soluciones paso a paso</summary>
+
+1. Suma 14, 9/14≈0,6429; (9+4)/14≈0,9286.
+2. min(n−1,p)=5 porque filas suman cero; a lo sumo 5 λ positivos.
+3. Para cualquier v unitario, vᵀIv=1. Todos maximizan; no dirección única, cualquier base ortonormal válida.
+
+</details>
+
+### 12. Integración
+Explica cómo diagnosticar lote con PCA sin confundir exploración y prueba.
+
+### 13. Laboratorio
+U08: PCA 2D exacta, scores y reconstrucción; comparar sin y con escalado.
+
+### 14. Evaluación
+Demostrar criterio máximo y error de proyección; explicar alta dimensión y estabilidad.
+
+### 15. Cierre
+Glosario: scores, loadings, explained variance, scree plot, reconstruction, leakage.
+
+
+## Referencias
+
+Fundamentación y lecturas complementarias: [@strang2010] [@isl2021] [@msmb2019]. Consulta [Bibliografía y recursos](../resources.qmd) para la ruta de lectura y el alcance de revisión.
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U08 · Análisis multivariante](index.qmd)
+
+[Siguiente: L02 · Clustering: objetivos, enlaces y validación →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -1,0 +1,128 @@
+---
+id: "M05.U02.L02"
+title: "Medición, descripción y covarianza"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 180
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M05.U02.L01"]
+objectives: [{"id": "M05.U02.L02.O01", "level": "fundamental", "critical": true, "description": "Identificar unidad, variables y resúmenes"}, {"id": "M05.U02.L02.O02", "level": "rigorous", "critical": false, "description": "Derivar propiedades de media, varianza y correlación"}, {"id": "M05.U02.L02.O03", "level": "advanced", "critical": false, "description": "Explicar mezcla y error de observación"}]
+sources: ["openintro2019", "msmb2019"]
+assets: ["assets/m05/descriptive.png"]
+labs: ["M05.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M05](../index.qmd) › [U02](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M05.U02.L02 · 180 min orientativos.** Tiempo flexible: lectura, demostraciones, práctica y repaso.
+
+- Identificar unidad, variables y resúmenes.
+- Derivar propiedades de media, varianza y correlación.
+- Explicar mezcla y error de observación.
+
+## Nivel fundamental
+
+### 1. Motivación: qué significa un dato
+
+Una población es el conjunto objetivo de unidades; una muestra es subconjunto observado. Unidad de observación es entidad sobre la que se mide; unidad experimental es entidad a la que se asigna una intervención. Tres lecturas técnicas de una misma célula no son tres células independientes. Una variable puede ser categórica nominal (tipo celular), ordinal (grado), cuantitativa discreta (conteo) o continua (concentración modelada). La escala determina operaciones válidas: promediar códigos arbitrarios de tipos no significa nada. Parámetro describe población o modelo; estadístico es función de muestra, antes de observarla es aleatorio. Estimando es cantidad que queremos conocer, estimador la regla y estimación el número resultante.
+
+### 2. Distribuciones empíricas
+
+Ordena x₁,...,x_n. Media $\bar x=\sum x_i/n$, mediana central (promedio de los dos centrales si n par), cuantil empírico definido por inversa generalizada de F_n(x)=#(x_i≤x)/n: q_p=inf{x:F_n(x)≥p}. Distintos softwares interpolan, explica convención. Para 1,2,2,4,11, media=20/5=4, mediana=2, q_0,25=2, q_0,75=4; rango intercuartílico 2. La media se desplaza por 11. Histograma representa frecuencias por intervalos; si anchuras desiguales, densidad barra=fracción/anchura, área total 1. Boxplot muestra cuartiles y, según convención, bigotes y potenciales atípicos; no prueba error.
+
+![Cinco observaciones y efecto de un valor extremo sobre la media.](../../../assets/m05/descriptive.png){fig-alt="Cinco observaciones y efecto de un valor extremo sobre la media."}
+
+## Nivel riguroso
+
+### 3. Media y pérdida
+
+Para cualquier a, escribir x_i−a=(x_i−x̄)+(x̄−a). Expandir suma de cuadrados: término cruzado 2(x̄−a)Σ(x_i−x̄)=0, por definición. Queda Σ(x_i−x̄)²+n(x̄−a)², mínimo único a=x̄. La mediana minimiza suma de distancias absolutas: entre datos ordenados, pendiente del objetivo es #a la izquierda menos #a la derecha; antes del centro no positiva, después no negativa. Si n par, todo intervalo entre dos centrales minimiza. Por eso media corresponde a pérdida cuadrática, mediana a absoluta, no son competidores universales.
+
+### 4. Varianza y covarianza
+
+Varianza descriptiva poblacional de datos observados v_n=Σ(x_i−x̄)²/n, desviación √v_n con las unidades originales. Varianza muestral s²=Σ(x_i−x̄)²/(n−1) para estimación de población i.i.d. (prueba en U05). Varianza tiene unidades al cuadrado. Covarianza muestral s_xy=Σ(x_i−x̄)(y_i−ȳ)/(n−1); positiva cuando desviaciones tienden a coincidir, negativa cuando se oponen. Correlación de Pearson r=s_xy/(s_x s_y), indefinida si varianza cero. Aplicar Cauchy–Schwarz a vectores centrados prueba |r|≤1. Correlación ±1 implica relación afín exacta no constante; r=0 solo ortogonalidad centrada, no independencia general: x=(−1,0,1), y=x²=(1,0,1), suma xy=0 y x̄=0 ⇒ r=0, y depende de x. Correlación de Spearman aplica Pearson a rangos (promedios en empates) para asociación monótona.
+
+### 5. Escalas, faltantes y error
+
+Si y=ax+b, media y=a x̄+b, varianza y=a²var x por cancelar b al centrar. Estandarización z=(x−x̄)/s produce media cero y varianza muestral uno si s>0. Dato faltante no es cero. Un instrumento que censura por debajo de límite de detección crea faltantes dependientes de señal; eliminar o imputar puede sesgar. Identificar metadatos, unidades, validez, distribución y unidad experimental antes de analizar. Medir repetidamente permite separar error técnico de variabilidad biológica bajo modelo; no elimina sesgo sistemático de calibración.
+
+### 6. Ejemplo de cálculo en tabla
+
+Para x=(1,2,3), y=(2,4,3), medias 2,3. Desviaciones x=(-1,0,1), y=(-1,1,0); suma cuadrados 2 cada una, suma productos 1 ⇒ s_x²=s_y²=1, s_xy=0,5 y r=0,5. Si y se convierte a mil unidades, s_xy se multiplica por mil, r permanece 0,5. Usa gráficos de dispersión: una misma correlación puede ocultar curvatura, agrupamiento o atípico.
+
+## Nivel avanzado
+
+### 7. Variación dentro y entre grupos
+
+Sea grupo g de tamaño n_g, media x̄_g. Expandir $(x_{ig}-\bar x)=(x_{ig}-\bar x_g)+(\bar x_g-\bar x)$. La suma de términos cruzados dentro de cada grupo es cero. Por tanto suma total de cuadrados = suma intra + Σn_g(x̄_g−x̄)². Base de ANOVA; no implica que grupos causen diferencia. En células de distintos donantes, variación entre donantes puede dominar. Un gran número de células no reemplaza número de donantes.
+
+### 8. Aplicación biológica
+
+Proporciones de células inmunes dependen de composición: si un tipo crece, otras fracciones pueden bajar aun con conteos absolutos fijos. Correlación entre proporciones condicionadas a suma uno puede ser negativa por restricción. M04 discutió composición; M14/A13 abordarán métodos. Para lupus y vasculitis se requerirá estudiar fisiología e inmunología en B01–B03; aquí ejemplos sintéticos, sin interpretar biomarcadores clínicos.
+
+### 9. Transferencia
+El centrado separa fluctuación de nivel medio en física estadística; dispersión económica puede depender de escala y asimetría. El resumen elegido determina qué se pierde.
+
+## Práctica y cierre
+
+### 10. Ejemplo guiado
+x=(2,4,6), media 4, desviaciones −2,0,2. Suma cuadrados 8. Varianza descriptiva 8/3, muestral 4, s=2. Estandarizados −1,0,1: suma cero y s²=(1+0+1)/2=1. Si la concentración se expresa en unidades diez veces mayores, s=20.
+
+### 11. Ejercicios independientes
+
+1. En 1,1,3,9, calcula media, mediana y cuantiles por inversa empírica.
+2. Demuestra que trasladar una variable por 100 no cambia su varianza.
+3. Dos donantes tienen 100 y 200 células medidas, ¿n=300 sujetos independientes?
+
+<details>
+<summary>Soluciones paso a paso</summary>
+
+1. Suma 14, media 3,5; mediana=(1+3)/2=2. F_n alcanza 0,25 en 1, 0,75 en 3 ⇒ q₁=1, q₃=3 e IQR=2.
+2. Si y_i=x_i+100, ȳ=x̄+100, y_i−ȳ=x_i−x̄. Los cuadrados y denominador no cambian.
+3. No. Hay 2 donantes, 300 observaciones celulares anidadas; dependencia por donante. El estimando celular o del donante exige modelo distinto.
+
+</details>
+
+### 12. Integración
+Dibuja una tabla con unidades experimentales, variables, escalas y metadatos para cuatro muestras biológicas.
+
+### 13. Laboratorio
+U02: media, varianza, covarianza y correlación; inspección de cambios de unidades.
+
+### 14. Evaluación
+Derivar propiedades de media y correlación, distinguir dispersión biológica y técnica.
+
+### 15. Cierre
+Glosario: estimand, sample, empirical CDF, spread, covariance, missingness. Repasar con distribuciones sesgadas.
+
+
+## Referencias
+
+Fundamentación y lecturas complementarias: [@openintro2019] [@msmb2019]. Consulta [Bibliografía y recursos](../resources.qmd) para la ruta de lectura y el alcance de revisión.
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Autovalores y teorema espectral](L01.qmd)
+
+[Siguiente: U03 · Fundamentos de probabilidad →](../U03/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

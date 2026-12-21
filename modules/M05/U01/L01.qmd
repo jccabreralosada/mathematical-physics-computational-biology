@@ -1,0 +1,130 @@
+---
+id: "M05.U01.L01"
+title: "Funciones, logaritmos y sensibilidad"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 180
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: []
+objectives: [{"id": "M05.U01.L01.O01", "level": "fundamental", "critical": true, "description": "Definir funciones, escalas y logaritmos"}, {"id": "M05.U01.L01.O02", "level": "rigorous", "critical": false, "description": "Derivar tasas, calibración e inversas"}, {"id": "M05.U01.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar transformación y sensibilidad de mediciones"}]
+sources: ["openintro2019", "msmb2019"]
+assets: ["assets/m05/functions.png"]
+labs: ["M05.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M05](../index.qmd) › [U01](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M05.U01.L01 · 180 min orientativos.** Tiempo flexible: lectura, demostraciones, práctica y repaso.
+
+- Definir funciones, escalas y logaritmos.
+- Derivar tasas, calibración e inversas.
+- Interpretar transformación y sensibilidad de mediciones.
+
+## Nivel fundamental
+
+### 1. Motivación: de la medición a la relación matemática
+
+Un instrumento produce números: intensidad fluorescente, concentración, número de moléculas o tiempo. Un modelo describe cómo se relacionan esas cantidades, no necesariamente cómo funciona la célula. Una función asigna a cada elemento del dominio exactamente un elemento del codominio. Por ejemplo, si una señal ideal es proporcional a concentración c, f(c)=kc; k tiene unidades de señal por concentración. Dos concentraciones pueden producir la misma señal si el detector satura: la función sigue bien definida, pero recuperar c puede ser imposible. Dominio, codominio e imagen son diferentes: la imagen contiene únicamente resultados alcanzados. Un conjunto es una colección de elementos; la notación x∈D afirma pertenencia. En los reales, intervalos abiertos excluyen extremos y cerrados los incluyen. Las variables pueden representar valores negativos matemáticamente aunque la magnitud física no los admita.
+
+### 2. Operaciones, escalas y gráficas
+
+La pendiente de una recta y=ax+b es a, cambio de y por unidad de x; b es valor en x=0. Si a≠0, despejar x=(y−b)/a da la inversa. Composición g∘f significa primero f y después g, con imagen de f dentro del dominio de g. Para calibración y=2c+1, y=9 da c=4. Una potencia x^n multiplica n factores; e^x es exponencial de base e≈2,71828. El logaritmo es su inversa: ln(x)=y si e^y=x, solo x>0. Para b>0, b≠1, log_b(x)=ln(x)/ln(b). Como b^u b^v=b^{u+v}, aplicar la inversa demuestra log_b(xy)=log_b(x)+log_b(y); tomar y=1/x demuestra la regla de cociente. De b^{ru}=(b^u)^r se obtiene log_b(x^r)=r log_b(x). No existe regla log(x+y)=log(x)+log(y).
+
+![Calibración saturante y límite; todos los valores son sintéticos.](../../../assets/m05/functions.png){fig-alt="Calibración saturante y límite; todos los valores son sintéticos."}
+
+## Nivel riguroso
+
+### 3. Variación instantánea y derivadas
+
+El límite es el valor al que se aproxima una función cuando su argumento se acerca a un punto; no exige que el punto esté incluido. La derivada mide la pendiente de la tangente: $f'(x)=\lim_{h\to0}[f(x+h)-f(x)]/h$ cuando existe. Para f(x)=x², expandir (x+h)²=x²+2xh+h², cancelar x², dividir por h≠0 y tomar límite resulta 2x. Para la exponencial se define e de modo que $\lim_{h\to0}(e^h-1)/h=1$; factorizar e^x da derivada e^x. Diferenciar e^{ln x}=x mediante regla de cadena da e^{ln x}(ln x)'=1, luego (ln x)'=1/x. La regla de cadena se sigue de multiplicar los cocientes de incrementos de dos funciones diferenciables y tomar límites (si el incremento interno es cero se usa la aproximación lineal de ambas). Para log₂(x), derivada 1/(x ln 2). La integral de una tasa acumula cambio; por ejemplo $\int_0^t k\,ds=kt$. Se profundizará en análisis y ecuaciones diferenciales en la formación avanzada.
+
+### 4. Modelo exponencial y saturación
+
+Si una cantidad positiva cambia a tasa proporcional a sí misma, dN/dt=rN, dividir por N e integrar ln(N/N₀)=rt, N=N₀e^{rt}. r tiene unidad tiempo⁻¹. El logaritmo de una magnitud dimensional requiere referencia en iguales unidades: ln(N/N₀) es válido. Para r positivo, duplicación satisface e^{rt}=2, t=ln2/r. El modelo lineal de una enzima a concentración baja no se extrapola indefinidamente: la forma saturante f(c)=V c/(K+c), c≥0, K>0, V>0, deriva f'=VK/(K+c)²>0 por regla del cociente (diferenciar producto de numerador y recíproco). Su límite al crecer c es V y su inversa c=Ky/(V−y) solo para 0≤y<V.
+
+### 5. Transformaciones de datos y propagación
+
+Para dos medidas positivas A,B en la misma escala, log₂(B/A)=1 es duplicación, −1 es mitad, 0 es igualdad. Si datos son 100 y 25, log₂(25/100)=−2: cuatro veces menos. Para error pequeño δx, diferenciabilidad implica δf≈f'(x)δx, de modo que δln x≈δx/x. Una diferencia absoluta igual produce error log mayor cerca de cero. Cero de conteo no prueba ausencia; log(0) no existe. log(1+x) es transformación distinta, con escala dependiente de sumar 1 y no interpreta como log-ratio puro. No se impone un pseudoconteo sin documentar criterio.
+
+### 6. Implementación
+
+En Python, math.log(x,2) exige x>0; math.log1p(x) evalúa ln(1+x) evitando pérdida de precisión cuando x pequeño. Para confirmar derivada de ln(x) en x=2, calcula diferencias centrales con h=0,1 y 0,01: [ln(2+h)−ln(2−h)]/(2h), aproximadamente 0,50042 y 0,500004. h extremadamente pequeño causa cancelación por redondeo; no equivale a mayor exactitud arbitraria. Controla unidades y entradas finitas.
+
+## Nivel avanzado
+
+### 7. Escala y problema inverso
+
+La sensibilidad inversa de una calibración saturante es dc/dy=KV/(V−y)²; diverge al acercarse a saturación. Pequeña incertidumbre en y se convierte en gran incertidumbre en c. Esta condición no se corrige agregando cifras decimales. En física es un problema inverso mal condicionado; en datos ómicos, una señal cercana a límite instrumental no es abundancia precisa. Si el instrumento solo registra por encima de un umbral, distinguir censura de cero.
+
+### 8. Aplicación biológica
+
+La expresión molecular sigue un proceso de síntesis y degradación (M03); el número de reads es una observación con eficiencia y profundidad variables. Si una muestra tiene 200 reads y otra 100, pero secuenciadas a profundidades 20.000 y 10.000, ambas tienen 1% de reads del gen. El log-ratio bruto es 1, el relativo 0. No confundir transformación con normalización ni abundancia relativa con cantidad absoluta. M10 desarrollará modelos apropiados.
+
+### 9. Transferencia
+
+En física se linealizan decaimientos exponenciales con logaritmos; en economía, diferencias de log aproximan tasas relativas para incrementos pequeños. Demostrar por $\ln(1+\epsilon)\approx\epsilon$ cerca de cero. En ambos, la linealización no verifica por sí sola el mecanismo.
+
+## Práctica y cierre
+
+### 10. Ejemplo guiado
+
+Una señal ideal f(c)=12c/(3+c) mide 8 unidades. 8(3+c)=12c; 24=4c, c=6. f'(6)=36/81=4/9. Error δy=0,2 implica δc≈0,2/(4/9)=0,45. En y=11, c=33 y dc/dy=36: mismo δy implica 7,2. El modelo se vuelve inestable cerca de 12.
+
+### 11. Ejercicios independientes
+
+1. Para f(x)=3x−2, calcula inversa y verifica composición.
+2. Obtén log₂(40/160) y explica por qué sumar 1 altera la razón.
+3. Si N₀=20, r=0,25 h⁻¹, calcula tiempo de duplicación y N a 4 h.
+
+<details>
+<summary>Soluciones paso a paso</summary>
+
+1. y+2=3x ⇒ x=(y+2)/3. f⁻¹(f(x))=(3x−2+2)/3=x.
+2. 40/160=1/4=2⁻² ⇒ −2. (40+1)/(160+1)=41/161≈0,2547, no 1/4; cambia especialmente cuando las cuentas son pequeñas.
+3. ln2/0,25=2,7726 h; N(4)=20e^{1}=54,3656; es predicción continua, no conteo observado.
+
+</details>
+
+### 12. Integración
+Explica qué información se conserva al transformar una cantidad positiva mediante logaritmo y qué cambia en sus diferencias, unidades y errores.
+
+### 13. Laboratorio
+U01: calcula razones, compara calibración lineal y saturante y repite diferencias finitas.
+
+### 14. Evaluación
+Justifica el dominio, deriva una transformación y explica el significado físico y estadístico de cambiar escalas.
+
+### 15. Cierre
+Glosario: domain, range, inverse, slope, fold change, conditioning. Reconstruye la derivada y la razón a 1 y 7 días.
+
+
+## Referencias
+
+Fundamentación y lecturas complementarias: [@openintro2019] [@msmb2019]. Consulta [Bibliografía y recursos](../resources.qmd) para la ruta de lectura y el alcance de revisión.
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U01 · Funciones y álgebra lineal](index.qmd)
+
+[Siguiente: L02 · Vectores, matrices y proyecciones →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

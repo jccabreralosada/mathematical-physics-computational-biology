@@ -1,0 +1,30 @@
+---
+title: "Distribuciones y modelos de medición"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M05](../index.qmd) › U04
+:::
+
+<!-- study-location:end -->
+
+**M05.U04 · 6 horas orientativas.**
+
+- [Bernoulli, binomial, Poisson y binomial negativa](L01.qmd) (180 min)
+- [Distribución normal y teorema central del límite](L02.qmd) (180 min)
+
+Reconstruye las demostraciones sin apuntes, resuelve los ejercicios y realiza la práctica correspondiente. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Variables aleatorias, esperanza y varianza](../U03/L02.qmd)
+
+[Siguiente: L01 · Bernoulli, binomial, Poisson y binomial negativa →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

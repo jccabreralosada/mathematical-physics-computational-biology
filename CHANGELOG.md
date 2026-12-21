@@ -65,3 +65,8 @@
 - Cinco unidades, diez lecciones, 30 objetivos y 20 horas. Hardy–Weinberg, selección, deriva, especiación, filogenética, microorganismos, virus, microbiota y homeostasis.
 - Derivaciones, diez figuras originales (simuladas/calculadas o esquemáticas), ejercicios con soluciones, laboratorio autocontenido y comparación real de proteínas GAPDH.
 - Bibliografía localizada, navegación, validaciones y revisión de cobertura. Sin datos de pacientes ni protocolos experimentales. M04 en revisión.
+
+## 2026-12-21 — M05, construcción
+- Desarrollo de matemáticas, probabilidad y bioestadística (8 unidades, 16 lecciones, 48 objetivos, 45 h orientativas).
+- Figuras matemáticas reproducibles, notebook de Python estándar ejecutado, proyecto de simulación de experimento con multiplicidad, dependencia, potencia y confusión de lote; resultados y limitaciones.
+- Bibliografía trazable, cobertura, pruebas automatizadas y navegación secuencial M04→M05. Estado in_review, no autoriza inicio formal.

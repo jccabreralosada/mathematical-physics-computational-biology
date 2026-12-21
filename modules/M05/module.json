@@ -1,0 +1,435 @@
+{
+  "id": "M05",
+  "title": "Matemáticas, probabilidad y bioestadística",
+  "axis": "Fundamentos",
+  "curriculum_version": "3.1",
+  "study_hours": 45,
+  "prerequisites": [],
+  "units": [
+    {
+      "id": "M05.U01",
+      "title": "Funciones y álgebra lineal",
+      "hours": 6,
+      "lesson_ids": [
+        "M05.U01.L01",
+        "M05.U01.L02"
+      ]
+    },
+    {
+      "id": "M05.U02",
+      "title": "Espectro y estadística descriptiva",
+      "hours": 6,
+      "lesson_ids": [
+        "M05.U02.L01",
+        "M05.U02.L02"
+      ]
+    },
+    {
+      "id": "M05.U03",
+      "title": "Fundamentos de probabilidad",
+      "hours": 6,
+      "lesson_ids": [
+        "M05.U03.L01",
+        "M05.U03.L02"
+      ]
+    },
+    {
+      "id": "M05.U04",
+      "title": "Distribuciones y modelos de medición",
+      "hours": 6,
+      "lesson_ids": [
+        "M05.U04.L01",
+        "M05.U04.L02"
+      ]
+    },
+    {
+      "id": "M05.U05",
+      "title": "Inferencia estadística",
+      "hours": 6,
+      "lesson_ids": [
+        "M05.U05.L01",
+        "M05.U05.L02"
+      ]
+    },
+    {
+      "id": "M05.U06",
+      "title": "Regresión y multiplicidad",
+      "hours": 6,
+      "lesson_ids": [
+        "M05.U06.L01",
+        "M05.U06.L02"
+      ]
+    },
+    {
+      "id": "M05.U07",
+      "title": "Diseño experimental y simulación",
+      "hours": 5,
+      "lesson_ids": [
+        "M05.U07.L01",
+        "M05.U07.L02"
+      ]
+    },
+    {
+      "id": "M05.U08",
+      "title": "Análisis multivariante",
+      "hours": 4,
+      "lesson_ids": [
+        "M05.U08.L01",
+        "M05.U08.L02"
+      ]
+    }
+  ],
+  "required_objectives": [
+    "M05.U01.L01.O01",
+    "M05.U01.L01.O02",
+    "M05.U01.L01.O03",
+    "M05.U01.L02.O01",
+    "M05.U01.L02.O02",
+    "M05.U01.L02.O03",
+    "M05.U02.L01.O01",
+    "M05.U02.L01.O02",
+    "M05.U02.L01.O03",
+    "M05.U02.L02.O01",
+    "M05.U02.L02.O02",
+    "M05.U02.L02.O03",
+    "M05.U03.L01.O01",
+    "M05.U03.L01.O02",
+    "M05.U03.L01.O03",
+    "M05.U03.L02.O01",
+    "M05.U03.L02.O02",
+    "M05.U03.L02.O03",
+    "M05.U04.L01.O01",
+    "M05.U04.L01.O02",
+    "M05.U04.L01.O03",
+    "M05.U04.L02.O01",
+    "M05.U04.L02.O02",
+    "M05.U04.L02.O03",
+    "M05.U05.L01.O01",
+    "M05.U05.L01.O02",
+    "M05.U05.L01.O03",
+    "M05.U05.L02.O01",
+    "M05.U05.L02.O02",
+    "M05.U05.L02.O03",
+    "M05.U06.L01.O01",
+    "M05.U06.L01.O02",
+    "M05.U06.L01.O03",
+    "M05.U06.L02.O01",
+    "M05.U06.L02.O02",
+    "M05.U06.L02.O03",
+    "M05.U07.L01.O01",
+    "M05.U07.L01.O02",
+    "M05.U07.L01.O03",
+    "M05.U07.L02.O01",
+    "M05.U07.L02.O02",
+    "M05.U07.L02.O03",
+    "M05.U08.L01.O01",
+    "M05.U08.L01.O02",
+    "M05.U08.L01.O03",
+    "M05.U08.L02.O01",
+    "M05.U08.L02.O02",
+    "M05.U08.L02.O03"
+  ],
+  "source_ids": [
+    "bh1995",
+    "isl2021",
+    "msmb2019",
+    "openintro2019",
+    "ross2010",
+    "strang2010"
+  ],
+  "project_ids": [
+    "M05.P01"
+  ],
+  "coverage": [
+    {
+      "topic": "Definir funciones, escalas y logaritmos",
+      "lesson_ids": [
+        "M05.U01.L01"
+      ]
+    },
+    {
+      "topic": "Derivar tasas, calibración e inversas",
+      "lesson_ids": [
+        "M05.U01.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar transformación y sensibilidad de mediciones",
+      "lesson_ids": [
+        "M05.U01.L01"
+      ]
+    },
+    {
+      "topic": "Identificar espacios, matrices y operaciones",
+      "lesson_ids": [
+        "M05.U01.L02"
+      ]
+    },
+    {
+      "topic": "Demostrar proyección y resolver sistemas lineales",
+      "lesson_ids": [
+        "M05.U01.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar rango, condicionamiento y dimensión",
+      "lesson_ids": [
+        "M05.U01.L02"
+      ]
+    },
+    {
+      "topic": "Calcular autovalores y autovectores",
+      "lesson_ids": [
+        "M05.U02.L01"
+      ]
+    },
+    {
+      "topic": "Demostrar teorema espectral simétrico",
+      "lesson_ids": [
+        "M05.U02.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar modos, espectro y covarianza",
+      "lesson_ids": [
+        "M05.U02.L01"
+      ]
+    },
+    {
+      "topic": "Identificar unidad, variables y resúmenes",
+      "lesson_ids": [
+        "M05.U02.L02"
+      ]
+    },
+    {
+      "topic": "Derivar propiedades de media, varianza y correlación",
+      "lesson_ids": [
+        "M05.U02.L02"
+      ]
+    },
+    {
+      "topic": "Explicar mezcla y error de observación",
+      "lesson_ids": [
+        "M05.U02.L02"
+      ]
+    },
+    {
+      "topic": "Definir espacio, eventos y reglas de conteo",
+      "lesson_ids": [
+        "M05.U03.L01"
+      ]
+    },
+    {
+      "topic": "Demostrar ley total y teorema de Bayes",
+      "lesson_ids": [
+        "M05.U03.L01"
+      ]
+    },
+    {
+      "topic": "Analizar selección, odds y tasas base",
+      "lesson_ids": [
+        "M05.U03.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir masa, densidad y acumulada",
+      "lesson_ids": [
+        "M05.U03.L02"
+      ]
+    },
+    {
+      "topic": "Derivar momentos y varianza condicional",
+      "lesson_ids": [
+        "M05.U03.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar dependencia y réplicas",
+      "lesson_ids": [
+        "M05.U03.L02"
+      ]
+    },
+    {
+      "topic": "Identificar modelos discretos y parámetros",
+      "lesson_ids": [
+        "M05.U04.L01"
+      ]
+    },
+    {
+      "topic": "Derivar masas, momentos y mezcla gamma–Poisson",
+      "lesson_ids": [
+        "M05.U04.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar sobredispersión y exposición",
+      "lesson_ids": [
+        "M05.U04.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar densidad normal y estandarización",
+      "lesson_ids": [
+        "M05.U04.L02"
+      ]
+    },
+    {
+      "topic": "Derivar normalización, momentos y TCL con generadora",
+      "lesson_ids": [
+        "M05.U04.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir lognormal y distribución muestral",
+      "lesson_ids": [
+        "M05.U04.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir parámetro, estimador, sesgo y SE",
+      "lesson_ids": [
+        "M05.U05.L01"
+      ]
+    },
+    {
+      "topic": "Demostrar LGN, insesgadez y máxima verosimilitud",
+      "lesson_ids": [
+        "M05.U05.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar información de Fisher y remuestreo",
+      "lesson_ids": [
+        "M05.U05.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar cobertura, p y errores",
+      "lesson_ids": [
+        "M05.U05.L02"
+      ]
+    },
+    {
+      "topic": "Derivar intervalos z, t, Wilson y potencia",
+      "lesson_ids": [
+        "M05.U05.L02"
+      ]
+    },
+    {
+      "topic": "Elegir contrastes según diseño y modelo",
+      "lesson_ids": [
+        "M05.U05.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar recta, residuos y estimando",
+      "lesson_ids": [
+        "M05.U06.L01"
+      ]
+    },
+    {
+      "topic": "Derivar OLS, varianza y prueba de coeficiente",
+      "lesson_ids": [
+        "M05.U06.L01"
+      ]
+    },
+    {
+      "topic": "Explicar confusión, diagnóstico y enlace",
+      "lesson_ids": [
+        "M05.U06.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir FWER, FDP, FDR y familia",
+      "lesson_ids": [
+        "M05.U06.L02"
+      ]
+    },
+    {
+      "topic": "Demostrar Bonferroni, Holm y BH independiente",
+      "lesson_ids": [
+        "M05.U06.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar dependencia, calibración y multiplicidad ómica",
+      "lesson_ids": [
+        "M05.U06.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir muestreo, asignación y replicación",
+      "lesson_ids": [
+        "M05.U07.L01"
+      ]
+    },
+    {
+      "topic": "Derivar insesgadez y efecto de diseño",
+      "lesson_ids": [
+        "M05.U07.L01"
+      ]
+    },
+    {
+      "topic": "Detectar confusión y orientar análisis",
+      "lesson_ids": [
+        "M05.U07.L01"
+      ]
+    },
+    {
+      "topic": "Definir generador, verdad y escenarios",
+      "lesson_ids": [
+        "M05.U07.L02"
+      ]
+    },
+    {
+      "topic": "Derivar potencia y error Monte Carlo",
+      "lesson_ids": [
+        "M05.U07.L02"
+      ]
+    },
+    {
+      "topic": "Evaluar sensibilidad sin confundir simulación con evidencia clínica",
+      "lesson_ids": [
+        "M05.U07.L02"
+      ]
+    },
+    {
+      "topic": "Explicar centrado, escalado y scores",
+      "lesson_ids": [
+        "M05.U08.L01"
+      ]
+    },
+    {
+      "topic": "Demostrar máxima varianza y reconstrucción óptima",
+      "lesson_ids": [
+        "M05.U08.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar alta dimensión, lote y estabilidad",
+      "lesson_ids": [
+        "M05.U08.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir distancias y agrupamientos",
+      "lesson_ids": [
+        "M05.U08.L02"
+      ]
+    },
+    {
+      "topic": "Demostrar centroides y criterio Ward",
+      "lesson_ids": [
+        "M05.U08.L02"
+      ]
+    },
+    {
+      "topic": "Evaluar estabilidad y significado biológico",
+      "lesson_ids": [
+        "M05.U08.L02"
+      ]
+    }
+  ],
+  "status": "in_review",
+  "content_version": "0.1.0"
+}

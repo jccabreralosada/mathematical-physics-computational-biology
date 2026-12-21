@@ -1,0 +1,130 @@
+---
+id: "M05.U03.L02"
+title: "Variables aleatorias, esperanza y varianza"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 180
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M05.U03.L01"]
+objectives: [{"id": "M05.U03.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir masa, densidad y acumulada"}, {"id": "M05.U03.L02.O02", "level": "rigorous", "critical": false, "description": "Derivar momentos y varianza condicional"}, {"id": "M05.U03.L02.O03", "level": "advanced", "critical": false, "description": "Interpretar dependencia y réplicas"}]
+sources: ["ross2010", "msmb2019"]
+assets: ["assets/m05/cdf.png"]
+labs: ["M05.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M05](../index.qmd) › [U03](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M05.U03.L02 · 180 min orientativos.** Tiempo flexible: lectura, demostraciones, práctica y repaso.
+
+- Distinguir masa, densidad y acumulada.
+- Derivar momentos y varianza condicional.
+- Interpretar dependencia y réplicas.
+
+## Nivel fundamental
+
+### 1. Motivación: del evento a una variable
+
+Una variable aleatoria X es una función medible Ω→R: para cada umbral x, {X≤x} es evento. Un resultado del experimento puede incluir toda una célula; X puede ser el conteo de una molécula. La distribución es la asignación de probabilidad a valores de X. Función de distribución acumulada F(x)=P(X≤x), creciente no decreciente, continua por derecha y con límites 0 y 1. Para a<b, P(a<X≤b)=F(b)−F(a), por unión disjunta. Discreta: masa p(x)=P(X=x), p≥0, Σp=1. Continua absolutamente continua: densidad f≥0, integral 1, F(x)=∫_{−∞}^x f(t)dt. P(X=x)=0 en modelo continuo, no porque el instrumento jamás observe un número sino porque punto tiene longitud cero.
+
+### 2. Normalización e interpretación
+
+Densidad tiene unidad inversa a x; puede exceder 1, el área no. Para uniforme [0,2], f=1/2 y P(0,5<X<1,5)=longitud 1·1/2=0,5; F(x)=0 si x<0, x/2 si 0≤x≤2, 1 si x>2. Para distribución de tres conteos 0,1,2 con masas 1/4,1/2,1/4, F salta en los valores, P(X≥1)=3/4. Medición redondeada de continuo genera datos discretizados. Un histograma aproxima densidad si usa anchura, no es la densidad verdadera.
+
+![CDF discreta frente a uniforme continua; saltos y áreas tienen significado distinto.](../../../assets/m05/cdf.png){fig-alt="CDF discreta frente a uniforme continua; saltos y áreas tienen significado distinto."}
+
+## Nivel riguroso
+
+### 3. Esperanza, transformaciones y linealidad
+
+Esperanza $\mathbb E[g(X)]=\sum_x g(x)p(x)$ para discreta; integral ∫g(x)f(x)dx para continua, si absolutamente integrable. La esperanza es promedio teórico, puede no ser valor posible. Para X en {0,2} equiprobable, E[X]=1. Por linealidad de suma/integral, E[aX+b]=aE[X]+b. Para conjunta discreta p(x,y), E[X+Y]=Σ_xy (x+y)p=Σ_x x p_X(x)+Σ_y y p_Y(y); no exige independencia. Si X,Y independientes, conjunta factoriza y E[XY]=E[X]E[Y] (integrabilidad). Para variable no negativa, E[X] puede ser infinita; estos resultados finitos requieren momentos existentes.
+
+### 4. Varianza y covarianza
+
+Con μ=E[X], Var(X)=E[(X−μ)²]=E[X²]−μ² al expandir y usar E[X]=μ. Var(aX+b)=a²Var(X). Cov(X,Y)=E[(X−μ_X)(Y−μ_Y)]=E[XY]−μ_Xμ_Y. Expandir cuadrado de suma centrada:
+$$\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y).$$
+Para n variables, suma varianzas+2Σ_{i<j}covarianzas. Independencia implica covarianza cero con segundos momentos finitos, pero inversa falsa (contraejemplo U02). Correlación normaliza covarianza. Con X uniforme [0,2], E[X]=∫_0² x/2 dx=1, E[X²]=∫_0² x²/2 dx=4/3; Var=1/3.
+
+### 5. Condicional y descomposición
+
+Para estados Y discreto, E[X|Y=y]=Σ_x xP(X=x|Y=y). Multiplicar por P(Y=y) y sumar usa ley total, E[E[X|Y]]=E[X]. Escribir X−μ=(X−m(Y))+(m(Y)−μ), m(Y)=E[X|Y]. Al condicionar a Y, E[X−m(Y)|Y]=0, cruzado desaparece:
+$$\operatorname{Var}(X)=\mathbb E[\operatorname{Var}(X|Y)]+\operatorname{Var}(\mathbb E[X|Y]).$$
+Variabilidad dentro y entre grupos. Ejemplo, dos grupos equiprobables con medias 2,6 y varianzas 1,1: total 1+[(2−4)²+(6−4)²]/2=5. Ignorar grupo infla dispersión aparente.
+
+### 6. Simulación y control
+
+Para distribución discreta, genera U uniforme [0,1) y asigna primer valor con F≥U (en fronteras probabilidad cero); longitud de cada intervalo coincide con masa. Para uniforme [a,b], X=a+(b−a)U. Usa semilla reproducible, compara frecuencias y primeros momentos. No ajustar simulación tras ver resultados sin documentar. Si f es densidad, integrar numéricamente y verificar no negatividad y total 1.
+
+## Nivel avanzado
+
+### 7. Dependencia y suma de mediciones
+
+Error común de dividir varianza por n bajo correlación. Si X_i varianza σ² y covarianza común ρσ², Var(X̄)=σ²/n + (n−1)ρσ²/n, por expansión anterior. Si ρ>0 fijo, límite ρσ². Modelo de efecto compartido por donante produce esa dependencia. Más lecturas técnicas no eliminan fluctuación del donante. La correlación negativa está acotada por semidefinitud; no elegir ρ arbitrariamente.
+
+### 8. Aplicación ómica
+Datos de reads por gen suelen presentar discreción y mezcla de condiciones. Modelar masa y momentos permite contrastar sobre-dispersión, no asumir normalidad automáticamente. La ley total será clave para binomial negativa. Una variable latente es no observada directamente; asignar modelo no prueba que exista como mecanismo biológico.
+
+### 9. Transferencia
+En física estadística la energía es variable en un ensamble, con media y fluctuaciones; en finanzas se calcula riesgo y co-movimiento. La métrica no captura colas infinitas ni dependencia no lineal.
+
+## Práctica y cierre
+
+### 10. Ejemplo guiado
+X toma 0,1,3 con probabilidades 0,2;0,5;0,3. E=0+0,5+0,9=1,4. E[X²]=0+0,5+2,7=3,2. Var=3,2−1,96=1,24. Para Y=2X+1, E[Y]=3,8 y Var=4·1,24=4,96.
+
+### 11. Ejercicios independientes
+1. Para f(x)=2x en [0,1], verifica normalización y calcula E[X], Var(X).
+2. X,Y tienen varianzas 4 y 9, covarianza −2. Var(X+Y).
+3. Dos grupos equiprobables medias 1 y 5, varianzas 2 y 4. Var total.
+
+<details>
+<summary>Soluciones paso a paso</summary>
+
+1. ∫2x dx=[x²]_0¹=1. E=∫2x²dx=2/3; E[X²]=∫2x³dx=1/2; Var=1/2−4/9=1/18.
+2. 4+9+2(−2)=9.
+3. E var=(2+4)/2=3. Media total=3; Var medias=[(1−3)²+(5−3)²]/2=4. Total=7.
+
+</details>
+
+### 12. Integración
+Deriva varianza de una media de mediciones correlacionadas y explica por qué no equivale a replicación biológica.
+
+### 13. Laboratorio
+U03: simular masas y comparar momentos, variar dependencia.
+
+### 14. Evaluación
+Definir variable aleatoria y demostrar linealidad y descomposición de varianza.
+
+### 15. Cierre
+Glosario: random variable, mass, density, expectation, conditional expectation, variance. Repasar con distribuciones finitas.
+
+
+## Referencias
+
+Fundamentación y lecturas complementarias: [@ross2010] [@msmb2019]. Consulta [Bibliografía y recursos](../resources.qmd) para la ruta de lectura y el alcance de revisión.
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Axiomas, independencia y Bayes](L01.qmd)
+
+[Siguiente: U04 · Distribuciones y modelos de medición →](../U04/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

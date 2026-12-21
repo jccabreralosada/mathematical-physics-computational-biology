@@ -1,0 +1,122 @@
+---
+id: "M05.U07.L02"
+title: "Simulación, calibración y potencia empírica"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M05.U07.L01"]
+objectives: [{"id": "M05.U07.L02.O01", "level": "fundamental", "critical": true, "description": "Definir generador, verdad y escenarios"}, {"id": "M05.U07.L02.O02", "level": "rigorous", "critical": false, "description": "Derivar potencia y error Monte Carlo"}, {"id": "M05.U07.L02.O03", "level": "advanced", "critical": false, "description": "Evaluar sensibilidad sin confundir simulación con evidencia clínica"}]
+sources: ["msmb2019", "openintro2019", "bh1995"]
+assets: ["assets/m05/power.png"]
+labs: ["M05.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M05](../index.qmd) › [U07](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M05.U07.L02 · 150 min orientativos.** Tiempo flexible: lectura, demostraciones, práctica y repaso.
+
+- Definir generador, verdad y escenarios.
+- Derivar potencia y error Monte Carlo.
+- Evaluar sensibilidad sin confundir simulación con evidencia clínica.
+
+## Nivel fundamental
+
+### 1. Motivación: experimentar con un modelo conocido
+
+Un estudio de simulación genera datos de proceso explícito con verdad conocida, aplica análisis y repite. A diferencia de estudio real, conoce qué hipótesis son nulas, tamaños de efecto y estructura de ruido. Puede evaluar frecuencia de errores, sesgo, cobertura y potencia. No establece verdad biológica; evalúa comportamiento del procedimiento en escenarios. Debe distinguir variabilidad biológica modelada de aleatoriedad técnica y variación Monte Carlo por número finito de repeticiones.
+
+### 2. Generador, estimando y escenarios
+Para n muestras por grupo, G características y m₁ con efecto δ, genera Y_{ig}=μ_g+δ_g T_i+γ_g B_i+ε_{ig}, ε~N(0,σ²) independientes en escenario base, δ_g=δ para primeras m₁ y 0 resto. Aquí la escala es log-intensidad abstracta, σ conocida para aislar el contraste. Balance T y B si n par, mitad de cada grupo en cada lote. Bajo aditividad, diferencia media elimina efecto fijo de lote balanceado. Escenario confundido T=B: diferencia observada δ_g+γ_g. No ajustar por lote si colineal; señalar no identificabilidad. El proyecto usa simulación de diferencias directamente equivalente al escenario gaussiano (el notebook también muestra una realización explícita a nivel muestra).
+
+![Potencia normal bilateral teórica según tamaño y efecto, α=0,05.](../../../assets/m05/power.png){fig-alt="Potencia normal bilateral teórica según tamaño y efecto, α=0,05."}
+
+## Nivel riguroso
+
+### 3. Distribución de diferencia y potencia
+Medias independientes de ε para grupos de n unidades tienen varianza σ²/n cada una; restar da varianza 2σ²/n. Como normales, D_g~N(δ_g,2σ²/n) en balance (o media δ_g+γ_g si confusión). Z_g=D_g/(σ√(2/n)) estándar bajo nulo de δ=0 en balance. Bajo alternativa δ, Z~N(δ/SE,1). Prueba bilateral α con c=Φ⁻¹(1−α/2); potencia:
+$$P(Z<-c)+P(Z>c)=\Phi(-c-\delta/SE)+1-\Phi(c-\delta/SE).$$
+Al aumentar n, SE decrece, potencia aumenta para efecto fijo no cero. Si σ desconocida, usar contraste t apropiado; la simulación no justifica usar z en datos reales.
+
+### 4. Estimar error Monte Carlo
+Para B repeticiones independientes, indicador I_b de evento (p.ej., algún falso rechazo) Bernoulli probabilidad π; estimador π̂=ΣI_b/B, E=π, Var=π(1−π)/B. SE_MC≈√(π̂(1−π̂)/B). Para FDP continuo acotado [0,1], estima FDR por media FDP y SE por s_FDP/√B. Potencia por repetición = S/m₁ si m₁>0, promediar entre réplicas y SE de esas fracciones. Si m₁=0 potencia no definida, no cero. En nulos globales FDR=FWER. Si estimación 0 no implica probabilidad cero: intervalo Wilson (U05) para proporción. No confundir incertidumbre Monte Carlo con incertidumbre estadística de un estudio.
+
+### 5. Comparación metodológica
+Aplicar a mismas simulaciones: sin ajustar α por gen; Bonferroni α/G; BH q. Comparación pareada entre métodos reduce ruido Monte Carlo; si se quiere SE de diferencia, usar SD de diferencias por repetición. En nulo global independiente, FWER sin ajuste=1−(1−α)^G, Bonferroni ≤α, BH ≤q. En mezclas, FDR BH≤m₀q/G. En diseño confundido, p bajo nulo biológico de δ no válido: el contraste mide δ+γ. No reportar como violación de teorema BH sino fallo de hipótesis del análisis.
+
+### 6. Reproducibilidad
+Código debe conservar semilla, parámetros, generador y versiones. Una semilla permite repetir secuencia pseudoaleatoria dentro de implementación; no garantiza independencia real en hardware ni resultados idénticos entre algoritmos. No elegir semilla por resultados llamativos. Variar n, δ, γ, correlaciones, proporción nula, modelo de varianza; justificar escenarios antes de ejecutar. Separar validación contra cálculos exactos de calibración empírica. Documentar escenarios descartados y razones.
+
+## Nivel avanzado
+
+### 7. Correlación y desviación de supuestos
+Para simular dependencia entre genes, usa ε_{ig}=σ(√ρ U_i+√(1−ρ)V_{ig}) con U,V independientes estándar, 0≤ρ≤1: Var=σ², Cov entre genes=ρσ². La diferencia estandarizada puede generarse con la misma construcción a nivel Z. Mide FDR empírico; no generaliza como prueba para toda dependencia. Para datos de conteos, sustituir por binomial negativa y glm, ajustar exposición; esto será un proyecto posterior M10. 
+
+### 8. Aplicación
+La simulación permite preguntar cuántos donantes, cuánto error y efectos de lote comprometen conclusiones. Para cáncer, infección y autoinmunidad, parámetros se justificarán con fisiología, estudios reales y mecanismos; aquí no se pretende cuantificar ninguna enfermedad. Síntesis de datos no sustituye evidencia externa.
+
+### 9. Transferencia
+Simular sensibilidad de detectores físicos y políticas económicas exige definir generador y estimando; un resultado robusto en simulación solo se refiere a escenarios ensayados.
+
+## Práctica y cierre
+
+### 10. Ejemplo guiado
+n=16 por grupo, σ=1, δ=1. SE=√(2/16)=0,35355, δ/SE=2,828. c=1,96, potencia≈Φ(−4,788)+1−Φ(−0,868)≈0,807. Si B=1000 y 810 rechazos en prueba individual, π̂=0,81, SE_MC=√(0,81·0,19/1000)=0,0124; desviación de 0,003 respecto a exacta compatible con ruido.
+
+### 11. Ejercicios independientes
+1. Para G=100 nulos independientes, α=0,05: FWER sin ajuste.
+2. B=400, 20 repeticiones con al menos un falso rechazo: estima FWER y SE.
+3. Bajo δ=0, T=B y γ=1, ¿por qué p no uniforme bajo nulo biológico?
+
+<details>
+<summary>Soluciones paso a paso</summary>
+
+1. 1−0,95¹⁰⁰≈0,99408; casi seguro al menos uno, no que 99% de genes sean falsos.
+2. π̂=20/400=0,05; SE=√(0,05·0,95/400)=0,01090. Es error Monte Carlo de proporción.
+3. D tiene media γ=1; Z tiene media 1/SE no cero. Referencia estándar prueba nulo de diferencia total, no del efecto biológico. El diseño no identifica δ.
+
+</details>
+
+### 12. Integración
+Especifica matriz de escenarios, salidas y criterios de éxito antes de correr notebook.
+
+### 13. Laboratorio
+U07 y proyecto: compara nulo global, mezcla, dependencia y confusión, calcula errores Monte Carlo.
+
+### 14. Evaluación
+Derivar potencia teórica, identificar unidades y comunicar incertidumbre de simulación.
+
+### 15. Cierre
+Glosario: Monte Carlo, data-generating process, simulation study, calibration, empirical power.
+
+
+## Referencias
+
+Fundamentación y lecturas complementarias: [@msmb2019] [@openintro2019] [@bh1995]. Consulta [Bibliografía y recursos](../resources.qmd) para la ruta de lectura y el alcance de revisión.
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Unidad experimental, lote y aleatorización](L01.qmd)
+
+[Siguiente: U08 · Análisis multivariante →](../U08/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

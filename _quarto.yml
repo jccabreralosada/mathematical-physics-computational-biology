@@ -13,6 +13,7 @@ project:
     - modules/M02/**/*.qmd
     - modules/M03/**/*.qmd
     - modules/M04/**/*.qmd
+    - modules/M05/**/*.qmd
   resources:
     - labs/M01/M01.ipynb
     - labs/M01/model.py
@@ -26,6 +27,9 @@ project:
     - labs/M04/M04.ipynb
     - labs/M04/model.py
     - labs/M04/README.md
+    - labs/M05/M05.ipynb
+    - labs/M05/model.py
+    - labs/M05/README.md
 website:
   title: "Física matemática y biología computacional"
   site-url: https://jccabreralosada.github.io/mathematical-physics-computational-biology/
@@ -248,6 +252,80 @@ website:
                     href: modules/M04/review.qmd
                   - text: "Bibliografía y recursos"
                     href: modules/M04/resources.qmd
+              - section: "M05 · Matemáticas, probabilidad y bioestadística"
+                contents:
+                  - text: "Índice del módulo"
+                    href: modules/M05/index.qmd
+                  - section: "U01 · Funciones y álgebra lineal"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M05/U01/index.qmd
+                      - text: "L01 · Funciones, logaritmos y sensibilidad"
+                        href: modules/M05/U01/L01.qmd
+                      - text: "L02 · Vectores, matrices y proyecciones"
+                        href: modules/M05/U01/L02.qmd
+                  - section: "U02 · Espectro y estadística descriptiva"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M05/U02/index.qmd
+                      - text: "L01 · Autovalores y teorema espectral"
+                        href: modules/M05/U02/L01.qmd
+                      - text: "L02 · Medición, descripción y covarianza"
+                        href: modules/M05/U02/L02.qmd
+                  - section: "U03 · Fundamentos de probabilidad"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M05/U03/index.qmd
+                      - text: "L01 · Axiomas, independencia y Bayes"
+                        href: modules/M05/U03/L01.qmd
+                      - text: "L02 · Variables aleatorias, esperanza y varianza"
+                        href: modules/M05/U03/L02.qmd
+                  - section: "U04 · Distribuciones y modelos de medición"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M05/U04/index.qmd
+                      - text: "L01 · Bernoulli, binomial, Poisson y binomial negativa"
+                        href: modules/M05/U04/L01.qmd
+                      - text: "L02 · Distribución normal y teorema central del límite"
+                        href: modules/M05/U04/L02.qmd
+                  - section: "U05 · Inferencia estadística"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M05/U05/index.qmd
+                      - text: "L01 · Estimación, verosimilitud y leyes límite"
+                        href: modules/M05/U05/L01.qmd
+                      - text: "L02 · Intervalos, contrastes y potencia"
+                        href: modules/M05/U05/L02.qmd
+                  - section: "U06 · Regresión y multiplicidad"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M05/U06/index.qmd
+                      - text: "L01 · Regresión lineal y fundamentos de GLM"
+                        href: modules/M05/U06/L01.qmd
+                      - text: "L02 · Pruebas múltiples, FWER y FDR"
+                        href: modules/M05/U06/L02.qmd
+                  - section: "U07 · Diseño experimental y simulación"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M05/U07/index.qmd
+                      - text: "L01 · Unidad experimental, lote y aleatorización"
+                        href: modules/M05/U07/L01.qmd
+                      - text: "L02 · Simulación, calibración y potencia empírica"
+                        href: modules/M05/U07/L02.qmd
+                  - section: "U08 · Análisis multivariante"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M05/U08/index.qmd
+                      - text: "L01 · PCA: geometría, espectro y reconstrucción"
+                        href: modules/M05/U08/L01.qmd
+                      - text: "L02 · Clustering: objetivos, enlaces y validación"
+                        href: modules/M05/U08/L02.qmd
+                  - text: "Laboratorio y proyecto"
+                    href: modules/M05/lab.qmd
+                  - text: "Repaso y formulario"
+                    href: modules/M05/review.qmd
+                  - text: "Bibliografía y recursos"
+                    href: modules/M05/resources.qmd
           - text: "Formación científica avanzada (A01–A15) · planificado"
             href: curriculum.qmd#bloque-a
           - text: "Formación biomédica e inmunología (B01–B05) · planificado"

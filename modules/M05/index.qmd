@@ -1,0 +1,50 @@
+---
+title: "M05 · Matemáticas, probabilidad y bioestadística"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › M05
+:::
+
+<!-- study-location:end -->
+
+::: {.callout-important}
+## En revisión
+Material de referencia en desarrollo. No habilita el inicio formal del programa ni sustituye la revisión académica.
+:::
+
+**45 horas orientativas · 8 unidades · 16 lecciones · 48 objetivos.** No se presupone matemática universitaria ni estadística previa. Las 45 horas son una estimación de planificación, no un límite de estudio: avanza por dominio de los conceptos. Se empieza con funciones y álgebra y se llega a inferencia, simulación y análisis multivariante. Las demostraciones se desarrollan en el sitio, señalando teoremas auxiliares cuyo tratamiento completo corresponde a A01–A03/A13. El laboratorio es autocontenido; no usa datos clínicos.
+
+## Ruta
+
+- [Funciones y álgebra lineal](U01/index.qmd) — 6 h
+- [Espectro y estadística descriptiva](U02/index.qmd) — 6 h
+- [Fundamentos de probabilidad](U03/index.qmd) — 6 h
+- [Distribuciones y modelos de medición](U04/index.qmd) — 6 h
+- [Inferencia estadística](U05/index.qmd) — 6 h
+- [Regresión y multiplicidad](U06/index.qmd) — 6 h
+- [Diseño experimental y simulación](U07/index.qmd) — 5 h
+- [Análisis multivariante](U08/index.qmd) — 4 h
+
+## Material de estudio
+
+- [Laboratorio y proyecto](lab.qmd): simulación de un experimento con verdad conocida.
+- [Repaso y formulario](review.qmd).
+- [Bibliografía y recursos](resources.qmd).
+- Evaluación formal independiente en chat, una vez autorizado el estudio; rúbrica general 25/15/25/20/15, mínimo 90 y objetivos críticos.
+
+Se preservan las puertas B01–B03: sin fisiología normal, mecanismos de enfermedad y limitaciones de medición no se interpretan resultados clínicos.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Bibliografía y recursos](../M04/resources.qmd)
+
+[Siguiente: U01 · Funciones y álgebra lineal →](U01/index.qmd)
+
+[Programa completo](../../curriculum.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -1,0 +1,131 @@
+---
+id: "M05.U01.L02"
+title: "Vectores, matrices y proyecciones"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 180
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M05.U01.L01"]
+objectives: [{"id": "M05.U01.L02.O01", "level": "fundamental", "critical": true, "description": "Identificar espacios, matrices y operaciones"}, {"id": "M05.U01.L02.O02", "level": "rigorous", "critical": false, "description": "Demostrar proyección y resolver sistemas lineales"}, {"id": "M05.U01.L02.O03", "level": "advanced", "critical": false, "description": "Interpretar rango, condicionamiento y dimensión"}]
+sources: ["strang2010"]
+assets: ["assets/m05/projection.png"]
+labs: ["M05.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M05](../index.qmd) › [U01](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M05.U01.L02 · 180 min orientativos.** Tiempo flexible: lectura, demostraciones, práctica y repaso.
+
+- Identificar espacios, matrices y operaciones.
+- Demostrar proyección y resolver sistemas lineales.
+- Interpretar rango, condicionamiento y dimensión.
+
+## Nivel fundamental
+
+### 1. Motivación: representar muchas medidas
+
+Una matriz de datos puede tener n muestras en filas y p características en columnas. Una fila es un vector de p números: por ejemplo intensidades normalizadas de tres proteínas. Un vector en R^p es una tupla ordenada de reales; el orden importa. Se suma componente a componente y se multiplica por un escalar en cada coordenada. La combinación lineal de vectores v₁,...,v_k es Σa_iv_i. Su conjunto es el subespacio generado: contiene cero (coeficientes cero), es cerrado bajo suma y producto escalar por distributividad. Una familia es linealmente independiente si la combinación que da cero exige todos los coeficientes cero. Base: familia independiente que genera el espacio; dimensión: tamaño de una base. Coordenadas dependen de la base.
+
+### 2. Geometría y matrices
+
+Producto escalar $u^Tv=\sum_i u_iv_i$; norma euclidiana $\|v\|=\sqrt{v^Tv}$, distancia $\|u-v\|$. Para vectores no nulos, el coseno del ángulo es uᵀv/(||u||||v||). Se demuestra Cauchy–Schwarz considerando $\|u-tv\|^2=\|u\|^2-2t u^Tv+t^2\|v\|^2\ge0$: elegir t=uᵀv/||v||² da (uᵀv)²≤||u||²||v||²; igualdad si colineales. Ortogonalidad significa producto cero. Una matriz A de m×n representa aplicación lineal R^n→R^m; Ax es combinación de columnas con coeficientes x. Componer aplicaciones corresponde a AB, si dimensiones compatibles. Transpuesta intercambia filas y columnas; (AB)ᵀ=BᵀAᵀ por definición de entradas. Identidad I deja x intacto. En general AB≠BA.
+
+![Vector x, proyección sobre la recta y residuo ortogonal.](../../../assets/m05/projection.png){fig-alt="Vector x, proyección sobre la recta y residuo ortogonal."}
+
+## Nivel riguroso
+
+### 3. Sistemas lineales y eliminación
+
+Resolver Ax=b es hallar coordenadas de b en columnas de A. Para $2x+y=5$, $x-y=1$, suma filas tras multiplicar segunda por −2 y agregar a primera: 3y=3; y=1; x=2. Las operaciones elementales (intercambiar ecuaciones, multiplicar por no cero, agregar múltiplo de otra) son reversibles, preservan soluciones. Rango: número de pivotes de una reducción; corresponde a dimensión de espacio columna. Núcleo: soluciones Ax=0. Si rango r, hay n−r variables libres: rango–nulidad por parametrización de forma escalonada. Consistencia si b pertenece a espacio columna. Si solución particular x₀ existe, todas son x₀+z con Az=0 (restar ecuaciones). Única si núcleo trivial.
+
+### 4. Determinante e inversa
+
+Para A=[[a,b],[c,d]], det=ad−bc. Si no cero,
+$$A^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.$$
+Multiplicar da diagonal ad−bc y fuera diagonal −ab+ba=0, etc., luego AA⁻¹=I. Si det=0, columnas dependientes: por ejemplo con a≠0, segunda=(b/a) primera pues d=bc/a; casos a=0 se verifican intercambiando filas o columna nula. Geométricamente |det| es factor de área; determinante negativo invierte orientación. Para matrices n×n, eliminación reduce a triangular; producto de pivotes ajustado por permutas y escalados da determinante. Invertibilidad equivale a rango n.
+
+### 5. Proyección y mínimos cuadrados
+
+Para v no nulo, proyectar x sobre recta span(v) significa elegir av para minimizar distancia². Expandir $g(a)=x^Tx-2av^Tx+a^2v^Tv$. Derivar e igualar a cero: a=vᵀx/vᵀv; segunda derivada 2vᵀv>0 garantiza mínimo único. Residuo e=x−av cumple vᵀe=0. Proyector P=vvᵀ/(vᵀv) satisface P²=P y Pᵀ=P. Para varias columnas independientes X, minimizar ||y−Xβ||² da ecuaciones normales XᵀXβ=Xᵀy, porque derivada en dirección h es −2hᵀXᵀ(y−Xβ). XᵀX positiva definida: zᵀXᵀXz=||Xz||²>0 para z≠0. Proyección única; si columnas dependientes, predicción puede ser única sin coeficientes únicos. U06 desarrolla inferencia.
+
+### 6. Cálculo reproducible
+
+No formar la inversa explícita para resolver grandes sistemas: factorización QR o SVD evita agravar condicionamiento de ecuaciones normales. En dos variables se resuelve por eliminación. Para A=[[1,1],[1,1,0001]], b=(2,2,0001), solución (1,1). Alterar b₂ por 0,0001 produce (0,2): pequeña perturbación, gran cambio de coeficientes. Comprueba residuo y no confundas residuo pequeño con solución estable.
+
+## Nivel avanzado
+
+### 7. Espacios y bases físicas
+
+Un cambio ortonormal de coordenadas Q con QᵀQ=I preserva norma: ||Qv||²=vᵀQᵀQv=||v||². La transformación no altera distancias; escalar columnas sí. En medicina computacional combinar variables con unidades diferentes sin normalización impone pesos arbitrarios.
+
+### 8. Aplicación ómica
+
+Sea matriz de 4 muestras × 10.000 genes centrada por columna: la suma de filas es cero y rango ≤3. No hay 10.000 direcciones de variabilidad independientes observables. En regresión con más predictores que sujetos, hay núcleo no trivial y múltiples coeficientes compatibles. Regularización introduce supuestos adicionales, no crea información.
+
+### 9. Transferencia
+Una matriz de conectividad en física o una tabla de transiciones económicas puede multiplicar un estado; interpretar linealidad, unidades, conservación y si la matriz resulta simétrica antes de aplicar métodos espectrales.
+
+## Práctica y cierre
+
+### 10. Ejemplo guiado
+
+x=(3,1), v=(1,2). vᵀx=5, vᵀv=5, a=1, proyección=(1,2). Residuo=(2,−1), producto vᵀe=2−2=0. ||x||²=10, ||av||²=5 y ||e||²=5; Pitágoras por ortogonalidad.
+
+### 11. Ejercicios independientes
+
+1. Resuelve 3x+y=7, x+y=3.
+2. Calcula rango y núcleo de [[1,2],[2,4]].
+3. Proyecta (2,3) sobre (2,0), y verifica distancia.
+
+<details>
+<summary>Soluciones paso a paso</summary>
+
+1. Restar segunda a primera: 2x=4 ⇒ x=2; y=3−2=1.
+2. F₂−2F₁=0, un pivote ⇒ rango 1. x+2y=0 ⇒ (x,y)=t(−2,1).
+3. Producto 4, norma² 4 ⇒ a=1; proyección (2,0), residuo (0,3), distancia 3. Producto residual con dirección cero.
+
+</details>
+
+### 12. Integración
+Argumenta por qué duplicar una columna de una matriz de datos no agrega información independiente.
+
+### 13. Laboratorio
+U01: proyección, sistemas y perturbación de calibraciones casi singulares.
+
+### 14. Evaluación
+Rehacer derivación de proyección, identificar consistencia y explicar rango de matriz ómica.
+
+### 15. Cierre
+Glosario: rank, null space, span, basis, projection, condition. Repasa con nuevos vectores y verifica dimensiones explícitamente.
+
+
+## Referencias
+
+Fundamentación y lecturas complementarias: [@strang2010]. Consulta [Bibliografía y recursos](../resources.qmd) para la ruta de lectura y el alcance de revisión.
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Funciones, logaritmos y sensibilidad](L01.qmd)
+
+[Siguiente: U02 · Espectro y estadística descriptiva →](../U02/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->
