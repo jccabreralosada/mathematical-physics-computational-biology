@@ -48,6 +48,16 @@ $\Delta G=\Delta H-T\Delta S$ a temperatura fija; $\Delta G=\Delta G^\circ+RT\ln
 | Fuerza protón-motriz | Proton-motive force |
 | Estado estacionario | Steady state |
 
+## Conexiones de los capítulos ampliados
+
+- Balance estequiométrico: $n_i=n_{i,0}+\nu_i\xi$, con conservación elemento a elemento.
+- Potencial de enlace cerca del mínimo: $U(r)\simeq U(r_0)+\tfrac12 k_s(r-r_0)^2$; no usar para disociación.
+- Capacidad ideal de tampón (contribución del par): $\beta=C_T\ln(10)f(1-f)$.
+- Fracciones dipróticas: denominador $D=h^2+K_1h+K_1K_2$; numeradores respectivos de C⁺, Z, A⁻ son los tres términos.
+- Transitorio enzimático con S fija: $[ES](t)=[ES]_* (1-e^{-\lambda t})$ para complejo inicialmente cero; $\lambda=k_1 S+k_{-1}+k_{cat}$.
+- Equilibrio químico: $K=e^{-\Delta_rG^\circ/(RT)}$; no confundir Q con K.
+- Equilibrio de transporte para H⁺: $\Delta\psi=(RT\ln10/F)\Delta pH$ con destino menos origen.
+
 ## Recuperación sin apuntes
 Reconstruye de memoria las derivaciones de pH, cinética, energía y balance. Compara con las lecciones; justifica hipótesis y unidades. Dibuja estructura y función de cada biomolécula. Explica por qué un dato ómico aislado no prueba mecanismo ni diagnóstico.
 

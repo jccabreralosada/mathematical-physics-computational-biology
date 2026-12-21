@@ -2,14 +2,14 @@
 id: "M01.U01.L02"
 title: "Enlaces, geometría, polaridad y agua"
 curriculum_version: "3.1"
-content_version: "0.2.0"
+content_version: "0.3.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M01.U01.L01"]
 objectives: [{"id": "M01.U01.L02.O01", "level": "fundamental", "critical": true, "description": "Explicar Lewis, geometría y polaridad"}, {"id": "M01.U01.L02.O02", "level": "rigorous", "critical": false, "description": "Relacionar interacciones con agua y estructura"}, {"id": "M01.U01.L02.O03", "level": "advanced", "critical": false, "description": "Explicar límites del modelo de enlace"}]
 sources: ["chem2", "bio2"]
-assets: ["assets/m01/polarity.png"]
+assets: ["assets/m01/polarity.png", "assets/m01/energy_well.png"]
 labs: ["M01.LAB01"]
 disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
@@ -48,6 +48,25 @@ El efecto hidrofóbico no es un enlace químico individual. Al agrupar superfici
 
 **Procedimiento de Lewis.** Suma electrones de valencia de todos los átomos; para un anión agrega electrones según su carga y para un catión réstalos. Elige el esqueleto de conexiones (H es terminal), asigna un par por enlace simple y completa capas externas; coloca los electrones restantes en el centro. Si resulta necesario, convierte pares libres en enlaces múltiples y verifica el total. La carga formal se calcula como $CF=V-L-B/2$, con $V$ electrones de valencia del átomo aislado, $L$ electrones no enlazantes y $B$ electrones de enlace. Su suma debe igualar la carga total. Por ejemplo, en $NH_4^+$ el N tiene cuatro enlaces y cero pares libres: $CF_N=5-0-8/2=+1$; cada H tiene $1-0-2/2=0$. La resonancia representa varias distribuciones de electrones compatibles con la conectividad; no implica que la molécula viaje entre dibujos independientes.
 
+#### De la estabilidad energética al enlace
+
+Consideremos dos átomos neutros alejados. Acercarlos modifica las interacciones entre núcleos y electrones y entre electrones. La energía potencial molecular depende de la configuración electrónica y de la separación. Si existe un mínimo a distancia $r_0$, la configuración enlazada es localmente estable: cuando se desplazan ligeramente los átomos, aparece una fuerza restauradora. La atracción de Coulomb de dos cargas puntuales no tiene por sí sola mínimo a distancia positiva; por eso no es una teoría completa del enlace. Repulsión a distancia corta, exclusión cuántica y redistribución electrónica son esenciales. El modelo de Lewis registra pares y conectividad, mientras que el modelo de orbital molecular describe estados electrónicos extendidos; no son explicaciones idénticas.
+
+Un enlace covalente forma parte de la conectividad primaria; romperlo implica una transformación química. Las interacciones no covalentes organizan moléculas sin necesidad de alterar dicha conectividad: son reversibles y, en conjunto, pueden estabilizar estructuras. Un puente de hidrógeno tiene geometría preferente entre donante y aceptor, no es cualquier contacto H–O. Las fuerzas de dispersión existen incluso en moléculas sin carga neta ni dipolo permanente: la distribución electrónica fluctúa y las fluctuaciones pueden correlacionarse. Estas contribuciones no deben agregarse como energías universales, pues el disolvente y otros grupos modifican el balance.
+
+#### Construcción de tres estructuras y sus geometrías
+
+Para NH₃ contamos cinco electrones del N y tres de H, total ocho. Tres enlaces N–H consumen seis electrones; quedan dos como par libre del N. Cada H tiene dueto y N ocho electrones alrededor. La carga formal del N es $5-2-6/2=0$. Hay cuatro regiones de densidad, tres enlazantes: geometría molecular piramidal trigonal. Para CH₄ no hay pares libres en C: cuatro regiones y cuatro enlaces, geometría tetraédrica. Para CO₂ son dos regiones de enlace, aunque cada enlace sea doble; ambas quedan opuestas.
+
+| Molécula | Regiones alrededor del centro | Geometría molecular | Dipolo ideal |
+|---|---:|---|---|
+| CO₂ | 2 | Lineal | Nulo |
+| CH₄ | 4 | Tetraédrica | Nulo |
+| NH₃ | 4 | Piramidal trigonal | No nulo |
+| H₂O | 4 | Angular | No nulo |
+
+La simetría, no una simple comparación de electronegatividades, decide si los vectores se cancelan. La electronegatividad es una magnitud de escalas empíricas, dependiente del enlace y el entorno; no equivale a carga formal. En el nitrato $NO_3^-$, por ejemplo, una representación de Lewis con un doble enlace y dos sencillos da carga formal +1 al N y −1 a dos O. Tres estructuras equivalentes desplazan el doble enlace entre los tres O; experimentalmente los enlaces son equivalentes en el ion ideal. La resonancia no significa alternancia temporal entre tres moléculas [@chem2, §7.3].
+
 ## Nivel riguroso
 
 ### 3. Formulación física
@@ -65,13 +84,41 @@ Si $\theta=180^\circ$, el coseno es cero; si $\theta=104.5^\circ$, $p_{net}\appr
 
 ![Geometría molecular. Flechas doradas: dipolo neto del agua y contribuciones opuestas en CO₂, con la convención física de carga negativa a positiva.](../../../assets/m01/polarity.png){fig-alt="Agua angular: flecha dorada del dipolo neto hacia los hidrógenos; CO₂ lineal: flechas opuestas de los oxígenos hacia el carbono, con suma nula."}
 
+#### Trabajo, equilibrio y aproximación armónica
+
+La fuerza conservativa se relaciona con energía por $dU=-F_r dr$. Si fijamos $U(\infty)=0$ e integramos Coulomb, $U(r)=-\int_\infty^r F_r(s)\,ds$. Para $F_r=kq_1q_2/s^2$, la integral de $s^{-2}$ es $-1/s$; evaluando límites resulta $U(r)=kq_1q_2/r$. Esta deducción explica el signo del potencial de cargas opuestas y el punto de referencia. Un cambio de referencia sumaría una constante, sin modificar la fuerza.
+
+Para un modelo más realista de enlace pensemos en una energía suave $U(r)$ con mínimo estable en $r_0$. En el mínimo $U'(r_0)=0$ y $U''(r_0)=k_s>0$. La expansión local, omitiendo términos cúbicos y superiores, es
+
+$$U(r)\simeq U(r_0)+\tfrac12 k_s(r-r_0)^2.$$
+
+Derivar da $F_r\simeq-k_s(r-r_0)$. Si $r>r_0$, la fuerza es negativa, y si $r<r_0$ es positiva; ambas devuelven al equilibrio. Es la ley de Hooke como aproximación local, no como ley para romper enlaces. $k_s$ tiene unidad J/m² = N/m. La frecuencia de vibración de dos masas en este modelo depende de la masa reducida y de $k_s$; el estudio dinámico se profundizará en A07. Una energía parabólica no describe disociación a grandes distancias.
+
+#### Por qué la simetría tetraédrica cancela dipolos
+
+Tomemos cuatro direcciones proporcionales a $(1,1,1)$, $(1,-1,-1)$, $(-1,1,-1)$ y $(-1,-1,1)$. Cada vector tiene norma $\sqrt3$; dos cualesquiera tienen producto escalar −1, de modo que el coseno del ángulo es −1/3 (aproximadamente 109,47°). Al sumar componentes se obtienen cero en x, y y z. Si cada enlace tiene mismo módulo de dipolo $p$, multiplicar las direcciones por $p/\sqrt3$ conserva esa cancelación. Esta es una demostración geométrica en el modelo de enlaces equivalentes de CH₄. Sustituir uno de los átomos por otro generalmente rompe la igualdad de módulos y puede resultar un dipolo neto.
+
+![Potencial de enlace ilustrativo (modelo de Morse adimensional) y aproximación armónica local. Línea discontinua: aproximación; punto: mínimo estable. No son datos de una molécula particular.](../../../assets/m01/energy_well.png){fig-alt="Dos curvas coinciden cerca de r/r₀ igual a uno; la curva completa tiende a cero a distancias grandes, mientras la parábola sólo se dibuja cerca del mínimo."}
+
 ### 4. Interpretación física y biológica
 La molécula de agua tiene dos enlaces O–H y dos pares libres en O, con geometría angular y distribución polar. En CO2 los enlaces C=O son polares pero la molécula lineal simétrica tiene dipolo neto cero. Polaridad de enlace ≠ polaridad molecular. En el modelo de repulsión de pares electrónicos de valencia (VSEPR), las regiones de densidad se sitúan separadas; cuatro regiones producen geometría electrónica aproximadamente tetraédrica. En agua sólo dos son enlaces; la geometría molecular es angular. La red dinámica de puentes de hidrógeno favorece cohesión y alta capacidad calorífica; solutos cargados se hidratan. La estructura de un canal de membrana puede hacer favorable el paso de una especie concreta y desfavorable para otra.
+
+#### Agua como medio físico
+
+El agua solvata iones orientando localmente su dipolo: cerca de un catión es favorable orientar el extremo con densidad negativa hacia él. La hidratación implica muchas moléculas que intercambian posiciones; no es una cubierta rígida. La constante dieléctrica macroscópica describe la respuesta promedio de polarización de un medio. A escalas moleculares no tiene por qué ser uniforme. Una sal disuelta añade además apantallamiento por redistribución de iones, fenómeno distinto de la permitividad del disolvente. No cabe multiplicar sin más la interacción de un par de iones aislados por la constante dieléctrica de agua para calcular la energía de unión de proteínas.
+
+En agua líquida, las moléculas interactúan transitoriamente mediante una red de puentes de hidrógeno. Aumentar temperatura modifica distribución de configuraciones; parte de la energía aportada reorganiza interacciones, contribuyendo a su capacidad térmica. La interfaz agua-aire tiene un coste energético al crear nueva área (tensión superficial). En biología, interfaces de lípidos y proteínas también tienen costes relacionados con exposición e hidratación, pero no deben modelarse automáticamente con la misma constante de tensión superficial del agua. Un fenómeno hidrofóbico es consecuencia de la energía libre del conjunto y puede llevar a autoorganización (U02.L02).
+
+El agua es reactivo o producto en muchas reacciones de condensación e hidrólisis. También participa en equilibrio ácido-base. No es simplemente un medio inerte ni una colección de dipolos independientes.
 
 ### 5. Ejemplos y aproximaciones
 En agua, 2(1 electrón de H)+6 de O = 8 electrones de valencia. Dos enlaces consumen 4 electrones, restan 4 en dos pares libres de O. En CO2, $4+2(6)=16$ electrones de valencia: dos dobles enlaces usan 8 electrones y los 8 restantes ocupan dos pares libres en cada O. En CH4, cuatro enlaces simples alrededor de carbono usan los ocho electrones y la geometría tetraédrica cancela dipolos equivalentes.
 
 Para una atracción iónica ideal de energía $U=-K/r$ con $K>0$, al duplicar $r$ se obtiene $U(2r)=-K/(2r)=U(r)/2$; la magnitud de fuerza cae a un cuarto por depender de $r^{-2}$.
+
+**Cálculo dimensional de interacción.** Dos cargas $+e$ y $-e$ separadas por 0,50 nm en el vacío tienen, en el modelo clásico, $k\simeq8,99\times10^9$ N m²/C² y $e\simeq1,60\times10^{-19}$ C. Primero convertir $r=5,0\times10^{-10}$ m; luego $|U|=ke^2/r\simeq4,60\times10^{-19}$ J por par. El signo es negativo. Multiplicar por $N_A$ produce unos −277 kJ/mol de pares. Si se asumiera un continuo con permitividad relativa 80, se dividiría por 80: cerca de −3,46 kJ/mol. No usar esta cifra como energía de enlace real: a medio nanómetro las hipótesis de cargas puntuales y dieléctrico continuo son muy restrictivas. La comparación muestra cómo la polarización del medio puede cambiar una escala energética.
+
+**Contraejemplo de polaridad:** aunque el CO₂ tenga dipolo permanente cero en su geometría simétrica, sigue presentando polarizabilidad, interacciones de dispersión y modos vibracionales que modifican su distribución electrónica. No confundir ausencia de dipolo permanente con ausencia de interacciones.
 
 ### 6. Método numérico
 El modelo vectorial se puede comprobar con $\theta=0,90,180$ grados: $2p,\sqrt2p,0$. Los modelos reales de fuerza molecular requieren parámetros experimentales o cálculo cuántico; no se deducen únicamente de electronegatividades. No simular trayectorias en esta lección.
@@ -83,6 +130,12 @@ En un esquema de estructuras con nodos átomo y aristas enlace, la topología ay
 
 ### 8. Aplicación biomédica
 En proteínas normales, la distribución de cargas y grupos apolares contribuye a plegamiento y reconocimiento molecular. Un cambio de entorno salino o pH puede modificar interacciones. La afinidad de un anticuerpo por un antígeno depende de múltiples interacciones, desolvatación, geometría y entropía; no es correcto contar puentes de hidrógeno como si aportaran una energía fija y aditiva. No se infiere autoinmunidad sin fisiología e inmunología posteriores.
+
+#### De estructura a reconocimiento: un caso normal de selectividad
+
+Un ion Na⁺ y uno K⁺ tienen la misma carga pero tamaños e hidratación diferentes. Un sitio de canal puede compensar de forma distinta el coste de perder parte de la capa de hidratación. Una explicación de selectividad necesita considerar geometría de coordinación, interacción con átomos del canal y dinámica, no sólo signo de carga. Para investigar selectividad, se comparan corrientes o permeabilidades bajo condiciones controladas, idealmente variando concentraciones y voltajes. Una señal de ARN del gen del canal no revela por sí sola cuántos canales funcionales hay en membrana ni cuál es su conductancia. La relación electroquímica se retomará en M02 y B01.
+
+Para un anticuerpo normal y su antígeno, la forma del sitio de unión, las cargas locales, el desplazamiento de agua y la movilidad conformacional contribuyen a la energía libre de asociación. Un ensayo que detecta unión no necesariamente mide una constante de equilibrio: tiempos de incubación, superficies y multivalencia afectan la respuesta. M02 y B02 establecerán estructuras y contextos funcionales antes de discutir enfermedad. Los fundamentos de fuerzas son útiles para proponer hipótesis, no para sustituir esas mediciones.
 
 ### 9. Comparación interdisciplinaria
 En física, el modelo de cargas puntuales es el de Coulomb. Los análogos en redes sociales con una fuerza de atracción no son potenciales electrostáticos medidos y no deben interpretarse como tales.
@@ -106,6 +159,17 @@ Para $NH_3$: N tiene cinco electrones de valencia y tres H aportan tres. Se form
 1. Contar ocho electrones de valencia. Colocar O central y enlazar dos H con pares compartidos (4 e). Colocar los 4 e restantes como dos pares libres. Cuatro regiones, geometría electrónica tetraédrica; dos enlaces visibles, geometría molecular angular.
 2. $2\cos(60/2)=2\cos30=\sqrt3\approx1.732$; para 180°, $2\cos90=0$. Verificar simetría.
 3. Una superficie apolar carece de carga neta necesaria para esa supuesta repulsión. El efecto depende de las configuraciones del agua y soluto, la solvatación y el balance de energía libre. Puede coexistir con interacciones de dispersión.
+
+</details>
+
+#### Problema de integración y transferencia
+
+Construye Lewis de $NH_3$ y $NH_4^+$, calcula carga formal del N y explica geometría. Para un potencial armónico con $k_s=200$ N/m y desplazamiento +0,02 nm, calcula energía relativa y fuerza.
+
+<details>
+<summary>Solución razonada del problema de integración</summary>
+
+NH₃: 5+3=8 electrones; tres enlaces consumen seis, restan dos no enlazantes. $CF_N=5-2-6/2=0$; tres enlaces más un par libre dan forma piramidal. NH₄⁺: 5+4−1=8; cuatro enlaces consumen ocho, no hay par libre; $CF_N=5-0-8/2=+1$, forma tetraédrica. Desplazamiento $0,02$ nm=$2\times10^{-11}$ m; $\Delta U=\tfrac12(200)(2\times10^{-11})^2=4\times10^{-20}$ J. Fuerza $F=-200(2\times10^{-11})=-4\times10^{-9}$ N, restauradora. Comprobar que energía es no negativa y magnitud sólo vale en dominio local.
 
 </details>
 

@@ -71,3 +71,40 @@ def steady_state(inp,k):
     finite(inp,k)
     if inp<0 or k<=0: raise ValueError('invalid flow parameters')
     return inp/k,inp
+
+def buffer_capacity(total_molar, pH, pKa):
+    """Contribution of ideal monoprotic pair, mol/L per pH unit."""
+    finite(total_molar,pH,pKa)
+    if total_molar <= 0: raise ValueError('positive concentration required')
+    f=fraction(pH,pKa)
+    return total_molar*math.log(10)*f*(1-f)
+
+def amino_fractions(pH,pKa1,pKa2):
+    """Fractions C+, zwitterion, A-; log-weight scaling avoids overflow."""
+    finite(pH,pKa1,pKa2)
+    if pKa1>pKa2: raise ValueError('ordered dissociation constants required')
+    exponents=(0,pH-pKa1,2*pH-pKa1-pKa2)
+    finite(*exponents)
+    shift=max(exponents)
+    weights=[10**(a-shift) for a in exponents]
+    total=sum(weights)
+    return tuple(w/total for w in weights)
+
+def complex_fraction(t,k1,kback,kcat,s):
+    """Fraction ES/Etotal from zero ES with substrate fixed."""
+    finite(t,k1,kback,kcat,s)
+    if t<0 or k1<=0 or min(kback,kcat,s)<0 or kcat+kback<=0:
+        raise ValueError('invalid kinetics')
+    rate=k1*s+kback+kcat
+    return k1*s/rate*(-math.expm1(-rate*t))
+
+def gibbs_reaction(standard_kj,temp_k,quotient):
+    finite(standard_kj,temp_k,quotient)
+    if temp_k<=0 or quotient<=0: raise ValueError('positive T and Q required')
+    return standard_kj+8.314462618*temp_k*math.log(quotient)/1000
+
+def approach_steady_state(t,inp,k,x0):
+    finite(t,inp,k,x0)
+    if t<0 or inp<0 or k<=0 or x0<0: raise ValueError('invalid flow parameters')
+    x,_=steady_state(inp,k)
+    return x+(x0-x)*math.exp(-k*t)

@@ -38,3 +38,8 @@
 - Dos textos aportados cotejados por páginas; fuentes abiertas contrastadas y límites de consulta documentados.
 - Laboratorio guiado y notebook con resultados reproducibles, formulario y glosario ampliados; pruebas de dominio y casos límite.
 - Informe en docs/reviews/M01-academic-review.md. Se mantiene in_review y se conserva el currículo V3.1.
+
+## M01 v0.3.0 — profundización académica (2026-12-20)
+- Las ocho lecciones se amplían con fundamentos, mecanismos, derivaciones y problemas de transferencia con soluciones razonadas.
+- Cuatro figuras originales calculadas, ampliación del laboratorio y notebook ejecutado, formulario y casos límite.
+- Se incorpora el criterio de capítulo autocontenido en el estándar académico; no se cambia el currículo, estado in_review ni se inicia M02.

@@ -27,3 +27,19 @@ assets:
     lesson: M01.U04.L02
     source: original, generado mediante scripts/figures_m01.py
     license: pendiente de definición
+  - path: assets/m01/energy_well.png
+    lesson: M01.U01.L02
+    source: original, generado mediante scripts/figures_m01_depth.py
+    license: pendiente de definición
+  - path: assets/m01/amino_speciation.png
+    lesson: M01.U03.L01
+    source: original, generado mediante scripts/figures_m01_depth.py
+    license: pendiente de definición
+  - path: assets/m01/identifiability.png
+    lesson: M01.U03.L02
+    source: original, generado mediante scripts/figures_m01_depth.py
+    license: pendiente de definición
+  - path: assets/m01/proton_energy.png
+    lesson: M01.U04.L02
+    source: original, generado mediante scripts/figures_m01_depth.py
+    license: pendiente de definición

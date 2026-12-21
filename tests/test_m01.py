@@ -28,3 +28,16 @@ class M01Tests(unittest.TestCase):
         self.assertEqual(m.complement('agtcc'),'GGACT')
         for fn,args in [(m.moles,(1,0)),(m.dilution,(.1,.2,50)),(m.weak_acid,(0,.1)),(m.complement,('AN',)),(m.proton_energy,(0,.5,-.15)),(m.steady_state,(4,0)),(m.velocity,(float('nan'),2,12))]:
             with self.subTest(fn=fn.__name__), self.assertRaises(ValueError): fn(*args)
+    def test_depth_models(self):
+        self.assertAlmostEqual(m.buffer_capacity(.04,6,6),.04*math.log(10)/4)
+        self.assertGreater(m.buffer_capacity(.04,6,6),m.buffer_capacity(.04,7,6))
+        c,z,a=m.amino_fractions(6,2,10)
+        self.assertAlmostEqual(c,a);self.assertAlmostEqual(c+z+a,1)
+        self.assertEqual(m.amino_fractions(-1000,2,10),(1.,0.,0.))
+        self.assertEqual(m.amino_fractions(1000,2,10),(0.,0.,1.))
+        self.assertEqual(m.complex_fraction(0,2,1,3,3),0)
+        self.assertAlmostEqual(m.complex_fraction(.3,2,1,3,3),.6*(1-math.exp(-3)))
+        self.assertAlmostEqual(m.gibbs_reaction(5,298,1),5)
+        self.assertLess(m.gibbs_reaction(5,298,.01),0)
+        self.assertAlmostEqual(m.approach_steady_state(1,6,3,0),2*(1-math.exp(-3)))
+        self.assertAlmostEqual(m.approach_steady_state(0,6,3,1),1)

@@ -2,14 +2,14 @@
 id: "M01.U03.L02"
 title: "Enzimas: catálisis, cinética y regulación"
 curriculum_version: "3.1"
-content_version: "0.2.0"
+content_version: "0.3.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M01.U03.L01"]
 objectives: [{"id": "M01.U03.L02.O01", "level": "fundamental", "critical": true, "description": "Derivar Michaelis–Menten y verificar unidades"}, {"id": "M01.U03.L02.O02", "level": "rigorous", "critical": false, "description": "Distinguir catálisis, equilibrio y regulación"}, {"id": "M01.U03.L02.O03", "level": "advanced", "critical": false, "description": "Ajustar datos sintéticos e identificar límites"}]
 sources: ["bio2", "babrahamkinetics", "khanenz"]
-assets: ["assets/m01/kinetics.png"]
+assets: ["assets/m01/kinetics.png", "assets/m01/identifiability.png"]
 labs: ["M01.LAB01"]
 disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
@@ -38,6 +38,14 @@ La energía de activación o barrera cinética separa reactivo y estado de trans
 
 Una velocidad de reacción $v$ es cambio de concentración por tiempo (mol L⁻¹ s⁻¹). Una concentración no es una velocidad. Medir velocidad inicial requiere múltiples tiempos en intervalo aproximadamente lineal, sustrato casi constante y producto insignificante. La temperatura y pH alteran estados y velocidades; no se asume que una enzima conserve actividad a cualquier temperatura.
 
+#### Catálisis, barreras y especificidad
+
+Una reacción transforma reactivos en productos a través de configuraciones de mayor energía libre que actúan como barrera. Una molécula puede tener energía térmica suficiente para cruzar esa barrera, o alcanzar configuraciones favorables por fluctuación. La energía libre de activación $\Delta G^\ddagger$ describe una diferencia entre el estado reactivo y el estado de transición; no equivale a $\Delta_rG$, diferencia entre productos y reactivos. Con un modelo elemental de transición, una constante de velocidad tiene dependencia aproximada $k\propto\exp(-\Delta G^\ddagger/(RT))$. La proporcionalidad recoge factores y supuestos adicionales. Es un resultado de teoría cinética estadística, no una demostración a partir de la termodinámica de equilibrio. A temperatura fija, reducir la barrera en 5 kJ/mol a 298 K multiplicaría esta parte de la velocidad por $\exp(5000/(8,314\times298))\approx7,5$, si todo lo demás permanece constante.
+
+La enzima cataliza ofreciendo otra secuencia de estados y un entorno que estabiliza el estado de transición relativo al reactivo. Puede orientar sustratos, usar residuos como ácido/base, formar intermediario covalente temporal o coordinar un ion metálico. La enzima se regenera en el ciclo catalítico; no se consume netamente en una reacción ideal. Puede inactivarse, degradarse o sufrir modificaciones; la regeneración catalítica no significa estabilidad infinita. La especificidad depende de estados conformacionales y afinidad por intermedios/estado de transición. El modelo de llave y cerradura es una primera intuición; el ajuste inducido y la selección conformacional permiten describir cambios conformacionales durante reconocimiento.
+
+Un cofactor puede ser un ion metálico o una molécula orgánica; una coenzima puede transportar grupos químicos o electrones. NAD⁺ participa en reacciones redox; ATP puede actuar como cosustrato. Si una reacción depende de dos sustratos, fijar uno en exceso permite a veces una cinética aparente de un sustrato, pero los parámetros se vuelven condicionales. No todas las enzimas siguen una hipérbola; diversas enzimas oligoméricas exhiben regulación cooperativa y respuesta sigmoidal. [@bio2, §6.5].
+
 ## Nivel riguroso
 
 ### 3. Derivación completa del modelo elemental
@@ -62,6 +70,24 @@ $$v=\frac{V_{max}[S]}{K_M+[S]}.$$
 
 Hipótesis: enzima total conservada, concentración de sustrato libre aproximadamente constante durante medición inicial, producto no impulsa reacción inversa relevante, estado cuasiestacionario de complejo, mezcla homogénea sin transporte limitante. $K_M$ no es en general constante de disociación $K_D=k_{-1}/k_1$; sólo se aproxima si $k_{cat}\ll k_{-1}$ bajo este esquema.
 
+#### Justificación cinética del régimen cuasiestacionario
+
+Para $E+S\rightleftharpoons ES\to E+P$, la ley de acción de masas elemental relaciona velocidad de cada evento con concentraciones de las especies que participan. Las ecuaciones completas son
+
+$$\frac{d[E]}{dt}=-k_1[E][S]+(k_{-1}+k_{cat})[ES],$$
+$$\frac{d[S]}{dt}=-k_1[E][S]+k_{-1}[ES],$$
+$$\frac{d[ES]}{dt}=k_1[E][S]-(k_{-1}+k_{cat})[ES],$$
+$$\frac{d[P]}{dt}=k_{cat}[ES].$$
+
+Sumar la primera con la tercera da cero: se conserva $[E]+[ES]$. Sumar la segunda, tercera y cuarta da cero: se conserva $[S]+[ES]+[P]$ en el volumen fijo. Esto verifica consistencia del modelo. Si iniciamos con $[ES]=0$, la derivada inicial del complejo es positiva cuando hay enzima y sustrato; no puede ser cuasiestacionario desde t=0 exactamente.
+
+Durante un corto intervalo posterior, si la concentración libre de sustrato puede aproximarse constante $S_0$, sustituir $[E]=E_T-[ES]$ da una ecuación lineal:
+
+$$\dot x=k_1E_T S_0-\lambda x,$$
+$$\lambda=k_1 S_0+k_{-1}+k_{cat},\quad x=[ES].$$
+
+Con $x_*=k_1E_TS_0/\lambda$, definir $y=x-x_*$ lleva a $dy/dt=-\lambda y$. Separar variables e integrar $dy/y=-\lambda dt$ da $y(t)=y(0)e^{-\lambda t}$ (la solución constante cero se verifica aparte). Para $x(0)=0$, $x(t)=x_*(1-e^{-\lambda t})$. El tiempo característico $\tau=1/\lambda$ cuantifica cuánto tarda el complejo en aproximarse al valor cuasiestacionario. Pasados $3\tau$, alcanza $1-e^{-3}\simeq95\%$ de $x_*$. Esta deducción es completa dentro de la hipótesis S fija; en el sistema real S decrece y debe cumplirse separación de escalas: complejo se ajusta antes de un cambio apreciable de sustrato. Para medir velocidad inicial se escoge una ventana posterior al transitorio pero anterior al agotamiento de S o acumulación significativa de P. $k_{cat}$ y $k_{-1}$ tienen unidades de tiempo inverso, $k_1$ de concentración inversa por tiempo; así $\lambda$ tiene unidades de tiempo inverso.
+
 ### 4. Interpretación física/biológica
 Si $[S]=K_M$, $v=V_{max}/2$. Para $[S]\ll K_M$, reemplazar denominador por $K_M$ da $v\approx(V_{max}/K_M)[S]$; si $[S]\gg K_M$, dividir numerador/denominador por $[S]$ da $V_{max}/(1+K_M/[S])\to V_{max}$. La tasa se satura porque hay un número finito de sitios activos. El cociente $k_{cat}/K_M$ caracteriza eficiencia en régimen diluido. Una enzima alostérica puede comportarse cooperativamente y requerir otro modelo.
 
@@ -72,8 +98,33 @@ En inhibición competitiva reversible ideal, inhibidor y sustrato compiten por e
 
 Ejemplo: $K_M=2$ mM, $V_{max}=12$ μM/min. A 0,5 mM, $v=12(0.5)/2.5=2.4$ μM/min; a 2, 6; a 10, 10. Si el inhibidor competitivo eleva $K_M$ a 4, a 2 mM la tasa cae a $12(2)/(4+2)=4$. A sustrato muy alto, ambas curvas tienden al mismo máximo ideal.
 
+#### Diferenciar mecanismos de inhibición
+
+La inhibición competitiva reversible ideal supone que sustrato e inhibidor se excluyen mutuamente del sitio de unión en el modelo. Para inhibición acompetitiva ideal, el inhibidor se une sólo a ES; si a equilibrio rápido $[ESI]=[ES][I]/K_I'$, la conservación de enzima pasa a $E_T=[E]+(1+[I]/K_I')[ES]$. Combinando con $[ES]=[E]S/K_M$ (régimen cuasiestacionario y supuestos de inhibidor), despejamos
+
+$$v=\frac{V_{max}S}{K_M+\alpha' S},\quad \alpha'=1+[I]/K_I'.$$
+
+Dividir por $\alpha'$ muestra $V_{max,app}=V_{max}/\alpha'$ y $K_{M,app}=K_M/\alpha'$. Para inhibición mixta, con unión a E y ES, la expresión ideal es $v=V_{max}S/(\alpha K_M+\alpha'S)$. No competitiva pura es el caso especial $\alpha=\alpha'$: $K_M$ no varía y $V_{max}$ disminuye. Estos resultados son modelos de régimen particular, no criterios infalibles para identificar mecanismos sólo con una curva.
+
+| Caso ideal | Vmáx aparente | Km aparente |
+|---|---|---|
+| Competitiva | Igual | Aumenta |
+| Acompetitiva | Disminuye | Disminuye |
+| No competitiva pura | Disminuye | Igual |
+| Mixta | Disminuye | Puede aumentar o disminuir |
+
+Ejemplo: $V_{max}=12$, $K_M=2$, $\alpha'=2$, $\alpha=1$ (acompetitiva): a S=2, $v=24/(2+4)=4$; a S muy grande la velocidad se aproxima a 6. En competitiva con $\alpha=2$, $\alpha'=1$, a S=2 también resulta 4, pero a S grande recupera 12. Un solo punto no discrimina los dos mecanismos. Diseñar un ensayo requiere cubrir saturación, usar controles y considerar inhibición irreversible, producto o cooperatividad como hipótesis alternativas.
+
 ### 6. Ajuste e incertidumbre
 Medir v en varias concentraciones incluyendo bajo, medio y alto sustrato. Con datos idealizados, una cuadrícula de $(V_{max},K_M)$ puede minimizar suma de residuos al cuadrado. La suma $\sum_i (v_i-v(S_i))^2$ depende de unidades; el mejor ajuste no garantiza mecanismo. Datos que no alcanzan saturación producen parámetros correlacionados y poco identificables. Una transformación recíproca amplifica ruido cerca de cero; preferir ajuste no lineal cuando se estudie inferencia. La figura de esta lección fue calculada, no ajustada a datos reales.
+
+#### Identificabilidad y elección de un experimento
+
+Para $S\ll K_M$, dividir denominador por $K_M$ da $v=(V_{max}/K_M)S/(1+S/K_M)\approx(V_{max}/K_M)S$. En ese rango se aprende sobre todo la razón, no cada parámetro. Dos curvas hipotéticas (V=10, Km=2) y (V=20, Km=4) tienen la misma pendiente inicial 5, aunque saturan a 10 y 20. A S=0,01 predicen aproximadamente 0,04975 y 0,04988; diferencia difícil de medir. A S=10 predicen 8,33 y 14,29. Por eso la selección de concentraciones importa tanto como el optimizador. Una malla discreta puede aproximar el mínimo si incluye la región relevante; no es un intervalo de confianza. Si el mínimo aparece en su frontera, amplía el rango, comprueba unidades y observa si valle de soluciones continúa más allá.
+
+En datos reales pueden variar precisión de medición y replicación por concentración. Graficar residuos frente a S permite detectar patrón sistemático, pero no identificar por sí solo la causa. M05 y A11 desarrollarán estimadores, verosimilitud, incertidumbre y diagnóstico. Aquí se diferencia una predicción de velocidad de un estimando de concentración de enzima.
+
+![Curvas sintéticas de igual pendiente inicial y distinta saturación. Verde continua: V=10 μM/min, Km=2 mM; roja discontinua: V=20 μM/min, Km=4 mM. Franja: intervalo de sustrato bajo.](../../../assets/m01/identifiability.png){fig-alt="Las dos curvas se aproximan en sustrato muy bajo y se separan a concentraciones mayores."}
 
 ## Nivel avanzado
 
@@ -82,6 +133,12 @@ El [notebook](../lab.qmd) evalúa la función, comprueba límites y realiza bús
 
 ### 8. Aplicación biomédica
 En el estado normal, las enzimas responden a concentraciones, cofactores, pH, modificaciones y compartimentos. Una diferencia de ARN de un gen en un experimento omics no determina directamente la cantidad de enzima activa ni $V_{max}$; abundancia proteica tampoco determina sola actividad. Se requiere medición funcional y controles de muestra y tiempo. En investigación de enfermedad, comparar contra normalidad y mecanismos, sin emitir recomendaciones terapéuticas.
+
+#### Ensayo funcional y datos moleculares
+
+En un experimento normal, la enzima puede medirse por velocidad de aparición de producto con absorbancia, fluorescencia o identificación química. Si absorbancia es proporcional a concentración sólo dentro de cierto rango de calibración, transformar pendiente a velocidad requiere usar dicha calibración, volumen y unidades. Un blanco sin enzima permite detectar reacción espontánea o deriva; un control de sustrato y enzima activos comprueba que el sistema funciona. Una diferencia en señal bruta entre muestras también puede deberse a interferencia óptica, cantidad de células o preparación.
+
+Si proteínas totales difieren, normalizar por masa total genera actividad específica de mezcla, no necesariamente actividad por mol de enzima purificada. Para comparar muestras inmunes se necesita conocer composición de poblaciones y estado de activación normal. El modelo elemental permite plantear qué mediciones distinguirían una reducción en enzima disponible de un cambio en afinidad aparente o en sustrato. No establece el diagnóstico de una enfermedad ni sustituye estudios bioquímicos controlados.
 
 ### 9. Aplicación interdisciplinaria
 Saturaciones se observan en modelos de tráfico, economía y transporte; una función hiperbólica similar no significa que exista un complejo enzima-sustrato. Contrastar unidades, conservación y mecanismos.
@@ -107,6 +164,17 @@ Si $[E]_T=0.1$ μM y $k_{cat}=20$ s⁻¹, $V_{max}=2$ μM/s. Con $K_M=1$ mM y $[
 2. $V_{max}=k_{cat}[E]_T$ pasa a la mitad. $K_M$ depende de constantes del mecanismo, no directamente de concentración enzimática.
 3. $K_M=(2+8)/5=2$ mM; $K_D=2/5=0,4$ mM. No son iguales porque la conversión a producto no es despreciable.
 4. Cambia trayectorias y barreras, no energías libres de estados inicial y final en las mismas condiciones. Acelera las reacciones en ambas direcciones compatibles con equilibrio; no cambia $K$.
+
+</details>
+
+#### Problema de integración y transferencia
+
+Con $k_1=2$ mM⁻¹s⁻¹, $k_{-1}=1$ s⁻¹, $k_{cat}=3$ s⁻¹ y S fija de 3 mM, calcula Km, tiempo característico y fracción de complejo al tiempo 0,3 s (parte del valor estacionario).
+
+<details>
+<summary>Solución razonada del problema de integración</summary>
+
+$K_M=(1+3)/2=2$ mM. $\lambda=k_1S+k_{-1}+k_{cat}=2(3)+1+3=10$ s⁻¹. $\tau=1/10=0,1$ s. Con complejo inicial cero, en 0,3 s (3τ) la fracción del valor estacionario es $1-e^{-10(0,3)}=1-e^{-3}=0,9502$. Respecto a enzima total, el valor estacionario es $3/(2+3)=0,6$ y el instantáneo $0,6(0,9502)\approx0,570$. No confundir 95% del estacionario con 95% de enzima total.
 
 </details>
 

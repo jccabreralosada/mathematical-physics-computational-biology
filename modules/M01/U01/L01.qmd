@@ -2,7 +2,7 @@
 id: "M01.U01.L01"
 title: "Átomos, elementos, iones y medida química"
 curriculum_version: "3.1"
-content_version: "0.2.0"
+content_version: "0.3.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -50,6 +50,29 @@ El número másico $A=Z+N$ cuenta protones y neutrones. No es la masa isotópica
 
 Una molécula tiene átomos unidos químicamente, p. ej. agua $H_2O$; un compuesto puede tener una red iónica sin moléculas discretas, p. ej. sal cristalina. Los subíndices cuentan átomos dentro de una fórmula. No confundir $2H_2O$ (dos entidades agua) con $H_2O_2$ (peróxido de hidrógeno).
 
+#### De la escala macroscópica al átomo
+
+Una sustancia pura tiene composición química definida; una mezcla contiene varias sustancias cuya proporción puede variar. Una solución es una mezcla homogénea a la escala de observación: el disolvente constituye el medio y el soluto se dispersa en él. Una muestra de plasma, a diferencia de agua pura, es una mezcla compleja de agua, iones, proteínas y otras moléculas. Una suspensión de células no es una solución molecular homogénea aunque un instrumento pueda reportar una señal promedio. El concepto de fase y de escala evita confundir una descripción química con una descripción celular.
+
+El átomo tiene un tamaño característico del orden de $10^{-10}$ m, mientras que el núcleo es del orden de $10^{-15}$ m. La diferencia de escalas no significa que exista una corteza sólida: la densidad electrónica disminuye de modo continuo. En el modelo cuántico un orbital es un estado de un electrón descrito por una función de onda; el cuadrado de su módulo proporciona densidad de probabilidad cuando el estado está normalizado. Una órbita clásica, por el contrario, es una trayectoria definida. No necesitamos resolver el átomo cuántico para hacer balances, pero sí distinguir modelo y realidad.
+
+Los electrones se organizan en estados energéticos. En la notación $1s^2 2s^2 2p^2$ del carbono, el número indica nivel principal, la letra el tipo de subnivel y el superíndice el número de electrones. Cada orbital admite hasta dos electrones con espines opuestos (principio de exclusión); el subnivel p contiene tres orbitales y admite seis electrones. Los electrones externos (cuatro para el C en este modelo) participan habitualmente en enlaces. El oxígeno tiene configuración $1s^2 2s^2 2p^4$ y seis electrones de valencia; el hidrógeno $1s^1$. Los números 4, 6 y 1 no son cargas iónicas ni indican que esos electrones sean arrancados durante cada reacción. El orden de llenado y las excepciones para átomos más complejos se consultan en [@chem2, §6.4].
+
+| Especie | Qué permanece | Qué cambia |
+|---|---|---|
+| $^{12}C$ y $^{13}C$ | 6 protones | 6 frente a 7 neutrones |
+| Na y Na⁺ | 11 protones | 11 frente a 10 electrones |
+| Na⁺ y K⁺ | Carga +1 | Elemento, tamaño y configuración |
+| Agua y peróxido | Elementos H y O | Composición, conectividad y propiedades |
+
+**Lectura de notación.** En $^{A}_{Z}X^{z}$, $X$ identifica elemento, $z$ es la carga en unidades elementales, y $A$ un entero. Para $^{40}_{20}Ca^{2+}$: núcleo con 20 protones y 20 neutrones, 18 electrones. Una molécula neutra puede contener enlaces polares y zonas de distinta densidad de carga: neutralidad global no exige uniformidad local.
+
+#### De entidades individuales a cantidades que se pueden medir
+
+Un mol es una unidad de cantidad de sustancia, como una docena es una cantidad discreta, pero su escala está fijada por la constante de Avogadro. Si una molécula pesa aproximadamente 180 u, no se han pesado 180 g en un único evento. El factor $N_A$ conecta masa microscópica y masa macroscópica. Especificar **qué entidad** se cuenta importa: un mol de O₂ contiene dos moles de átomos de oxígeno. Un mol de NaCl disuelto idealmente produce un mol de Na⁺ y uno de Cl⁻; el mol de unidades fórmula no es dos moles del compuesto.
+
+La concentración molar se expresa respecto del volumen final; la concentración másica es masa de soluto por volumen de solución y la fracción másica es masa de soluto dividida por masa total. Si $c$ está en mol/L, $M$ en g/mol, entonces $cM$ está en g/L. La molalidad usa kg de disolvente en el denominador, no litros de solución; tiene ventajas cuando cambia la temperatura. No intercambiar mmol/L con mg/dL sin conocer la entidad y su masa molar.
+
 ## Nivel riguroso
 
 ### 3. Formulación y demostraciones
@@ -72,6 +95,18 @@ La reacción $CH_4+2O_2\rightarrow CO_2+2H_2O$ conserva C, H y O porque los vect
 
 **Cómo balancear una reacción desde cero.** Para $aCH_4+bO_2\rightarrow cCO_2+dH_2O$, igualamos por separado cada elemento: C exige $a=c$; H exige $4a=2d$; O exige $2b=2c+d$. Elegimos $a=1$ (escala arbitraria), entonces $c=1$, $d=2$ y $2b=4$, es decir $b=2$. Sustituimos para comprobar los recuentos. Se aplica igual a ecuaciones iónicas, pero se exige también conservar la carga: $H^++OH^-\rightarrow H_2O$ tiene carga total cero y conserva H y O. Las cantidades molares siguen las mismas proporciones. Si un mol de metano reacciona con sólo un mol de oxígeno, este último es el reactivo limitante: la extensión máxima de reacción es $1/2$ mol, se forman 0,5 mol de CO₂ y sobra 0,5 mol de metano en el modelo de conversión completa, sin reacciones paralelas.
 
+#### Fundamento general de la conservación y la extensión de reacción
+
+Sean $n_i$ los moles de cada especie $i$ y $\nu_i$ sus coeficientes estequiométricos con signo (negativo para reactivos). Definimos una variable de avance $\xi$ (mol de reacción según la ecuación elegida). A cada incremento corresponde $dn_i=\nu_i d\xi$; al integrar con coeficientes constantes, $n_i=n_{i,0}+\nu_i\xi$. Si una especie se consume, la exigencia $n_i\geq0$ impone $\xi\leq n_{i,0}/(-\nu_i)$. Por tanto, para reacción en sentido directo sin aportes externos, el avance máximo estequiométrico es el mínimo de esas razones. Es un límite de disponibilidad, no una predicción de equilibrio ni de velocidad.
+
+Para un elemento $k$, sea $a_{ki}$ el número de sus átomos por entidad $i$. Los moles de átomos de ese elemento son $b_k=\sum_i a_{ki}n_i$. Sustituyendo:
+
+$$b_k-b_{k,0}=\xi\sum_i a_{ki}\nu_i.$$
+
+Si se conserva ese elemento para cualquier avance, la suma debe ser cero. Este es el razonamiento de balance que luego se escribirá como $A\boldsymbol\nu=0$ (una ecuación por elemento y, si hay iones, una para carga). El balance no impone qué intermediarios existen: dos rutas diferentes pueden tener la misma ecuación global.
+
+Ejemplo: $2H_2+O_2\to 2H_2O$, con 3 mol H₂ y 1 mol O₂. Para H₂ el límite es $3/2=1,5$ mol de avance; para O₂, $1/1=1$. El menor es 1 mol, luego quedan $3-2(1)=1$ mol H₂ y $1-1=0$ mol O₂, y aparecen $2(1)=2$ mol H₂O. Antes y después hay 6 mol de átomos H y 2 de O. Las masas de la química ordinaria se conservan con excelente aproximación; el cambio relativista asociado a energía química es despreciable a esta escala.
+
 ### 4. Interpretación física
 
 Los electrones no orbitan como planetas; la mecánica cuántica describe estados mediante distribuciones. Las energías de los estados, la interacción electromagnética y la estructura de valencia explican tendencias químicas. No derivaremos aquí la ecuación de Schrödinger: la aproximación de capas y electrones de valencia sirve para interpretar enlaces, no para predecir espectros con precisión.
@@ -79,6 +114,12 @@ Los electrones no orbitan como planetas; la mecánica cuántica describe estados
 ### 5. Ejemplo analítico
 
 Preparar 100 mL de una solución ideal de glucosa 10 mmol/L requiere $n=0.010\,mol/L\times0.100\,L=0.0010\,mol$. PubChem CID 5793 da $M\approx180.16$ g/mol; $m=nM=0.18016$ g. El volumen es el volumen final, no necesariamente el volumen de disolvente agregado. Si pesamos 0,18 g con precisión de 0,01 g, reportar seis cifras sería falso.
+
+#### Ejemplo de unidades y propagación de una desviación
+
+Disponemos de 0,9008 g de glucosa en volumen final 50,0 mL. Primero $50,0$ mL son $0,0500$ L; luego $n=0,9008/180,16=0,005000$ mol. Dividir por el volumen da $c=0,1000$ M, es decir 100 mmol/L. La concentración másica es 18,016 g/L. Dividir por 50 mL sin convertir produciría un número mil veces menor expresado erróneamente en mol/L.
+
+Si se conserva masa pero el volumen real es 51,0 mL, $c=0,005/0,051=0,09804$ M. Comparando con el nominal, la diferencia relativa es $(0,09804-0,100)/0,100=-0,0196$, cerca del −2%. Esto ilustra sensibilidad, no constituye una incertidumbre estadística. Para errores pequeños, tomando logaritmos de $c=m/(MV)$ y diferenciando a $M$ fija, obtenemos $dc/c=dm/m-dV/V$. El signo indica cómo se propaga una desviación sistemática; cuando los errores son aleatorios habrá que estudiar sus varianzas y covarianzas en M05.
 
 ### 6. Método numérico y controles
 
@@ -94,6 +135,12 @@ En el [laboratorio integrador](../lab.qmd) se incluyen cálculos reproducibles. 
 
 En espectrometría de masas se mide la relación masa/carga de iones, $m/z$, no directamente la masa de un metabolito neutro. Protonación, pérdida de protones, aductos e isótopos cambian los picos observados. La intensidad puede depender de ionización y matriz; no es automáticamente concentración. Dos picos separados aproximadamente 1 unidad de m/z pueden corresponder a isótopos de un ion con carga unitaria; con carga doble, una diferencia de masa de 1 u produce una separación de aproximadamente 0,5 unidades de m/z. Se necesitan otros datos para identificar un compuesto o una enfermedad. El metabolismo normal se estudia antes de interpretar muestras de pacientes.
 
+#### Cómo se construye una inferencia de metabolómica
+
+Imagine una muestra en la que el compuesto neutro tiene masa exacta monoisotópica aproximada 180,0634 u. En ionización positiva puede detectarse el ion protonado: el valor esperado es cercano a 181,0707 para carga +1 porque se añade la masa del protón, no la de un átomo neutro de H. Para un ion de carga doble, dos protones agregados aportarían aproximadamente 2,0146 u al numerador y luego se divide por 2 (ejemplo aritmético, no afirmación de que la glucosa forme habitualmente ese ion). Las masas exactas de iones, las pérdidas neutras y las diferencias de aductos requieren identificar la especie, no redondear la masa molar de la tabla periódica.
+
+Un espectro contiene señales en m/z e intensidad. En cromatografía acoplada también se incorpora tiempo de retención. Para cuantificar, se necesita relacionar respuesta con cantidad mediante estándares: un modelo sencillo es $I=a c+b$. Aquí $a$ tiene unidades de intensidad por concentración y $b$ intensidad residual del blanco. Si $a=200$ unidades/mM, $b=10$ y la señal es 410, se estima $(410-10)/200=2$ mM **sólo** en el rango de calibración, con matriz y condiciones adecuadas. Si cambia la eficiencia de ionización, dos cantidades iguales pueden dar señales distintas. Blanco, estándar interno, réplicas y verificación de linealidad preceden a comparaciones. M13 desarrollará identificación y cuantificación con incertidumbre; M01 establece la diferencia entre cantidad de sustancia, observable y estimando [@vega2020, pp. 83–85].
+
 ### 9. Aplicación interdisciplinaria
 
 Un balance de masa es análogo a un balance de inventario (entradas − salidas = cambio de cantidad). En economía se conservan unidades contables definidas, no átomos; el mecanismo físico es distinto.
@@ -108,6 +155,8 @@ Un balance de masa es análogo a un balance de inventario (entradas − salidas 
 ### 11. Práctica guiada
 Un átomo $^{31}_{15}P$ tiene 15 protones y $31-15=16$ neutrones. Como átomo neutro tiene 15 electrones. Un ion formal $P^{3-}$ tendría 18 electrones. Esto es conteo de carga, no una afirmación acerca de la forma del fósforo libre en agua.
 
+**Problema integrado.** Se preparan 200 mL de NaCl 0,050 M (masa molar 58,44 g/mol). Paso 1: convertir volumen a 0,200 L. Paso 2: calcular moles, $0,050(0,200)=0,0100$ mol. Paso 3: multiplicar por masa molar, $0,0100(58,44)=0,5844$ g. Paso 4: para ideal disociación completa, hay 0,0100 mol Na⁺ y 0,0100 mol Cl⁻, con cargas totales iguales y opuestas. Paso 5: si se toma una alícuota de 20 mL, sólo contiene $0,050(0,020)=0,0010$ mol, no todos los moles preparados. Las cantidades dependen del volumen seleccionado; la concentración permanece igual en mezcla homogénea.
+
 ### 12. Práctica independiente
 1. Calcula protones, neutrones y electrones de $^{24}_{12}Mg^{2+}$.
 2. De una solución 0,2 M, calcula el volumen para preparar 50 mL a 0,025 M.
@@ -119,6 +168,17 @@ Un átomo $^{31}_{15}P$ tiene 15 protones y $31-15=16$ neutrones. Como átomo ne
 1. $Z=12$, $N=A-Z=24-12=12$; carga +2 implica dos electrones menos que protones, $n_e=12-2=10$.
 2. $c_iV_i=c_fV_f$; $V_i=(0.025\times50)/0.2=6.25$ mL. Medir 6,25 mL de stock y completar hasta volumen final 50 mL. Revisión: dilución por factor 8.
 3. Convertir porcentajes a 0,8 y 0,2. $\bar m=0.8(10)+0.2(11)=8+2.2=10.2$ u. Está dentro del intervalo y cerca del isótopo más abundante.
+
+</details>
+
+#### Problema de integración y transferencia
+
+Se dispone de 0,30 mol de H₂ y 0,20 mol O₂ para formar agua. Determina reactivo limitante, avance y moles finales. Una alícuota de glucosa de 5 mL a 12 mmol/L se diluye a 30 mL: calcula concentración y cantidad.
+
+<details>
+<summary>Solución razonada del problema de integración</summary>
+
+Para $2H_2+O_2\to2H_2O$, los límites son $0,30/2=0,15$ y $0,20/1=0,20$ mol. Limita H₂. Con $\xi=0,15$ quedan cero H₂, $0,20-0,15=0,05$ mol O₂ y aparecen $2(0,15)=0,30$ mol agua. Los átomos H son 0,60 mol y O son 0,40 mol antes y después. Para la dilución, $n=0,012(0,005)=0,000060$ mol=0,060 mmol. Dividir por 0,030 L da 0,002 M = 2 mmol/L. El volumen aumentó seis veces y cantidad sigue 0,060 mmol.
 
 </details>
 
