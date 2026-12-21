@@ -19,3 +19,8 @@
 - Corrección de encabezado de material de estudio y ubicación explícita de bibliografía.
 - Ajustes de ancho para fórmulas, tablas, código e imágenes; ecuaciones extensas divididas sin cambiar términos.
 - Principio pedagógico de apoyo gráfico y protocolo de validación móvil incorporados; M01 sigue en revisión.
+
+## Pulido visual — 2026-12-20
+- Conexiones de aminoácido, nucleótido y polaridad hasta el borde de nodos; enlaces dobles de CO₂ explícitos.
+- Se evita superponer flechas en la cadena respiratoria y se mantiene visible el interior de la bicapa; revisión de las siete figuras, con código reproducible.
+- Se elimina la ubicación automática redundante de Quarto, conservando ruta corta y controles de menú/búsqueda; legibilidad móvil y pruebas ampliadas.

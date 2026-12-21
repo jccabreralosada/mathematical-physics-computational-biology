@@ -91,7 +91,7 @@ website:
       - text: "Plantilla académica"
         href: template-preview.qmd
   # study-sidebar:end
-  bread-crumbs: true
+  bread-crumbs: false
   page-navigation: false
   search: true
   page-footer:

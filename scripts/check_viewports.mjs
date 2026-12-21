@@ -24,15 +24,15 @@ try{
  await cdp('Page.enable');
  for(const width of [360,390,768,1280]){
   await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<768});
-  for(const path of ['modules/M01/index.html','modules/M01/U04/L01.html']){
+  for(const path of ['modules/M01/index.html','modules/M01/U01/L02.html','modules/M01/U03/L01.html','modules/M01/U04/L01.html']){
    const url='http://127.0.0.1:8765/'+path;
    await cdp('Page.navigate',{url});
    for(let n=0;n<80;n++){await delay(200);if(await ev(`location.href===${JSON.stringify(url)} && document.readyState==='complete'`))break;if(n===79)throw Error('Page load timeout '+path);}
-   const math=path.endsWith('L01.html');
+   const math=!path.endsWith('index.html');
    if(math){for(let n=0;n<100;n++){if(await ev("!!document.querySelector('mjx-container, .MathJax, .MathJax_Display')"))break;await delay(200);if(n===99)throw Error('MathJax not rendered '+path);}}
-   const result=await ev(`(() => {const root=document.documentElement, main=document.querySelector('main'), nav=document.querySelector('.study-navigation'); return {viewport:root.clientWidth,document:root.scrollWidth,main:main?.getBoundingClientRect().width,nav:!!nav,sidebar:!!document.querySelector('#quarto-sidebar'),math:document.querySelectorAll('mjx-container, .MathJax').length,refs:document.querySelectorAll('#refs').length};})()`);
+   const result=await ev(`(() => {const root=document.documentElement, main=document.querySelector('main'), nav=document.querySelector('.study-navigation'), toolbar=document.querySelector('.quarto-secondary-nav'), menu=toolbar?.querySelector('.quarto-btn-toggle'), search=toolbar?.querySelector('#quarto-search, .aa-DetachedSearchButton, #quarto-search-button'), shown=e=>!!e && e.getBoundingClientRect().width>0 && e.getBoundingClientRect().height>0 && getComputedStyle(e).visibility!=='hidden'; return {viewport:root.clientWidth,document:root.scrollWidth,main:main?.getBoundingClientRect().width,nav:!!nav,sidebar:!!document.querySelector('#quarto-sidebar'),math:document.querySelectorAll('mjx-container, .MathJax').length,refs:document.querySelectorAll('#refs').length,location:!!document.querySelector('.study-location'),crumbs:[...document.querySelectorAll('.quarto-page-breadcrumbs')].filter(shown).length,menu:shown(menu),search:shown(search),font:parseFloat(getComputedStyle(main).fontSize),images:[...main.querySelectorAll('img')].map(i=>i.naturalWidth)};})()`);
    console.log(width,path,JSON.stringify(result));
-   if(result.viewport>width+2||result.document>result.viewport+3||!result.nav||!result.sidebar||math&&(!result.math||result.refs!==1))throw Error('Viewport/navigation regression '+JSON.stringify(result));
+   if(result.viewport>width+2||result.document>result.viewport+3||!result.nav||!result.sidebar||!result.location||result.crumbs>0||width<500&&(!result.menu||!result.search||result.font<16||result.main<width-90)||result.images.some(w=>w===0)||math&&(!result.math||result.refs!==1))throw Error('Viewport/navigation regression '+JSON.stringify(result));
   }
  }
 }finally{ws?.close();server.kill();proc.kill();await delay(250);rmSync(profile,{recursive:true,force:true});}

@@ -82,3 +82,43 @@ main .table-responsive { max-width: 100%; overflow-x: auto; }
     vertical-align: middle; padding-block: .1rem;
   }
 }
+
+/* Compact native mobile toolbar. Keep Quarto's actual toggle/search, not a duplicate menu. */
+.quarto-secondary-nav {
+  background: #12313e !important;
+  color: #f4faf9 !important;
+}
+.quarto-secondary-nav .quarto-page-breadcrumbs,
+#quarto-document-content > #title-block-header .quarto-page-breadcrumbs {
+  display: none !important;
+}
+.quarto-secondary-nav .container-fluid {
+  min-height: 48px;
+  justify-content: space-between;
+  align-items: center;
+}
+.quarto-secondary-nav a, .quarto-secondary-nav button,
+.quarto-secondary-nav .quarto-btn-toggle, .quarto-secondary-nav .aa-DetachedSearchButton {
+  color: #f4faf9 !important;
+}
+.quarto-secondary-nav .quarto-btn-toggle {
+  min-width: 44px; min-height: 44px;
+  display: inline-grid; place-items: center;
+}
+.quarto-secondary-nav .quarto-btn-toggle i { display: none; }
+.quarto-secondary-nav .quarto-btn-toggle::before {
+  content: ""; display: block; width: 22px; height: 2px;
+  border-radius: 2px; background: currentColor;
+  box-shadow: 0 -7px currentColor, 0 7px currentColor;
+}
+.quarto-secondary-nav .aa-DetachedSearchButton { min-height: 44px; min-width: 44px; }
+@media (max-width: 767px) {
+  main.content { font-size: 1.0625rem; line-height: 1.65; }
+  main.content h1 { font-size: clamp(1.5rem, 5.5vw, 2rem); }
+  main.content h2 { font-size: 1.4rem; }
+  main.content h3 { font-size: 1.17rem; }
+  main.content table { font-size: .96rem; }
+  #quarto-margin-sidebar { display: none; }
+  .study-location { font-size: .875rem; }
+  main .quarto-figure img { max-width: 100%; width: auto; }
+}
