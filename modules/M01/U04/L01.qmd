@@ -92,7 +92,7 @@ $$
 
 Protones y cargas explícitas varían con convención de especies; esta ecuación sirve como balance bioquímico, no para fijar pH.
 
-![Mapa de inversión y retorno en glucólisis.](../../../assets/m01/glycolysis.png){fig-alt="Glucosa de seis carbonos invierte dos ATP, se divide en dos triosas y produce cuatro ATP, dos NADH y dos piruvatos."}
+![Inversión y retorno en glucólisis: las flechas indican transformación de intermediarios; −2 ATP es el consumo y +4 ATP y +2 NADH son la producción bruta.](../../../assets/m01/glycolysis.png){fig-alt="Glucosa de seis carbonos invierte dos ATP, se divide en dos triosas y produce cuatro ATP, dos NADH y dos piruvatos."}
 
 ### 5. Ejemplo analítico: regeneración de NAD⁺
 Si la respiración no reoxida suficientemente el NADH citosólico, la lactato deshidrogenasa puede reducir piruvato a lactato y oxidar NADH a NAD⁺. Por glucosa, 2 piruvatos consumen 2 NADH y producen 2 lactatos. El balance combinado de glucólisis y esta rama conserva carbono, genera neto 2 ATP y no acumula NADH. La fermentación no agrega ATP en esta conversión. Lactato también se produce en tejidos oxigenados; no equivale a ausencia absoluta de O₂.

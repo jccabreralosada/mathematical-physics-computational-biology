@@ -28,3 +28,7 @@
 ## Contraste de títulos en navegación móvil — 2026-12-20
 - Título nativo de Quarto en blanco suave sobre barra oscura, sin alterar encabezados de contenido.
 - Validación automatizada del contraste mínimo 4.5:1 en títulos visibles de la barra.
+
+## Leyendas y convenciones científicas — 2026-12-20
+- Revisión de siete figuras de M01: cinco gráficos mejorados y pies interpretativos para los siete; flechas de dipolo en convención física, protones y electrones diferenciados, marcadores y símbolos explícitos.
+- Norma permanente de leyendas cuando aportan significado, alternativas textuales y controles móviles ampliados.

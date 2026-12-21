@@ -49,7 +49,7 @@ La desnaturalización cambia conformación y función; no implica necesariamente
 
 Nucleósido = base + pentosa; nucleótido = nucleósido + uno o más fosfatos. Purinas A y G; pirimidinas C, T y U. ADN usa desoxirribosa (2'–H) y típicamente T; ARN usa ribosa (2'–OH) y U. La cadena posee un esqueleto con enlaces fosfodiéster 3'–5', con direccionalidad 5'→3'. En doble hélice de ADN las hebras son antiparalelas; A–T y G–C forman pares complementarios típicos, con apilamiento de bases que también contribuye a estabilidad. ARN puede formar estructuras secundarias intramoleculares.
 
-![Esquema original de un aminoácido libre en forma zwitteriónica y un nucleótido.](../../../assets/m01/building_blocks.png){fig-alt="Comparación conceptual de carbono alfa unido a grupo amonio, carboxilato, H y R, y nucleótido formado por base, pentosa y fosfato."}
+![Aminoácido libre zwitteriónico y nucleótido: Cα es el carbono alfa y R la cadena lateral. Los segmentos indican conexiones esquemáticas, no una estructura molecular completa.](../../../assets/m01/building_blocks.png){fig-alt="Comparación conceptual de carbono alfa unido a grupo amonio, carboxilato, H y R, y nucleótido formado por base, pentosa y fosfato."}
 
 ## Nivel riguroso
 

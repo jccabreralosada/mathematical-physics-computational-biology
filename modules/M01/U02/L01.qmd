@@ -56,7 +56,7 @@ Al aproximar razón de actividades por razón de concentraciones, se llega a Hen
 
 Autoionización $2H_2O\rightleftharpoons H_3O^++OH^-$: $K_w=a_{H^+}a_{OH^-}$. Aplicar $-\log$ a producto da pH+pOH=pKw, aproximadamente 14 a 25 °C. Neutralidad significa actividades iguales (pH=pKw/2), no universalmente pH 7.
 
-![Fracción desprotonada en función de pH menos pKa.](../../../assets/m01/buffer.png){fig-alt="Curva sigmoidal entre cero y uno, con fracción 0,5 cuando pH es igual a pKa."}
+![Fracción desprotonada calculada en función de pH menos pKa. Las líneas discontinuas señalan pH = pKa y fracción 0,5; el punto marca su intersección.](../../../assets/m01/buffer.png){fig-alt="Curva sigmoidal entre cero y uno, con fracción 0,5 cuando pH es igual a pKa."}
 
 ### 4. Interpretación
 Un tampón contiene ácido débil y su conjugado en cantidades apreciables. Si entra una pequeña cantidad de ácido fuerte, $A^-+H^+\rightarrow HA$ consume protones; si entra base fuerte, $HA+OH^-\rightarrow A^-+H_2O$. Su capacidad es finita; a igual relación de especies, mayor cantidad total suele permitir mayor amortiguación. No significa que el pH sea fijo. A concentración elevada o en medios complejos aparecen coeficientes de actividad, equilibrios adicionales y cambios de temperatura.

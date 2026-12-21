@@ -59,9 +59,9 @@ Modelo vectorial de dipolo: para dos cargas $+q$ y $-q$ a distancia $d$, $\mathb
 
 $$p_{net}=2p\cos(\theta/2).$$
 
-Si $\theta=180^\circ$, el coseno es cero; si $\theta=104.5^\circ$, $p_{net}\approx1.22p$. La dirección del dipolo físico va de negativo a positivo; las flechas químicas convencionales suelen señalar hacia el extremo electronegativo. Nuestro esquema muestra la magnitud y cancelación, no dirección química.
+Si $\theta=180^\circ$, el coseno es cero; si $\theta=104.5^\circ$, $p_{net}\approx1.22p$. La dirección del dipolo físico va de negativo a positivo; las flechas químicas convencionales suelen señalar hacia el extremo electronegativo. Nuestro esquema usa la convención física de negativo a positivo: para el agua se muestra el dipolo neto y para CO₂ las dos contribuciones opuestas que se cancelan.
 
-![Geometría de agua angular y dióxido de carbono lineal, con cancelación de contribuciones en CO2.](../../../assets/m01/polarity.png){fig-alt="Agua angular: las contribuciones de enlaces no se cancelan; CO2 lineal y simétrico: se cancelan."}
+![Geometría molecular. Flechas doradas: dipolo neto del agua y contribuciones opuestas en CO₂, con la convención física de carga negativa a positiva.](../../../assets/m01/polarity.png){fig-alt="Agua angular: flecha dorada del dipolo neto hacia los hidrógenos; CO₂ lineal: flechas opuestas de los oxígenos hacia el carbono, con suma nula."}
 
 ### 4. Interpretación física y biológica
 La molécula de agua tiene dos enlaces O–H y dos pares libres en O, con geometría angular y distribución polar. En CO2 los enlaces C=O son polares pero la molécula lineal simétrica tiene dipolo neto cero. Polaridad de enlace ≠ polaridad molecular. En el modelo de repulsión de pares electrónicos de valencia (VSEPR), las regiones de densidad se sitúan separadas; cuatro regiones producen geometría electrónica aproximadamente tetraédrica. En agua sólo dos son enlaces; la geometría molecular es angular. La red dinámica de puentes de hidrógeno favorece cohesión y alta capacidad calorífica; solutos cargados se hidratan. La estructura de un canal de membrana puede hacer favorable el paso de una especie concreta y desfavorable para otra.
