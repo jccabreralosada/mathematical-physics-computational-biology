@@ -36,11 +36,11 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: direcciones que conservan orientación
 
-Una matriz representa una transformación. Algunas direcciones se transforman únicamente por un factor, posibilidad esencial para modos colectivos y reducción dimensional. Para A real cuadrada, un vector v≠0 es autovector si Av=λv; λ es autovalor. λ=0 es permitido; v=0 no identifica dirección alguna. El mismo λ corresponde a todos los múltiplos no nulos de v. La aplicación puede invertir orientación (λ negativo), conservarla (positivo) o anular (cero).
+Una matriz representa una transformación. Algunas direcciones se transforman únicamente por un factor, posibilidad esencial para modos colectivos y reducción dimensional. Para A real cuadrada, un vector v≠0 es autovector si $Av=\lambda v$; $\lambda$ es autovalor. λ=0 es permitido; v=0 no identifica dirección alguna. El mismo λ corresponde a todos los múltiplos no nulos de v. La aplicación puede invertir orientación (λ negativo), conservarla (positivo) o anular (cero).
 
 ### 2. Cálculo en dimensión dos
 
-Reordenar Av=λv da (A−λI)v=0. Existe solución no trivial si y solo si A−λI es singular, det(A−λI)=0. Para A=[[2,1],[1,2]], det=(2−λ)²−1=λ²−4λ+3=(λ−1)(λ−3). λ₁=3: −x+y=0 ⇒ v₁=(1,1)/√2. λ₂=1: x+y=0 ⇒ v₂=(1,−1)/√2. Normalizar divide por norma. Producto v₁ᵀv₂=0. A estira tres veces la diagonal ascendente y una la descendente.
+Reordenar $Av=\lambda v$ da $(A-\lambda I)v=0$. Existe solución no trivial si y solo si A−λI es singular, $\det(A-\lambda I)=0$. Para A=[[2,1],[1,2]], det=(2−λ)²−1=λ²−4λ+3=(λ−1)(λ−3). λ₁=3: −x+y=0 ⇒ v₁=(1,1)/√2. λ₂=1: x+y=0 ⇒ v₂=(1,−1)/√2. Normalizar divide por norma. Producto v₁ᵀv₂=0. A estira tres veces la diagonal ascendente y una la descendente.
 
 ![Círculo unitario, transformación por matriz simétrica y direcciones propias.](../../../assets/m05/eigen.png){fig-alt="Círculo unitario, transformación por matriz simétrica y direcciones propias."}
 
@@ -48,7 +48,9 @@ Reordenar Av=λv da (A−λI)v=0. Existe solución no trivial si y solo si A−�
 
 ### 3. Simetría y ortogonalidad
 
-Para A=Aᵀ, si Av=λv, Aw=μw con reales, entonces vᵀAw=μvᵀw y también (Av)ᵀw=λvᵀw. Restar: (λ−μ)vᵀw=0, por tanto λ≠μ implica ortogonalidad. Para demostrar existencia de autovector real, maximizar q(x)=xᵀAx en esfera ||x||=1 (compacta, q continua). Sea v maximizador. Para w ortogonal a v, curva x(t)=(v+tw)/||v+tw|| tiene derivada w en t=0. Derivada de q es 2wᵀAv=0. Entonces Av no tiene componente perpendicular a v, es λv con λ=vᵀAv. Complemento ortogonal invariante: si w⊥v, vᵀAw=(Av)ᵀw=0. Restringir A a este subespacio sigue siendo simétrica; repetir por inducción hasta dimensión uno. Así existe base ortonormal de autovectores, incluso cuando λ se repite (teorema espectral simétrico).
+Para A=Aᵀ, si Av=λv, Aw=μw con reales, entonces vᵀAw=μvᵀw y también (Av)ᵀw=λvᵀw. Restar: (λ−μ)vᵀw=0, por tanto λ≠μ implica ortogonalidad. Para demostrar existencia de autovector real, maximizar q(x)=xᵀAx en esfera ||x||=1 (compacta, q continua). Sea v maximizador. Para w ortogonal a v, curva x(t)=(v+tw)/||v+tw|| tiene derivada w en t=0. Derivada de q es 2wᵀAv=0. Entonces Av no tiene componente perpendicular a v, es λv con λ=vᵀAv. Complemento ortogonal invariante: si w⊥v, vᵀAw=(Av)ᵀw=0. Restringir A a este subespacio sigue siendo simétrica; repetir por inducción hasta dimensión uno. Así existe base ortonormal de autovectores, incluso cuando $\lambda$ se repite (teorema espectral simétrico).
+
+$$A=Q\Lambda Q^T,\qquad Q^TQ=I.$$
 
 ### 4. Descomposición espectral y cociente de Rayleigh
 
@@ -56,7 +58,7 @@ Apilar autovectores en Q, AQ=QΛ ⇒ A=QΛQᵀ. Para x=Qz, ||x||²=Σz_i² y x�
 
 ### 5. Covarianza y espectro
 
-Si Z es n×p centrada, C=ZᵀZ/(n−1), n>1. C es simétrica; xᵀCx=||Zx||²/(n−1)≥0. Cada λ mide variación en dirección asociada, no tasa causal. En dos dimensiones C=[[4,2],[2,1]], tr=5, det=0, λ=5,0; primera dirección (2,1)/√5. Datos viven sobre recta; segunda dimensión no tiene variación. SVD (descomposición en valores singulares) generaliza a matrices rectangulares: Z=UΣVᵀ con singularidades s_i=√((n−1)λ_i); las columnas V diagonalizan ZᵀZ. Para s_i>0, u_i=Zv_i/s_i, y u_iᵀu_j=δ_ij por ortonormalidad. Las direcciones nulas se completan con bases ortonormales.
+Si Z es n×p centrada, $C=Z^TZ/(n-1)$, $n>1$. C es simétrica; xᵀCx=||Zx||²/(n−1)≥0. Cada λ mide variación en dirección asociada, no tasa causal. En dos dimensiones C=[[4,2],[2,1]], tr=5, det=0, λ=5,0; primera dirección (2,1)/√5. Datos viven sobre recta; segunda dimensión no tiene variación. SVD (descomposición en valores singulares) generaliza a matrices rectangulares: Z=UΣVᵀ con singularidades s_i=√((n−1)λ_i); las columnas V diagonalizan ZᵀZ. Para s_i>0, u_i=Zv_i/s_i, y u_iᵀu_j=δ_ij por ortonormalidad. Las direcciones nulas se completan con bases ortonormales.
 
 ### 6. Algoritmos y comprobación
 

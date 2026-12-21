@@ -46,10 +46,14 @@ Matriz X n×p. Media por columna μ̂_j=n⁻¹Σ_i x_ij; Z_ij=x_ij−μ̂_j. Si 
 ## Nivel riguroso
 
 ### 3. Máxima varianza: demostración
-Para una dirección unitaria v, scores t=Zv; su media cero porque columnas centradas. Var muestral t=tᵀt/(n−1)=vᵀCv. Maximizar sobre ||v||=1. Teorema espectral U02: C=QΛQᵀ con λ₁≥…≥λ_p≥0; en coordenadas a=Qᵀv, suma a_i²=1. Var=Σλ_i a_i²≤λ₁, igualdad en v=q₁. Segunda dirección ortogonal a q₁ impone a₁=0, máximo λ₂; iterar. Scores de direcciones distintas no correlacionados: Cov(t_i,t_j)=q_iᵀCq_j=λ_j q_iᵀq_j=0. No implica independencia en general. Fracción varianza explicada por componente k=λ_k/Σλ_j si suma positiva. Signos de q arbitrarios; si igualdad de autovalores, orientación dentro de subespacio arbitraria.
+Para una dirección unitaria v, scores t=Zv; su media cero porque columnas centradas. Varianza muestral de los scores:
+
+$$s_t^2=\frac{t^Tt}{n-1}=v^TCv.$$ Maximizar sobre ||v||=1. Teorema espectral U02: C=QΛQᵀ con λ₁≥…≥λ_p≥0; en coordenadas a=Qᵀv, suma a_i²=1. $\operatorname{Var}(t)=\sum_i\lambda_i a_i^2\le\lambda_1$, igualdad en $v=q_1$. Segunda dirección ortogonal a q₁ impone a₁=0, máximo λ₂; iterar. Scores de direcciones distintas no correlacionados: Cov(t_i,t_j)=q_iᵀCq_j=λ_j q_iᵀq_j=0. No implica independencia en general. Fracción varianza explicada por componente k=λ_k/Σλ_j si suma positiva. Signos de q arbitrarios; si igualdad de autovalores, orientación dentro de subespacio arbitraria.
 
 ### 4. Reconstrucción y error
-Tomar Q_k columnas de k primeras direcciones; aproximar Ẑ=ZQ_kQ_kᵀ, proyección ortogonal de cada fila. Para cualquier matriz W de k columnas ortonormales, minimizar error Frobenius ||Z−ZWWᵀ||_F² equivale a maximizar ||ZW||_F²=(n−1)tr(WᵀCW), por Pitágoras fila a fila. En base Q, definir h_i=Σ_j(q_iᵀw_j)²; 0≤h_i≤1 por proyección y Σh_i=k. Entonces Σλ_i h_i≤Σ_{i≤k}λ_i: transferir peso de índices j>k a índices ≤k no disminuye suma; como pesos primeros ≤1, hay sitio suficiente por suma k. Se alcanza con Q_k. Error mínimo=(n−1)Σ_{j>k}λ_j. Recuperar X aproximada sumando medias; si escalada, deshacer escala. Esta es óptima para pérdida cuadrática, no necesariamente preserva información de clases o mecanismos.
+Tomar Q_k columnas de k primeras direcciones; aproximar Ẑ=ZQ_kQ_kᵀ, proyección ortogonal de cada fila. Para cualquier matriz W de k columnas ortonormales, minimizar error Frobenius ||Z−ZWWᵀ||_F² equivale a maximizar ||ZW||_F²=(n−1)tr(WᵀCW), por Pitágoras fila a fila. En base Q, definir h_i=Σ_j(q_iᵀw_j)²; 0≤h_i≤1 por proyección y Σh_i=k. Entonces Σλ_i h_i≤Σ_{i≤k}λ_i: transferir peso de índices j>k a índices ≤k no disminuye suma; como pesos primeros ≤1, hay sitio suficiente por suma k. Se alcanza con Q_k. El error mínimo es
+
+$$\|Z-\widehat Z\|_F^2=(n-1)\sum_{j>k}\lambda_j.$$ Recuperar X aproximada sumando medias; si escalada, deshacer escala. Esta es óptima para pérdida cuadrática, no necesariamente preserva información de clases o mecanismos.
 
 ### 5. Cálculo de un ejemplo
 Datos centrados (-2,-1), (0,0), (2,1). C=[[4,2],[2,1]]: sumas 8,4,2 divididas n−1=2. λ=5,0; q₁=(2,1)/√5, q₂=(−1,2)/√5. Scores primeros (−√5,0,√5), segundos cero. Var scores=5 y proporción 1. Reconstruir fila 3: √5·(2,1)/√5=(2,1). Si se agrega ruido ortogonal, λ₂>0; medir pérdida. Si estandarizamos s=(2,1), filas (-1,-1),(0,0),(1,1), C correlación [[1,1],[1,1]], λ=2,0 y nueva dirección. 

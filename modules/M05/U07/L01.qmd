@@ -41,7 +41,7 @@ Diseño experimental determina qué comparación es interpretable. Una hipótesi
 ### 2. Muestreo, asignación y control
 Muestreo aleatorio selecciona población, ayuda representatividad; asignación aleatoria asigna intervención, permite comparación causal bajo condiciones. No son equivalentes. Control puede ser basal, negativo (sin señal esperada) o positivo (señal conocida) para validar medición. Cegamiento reduce cambios de medición o análisis por conocimiento de condición. Replicación biológica agrega unidades independientes relevantes; técnica caracteriza repetibilidad del método. Una célula medida diez veces no es diez donantes. Bloquear por lote/donante significa asignar condiciones dentro de bloques homogéneos; así la comparación no coincide con el bloque.
 
-![Matriz de unidades por lote y condición; balance frente a confusión perfecta.](../../../assets/m05/design.png){fig-alt="Matriz de unidades por lote y condición; balance frente a confusión perfecta."}
+![Matriz de unidades por lote y condición para n=8 por grupo; balance frente a confusión perfecta.](../../../assets/m05/design.png){fig-alt="Matriz de unidades por lote y condición para n=8 por grupo; balance frente a confusión perfecta."}
 
 ## Nivel riguroso
 

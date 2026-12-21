@@ -41,7 +41,7 @@ Clustering organiza observaciones sin etiquetas según semejanza o modelo. No ex
 ### 2. Distancias y escalas
 Distancia métrica d cumple no negatividad, d(x,y)=0 iff x=y, simetría y desigualdad triangular. Euclidiana por norma; triangular se obtiene expandiendo ||x+y||² y aplicar Cauchy–Schwarz ≤(||x||+||y||)². Manhattan d=Σ|x_i−y_i|, triangular componente a componente. Para vectores no cero, similitud coseno=uᵀv/(||u||||v||) mide orientación, 1−cos no siempre métrica (ángulos 0°,60°,120°: disimilitudes 0,5+0,5<1,5). Datos con unidades distintas requieren escala justificada. Distancias en alta dimensión pueden concentrarse, afectando vecindad. Para composiciones usar geometría específica (M14/A13), no aplicar euclidiana sin considerar cierre.
 
-![Dos clusters unidimensionales, centroides y frontera geométrica.](../../../assets/m05/cluster.png){fig-alt="Dos clusters unidimensionales, centroides y frontera geométrica."}
+![Dos clusters unidimensionales: verde azulado (0,1), ocre (5,6), cruces rojas para centroides y línea discontinua para frontera.](../../../assets/m05/cluster.png){fig-alt="Dos clusters unidimensionales: verde azulado (0,1), ocre (5,6), cruces rojas para centroides y línea discontinua para frontera."}
 
 ## Nivel riguroso
 
