@@ -24,3 +24,7 @@
 - Conexiones de aminoácido, nucleótido y polaridad hasta el borde de nodos; enlaces dobles de CO₂ explícitos.
 - Se evita superponer flechas en la cadena respiratoria y se mantiene visible el interior de la bicapa; revisión de las siete figuras, con código reproducible.
 - Se elimina la ubicación automática redundante de Quarto, conservando ruta corta y controles de menú/búsqueda; legibilidad móvil y pruebas ampliadas.
+
+## Contraste de títulos en navegación móvil — 2026-12-20
+- Título nativo de Quarto en blanco suave sobre barra oscura, sin alterar encabezados de contenido.
+- Validación automatizada del contraste mínimo 4.5:1 en títulos visibles de la barra.
