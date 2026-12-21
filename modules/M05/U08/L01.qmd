@@ -48,15 +48,55 @@ Matriz X n×p. Media por columna μ̂_j=n⁻¹Σ_i x_ij; Z_ij=x_ij−μ̂_j. Si 
 ### 3. Máxima varianza: demostración
 Para una dirección unitaria v, scores t=Zv; su media cero porque columnas centradas. Varianza muestral de los scores:
 
-$$s_t^2=\frac{t^Tt}{n-1}=v^TCv.$$ Maximizar sobre ||v||=1. Teorema espectral U02: C=QΛQᵀ con λ₁≥…≥λ_p≥0; en coordenadas a=Qᵀv, suma a_i²=1. $\operatorname{Var}(t)=\sum_i\lambda_i a_i^2\le\lambda_1$, igualdad en $v=q_1$. Segunda dirección ortogonal a q₁ impone a₁=0, máximo λ₂; iterar. Scores de direcciones distintas no correlacionados: Cov(t_i,t_j)=q_iᵀCq_j=λ_j q_iᵀq_j=0. No implica independencia en general. Fracción varianza explicada por componente k=λ_k/Σλ_j si suma positiva. Signos de q arbitrarios; si igualdad de autovalores, orientación dentro de subespacio arbitraria.
+$$
+s_t^2=\frac{t^Tt}{n-1}=v^TCv.
+$$
+
+Maximizar sobre ||v||=1. Teorema espectral U02: C=QΛQᵀ con λ₁≥…≥λ_p≥0; en coordenadas a=Qᵀv, suma a_i²=1. $\operatorname{Var}(t)=\sum_i\lambda_i a_i^2\le\lambda_1$, igualdad en $v=q_1$. Segunda dirección ortogonal a q₁ impone a₁=0, máximo λ₂; iterar. Scores de direcciones distintas no correlacionados: Cov(t_i,t_j)=q_iᵀCq_j=λ_j q_iᵀq_j=0. No implica independencia en general. Fracción varianza explicada por componente k=λ_k/Σλ_j si suma positiva. Signos de q arbitrarios; si igualdad de autovalores, orientación dentro de subespacio arbitraria.
 
 ### 4. Reconstrucción y error
 Tomar Q_k columnas de k primeras direcciones; aproximar Ẑ=ZQ_kQ_kᵀ, proyección ortogonal de cada fila. Para cualquier matriz W de k columnas ortonormales, minimizar error Frobenius ||Z−ZWWᵀ||_F² equivale a maximizar ||ZW||_F²=(n−1)tr(WᵀCW), por Pitágoras fila a fila. En base Q, definir h_i=Σ_j(q_iᵀw_j)²; 0≤h_i≤1 por proyección y Σh_i=k. Entonces Σλ_i h_i≤Σ_{i≤k}λ_i: transferir peso de índices j>k a índices ≤k no disminuye suma; como pesos primeros ≤1, hay sitio suficiente por suma k. Se alcanza con Q_k. El error mínimo es
 
-$$\|Z-\widehat Z\|_F^2=(n-1)\sum_{j>k}\lambda_j.$$ Recuperar X aproximada sumando medias; si escalada, deshacer escala. Esta es óptima para pérdida cuadrática, no necesariamente preserva información de clases o mecanismos.
+$$
+\|Z-\widehat Z\|_F^2=(n-1)\sum_{j>k}\lambda_j.
+$$
+
+Recuperar X aproximada sumando medias; si escalada, deshacer escala. Esta es óptima para pérdida cuadrática, no necesariamente preserva información de clases o mecanismos.
 
 ### 5. Cálculo de un ejemplo
-Datos centrados (-2,-1), (0,0), (2,1). C=[[4,2],[2,1]]: sumas 8,4,2 divididas n−1=2. λ=5,0; q₁=(2,1)/√5, q₂=(−1,2)/√5. Scores primeros (−√5,0,√5), segundos cero. Var scores=5 y proporción 1. Reconstruir fila 3: √5·(2,1)/√5=(2,1). Si se agrega ruido ortogonal, λ₂>0; medir pérdida. Si estandarizamos s=(2,1), filas (-1,-1),(0,0),(1,1), C correlación [[1,1],[1,1]], λ=2,0 y nueva dirección. 
+Representamos las tres muestras (filas) y los dos rasgos (columnas) mediante la matriz centrada $Z$. La covarianza resulta de multiplicar la transpuesta por $Z$:
+
+$$
+Z=\begin{pmatrix}-2&-1\\0&0\\2&1\end{pmatrix}
+$$
+
+$$
+C=\frac{Z^TZ}{3-1}
+=\frac12\begin{pmatrix}8&4\\4&2\end{pmatrix}
+=\begin{pmatrix}4&2\\2&1\end{pmatrix}.
+$$
+
+Según U02 los autovalores son 5 y 0. Elegimos los vectores ortonormales
+
+$$
+q_1=\frac{1}{\sqrt5}\begin{pmatrix}2\\1\end{pmatrix},
+\quad q_2=\frac{1}{\sqrt5}\begin{pmatrix}-1\\2\end{pmatrix}.
+$$
+
+La matriz de direcciones es $Q=(q_1\ q_2)$; al multiplicar $ZQ$ obtenemos los scores:
+
+$$
+T=\begin{pmatrix}-\sqrt5&0\\0&0\\\sqrt5&0\end{pmatrix}.
+$$
+
+PC1 tiene varianza 5 y explica toda la varianza. Reconstruimos la tercera fila como $\sqrt5 q_1^T=(2,1)$. Si se agrega ruido ortogonal, $\lambda_2$ puede ser positivo y entonces omitir PC2 genera pérdida. Estandarizar con desviaciones 2 y 1 transforma $Z$ y su covarianza en
+
+$$
+Z_s=\begin{pmatrix}-1&-1\\0&0\\1&1\end{pmatrix},
+\quad C_s=\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+$$
+
+Ahora el autovalor principal es 2, y la dirección principal es proporcional a $(1,1)^T$. El cambio de escala modifica la métrica; no equivale a una simple rotación.
 
 ### 6. Cómputo y control
 SVD de Z=UΣVᵀ da direcciones V y scores UΣ; λ=s²/(n−1). Para p≫n conviene SVD delgada sin construir p×p. Rango ≤min(n−1,p) porque columnas centradas. Comprobar centrado, norma, covarianza de scores diagonal y reconstrucción. Si uso predictivo, ajustar medias, escalas y PCA solo en entrenamiento, aplicar al test sin recalcular (evitar fuga). Número componentes mediante gráfico scree, error de reconstrucción y validación; porcentaje fijo no garantiza señal de interés.
@@ -75,7 +115,21 @@ Modos de fluctuación en física y factores de covarianza económica comparten t
 ## Práctica y cierre
 
 ### 10. Ejemplo guiado
-C=[[3,1],[1,3]], λ=4,2; q₁=(1,1)/√2, q₂=(1,−1)/√2. Fracción PC1=4/6=2/3. Para x=(2,0) centrada, score1=√2, reconstrucción=(1,1), residuo=(1,−1), error²=2; score2=√2, su cuadrado 2.
+Sea
+
+$$
+C=\begin{pmatrix}3&1\\1&3\end{pmatrix},
+\quad \lambda_1=4,\quad\lambda_2=2.
+$$
+
+Los vectores propios unitarios son
+
+$$
+q_1=\frac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},
+\quad q_2=\frac{1}{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}.
+$$
+
+La fracción explicada por PC1 es $\frac{4}{4+2}=\frac23$. Para x=(2,0) centrada, score1=√2, reconstrucción=(1,1), residuo=(1,−1), error²=2; score2=√2, su cuadrado 2.
 
 ### 11. Ejercicios independientes
 1. C diagonal (9,4,1), proporciones PC1 y PC1+PC2.
@@ -102,7 +156,6 @@ Demostrar criterio máximo y error de proyección; explicar alta dimensión y es
 
 ### 15. Cierre
 Glosario: scores, loadings, explained variance, scree plot, reconstruction, leakage.
-
 
 ## Referencias
 

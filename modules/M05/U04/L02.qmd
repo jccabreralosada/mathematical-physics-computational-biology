@@ -8,7 +8,7 @@ study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M05.U04.L01"]
 objectives: [{"id": "M05.U04.L02.O01", "level": "fundamental", "critical": true, "description": "Interpretar densidad normal y estandarización"}, {"id": "M05.U04.L02.O02", "level": "rigorous", "critical": false, "description": "Derivar normalización, momentos y TCL con generadora"}, {"id": "M05.U04.L02.O03", "level": "advanced", "critical": false, "description": "Distinguir lognormal y distribución muestral"}]
-sources: ["ross2010", "openintro2019"]
+sources: ["ross2010", "openintro2019", "nist_dlmf_erf"]
 assets: ["assets/m05/normal.png"]
 labs: ["M05.LAB01"]
 disease_gates: []
@@ -41,8 +41,32 @@ Distribución normal es modelo continuo simétrico de localización y escala, no
 ### 2. Densidad y estandarización
 
 Para μ real, σ>0, normal N(μ,σ²):
-$$f(x)=\frac{1}{\sigma\sqrt{2\pi}}\exp[-(x-\mu)^2/(2\sigma^2)].$$
-Transformar Z=(X−μ)/σ, dx=σ dz (σ>0), da densidad estándar φ(z)=e^{-z²/2}/√(2π). La CDF Φ(z)=∫_{−∞}^z φ(t)dt. P(a≤X≤b)=Φ((b−μ)/σ)−Φ((a−μ)/σ). Por simetría Φ(−z)=1−Φ(z); Φ(0)=1/2. El intervalo μ±1,96σ cubre aproximadamente 95% de distribución, no es intervalo de confianza para μ.
+
+$$
+f(x)=\frac{1}{\sigma\sqrt{2\pi}}\exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right).
+$$
+
+La media $\mu$ desplaza el centro; $\sigma$ mide dispersión en las mismas unidades que $X$. La densidad tiene unidades inversas a $X$ y no es una probabilidad puntual. Estandarizamos mediante
+
+$$
+Z=\frac{X-\mu}{\sigma},\qquad x=\mu+\sigma z.
+$$
+
+Como $dx=\sigma\,dz$, el cambio de variable cancela la escala y produce la densidad estándar y su distribución acumulada:
+
+$$
+\phi(z)=\frac{1}{\sqrt{2\pi}}e^{-z^2/2},
+\qquad \Phi(z)=\int_{-\infty}^z\phi(t)\,dt.
+$$
+
+Por tanto,
+
+$$
+P(a\le X\le b)=\Phi\left(\frac{b-\mu}{\sigma}\right)
+-\Phi\left(\frac{a-\mu}{\sigma}\right).
+$$
+
+Por simetría $\Phi(-z)=1-\Phi(z)$ y $\Phi(0)=1/2$. El intervalo $\mu\pm1{,}96\sigma$ cubre aproximadamente 95% de la distribución, no es un intervalo de confianza para $\mu$.
 
 ![Normal estándar, región central entre −1,96 y 1,96.](../../../assets/m05/normal.png){fig-alt="Normal estándar, región central entre −1,96 y 1,96."}
 
@@ -51,31 +75,100 @@ Transformar Z=(X−μ)/σ, dx=σ dz (σ>0), da densidad estándar φ(z)=e^{-z²/
 ### 3. Integral gaussiana
 
 Sea I=∫_{−∞}∞e^{-z²/2}dz>0. Producto de integrales no negativas equivale a integral doble por Tonelli:
-$$I^2=\int_{\mathbb R^2}e^{-(x^2+y^2)/2}dxdy.$$
+
+$$
+I^2=\int_{\mathbb R^2}e^{-(x^2+y^2)/2}dxdy.
+$$
+
 En polares x=r cosθ, y=r sinθ, jacobiano r (det de matriz derivadas =r), r≥0, θ∈[0,2π]. Así I²=2π∫₀∞r e^{-r²/2}dr. Sustitución u=r²/2, du=r dr; integral ∫₀∞e^{-u}du=1. I=√(2π), positiva. Por cambio de variable, densidad general normalizada.
 
 ### 4. Momentos normales
 
 Para Z estándar, E[Z]=0 por integrando impar e integrable. Como $\phi'(z)=-z\phi(z)$, $\mathbb E[Z^2]=-\int z\phi'(z)\,dz$. Integración por partes:
 
-$$-\left[z\phi(z)\right]_{-\infty}^{\infty}+\int_{\mathbb R}\phi(z)\,dz=1,$$
+$$
+-\left[z\phi(z)\right]_{-\infty}^{\infty}+\int_{\mathbb R}\phi(z)\,dz=1,
+$$
 
 pues $z\exp(-z^2/2)\to0$. Entonces Var Z=1; X=μ+σZ tiene E μ y Var σ². Función generadora de momentos $M_Z(t)=\mathbb E[e^{tZ}]$: completar cuadrado
 
-$$tz-z^2/2=-(z-t)^2/2+t^2/2.$$
+$$
+tz-z^2/2=-(z-t)^2/2+t^2/2.
+$$
 
 La integral desplazada es 1, luego $M_Z(t)=e^{t^2/2}$. Para $X$,
 
-$$M_X(t)=e^{\mu t+\sigma^2t^2/2}.$$ Producto de M independientes (factorizar esperanza) demuestra que sumas independientes normales son normales, usando unicidad de función generadora cuando existe cerca de 0. No toda suma de dependientes normales marginales es normal.
+$$
+M_X(t)=e^{\mu t+\sigma^2t^2/2}.
+$$
+
+Producto de M independientes (factorizar esperanza) demuestra que sumas independientes normales son normales, usando unicidad de función generadora cuando existe cerca de 0. No toda suma de dependientes normales marginales es normal.
 
 ### 5. Teorema central del límite: caso con generadora
 
 Sean X_i i.i.d. con media μ, varianza σ²>0 y generadora existente en entorno de cero. Estandariza Y_i=(X_i−μ)/σ. M_Y(u)=1+u²/2+o(u²) por Taylor (derivadas bajo integral justificadas por momento exponencial en entorno). Para S_n=ΣY_i/√n,
-$$M_{S_n}(t)=M_Y(t/\sqrt n)^n.$$
+
+$$
+M_{S_n}(t)=M_Y(t/\sqrt n)^n.
+$$
+
 Tomar log: $n\ln(1+t^2/(2n)+o(1/n))\to t^2/2$. Por continuidad de convergencia de generadoras en entorno de cero (teorema que se emplea aquí, no se prueba), S_n converge en distribución a estándar normal. El TCL general para i.i.d. con varianza finita no exige generadora; se estudia con funciones características en A02. Convergencia en distribución significa convergencia de CDF en puntos de continuidad; no garantiza exactitud con n pequeño ni ausencia de sesgo. En particular una media de conteos puede ser aproximadamente normal aunque conteos individuales no lo sean.
 
 ### 6. Cálculo y simulación
-Usar Φ(z)=0,5[1+erf(z/√2)], donde erf es integral escalada del exponencial cuadrático; para colas usar erfc evitando cancelación. P(X>12) para N(10,2²) tiene z=1, P≈0,158655. Un diagrama Q–Q compara cuantiles observados con cuantiles de normal teórica; curvatura o colas sugieren discrepancia, no es prueba definitiva. Simula medias binomiales y compara estandarización.
+**La función de error y la integral gaussiana.** La densidad normal no posee antiderivada elemental. Definimos la función especial de error [@nist_dlmf_erf]:
+
+$$
+\operatorname{erf}(w)=\frac{2}{\sqrt\pi}\int_0^w e^{-u^2}\,du.
+$$
+
+Su integrando es par, por lo que $\operatorname{erf}(-w)=-\operatorname{erf}(w)$. El teorema fundamental del cálculo da
+
+$$
+\operatorname{erf}'(w)=\frac{2}{\sqrt\pi}e^{-w^2}.
+$$
+
+La integral gaussiana de la sección 3 implica que sus límites son −1 y 1 cuando $w$ tiende respectivamente a menos y más infinito. Para obtener la CDF normal, por simetría,
+
+$$
+\Phi(z)=\frac12+\frac{1}{\sqrt{2\pi}}
+\int_0^z e^{-t^2/2}\,dt.
+$$
+
+Sustituimos $u=t/\sqrt2$, de modo que $dt=\sqrt2\,du$ y el límite superior es $z/\sqrt2$:
+
+$$
+\begin{aligned}
+\Phi(z)&=\frac12+\frac{1}{\sqrt\pi}
+\int_0^{z/\sqrt2}e^{-u^2}\,du\\
+&=\frac12\left[1+\operatorname{erf}
+\left(\frac{z}{\sqrt2}\right)\right].
+\end{aligned}
+$$
+
+Volvemos a la variable original:
+
+$$
+F_X(x)=\frac12\left[1+
+\operatorname{erf}\left(\frac{x-\mu}{\sigma\sqrt2}\right)\right].
+$$
+
+La función complementaria $\operatorname{erfc}(w)=1-\operatorname{erf}(w)$ expresa la cola superior:
+
+$$
+P(X>x)=\frac12\operatorname{erfc}
+\left(\frac{x-\mu}{\sigma\sqrt2}\right).
+$$
+
+Evaluar erfc directamente evita pérdida de precisión al restar números casi iguales cuando la cola es pequeña. Para $X\sim\mathcal N(10,2^2)$,
+
+$$
+z=\frac{12-10}{2}=1,
+\qquad P(X>12)\approx0{,}158655.
+$$
+
+La función de error es una función especial; **no** es el error aleatorio $\varepsilon$ de la regresión ni el residuo observado. En [regresión](../U06/L01.qmd) derivaremos cómo la distribución del error determina la ley condicional de la respuesta.
+
+Un diagrama Q–Q compara cuantiles observados con cuantiles de la normal teórica; curvatura o colas sugieren discrepancia, no es prueba definitiva. Simula medias binomiales y compara estandarización.
 
 ## Nivel avanzado
 
@@ -98,6 +191,7 @@ X~N(50,5²). P(45<X<60)=Φ(2)−Φ(−1)≈0,97725−0,15866=0,81859. Para 25 ob
 1. Para N(8,4), P(X>10) y P(X<6).
 2. Media de 16 variables i.i.d. μ=12, σ=4: media y desviación estándar.
 3. Lognormal x₀=1, μ=0, σ²=ln 2: media y mediana.
+4. Deduce la CDF normal desde erf y calcula la cola superior para una normal de media 10 y desviación 2 en x=14.
 
 <details>
 <summary>Soluciones paso a paso</summary>
@@ -105,6 +199,13 @@ X~N(50,5²). P(45<X<60)=Φ(2)−Φ(−1)≈0,97725−0,15866=0,81859. Para 25 ob
 1. σ=2. z para 10=1, cola 1−Φ(1)=0,158655. Para 6, z=−1, Φ(−1)=0,158655.
 2. E=12, Var=16/16=1; SD=1. Normalidad de media aproximada si TCL aplica; exacta si variables normales.
 3. Media exp(ln2/2)=√2. Mediana exp(0)=1.
+4. Estandarizar produce $z=(14-10)/2=2$. Por el cambio de variable de la sección 6, la cola es
+
+   $$
+   P(X>14)=\frac12\operatorname{erfc}(\sqrt2)\approx0{,}02275.
+   $$
+
+   Es probabilidad bajo el modelo, no error de estimación de la media.
 
 </details>
 
@@ -119,7 +220,6 @@ Rehacer la integral y momentos gaussianos, explicar supuestos y alcance del TCL.
 
 ### 15. Cierre
 Glosario: Gaussian density, standardization, quantile, CLT, lognormal. Repetir demostraciones sin mirar.
-
 
 ## Referencias
 

@@ -47,7 +47,11 @@ Muestreo aleatorio selecciona población, ayuda representatividad; asignación a
 
 ### 3. Resultados potenciales y randomización
 Para N unidades fijas, Y_i(1),Y_i(0) resultados potenciales bajo dos condiciones, efecto medio finito τ=N⁻¹Σ[Y_i(1)−Y_i(0)]. Observamos Y_i=T_iY_i(1)+(1−T_i)Y_i(0). Supuestos: tratamiento bien definido, consistencia, ausencia de interferencia entre unidades (versión simple SUTVA); si células comparten entorno, analizar unidad de asignación. Con asignación completa al azar de n₁ tratadas y n₀=N−n₁ controles, E[T_i]=n₁/N. Estimador diferencia de medias observado:
-$$\hat\tau=\frac1{n_1}\sum_i T_iY_i(1)-\frac1{n_0}\sum_i(1-T_i)Y_i(0).$$
+
+$$
+\hat\tau=\frac1{n_1}\sum_i T_iY_i(1)-\frac1{n_0}\sum_i(1-T_i)Y_i(0).
+$$
+
 Tomar esperanza sobre asignación da ΣY_i(1)/N−ΣY_i(0)/N=τ. Así insesgadez respecto a randomización no requiere normalidad de Y. Generalización a otras poblaciones requiere muestreo o supuestos adicionales. Observacionales no tienen esta garantía de asignación.
 
 ### 4. Lote y diseño factorial
@@ -100,7 +104,6 @@ Demostrar insesgadez por asignación y efecto de diseño; justificar unidad expe
 
 ### 15. Cierre
 Glosario: estimand, randomization, blocking, batch effect, pseudoreplication, intraclass correlation.
-
 
 ## Referencias
 

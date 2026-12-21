@@ -40,7 +40,14 @@ Inferencia distingue población o proceso, parámetro desconocido, mecanismo mue
 
 ### 2. Media, varianza y error estándar
 
-Para i.i.d. con media μ y varianza σ² finita, E[X̄]=μ y Var(X̄)=σ²/n por independencia y linealidad. Error estándar (SE) es desviación muestral de estimador: σ/√n conocida o estimada s/√n. No confundir s (variación de individuos) con SE (precisión estimada de media). Si n se cuadruplica, SE se divide por dos, no cuatro. Si datos no independientes, fórmula cambia. Para proporción Bernoulli, p̂=ΣX_i/n, Var=p(1−p)/n.
+Para i.i.d. con media μ y varianza σ² finita, E[X̄]=μ y Var(X̄)=σ²/n por independencia y linealidad. El error estándar (SE) es la desviación estándar de la distribución muestral del estimador:
+
+$$
+\operatorname{SE}(\bar X)=\frac{\sigma}{\sqrt n},
+\qquad \widehat{\operatorname{SE}}(\bar X)=\frac{s}{\sqrt n}.
+$$
+
+ No confundir s (variación de individuos) con SE (precisión estimada de media). Si n se cuadruplica, SE se divide por dos, no cuatro. Si datos no independientes, fórmula cambia. Para proporción Bernoulli, p̂=ΣX_i/n, Var=p(1−p)/n.
 
 ![Error estándar teórico con σ=4 para muestras independientes.](../../../assets/m05/se.png){fig-alt="Error estándar teórico con σ=4 para muestras independientes."}
 
@@ -49,16 +56,41 @@ Para i.i.d. con media μ y varianza σ² finita, E[X̄]=μ y Var(X̄)=σ²/n por
 ### 3. Ley de los grandes números
 
 Para Y≥0, E[Y]≥aP(Y≥a) porque Y≥a1_{Y≥a}. Markov: P(Y≥a)≤E[Y]/a, a>0. Aplicar a (T−E T)², Chebyshev:
-$$P(|T-\mathbb E T|\ge\epsilon)\le \operatorname{Var}(T)/\epsilon^2.$$
+
+$$
+P(|T-\mathbb E T|\ge\epsilon)\le \frac{\operatorname{Var}(T)}{\epsilon^2}.
+$$
+
 Para X̄, límite σ²/(nε²)→0: ley débil para i.i.d. con varianza finita. No afirma que cada observación se acerque a μ, ni garantiza convergencia a verdad si modelo muestral sesgado. La ley fuerte y casos más generales se estudian en A02. TCL describe forma de fluctuaciones escaladas (U04), LGN concentración. Ejemplo σ²=4,n=100,ε=0,5, cota 4/(100·0,25)=0,16, conservadora.
 
 ### 4. Varianza muestral insesgada
 
-Identidad Σ(X_i−X̄)²=Σ(X_i−μ)²−n(X̄−μ)², demostrada al expandir. Esperanza primer término nσ², segundo n Var(X̄)=σ², diferencia (n−1)σ². Así s²=Σ(X_i−X̄)²/(n−1) es insesgado. Divisor n produce promedio de cuadrados observado pero E=(n−1)σ²/n. n−1 grados de libertad: desviaciones tienen restricción suma cero. s=√s² no necesariamente insesgada por concavidad de raíz.
+Identidad Σ(X_i−X̄)²=Σ(X_i−μ)²−n(X̄−μ)², demostrada al expandir. Esperanza primer término nσ², segundo n Var(X̄)=σ², diferencia (n−1)σ². Así el estimador
+
+$$
+s^2=\frac{1}{n-1}\sum_{i=1}^n(X_i-\bar X)^2
+$$
+
+es insesgado. Divisor n produce promedio de cuadrados observado pero E=(n−1)σ²/n. n−1 grados de libertad: desviaciones tienen restricción suma cero. s=√s² no necesariamente insesgada por concavidad de raíz.
 
 ### 5. Verosimilitud y máxima verosimilitud
 
-Para datos i.i.d. x_i, L(θ)=∏f_θ(x_i). Es función de θ con datos fijos, no densidad de θ. Maximizar log L equivale por monotonía. Bernoulli: k=Σx_i, ℓ=k ln p+(n−k)ln(1−p), derivada k/p−(n−k)/(1−p); cero ⇒ p̂=k/n. Segunda derivada −k/p²−(n−k)/(1−p)²<0 interior si 0<k<n. Si k=0 o n el máximo es frontera 0 o 1. Para normal σ² conocida, ℓ=const−Σ(x_i−μ)²/(2σ²), máximo μ̂=x̄ (U02). Con ambos desconocidos, σ̂²_ML=Σ(x_i−x̄)²/n por derivar ℓ respecto a varianza positiva (si datos no todos iguales). No todos los MLE son insesgados.
+Para datos i.i.d. x_i, L(θ)=∏f_θ(x_i). Es función de θ con datos fijos, no densidad de θ. Maximizar log L equivale por monotonía. Bernoulli: k=Σx_i, la log-verosimilitud y su derivada son
+
+$$
+\begin{aligned}
+\ell(p)&=k\ln p+(n-k)\ln(1-p),\\
+\ell'(p)&=\frac{k}{p}-\frac{n-k}{1-p}.
+\end{aligned}
+$$
+
+Igualar a cero y multiplicar por $p(1-p)$ da $k(1-p)=(n-k)p$, luego
+
+$$
+\widehat p=\frac{k}{n}.
+$$
+
+ Segunda derivada −k/p²−(n−k)/(1−p)²<0 interior si 0<k<n. Si k=0 o n el máximo es frontera 0 o 1. Para normal σ² conocida, ℓ=const−Σ(x_i−μ)²/(2σ²), máximo μ̂=x̄ (U02). Con ambos desconocidos, σ̂²_ML=Σ(x_i−x̄)²/n por derivar ℓ respecto a varianza positiva (si datos no todos iguales). No todos los MLE son insesgados.
 
 ### 6. Método de momentos y remuestreo
 Igualar momento empírico a teórico: en Poisson E[X]=λ ⇒ estimador media, también MLE (ℓ=−nλ+Σx lnλ−Σln(x!)). Bootstrap no paramétrico: remuestrear n observaciones con reemplazo de muestra, recalcular estadístico B veces; SD de réplicas aproxima error estándar bajo condiciones. Si observaciones anidadas, remuestrear unidades independientes (donantes) no células como si independientes. Bootstrap no corrige sesgo de selección ni inventa variación ausente.
@@ -105,7 +137,6 @@ Demostrar ley débil, insesgadez de s² y MLE Bernoulli; explicar condiciones.
 
 ### 15. Cierre
 Glosario: bias, consistency, standard error, likelihood, Fisher information, bootstrap.
-
 
 ## Referencias
 

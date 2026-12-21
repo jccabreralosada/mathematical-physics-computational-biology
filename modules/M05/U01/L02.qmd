@@ -36,11 +36,42 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: representar muchas medidas
 
-Una matriz de datos puede tener n muestras en filas y p características en columnas. Una fila es un vector de p números: por ejemplo intensidades normalizadas de tres proteínas. Un vector en R^p es una tupla ordenada de reales; el orden importa. Se suma componente a componente y se multiplica por un escalar en cada coordenada. La combinación lineal de vectores v₁,...,v_k es Σa_iv_i. Su conjunto es el subespacio generado: contiene cero (coeficientes cero), es cerrado bajo suma y producto escalar por distributividad. Una familia es linealmente independiente si la combinación que da cero exige todos los coeficientes cero. Base: familia independiente que genera el espacio; dimensión: tamaño de una base. Coordenadas dependen de la base.
+Un escalar es un solo número. Un vector es una lista ordenada de componentes, y una matriz organiza entradas en filas y columnas. En esta lección representaremos por defecto los vectores como columnas; la transpuesta los convierte en filas.
+
+$$
+a=3,\qquad
+\mathbf v=\begin{pmatrix}2\\1\\4\end{pmatrix}
+\quad(3\times1)
+$$
+
+$$
+\mathbf v^T=\begin{pmatrix}2&1&4\end{pmatrix}
+\quad(1\times3)
+$$
+
+$$
+A=\begin{pmatrix}2&1&4\\3&0&5\end{pmatrix}
+\quad(2\times3).
+$$
+
+La matriz $A$ puede representar dos muestras en filas y tres proteínas en columnas. La entrada $a_{23}=5$ pertenece a la muestra 2, proteína 3. La dimensión de un vector de tres componentes es tres como elemento de $\mathbb R^3$; su representación matricial puede ser $3\times1$ o $1\times3$, según la orientación.
+
+Se suma componente a componente y se multiplica por un escalar en cada coordenada. La combinación lineal de vectores $v_1,\ldots,v_k$ es $\sum_{i=1}^k a_i v_i$. Su conjunto es el subespacio generado: contiene cero (coeficientes cero), es cerrado bajo suma y producto escalar por distributividad. Una familia es linealmente independiente si la combinación que da cero exige todos los coeficientes cero. Base: familia independiente que genera el espacio; dimensión: tamaño de una base. Coordenadas dependen de la base.
 
 ### 2. Geometría y matrices
 
-Producto escalar $u^Tv=\sum_i u_iv_i$; norma euclidiana $\|v\|=\sqrt{v^Tv}$, distancia $\|u-v\|$. Para vectores no nulos, el coseno del ángulo es uᵀv/(||u||||v||). Se demuestra Cauchy–Schwarz considerando $\|u-tv\|^2=\|u\|^2-2t u^Tv+t^2\|v\|^2\ge0$: elegir t=uᵀv/||v||² da (uᵀv)²≤||u||²||v||²; igualdad si colineales. Ortogonalidad significa producto cero. Una matriz A de m×n representa aplicación lineal R^n→R^m; Ax es combinación de columnas con coeficientes x. Componer aplicaciones corresponde a AB, si dimensiones compatibles. Transpuesta intercambia filas y columnas; (AB)ᵀ=BᵀAᵀ por definición de entradas. Identidad I deja x intacto. En general AB≠BA.
+Producto escalar $u^Tv=\sum_i u_iv_i$; norma euclidiana $\|v\|=\sqrt{v^Tv}$, distancia $\|u-v\|$. Para vectores no nulos, el coseno del ángulo es uᵀv/(||u||||v||). Se demuestra Cauchy–Schwarz considerando $\|u-tv\|^2=\|u\|^2-2t u^Tv+t^2\|v\|^2\ge0$: elegir t=uᵀv/||v||² da (uᵀv)²≤||u||²||v||²; igualdad si colineales. Ortogonalidad significa producto cero. Una matriz A de m×n representa aplicación lineal R^n→R^m. El producto $Ax$ es combinación de columnas con coeficientes $x$. Por ejemplo,
+
+$$
+\begin{pmatrix}2&1\\3&4\end{pmatrix}
+\begin{pmatrix}1\\2\end{pmatrix}
+=
+\begin{pmatrix}2(1)+1(2)\\3(1)+4(2)\end{pmatrix}
+=
+\begin{pmatrix}4\\11\end{pmatrix}.
+$$
+
+Las dimensiones son $2\times2$ por $2\times1$, dando $2\times1$. En general $(AB)_{ij}=\sum_k a_{ik}b_{kj}$. Componer aplicaciones corresponde a AB, si dimensiones compatibles. Transpuesta intercambia filas y columnas; (AB)ᵀ=BᵀAᵀ por definición de entradas. Identidad I deja x intacto. En general AB≠BA.
 
 ![Vector x, proyección sobre la recta y residuo ortogonal.](../../../assets/m05/projection.png){fig-alt="Vector x, proyección sobre la recta y residuo ortogonal."}
 
@@ -48,21 +79,71 @@ Producto escalar $u^Tv=\sum_i u_iv_i$; norma euclidiana $\|v\|=\sqrt{v^Tv}$, dis
 
 ### 3. Sistemas lineales y eliminación
 
-Resolver Ax=b es hallar coordenadas de b en columnas de A. Para $2x+y=5$, $x-y=1$, suma filas tras multiplicar segunda por −2 y agregar a primera: 3y=3; y=1; x=2. Las operaciones elementales (intercambiar ecuaciones, multiplicar por no cero, agregar múltiplo de otra) son reversibles, preservan soluciones. Rango: número de pivotes de una reducción; corresponde a dimensión de espacio columna. Núcleo: soluciones Ax=0. Si rango r, hay n−r variables libres: rango–nulidad por parametrización de forma escalonada. Consistencia si b pertenece a espacio columna. Si solución particular x₀ existe, todas son x₀+z con Az=0 (restar ecuaciones). Única si núcleo trivial.
+Resolver Ax=b es hallar coordenadas de b en columnas de A. Para el sistema
+
+$$
+\begin{pmatrix}2&1\\1&-1\end{pmatrix}
+\begin{pmatrix}x\\y\end{pmatrix}
+=\begin{pmatrix}5\\1\end{pmatrix},
+$$
+
+formamos la matriz aumentada y restamos dos veces la segunda fila a la primera:
+
+$$
+\begin{aligned}
+&\left(\begin{array}{cc|c}2&1&5\\1&-1&1\end{array}\right)\\
+&\xrightarrow{F_1-2F_2}
+\left(\begin{array}{cc|c}0&3&3\\1&-1&1\end{array}\right).
+\end{aligned}
+$$
+
+La primera fila da $3y=3$, luego $y=1$; la segunda da $x=2$. Las operaciones elementales (intercambiar ecuaciones, multiplicar por no cero, agregar múltiplo de otra) son reversibles, preservan soluciones. Rango: número de pivotes de una reducción; corresponde a dimensión de espacio columna. Núcleo: soluciones Ax=0. Si rango r, hay n−r variables libres: rango–nulidad por parametrización de forma escalonada. Consistencia si b pertenece a espacio columna. Si solución particular x₀ existe, todas son x₀+z con Az=0 (restar ecuaciones). Única si núcleo trivial.
 
 ### 4. Determinante e inversa
 
-Para A=[[a,b],[c,d]], det=ad−bc. Si no cero,
-$$A^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.$$
+Para una matriz cuadrada de orden dos,
+
+$$
+A=\begin{pmatrix}a&b\\c&d\end{pmatrix},
+\qquad \det A=ad-bc.
+$$
+
+Si el determinante no es cero, su inversa es
+
+$$
+A^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.
+$$
+
 Multiplicar da diagonal ad−bc y fuera diagonal −ab+ba=0, etc., luego AA⁻¹=I. Si det=0, columnas dependientes: por ejemplo con a≠0, segunda=(b/a) primera pues d=bc/a; casos a=0 se verifican intercambiando filas o columna nula. Geométricamente |det| es factor de área; determinante negativo invierte orientación. Para matrices n×n, eliminación reduce a triangular; producto de pivotes ajustado por permutas y escalados da determinante. Invertibilidad equivale a rango n.
 
 ### 5. Proyección y mínimos cuadrados
 
-Para v no nulo, proyectar x sobre recta span(v) significa elegir av para minimizar distancia². Expandir $g(a)=x^Tx-2av^Tx+a^2v^Tv$. Derivar e igualar a cero: a=vᵀx/vᵀv; segunda derivada 2vᵀv>0 garantiza mínimo único. Residuo e=x−av cumple vᵀe=0. Proyector P=vvᵀ/(vᵀv) satisface P²=P y Pᵀ=P. Para varias columnas independientes X, minimizar ||y−Xβ||² da ecuaciones normales XᵀXβ=Xᵀy, porque derivada en dirección h es −2hᵀXᵀ(y−Xβ). XᵀX positiva definida: zᵀXᵀXz=||Xz||²>0 para z≠0. Proyección única; si columnas dependientes, predicción puede ser única sin coeficientes únicos. U06 desarrolla inferencia.
+Para v no nulo, proyectar x sobre recta span(v) significa elegir av para minimizar distancia². Expandir $g(a)=x^Tx-2av^Tx+a^2v^Tv$. Derivar e igualar a cero: obtenemos
+
+$$
+a=\frac{v^Tx}{v^Tv},\qquad
+P=\frac{vv^T}{v^Tv}.
+$$
+
+Aquí $a$ es un escalar y $P$ una matriz. La segunda derivada 2vᵀv>0 garantiza mínimo único. Residuo e=x−av cumple vᵀe=0. El proyector $P$ satisface P²=P y Pᵀ=P. Para varias columnas independientes X, minimizar ||y−Xβ||² da ecuaciones normales XᵀXβ=Xᵀy, porque derivada en dirección h es −2hᵀXᵀ(y−Xβ). XᵀX positiva definida: zᵀXᵀXz=||Xz||²>0 para z≠0. Proyección única; si columnas dependientes, predicción puede ser única sin coeficientes únicos. U06 desarrolla inferencia.
 
 ### 6. Cálculo reproducible
 
-No formar la inversa explícita para resolver grandes sistemas: factorización QR o SVD evita agravar condicionamiento de ecuaciones normales. En dos variables se resuelve por eliminación. Para A=[[1,1],[1,1,0001]], b=(2,2,0001), solución (1,1). Alterar b₂ por 0,0001 produce (0,2): pequeña perturbación, gran cambio de coeficientes. Comprueba residuo y no confundas residuo pequeño con solución estable.
+No formar la inversa explícita para resolver grandes sistemas: factorización QR o SVD evita agravar condicionamiento de ecuaciones normales. Consideremos
+
+$$
+A=\begin{pmatrix}1&1\\1&1{,}0001\end{pmatrix},
+\qquad b=\begin{pmatrix}2\\2{,}0001\end{pmatrix}.
+$$
+
+Restando las ecuaciones se obtiene $0{,}0001x_2=0{,}0001$, así que $x_2=1$ y $x_1=1$. Si alteramos solo $b_2$ en 0,0001,
+
+$$
+b'=\begin{pmatrix}2\\2{,}0002\end{pmatrix},
+\qquad x'=\begin{pmatrix}0\\2\end{pmatrix}.
+$$
+
+Pequeña perturbación, gran cambio de coeficientes. Comprueba residuo y no confundas residuo pequeño con solución estable.
 
 ## Nivel avanzado
 
@@ -86,7 +167,7 @@ x=(3,1), v=(1,2). vᵀx=5, vᵀv=5, a=1, proyección=(1,2). Residuo=(2,−1), pr
 ### 11. Ejercicios independientes
 
 1. Resuelve 3x+y=7, x+y=3.
-2. Calcula rango y núcleo de [[1,2],[2,4]].
+2. Calcula rango y núcleo de $\begin{pmatrix}1&2\\2&4\end{pmatrix}$.
 3. Proyecta (2,3) sobre (2,0), y verifica distancia.
 
 <details>
@@ -109,7 +190,6 @@ Rehacer derivación de proyección, identificar consistencia y explicar rango de
 
 ### 15. Cierre
 Glosario: rank, null space, span, basis, projection, condition. Repasa con nuevos vectores y verifica dimensiones explícitamente.
-
 
 ## Referencias
 

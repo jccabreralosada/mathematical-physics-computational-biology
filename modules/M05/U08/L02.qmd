@@ -47,7 +47,11 @@ Distancia métrica d cumple no negatividad, d(x,y)=0 iff x=y, simetría y desigu
 
 ### 3. k-means y objetivo
 Para k no vacío, partición labels c_i∈{1,…,k} y centroides μ_j,
-$$J=\sum_{j=1}^k\sum_{i:c_i=j}\|x_i-\mu_j\|^2.$$
+
+$$
+J=\sum_{j=1}^k\sum_{i:c_i=j}\|x_i-\mu_j\|^2.
+$$
+
 Fijada partición, expandir x_i−μ_j=(x_i−x̄_j)+(x̄_j−μ_j); cruzado desaparece, J_j=Σ||x_i−x̄_j||²+n_j||x̄_j−μ_j||². Mínimo único μ_j=x̄_j. Fijados centroides, mínimo para cada i es grupo de menor distancia², independiente de otros puntos salvo requisito no vacío. Lloyd alterna asignar al más cercano y actualizar medias. Cada paso no aumenta J; J≥0, converge en valores. Con número finito de particiones, reglas deterministas y sin empates/ciclos ni clusters vacíos, termina en partición estable. No garantiza mínimo global: inicialización influye. Grupos vacíos necesitan regla explícita (reinicializar o declarar fallo). Repetir semillas y reportar solución y estabilidad. k=1 media global; k=n objetivo cero pero no útil; J no aumenta con k porque subdividir no empeora mínimo óptimo.
 
 ### 4. Clustering jerárquico
@@ -100,7 +104,6 @@ Derivar actualización de centroides y Ward, explicar limitación de objetivo y 
 
 ### 15. Cierre
 Glosario: cluster, centroid, linkage, silhouette, unsupervised learning, stability. Revisar junto con PCA antes de M06.
-
 
 ## Referencias
 
