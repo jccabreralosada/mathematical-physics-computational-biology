@@ -70,3 +70,8 @@
 - Desarrollo de matemáticas, probabilidad y bioestadística (8 unidades, 16 lecciones, 48 objetivos, 45 h orientativas).
 - Figuras matemáticas reproducibles, notebook de Python estándar ejecutado, proyecto de simulación de experimento con multiplicidad, dependencia, potencia y confusión de lote; resultados y limitaciones.
 - Bibliografía trazable, cobertura, pruebas automatizadas y navegación secuencial M04→M05. Estado in_review, no autoriza inicio formal.
+
+## 2026-12-21 — M05, notación y conexiones estadísticas
+- Formato matricial y fracciones verticales, derivaciones escalonadas; norma editorial permanente.
+- Derivación de la CDF normal mediante erf y erfc, regresión condicional gaussiana, MCO/MV, varianza residual, heterocedasticidad y contraste con GLM de conteos y binarios.
+- Referencias, pruebas y registro de revisión; sin cambiar currículo ni habilitar estudio formal.

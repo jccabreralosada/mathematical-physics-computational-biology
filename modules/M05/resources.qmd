@@ -19,7 +19,7 @@ El contenido del sitio es autónomo. Estas referencias amplían y contrastan, no
 | U01 | Strang, [MIT 18.06](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/), eliminación, espacios vectoriales, ortogonalidad y proyecciones; OpenIntro, visualización y escalas. |
 | U02 | MIT 18.06, eigenvalues, eigenvectors, symmetric matrices; [OpenIntro Statistics](https://www.openintro.org/book/os/), caps. 1–2 (datos y resúmenes). |
 | U03 | Ross, *A First Course in Probability*, 8.ª ed., caps. 1–4 (conteo, axiomas, condicionales y variables); OpenIntro cap. 3. |
-| U04 | Ross, distribuciones discretas y continuas; OpenIntro cap. 4; Holmes y Huber, [MSMB](https://www.huber.embl.de/msmb/), Generative Models for Discrete Data, Mixture Models, High-Throughput Count Data. |
+| U04 | Ross, distribuciones discretas y continuas; OpenIntro cap. 4; Holmes y Huber, [MSMB](https://www.huber.embl.de/msmb/), Generative Models for Discrete Data, Mixture Models, High-Throughput Count Data; [NIST DLMF §7.2](https://dlmf.nist.gov/7.2), definición de erf y erfc. |
 | U05 | OpenIntro caps. 5–7, inferencia; MSMB, Statistical Modeling y Testing; Ross, esperanza y teoremas límite. |
 | U06 | OpenIntro caps. 8–9; [ISL](https://www.statlearning.com/), cap. 3; MSMB, Testing y High-Throughput Count Data; [Benjamini y Hochberg (1995)](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x), artículo original. |
 | U07 | MSMB, Design of High Throughput Experiments and their Analyses; OpenIntro cap. 1 (diseño), caps. 5–7 (inferencia); simulación de autoría del curso. |

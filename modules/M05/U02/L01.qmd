@@ -40,7 +40,46 @@ Una matriz representa una transformación. Algunas direcciones se transforman ú
 
 ### 2. Cálculo en dimensión dos
 
-Reordenar $Av=\lambda v$ da $(A-\lambda I)v=0$. Existe solución no trivial si y solo si A−λI es singular, $\det(A-\lambda I)=0$. Para A=[[2,1],[1,2]], det=(2−λ)²−1=λ²−4λ+3=(λ−1)(λ−3). λ₁=3: −x+y=0 ⇒ v₁=(1,1)/√2. λ₂=1: x+y=0 ⇒ v₂=(1,−1)/√2. Normalizar divide por norma. Producto v₁ᵀv₂=0. A estira tres veces la diagonal ascendente y una la descendente.
+Partimos de la definición de autovector no nulo, $Av=\lambda v$. Reordenando,
+
+$$
+(A-\lambda I)v=0.
+$$
+
+Una solución no trivial existe si y solo si $A-\lambda I$ es singular. Tomemos la matriz
+
+$$
+A=\begin{pmatrix}2&1\\1&2\end{pmatrix}.
+$$
+
+Restar $\lambda$ de las entradas diagonales permite calcular el polinomio característico:
+
+$$
+\begin{aligned}
+\det(A-\lambda I)
+&=\begin{vmatrix}2-\lambda&1\\1&2-\lambda\end{vmatrix}\\
+&=(2-\lambda)^2-1\\
+&=(\lambda-1)(\lambda-3).
+\end{aligned}
+$$
+
+Por tanto, $\lambda_1=3$ y $\lambda_2=1$. Para $\lambda_1=3$,
+
+$$
+\begin{pmatrix}-1&1\\1&-1\end{pmatrix}
+\begin{pmatrix}x\\y\end{pmatrix}
+=\begin{pmatrix}0\\0\end{pmatrix}.
+$$
+
+La primera fila exige $y=x$; la segunda es redundante. Una dirección es $(1,1)^T$, de norma $\sqrt{1^2+1^2}=\sqrt2$. Para $\lambda_2=1$, las filas de $A-I$ exigen $x+y=0$. Normalizamos ambas direcciones:
+
+$$
+v_1=\frac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},
+\qquad
+v_2=\frac{1}{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}.
+$$
+
+Verificamos que $v_1^Tv_2=\frac{1-1}{2}=0$. Multiplicar por $A$ estira tres veces la diagonal ascendente y deja intacta la magnitud de la descendente. Las flechas de la figura muestran esas imágenes de vectores unitarios, no nuevas bases de magnitud arbitraria.
 
 ![Círculo unitario, transformación por matriz simétrica y direcciones propias.](../../../assets/m05/eigen.png){fig-alt="Círculo unitario, transformación por matriz simétrica y direcciones propias."}
 
@@ -50,25 +89,47 @@ Reordenar $Av=\lambda v$ da $(A-\lambda I)v=0$. Existe solución no trivial si y
 
 Para A=Aᵀ, si Av=λv, Aw=μw con reales, entonces vᵀAw=μvᵀw y también (Av)ᵀw=λvᵀw. Restar: (λ−μ)vᵀw=0, por tanto λ≠μ implica ortogonalidad. Para demostrar existencia de autovector real, maximizar q(x)=xᵀAx en esfera ||x||=1 (compacta, q continua). Sea v maximizador. Para w ortogonal a v, curva x(t)=(v+tw)/||v+tw|| tiene derivada w en t=0. Derivada de q es 2wᵀAv=0. Entonces Av no tiene componente perpendicular a v, es λv con λ=vᵀAv. Complemento ortogonal invariante: si w⊥v, vᵀAw=(Av)ᵀw=0. Restringir A a este subespacio sigue siendo simétrica; repetir por inducción hasta dimensión uno. Así existe base ortonormal de autovectores, incluso cuando $\lambda$ se repite (teorema espectral simétrico).
 
-$$A=Q\Lambda Q^T,\qquad Q^TQ=I.$$
+$$
+A=Q\Lambda Q^T,\qquad Q^TQ=I.
+$$
 
 ### 4. Descomposición espectral y cociente de Rayleigh
 
-Apilar autovectores en Q, AQ=QΛ ⇒ A=QΛQᵀ. Para x=Qz, ||x||²=Σz_i² y xᵀAx=Σλ_i z_i². El cociente xᵀAx/xᵀx es promedio ponderado de autovalores con pesos z_i²/Σz_i²; máximo λ_max y mínimo λ_min, alcanzables en autovectores. Una matriz es semidefinida positiva si xᵀAx≥0 para todo x, equivalente a todos λ≥0 para simétricas. La igualdad para algunos x≠0 indica núcleo. La traza (suma diagonal) es Σλ porque tr(BC)=tr(CB), por intercambiar índices en ΣB_ij C_ji. El determinante es producto de λ porque det(Q)det(Qᵀ)=1. 
+Apilar autovectores en Q, AQ=QΛ ⇒ A=QΛQᵀ. Para x=Qz, ||x||²=Σz_i² y xᵀAx=Σλ_i z_i². El cociente de Rayleigh es
+
+$$
+R_A(x)=\frac{x^TAx}{x^Tx}
+=\frac{\sum_i\lambda_i z_i^2}{\sum_i z_i^2}.
+$$
+
+Es un promedio ponderado de autovalores; máximo λ_max y mínimo λ_min, alcanzables en autovectores. Una matriz es semidefinida positiva si xᵀAx≥0 para todo x, equivalente a todos λ≥0 para simétricas. La igualdad para algunos x≠0 indica núcleo. La traza (suma diagonal) es Σλ porque tr(BC)=tr(CB), por intercambiar índices en ΣB_ij C_ji. El determinante es producto de λ porque det(Q)det(Qᵀ)=1. 
 
 ### 5. Covarianza y espectro
 
-Si Z es n×p centrada, $C=Z^TZ/(n-1)$, $n>1$. C es simétrica; xᵀCx=||Zx||²/(n−1)≥0. Cada λ mide variación en dirección asociada, no tasa causal. En dos dimensiones C=[[4,2],[2,1]], tr=5, det=0, λ=5,0; primera dirección (2,1)/√5. Datos viven sobre recta; segunda dimensión no tiene variación. SVD (descomposición en valores singulares) generaliza a matrices rectangulares: Z=UΣVᵀ con singularidades s_i=√((n−1)λ_i); las columnas V diagonalizan ZᵀZ. Para s_i>0, u_i=Zv_i/s_i, y u_iᵀu_j=δ_ij por ortonormalidad. Las direcciones nulas se completan con bases ortonormales.
+Si Z es n×p centrada, $C=\frac{Z^TZ}{n-1}$, $n>1$. C es simétrica; xᵀCx=||Zx||²/(n−1)≥0. Cada λ mide variación en dirección asociada, no tasa causal. En dos dimensiones consideramos
+
+$$
+C=\begin{pmatrix}4&2\\2&1\end{pmatrix},
+\quad v_1=\frac{1}{\sqrt5}\begin{pmatrix}2\\1\end{pmatrix}.
+$$
+
+La traza es 5, el determinante 0 y los autovalores 5 y 0. Datos viven sobre recta; segunda dimensión no tiene variación. SVD (descomposición en valores singulares) generaliza a matrices rectangulares: Z=UΣVᵀ con singularidades s_i=√((n−1)λ_i); las columnas V diagonalizan ZᵀZ. Para s_i>0, u_i=Zv_i/s_i, y u_iᵀu_j=δ_ij por ortonormalidad. Las direcciones nulas se completan con bases ortonormales.
 
 ### 6. Algoritmos y comprobación
 
-Para matriz 2×2 simétrica, λ±=(a+d±√((a−d)²+4b²))/2 (fórmula cuadrática). Verifica Av−λv por norma, QᵀQ≈I y reconstrucción. Para matrices grandes, algoritmos QR/SVD; iteración de potencia multiplica y normaliza, converge a autovector dominante si |λ₁|>|λ₂| y componente inicial no nula (expandir x en base y dividir por λ₁^k). Signo puede alternar si λ₁ negativo. Con espectro repetido no hay identificabilidad de orientación dentro del subespacio.
+Para matriz 2×2 simétrica, la fórmula cuadrática da
+
+$$
+\lambda_\pm=\frac{a+d\pm\sqrt{(a-d)^2+4b^2}}{2}.
+$$
+
+ Verifica Av−λv por norma, QᵀQ≈I y reconstrucción. Para matrices grandes, algoritmos QR/SVD; iteración de potencia multiplica y normaliza, converge a autovector dominante si |λ₁|>|λ₂| y componente inicial no nula (expandir x en base y dividir por λ₁^k). Signo puede alternar si λ₁ negativo. Con espectro repetido no hay identificabilidad de orientación dentro del subespacio.
 
 ## Nivel avanzado
 
 ### 7. No generalizar el teorema
 
-A=[[1,1],[0,1]] tiene λ=1 doble, ecuación y=0; solo un autovector independiente. No es diagonalizable, no es simétrica. Una rotación 90° real tiene polinomio λ²+1 y no autovectores reales. En redes dirigidas o modelos de dinámica no simétricos se requieren herramientas adicionales; no emplear PCA como análisis general de estabilidad.
+$A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ tiene λ=1 doble, ecuación y=0; solo un autovector independiente. No es diagonalizable, no es simétrica. Una rotación 90° real tiene polinomio λ²+1 y no autovectores reales. En redes dirigidas o modelos de dinámica no simétricos se requieren herramientas adicionales; no emplear PCA como análisis general de estabilidad.
 
 ### 8. Aplicación física y ómica
 
@@ -81,12 +142,18 @@ Comparar modos normales de sistemas acoplados, matrices de covarianza económica
 
 ### 10. Ejemplo guiado
 
-A=[[3,0],[0,1]]. λ=3,1, e₁,e₂. Para x=(1,2), cociente=(3+4)/5=1,4 entre 1 y 3. A²x=(9,2), verificable aplicando dos veces.
+Sea
+
+$$
+A=\begin{pmatrix}3&0\\0&1\end{pmatrix}.
+$$
+
+ λ=3,1, e₁,e₂. Para x=(1,2), cociente=(3+4)/5=1,4 entre 1 y 3. A²x=(9,2), verificable aplicando dos veces.
 
 ### 11. Ejercicios independientes
 
-1. Encuentra λ y v de [[5,2],[2,5]].
-2. Demuestra que [[1,2],[2,1]] no es semidefinida positiva.
+1. Encuentra λ y v de $\begin{pmatrix}5&2\\2&5\end{pmatrix}$.
+2. Demuestra que $\begin{pmatrix}1&2\\2&1\end{pmatrix}$ no es semidefinida positiva.
 3. Si Z posee rango 2 y p=5, ¿cuántos autovalores positivos tiene C?
 
 <details>
@@ -109,7 +176,6 @@ Demostrar ortogonalidad y teorema espectral simétrico; identificar un contraeje
 
 ### 15. Cierre
 Glosario: eigenvalue, eigenvector, spectral decomposition, Rayleigh quotient, singular value. Repasar con matrices diagonales y no simétricas.
-
 
 ## Referencias
 

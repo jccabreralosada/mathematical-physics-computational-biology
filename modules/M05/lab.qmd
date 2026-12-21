@@ -30,7 +30,7 @@ Para tres filas (−2,−1),(0,0),(2,1), calcula manual y computacionalmente cov
 <details>
 <summary>Comprobación</summary>
 
-C=[[4,2],[2,1]], tr=5, det=0; λ=5 y 0. Dirección principal ±(2,1)/√5, el signo no altera proyección. Con multiplicador 10, C=[[4,20],[20,100]], λ=104,0 y dirección proporcional a (2,10). Estandarizar ambas columnas conduce a C=[[1,1],[1,1]].
+$C=\begin{pmatrix}4&2\\2&1\end{pmatrix}$, tr=5, det=0; λ=5 y 0. Dirección principal ±(2,1)/√5, el signo no altera proyección. Con multiplicador 10, $C=\begin{pmatrix}4&20\\20&100\end{pmatrix}$, λ=104,0 y dirección proporcional a (2,10). Estandarizar ambas columnas conduce a $C=\begin{pmatrix}1&1\\1&1\end{pmatrix}$.
 
 </details>
 

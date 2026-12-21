@@ -53,7 +53,11 @@ Para P(B)>0, $P(A|B)=P(A\cap B)/P(B)$: restringir espacio a B y renormalizar. Mu
 ### 4. Ley total y Bayes
 
 Si B₁…B_k particionan Ω y P(B_i)>0, A se descompone en uniones disjuntas A∩B_i, luego
-$$P(A)=\sum_i P(A|B_i)P(B_i).$$
+
+$$
+P(A)=\sum_i P(A|B_i)P(B_i).
+$$
+
 Por definición, $P(B_j|A)=P(A|B_j)P(B_j)/P(A)$ para P(A)>0. Sustituir ley total da Bayes. P(B_j) es previa; P(A|B_j) verosimilitud del resultado condicionado a hipótesis; P(B_j|A) posterior. No invertir condicional sin tasas base. En clasificador ficticio de estados A (proporción 1%), sensibilidad 0,9 y tasa falso positivo 0,05, P(positivo)=0,9·0,01+0,05·0,99=0,0585; P(A|positivo)=0,009/0,0585≈0,15385. No es prueba real de diagnóstico.
 
 ### 5. Odds y actualizaciones
@@ -106,7 +110,6 @@ Demostrar Bayes a partir de axiomas y explicar diferencia entre disjunción e in
 
 ### 15. Cierre
 Glosario: sample space, event, prior, likelihood, posterior, conditional independence. Retomar Bayes cuando se estudie inferencia bayesiana.
-
 
 ## Referencias
 

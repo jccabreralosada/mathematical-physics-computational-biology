@@ -47,7 +47,11 @@ Para n muestras por grupo, G características y m₁ con efecto δ, genera Y_{ig
 
 ### 3. Distribución de diferencia y potencia
 Medias independientes de ε para grupos de n unidades tienen varianza σ²/n cada una; restar da varianza 2σ²/n. Como normales, D_g~N(δ_g,2σ²/n) en balance (o media δ_g+γ_g si confusión). Z_g=D_g/(σ√(2/n)) estándar bajo nulo de δ=0 en balance. Bajo alternativa δ, Z~N(δ/SE,1). Prueba bilateral α con c=Φ⁻¹(1−α/2); potencia:
-$$P(Z<-c)+P(Z>c)=\Phi(-c-\delta/SE)+1-\Phi(c-\delta/SE).$$
+
+$$
+P(Z<-c)+P(Z>c)=\Phi(-c-\delta/SE)+1-\Phi(c-\delta/SE).
+$$
+
 Al aumentar n, SE decrece, potencia aumenta para efecto fijo no cero. Si σ desconocida, usar contraste t apropiado; la simulación no justifica usar z en datos reales.
 
 ### 4. Estimar error Monte Carlo
@@ -100,7 +104,6 @@ Derivar potencia teórica, identificar unidades y comunicar incertidumbre de sim
 
 ### 15. Cierre
 Glosario: Monte Carlo, data-generating process, simulation study, calibration, empirical power.
-
 
 ## Referencias
 

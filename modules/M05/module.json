@@ -135,7 +135,8 @@
     "msmb2019",
     "openintro2019",
     "ross2010",
-    "strang2010"
+    "strang2010",
+    "nist_dlmf_erf"
   ],
   "project_ids": [
     "M05.P01"

@@ -36,10 +36,77 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: relación ajustada entre variables
 
-Regresión expresa una media condicional: Y_i=β₀+β₁x_i+ε_i. β₀ intercepto cuando x=0 (puede carecer de interpretación si fuera de dominio), β₁ cambio medio de Y por unidad de x; ε es variación no explicada por modelo. Para inferir media condicional, E[ε|X]=0. La regresión no prueba dirección causal. Por ejemplo intensidad de proteína y concentración en calibración pueden asociarse, pero en datos observacionales, ambas pueden depender de lote o tipo celular.
+La regresión modela una característica de la distribución de $Y$ dado $X$. Empezamos con un modelo aditivo:
+
+$$
+Y=f(X)+\varepsilon.
+$$
+
+En el caso lineal simple, $f(X)=\beta_0+\beta_1X$. El intercepto indica la media en $X=0$ (si tiene sentido físico); la pendiente mide el cambio medio por unidad de $X$. El error $\varepsilon$ representa variación no explicada, no solo ruido instrumental.
+
+Para interpretar $f$ como media condicional necesitamos $\mathbb E[\varepsilon\mid X]=0$, no únicamente media marginal cero. Por linealidad,
+
+$$
+\begin{aligned}
+\mathbb E[Y\mid X=x]
+&=f(x)+\mathbb E[\varepsilon\mid X=x]\\
+&=f(x).
+\end{aligned}
+$$
+
+Si la media condicional del error fuera una constante no nula, se podría absorber en el intercepto; si dependiera de $x$, revelaría una función de media mal especificada.
+
+**Distribución del error y de la respuesta.** Un supuesto más fuerte es
+
+$$
+\varepsilon\mid X=x\sim\mathcal N(0,\sigma^2).
+$$
+
+Fijado $X=x$, $f(x)$ es constante. Para cualquier $y$,
+
+$$
+\begin{aligned}
+P(Y\le y\mid X=x)
+&=P(\varepsilon\le y-f(x)\mid X=x)\\
+&=\Phi\left(\frac{y-f(x)}{\sigma}\right).
+\end{aligned}
+$$
+
+Al derivar con respecto a $y$, la densidad condicional es
+
+$$
+f_{Y\mid X}(y\mid x)=\frac{1}{\sigma\sqrt{2\pi}}
+\exp\left(-\frac{(y-f(x))^2}{2\sigma^2}\right).
+$$
+
+En consecuencia,
+
+$$
+Y\mid X=x\sim\mathcal N(f(x),\sigma^2).
+$$
+
+La función de media desplaza la distribución; la desviación estándar controla su ancho. No hace falta postular por separado independencia entre $\varepsilon$ y $X$ para esta derivación: ya especificamos la ley condicional. Independencia entre observaciones es otro supuesto. Tampoco se deduce normalidad marginal de $Y$: al variar $X$ se mezclan distribuciones con distintos centros.
+
+En calibración de una proteína, la señal podría fluctuar alrededor de una curva de concentración. En datos observacionales, ambas pueden depender de lote o tipo celular; la regresión no demuestra causalidad.
 
 ### 2. Recta y residuo
-Predicción ŷ_i=b₀+b₁x_i; residuo e_i=y_i−ŷ_i, observable tras ajustar; error ε_i no se observa. Mínimos cuadrados ordinarios (OLS) minimiza SSE=Σe_i². En x=(0,1,2), y=(1,2,4), la línea no pasa por todos los puntos; el mejor ajuste en pérdida cuadrática equilibra residuos. Interpolación dentro de dominio no implica extrapolación válida, y predicción individual es más incierta que estimación de media.
+Denotamos por $y_i$ el valor observado y por $\widehat y_i$ la predicción ajustada. Distinguimos
+
+$$
+\begin{aligned}
+\varepsilon_i&=y_i-f(x_i),\\
+e_i&=y_i-\widehat y_i.
+\end{aligned}
+$$
+
+El primer término es el error teórico, el segundo es el residuo observado. El primero depende de parámetros poblacionales desconocidos; el segundo se calcula después del ajuste. Mínimos cuadrados ordinarios (MCO u OLS) minimiza
+
+$$
+\operatorname{SSE}(\beta)=\sum_{i=1}^n
+(y_i-\beta_0-\beta_1x_i)^2.
+$$
+
+En tres observaciones con $x=(0,1,2)$, $y=(1,2,4)$, ninguna recta pasa por todos los puntos. El criterio cuadrático equilibra desviaciones. Interpolación no implica extrapolación válida; una observación futura contiene variación adicional respecto a la media.
 
 ![Recta OLS calculada, residuos discontinuos.](../../../assets/m05/regression.png){fig-alt="Recta OLS calculada, residuos discontinuos."}
 
@@ -47,22 +114,166 @@ Predicción ŷ_i=b₀+b₁x_i; residuo e_i=y_i−ŷ_i, observable tras ajustar; 
 
 ### 3. Derivación OLS simple
 Derivadas de SSE respecto b₀, b₁: −2Σ(y_i−b₀−b₁x_i)=0 y −2Σx_i(y_i−b₀−b₁x_i)=0. Primera da b₀=ȳ−b₁x̄. Sustituir en segunda:
-$$\hat\beta_1=\frac{\sum (x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2},\quad \hat\beta_0=\bar y-\hat\beta_1\bar x.$$
+
+$$
+\hat\beta_1=\frac{\sum (x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2},\quad \hat\beta_0=\bar y-\hat\beta_1\bar x.
+$$
+
 Si Sxx>0, matriz diseño [1,x] rango 2; por convexidad estricta de SSE en parámetros (Hessiana 2XᵀX positiva definida), mínimo único. Residuo ortogonal a columna unos y x, de forma que Σe=0, Σxe=0. De y−ȳ=(ŷ−ȳ)+e y ortogonalidad, SST=SSR+SSE. R²=1−SSE/SST si SST>0, entre 0 y 1 para OLS con intercepto en entrenamiento. R² alto no implica validez causal ni predictiva externa.
 
 ### 4. Inferencia en el modelo lineal
-Con X fija, errores independientes media cero, Var=σ² común, β̂₁=β₁+Σ(x_i−x̄)ε_i/Sxx. E=β₁. Var=σ²Σ(x_i−x̄)²/Sxx²=σ²/Sxx. Para matriz completa β̂=(XᵀX)⁻¹Xᵀy; E β̂=β y Cov β̂=σ²(XᵀX)⁻¹ por covarianza de transformación lineal. Proyector H=X(XᵀX)⁻¹Xᵀ. e=(I−H)ε. E SSE=σ² tr(I−H)=σ²(n−p), p número de parámetros (tr H=p por propiedad cíclica). s_e²=SSE/(n−p). Con errores gaussianos, rotar en espacio columna y complemento prueba independencia de β̂ y SSE/σ²~χ²_{n−p}; t para contraste de coeficiente usa SE=s_e√[(XᵀX)⁻¹_jj]. Intervalo para media en x₀ usa Var predicción media σ²x₀ᵀ(XᵀX)⁻¹x₀; para observación independiente futura añade σ² de su error.
+**De normalidad a máxima verosimilitud.** Con observaciones condicionalmente independientes y errores gaussianos de varianza común positiva, la verosimilitud es producto de densidades. $X$ representa la matriz de diseño, $\beta$ el vector de $p$ parámetros (incluido el intercepto si lo hay):
+
+$$
+L(\beta,\sigma^2)=\prod_{i=1}^n
+\frac{1}{\sqrt{2\pi\sigma^2}}
+\exp\left(-\frac{(y_i-x_i^T\beta)^2}{2\sigma^2}\right).
+$$
+
+Tomando logaritmos y agrupando,
+
+$$
+\begin{aligned}
+\ell(\beta,\sigma^2)&=-\frac n2\ln(2\pi\sigma^2)\\
+&\quad-\frac{\operatorname{SSE}(\beta)}{2\sigma^2}.
+\end{aligned}
+$$
+
+Para cualquier $\sigma^2>0$ fijo, maximizar $\ell$ respecto a $\beta$ equivale a minimizar SSE. Si $X$ tiene rango columna completo, las ecuaciones normales de U01 dan
+
+$$
+\widehat\beta=(X^TX)^{-1}X^Ty.
+$$
+
+Para estimar la varianza, sea $v=\sigma^2$. Derivamos en $\widehat\beta$:
+
+$$
+\frac{\partial\ell}{\partial v}
+=-\frac{n}{2v}+\frac{\mathrm{SSE}}{2v^2}.
+$$
+
+Si SSE es positiva, el máximo ocurre en $\widehat\sigma^2_{\mathrm{MV}}=\frac{\mathrm{SSE}}{n}$. Si SSE es cero no hay máximo finito con varianza estrictamente positiva. La normalidad explica esta equivalencia con máxima verosimilitud, pero no es necesaria para definir MCO ni para que sea insesgado con media condicional cero.
+
+**Propiedades de MCO.** Para diseño fijo de rango completo, $\mathbb E[\varepsilon\mid X]=0$ y $\operatorname{Cov}(\varepsilon\mid X)=\sigma^2I$, sustituimos $y=X\beta+\varepsilon$:
+
+$$
+\widehat\beta=\beta+(X^TX)^{-1}X^T\varepsilon.
+$$
+
+De aquí $\mathbb E[\widehat\beta\mid X]=\beta$ y, mediante la regla de covarianza para transformaciones lineales,
+
+$$
+\operatorname{Cov}(\widehat\beta\mid X)=\sigma^2(X^TX)^{-1}.
+$$
+
+En regresión simple, si $S_{xx}=\sum_i(x_i-\bar x)^2>0$, la varianza de la pendiente es $\sigma^2/S_{xx}$. Definimos el proyector
+
+$$
+H=X(X^TX)^{-1}X^T.
+$$
+
+Como $HX=X$, $H^T=H$ y $H^2=H$,
+
+$$
+\begin{aligned}
+e&=(I-H)y=(I-H)\varepsilon,\\
+\operatorname{Cov}(e\mid X)&=\sigma^2(I-H).
+\end{aligned}
+$$
+
+Los residuos no son errores i.i.d.: sus varianzas son $\sigma^2(1-H_{ii})$ y pueden estar correlacionados. Para $n>p$, $\operatorname{tr}(H)=p$ por ciclicidad de traza. Como $\mathrm{SSE}=e^Te$, la esperanza es
+
+$$
+\mathbb E[\mathrm{SSE}\mid X]=\sigma^2(n-p).
+$$
+
+El estimador insesgado de ruido resulta
+
+$$
+s_e^2=\frac{1}{n-p}\sum_{i=1}^n e_i^2.
+$$
+
+No coincide con máxima verosimilitud, que divide por $n$. Los $p$ grados de libertad consumidos corresponden al espacio columna del diseño. Con errores gaussianos, la rotación ortonormal al espacio columna y su complemento produce componentes normales independientes; SSE dividida por $\sigma^2$ es suma de cuadrados de $n-p$ normales estándar, es decir $\chi^2_{n-p}$, independiente de $\widehat\beta$. Esto habilita inferencia exacta t y F bajo los supuestos. Por ejemplo,
+
+$$
+\operatorname{SE}(\widehat\beta_j)=s_e
+\sqrt{[(X^TX)^{-1}]_{jj}}.
+$$
+
+Para nueva fila $x_0^T$, la varianza de estimar la media es $\sigma^2x_0^T(X^TX)^{-1}x_0$; predecir una observación futura independiente añade $\sigma^2$.
 
 ### 5. Regresión múltiple y confusión
 Y=β₀+β₁X+β₂Z+ε. Coeficiente β₁ es cambio medio asociado a X manteniendo Z fija. Si se omite Z, pendiente poblacional simple Cov(X,Y)/Var X=β₁+β₂Cov(X,Z)/Var X bajo E[ε|X,Z]=0. Derivación: linealidad de covarianza y Cov(X,ε)=0 por esperanza condicional. Si Z asociado a X y Y, aparece sesgo de variable omitida respecto al coeficiente ajustado. Ajustar por mediadores o variables de selección puede también distorsionar estimandos causales; no ajustar todo automáticamente. Si X y Z colineales, imposible separar efectos sin restricciones.
 
 ### 6. Diagnóstico
-Graficar residuos vs ajustados para curvatura o varianza no constante; Q–Q para colas; comprobar observaciones influyentes y documentación (no descartar por inconveniencia). Heterocedasticidad no invalida necesariamente estimación de media bajo exogeneidad, pero SE clásico falla; usar inferencia robusta o modelo de varianza. Validar por sujeto/lote, no dividir réplicas del mismo donante entre entrenamiento y prueba. 
+Graficar residuos frente a ajustados permite buscar curvatura o dispersión no constante; Q–Q permite revisar colas. Investigar observaciones influyentes y documentar su origen, no descartarlas por inconveniencia.
+
+**Homocedasticidad y heterocedasticidad.** En el primer caso, $\operatorname{Var}(\varepsilon\mid X=x)=\sigma^2$ para todo $x$. En el segundo, la varianza depende de $x$; un modelo normal condicional posible es
+
+$$
+Y\mid X=x\sim\mathcal N(f(x),\sigma^2(x)).
+$$
+
+Una calibración puede tener la media correcta, pero mayor ruido a mayor concentración. MCO puede seguir siendo insesgado bajo media condicional cero, aunque los errores estándar clásicos ya no sean válidos en general.
+
+Si las observaciones son independientes y las varianzas $\sigma_i^2$ son conocidas, la log-verosimilitud normal contiene
+
+$$
+-\frac12\sum_{i=1}^n
+\frac{(y_i-x_i^T\beta)^2}{\sigma_i^2}.
+$$
+
+Maximizar respecto a $\beta$ equivale a mínimos cuadrados ponderados, con pesos $w_i=1/\sigma_i^2$. Cuando las varianzas no se conocen, se puede modelarlas o emplear errores estándar robustos bajo sus condiciones de validez. No corrigen confusión, dependencia ni una media mal especificada. Validar por sujeto/lote, no dividir réplicas de un donante entre entrenamiento y prueba.
 
 ## Nivel avanzado
 
 ### 7. Generalización a GLM
-Modelos lineales generalizados conectan media a predictor mediante enlace g(μ)=Xβ. Poisson log enlace garantiza μ=e^{Xβ}>0; coeficiente β implica factor multiplicativo e^β para incremento unitario. Bernoulli logit g(p)=ln[p/(1−p)] y despeje p=e^η/(1+e^η) mantienen p∈(0,1); coeficiente es log odds ratio ajustado, no diferencia de probabilidad. Ajuste por verosimilitud no OLS. M10 y A03 amplían inferencia y regularización.
+Los modelos lineales generalizados (GLM) especifican una distribución condicional de la respuesta y una función de enlace entre la media y el predictor lineal:
+
+$$
+g(\mu_i)=\eta_i=x_i^T\beta,\qquad
+\mu_i=\mathbb E[Y_i\mid x_i].
+$$
+
+A diferencia del modelo normal aditivo homocedástico, media y varianza pueden estar relacionadas por la propia distribución.
+
+| Respuesta | Ley condicional | Enlace habitual | Varianza condicional |
+|---|---|---|---|
+| Medición continua | Normal | Identidad | $\sigma^2$ |
+| Indicador 0/1 | Bernoulli | Logit | $p_i(1-p_i)$ |
+| Conteo | Poisson | Log | $\mu_i$ |
+| Conteo sobredisperso | Binomial negativa | Log | $\mu_i+\alpha\mu_i^2$ |
+
+Si $Y_i\mid x_i\sim\operatorname{Bernoulli}(p_i)$, el enlace logit lleva una probabilidad a un valor real:
+
+$$
+\begin{aligned}
+\ln\left(\frac{p_i}{1-p_i}\right)&=\eta_i,\\
+p_i&=\frac{e^{\eta_i}}{1+e^{\eta_i}}.
+\end{aligned}
+$$
+
+La segunda igualdad resulta de multiplicar $p_i=e^{\eta_i}(1-p_i)$ y despejar. El coeficiente de una variable es log odds ratio por incremento unitario, no una diferencia directa de probabilidad.
+
+Para $Y_i\mid x_i\sim\operatorname{Poisson}(\mu_i)$, elegimos $\ln\mu_i=\eta_i$, luego $\mu_i=e^{\eta_i}>0$. La masa y la log-verosimilitud de observaciones independientes son
+
+$$
+P(Y_i=k\mid x_i)=\frac{e^{-\mu_i}\mu_i^k}{k!}
+$$
+
+$$
+\ell(\beta)=\sum_i\left[y_i\eta_i-e^{\eta_i}-\ln(y_i!)\right].
+$$
+
+Esto se deriva sustituyendo $\ln\mu_i=\eta_i$ en el logaritmo de la masa. Con exposición $s_i>0$, sustituimos $\eta_i=\ln s_i+x_i^T\beta$: la exposición tiene coeficiente fijo 1. Un incremento unitario de un predictor multiplica la media por $e^{\beta_j}$, manteniendo lo demás fijo.
+
+La binomial negativa de [U04](../U04/L01.qmd) permite mayor dispersión. Con media 20 y $\alpha=0{,}2$,
+
+$$
+\operatorname{Var}(Y\mid x)=20+0{,}2(20)^2=100,
+$$
+
+frente a 20 bajo Poisson. Sobredispersión no prueba una causa biológica específica. En expresión génica, exposición, dependencia, donantes y lote deben justificarse. La binomial negativa con dispersión fija admite formulación GLM; estimar la dispersión requiere pasos adicionales. El ajuste se basa en la verosimilitud propia de cada modelo, no en trasladar automáticamente MCO gaussiano. M10 y A03 amplían inferencia y regularización.
 
 ### 8. Aplicación
 Si expresión relativa y lote perfectamente alineados con grupo, columnas diseño duplicadas; efecto biológico y técnico no separables. Registrar profundidad, estado normal, covariables, procesamiento, y evitar inferir causalidad a partir del coeficiente. No hacer uso clínico con modelo sintético.
@@ -79,6 +290,7 @@ x=(0,1,2), y=(1,2,4): x̄=1,ȳ=7/3. Sxx=2, Sxy=3, b₁=1,5, b₀=5/6. ŷ=(5/6,7/
 1. Ajusta x=(1,2,3), y=(2,4,6).
 2. β₁=1, β₂=3, Cov(X,Z)=2, Var X=4. Pendiente sin Z.
 3. En GLM log con β=ln2, efecto de subir x una unidad.
+4. Si $Y=2+3X+\varepsilon$, con $\varepsilon\mid X=x\sim\mathcal N(0,4)$, determina la ley de $Y$ dado $X=1$ y $X=2$. ¿Qué cambia si la varianza es $4x^2$?
 
 <details>
 <summary>Soluciones paso a paso</summary>
@@ -86,6 +298,14 @@ x=(0,1,2), y=(1,2,4): x̄=1,ȳ=7/3. Sxx=2, Sxy=3, b₁=1,5, b₀=5/6. ŷ=(5/6,7/
 1. x̄=2,ȳ=4; Sxx=2, Sxy=4; b₁=2,b₀=0; residuos cero. No estima ruido poblacional razonablemente con datos perfectos artificiales.
 2. 1+3·2/4=2,5; diferencia 1,5 por omisión.
 3. μ(x+1)/μ(x)=exp(β)=2; multiplicador, no +2 unidades.
+4. Sustituir en la media da $2+3(1)=5$ y $2+3(2)=8$. Por traslación de la normal,
+
+   $$
+   Y\mid X=1\sim\mathcal N(5,4),\qquad
+   Y\mid X=2\sim\mathcal N(8,4).
+   $$
+
+   Si la varianza es $4x^2$, en $x=1$ sigue siendo 4 pero en $x=2$ vale 16: la segunda desviación estándar pasa de 2 a 4. La media no cambia y el modelo es heterocedástico.
 
 </details>
 
@@ -100,7 +320,6 @@ Derivar OLS y varianza de pendiente, identificar limitaciones causales y diagnó
 
 ### 15. Cierre
 Glosario: ordinary least squares, residual, design matrix, confounding, link, offset.
-
 
 ## Referencias
 

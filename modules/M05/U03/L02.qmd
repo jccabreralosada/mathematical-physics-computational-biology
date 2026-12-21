@@ -53,13 +53,21 @@ Esperanza $\mathbb E[g(X)]=\sum_x g(x)p(x)$ para discreta; integral ∫g(x)f(x)d
 ### 4. Varianza y covarianza
 
 Con μ=E[X], Var(X)=E[(X−μ)²]=E[X²]−μ² al expandir y usar E[X]=μ. Var(aX+b)=a²Var(X). Cov(X,Y)=E[(X−μ_X)(Y−μ_Y)]=E[XY]−μ_Xμ_Y. Expandir cuadrado de suma centrada:
-$$\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y).$$
+
+$$
+\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y).
+$$
+
 Para n variables, suma varianzas+2Σ_{i<j}covarianzas. Independencia implica covarianza cero con segundos momentos finitos, pero inversa falsa (contraejemplo U02). Correlación normaliza covarianza. Con X uniforme [0,2], E[X]=∫_0² x/2 dx=1, E[X²]=∫_0² x²/2 dx=4/3; Var=1/3.
 
 ### 5. Condicional y descomposición
 
 Para estados Y discreto, E[X|Y=y]=Σ_x xP(X=x|Y=y). Multiplicar por P(Y=y) y sumar usa ley total, E[E[X|Y]]=E[X]. Escribir X−μ=(X−m(Y))+(m(Y)−μ), m(Y)=E[X|Y]. Al condicionar a Y, E[X−m(Y)|Y]=0, cruzado desaparece:
-$$\operatorname{Var}(X)=\mathbb E[\operatorname{Var}(X|Y)]+\operatorname{Var}(\mathbb E[X|Y]).$$
+
+$$
+\operatorname{Var}(X)=\mathbb E[\operatorname{Var}(X|Y)]+\operatorname{Var}(\mathbb E[X|Y]).
+$$
+
 Variabilidad dentro y entre grupos. Ejemplo, dos grupos equiprobables con medias 2,6 y varianzas 1,1: total 1+[(2−4)²+(6−4)²]/2=5. Ignorar grupo infla dispersión aparente.
 
 ### 6. Simulación y control
@@ -108,7 +116,6 @@ Definir variable aleatoria y demostrar linealidad y descomposición de varianza.
 
 ### 15. Cierre
 Glosario: random variable, mass, density, expectation, conditional expectation, variance. Repasar con distribuciones finitas.
-
 
 ## Referencias
 

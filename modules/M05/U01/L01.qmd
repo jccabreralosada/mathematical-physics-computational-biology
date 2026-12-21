@@ -40,7 +40,38 @@ Un instrumento produce números: intensidad fluorescente, concentración, númer
 
 ### 2. Operaciones, escalas y gráficas
 
-La pendiente de una recta y=ax+b es a, cambio de y por unidad de x; b es valor en x=0. Si a≠0, despejar x=(y−b)/a da la inversa. Composición g∘f significa primero f y después g, con imagen de f dentro del dominio de g. Para calibración y=2c+1, y=9 da c=4. Una potencia x^n multiplica n factores; e^x es exponencial de base e≈2,71828. El logaritmo es su inversa: ln(x)=y si e^y=x, solo x>0. Para b>0, b≠1, log_b(x)=ln(x)/ln(b). Como b^u b^v=b^{u+v}, aplicar la inversa demuestra log_b(xy)=log_b(x)+log_b(y); tomar y=1/x demuestra la regla de cociente. De b^{ru}=(b^u)^r se obtiene log_b(x^r)=r log_b(x). No existe regla log(x+y)=log(x)+log(y).
+En una recta $y=ax+b$, la pendiente $a$ mide el cambio de $y$ por unidad de $x$, y $b$ es el valor en $x=0$. Si $a\ne0$, la transformación es invertible:
+
+$$
+\begin{aligned}
+y-b&=ax,\\
+x&=\frac{y-b}{a}.
+\end{aligned}
+$$
+
+La composición $g\circ f$ aplica primero $f$ y después $g$, siempre que la imagen de $f$ esté en el dominio de $g$. Por ejemplo, para la calibración $y=2c+1$, una señal de 9 implica
+
+$$
+c=\frac{9-1}{2}=4.
+$$
+
+Una potencia $x^n$, para entero positivo $n$, multiplica $n$ factores; $e^x$ es la exponencial de base $e\approx2{,}71828$. El logaritmo es su inversa: $\ln x=y$ si $e^y=x$, para $x>0$. Si $b>0$, $b\ne1$, de $b^y=x$ se obtiene $y\ln b=\ln x$, por lo que
+
+$$
+\log_b x=\frac{\ln x}{\ln b}.
+$$
+
+Para $x,y>0$, escribir $x=b^u$, $y=b^v$ permite derivar las reglas:
+
+$$
+\begin{aligned}
+\log_b(xy)&=u+v,\\
+\log_b\left(\frac{x}{y}\right)&=u-v,\\
+\log_b(x^r)&=ru.
+\end{aligned}
+$$
+
+Estas identidades se siguen, respectivamente, de $b^ub^v=b^{u+v}$, $b^u/b^v=b^{u-v}$ y $(b^u)^r=b^{ru}$. No existe en general una regla análoga para $\log_b(x+y)$.
 
 ![Calibración saturante y límite; todos los valores son sintéticos.](../../../assets/m05/functions.png){fig-alt="Calibración saturante y límite; todos los valores son sintéticos."}
 
@@ -48,25 +79,124 @@ La pendiente de una recta y=ax+b es a, cambio de y por unidad de x; b es valor e
 
 ### 3. Variación instantánea y derivadas
 
-El límite es el valor al que se aproxima una función cuando su argumento se acerca a un punto; no exige que el punto esté incluido. La derivada mide la pendiente de la tangente: $f'(x)=\lim_{h\to0}[f(x+h)-f(x)]/h$ cuando existe. Para f(x)=x², expandir (x+h)²=x²+2xh+h², cancelar x², dividir por h≠0 y tomar límite resulta 2x. Para la exponencial se define e de modo que $\lim_{h\to0}(e^h-1)/h=1$; factorizar e^x da derivada e^x. Diferenciar e^{ln x}=x mediante regla de cadena da e^{ln x}(ln x)'=1, luego (ln x)'=1/x. La regla de cadena se sigue de multiplicar los cocientes de incrementos de dos funciones diferenciables y tomar límites (si el incremento interno es cero se usa la aproximación lineal de ambas). Para log₂(x), derivada 1/(x ln 2). La integral de una tasa acumula cambio; por ejemplo $\int_0^t k\,ds=kt$. Se profundizará en análisis y ecuaciones diferenciales en la formación avanzada.
+El límite es el valor al que se aproxima una función cuando su argumento se acerca a un punto; no exige que el punto esté incluido. La tasa media de cambio entre $x$ y $x+h$, con $h\ne0$, es el cociente entre cambio de salida y cambio de entrada. La derivada es el límite de esas pendientes secantes, si existe y es finito:
+
+$$
+\boxed{f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}}
+$$
+
+Geométricamente determina la pendiente de la recta tangente. Para $f(x)=x^2$, sustituimos en la definición, expandimos y cancelamos antes de tomar el límite:
+
+$$
+\begin{aligned}
+f'(x)&=\lim_{h\to0}\frac{(x+h)^2-x^2}{h}\\
+&=\lim_{h\to0}\frac{2xh+h^2}{h}\\
+&=\lim_{h\to0}(2x+h)=2x.
+\end{aligned}
+$$
+
+La cancelación de $h$ es válida porque en el cociente original $h\ne0$; no hemos dividido por cero. Para la exponencial natural se cumple
+
+$$
+\lim_{h\to0}\frac{e^h-1}{h}=1.
+$$
+
+Puede obtenerse de su serie de potencias: tras dividir por $h$, queda $1+h/2!+\cdots$, cuyo límite es 1. Por tanto,
+
+$$
+\begin{aligned}
+\frac{d}{dx}e^x
+&=\lim_{h\to0}\frac{e^{x+h}-e^x}{h}\\
+&=e^x\lim_{h\to0}\frac{e^h-1}{h}=e^x.
+\end{aligned}
+$$
+
+La regla de la cadena dice que $(g\circ f)'(x)=g'(f(x))f'(x)$. En efecto, si ambas son diferenciables, el incremento interior satisface $\Delta f=f'(x)h+o(h)$, y el exterior satisface $\Delta g=g'(f(x))\Delta f+o(\Delta f)$. Como $\Delta f=O(h)$, dividir el incremento exterior por $h$ y tomar el límite produce la regla, incluso si algún incremento interior vale cero.
+
+Derivar $e^{\ln x}=x$ para $x>0$ da $e^{\ln x}(\ln x)'=1$, luego
+
+$$
+\frac{d}{dx}\ln x=\frac{1}{x},\qquad
+\frac{d}{dx}\log_2 x=\frac{1}{x\ln 2}.
+$$
+
+La integral de una tasa acumula cambio: por ejemplo, $\int_0^t k\,ds=kt$ si $k$ es constante. Se profundizará en análisis y ecuaciones diferenciales en la formación avanzada.
 
 ### 4. Modelo exponencial y saturación
 
-Si una cantidad positiva cambia a tasa proporcional a sí misma, dN/dt=rN, dividir por N e integrar ln(N/N₀)=rt, N=N₀e^{rt}. r tiene unidad tiempo⁻¹. El logaritmo de una magnitud dimensional requiere referencia en iguales unidades: ln(N/N₀) es válido. Para r positivo, duplicación satisface e^{rt}=2, t=ln2/r. El modelo lineal de una enzima a concentración baja no se extrapola indefinidamente: la forma saturante f(c)=V c/(K+c), c≥0, K>0, V>0, deriva f'=VK/(K+c)²>0 por regla del cociente (diferenciar producto de numerador y recíproco). Su límite al crecer c es V y su inversa c=Ky/(V−y) solo para 0≤y<V.
+Si una cantidad positiva cambia a una tasa proporcional a sí misma, se plantea la ecuación diferencial
+
+$$
+\frac{dN}{dt}=rN,\qquad N(0)=N_0>0.
+$$
+
+Para $N>0$, dividir por $N$ e integrar da
+
+$$
+\begin{aligned}
+\int_{N_0}^{N(t)}\frac{dN}{N}&=\int_0^t r\,ds,\\
+\ln\left(\frac{N(t)}{N_0}\right)&=rt,\\
+N(t)&=N_0e^{rt}.
+\end{aligned}
+$$
+
+La razón dentro del logaritmo es adimensional; $r$ tiene unidad de tiempo inverso. Para $r>0$, el tiempo de duplicación cumple $e^{rt_d}=2$, de donde $t_d=\frac{\ln 2}{r}$.
+
+La respuesta de una enzima a concentración baja puede aproximarse por una recta, pero no extrapolarse indefinidamente. Para $c\ge0$, $K,V>0$, la forma saturante y su derivada por la regla del cociente son
+
+$$
+\begin{aligned}
+f(c)&=\frac{Vc}{K+c},\\
+f'(c)&=\frac{V(K+c)-Vc}{(K+c)^2}\\
+&=\frac{VK}{(K+c)^2}>0.
+\end{aligned}
+$$
+
+El límite al crecer $c$ es $V$. Si $y=f(c)$, entonces $y(K+c)=Vc$ y $Ky=(V-y)c$. Por tanto,
+
+$$
+c=\frac{Ky}{V-y},\qquad 0\le y<V.
+$$
+
+El límite representa saturación instrumental o cinética según el mecanismo; la forma matemática por sí sola no los distingue.
 
 ### 5. Transformaciones de datos y propagación
 
-Para dos medidas positivas A,B en la misma escala, log₂(B/A)=1 es duplicación, −1 es mitad, 0 es igualdad. Si datos son 100 y 25, log₂(25/100)=−2: cuatro veces menos. Para error pequeño δx, diferenciabilidad implica δf≈f'(x)δx, de modo que δln x≈δx/x. Una diferencia absoluta igual produce error log mayor cerca de cero. Cero de conteo no prueba ausencia; log(0) no existe. log(1+x) es transformación distinta, con escala dependiente de sumar 1 y no interpreta como log-ratio puro. No se impone un pseudoconteo sin documentar criterio.
+Para dos medidas positivas $A,B$ en la misma escala, el cambio logarítmico $\log_2(B/A)$ vale 1 al duplicarse, −1 al reducirse a la mitad y 0 si son iguales. Si los datos son 100 y 25,
+
+$$
+\log_2\left(\frac{25}{100}\right)=\log_2\left(\frac14\right)=-2.
+$$
+
+Para error pequeño $\delta x$, diferenciabilidad implica $\delta f\approx f'(x)\delta x$; en particular,
+
+$$
+\delta(\ln x)\approx\frac{\delta x}{x}.
+$$
+
+Una diferencia absoluta igual produce un error logarítmico mayor cerca de cero. Cero de conteo no prueba ausencia; $\log(0)$ no existe. $\log(1+x)$ es otra transformación, no un log-ratio puro. No se impone un pseudoconteo sin documentar criterio.
 
 ### 6. Implementación
 
-En Python, math.log(x,2) exige x>0; math.log1p(x) evalúa ln(1+x) evitando pérdida de precisión cuando x pequeño. Para confirmar derivada de ln(x) en x=2, calcula diferencias centrales con h=0,1 y 0,01: [ln(2+h)−ln(2−h)]/(2h), aproximadamente 0,50042 y 0,500004. h extremadamente pequeño causa cancelación por redondeo; no equivale a mayor exactitud arbitraria. Controla unidades y entradas finitas.
+En Python, `math.log(x,2)` exige $x>0$; `math.log1p(x)` evalúa $\ln(1+x)$ evitando pérdida de precisión cuando $x$ es pequeño. Para confirmar la derivada de $\ln x$ en $x=2$, usamos diferencias centrales:
+
+$$
+D_h=\frac{\ln(2+h)-\ln(2-h)}{2h}.
+$$
+
+Con $h=0{,}1$ y $0{,}01$, obtenemos aproximadamente 0,50042 y 0,500004, frente al valor exacto 0,5. Un incremento extremadamente pequeño puede causar cancelación por redondeo; no garantiza mayor exactitud. Controla unidades y entradas finitas.
 
 ## Nivel avanzado
 
 ### 7. Escala y problema inverso
 
-La sensibilidad inversa de una calibración saturante es dc/dy=KV/(V−y)²; diverge al acercarse a saturación. Pequeña incertidumbre en y se convierte en gran incertidumbre en c. Esta condición no se corrige agregando cifras decimales. En física es un problema inverso mal condicionado; en datos ómicos, una señal cercana a límite instrumental no es abundancia precisa. Si el instrumento solo registra por encima de un umbral, distinguir censura de cero.
+La sensibilidad inversa de la calibración saturante se obtiene derivando respecto de $y$:
+
+$$
+\frac{dc}{dy}=\frac{KV}{(V-y)^2}.
+$$
+
+Diverge al acercarse a saturación. Pequeña incertidumbre en $y$ se convierte en gran incertidumbre en $c$. Esta condición no se corrige agregando cifras decimales. En física es un problema inverso mal condicionado; en datos ómicos, una señal cercana a límite instrumental no es abundancia precisa. Si el instrumento solo registra por encima de un umbral, distinguir censura de cero.
 
 ### 8. Aplicación biológica
 
@@ -80,7 +210,29 @@ En física se linealizan decaimientos exponenciales con logaritmos; en economía
 
 ### 10. Ejemplo guiado
 
-Una señal ideal f(c)=12c/(3+c) mide 8 unidades. 8(3+c)=12c; 24=4c, c=6. f'(6)=36/81=4/9. Error δy=0,2 implica δc≈0,2/(4/9)=0,45. En y=11, c=33 y dc/dy=36: mismo δy implica 7,2. El modelo se vuelve inestable cerca de 12.
+Una señal ideal de $f(c)=\frac{12c}{3+c}$ mide 8 unidades. Primero despejamos la concentración:
+
+$$
+\begin{aligned}
+8(3+c)&=12c,\\
+24&=4c,\\
+c&=6.
+\end{aligned}
+$$
+
+La sensibilidad directa en ese punto es
+
+$$
+f'(6)=\frac{36}{(3+6)^2}=\frac49.
+$$
+
+Un error de señal de 0,2 implica, por aproximación lineal,
+
+$$
+\delta c\approx\frac{0{,}2}{4/9}=0{,}45.
+$$
+
+En cambio, para $y=11$, $c=33$ y la derivada inversa vale 36; el mismo error implica aproximadamente 7,2 unidades de concentración. El modelo se vuelve inestable cerca de 12.
 
 ### 11. Ejercicios independientes
 
@@ -108,7 +260,6 @@ Justifica el dominio, deriva una transformación y explica el significado físic
 
 ### 15. Cierre
 Glosario: domain, range, inverse, slope, fold change, conditioning. Reconstruye la derivada y la razón a 1 y 7 días.
-
 
 ## Referencias
 

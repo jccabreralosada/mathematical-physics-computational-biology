@@ -40,7 +40,11 @@ Un intervalo de confianza es procedimiento aleatorio C(X) con cobertura P_θ(θ�
 
 ### 2. Intervalo normal y prueba bilateral
 Para X_i normales independientes, σ conocida, Z=(X̄−μ)/(σ/√n) estándar. Si z_{1−α/2} es cuantil, P(−z≤Z≤z)=1−α. Multiplicar por SE>0 y despejar μ da:
-$$[\bar X-z\,\sigma/\sqrt n,\ \bar X+z\,\sigma/\sqrt n].$$
+
+$$
+[\bar X-z\,\sigma/\sqrt n,\ \bar X+z\,\sigma/\sqrt n].
+$$
+
 Al contrastar H₀:μ=μ₀, p=2[1−Φ(|z_obs|)]. Rechazar si p≤α equivale a μ₀ fuera del IC bilateral correspondiente (salvo frontera). p es probabilidad bajo nulo de estadístico al menos tan extremo según regla, no probabilidad de nulo dado datos.
 
 ![Distribución nula normal, dos regiones de rechazo.](../../../assets/m05/testing.png){fig-alt="Distribución nula normal, dos regiones de rechazo."}
@@ -49,14 +53,26 @@ Al contrastar H₀:μ=μ₀, p=2[1−Φ(|z_obs|)]. Rechazar si p≤α equivale a
 
 ### 3. t de Student y varianza desconocida
 Para muestra normal i.i.d., vector estandarizado de n coordenadas gaussianas tiene densidad proporcional a exp(−||z||²/2). Rotar ortonormalmente con primera dirección (1,…,1)/√n conserva norma y jacobiano absoluto 1; densidad factoriza, coordenadas resultantes independientes estándar. Primera es √n(X̄−μ)/σ, suma cuadrados restantes es (n−1)s²/σ². Por definición suma de cuadrados de ν normales estándar independientes tiene χ²_ν. Así
-$$T=\frac{\bar X-\mu}{s/\sqrt n}=\frac Z{\sqrt{U/(n-1)}}\sim t_{n-1}$$
+
+$$
+T=\frac{\bar X-\mu}{s/\sqrt n}=\frac Z{\sqrt{U/(n-1)}}\sim t_{n-1}
+$$
+
 con Z,U independientes. t tiene colas más pesadas por incertidumbre denominador. IC usa cuantil t, no 1,96 automáticamente. Para dos grupos normales independientes, diferencia de medias con SE=√(s₁²/n₁+s₂²/n₂). Welch aproxima grados de libertad $\nu=(v_1+v_2)^2/[v_1^2/(n_1-1)+v_2^2/(n_2-1)]$ con v_i=s_i²/n_i: igualar media y varianza de suma de estimadores de varianza a χ² escalada (Var v_i≈2v_i²/(n_i−1)). Para pares del mismo donante, aplicar t de una muestra a diferencias, no tratar como grupos independientes.
 
 ### 4. Proporciones y aproximaciones
 El Wald p̂±z√(p̂(1−p̂)/n) puede generar extremos fuera [0,1] o ancho cero en p̂=0. Wilson se obtiene invirtiendo contraste score:
-$$n(\hat p-p)^2\le z^2p(1-p).$$
+
+$$
+n(\hat p-p)^2\le z^2p(1-p).
+$$
+
 Mover términos: (n+z²)p²−(2n p̂+z²)p+n p̂²≤0. Raíces mediante fórmula cuadrática; dividir por n:
-$$\frac{\hat p+z^2/(2n)\pm z\sqrt{\hat p(1-\hat p)/n+z^2/(4n^2)}}{1+z^2/n}.$$
+
+$$
+\frac{\hat p+z^2/(2n)\pm z\sqrt{\hat p(1-\hat p)/n+z^2/(4n^2)}}{1+z^2/n}.
+$$
+
 Cobertura aproximada, no exacta. Intervalos exactos binomiales por inversión de colas dan al menos cobertura nominal (discreción puede ser conservadora). Verificar modelo Bernoulli y muestreo antes.
 
 ### 5. Pruebas exactas y permutación
@@ -106,7 +122,6 @@ Derivar IC y t, explicar p y potencia e identificar la prueba adecuada al diseñ
 
 ### 15. Cierre
 Glosario: coverage, p-value, type I/II error, power, permutation, effect size.
-
 
 ## Referencias
 
