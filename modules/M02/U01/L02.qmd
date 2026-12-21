@@ -1,0 +1,157 @@
+---
+id: "M02.U01.L02"
+title: "Procariotas, eucariotas y microscopía"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M02.U01.L01"]
+objectives: [{"id": "M02.U01.L02.O01", "level": "fundamental", "critical": true, "description": "Comparar procariotas y eucariotas y su organización"}, {"id": "M02.U01.L02.O02", "level": "rigorous", "critical": false, "description": "Interpretar resolución, escala y endosimbiosis"}, {"id": "M02.U01.L02.O03", "level": "advanced", "critical": false, "description": "Vincular estructura con observables celulares"}]
+sources: ["bio2", "klug2006", "hpa_cell"]
+assets: ["assets/m02/cell_types.png"]
+labs: ["M02.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M02](../index.qmd) › [U01](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M02.U01.L02 · 150 min orientativos.** El tiempo incluye lectura, ejercicios y repaso; no omitas contenido si necesitas más tiempo.
+
+- Comparar procariotas y eucariotas y su organización.
+- Interpretar resolución, escala y endosimbiosis.
+- Vincular estructura con observables celulares.
+
+## Nivel fundamental
+
+### 1. Motivación: dos grandes organizaciones celulares
+
+Comprender una célula requiere saber qué puede observarse, cómo está distribuida la materia en su interior y qué propiedades se conservan entre linajes. Las categorías procariota y eucariota describen organización, no un orden de valor o complejidad evolutiva. Una bacteria puede exhibir regulación, comunicación y metabolismo extremadamente especializado. Una célula eucariota puede depender de otros tipos celulares para mantener funciones.
+
+### 2. Fundamentos de arquitectura y diversidad
+
+Los tres dominios celulares son Bacteria, Archaea y Eukarya. Bacterias y arqueas suelen denominarse procariotas porque no poseen un núcleo delimitado por envoltura nuclear. No son un único linaje monofilético equivalente a un dominio. Arqueas tienen diferencias en lípidos de membrana, pared cuando existe y maquinaria de procesamiento de información; muchas no habitan ambientes extremos.
+
+En una bacteria típica, el ADN cromosómico ocupa una región denominada nucleoide. Un cromosoma bacteriano suele ser circular, aunque existen excepciones; plásmidos son replicones adicionales. La membrana lleva sistemas de transporte y reacciones energéticas; la pared bacteriana frecuentemente contiene peptidoglucano, no es universal en procariotas. En bacterias Gram negativas hay además membrana externa, espacio periplásmico y capa de peptidoglucano relativamente fina; Gram positivas suelen tener una capa más gruesa y carecer de esa membrana externa típica. Algunas poseen cápsula, flagelos o pili, con funciones diferentes. No todas las estructuras aparecen en todos los organismos. Ribosomas bacterianos y arqueanos tienen características distintas de los ribosomas citosólicos eucariotas; las etiquetas 70S y 80S son coeficientes de sedimentación, no masas sumables.
+
+Las células eucariotas tienen compartimentos delimitados por membranas. El núcleo alberga gran parte del ADN, con cromosomas lineales asociados a proteínas; los poros nucleares regulan intercambios y el nucléolo participa en biogénesis ribosomal. El retículo endoplasmático y Golgi participan en síntesis, modificación, transporte y clasificación de moléculas; mitocondrias participan en metabolismo y producción de ATP. El citoesqueleto distribuye cargas, organiza posiciones y permite movimiento. Se profundiza en U03. Las células animales usualmente no tienen pared celular rígida; plantas presentan pared con celulosa, plastidios y vacuola central grande en muchos tipos, y hongos paredes que incluyen quitina y glucanos. No todas las células vegetales contienen cloroplastos; no todos los eucariotas conservan mitocondrias en su forma típica. Un eritrocito maduro humano es una especialización derivada de una célula nucleada.
+
+| Estructura o función | Bacteria típica | Eucariota animal típica |
+|---|---|---|
+| Información genética | Nucleoide; frecuentemente cromosoma circular | Núcleo, cromosomas lineales |
+| Traducción | Ribosomas citoplasmáticos | Ribosomas libres y asociados al retículo |
+| Producción respiratoria de ATP | Membrana plasmática en bacterias aerobias | Membrana interna mitocondrial |
+| Compartimentos | No núcleo; diversas organizaciones especializadas | Núcleo y organelos membranosos |
+| División | Fisión binaria, según especie | Mitosis y citocinesis, si divide |
+
+![Comparación esquemática de una bacteria y célula animal; los dibujos no están a escala y no muestran todas las estructuras. Las etiquetas identifican compartimentos.](../../../assets/m02/cell_types.png){fig-alt="Dos esquemas: bacteria con membrana, nucleoide y ribosomas; célula animal con núcleo, mitocondria, retículo y Golgi."}
+
+La teoría endosimbiótica propone que mitocondrias y plastidios derivan de incorporaciones de bacterias a linajes ancestrales y evolución conjunta. Evidencias incluyen genealogías moleculares, genomas de organelos, ribosomas con rasgos bacterianos, división de organelos y doble membrana. Muchas proteínas de mitocondria y cloroplasto son codificadas actualmente por el núcleo y se importan. La presencia de doble membrana sola no prueba endosimbiosis; la convergencia de evidencias respalda el origen bacteriano. No se debe afirmar un orden exacto entre origen del núcleo y adquisición mitocondrial a partir de un dibujo [@bio2, §23.1].
+
+## Nivel riguroso
+
+### 3. Fundamentos físicos de observación: tamaño, aumento y resolución
+
+Magnificación M es razón tamaño imagen/tamaño objeto, expresada sin unidad si ambas longitudes tienen la misma unidad. Si objeto 10 µm e imagen 5 mm, convertir 5 mm a 5000 µm y M=500. La magnificación sólo agranda información disponible. Resolución es capacidad de distinguir detalles cercanos; un sistema óptico con apertura finita produce patrones de difracción, por lo que dos puntos no aparecen como puntos matemáticos.
+
+Para un sistema óptico circular ideal, el criterio de Rayleigh da una escala lateral $d\simeq0,61\lambda/NA$, con longitud de onda en vacío $\lambda$ y apertura numérica $NA=n\sin\theta$ (n índice del medio, θ semiángulo de colección). Se obtiene a partir de la primera posición nula de la figura de Airy de una apertura circular: para ángulos pequeños, $\sin\alpha\simeq1,22\lambda/D$, donde D es diámetro de apertura en el modelo de Fraunhofer. En el plano de imagen del sistema adecuado, la relación entre semiángulo, diámetro y focal lleva al factor 0,61; la derivación ondulatoria completa requiere transformada de la apertura y se tratará con herramientas físicas posteriores. Aquí se usa como resultado citado con hipótesis (puntos incoherentes, óptica ideal, longitud de onda y criterio convencionales). Microscopías de superresolución usan otros mecanismos/supuestos y no quedan limitadas exactamente por ese criterio convencional.
+
+Para $\lambda=550$ nm y NA=1,4, d≈240 nm. Una membrana de pocos nm no se separa en dos bordes en microscopía óptica convencional, aunque una señal fluorescente localizada puede indicar presencia cercana a membrana. Localizar una señal puntual con precisión estadística no equivale a resolver dos estructuras próximas. Resolución axial varía según configuración, no necesariamente igual a lateral.
+
+Escalas: $1$ mm=$10^3$ µm; $1$ µm=$10^3$ nm. Una barra de 10 µm que mide 50 píxeles define calibración de 0,2 µm/píxel. Si una estructura mide 30 píxeles en la misma imagen, su longitud estimada es 6 µm. Si redimensionamos toda la imagen junto con barra, la razón se conserva. Si se cambia sólo el dibujo o se mezcla información de escalas, deja de ser válido.
+
+### 4. Métodos y evidencias: cómo construir una imagen
+
+Microscopía de campo claro obtiene contraste de absorción/transmisión; algunas células requieren tinción o métodos de contraste de fase. Fluorescencia detecta luz emitida tras excitación de fluoróforos o moléculas marcadas. Un anticuerpo fluorescente puede identificar una proteína o epítopo, pero fijación, accesibilidad, afinidad, especificidad y niveles de fondo influyen en señal. Confocal usa rechazo de luz fuera del plano mediante apertura, permite secciones ópticas y apilamiento; no hace desaparecer difracción. Microscopía electrónica de transmisión observa electrones que atraviesan muestras delgadas y produce información interna; barrido enfatiza superficie. La preparación puede modificar estructura. Crio-EM preserva material vitrificado en condiciones específicas, requiere reconstrucción e interpretación (M12).
+
+Distingue muestra viva/fijada, contraste/identidad y observación/interpretación. Una zona oscura en microscopía electrónica no necesariamente es un organelo definido sin contexto morfológico y técnicas complementarias. Dos fluoróforos solapados al nivel de resolución óptica pueden estar en distintos complejos cercanos, no implica interacción molecular directa. Incluso una señal nuclear puede ser inespecífica. Controles negativos, positivos conocidos, calibración, réplicas y registro de parámetros permiten evaluar calidad.
+
+### 5. Ejemplo cuantitativo: incertidumbre de una longitud
+
+Si barra de 5 µm ocupa 100 píxeles, escala 0,05 µm/píxel. Una célula de 220 píxeles mide 11,0 µm. Si cada extremo tiene incertidumbre de localización de ±2 píxeles, la cota extrema de diferencia de extremos es ±4 píxeles = ±0,20 µm, sin incluir incertidumbre de calibración o resolución. No es automáticamente un intervalo estadístico de confianza. Una medición comparada con otra de 11,1 µm no justifica una diferencia biológica concluyente. Si el objeto se inclina respecto del plano de imagen, longitud proyectada $L_{\rm proy}=L\cos\theta$ para una orientación a ángulo θ respecto del plano; con θ=60°, aparece la mitad de la longitud verdadera. Para estructuras tridimensionales plantea adquisición en z o análisis de geometría.
+
+### 6. Método numérico: segmentación elemental
+
+Una imagen digital es una matriz de intensidades. Segmentar significa asignar píxeles a objetos/fondo; un umbral simple etiqueta intensidad mayor o igual a T. Si objeto oscuro, podría usar condición inversa. Con tamaño de píxel d, área de máscara de N píxeles es $Nd^2$ si píxeles cuadrados y calibrados; no es volumen celular. En un objeto con 400 píxeles y d=0,25 µm, área=25 µm². El diámetro equivalente circular $2\sqrt{A/\pi}\simeq5,64$ µm se deriva igualando A a πr² y despejando r; no presupone que la célula sea circular. Píxeles contiguos pueden pertenecer a dos células y un umbral puede fusionarlas. La práctica usa matrices sintéticas y muestra sensibilidad a umbral sin necesidad de software pago.
+
+## Nivel avanzado
+
+### 7. Implementación y medición
+
+El [Human Protein Atlas](https://www.proteinatlas.org/humanproteome/subcellular) presenta perfiles de localización subcelular por inmunofluorescencia en líneas celulares, con información metodológica y de confianza. Entra a la ficha de una proteína (p. ej. histona o tubulina), identifica tipo celular, método, patrón y anotación. No importes imágenes ni datos al sitio sin revisar licencias y versión. Una observación de una línea celular no generaliza automáticamente a tejidos humanos ni a todas las condiciones. Una proteína puede localizarse en varios compartimentos y cambiar durante el ciclo.
+
+### 8. Aplicación biomédica: tipos celulares y muestras
+
+En sangre, eritrocitos, leucocitos y plaquetas cumplen funciones distintas; plaquetas humanas son fragmentos celulares derivados de megacariocitos, no células nucleadas completas. El conteo de células y observación de morfología aportan variables diferentes de expresión génica. En secuenciación unicelular, la disociación y preparación seleccionan células recuperables; algunas poblaciones frágiles pueden estar subrepresentadas. La muestra observada no es automáticamente una muestra aleatoria de todas las células del tejido. No deducir patología a partir de una forma microscópica aislada. Primero fisiología normal y contexto tisular.
+
+### 9. Aplicación comparativa
+
+Una red logística puede tener centros distribuidos o compartimentos especializados; esa analogía ilustra organización, pero una empresa no posee membranas ni genoma. Para análisis de imagen, segmentación y geometría son herramientas transferibles a materiales, astronomía o economía espacial, con modelos de ruido propios.
+
+### 10. Lecturas
+
+- OpenStax Biology 2e [4.1–4.3](https://openstax.org/books/biology-2e/pages/4-chapter-summary), [23.1](https://openstax.org/books/biology-2e/pages/23-1-eukaryotic-origins).
+- Klug, Cummings y Spencer, 8.ª ed., cap. 2, pp. impresas 20–23.
+- Human Protein Atlas, recurso subcelular indicado arriba.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Una barra de 2 µm ocupa 40 píxeles y una estructura de 80 píxeles: d=2/40=0,05 µm/píxel; L=4 µm. Para luz de 500 nm con NA=1, d óptica≈305 nm=0,305 µm. Aunque píxel mida 0,05 µm, el límite óptico del modelo es aproximadamente seis píxeles: sobremuestrear la imagen no crea detalle óptico.
+
+### 12. Práctica independiente
+
+1. Compara bacteria, arquea y eucariota sin usar el término "primitivo".
+2. Calcula resolución para 600 nm y NA 1,2. ¿Se resuelven 100 nm con ese criterio?
+3. Una máscara con 100 píxeles y calibración 0,4 µm/píxel: calcula área y diámetro equivalente.
+4. Explica qué evidencia adicional necesitarías para concluir que dos proteínas colocalizadas interaccionan.
+
+<details>
+<summary>Soluciones paso a paso</summary>
+
+1. Bacterias y Archaea carecen de núcleo membranoso; tienen diferencias moleculares de membrana, pared y maquinaria. Eucariotas típicos tienen núcleo y organelos membranosos. Las tres organizaciones son linajes actuales adaptados a contextos diferentes.
+2. $d=0,61(600)/1,2=305$ nm; 100 nm está por debajo. No se distinguen dos puntos ideales por ese criterio sin otra técnica.
+3. Área por píxel $(0,4)^2=0,16$ µm²; área total 16 µm². De $A=\pi r^2$ se despeja diámetro $2\sqrt{16/\pi}=4,51$ µm. No equivale necesariamente a máxima longitud.
+4. Control de especificidad y resolución; una técnica complementaria de proximidad/interacción, perturbación y controles negativos. Colocalización aparente no prueba contacto directo.
+
+</details>
+
+### 13. Laboratorio
+
+Actividad 2 del [laboratorio](../lab.qmd): calibración, máscara sintética, sensibilidad al umbral y mapa celular.
+
+### 14. Evaluación formal
+
+Se comprobará comparación de células, evidencia de endosimbiosis, cálculo de resolución y distinción de imagen, estructura e inferencia.
+
+### 15. Cierre
+
+*Prokaryote, eukaryote, nucleoid, endosymbiosis, resolution, segmentation.* Continúa con membrana.
+
+Fuentes de fundamentación: [@bio2] [@klug2006] [@hpa_cell] .
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Origen de la vida y teoría celular](L01.qmd)
+
+[Siguiente: U02 · Membrana y biofísica del transporte →](../U02/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

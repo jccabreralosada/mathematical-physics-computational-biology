@@ -12,8 +12,9 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ('index','about','curriculum','study-guide','bibliography','glossary','template-preview')
-PAGES += tuple(str(f.relative_to(ROOT).with_suffix('')) for f in sorted((ROOT/'modules/M01').rglob('*.qmd')))
-DOWNLOADS = {'labs/M01/M01.ipynb','labs/M01/model.py','labs/M01/README.md'}
+DEVELOPED = {m['id']:m for m in json.loads((ROOT/'modules/manifest.json').read_text())['modules'] if m['status']!='planned'}
+PAGES += tuple(str(f.relative_to(ROOT).with_suffix('')) for mid in DEVELOPED for f in sorted((ROOT/'modules'/mid).rglob('*.qmd')))
+DOWNLOADS = {f'labs/{mid}/{name}' for mid in DEVELOPED for name in (mid+'.ipynb','model.py','README.md')}
 GOV = ('project_instructions','technical_architecture','academic_standard','bibliography_protocol','assessment_protocol','development_workflow','curriculum','content_development_roadmap')
 BASE = '/mathematical-physics-computational-biology/'
 DENY = re.compile(r'(^|/)(\.env(?:\..*)?|events|assessments|evidence|snapshots|catalog|\.git|\.ssh)(/|$)|\.(pdf|zip|pem|key|docx|pptx)$',re.I)
@@ -27,11 +28,11 @@ def source():
     expected=[f'M{i:02}' for i in range(1,21)]+[f'A{i:02}' for i in range(1,16)]+[f'B{i:02}' for i in range(1,6)]
     require(data['curriculum_version']=='3.1','curriculum version')
     require([m['id'] for m in modules]==expected,'module IDs')
-    require(all(type(m['hours']) is int and m['hours']>0 and m['title'] and m['status']==('in_review' if m['id']=='M01' else 'planned') for m in modules),'pilot manifest')
+    require(all(type(m['hours']) is int and m['hours']>0 and m['title'] and m['status'] in ('in_review','planned') for m in modules),'pilot manifest')
     require(sum(m['hours'] for m in modules)==2975,'total hours')
     table=(ROOT/'curriculum.qmd').read_text()
     for m in modules:
-        row = f"| M01 | [Química y bioquímica](modules/M01/index.qmd) | 25 | En revisión |" if m["id"]=="M01" else f"| {m['id']} | {m['title']} | {m['hours']} | Planificado |"
+        row = f"| {m['id']} | [{m['title']}](modules/{m['id']}/index.qmd) | {m['hours']} | En revisión |" if m["id"] in DEVELOPED else f"| {m['id']} | {m['title']} | {m['hours']} | Planificado |"
         require(row in table,'curriculum table mismatch: '+m['id'])
     for name in GOV: require((ROOT/f'docs/governance/{name}.md').is_file(),'missing governance '+name)
     for name in PAGES: require((ROOT/f'{name}.qmd').is_file(),'missing page '+name)
@@ -42,21 +43,26 @@ def source():
     lesson=(ROOT/'templates/lesson.qmd').read_text()
     for i in range(1,16): require(f'### {i}.' in lesson,'missing lesson section '+str(i))
     require('<details>' in lesson and '<summary>' in lesson,'missing practice solution')
-    module=json.loads((ROOT/'modules/M01/module.json').read_text())
-    mins=0; objectives=[]; ids=[]
-    for f in sorted((ROOT/'modules/M01').glob('U*/L*.qmd')):
-        s=f.read_text(); header=s.split('---\n',2)[1]
-        md={k:json.loads(v) for k,v in (line.split(': ',1) for line in header.splitlines())}
-        ids.append(md['id']); mins+=md['study_minutes']; objectives.extend(o['id'] for o in md['objectives'])
-        require(md['status']=='in_review' and len(md['objectives'])==3,'lesson metadata '+str(f))
-        require(all(f'### {i}.' in s for i in range(1,16)) and '<details>' in s and '<summary>' in s,'lesson structure '+str(f))
-        require(all((ROOT/a).is_file() for a in md['assets']),'missing assets')
-        require(all('@'+key+',' in (ROOT/'references/references.bib').read_text() or '{'+key+',' in (ROOT/'references/references.bib').read_text() for key in md['sources']),'missing citation key')
-    require(mins==1500 and len(ids)==8 and len(set(objectives))==24,'M01 workload/objectives')
-    require(objectives==module['required_objectives'] and ids==[i for u in module['units'] for i in u['lesson_ids']],'module alignment')
-    require(all(set(c['lesson_ids'])<=set(ids) for c in module['coverage']),'coverage')
+    for mid,entry in DEVELOPED.items():
+        module=json.loads((ROOT/f'modules/{mid}/module.json').read_text())
+        mins=0; objectives=[]; ids=[]
+        for f in sorted((ROOT/'modules'/mid).glob('U*/L*.qmd')):
+            s=f.read_text(); header=s.split('---\n',2)[1]
+            md={k:json.loads(v) for k,v in (line.split(': ',1) for line in header.splitlines())}
+            ids.append(md['id']); mins+=md['study_minutes']; objectives.extend(o['id'] for o in md['objectives'])
+            require(md['status']=='in_review' and len(md['objectives'])==3,'lesson metadata '+str(f))
+            require(all(f'### {i}.' in s for i in range(1,16)) and '<details>' in s and '<summary>' in s,'lesson structure '+str(f))
+            require(all((ROOT/a).is_file() for a in md['assets']),'missing assets')
+            require(all('@'+key+',' in (ROOT/'references/references.bib').read_text() or '{'+key+',' in (ROOT/'references/references.bib').read_text() for key in md['sources']),'missing citation key')
+        require(mins==entry['hours']*60 and len(ids)==sum(len(u['lesson_ids']) for u in module['units']) and len(set(objectives))==3*len(ids),mid+' workload/objectives')
+        require(module['study_hours']==entry['hours'] and module['status']==entry['status'],mid+' manifest alignment')
+        for u in module['units']:
+            total=sum(json.loads(next(line.split(': ',1)[1] for line in (ROOT/'modules'/mid/u['id'].split('.')[-1]/(lid.split('.')[-1]+'.qmd')).read_text().split('---\n',2)[1].splitlines() if line.startswith('study_minutes: '))) for lid in u['lesson_ids'])
+            require(total==60*u['hours'],u['id']+' workload')
+        require(objectives==module['required_objectives'] and ids==[i for u in module['units'] for i in u['lesson_ids']],'module alignment')
+        require(all(set(c['lesson_ids'])<=set(ids) for c in module['coverage']),'coverage')
     require(all((ROOT/d).exists() for d in DOWNLOADS),'downloads')
-    print('40 modules; 2975 hours; M01 8 lessons, 24 objectives, 25 hours; 39 planned')
+    print(f'40 modules; 2975 hours; {len(DEVELOPED)} in review; {40-len(DEVELOPED)} planned')
 def safety():
     for p in ROOT.rglob('*'):
         rel=p.relative_to(ROOT).as_posix()
@@ -107,7 +113,7 @@ def output():
             require(len(re.findall(r'id="refs"',html))==1,'missing or duplicate bibliography: '+path)
             require(html.index('id="refs"')<html.index('class="study-navigation"'),'bibliography must precede navigation: '+path)
             require(len(re.findall(r'<h[2-6][^>]*>\s*Referencias\s*(?:</h|<a)',html))<=1,'duplicate references heading: '+path)
-    require(re.search(r'<h[2-6][^>]*>\s*Material de estudio',(site/'modules/M01/index.html').read_text()),'material heading not rendered')
+    for mid in DEVELOPED: require(re.search(r'<h[2-6][^>]*>\s*Material de estudio',(site/f'modules/{mid}/index.html').read_text()),'material heading not rendered: '+mid)
     print(f'{len(files)} generated files, {total} bytes; local paths and study navigation valid')
 if __name__=='__main__':
     {'source':source,'safety':safety,'output':output}[sys.argv[1]]()

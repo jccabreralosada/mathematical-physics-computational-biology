@@ -1,0 +1,45 @@
+---
+title: "M02 · Biología celular"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › M02
+:::
+
+<!-- study-location:end -->
+
+::: {.callout-important}
+## En revisión
+Material de referencia en desarrollo. No habilita el inicio formal del programa ni sustituye la revisión académica.
+:::
+
+**25 horas · 5 unidades · 10 lecciones · 30 objetivos.** Prerrequisito: [M01](../M01/index.qmd), química, biomoléculas, equilibrio y bioenergética. Los capítulos desarrollan fundamentos, mecanismos, derivaciones, evidencia y límites. Las horas son orientativas.
+
+## Ruta
+- [La vida y la organización celular](U01/index.qmd) — 5 h
+- [Membrana y biofísica del transporte](U02/index.qmd) — 5 h
+- [Compartimentos, movimiento y señales](U03/index.qmd) — 5 h
+- [Reproducción y transmisión cromosómica](U04/index.qmd) — 5 h
+- [Identidad, muerte y desregulación](U05/index.qmd) — 5 h
+
+## Material de estudio
+- [Laboratorio y mapa celular](lab.qmd).
+- [Repaso y formulario](review.qmd).
+- [Bibliografía y recursos](resources.qmd).
+- Evaluación formal independiente en chat y retención, posterior a autorización del estudio: rúbrica 25/15/25/20/15, mínimo 90 y objetivos críticos. No se publican claves.
+
+Normalidad celular antes de mecanismos de enfermedad; las aplicaciones patológicas son fundamentos conceptuales, no diagnóstico ni análisis de datos clínicos.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Bibliografía y recursos](../M01/resources.qmd)
+
+[Siguiente: U01 · La vida y la organización celular →](U01/index.qmd)
+
+[Programa completo](../../curriculum.qmd)
+:::
+
+<!-- study-navigation:end -->

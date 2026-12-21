@@ -1,0 +1,137 @@
+---
+id: "M02.U05.L01"
+title: "Diferenciación, células madre y homeostasis"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M02.U04.L02"]
+objectives: [{"id": "M02.U05.L01.O01", "level": "fundamental", "critical": true, "description": "Explicar potencia, autorrenovación y diferenciación"}, {"id": "M02.U05.L01.O02", "level": "rigorous", "critical": false, "description": "Derivar modelo de recambio y transición celular"}, {"id": "M02.U05.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar heterogeneidad y datos de célula única"}]
+sources: ["bio2", "alberts6", "nih_stem"]
+assets: ["assets/m02/differentiation.png"]
+labs: ["M02.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M02](../index.qmd) › [U05](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M02.U05.L01 · 150 min orientativos.** El tiempo incluye lectura, ejercicios y repaso; no omitas contenido si necesitas más tiempo.
+
+- Explicar potencia, autorrenovación y diferenciación.
+- Derivar modelo de recambio y transición celular.
+- Interpretar heterogeneidad y datos de célula única.
+
+## Nivel fundamental
+
+### 1. Motivación
+Una neurona, un hepatocito y una célula epitelial pueden compartir gran parte del genoma de una persona y poseer formas, composiciones y funciones muy diferentes. La identidad celular es un estado mantenido por programas de expresión, organización molecular, historia y ambiente, no solo por la secuencia de ADN. Por ejemplo, un epitelio intestinal necesita renovación continua mientras que muchas neuronas maduras mantienen su identidad durante mucho tiempo. La homeostasis es la conservación dinámica de características del sistema dentro de intervalos funcionales, no inmovilidad.
+
+### 2. Potencia, autorrenovación y destino
+La diferenciación celular es el proceso por el que células adquieren características especializadas. La potencia describe el rango de tipos celulares al que una célula puede dar lugar bajo condiciones apropiadas; no equivale a probabilidad de hacerlo en un tejido concreto. Totipotencia incluye capacidad de contribuir a organismo completo y estructuras extraembrionarias apropiadas; pluripotencia permite derivados de las tres capas germinales, pero no implica por sí sola totipotencia. Multipotencia comprende destinos dentro de un conjunto más restringido; unipotencia permite un destino diferenciado. Estas categorías son operacionales, dependientes del ensayo.
+
+Una célula madre combina capacidad de autorrenovación a largo plazo y producción de progenie diferenciada. Los progenitores pueden proliferar intensamente pero tener capacidad de renovación o destinos restringidos. Una división simétrica puede dar dos células madre o dos comprometidas; una asimétrica puede dar una de cada tipo. El equilibrio del compartimento puede emerger de probabilidades de destinos en una población aunque cada división no sea asimétrica.
+
+El nicho comprende células vecinas, matriz extracelular, factores solubles, propiedades mecánicas y metabólicas que afectan supervivencia y destino. Receptores interpretan estas señales como se estudió en U03. Factores de transcripción se unen a secuencias reguladoras, reclutan complejos y alteran expresión; mecanismos de cromatina influyen en accesibilidad y estabilidad del estado. No existe una regla universal que traduzca un solo marcador en identidad inequívoca. Reprogramación bajo condiciones definidas demuestra que algunos estados son reversibles, pero no implica que cualquier célula pueda cambiar espontáneamente.
+
+![Diagrama de autorrenovación y destinos celulares.](../../../assets/m02/differentiation.png){fig-alt="Compartimento de células madre con autorrenovación, flecha de diferenciación a células maduras y pérdida; flechas indican flujos."}
+
+## Nivel riguroso
+
+### 3. Balance de destinos
+Sea $S(t)$ cantidad de células madre y $D(t)$ cantidad de células diferenciadas. Consideremos división de madre a tasa $b$ por célula y por unidad de tiempo. Una división consume una madre y produce 2 madres con probabilidad $p_2$, una madre y una diferenciada con $p_1$, o dos diferenciadas con $p_0$, con $p_0+p_1+p_2=1$. El incremento esperado de $S$ por división es $p_2(+1)+p_1(0)+p_0(-1)=p_2-p_0$. El incremento de $D$ es $2p_0+p_1$. Con pérdidas de madres a tasa $\mu_S$ y diferenciadas a tasa $\mu_D$, los balances de esperanza son
+
+$$\frac{dS}{dt}=[b(p_2-p_0)-\mu_S]S,$$
+
+$$\frac{dD}{dt}=b(2p_0+p_1)S-\mu_D D.$$
+
+Los términos tienen unidades células/tiempo; $p_i$ es adimensional. No se incluye división de las diferenciadas ni transición inversa. Se supone tasa constante, independencia de eventos y ausencia de saturación. El modelo no asigna destinos de forma determinista a una sola célula; describe medias. Sumar ambos balances permite comprobar conservación contable: $d(S+D)/dt=b S-\mu_S S-\mu_D D$, pues $p_2-p_0+2p_0+p_1=1$.
+
+### 4. Estado estacionario
+Para mantener $S=S_0>0$ se necesita $b(p_2-p_0)=\mu_S$. Si no hay pérdida de madres, $p_2=p_0$, y cualquier $S_0$ permanece constante en este modelo; no hay un mecanismo que restaure $S$ tras perturbación. Para $D$, sea $q=b(2p_0+p_1)S_0$ constante. Con $\mu_D>0$, el estado estacionario satisface $D_*=q/\mu_D$. Restar la ecuación estacionaria de la dinámica produce $d(D-D_*)/dt=-\mu_D(D-D_*)$. Integración:
+
+$$D(t)=D_*+[D(0)-D_*]e^{-\mu_Dt}.$$
+
+El estado $D_*$ es estable para perturbaciones de $D$ manteniendo $S_0$, porque el exponencial decrece. El tiempo característico $1/\mu_D$ tiene unidades de tiempo. No confundir condición estacionaria con ausencia de flujo: sigue entrando $q$ y saliendo $\mu_DD_*$.
+
+### 5. Ejemplo cuantitativo
+Supongamos $S_0=100$ células, $b=0,5$ día$^{-1}$, $p_2=p_0=0,25$, $p_1=0,5$, $\mu_S=0$ y $\mu_D=0,1$ día$^{-1}$. Cada división aporta en media $2(0,25)+0,5=1$ diferenciada; $q=0,5(100)=50$ células/día. $D_*=50/0,1=500$ células. Si una perturbación deja $D(0)=300$, después de 5 días $D(5)=500-200e^{-0,5}=378,7$. El déficit es aún 121,3. La mitad del déficit desaparece cuando $e^{-0,1t}=1/2$, esto es $t=6,93$ días. Esta recuperación es una propiedad del modelo, no del conjunto de tejidos humanos.
+
+### 6. Medición del destino
+El seguimiento de linaje por marcas heredables o microscopía temporal relaciona progenitores y descendientes. La detección de un marcador aislado describe estado observado, no necesariamente ascendencia. Combinaciones de marcadores, morfología, posición y función ayudan a clasificar. La transcriptómica de célula única mide una muestra incompleta y ruidosa de ARN por célula; los perfiles reflejan estado en el momento de captura. La disociación puede afectar expresión y seleccionar supervivientes, por ejemplo perdiendo tipos frágiles; los porcentajes recuperados pueden no representar la muestra original. Comparar con histología o imagen y utilizar réplicas biológicas ayuda a interpretar.
+
+## Nivel avanzado
+
+### 7. Estado celular y geometría de datos
+Se puede representar una célula por vector de abundancias $(x_1,\ldots,x_G)$ de genes medidos. Células que expresen conjuntos parecidos pueden quedar cercanas en una representación reducida. Eso no establece por sí mismo una transición. Algoritmos de pseudotiempo ordenan estados por continuidad y por un origen elegido o inferido, pero el orden no está calibrado automáticamente en tiempo físico. Si se comprimen estados ramificados en una dimensión, puede perderse información. Más adelante se estudian distancias, grafos, modelos dinámicos y estadística de célula única; primero hay que distinguir observación puntual, transición y genealogía. Un linaje trazado independientemente puede cuestionar la trayectoria propuesta por perfiles.
+
+### 8. Mezclas y aplicaciones
+En una muestra agregada, si un gen tiene expresión media $x_S$ en madres y $x_D$ en diferenciadas y se supone igual contribución total de ARN por célula, el promedio es $\bar x=f x_S+(1-f)x_D$. Si $x_S=10$, $x_D=2$ y $f$ pasa de 0,1 a 0,3, la media pasa de $1+1,8=2,8$ a $3+1,4=4,4$ sin cambiar expresión dentro de tipo. El supuesto de igual ARN total importa: bibliotecas reales se ponderan de otra manera. Cambios de composición y cambios intracelulares pueden coexistir. En estudios inmunológicos se aplica el mismo cuidado a estados de células inmunes, que se estudiarán después de sus funciones normales; aquí no se interpretan datos de lupus o tumores.
+
+### 9. Límites
+La respuesta de tejido puede involucrar retroalimentación del tamaño, señales inflamatorias, metabolismo y múltiples etapas de progenitores. El balance lineal no identifica cada tasa a partir de $D_*$; medir 500 solo restringe $q/\mu_D$. Si se conoce el tiempo de relajación puede estimarse $\mu_D$ en el modelo, pero esta identificación falla si la entrada cambia. Un modelo de estados continuos tampoco captura necesariamente los eventos aleatorios importantes cuando hay pocas células.
+
+## Práctica y cierre
+
+### 10. Ejercicio guiado
+Si $b=0,8$ día$^{-1}$, $p_2=0,4$, $p_0=0,3$ y $\mu_S=0,08$ día$^{-1}$, encuentra $p_1$ y balance de madres.
+<details>
+<summary>Solución paso a paso</summary>
+
+$p_1=1-0,4-0,3=0,3$. Tasa neta $0,8(0,4-0,3)-0,08=0$. Por tanto $S$ permanece constante en esperanza. Aporte de diferenciadas por madre y día: $0,8[2(0,3)+0,3]=0,72$. Para 100 madres, $q=72$ al día.
+</details>
+
+### 11. Ejercicios independientes
+1. Con entrada 72 al día y pérdida 0,2 día$^{-1}$, encuentra equilibrio y tiempo característico.
+2. Para expresión por tipo 12 y 4, calcula promedio con fracciones de madres 0,2 y 0,5.
+
+<details>
+<summary>Soluciones</summary>
+
+1. $D_*=72/0,2=360$, $\tau=1/0,2=5$ días.
+2. Inicial $0,2(12)+0,8(4)=5,6$. Final $0,5(12)+0,5(4)=8$. Cambió composición, no necesariamente expresión individual.
+</details>
+
+### 12. Integración
+Dos cultivos tienen $D_*=500$; uno con $\mu_D=0,1$ y otro 0,2 día$^{-1}$. ¿Qué entrada necesitan y cuál se recupera más rápido desde 250?
+<details>
+<summary>Solución razonada</summary>
+
+Entradas 50 y 100 células/día. Ambos tienen déficit inicial 250; después de cinco días, déficit primero $250e^{-0,5}=151,6$, segundo $250e^{-1}=92,0$. Sus recambios son distintos aunque tengan igual población estacionaria; el segundo se recupera más rápidamente si la entrada se mantiene.
+</details>
+
+### 13. Laboratorio
+En el [laboratorio](../lab.qmd), modifica pérdida y producción manteniendo el mismo equilibrio; compara las curvas de recuperación y describe qué observación distinguiría los casos.
+
+### 14. Evaluación
+Diferencia potencia y autorrenovación, deduce balances, verifica estabilidad bajo supuestos y distingue perfil molecular de seguimiento de linaje.
+
+### 15. Cierre
+*Stem cell, potency, differentiation, lineage tracing, niche, homeostasis, pseudotime*. La próxima lección estudia eliminación de células y pérdida de controles.
+
+Fuentes de fundamentación: [@bio2] [@alberts6] [@nih_stem] .
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U05 · Identidad, muerte y desregulación](index.qmd)
+
+[Siguiente: L02 · Apoptosis, regulación del crecimiento y cáncer →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

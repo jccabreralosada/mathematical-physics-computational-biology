@@ -1,0 +1,50 @@
+---
+title: "Repaso y formulario M02"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M02](index.qmd) › Repaso y formulario
+:::
+
+<!-- study-location:end -->
+
+| Unidad | Reconstruir sin apuntes | Conceptos |
+|---|---|---|
+| U01 | Teoría celular, escalas y límites de microscopía | Protocélula, nucleoide, resolución |
+| U02 | Bicapa y transportes, derivaciones y signos | Difusión, osmosis, potencial electroquímico |
+| U03 | Tráfico, motores, receptor y transducción | Organelo, vesícula, KD, retroalimentación |
+| U04 | Secuencia de mitosis y meiosis y conteos | Cromátida, homólogo, checkpoint, recombinación |
+| U05 | Identidad, renovación, apoptosis y control | Nicho, linaje, recambio, caspasa, identificabilidad |
+
+## Formulario con convenciones
+
+- Esfera: $A/V=3/r$.
+- Difusión unidimensional: $J=-D\partial c/\partial x$; $\langle x^2\rangle=2Dt$ para desplazamiento desde origen.
+- Relajación esférica: $c_i=c_o+(c_{i,0}-c_o)e^{-3Pt/r}$ para exterior fijo.
+- Ósmosis ideal: $\Delta\Pi=RT\Delta c$ con concentración osmóticamente activa.
+- Nernst: $E_z=(RT/zF)\ln(a_o/a_i)$; voltaje interior menos exterior.
+- Energía de entrada: $RT\ln(a_i/a_o)+zFV$.
+- Capacitancia: $Q=C_mV$ si $C_m$ total.
+- Unión de ligando libre: $\theta=L/(K_D+L)$.
+- Recambio de primer orden: $x(t)=x_*+(x_0-x_*)e^{-kt}$.
+- Crecimiento: $N=N_0e^{(b-d)t}$, duplicación $\ln 2/(b-d)$ si tasa positiva.
+- Meiosis ideal: $2^n$ combinaciones de origen sin recombinación.
+- Homeostasis diferenciadas: $D_*=q/\mu_D$ con entrada constante.
+
+## Repaso activo
+
+Explica por qué mayor superficie por volumen favorece intercambio; deriva Nernst sin memorizar signo; diferencia ligando libre y total; reconstruye 2n/2C → 2n/4C → n/2C → n/1C; distingue expresión de marcadores y evidencia de destino. Para cada tema revisa las pruebas y problemas resueltos en las lecciones correspondientes. Repasa las limitaciones antes de aplicar a datos ómicos.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Laboratorio y proyecto](lab.qmd)
+
+[Siguiente: Bibliografía y recursos →](resources.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

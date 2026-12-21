@@ -8,7 +8,7 @@ const chrome=process.env.CHROME_BIN || ['google-chrome','chromium','chromium-bro
 if(!chrome) throw Error('Chrome/Chromium required');
 const profile=mkdtempSync(join(tmpdir(),'study-chrome-'));
 const proc=spawn(chrome,['--headless','--no-sandbox','--disable-dev-shm-usage','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
-const port=await new Promise((resolve,reject)=>{let n=0;let id=setInterval(()=>{const p=join(profile,'DevToolsActivePort');if(existsSync(p)){clearInterval(id);resolve(readFileSync(p,'utf8').split('\n')[0]);}else if(++n>100){clearInterval(id);reject(Error('Chrome startup timeout'));}},100);});
+const port=await new Promise((resolve,reject)=>{let n=0;let id=setInterval(()=>{const p=join(profile,'DevToolsActivePort');if(existsSync(p)){clearInterval(id);resolve(readFileSync(p,'utf8').split('\n')[0]);}else if(++n>300){clearInterval(id);reject(Error('Chrome startup timeout'));}},100);});
 const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1','--directory','_site'],{stdio:'ignore'});
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 await delay(500);
@@ -24,7 +24,7 @@ try{
  await cdp('Page.enable');
  for(const width of [360,390,768,1280]){
   await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<768});
-  for(const path of ['modules/M01/index.html','modules/M01/U01/L02.html','modules/M01/U02/L01.html','modules/M01/U02/L02.html','modules/M01/U03/L01.html','modules/M01/U03/L02.html','modules/M01/U04/L01.html','modules/M01/U04/L02.html']){
+  for(const path of ['modules/M01/index.html','modules/M01/U01/L02.html','modules/M01/U02/L01.html','modules/M01/U02/L02.html','modules/M01/U03/L01.html','modules/M01/U03/L02.html','modules/M01/U04/L01.html','modules/M01/U04/L02.html','modules/M02/index.html','modules/M02/U01/L01.html','modules/M02/U02/L01.html','modules/M02/U02/L02.html','modules/M02/U03/L02.html','modules/M02/U04/L01.html','modules/M02/U05/L02.html']){
    const url='http://127.0.0.1:8765/'+path;
    await cdp('Page.navigate',{url});
    for(let n=0;n<80;n++){await delay(200);if(await ev(`location.href===${JSON.stringify(url)} && document.readyState==='complete'`))break;if(n===79)throw Error('Page load timeout '+path);}
@@ -36,3 +36,4 @@ try{
   }
  }
 }finally{ws?.close();server.kill();proc.kill();await delay(250);rmSync(profile,{recursive:true,force:true});}
+

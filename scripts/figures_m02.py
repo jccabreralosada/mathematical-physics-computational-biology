@@ -1,0 +1,106 @@
+"""Original didactic diagrams and model curves (no experimental data)."""
+from pathlib import Path
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch, Ellipse, Circle, FancyArrowPatch
+OUT=Path(__file__).resolve().parents[1]/'assets/m02'
+OUT.mkdir(parents=True,exist_ok=True)
+TEAL='#166b73'; BLUE='#365f99'; RED='#b34b49'; GOLD='#a36c24'; INK='#173d4b'
+plt.rcParams.update({'font.size':12,'text.color':INK,'axes.labelcolor':INK,'axes.spines.top':False,'axes.spines.right':False,'figure.facecolor':'white'})
+def finish(fig,name):
+    fig.savefig(OUT/(name+'.png'),dpi=150,bbox_inches='tight',pad_inches=.18)
+    plt.close(fig)
+def canvas(w=10,h=5):
+    fig,ax=plt.subplots(figsize=(w,h)); ax.set_xlim(0,10);ax.set_ylim(0,5);ax.axis('off');return fig,ax
+def box(ax,x,y,w,h,label,c=TEAL):
+    ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=.05,rounding_size=.12',fc='white',ec=c,lw=2,zorder=2))
+    ax.text(x+w/2,y+h/2,label,ha='center',va='center',fontsize=12,zorder=4)
+def arrow(ax,a,b,c=INK,ls='-',rad=0):
+    ax.add_patch(FancyArrowPatch(a,b,arrowstyle='-|>',mutation_scale=14,color=c,lw=1.8,linestyle=ls,connectionstyle=f'arc3,rad={rad}',zorder=1))
+def ellipse(ax,x,y,w,h,label,c=TEAL):
+    ax.add_patch(Ellipse((x,y),w,h,fc='white',ec=c,lw=2,zorder=2));ax.text(x,y,label,ha='center',va='center',fontsize=10,zorder=4)
+def chart(name,x,curves,xlab,ylab,title,log=False):
+    fig,ax=plt.subplots(figsize=(7,4.2))
+    for y,l,c in curves:ax.plot(x,y,label=l,color=c,lw=2.5)
+    if log:ax.set_xscale('log')
+    ax.set(xlabel=xlab,ylabel=ylab,title=title); ax.grid(alpha=.18)
+    if any(l for _,l,_ in curves):ax.legend(frameon=False)
+    fig.tight_layout();finish(fig,name)
+r=np.linspace(1,20,300)
+chart('scale',r,[(3/r,'',TEAL)],'Radio (µm)','A/V (µm⁻¹)','Escala de una esfera')
+fig,ax=canvas()
+ax.add_patch(FancyBboxPatch((.4,1),3.9,3,boxstyle='round,pad=.05,rounding_size=1.3',fc='#eff7f6',ec=TEAL,lw=2))
+ellipse(ax,2.3,2.6,2.4,.8,'Nucleoide')
+for x,y in [(1.1,2),(1.5,3.3),(3.5,2),(3.1,3.4),(1.8,1.6)]:ax.add_patch(Circle((x,y),.07,color=GOLD))
+ax.text(2.3,.62,'Bacteria · puntos: ribosomas',ha='center')
+ax.add_patch(Ellipse((7.3,2.5),4.7,3.9,fc='#eff7f6',ec=TEAL,lw=2))
+ellipse(ax,7.1,2.8,1.4,1.3,'Núcleo');ellipse(ax,8.55,3.5,1.35,.55,'Retículo',BLUE);ellipse(ax,8.55,1.9,1.35,.55,'Golgi',GOLD);ellipse(ax,5.8,1.95,1.3,.6,'Mitoc.',RED)
+ax.text(7.3,.32,'Célula animal · no a escala',ha='center');finish(fig,'cell_types')
+fig,ax=canvas(10,4)
+for x in np.linspace(.6,9.4,22):
+    if 4.35<x<5.65:continue
+    for y,sgn in [(3, -1),(1.55,1)]:
+        ax.add_patch(Circle((x,y),.15,fc='#a9d9d9',ec=TEAL))
+        for dx in [-.07,.07]:ax.plot([x+dx,x+dx],[y+sgn*.15,y+sgn*.58],color=GOLD,lw=1.4)
+box(ax,4.45,1.25,1.1,2.05,'Canal');arrow(ax,(5,4.2),(5,.65),BLUE)
+ax.text(5.75,4.1,'Soluto selectivo',color=BLUE)
+ax.plot([8,8,8.3,8],[3.15,3.65,3.9,4.15],color=RED,lw=2);ax.text(8.3,4.35,'Glicano exterior',ha='center')
+ax.text(.5,4.3,'Exterior acuoso');ax.text(.5,.5,'Citosol acuoso');finish(fig,'membrane')
+t=np.linspace(0,120,300);chart('diffusion',t,[(1-np.exp(-3*.1*t/5),'r = 5 µm',TEAL),(1-np.exp(-3*.1*t/15),'r = 15 µm',BLUE)],'Tiempo (s)','c interior / c exterior','Relajación (P = 0,1 µm/s)')
+fig,ax=canvas(11,4)
+for x,title in [(1.7,'Canal'),(5,'Bomba Na⁺/K⁺'),(8.3,'Simporte')]:
+    ax.text(x,4.65,title,ha='center',weight='bold');ax.plot([x-1.3,x+1.3],[3,3],color=TEAL,lw=3);ax.plot([x-1.3,x+1.3],[2,2],color=TEAL,lw=3)
+    box(ax,x-.6,1.85,1.2,1.3,'Proteína')
+ax.text(.1,3.55,'Fuera',fontsize=10);ax.text(.1,1.1,'Dentro',fontsize=10)
+arrow(ax,(.8,4.15),(.8,.65),BLUE);ax.text(.9,3.8,'Ion',color=BLUE)
+arrow(ax,(4.15,.7),(4.15,4.15),RED);ax.text(3.75,4.25,'3 Na⁺',color=RED)
+arrow(ax,(5.9,4.15),(5.9,.7),BLUE);ax.text(5.65,.35,'2 K⁺',color=BLUE);ax.text(4.9,1.25,'ATP → ADP + Pi',ha='center',fontsize=10)
+arrow(ax,(7.45,4.15),(7.45,.7),RED);arrow(ax,(9.2,4.15),(9.2,.7),GOLD);ax.text(7.2,4.25,'Na⁺',color=RED);ax.text(8.65,4.25,'Glucosa',color=GOLD);finish(fig,'transport')
+x=np.linspace(-2,2,200);chart('nernst',x,[(1000*8.314*310/96485*np.log(10)*x,'z = +1',TEAL),(-1000*8.314*310/96485*np.log(10)*x,'z = −1',RED)],'log₁₀(a exterior / a interior)','E (mV)','Nernst a 310 K')
+fig,ax=canvas(10,5)
+ax.add_patch(Ellipse((5,2.5),9.6,4.8,fc='#eff7f6',ec=TEAL,lw=2))
+for x,y,w,h,l,c in [(3.4,2.6,2.2,1.5,'Núcleo',TEAL),(5.8,3.8,2.3,.7,'Retículo',BLUE),(7.7,2.9,1.7,.7,'Golgi',GOLD),(6.9,1.0,2.2,.7,'Mitocondria',RED),(2.2,1.2,1.9,.65,'Endosoma',BLUE),(8.2,1.9,1.6,.6,'Lisosoma',TEAL),(3.9,.65,1.8,.6,'Peroxisoma',GOLD)]:ellipse(ax,x,y,w,h,l,c)
+finish(fig,'organelles')
+fig,ax=canvas()
+for x,y,w,l in [(.3,3.4,1.5,'RE'),(2.9,3.4,1.7,'Golgi'),(5.8,3.4,2,'Membrana'),(8.6,3.4,1.2,'Exterior'),(5.7,1,2.1,'Endosoma'),(8.4,1,1.4,'Lisosoma')]:box(ax,x,y,w,.75,l)
+for a,b in [((1.85,3.85),(2.85,3.85)),((4.65,3.85),(5.75,3.85)),((7.85,3.85),(8.55,3.85))]:arrow(ax,a,b)
+for a,b in [((3.2,3.35),(1.55,3.35)),((6.5,3.35),(6.5,1.8)),((7.65,1.4),(8.35,1.4)),((5.65,1.4),(4.0,3.35))]:arrow(ax,a,b,BLUE,'--')
+ax.text(.4,.3,'Sólidas: secreción · discontinuas: recuperación y clasificación',fontsize=11);finish(fig,'traffic')
+fig,ax=canvas()
+for x,y,w,l in [(.3,2.7,1.6,'Ligando'),(2.3,2.7,1.6,'Receptor'),(4.3,2.7,1.7,'Mensajero'),(6.4,2.7,1.4,'Efector'),(8.2,2.7,1.5,'Respuesta')]:box(ax,x,y,w,.9,l)
+for a,b in [(1.95,2.25),(3.95,4.25),(6.05,6.35),(7.85,8.15)]:arrow(ax,(a,3.15),(b,3.15))
+ax.plot([8.95,8.95,3.1,3.1],[2.65,1.35,1.35,2.5],color=RED,lw=2);ax.plot([2.85,3.35],[2.5,2.5],color=RED,lw=2)
+ax.text(6,1.05,'Retroalimentación negativa (ejemplo)',ha='center',color=RED);finish(fig,'signaling')
+x=np.logspace(-2,3,300);fig,ax=plt.subplots(figsize=(7,4.2))
+for k,c in [(1,TEAL),(10,BLUE)]:
+    ax.plot(x,x/(k+x),label=f'KD = {k} nM',color=c,lw=2.5);ax.vlines(k,0,.5,color=c,linestyle='--')
+ax.axhline(.5,color=INK,alpha=.4,ls=':');ax.set(xscale='log',xlabel='Ligando libre (nM)',ylabel='Fracción ocupada',title='Ocupación de receptor');ax.legend(frameon=False);fig.tight_layout();finish(fig,'occupancy')
+fig,ax=canvas()
+for x,y,l in [(1,2,'G1'),(4,3.8,'S'),(7,2,'G2'),(4,.2,'M')]:box(ax,x,y,2,.8,l)
+for a,b in [((3,2.8),(4,3.8)),((6,3.8),(7,2.8)),((7,2),(6,1)),((4,1),(3,2))]:arrow(ax,a,b)
+ax.text(2.2,3.5,'Control G1/S',ha='center',color=RED);ax.text(7.8,1.1,'Control G2/M',ha='center',color=RED);ax.text(4.9,1.35,'Control del huso',ha='center',color=RED);finish(fig,'cycle')
+x=np.linspace(1,5,400);fig,ax=plt.subplots(figsize=(7,4))
+y=1.4*np.exp(-((x-2)/.13)**2)+.65*np.exp(-((x-4)/.18)**2)+.19*((x>2)&(x<4))
+ax.fill_between(x,y,color='#b6d9d9');ax.plot(x,y,color=TEAL)
+ax.set(xlabel='ADN relativo',ylabel='Densidad ilustrativa',xticks=[2,3,4],xticklabels=['2C','S','4C'],title='Perfil sintético de contenido de ADN');fig.tight_layout();finish(fig,'dna_content')
+fig,ax=canvas(11,5)
+def chrom(x,y,c,dup=True):
+    ax.plot([x-.18,x+.18] if dup else [x,x],[y-.35,y+.35],lw=4,color=c,solid_capstyle='round')
+    if dup:ax.plot([x+.18,x-.18],[y-.35,y+.35],lw=4,color=c,solid_capstyle='round')
+for x,y,l in [(1.4,2.5,'Tras S'),(5,3.65,'I'),(5,1.35,'I'),(8.8,4.35,'II'),(8.8,3,'II'),(8.8,1.95,'II'),(8.8,.6,'II')]:
+    ax.add_patch(Ellipse((x,y),1.8,1.05,fc='white',ec=TEAL,lw=1.8,zorder=0))
+chrom(1.05,2.5,BLUE);chrom(1.75,2.5,RED);chrom(5,3.65,BLUE);chrom(5,1.35,RED)
+for y,c in [(4.35,BLUE),(3,BLUE),(1.95,RED),(.6,RED)]:chrom(8.8,y,c,False)
+for a,b in [((2.3,2.5),(4.08,3.65)),((2.3,2.5),(4.08,1.35)),((5.9,3.65),(7.88,4.35)),((5.9,3.65),(7.88,3)),((5.9,1.35),(7.88,1.95)),((5.9,1.35),(7.88,.6))]:arrow(ax,a,b)
+ax.text(1.4,1.7,'2n, 4C',ha='center');ax.text(5,2.5,'n, 2C',ha='center');ax.set_ylim(-.55,5);ax.text(8.8,-.23,'n, 1C',ha='center');ax.text(4.8,4.8,'Un par · sin recombinación dibujada',ha='center');finish(fig,'meiosis')
+fig,ax=canvas()
+box(ax,.7,2.2,2.6,1,'Células madre S');box(ax,4.3,2.2,2.7,1,'Diferenciadas D');box(ax,8,2.2,1.7,1,'Pérdida')
+arrow(ax,(3.35,2.7),(4.25,2.7));arrow(ax,(7.05,2.7),(7.95,2.7));arrow(ax,(1,3.25),(3,3.25),TEAL,rad=-.8)
+ax.text(2,4.35,'Autorrenovación',ha='center');ax.text(3.8,1.7,'Producción',ha='center');ax.text(7.5,1.7,'Recambio',ha='center');finish(fig,'differentiation')
+fig,ax=canvas(11,6)
+for x,y,w,l,c in [(.3,4,4.3,'Daño / pérdida de soporte',TEAL),(5.4,4,4.3,'Receptor de muerte',BLUE),(.3,2.95,4.3,'BAX/BAK · MOMP · citocromo c',TEAL),(5.4,2.95,4.3,'FADD · caspasa 8',BLUE),(.3,1.9,4.3,'Apoptosoma · caspasa 9',TEAL),(3.2,.6,3.6,'Caspasas efectoras 3/7',RED)]:box(ax,x,y,w,.65,l,c)
+for a,b in [((2.45,3.95),(2.45,3.65)),((2.45,2.9),(2.45,2.6)),((7.55,3.95),(7.55,3.65)),((2.45,1.85),(4,1.3)),((7.55,2.9),(6,1.3))]:arrow(ax,a,b)
+ax.text(5,.15,'Convergencia esquemática · no todas las conexiones',ha='center');finish(fig,'apoptosis')
+t=np.linspace(0,10,250);chart('growth',t,[(np.exp(.1*t),'b−d = 0,1/día',TEAL),(np.ones_like(t),'b−d = 0',BLUE),(np.exp(-.1*t),'b−d = −0,1/día',RED)],'Días','N/N₀','Balance ideal de población')

@@ -1,0 +1,37 @@
+---
+title: "Bibliografía y recursos M02"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M02](index.qmd) › Bibliografía y recursos
+:::
+
+<!-- study-location:end -->
+
+## Lecturas organizadas
+
+- **U01:** [OpenStax Biology 2e, 4.1–4.3](https://openstax.org/books/biology-2e/pages/4-1-studying-cells), y [23.1](https://openstax.org/books/biology-2e/pages/23-1-eukaryotic-origins). Szostak, Bartel y Luisi (2001), [Synthesizing life](https://doi.org/10.1038/35053176), artículo conceptual sobre protocélulas.
+- **U02:** [OpenStax 5.1–5.4](https://openstax.org/books/biology-2e/pages/5-1-components-and-structure). Essential Cell Biology, 6.ª ed., capítulos de estructura de membrana y transporte; [índice editorial](https://seagull.wwnorton.com/essentialcellbiology/toc).
+- **U03:** [OpenStax 4.4–4.5](https://openstax.org/books/biology-2e/pages/4-4-the-endomembrane-system-and-proteins), [9.1–9.3](https://openstax.org/books/biology-2e/pages/9-1-signaling-molecules-and-cellular-receptors); [Human Protein Atlas](https://www.proteinatlas.org/humanproteome/subcellular) para localización y evidencia por imagen. Essential Cell Biology, capítulos de compartimentos y señalización.
+- **U04:** [OpenStax 10.1–10.4](https://openstax.org/books/biology-2e/pages/10-1-cell-division), [11.1](https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis). Klug et al., Conceptos de genética, 8.ª ed., cap. 2 pp. 19–42; cap. 18 pp. 501–528 (paginación impresa). [HHMI BioInteractive: ciclo celular y cáncer](https://www.biointeractive.org/classroom-resources/eukaryotic-cell-cycle-and-cancer), recurso interactivo con animaciones y apoyo de estudio.
+- **U05:** [NIH Stem Cell Basics](https://stemcells.nih.gov/info/basics/stc-basics/), [Alberts et al., Programmed Cell Death](https://www.ncbi.nlm.nih.gov/books/NBK26873/), Klug cap. 18 y HHMI. La lectura de mecanismos de cáncer sirve como puente conceptual, no como interpretación clínica.
+
+OpenStax y los recursos educativos enlazados permiten estudiar sin coste. Essential Cell Biology se referencia por edición e índice editorial; no se afirma acceso al texto completo. Klug pertenece a la bibliografía de consulta privada y no se redistribuye. Las lecciones, ejercicios y figuras son desarrollos originales; todas las curvas son ilustrativas o calculadas. El artículo de Nature puede tener restricciones de acceso.
+
+## Estrategia
+
+Reconstruye primero el mecanismo y sus magnitudes; lee las secciones correspondientes para contrastar; después resuelve los ejercicios sin desplegar las soluciones y documenta dudas. Para imágenes externas registra fuente, licencia, método y condiciones de adquisición.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Repaso y formulario](review.qmd)
+
+[Consultar el programa completo →](../../curriculum.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->
