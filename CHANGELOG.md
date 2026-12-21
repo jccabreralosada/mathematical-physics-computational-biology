@@ -1,4 +1,8 @@
 # Cambios
+## Corrección transversal de notación matemática (M01–M05)
+
+- Tipografía matemática de las 16 lecciones y materiales M05, y auditoría de notación residual en M01–M04; corrección de desplazamiento en línea y pruebas de renderizado.
+
 ## 0.1.0 — Piloto de infraestructura
 - Gobierno V1.0; currículo V3.1, 40 módulos planificados.
 - Estructura Quarto, navegación, manifiesto, validaciones iniciales y workflow Pages.

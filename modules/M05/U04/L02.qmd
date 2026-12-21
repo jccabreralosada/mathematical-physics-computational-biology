@@ -74,17 +74,38 @@ Por simetría $\Phi(-z)=1-\Phi(z)$ y $\Phi(0)=1/2$. El intervalo $\mu\pm1{,}96\s
 
 ### 3. Integral gaussiana
 
-Sea I=∫_{−∞}∞e^{-z²/2}dz>0. Producto de integrales no negativas equivale a integral doble por Tonelli:
+Sea la integral positiva
+
+$$
+I=\int_{-\infty}^{\infty}e^{-z^2/2}\,dz.
+$$
+
+El producto de integrales no negativas equivale a una integral doble por Tonelli:
 
 $$
 I^2=\int_{\mathbb R^2}e^{-(x^2+y^2)/2}dxdy.
 $$
 
-En polares x=r cosθ, y=r sinθ, jacobiano r (det de matriz derivadas =r), r≥0, θ∈[0,2π]. Así I²=2π∫₀∞r e^{-r²/2}dr. Sustitución u=r²/2, du=r dr; integral ∫₀∞e^{-u}du=1. I=√(2π), positiva. Por cambio de variable, densidad general normalizada.
+Pasamos a coordenadas polares, $x=r\cos\theta$, $y=r\sin\theta$, con $r\ge0$ y $0\le\theta<2\pi$. El jacobiano es $r$. Así,
+
+$$
+\begin{aligned}
+I^2&=\int_0^{2\pi}\int_0^\infty e^{-r^2/2}r\,dr\,d\theta\\
+&=2\pi\int_0^\infty re^{-r^2/2}\,dr.
+\end{aligned}
+$$
+
+Con $u=r^2/2$ se tiene $du=r\,dr$; los límites siguen siendo 0 e infinito:
+
+$$
+I^2=2\pi\int_0^\infty e^{-u}\,du=2\pi.
+$$
+
+La integral interior vale $[-e^{-u}]_0^\infty=1$. Como $I>0$, resulta $I=\sqrt{2\pi}$. Por cambio de variable, la densidad normal general queda normalizada.
 
 ### 4. Momentos normales
 
-Para Z estándar, E[Z]=0 por integrando impar e integrable. Como $\phi'(z)=-z\phi(z)$, $\mathbb E[Z^2]=-\int z\phi'(z)\,dz$. Integración por partes:
+Para Z estándar, E[Z]=0 por integrando impar e integrable. Como $\phi'(z)=-z\phi(z)$, $\mathbb E[Z^2]=-\int_{-\infty}^{\infty} z\phi'(z)\,dz$. Integración por partes:
 
 $$
 -\left[z\phi(z)\right]_{-\infty}^{\infty}+\int_{\mathbb R}\phi(z)\,dz=1,
@@ -106,13 +127,19 @@ Producto de M independientes (factorizar esperanza) demuestra que sumas independ
 
 ### 5. Teorema central del límite: caso con generadora
 
-Sean X_i i.i.d. con media μ, varianza σ²>0 y generadora existente en entorno de cero. Estandariza Y_i=(X_i−μ)/σ. M_Y(u)=1+u²/2+o(u²) por Taylor (derivadas bajo integral justificadas por momento exponencial en entorno). Para S_n=ΣY_i/√n,
+Sean $X_i$ i.i.d. con media $\mu$, varianza $\sigma^2>0$ y generadora existente en un entorno de cero. Estandarizamos $Y_i=(X_i-\mu)/\sigma$. Por Taylor,
+
+$$
+M_Y(u)=1+\frac{u^2}{2}+o(u^2).
+$$
+
+Las derivadas bajo la integral se justifican por la existencia de momento exponencial en un entorno de cero. Para $S_n=\frac{1}{\sqrt n}\sum_{i=1}^n Y_i$,
 
 $$
 M_{S_n}(t)=M_Y(t/\sqrt n)^n.
 $$
 
-Tomar log: $n\ln(1+t^2/(2n)+o(1/n))\to t^2/2$. Por continuidad de convergencia de generadoras en entorno de cero (teorema que se emplea aquí, no se prueba), S_n converge en distribución a estándar normal. El TCL general para i.i.d. con varianza finita no exige generadora; se estudia con funciones características en A02. Convergencia en distribución significa convergencia de CDF en puntos de continuidad; no garantiza exactitud con n pequeño ni ausencia de sesgo. En particular una media de conteos puede ser aproximadamente normal aunque conteos individuales no lo sean.
+Tomar log: $n\ln(1+t^2/(2n)+o(1/n))\to t^2/2$. Por continuidad de convergencia de generadoras en entorno de cero (teorema que se emplea aquí, no se prueba), $S_n$ converge en distribución a estándar normal. El TCL general para i.i.d. con varianza finita no exige generadora; se estudia con funciones características en A02. Convergencia en distribución significa convergencia de CDF en puntos de continuidad; no garantiza exactitud con n pequeño ni ausencia de sesgo. En particular una media de conteos puede ser aproximadamente normal aunque conteos individuales no lo sean.
 
 ### 6. Cálculo y simulación
 **La función de error y la integral gaussiana.** La densidad normal no posee antiderivada elemental. Definimos la función especial de error [@nist_dlmf_erf]:
@@ -174,7 +201,22 @@ Un diagrama Q–Q compara cuantiles observados con cuantiles de la normal teóri
 
 ### 7. Transformaciones y lognormal
 
-Si ln(X/x₀)~N(μ,σ²) con referencia x₀>0, X=x₀e^Y. E[X]=x₀M_Y(1)=x₀e^{μ+σ²/2}. E[X²]=x₀²e^{2μ+2σ²}, Var=x₀²e^{2μ+σ²}(e^{σ²}−1). Mediana x₀e^μ por monotonía y simetría; media mayor si σ>0. Exponenciar una media de log no estima media aritmética sin corrección y supuestos.
+Si $\ln(X/x_0)\sim\mathcal N(\mu,\sigma^2)$ con referencia $x_0>0$, entonces $X=x_0e^Y$ para $Y\sim\mathcal N(\mu,\sigma^2)$. Usando la generadora de momentos,
+
+$$
+\begin{aligned}
+\mathbb E[X]&=x_0M_Y(1)=x_0e^{\mu+\sigma^2/2},\\
+\mathbb E[X^2]&=x_0^2e^{2\mu+2\sigma^2}.
+\end{aligned}
+$$
+
+Restando el cuadrado de la media,
+
+$$
+\operatorname{Var}(X)=x_0^2e^{2\mu+\sigma^2}(e^{\sigma^2}-1).
+$$
+
+La mediana es $x_0e^\mu$ por monotonía y simetría; la media es mayor si $\sigma>0$. Exponenciar una media logarítmica no estima la media aritmética sin corrección y supuestos.
 
 ### 8. Aplicación
 Mediciones de intensidad pueden exhibir error multiplicativo; log transforma producto en suma. Normalidad de residuo no es normalidad de datos crudos. En transcriptómica, inferencia sobre conteos utiliza modelos de U04; no sustituirlos por normal debido al TCL sin analizar estimador.

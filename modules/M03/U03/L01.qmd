@@ -90,7 +90,7 @@ Invertir y complementar da 5′-ATGGAATAG-3′; sustituir T por U: AUGGAAUAG. Se
 
 ### 11. Ejercicios independientes
 1. Si alfa=8 y gamma=0,4, equilibrio y cantidad desde cero a 2,5 min.
-2. Para alfa=10,k=0,5, delta_p=0,5,delta_m=0,1 calcula p*,m*.
+2. Para alfa=10,k=0,5, $\delta_p=0{,}5$, $\delta_m=0{,}1$ calcula p*,m*.
 <details>
 <summary>Soluciones</summary>
 

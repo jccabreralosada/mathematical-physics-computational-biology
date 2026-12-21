@@ -36,7 +36,27 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: estimar algo que no observamos completo
 
-Inferencia distingue población o proceso, parámetro desconocido, mecanismo muestral y estimador. Sea X₁,…,X_n muestra i.i.d. de distribución con parámetro θ. Estimador T(X) es función de datos, y su distribución muestral describe repetición del procedimiento; valor observado t no es parámetro. Sesgo b(θ)=E_θ[T]−θ. Error cuadrático medio MSE=E[(T−θ)²]; escribir T−θ=(T−E T)+b, expandir y desaparecer término cruzado por esperanza cero, MSE=Var(T)+b². Insesgado no implica preciso. Consistencia significa T_n→θ en probabilidad, es decir P(|T_n−θ|>ε)→0 para todo ε>0.
+Inferencia distingue población o proceso, parámetro desconocido, mecanismo muestral y estimador. Sea $X_1,\ldots,X_n$ una muestra i.i.d. de distribución con parámetro $\theta$. El estimador $T(X)$ es función de los datos; su distribución muestral describe la repetición del procedimiento. Su valor observado $t$ no es el parámetro. El sesgo y error cuadrático medio son
+
+$$
+\begin{aligned}
+b(\theta)&=\mathbb E_\theta[T]-\theta,\\
+\operatorname{MSE}(T)&=\mathbb E_\theta[(T-\theta)^2].
+\end{aligned}
+$$
+
+Escribir $T-\theta=(T-\mathbb E_\theta[T])+b(\theta)$ y expandir elimina el término cruzado por esperanza cero:
+
+$$
+\operatorname{MSE}(T)=\operatorname{Var}_\theta(T)+b(\theta)^2.
+$$
+
+Insesgado no implica preciso. Consistencia significa convergencia en probabilidad de $T_n$ a $\theta$:
+
+$$
+P_\theta(|T_n-\theta|>\varepsilon)\longrightarrow0
+\quad(\varepsilon>0).
+$$
 
 ### 2. Media, varianza y error estándar
 
@@ -47,7 +67,7 @@ $$
 \qquad \widehat{\operatorname{SE}}(\bar X)=\frac{s}{\sqrt n}.
 $$
 
- No confundir s (variación de individuos) con SE (precisión estimada de media). Si n se cuadruplica, SE se divide por dos, no cuatro. Si datos no independientes, fórmula cambia. Para proporción Bernoulli, p̂=ΣX_i/n, Var=p(1−p)/n.
+ No confundir s (variación de individuos) con SE (precisión estimada de media). Si n se cuadruplica, SE se divide por dos, no cuatro. Si datos no independientes, fórmula cambia. Para proporción Bernoulli, $\hat p=\frac{1}{n}\sum_{i=1}^n X_i$, con $\operatorname{Var}(\hat p)=\frac{p(1-p)}{n}$.
 
 ![Error estándar teórico con σ=4 para muestras independientes.](../../../assets/m05/se.png){fig-alt="Error estándar teórico con σ=4 para muestras independientes."}
 
@@ -55,7 +75,7 @@ $$
 
 ### 3. Ley de los grandes números
 
-Para Y≥0, E[Y]≥aP(Y≥a) porque Y≥a1_{Y≥a}. Markov: P(Y≥a)≤E[Y]/a, a>0. Aplicar a (T−E T)², Chebyshev:
+Para Y≥0, E[Y]≥aP(Y≥a) porque $Y\ge a\mathbf 1_{\{Y\ge a\}}$. Markov: P(Y≥a)≤E[Y]/a, a>0. Aplicar a (T−E T)², Chebyshev:
 
 $$
 P(|T-\mathbb E T|\ge\epsilon)\le \frac{\operatorname{Var}(T)}{\epsilon^2}.
@@ -65,7 +85,15 @@ Para X̄, límite σ²/(nε²)→0: ley débil para i.i.d. con varianza finita. 
 
 ### 4. Varianza muestral insesgada
 
-Identidad Σ(X_i−X̄)²=Σ(X_i−μ)²−n(X̄−μ)², demostrada al expandir. Esperanza primer término nσ², segundo n Var(X̄)=σ², diferencia (n−1)σ². Así el estimador
+Al expandir se obtiene
+
+$$
+\begin{aligned}
+\sum_{i=1}^n(X_i-\bar X)^2
+&=\sum_{i=1}^n(X_i-\mu)^2\\
+&\quad-n(\bar X-\mu)^2.
+\end{aligned}
+$$ Esperanza primer término nσ², segundo n Var(X̄)=σ², diferencia (n−1)σ². Así el estimador
 
 $$
 s^2=\frac{1}{n-1}\sum_{i=1}^n(X_i-\bar X)^2
@@ -75,7 +103,7 @@ es insesgado. Divisor n produce promedio de cuadrados observado pero E=(n−1)σ
 
 ### 5. Verosimilitud y máxima verosimilitud
 
-Para datos i.i.d. x_i, L(θ)=∏f_θ(x_i). Es función de θ con datos fijos, no densidad de θ. Maximizar log L equivale por monotonía. Bernoulli: k=Σx_i, la log-verosimilitud y su derivada son
+Para datos i.i.d. $x_i$, $L(\theta)=\prod_{i=1}^n f_\theta(x_i)$. Es función de θ con datos fijos, no densidad de θ. Maximizar log L equivale por monotonía. Bernoulli: $k=\sum_{i=1}^n x_i$, la log-verosimilitud y su derivada son
 
 $$
 \begin{aligned}
@@ -90,16 +118,75 @@ $$
 \widehat p=\frac{k}{n}.
 $$
 
- Segunda derivada −k/p²−(n−k)/(1−p)²<0 interior si 0<k<n. Si k=0 o n el máximo es frontera 0 o 1. Para normal σ² conocida, ℓ=const−Σ(x_i−μ)²/(2σ²), máximo μ̂=x̄ (U02). Con ambos desconocidos, σ̂²_ML=Σ(x_i−x̄)²/n por derivar ℓ respecto a varianza positiva (si datos no todos iguales). No todos los MLE son insesgados.
+La segunda derivada es
+
+$$
+\ell''(p)=-\frac{k}{p^2}-\frac{n-k}{(1-p)^2}<0
+$$
+
+en el interior si $0<k<n$. Si $k=0$ o $k=n$, el máximo está en la frontera 0 o 1. Para una normal con $\sigma^2$ conocida,
+
+$$
+\ell(\mu)=\mathrm{const}-\frac{1}{2\sigma^2}
+\sum_{i=1}^n(x_i-\mu)^2.
+$$
+
+Maximizar equivale a minimizar la suma de cuadrados, luego $\hat\mu=\bar x$ (U02). Con media y varianza desconocidas, derivando la log-verosimilitud respecto de la varianza positiva,
+
+$$
+\hat\sigma^2_{\mathrm{MV}}=\frac{1}{n}\sum_{i=1}^n(x_i-\bar x)^2.
+$$
+
+Esto supone que los datos no son todos iguales. No todos los estimadores de máxima verosimilitud son insesgados.
 
 ### 6. Método de momentos y remuestreo
-Igualar momento empírico a teórico: en Poisson E[X]=λ ⇒ estimador media, también MLE (ℓ=−nλ+Σx lnλ−Σln(x!)). Bootstrap no paramétrico: remuestrear n observaciones con reemplazo de muestra, recalcular estadístico B veces; SD de réplicas aproxima error estándar bajo condiciones. Si observaciones anidadas, remuestrear unidades independientes (donantes) no células como si independientes. Bootstrap no corrige sesgo de selección ni inventa variación ausente.
+Igualar momento empírico a teórico: en Poisson E[X]=λ ⇒ estimador media, también MLE ($\ell(\lambda)=-n\lambda+\sum_i x_i\ln\lambda-\sum_i\ln(x_i!)$). Bootstrap no paramétrico: remuestrear n observaciones con reemplazo de muestra, recalcular estadístico B veces; SD de réplicas aproxima error estándar bajo condiciones. Si observaciones anidadas, remuestrear unidades independientes (donantes) no células como si independientes. Bootstrap no corrige sesgo de selección ni inventa variación ausente.
 
 ## Nivel avanzado
 
 ### 7. Información de Fisher introductoria
 
-Score s(θ)=∂ log f_θ(X)/∂θ. Bajo regularidad (soporte fijo, derivar bajo integral), E[s]=∫∂f_θ=∂1=0. Información I=E[s²]. Bernoulli s=X/p−(1−X)/(1−p); E[s²]=p/p²+(1−p)/(1−p)²=1/[p(1−p)]. Para T insesgado diferenciable bajo integral, E[(T−θ)Σs_i]=∂E[T]/∂θ=1. Cauchy–Schwarz ⇒ Var(T)nI≥1, cota Cramér–Rao bajo regularidad. p̂ alcanza cota interior. No aplicar a soporte dependiente de parámetro o frontera sin revisar hipótesis.
+La función score para una observación es
+
+$$
+s(\theta)=\frac{\partial}{\partial\theta}\log f_\theta(X).
+$$
+
+Bajo regularidad (soporte fijo y posibilidad de derivar bajo la integral),
+
+$$
+\begin{aligned}
+\mathbb E_\theta[s(\theta)]
+&=\int\frac{\partial f_\theta(x)}{\partial\theta}\,dx\\
+&=\frac{\partial}{\partial\theta}\int f_\theta(x)\,dx=0.
+\end{aligned}
+$$
+
+La información de Fisher es $I(\theta)=\mathbb E_\theta[s(\theta)^2]$. Para Bernoulli, el score y la información son
+
+$$
+s(p)=\frac{X}{p}-\frac{1-X}{1-p},
+$$
+
+$$
+I(p)=\frac{p}{p^2}+\frac{1-p}{(1-p)^2}
+=\frac{1}{p(1-p)}.
+$$
+
+Para un estimador insesgado $T$ y una muestra i.i.d., derivar su esperanza bajo la integral da
+
+$$
+\mathbb E_\theta\left[(T-\theta)\sum_{i=1}^n s_i(\theta)\right]
+=\frac{\partial}{\partial\theta}\mathbb E_\theta[T]=1.
+$$
+
+Por Cauchy–Schwarz, $\operatorname{Var}_\theta(T)nI(\theta)\ge1$, por tanto la cota de Cramér–Rao es
+
+$$
+\operatorname{Var}_\theta(T)\ge\frac{1}{nI(\theta)}.
+$$
+
+El estimador $\hat p$ alcanza la cota para $0<p<1$. No aplicar cuando el soporte depende del parámetro o en la frontera sin revisar hipótesis.
 
 ### 8. Aplicación
 Un estimador de proporción de reads de una característica no es necesariamente proporción de individuos ni moléculas; eficiencia de captura modifica estimando. Definir población objetivo, denominador, diseño y mecanismo de observación. M10 y A02–A03 amplían métodos.

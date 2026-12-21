@@ -95,14 +95,14 @@ $$
 
 ### 4. Descomposición espectral y cociente de Rayleigh
 
-Apilar autovectores en Q, AQ=QΛ ⇒ A=QΛQᵀ. Para x=Qz, ||x||²=Σz_i² y xᵀAx=Σλ_i z_i². El cociente de Rayleigh es
+Apilar autovectores en Q, AQ=QΛ ⇒ A=QΛQᵀ. Para x=Qz, $\|x\|^2=\sum_i z_i^2$ y $x^TAx=\sum_i\lambda_i z_i^2$. El cociente de Rayleigh es
 
 $$
 R_A(x)=\frac{x^TAx}{x^Tx}
 =\frac{\sum_i\lambda_i z_i^2}{\sum_i z_i^2}.
 $$
 
-Es un promedio ponderado de autovalores; máximo λ_max y mínimo λ_min, alcanzables en autovectores. Una matriz es semidefinida positiva si xᵀAx≥0 para todo x, equivalente a todos λ≥0 para simétricas. La igualdad para algunos x≠0 indica núcleo. La traza (suma diagonal) es Σλ porque tr(BC)=tr(CB), por intercambiar índices en ΣB_ij C_ji. El determinante es producto de λ porque det(Q)det(Qᵀ)=1. 
+Es un promedio ponderado de autovalores; máximo $\lambda_{\max}$ y mínimo $\lambda_{\min}$, alcanzables en autovectores. Una matriz es semidefinida positiva si xᵀAx≥0 para todo x, equivalente a todos λ≥0 para simétricas. La igualdad para algunos x≠0 indica núcleo. La traza (suma diagonal) es $\sum_i\lambda_i$ porque $\operatorname{tr}(BC)=\operatorname{tr}(CB)$, por intercambiar índices en $\sum_{i,j}B_{ij}C_{ji}$. El determinante es producto de λ porque det(Q)det(Qᵀ)=1. 
 
 ### 5. Covarianza y espectro
 
@@ -113,7 +113,7 @@ C=\begin{pmatrix}4&2\\2&1\end{pmatrix},
 \quad v_1=\frac{1}{\sqrt5}\begin{pmatrix}2\\1\end{pmatrix}.
 $$
 
-La traza es 5, el determinante 0 y los autovalores 5 y 0. Datos viven sobre recta; segunda dimensión no tiene variación. SVD (descomposición en valores singulares) generaliza a matrices rectangulares: Z=UΣVᵀ con singularidades s_i=√((n−1)λ_i); las columnas V diagonalizan ZᵀZ. Para s_i>0, u_i=Zv_i/s_i, y u_iᵀu_j=δ_ij por ortonormalidad. Las direcciones nulas se completan con bases ortonormales.
+La traza es 5, el determinante 0 y los autovalores 5 y 0. Datos viven sobre recta; segunda dimensión no tiene variación. SVD (descomposición en valores singulares) generaliza a matrices rectangulares: $Z=U\Sigma V^T$ con valores singulares $s_i=\sqrt{(n-1)\lambda_i}$; las columnas V diagonalizan ZᵀZ. Para $s_i>0$, $u_i=Zv_i/s_i$, y $u_i^Tu_j=\delta_{ij}$ por ortonormalidad. Las direcciones nulas se completan con bases ortonormales.
 
 ### 6. Algoritmos y comprobación
 
@@ -123,7 +123,7 @@ $$
 \lambda_\pm=\frac{a+d\pm\sqrt{(a-d)^2+4b^2}}{2}.
 $$
 
- Verifica Av−λv por norma, QᵀQ≈I y reconstrucción. Para matrices grandes, algoritmos QR/SVD; iteración de potencia multiplica y normaliza, converge a autovector dominante si |λ₁|>|λ₂| y componente inicial no nula (expandir x en base y dividir por λ₁^k). Signo puede alternar si λ₁ negativo. Con espectro repetido no hay identificabilidad de orientación dentro del subespacio.
+ Verifica Av−λv por norma, QᵀQ≈I y reconstrucción. Para matrices grandes, algoritmos QR/SVD; iteración de potencia multiplica y normaliza, converge a autovector dominante si |λ₁|>|λ₂| y componente inicial no nula (expandir x en base y dividir por $\lambda_1^k$). Signo puede alternar si λ₁ negativo. Con espectro repetido no hay identificabilidad de orientación dentro del subespacio.
 
 ## Nivel avanzado
 
@@ -133,7 +133,7 @@ $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ tiene λ=1 doble, ecuación y=0; solo u
 
 ### 8. Aplicación física y ómica
 
-En dinámica lineal discreta x_{t+1}=Ax_t, x_t=QΛ^tQᵀx₀ para A simétrica; |λ|<1 amortigua y |λ|>1 amplifica. En covarianzas λ posee unidades de varianza, no significa crecimiento temporal. Un modo de genes altamente variable puede corresponder a lote, composición celular o biología. A08 y A13 conectarán espectros de grafos y alta dimensión.
+En dinámica lineal discreta $x_{t+1}=Ax_t$, $x_t=Q\Lambda^tQ^Tx_0$ para A simétrica; |λ|<1 amortigua y |λ|>1 amplifica. En covarianzas λ posee unidades de varianza, no significa crecimiento temporal. Un modo de genes altamente variable puede corresponder a lote, composición celular o biología. A08 y A13 conectarán espectros de grafos y alta dimensión.
 
 ### 9. Transferencia
 Comparar modos normales de sistemas acoplados, matrices de covarianza económica y expresión. La similitud algebraica no transfiere unidades ni significado de amplitudes.

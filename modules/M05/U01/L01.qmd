@@ -245,7 +245,7 @@ En cambio, para $y=11$, $c=33$ y la derivada inversa vale 36; el mismo error imp
 
 1. y+2=3x ⇒ x=(y+2)/3. f⁻¹(f(x))=(3x−2+2)/3=x.
 2. 40/160=1/4=2⁻² ⇒ −2. (40+1)/(160+1)=41/161≈0,2547, no 1/4; cambia especialmente cuando las cuentas son pequeñas.
-3. ln2/0,25=2,7726 h; N(4)=20e^{1}=54,3656; es predicción continua, no conteo observado.
+3. ln2/0,25=2,7726 h; $N(4)=20e^1\approx54{,}3656$; es predicción continua, no conteo observado.
 
 </details>
 

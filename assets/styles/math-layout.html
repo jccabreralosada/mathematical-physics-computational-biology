@@ -1,0 +1,40 @@
+<script>
+/* Measure actual MathJax content, not the rounded width of inline glyphs.
+   A short expression must remain ordinary inline text with no scrollbar.
+   A genuinely oversized inline expression stays readable through local scrolling. */
+(() => {
+  const main = document.querySelector('main.content');
+  if (!main) return;
+  let pending = false;
+  function measure() {
+    pending = false;
+    for (const span of main.querySelectorAll('.math.inline')) {
+      const math = span.querySelector('mjx-container, .MathJax');
+      if (!math || !span.getClientRects().length) continue;
+      const parent = span.closest('p, li, td, th, figcaption, h1, h2, h3, h4') || main;
+      const style = getComputedStyle(parent);
+      const available = parent.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      if (available <= 0) continue;
+      const inner = math.querySelector('mjx-math') || math;
+      const width = Math.max(math.scrollWidth, math.getBoundingClientRect().width,
+                             inner.scrollWidth, inner.getBoundingClientRect().width);
+      // Include the containing block's actual space, including nested list/table cells.
+      // A clipped inline-block can be narrower than its glyphs.
+
+      span.classList.toggle('math-inline-wide', width > available + 1 || width > span.clientWidth + 2);
+    }
+  }
+  function schedule() {
+    if (!pending) {
+      pending = true;
+      requestAnimationFrame(measure);
+    }
+  }
+  new ResizeObserver(schedule).observe(main);
+  new MutationObserver(schedule).observe(main, {childList: true, subtree: true});
+  main.addEventListener('toggle', schedule, true);
+  window.addEventListener('load', schedule);
+  if (document.fonts) document.fonts.ready.then(schedule);
+  schedule();
+})();
+</script>

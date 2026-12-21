@@ -40,7 +40,22 @@ Una población es el conjunto objetivo de unidades; una muestra es subconjunto o
 
 ### 2. Distribuciones empíricas
 
-Ordena x₁,...,x_n. Media $\bar x=\sum x_i/n$, mediana central (promedio de los dos centrales si n par), cuantil empírico definido por inversa generalizada de F_n(x)=#(x_i≤x)/n: q_p=inf{x:F_n(x)≥p}. Distintos softwares interpolan, explica convención. Para 1,2,2,4,11, media=20/5=4, mediana=2, q_0,25=2, q_0,75=4; rango intercuartílico 2. La media se desplaza por 11. Histograma representa frecuencias por intervalos; si anchuras desiguales, densidad barra=fracción/anchura, área total 1. Boxplot muestra cuartiles y, según convención, bigotes y potenciales atípicos; no prueba error.
+Ordena las observaciones $x_1,\ldots,x_n$. La media es
+
+$$
+\bar x=\frac{1}{n}\sum_{i=1}^n x_i.
+$$
+
+La mediana es el valor central (promedio de los dos centrales si $n$ es par). La distribución empírica $F_n(x)$ cuenta la fracción de observaciones no mayores que $x$. El cuantil de orden $p$, con $0<p\le1$, se define por su inversa generalizada:
+
+$$
+\begin{aligned}
+F_n(x)&=\frac{1}{n}\sum_{i=1}^{n}\mathbf{1}_{\{x_i\le x\}},\\
+q_p&=\inf\{x:F_n(x)\ge p\}.
+\end{aligned}
+$$
+
+Distintos programas interpolan: explica la convención. Para los datos $(1,2,2,4,11)$, la media es 4, la mediana 2 y los cuantiles empíricos son $q_{0{,}25}=2$ y $q_{0{,}75}=4$; rango intercuartílico 2. La media se desplaza por 11. El histograma representa frecuencias por intervalos; si las anchuras son desiguales, la densidad de cada barra es la fracción de observaciones dividida por su anchura, con área total 1. El boxplot muestra cuartiles, bigotes según convención y potenciales atípicos; no prueba error.
 
 ![Cinco observaciones y efecto de un valor extremo sobre la media.](../../../assets/m05/descriptive.png){fig-alt="Cinco observaciones y efecto de un valor extremo sobre la media."}
 
@@ -48,11 +63,44 @@ Ordena x₁,...,x_n. Media $\bar x=\sum x_i/n$, mediana central (promedio de los
 
 ### 3. Media y pérdida
 
-Para cualquier a, escribir x_i−a=(x_i−x̄)+(x̄−a). Expandir suma de cuadrados: término cruzado 2(x̄−a)Σ(x_i−x̄)=0, por definición. Queda Σ(x_i−x̄)²+n(x̄−a)², mínimo único a=x̄. La mediana minimiza suma de distancias absolutas: entre datos ordenados, pendiente del objetivo es #a la izquierda menos #a la derecha; antes del centro no positiva, después no negativa. Si n par, todo intervalo entre dos centrales minimiza. Por eso media corresponde a pérdida cuadrática, mediana a absoluta, no son competidores universales.
+Para cualquier $a\in\mathbb R$, escribimos $x_i-a=(x_i-\bar x)+(\bar x-a)$. Al expandir la suma de cuadrados,
+
+$$
+\begin{aligned}
+\sum_{i=1}^n(x_i-a)^2
+&=\sum_{i=1}^n(x_i-\bar x)^2\\
+&\quad+2(\bar x-a)\sum_{i=1}^n(x_i-\bar x)\\
+&\quad+n(\bar x-a)^2.
+\end{aligned}
+$$
+
+El término cruzado es cero porque $\sum_i(x_i-\bar x)=0$. El primer término no depende de $a$, y el último es no negativo con mínimo único en $a=\bar x$. La mediana minimiza la suma de distancias absolutas: entre datos ordenados, la pendiente es el número de datos a la izquierda menos el número a la derecha; antes del centro no positiva, después no negativa. Si $n$ es par, todo intervalo entre los dos centrales minimiza. Por eso media corresponde a pérdida cuadrática y mediana a absoluta.
 
 ### 4. Varianza y covarianza
 
-Varianza descriptiva poblacional de datos observados v_n=Σ(x_i−x̄)²/n, desviación √v_n con las unidades originales. Varianza muestral s²=Σ(x_i−x̄)²/(n−1) para estimación de población i.i.d. (prueba en U05). Varianza tiene unidades al cuadrado. Covarianza muestral s_xy=Σ(x_i−x̄)(y_i−ȳ)/(n−1); positiva cuando desviaciones tienden a coincidir, negativa cuando se oponen. Correlación de Pearson r=s_xy/(s_x s_y), indefinida si varianza cero. Aplicar Cauchy–Schwarz a vectores centrados prueba |r|≤1. Correlación ±1 implica relación afín exacta no constante; r=0 solo ortogonalidad centrada, no independencia general: x=(−1,0,1), y=x²=(1,0,1), suma xy=0 y x̄=0 ⇒ r=0, y depende de x. Correlación de Spearman aplica Pearson a rangos (promedios en empates) para asociación monótona.
+La varianza descriptiva de los datos observados y la varianza muestral son, respectivamente,
+
+$$
+v_n=\frac{1}{n}\sum_{i=1}^n(x_i-\bar x)^2,
+$$
+
+$$
+s^2=\frac{1}{n-1}\sum_{i=1}^n(x_i-\bar x)^2.
+$$
+
+La desviación descriptiva $\sqrt{v_n}$ tiene las unidades originales; la varianza tiene unidades al cuadrado. La corrección $n-1$ permite estimar insesgadamente la varianza de una población i.i.d. (prueba en U05). La covarianza muestral de dos variables, para $n>1$, es
+
+$$
+s_{xy}=\frac{1}{n-1}\sum_{i=1}^n(x_i-\bar x)(y_i-\bar y).
+$$
+
+Es positiva cuando las desviaciones tienden a coincidir y negativa cuando se oponen. La correlación de Pearson es
+
+$$
+r=\frac{s_{xy}}{s_xs_y}.
+$$
+
+Es indefinida si alguna varianza es cero. Aplicar Cauchy–Schwarz a vectores centrados prueba $|r|\le1$. La correlación $\pm1$ implica relación afín exacta no constante; $r=0$ expresa ortogonalidad centrada, no independencia general: con $x=(-1,0,1)$ e $y=x^2=(1,0,1)$, se tiene $\sum_i x_iy_i=0$ y $\bar x=0$, luego $r=0$, aunque $y$ depende de $x$. Spearman aplica Pearson a rangos (promedios en empates) para asociación monótona.
 
 ### 5. Escalas, faltantes y error
 
@@ -60,13 +108,29 @@ Si y=ax+b, media y=a x̄+b, varianza y=a²var x por cancelar b al centrar. Estan
 
 ### 6. Ejemplo de cálculo en tabla
 
-Para x=(1,2,3), y=(2,4,3), medias 2,3. Desviaciones x=(-1,0,1), y=(-1,1,0); suma cuadrados 2 cada una, suma productos 1 ⇒ s_x²=s_y²=1, s_xy=0,5 y r=0,5. Si y se convierte a mil unidades, s_xy se multiplica por mil, r permanece 0,5. Usa gráficos de dispersión: una misma correlación puede ocultar curvatura, agrupamiento o atípico.
+Para $x=(1,2,3)$, $y=(2,4,3)$, las medias son 2 y 3. Las desviaciones son $(-1,0,1)$ y $(-1,1,0)$; suma de cuadrados 2 en cada caso, suma de productos 1. Así,
+
+$$
+s_x^2=s_y^2=1,\quad s_{xy}=\frac12,\quad r=\frac12.
+$$
+
+Si $y$ se convierte a mil unidades, $s_{xy}$ se multiplica por mil, pero $r$ permanece igual. Una misma correlación puede ocultar curvatura, agrupamiento o atípicos; usa gráficos de dispersión.
 
 ## Nivel avanzado
 
 ### 7. Variación dentro y entre grupos
 
-Sea grupo g de tamaño n_g, media x̄_g. Expandir $(x_{ig}-\bar x)=(x_{ig}-\bar x_g)+(\bar x_g-\bar x)$. La suma de términos cruzados dentro de cada grupo es cero. Por tanto suma total de cuadrados = suma intra + Σn_g(x̄_g−x̄)². Base de ANOVA; no implica que grupos causen diferencia. En células de distintos donantes, variación entre donantes puede dominar. Un gran número de células no reemplaza número de donantes.
+Sea un grupo $g$ de tamaño $n_g$, con media $\bar x_g$. Expandimos $(x_{ig}-\bar x)=(x_{ig}-\bar x_g)+(\bar x_g-\bar x)$. Los términos cruzados dentro de cada grupo suman cero, por lo que
+
+$$
+\begin{aligned}
+\sum_g\sum_i(x_{ig}-\bar x)^2
+&=\sum_g\sum_i(x_{ig}-\bar x_g)^2\\
+&\quad+\sum_g n_g(\bar x_g-\bar x)^2.
+\end{aligned}
+$$
+
+Es la descomposición de suma total de cuadrados en variación intra y entre grupos, base de ANOVA. No implica causalidad. En células de distintos donantes, la variación entre donantes puede dominar; muchas células no reemplazan muchos donantes.
 
 ### 8. Aplicación biológica
 
@@ -89,8 +153,8 @@ x=(2,4,6), media 4, desviaciones −2,0,2. Suma cuadrados 8. Varianza descriptiv
 <details>
 <summary>Soluciones paso a paso</summary>
 
-1. Suma 14, media 3,5; mediana=(1+3)/2=2. F_n alcanza 0,25 en 1, 0,75 en 3 ⇒ q₁=1, q₃=3 e IQR=2.
-2. Si y_i=x_i+100, ȳ=x̄+100, y_i−ȳ=x_i−x̄. Los cuadrados y denominador no cambian.
+1. Suma 14, media 3,5; mediana=(1+3)/2=2. $F_n$ alcanza 0,25 en 1, 0,75 en 3 ⇒ q₁=1, q₃=3 e IQR=2.
+2. Si $y_i=x_i+100$, $\bar y=\bar x+100$, luego $y_i-\bar y=x_i-\bar x$. Los cuadrados y denominador no cambian.
 3. No. Hay 2 donantes, 300 observaciones celulares anidadas; dependencia por donante. El estimando celular o del donante exige modelo distinto.
 
 </details>
@@ -106,7 +170,6 @@ Derivar propiedades de media y correlación, distinguir dispersión biológica y
 
 ### 15. Cierre
 Glosario: estimand, sample, empirical CDF, spread, covariance, missingness. Repasar con distribuciones sesgadas.
-
 
 ## Referencias
 

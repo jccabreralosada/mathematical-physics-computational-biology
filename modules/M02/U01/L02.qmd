@@ -78,7 +78,7 @@ Distingue muestra viva/fijada, contraste/identidad y observación/interpretació
 
 ### 5. Ejemplo cuantitativo: incertidumbre de una longitud
 
-Si barra de 5 µm ocupa 100 píxeles, escala 0,05 µm/píxel. Una célula de 220 píxeles mide 11,0 µm. Si cada extremo tiene incertidumbre de localización de ±2 píxeles, la cota extrema de diferencia de extremos es ±4 píxeles = ±0,20 µm, sin incluir incertidumbre de calibración o resolución. No es automáticamente un intervalo estadístico de confianza. Una medición comparada con otra de 11,1 µm no justifica una diferencia biológica concluyente. Si el objeto se inclina respecto del plano de imagen, longitud proyectada $L_{\rm proy}=L\cos\theta$ para una orientación a ángulo θ respecto del plano; con θ=60°, aparece la mitad de la longitud verdadera. Para estructuras tridimensionales plantea adquisición en z o análisis de geometría.
+Si barra de 5 µm ocupa 100 píxeles, escala 0,05 µm/píxel. Una célula de 220 píxeles mide 11,0 µm. Si cada extremo tiene incertidumbre de localización de ±2 píxeles, la cota extrema de diferencia de extremos es ±4 píxeles = ±0,20 µm, sin incluir incertidumbre de calibración o resolución. No es automáticamente un intervalo estadístico de confianza. Una medición comparada con otra de 11,1 µm no justifica una diferencia biológica concluyente. Si el objeto se inclina respecto del plano de imagen, longitud proyectada $L_{\mathrm{proy}}=L\cos\theta$ para una orientación a ángulo θ respecto del plano; con θ=60°, aparece la mitad de la longitud verdadera. Para estructuras tridimensionales plantea adquisición en z o análisis de geometría.
 
 ### 6. Método numérico: segmentación elemental
 

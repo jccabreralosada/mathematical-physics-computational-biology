@@ -39,7 +39,22 @@ bibliography: "../../../references/references.bib"
 PCA (análisis de componentes principales) construye direcciones ortogonales de variación máxima en datos cuantitativos. No requiere etiquetas, no clasifica enfermedades ni identifica causas. Si filas son n donantes, columnas p genes, el objetivo puede ser visualizar lotes, controlar calidad o explorar variación. No confundir unidades de observación y variables. Con alta dimensión, p≫n, hay muchas direcciones no identificables con muestra. PCA pertenece a análisis exploratorio y puede usar datos transformados según mecanismo; no define por sí sola transformación apropiada.
 
 ### 2. Centrado, escalado y covarianza
-Matriz X n×p. Media por columna μ̂_j=n⁻¹Σ_i x_ij; Z_ij=x_ij−μ̂_j. Si se estandariza, dividir por s_j (positivo) obteniendo matriz de correlación ZᵀZ/(n−1). Centrar evita que nivel absoluto determine dirección. Escalar equipara varianza marginal; puede amplificar ruido de variables poco informativas. Decidir según unidades y objetivo. Covarianza C=ZᵀZ/(n−1) es simétrica semidefinida positiva (U02). 
+Sea $X$ una matriz de $n\times p$ (muestras por características). Media y centrado por columna:
+
+$$
+\begin{aligned}
+\hat\mu_j&=\frac1n\sum_{i=1}^n x_{ij},\\
+Z_{ij}&=x_{ij}-\hat\mu_j.
+\end{aligned}
+$$
+
+La covarianza $C=Z^TZ/(n-1)$ es simétrica semidefinida positiva (U02). Si se estandariza, dividir cada entrada centrada por $s_j>0$, obteniendo $Z_s$ y la correlación
+
+$$
+C_s=\frac{Z_s^TZ_s}{n-1}.
+$$
+
+Centrar evita que nivel absoluto determine dirección. Escalar equipara varianza marginal; puede amplificar ruido de variables poco informativas. Decidir según unidades y objetivo.
 
 ![Datos centrados y ejes propios; PC2 no tiene variación en el ejemplo.](../../../assets/m05/pca.png){fig-alt="Datos centrados y ejes propios; PC2 no tiene variación en el ejemplo."}
 
@@ -52,10 +67,49 @@ $$
 s_t^2=\frac{t^Tt}{n-1}=v^TCv.
 $$
 
-Maximizar sobre ||v||=1. Teorema espectral U02: C=QΛQᵀ con λ₁≥…≥λ_p≥0; en coordenadas a=Qᵀv, suma a_i²=1. $\operatorname{Var}(t)=\sum_i\lambda_i a_i^2\le\lambda_1$, igualdad en $v=q_1$. Segunda dirección ortogonal a q₁ impone a₁=0, máximo λ₂; iterar. Scores de direcciones distintas no correlacionados: Cov(t_i,t_j)=q_iᵀCq_j=λ_j q_iᵀq_j=0. No implica independencia en general. Fracción varianza explicada por componente k=λ_k/Σλ_j si suma positiva. Signos de q arbitrarios; si igualdad de autovalores, orientación dentro de subespacio arbitraria.
+Maximizamos sobre $\|v\|=1$. Por teorema espectral $C=Q\Lambda Q^T$, con $\lambda_1\ge\cdots\ge\lambda_p\ge0$. En coordenadas $a=Q^Tv$, $\sum_i a_i^2=1$. Entonces
+
+$$
+\operatorname{Var}(t)=\sum_i\lambda_i a_i^2\le\lambda_1,
+$$
+
+con igualdad en $v=q_1$. Segunda dirección ortogonal a $q_1$ impone $a_1=0$, máximo $\lambda_2$; iterar. Scores de direcciones distintas no correlacionados:
+
+$$
+\begin{aligned}
+\operatorname{Cov}(t_i,t_j)&=q_i^TCq_j\\
+&=\lambda_jq_i^Tq_j=0\quad(i\ne j).
+\end{aligned}
+$$
+
+No implica independencia en general. Fracción varianza explicada por componente $k$:
+
+$$
+\frac{\lambda_k}{\sum_{j=1}^p\lambda_j}
+$$
+
+si suma positiva. Signos de $q_j$ arbitrarios; si igualdad de autovalores, orientación dentro de subespacio arbitraria.
 
 ### 4. Reconstrucción y error
-Tomar Q_k columnas de k primeras direcciones; aproximar Ẑ=ZQ_kQ_kᵀ, proyección ortogonal de cada fila. Para cualquier matriz W de k columnas ortonormales, minimizar error Frobenius ||Z−ZWWᵀ||_F² equivale a maximizar ||ZW||_F²=(n−1)tr(WᵀCW), por Pitágoras fila a fila. En base Q, definir h_i=Σ_j(q_iᵀw_j)²; 0≤h_i≤1 por proyección y Σh_i=k. Entonces Σλ_i h_i≤Σ_{i≤k}λ_i: transferir peso de índices j>k a índices ≤k no disminuye suma; como pesos primeros ≤1, hay sitio suficiente por suma k. Se alcanza con Q_k. El error mínimo es
+Tomamos $Q_k$ con las primeras $k$ direcciones. La aproximación $\hat Z=ZQ_kQ_k^T$ es la proyección ortogonal de cada fila. Para cualquier matriz $W$ de $k$ columnas ortonormales, minimizar $\|Z-ZWW^T\|_F^2$ equivale por Pitágoras fila a fila a maximizar
+
+$$
+\|ZW\|_F^2=(n-1)\operatorname{tr}(W^TCW).
+$$
+
+En la base $Q$ definimos
+
+$$
+h_i=\sum_{j=1}^k(q_i^Tw_j)^2.
+$$
+
+Por proyección $0\le h_i\le1$ y $\sum_i h_i=k$. Entonces
+
+$$
+\sum_{i=1}^p\lambda_i h_i\le\sum_{i=1}^k\lambda_i.
+$$
+
+Transferir peso de índices mayores que $k$ a índices menores o iguales a $k$ no disminuye la suma; como pesos primeros no superan 1 y todos suman $k$, hay sitio suficiente. Se alcanza con $Q_k$. El error mínimo es
 
 $$
 \|Z-\widehat Z\|_F^2=(n-1)\sum_{j>k}\lambda_j.
@@ -99,7 +153,7 @@ $$
 Ahora el autovalor principal es 2, y la dirección principal es proporcional a $(1,1)^T$. El cambio de escala modifica la métrica; no equivale a una simple rotación.
 
 ### 6. Cómputo y control
-SVD de Z=UΣVᵀ da direcciones V y scores UΣ; λ=s²/(n−1). Para p≫n conviene SVD delgada sin construir p×p. Rango ≤min(n−1,p) porque columnas centradas. Comprobar centrado, norma, covarianza de scores diagonal y reconstrucción. Si uso predictivo, ajustar medias, escalas y PCA solo en entrenamiento, aplicar al test sin recalcular (evitar fuga). Número componentes mediante gráfico scree, error de reconstrucción y validación; porcentaje fijo no garantiza señal de interés.
+SVD de $Z=U\Sigma V^T$ da direcciones $V$ y scores $U\Sigma$; $\lambda_i=s_i^2/(n-1)$. Para p≫n conviene SVD delgada sin construir p×p. Rango ≤min(n−1,p) porque columnas centradas. Comprobar centrado, norma, covarianza de scores diagonal y reconstrucción. Si uso predictivo, ajustar medias, escalas y PCA solo en entrenamiento, aplicar al test sin recalcular (evitar fuga). Número componentes mediante gráfico scree, error de reconstrucción y validación; porcentaje fijo no garantiza señal de interés.
 
 ## Nivel avanzado
 
@@ -107,7 +161,7 @@ SVD de Z=UΣVᵀ da direcciones V y scores UΣ; λ=s²/(n−1). Para p≫n convi
 Con λ₁ cercana a λ₂, pequeñas perturbaciones de C pueden rotar autovectores; interpretar subespacio más que componente individual. Si p≫n, direcciones de muestra pueden ser ruidosas y correlaciones espurias. Validar estabilidad por remuestreo de donantes, comparación de subespacios y replicación externa. PCA robusta/no lineal y operadores espectrales serán objeto de A08/A13. No elegir automáticamente componente de mayor varianza como señal biológica.
 
 ### 8. Aplicación
-En ómicas, colorear scores por lote, profundidad, donante y condición previamente conocida; observar separación no prueba efecto causal. Si PC1 domina por lote, investigar diseño, no borrar componente indiscriminadamente (puede contener señal real confundida). Una carga (loading) puede referirse a q_j o a correlación variable-score según software; documentar convención y signo.
+En ómicas, colorear scores por lote, profundidad, donante y condición previamente conocida; observar separación no prueba efecto causal. Si PC1 domina por lote, investigar diseño, no borrar componente indiscriminadamente (puede contener señal real confundida). Una carga (loading) puede referirse a $q_j$ o a correlación variable-score según software; documentar convención y signo.
 
 ### 9. Transferencia
 Modos de fluctuación en física y factores de covarianza económica comparten técnica; las componentes maximizan varianza de datos, no son modos dinámicos salvo hipótesis adicionales.

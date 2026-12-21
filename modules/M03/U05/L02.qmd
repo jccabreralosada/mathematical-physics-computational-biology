@@ -53,7 +53,7 @@ $$P(G|F)=\frac{sp}{sp+q(1-p)}.$$
 Para p=0,10,s=0,8,q=0,2, numerador 0,08, denominador 0,08+0,18=0,26; posterior 0,3077. No es 80 %. Igual penetrancia puede dar distinto posterior si p cambia. Un fenotipo común por múltiples causas reduce poder informativo. Este cálculo es ilustrativo y no utiliza frecuencias humanas reales; parámetros dependen de definición, población y edad. No equivaler penetrancia a sensibilidad diagnóstica sin especificar observación.
 
 ### 5. Transmisión ligada al X: caso ideal
-Madre heterocigota X^A X^a y padre X^A Y. Supón fenotipo recesivo únicamente cuando no hay A, igual transmisión de cromosomas sexuales y sin variantes adicionales. Condicionando en hijo XY, P(X^aY)=1/2; condicionando en hija XX, P(X^AX^a)=1/2, P(X^aX^a)=0. Si se pregunta probabilidad conjunta de XY y X^a, sería 1/2×1/2=1/4, bajo proporción XY 1/2. El denominador cambia entre «de los hijos XY» y «de toda la descendencia». En sistemas reales penetrancia y mosaicismo pueden apartarse del esquema. No se extrapolan riesgos a personas.
+Madre heterocigota $X^AX^a$ y padre $X^AY$. Supón fenotipo recesivo únicamente cuando no hay A, igual transmisión de cromosomas sexuales y sin variantes adicionales. Condicionando en hijo XY, $P(X^aY)=\frac12$; condicionando en hija XX, $P(X^AX^a)=\frac12$, $P(X^aX^a)=0$. Si se pregunta probabilidad conjunta de XY y $X^a$, sería 1/2×1/2=1/4, bajo proporción XY 1/2. El denominador cambia entre «de los hijos XY» y «de toda la descendencia». En sistemas reales penetrancia y mosaicismo pueden apartarse del esquema. No se extrapolan riesgos a personas.
 
 ### 6. Rasgos multifactoriales y varianza
 Una representación cuantitativa simple $Y=\mu+G+E$, con G efecto genético agregado y E resto, da

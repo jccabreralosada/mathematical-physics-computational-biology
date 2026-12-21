@@ -350,6 +350,7 @@ format:
     css: assets/styles/site.css
     toc: true
     html-math-method: mathjax
+    include-after-body: assets/styles/math-layout.html
 lang: es
 execute:
   enabled: false

@@ -54,7 +54,7 @@ La fosforilación es modificación covalente de un sustrato por quinasa con tran
 
 ### 3. Unión receptor-ligando: afinidad y ocupación
 
-Modelo de un receptor R y ligando libre L, unión reversible $R+L\rightleftharpoons RL$. Acción de masas: $d[RL]/dt=k_{on}[R][L]-k_{off}[RL]$. En equilibrio dígase K_D=koff/kon, con unidad concentración si kon en M⁻¹s⁻¹ y koff s⁻¹. De igualdad de tasas se obtiene $[RL]=[R][L]/K_D$. Conservación $R_T=[R]+[RL]$. Sustituir $[R]=R_T-[RL]$ y despejar:
+Modelo de un receptor R y ligando libre L, unión reversible $R+L\rightleftharpoons RL$. Acción de masas: $d[RL]/dt=k_{on}[R][L]-k_{off}[RL]$. En equilibrio dígase $K_D=\frac{k_{\mathrm{off}}}{k_{\mathrm{on}}}$, con unidad concentración si kon en M⁻¹s⁻¹ y koff s⁻¹. De igualdad de tasas se obtiene $[RL]=[R][L]/K_D$. Conservación $R_T=[R]+[RL]$. Sustituir $[R]=R_T-[RL]$ y despejar:
 
 $$K_D[RL]=(R_T-[RL])[L],$$
 $$[RL](K_D+[L])=R_T[L],$$
@@ -72,13 +72,13 @@ Con cooperatividad, la ecuación empírica de Hill $\theta=L^h/(K_{1/2}^h+L^h)$ 
 
 Si la concentración de mensajero M se produce a tasa u(t) activada por receptor y se degrada proporcionalmente a M, $dM/dt=u(t)-kM$. Para señal sostenida u=u0, solución con M0 conocida es $M(t)=u_0/k+(M_0-u_0/k)e^{-kt}$ (derivación: restar estacionario y separar variables). Si señal termina a t0, u=0 y $M(t)=M(t_0)e^{-k(t-t_0)}$. La señal intracelular no cambia instantáneamente a su estacionario, y su descenso tiene memoria temporal. k es tasa efectiva, no necesariamente constante universal de una fosfodiesterasa.
 
-Para estados de proteína no fosforilada P y fosforilada P*, si total P_T fijo, tasa de activación $k_a(P_T-P^*)$ y desactivación $k_dP^*$, entonces $dP^*/dt=k_aP_T-(k_a+k_d)P^*$. En estacionario la fracción es $k_a/(k_a+k_d)$ y tiempo de relajación $1/(k_a+k_d)$. Deducir integrando la desviación de modo análogo. Aumentar simultáneamente ambas tasas por factor a>1 conserva fracción y acelera respuesta a cambios. Por tanto imagen de fosfoproteína estacionaria no prueba idénticas tasas de recambio. Saturación y retroalimentación pueden generar conductas distintas; el modelo lineal no describe biestabilidad ni adaptación perfecta por sí solo.
+Para estados de proteína no fosforilada P y fosforilada P*, si total $P_T$ fijo, tasa de activación $k_a(P_T-P^*)$ y desactivación $k_dP^*$, entonces $dP^*/dt=k_aP_T-(k_a+k_d)P^*$. En estacionario la fracción es $k_a/(k_a+k_d)$ y tiempo de relajación $1/(k_a+k_d)$. Deducir integrando la desviación de modo análogo. Aumentar simultáneamente ambas tasas por factor a>1 conserva fracción y acelera respuesta a cambios. Por tanto imagen de fosfoproteína estacionaria no prueba idénticas tasas de recambio. Saturación y retroalimentación pueden generar conductas distintas; el modelo lineal no describe biestabilidad ni adaptación perfecta por sí solo.
 
 Una retroalimentación negativa consiste en que respuesta inhibe una etapa que contribuye a generarla; puede limitar amplitud, ruido o duración, según escalas, y con retardos puede incluso generar oscilaciones. Retroalimentación positiva puede reforzar estado y, combinada con no linealidad, permitir umbrales o múltiples estados estables. Estas son posibilidades, no consecuencias automáticas de dibujar una flecha. A07 y A08 desarrollarán sistemas dinámicos y redes con hipótesis explícitas.
 
 ### 5. Ejemplos analíticos
 
-R_T=2 nM, KD=5 nM, L libre=20 nM en exceso: θ=20/25=0,8; RL≈1,6 nM. Si L_T=2 nM, utilizar L libre=2 sin balance sobreestima ocupación. Con RT=LT=2 y KD=5: coeficiente de x es −9, constante 4; raíz menor $(9-\sqrt{81-16})/2=(9-\sqrt{65})/2≈0,469$ nM. θ=0,2345. Comprobación: quedan 1,531 nM libres de cada especie y su producto dividido por 0,469≈5 nM. La aproximación LT=2 daría 0,286.
+$R_T=2$ nM, KD=5 nM, L libre=20 nM en exceso: θ=20/25=0,8; RL≈1,6 nM. Si $L_T=2$ nM, utilizar L libre=2 sin balance sobreestima ocupación. Con RT=LT=2 y KD=5: coeficiente de x es −9, constante 4; raíz menor $(9-\sqrt{81-16})/2=(9-\sqrt{65})/2≈0,469$ nM. θ=0,2345. Comprobación: quedan 1,531 nM libres de cada especie y su producto dividido por 0,469≈5 nM. La aproximación LT=2 daría 0,286.
 
 Para señal u0=3 µM/min y k=0,5 min⁻¹, M*=6 µM. Partiendo de cero, M(2)=6(1−e⁻¹)=3,79 µM. Si se apaga en t=2, a t=4 M=3,79e⁻¹=1,39 µM. El tiempo característico 2 min permite predecir duración. Una medición a 2 y otra a 4 podrían diferir por tiempo, no por dosis.
 

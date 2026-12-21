@@ -46,13 +46,57 @@ m=m₀+m₁ nulos verdaderos y falsos (desconocidos en datos reales). V=falsos r
 ## Nivel riguroso
 
 ### 3. Bonferroni y Holm
-Rechazar p_i≤α/m. Por cota de unión P(∪A_i)≤ΣP(A_i) (descomponer en porciones disjuntas), FWER≤m₀α/m≤α sin exigir independencia. Holm (procedimiento escalonado): ordenar p_(1)≤…≤p_(m); rechazar consecutivamente mientras p_(i)≤α/(m−i+1), parar en primera falla. Si existe falso rechazo, primer nulo verdadero ocupa índice j; al menos m₀ hipótesis permanecen, así p mínimo verdadero ≤α/(m−j+1)≤α/m₀. Cota de unión sobre m₀ verdaderos da FWER≤α. Control familiar más estricto que FDR cuando se esperan muchos descubrimientos.
+Bonferroni rechaza si $p_i\le\alpha/m$. Por cota de unión, $P(\bigcup_i A_i)\le\sum_i P(A_i)$, donde $A_i$ es el evento de falso rechazo. Así,
+
+$$
+\operatorname{FWER}\le\frac{m_0\alpha}{m}\le\alpha.
+$$
+
+No exige independencia. Holm ordena $p_{(1)}\le\cdots\le p_{(m)}$ y rechaza consecutivamente mientras
+
+$$
+p_{(i)}\le\frac{\alpha}{m-i+1}.
+$$
+
+Se detiene en primera falla. Si existe falso rechazo, primer nulo verdadero ocupa índice $j$; al menos $m_0$ hipótesis permanecen. Así p mínimo verdadero es menor o igual que $\alpha/(m-j+1)\le\alpha/m_0$. Cota de unión sobre $m_0$ verdaderos da FWER no superior a $\alpha$. Control familiar más estricto que FDR cuando se esperan muchos descubrimientos.
 
 ### 4. Benjamini–Hochberg (BH)
-Ordenar p. Buscar k máximo con p_(k)≤q k/m; si ninguno k=0. Rechazar todos p_(1)…p_(k) (incluidos menores que tal umbral; no detenerse en primera falla). Valores ajustados monotónicos: $\tilde p_{(i)}=\min(1,\min_{j\ge i}(m/j)p_{(j)})$, luego recuperar orden original. Se justifica porque el menor q que permite algún j≥i es ese mínimo. Ejemplo m=5,q=0,05, p=(0,001,0,012,0,028,0,04,0,2). Umbrales (0,01,0,02,0,03,0,04,0,05), k=4, cuatro rechazos. Ajustados desde final: 0,2; min(0,2,0,05)=0,05; min(0,05,0,046667)=0,046667; min(0,046667,0,03)=0,03; min(0,03,0,005)=0,005.
+Ordenar p. Buscar k máximo con $p_{(k)}\le qk/m$; si ninguno k=0. Rechazar todos $p_{(1)},\ldots,p_{(k)}$ (incluidos menores que tal umbral; no detenerse en primera falla). Valores ajustados monotónicos: $\tilde p_{(i)}=\min(1,\min_{j\ge i}(m/j)p_{(j)})$, luego recuperar orden original. Se justifica porque el menor q que permite algún j≥i es ese mínimo. Ejemplo m=5,q=0,05, p=(0,001,0,012,0,028,0,04,0,2). Umbrales (0,01,0,02,0,03,0,04,0,05), k=4, cuatro rechazos. Ajustados desde final: 0,2; min(0,2,0,05)=0,05; min(0,05,0,046667)=0,046667; min(0,046667,0,03)=0,03; min(0,03,0,005)=0,005.
 
 ### 5. Demostración del control bajo independencia
-Para cada nulo verdadero i, escribimos FDR=Σ_{i nulo}E[1{i rechazado}/max(R,1)]. Fijar los otros p y sustituir p_i=0; número de rechazos así R_i≥1 y es función de otros p, independiente de p_i bajo independencia. Afirmación: i rechazado en datos originales si y solo si p_i≤qR_i/m; en tal caso R=R_i. Prueba: reducir un p no disminuye R, así R≤R_i; si i ya rechazado, reemplazar su p por 0 no cambia los p ordenados de rangos mayores R, por lo que no puede crear un rango admisible mayor, R_i=R. En sentido inverso, si p_i≤qR_i/m, al sustituir el cero de vuelta quedan al menos R_i valores ≤qR_i/m, así R≥R_i, y por monotonía igualdad; i rechazado. Entonces condicionado a otros p, contribución E[1{p_i≤qR_i/m}/R_i]≤(qR_i/m)/R_i=q/m por superuniformidad, e igualdad si p uniforme exacto. Sumar da FDR≤m₀q/m≤q. No se ha demostrado control bajo dependencia arbitraria. BH vale también en ciertas dependencias positivas (PRDS, fuera de esta prueba); Benjamini–Yekutieli usa q/H_m con H_m=Σ1/j para dependencia general bajo condiciones de p válidos.
+Sea $\mathcal H_0$ el conjunto de nulos verdaderos. Por linealidad,
+
+$$
+\operatorname{FDR}=\sum_{i\in\mathcal H_0}
+\mathbb E\left[\frac{\mathbf 1_{\{i\text{ rechazado}\}}}{\max(R,1)}\right].
+$$
+
+Fijamos los otros valores p y sustituimos $p_i=0$. El número de rechazos resultante $R_i\ge1$ depende de los otros p y es independiente de $p_i$ bajo independencia. La afirmación clave es
+
+$$
+i\text{ rechazado}\iff p_i\le\frac{qR_i}{m}.
+$$
+
+En tal caso $R=R_i$. Reducir un p no disminuye $R$, así $R\le R_i$. Si $i$ ya está rechazado, reemplazar su p por cero no cambia los p ordenados de rangos superiores a $R$ y no crea un rango admisible mayor: $R_i=R$. En sentido inverso, si $p_i\le qR_i/m$, al restaurar su valor original quedan al menos $R_i$ valores no mayores que $qR_i/m$. Entonces $R\ge R_i$ y, por monotonía, igualdad; $i$ rechazado.
+
+Condicionando a los otros p, por superuniformidad,
+
+$$
+\begin{aligned}
+\mathbb E\left[\frac{\mathbf1_{\{p_i\le qR_i/m\}}}{R_i}
+\mid R_i\right]
+&\le\frac{qR_i/m}{R_i}\\
+&=\frac qm.
+\end{aligned}
+$$
+
+Hay igualdad si el p nulo es uniforme exacto. Al sumar,
+
+$$
+\operatorname{FDR}\le\frac{m_0q}{m}\le q.
+$$
+
+No se ha demostrado control bajo dependencia arbitraria. BH vale también en ciertas dependencias positivas (PRDS, fuera de esta prueba); Benjamini–Yekutieli usa $q/H_m$, con $H_m=\sum_{j=1}^m 1/j$, para dependencia general bajo condiciones de p válidos.
 
 ### 6. Procedimiento computacional
 Validar p finitos en [0,1], ordenar con índice original, calcular máximo índice admisible, ajustar por mínimo acumulado desde final. Complejidad O(m log m) por ordenación. Empates conservan resultados coherentes. No filtrar genes por p inicial y después usar m reducido sin justificar filtro independiente bajo nulo; una familia se define previo al análisis. Reportar p original, ajustado, efecto, IC y criterio.
@@ -98,7 +142,6 @@ Demostrar Bonferroni y BH independiente, interpretar FDP/FDR y detectar filtrado
 
 ### 15. Cierre
 Glosario: multiple testing, FWER, FDP, FDR, adjusted p-value, step-up procedure. Reconstruir demostración.
-
 
 ## Referencias
 

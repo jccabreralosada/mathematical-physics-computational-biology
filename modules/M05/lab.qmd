@@ -80,7 +80,7 @@ Intercepto 5/6, pendiente 1,5; residuos (1/6,−1/3,1/6). p ajustados en orden o
 
 ## U07. Diseño y estudios de simulación
 
-Ejecuta realization con n=16 y compara tabla T×B: balanceado 8 por celda, confundido 16 en diagonal y 0 en otras. Con σ_u²=3, σ_e²=1 y m=20, calcula varianza media donante. En el proyecto se simulan contrastes gaussianos equivalentes para repetir experimentos de forma eficiente.
+Ejecuta realization con n=16 y compara tabla T×B: balanceado 8 por celda, confundido 16 en diagonal y 0 en otras. Con $\sigma_u^2=3$, $\sigma_e^2=1$ y m=20, calcula varianza media donante. En el proyecto se simulan contrastes gaussianos equivalentes para repetir experimentos de forma eficiente.
 
 <details>
 <summary>Comprobación</summary>
@@ -138,7 +138,7 @@ Se fija gamma=0 para balanceado. En confusión gamma=0,7 en la diferencia aun pa
 
 500 repeticiones por escenario, semilla 2026. Todos los parámetros se especifican en el notebook.
 
-| Escenario | Método | FDR estimada ± SE_MC | FWER | Potencia |
+| Escenario | Método | FDR estimada ± $\mathrm{SE}_{\mathrm{MC}}$ | FWER | Potencia |
 |---|---|---:|---:|---:|
 | Nulo global, n=16 | Sin ajustar | 1,000 ± 0,000 | 1,000 | — |
 | Nulo global | Bonferroni | 0,050 ± 0,010 | 0,050 | — |

@@ -60,7 +60,7 @@ Se suma componente a componente y se multiplica por un escalar en cada coordenad
 
 ### 2. Geometría y matrices
 
-Producto escalar $u^Tv=\sum_i u_iv_i$; norma euclidiana $\|v\|=\sqrt{v^Tv}$, distancia $\|u-v\|$. Para vectores no nulos, el coseno del ángulo es uᵀv/(||u||||v||). Se demuestra Cauchy–Schwarz considerando $\|u-tv\|^2=\|u\|^2-2t u^Tv+t^2\|v\|^2\ge0$: elegir t=uᵀv/||v||² da (uᵀv)²≤||u||²||v||²; igualdad si colineales. Ortogonalidad significa producto cero. Una matriz A de m×n representa aplicación lineal R^n→R^m. El producto $Ax$ es combinación de columnas con coeficientes $x$. Por ejemplo,
+Producto escalar $u^Tv=\sum_i u_iv_i$; norma euclidiana $\|v\|=\sqrt{v^Tv}$, distancia $\|u-v\|$. Para vectores no nulos, el coseno del ángulo es uᵀv/(||u||||v||). Se demuestra Cauchy–Schwarz considerando $\|u-tv\|^2=\|u\|^2-2t u^Tv+t^2\|v\|^2\ge0$: elegir t=uᵀv/||v||² da (uᵀv)²≤||u||²||v||²; igualdad si colineales. Ortogonalidad significa producto cero. Una matriz A de m×n representa aplicación lineal $\mathbb R^n\to\mathbb R^m$. El producto $Ax$ es combinación de columnas con coeficientes $x$. Por ejemplo,
 
 $$
 \begin{pmatrix}2&1\\3&4\end{pmatrix}

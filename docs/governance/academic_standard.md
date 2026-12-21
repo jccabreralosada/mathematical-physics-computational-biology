@@ -194,3 +194,18 @@ Aplicación: seleccionar una figura por su objetivo de aprendizaje (no por decor
 La unidad de contenido es un capítulo de estudio autocontenido, no una ficha de repaso. Para cada concepto central explicar de dónde surge, qué significa, qué hipótesis lo sostienen, cómo se relaciona con otros conceptos y qué permite o no inferir de una medición. Una clasificación biológica debe acompañarse de estructura, mecanismo, regulación, evidencia y contraejemplos apropiados. Un modelo cuantitativo debe incluir notación, justificación de cada paso algebraico o físico, unidades y casos límite; las fórmulas no sustituyen la explicación. Si el fundamento requiere herramientas aún no estudiadas, identificar explícitamente qué resultado se usa y dónde se demostrará, sin presentarlo como demostrado.
 
 Añadir varios tipos de problemas: comprensión y contraste, cálculo guiado con comprobación, transferencia independiente con solución razonada desplegable, e interpretación de datos. Conectar laboratorio y teoría con resultados de control y fuentes precisas. La extensión no es un criterio mecánico: se prioriza completitud, corrección y secuencia didáctica; si el tiempo estimado no basta, documentarlo sin recortar contenido ni cambiar unilateralmente el currículo. Revisar los módulos ya elaborados con este mismo estándar antes de utilizarlos como modelo. Los resúmenes breves pertenecen al repaso, no a la explicación principal.
+
+### Notación matemática y revisión de renderizado
+
+Toda expresión matemática compuesta en prosa (índices, potencias, operadores,
+sumatorias, límites, integrales y fracciones) se escribe entre delimitadores
+matemáticos de Quarto: `$...$` para notación breve y `$$...$$` para desarrollos
+independientes. Los cocientes importantes usan `\frac`, las matrices y vectores
+usan entornos matriciales y las cadenas largas de igualdades se separan en líneas
+alineadas. No se deja sintaxis TeX visible fuera de bloques de código.
+
+La revisión comprueba el contenido fuente y el HTML con MathJax en Chromium a
+360, 390, 768 y 1280 px. Las fórmulas cortas en línea no deben mostrar barras de
+desplazamiento; solo se permite desplazamiento local cuando una fórmula
+realmente supera su contenedor. La detección de notación sin delimitadores es
+obligatoria para M01–M05 y los módulos siguientes.
