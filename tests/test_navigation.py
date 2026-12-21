@@ -7,14 +7,15 @@ class NavigationTests(unittest.TestCase):
     def test_route(self):
         groups,seq=catalog()
         paths=[x[0] for x in seq]
-        self.assertEqual(len(paths),35)
+        self.assertEqual(len(paths),57)
         self.assertEqual(len(paths),len(set(paths)))
         self.assertEqual(paths[0],'modules/M01/index.qmd')
-        self.assertEqual(paths[-3:],['modules/M02/lab.qmd','modules/M02/review.qmd','modules/M02/resources.qmd'])
+        self.assertEqual(paths[-3:],['modules/M03/lab.qmd','modules/M03/review.qmd','modules/M03/resources.qmd'])
         self.assertIn('../U02/index.qmd',footer(seq,3))
         self.assertIn('../lab.qmd',footer(seq,12))
         self.assertIn('../M02/index.qmd',footer(seq,15))
-        self.assertIn('curriculum.qmd',footer(seq,34))
+        self.assertIn('../M03/index.qmd',footer(seq,34))
+        self.assertIn('curriculum.qmd',footer(seq,56))
         self.assertTrue(all((ROOT/p).exists() for p in paths))
         self.assertFalse(groups['A'] or groups['B'])
     def test_module_heading(self):

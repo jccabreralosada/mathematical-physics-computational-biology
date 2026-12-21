@@ -1,0 +1,133 @@
+---
+id: "M03.U03.L01"
+title: "Transcripción y procesamiento del ARN"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 210
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M03.U02.L02"]
+objectives: [{"id": "M03.U03.L01.O01", "level": "fundamental", "critical": true, "description": "Reconstruir transcripción y maduración del ARN"}, {"id": "M03.U03.L01.O02", "level": "rigorous", "critical": false, "description": "Derivar balance de producción y degradación de ARN"}, {"id": "M03.U03.L01.O03", "level": "advanced", "critical": false, "description": "Distinguir transcritos, abundancia y evidencia"}]
+sources: ["bio2", "klug2006", "alberts6"]
+assets: ["assets/m03/transcription.png"]
+labs: ["M03.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M03](../index.qmd) › [U03](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M03.U03.L01 · 210 min orientativos.** Incluye teoría, ejercicios, práctica y repaso.
+
+- Reconstruir transcripción y maduración del ARN.
+- Derivar balance de producción y degradación de ARN.
+- Distinguir transcritos, abundancia y evidencia.
+
+## Nivel fundamental
+
+### 1. Motivación
+Tener el mismo ADN no implica fabricar los mismos productos. Transcripción es síntesis de ARN a partir de un molde de ADN. La regulación y el procesamiento explican por qué células de un organismo expresan genes diferentes. El flujo ADN→ARN→proteína describe una ruta frecuente, no que todos los ARN se traduzcan. La retrotranscripción ARN→ADN ocurre en determinados sistemas; la replicación de ARN ocurre en algunos virus. El principio general de transferencia de información de secuencia no implica que una proteína determine de vuelta la secuencia de un ácido nucleico.
+
+### 2. Mecanismo de transcripción
+Una ARN polimerasa utiliza ribonucleótidos trifosfato y agrega al 3′ del ARN; la síntesis es 5′→3′ y recorre el molde 3′→5′. La hebra codificante, en un gen de proteína, comparte secuencia con el ARN primario salvo U en lugar de T. A diferencia de ADN polimerasa replicativa, ARN polimerasa inicia sin cebador preexistente. Promotor es una región que contribuye a reclutamiento e inicio, sitio de inicio es posición donde comienza ARN, y terminación implica cese y liberación o procesamiento según sistema. En bacterias factores sigma ayudan a iniciar y traducción puede acoplarse a transcripción; en eucariotas núcleo separa espacialmente estos procesos. ARN pol I sintetiza gran parte de ARNr; pol II transcribe ARN mensajeros y muchos ARN no codificantes; pol III tRNA y otros ARN pequeños. Hay particularidades según especie.
+
+![Transcripción de ADN bicatenario y procesamiento del ARN. Las flechas indican síntesis y transformación, no transporte físico entre cajas.](../../../assets/m03/transcription.png){fig-alt="Gen con tres exones, intrones, pre-ARN con las regiones transcritas y ARN maduro tras eliminación de intrones."}
+
+En mamíferos los pre-ARNm de pol II típicamente reciben caperuza 5′ de guanosina modificada, se procesan por splicing y se escinde extremo 3′ seguido de poliadenilación de muchos transcritos. El espliceosoma, un complejo de ARN y proteínas, reconoce señales de intrón y cataliza dos transesterificaciones que forman lazo intrónico y unen exones. Splicing alternativo produce isoformas; la selección de exones depende de señales cis y factores trans. Las modificaciones afectan estabilidad, exportación y traducción. Existen ARN sin poli(A) típica, intrones retenidos y transcritos que sufren degradación; no se aplica una regla única. 
+
+## Nivel riguroso
+
+### 3. Orientación del producto
+Si hebra molde 3′-TACGGAATT-5′, ARN 5′-AUGCCUUAA-3′; complementación mantiene orden al leer molde tal como está escrito 3′→5′. La codificante 5′-ATGCCTTAA-3′ tiene T donde ARN tiene U. Si se da molde en 5′→3′ (5′-TTAAGGCAT-3′), primero se obtiene complemento inverso y luego T→U. Esto es una transformación simbólica, no el proceso molecular completo; no infiere promotor, extremos ni splicing. Para una secuencia genómica de hebra inversa los exones se concatenan en orden de transcripción y orientación correcta, no siempre orden ascendente de coordenadas.
+
+### 4. Balance de abundancia de ARN
+Sea $m(t)$ número esperado de moléculas de un ARN en una población o célula ideal. Supón producción constante $\alpha$ moléculas/min y degradación proporcional $\gamma m$ moléculas/min, $\gamma>0$. En $\Delta t$ cambio esperado $(\alpha-\gamma m)\Delta t$. Por definición derivada,
+$$\frac{dm}{dt}=\alpha-\gamma m.$$
+Estacionario $m_*=\alpha/\gamma$. Restar esta solución constante, $u=m-m_*$, da $du/dt=-\gamma u$. Separando e integrando (con solución cero incluida), $u(t)=u_0 e^{-\gamma t}$. Así,
+$$m(t)=m_*+[m(0)-m_*]e^{-\gamma t}.$$
+Con producción apagada $\alpha=0$, semivida $t_{1/2}=\ln2/\gamma$, derivada de $m(t)/m(0)=1/2$. Si $\alpha=12$ moléculas/min y $\gamma=0,2$ min⁻¹, equilibrio 60. Desde cero, después de 5 min $60(1-e^{-1})=37,93$. La cantidad esperada no tiene por qué ser entera; una célula individual contiene número discreto.
+
+### 5. Procesamiento y compartimentos
+Sea p pre-ARN, m ARN maduro; producción $\alpha$, maduración k, pérdidas $\delta_p,\delta_m$. Balances lineales:
+$$\frac{dp}{dt}=\alpha-(k+\delta_p)p,$$
+$$\frac{dm}{dt}=kp-\delta_m m.$$
+El flujo kp sale de pre-ARN y entra en maduro; sumando se cancela, prueba contable. Para tasas positivas, $p_*=\alpha/(k+\delta_p)$, $m_*=\alpha k/[(k+\delta_p)\delta_m]$. Si $\delta_p=0$, a equilibrio todo flujo alfa alcanza maduro aunque k cambie, por lo que $m_*=\alpha/\delta_m$. Con $\delta_p>0$ aumentar k puede aumentar producción madura competitivamente. Modelo ignora splicing alternativo, transporte y saturación, útil para separar hipótesis.
+
+### 6. Evidencia y medición
+Ensayos de ARN naciente pueden estimar actividad de síntesis; qPCR con retrotranscripción estima abundancia de un transcrito objetivo en condiciones controladas; RNA-seq recupera fragmentos de ARN preparados en bibliotecas. Lecturas en exón compartido no identifican una isoforma; uniones específicas proporcionan evidencia adicional. Un conteo por gen se afecta por profundidad, longitud, composición, captura y normalización. Una medición puntual no separa producción y degradación. Para distinguirlas se requieren datos temporales o ensayos independientes, sin asumir que inhibir un proceso deja los demás iguales.
+
+**Transcripción y degradación dependientes de historia.** Si el sistema está inicialmente en equilibrio m0=α0/γ y en t=0 α pasa a α1, la solución m(t)=α1/γ+(α0−α1)e^(−γt)/γ describe un cambio de nivel, no cambio instantáneo de cantidad. Una inhibición ideal de síntesis corresponde α1=0. Para α0=10, α1=20 y γ=0,2 min⁻¹, el ARN pasa de 50 hacia 100, y a cinco min alcanza 81,61. Una serie temporal demasiado breve puede mostrar aumento pequeño aun cuando el nuevo equilibrio sea grande. Si un ARN inicialmente se mide en un tejido con composición no estable, la curva observada agrega poblaciones con tasas distintas y una única constante de decaimiento puede no ajustarse. El modelo permite diseñar una pregunta de investigación: ¿se explica la observación por cambio de producción, vida media o composición? Se cotejan cantidades absolutas, normalización, contexto de medición y observación independiente de producción.
+
+## Nivel avanzado
+
+### 7. Identificabilidad
+Dos condiciones con m*=100 pueden tener (alfa,gamma)=(10,0,1) o (20,0,2) en unidades consistentes. Ambas comparten abundancia, pero tiempo de relajación 10 y 5 min. Al apagar producción, tras 5 min quedaría 60,65 vs 36,79. Un curso de tiempo puede distinguir en modelo ideal, pero la perturbación puede cambiar degradación o composición. Se necesita verificar supuestos y medir magnitud de interés. No asumir que un fold change de ARN prueba aumento de iniciación.
+
+### 8. Aplicación a expresión génica
+M10 estudiará RNA-seq y GLM; aquí se distingue qué cantidad intenta medir. Si hay dos isoformas con x1,x2 y una lectura solo cae en exón común, contribuye a suma ponderada de abundancias; no resuelve x1 y x2 si toda evidencia es compartida. Una lectura de unión única aporta observación diferencial. La asignación estadística incorpora ambigüedad, no recupera información inexistente sin hipótesis. Una célula puede responder a estímulos modificando transcripción, estabilidad o procesamiento.
+
+### 9. Límites
+ARN mensajero maduro no es traducción ni proteína activa. No toda región de ARN está codificada literalmente en ADN: modificaciones y poli(A) pueden cambiar secuencia. Modelos continuos no describen fluctuaciones de pocas moléculas; la producción puede ocurrir en ráfagas y degradación no ser exponencial. Especifica escala, especie y ensayo.
+
+## Práctica y cierre
+
+### 10. Ejercicio guiado
+Molde escrito 5′-CTATTCCAT-3′. Encuentra ARN y calcula semivida si gamma=0,05 min⁻¹.
+<details>
+<summary>Solución paso a paso</summary>
+
+Invertir y complementar da 5′-ATGGAATAG-3′; sustituir T por U: AUGGAAUAG. Semivida $\ln2/0,05=13,86$ min. La secuencia no implica que necesariamente exista transcrito en una célula real.
+</details>
+
+### 11. Ejercicios independientes
+1. Si alfa=8 y gamma=0,4, equilibrio y cantidad desde cero a 2,5 min.
+2. Para alfa=10,k=0,5, delta_p=0,5,delta_m=0,1 calcula p*,m*.
+<details>
+<summary>Soluciones</summary>
+
+1. m*=20, $m=20(1-e^{-1})=12,64$.
+2. p*=10/(0,5+0,5)=10; m*=0,5×10/0,1=50. La mitad del flujo inicial se pierde en pre-ARN.
+</details>
+
+### 12. Integración
+Un gen tiene el doble de ARN tras una intervención. Propón dos mecanismos compatibles y una manera de distinguir.
+<details>
+<summary>Solución razonada</summary>
+
+En estacionario alfa/gamma se duplica si producción duplica a gamma fija o si gamma se reduce a mitad con alfa fija. Medir síntesis naciente y curso temporal de desaparición en condiciones comparables permite contrastar; también revisar isoformas, composición y biblioteca. No inferir causalidad de una sola medición.
+</details>
+
+### 13. Laboratorio
+Simula el balance de ARN en el [notebook](../lab.qmd); verifica m(0), estacionario y semivida.
+
+### 14. Evaluación
+Reconstruye transcripción, procesamiento y orientación; deriva balances y explica qué medición distingue hipótesis.
+
+### 15. Cierre
+*Transcription, template strand, splicing, transcript isoform, half-life*. Continúa con traducción.
+
+Fuentes de fundamentación: [@bio2] [@klug2006] [@alberts6].
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U03 · Expresión de la información genética](index.qmd)
+
+[Siguiente: L02 · Código genético, traducción y proteínas →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

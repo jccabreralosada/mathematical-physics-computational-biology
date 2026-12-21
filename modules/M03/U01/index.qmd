@@ -1,0 +1,32 @@
+---
+title: "Información hereditaria y arquitectura del genoma"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M03](../index.qmd) › U01
+:::
+
+<!-- study-location:end -->
+
+**M03.U01 · 6 horas orientativas.**
+
+- [ADN, ARN y evidencia de la información genética](L01.qmd) (180 min)
+- [Cromosomas, cromatina y organización de genes](L02.qmd) (180 min)
+
+Reconstruye mecanismos, deducciones y controles sin apuntes; contrasta las limitaciones.
+
+[Resumen](../review.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: M03 · Biología molecular y genética](../index.qmd)
+
+[Siguiente: L01 · ADN, ARN y evidencia de la información genética →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

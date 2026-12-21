@@ -1,0 +1,128 @@
+---
+id: "M03.U05.L02"
+title: "Genética humana, genealogías y complejidad"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 210
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M03.U05.L01"]
+objectives: [{"id": "M03.U05.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir patrones autosómicos, ligados al sexo y multifactoriales"}, {"id": "M03.U05.L02.O02", "level": "rigorous", "critical": false, "description": "Calcular probabilidad condicional con penetrancia"}, {"id": "M03.U05.L02.O03", "level": "advanced", "critical": false, "description": "Separar variante, función y riesgo bajo supuestos"}]
+sources: ["bio2", "klug2006", "ncbi_hbb", "nhgri_glossary"]
+assets: ["assets/m03/pedigree.png"]
+labs: ["M03.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M03](../index.qmd) › [U05](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M03.U05.L02 · 210 min orientativos.** Incluye teoría, ejercicios, práctica y repaso.
+
+- Distinguir patrones autosómicos, ligados al sexo y multifactoriales.
+- Calcular probabilidad condicional con penetrancia.
+- Separar variante, función y riesgo bajo supuestos.
+
+## Nivel fundamental
+
+### 1. Motivación
+En genética humana se estudia transmisión, variación y relación con rasgos sin realizar cruces controlados. Genealogías, genotipos, estudios de población y mecanismos moleculares aportan evidencias complementarias. Un esquema mendeliano puede describir un carácter definido bajo hipótesis, pero el organismo integra genes, ambiente, desarrollo, edad y contexto. Esta lección usa familias ficticias, no estima riesgo individual ni interpreta pruebas médicas.
+
+### 2. Genealogías y patrones
+Un pedigree representa individuos y relaciones familiares: convencionalmente cuadrados/círculos para categorías de sexo registradas, relleno indica fenotipo definido, línea parental y ramificación de descendencia; una leyenda debe especificar estados desconocidos, no evaluados, etc. No confundir símbolo de fenotipo con genotipo observado. En un modelo autosómico dominante con penetrancia completa, una sola copia variante basta para fenotipo, y heterocigoto con no portador transmite alelo a mitad de hijos. Autosómico recesivo requiere dos copias relevantes (homocigoto o, según gen, heterocigosis compuesta), y dos portadores pueden tener descendencia afectada sin fenotipo parental. En ligado al X, transmisión depende de cromosomas sexuales y hemicigosis; bajo patrón XX/XY típico, padre transmite X a hijas y Y a hijos, madre X a ambos. Dominancia y penetrancia en XX varían con inactivación y otros mecanismos. Ligado al Y transmite región correspondiente por línea paterna en patrón típico. Herencia mitocondrial humana es predominantemente materna; heteroplasmia describe mezcla de genomas mitocondriales, complicando predicción. No todos los sistemas biológicos siguen estos patrones ni la apariencia familiar permite diagnóstico.
+
+![Pedigree ficticio de modelo autosómico recesivo con genotipos declarados para ilustración. Los símbolos sin relleno muestran fenotipo no presente, no ausencia de alelo.](../../../assets/m03/pedigree.png){fig-alt="Dos progenitores heterocigotos Aa sin fenotipo recesivo, conectados a descendencia AA, Aa y aa; el último está relleno."}
+
+## Nivel riguroso
+
+### 3. Condicionamiento desde conteos
+Para dos padres Aa, distribución AA=1/4,Aa=1/2,aa=1/4. Si fenotipo recesivo se presenta exactamente en aa y observamos que descendiente no lo tiene, el espacio compatible tiene peso 3/4. P(Aa|no fenotipo)=(1/2)/(3/4)=2/3, no 1/2. La regla general $P(A|B)=P(A\cap B)/P(B)$ si P(B)>0 surge de restringir espacio al evento B y renormalizar. La probabilidad cambia por información observada, no por modificación biológica del genotipo. Si fenotipo no se detecta perfectamente, se modifica la evidencia. 
+
+### 4. Penetrancia y Bayes
+Sea G un genotipo de interés con frecuencia previa p en un escenario ficticio; P(F|G)=s y P(F|no G)=q para fenotipo F. Por partición, P(F)=sp+q(1−p). Bayes resulta de escribir conjunta de dos modos:
+$$P(G|F)=\frac{sp}{sp+q(1-p)}.$$
+Para p=0,10,s=0,8,q=0,2, numerador 0,08, denominador 0,08+0,18=0,26; posterior 0,3077. No es 80 %. Igual penetrancia puede dar distinto posterior si p cambia. Un fenotipo común por múltiples causas reduce poder informativo. Este cálculo es ilustrativo y no utiliza frecuencias humanas reales; parámetros dependen de definición, población y edad. No equivaler penetrancia a sensibilidad diagnóstica sin especificar observación.
+
+### 5. Transmisión ligada al X: caso ideal
+Madre heterocigota X^A X^a y padre X^A Y. Supón fenotipo recesivo únicamente cuando no hay A, igual transmisión de cromosomas sexuales y sin variantes adicionales. Condicionando en hijo XY, P(X^aY)=1/2; condicionando en hija XX, P(X^AX^a)=1/2, P(X^aX^a)=0. Si se pregunta probabilidad conjunta de XY y X^a, sería 1/2×1/2=1/4, bajo proporción XY 1/2. El denominador cambia entre «de los hijos XY» y «de toda la descendencia». En sistemas reales penetrancia y mosaicismo pueden apartarse del esquema. No se extrapolan riesgos a personas.
+
+### 6. Rasgos multifactoriales y varianza
+Una representación cuantitativa simple $Y=\mu+G+E$, con G efecto genético agregado y E resto, da
+$$\mathrm{Var}(Y)=\mathrm{Var}(G)+\mathrm{Var}(E)+2\mathrm{Cov}(G,E).$$
+Se deriva expandiendo cuadrado de desviación del promedio: $\mathrm{Var}(G+E)=\mathbb E[((G-\mathbb E[G])+(E-\mathbb E[E]))^2]$, términos cruzados dos covarianzas (aquí E como variable ambiental y esperanza se distinguen por notación). Si Cov=0 y var(G)=4,var(E)=6, var(Y)=10. En un modelo con independencia y definición genética apropiada, fracción 4/10=0,4 es una proporción de varianza de población, no «40 % de un individuo». Heredabilidad en sentido amplio o estrecho depende de componentes genéticos definidos, ambiente y población. Interacción G×E añade términos; no se concluye determinismo. M04 y módulos de estadística desarrollarán estos modelos.
+
+**Población, penetrancia y selección de muestras.** Si P(F|G)=0,8 se estima a partir de familias seleccionadas por un fenotipo, puede no representar la penetrancia de portadores no seleccionados. Una muestra basada en casos tiene proporciones definidas por diseño; frecuencia de genotipo extraída directamente de ella no equivale a previa de población. Para p=0,5, s=0,8, q=0,2, posterior P(G|F)=0,8. Con p=0,01, mismos s,q, posterior 0,008/(0,008+0,198)=0,0388. El contraste aclara cuánto importa el contexto poblacional aun con igual mecanismo condicional. De modo similar, una heredabilidad elevada en una población no prueba imposibilidad de modificar el rasgo mediante ambiente: si un ambiente cambia uniformemente puede desplazar media sin cambiar varianza. Estudios humanos incorporan parentesco, estructura poblacional y limitaciones de medición; las simplificaciones de esta unidad no autorizan evaluaciones individuales.
+
+## Nivel avanzado
+
+### 7. Evidencia variante-función
+Una asociación con rasgo no identifica mecanismo. Una variante puede ser causal, marcador en desequilibrio de ligamiento, artefacto o coincidente. Frecuencia en población, segregación familiar, evidencia computacional, expresión y experimentos funcionales aportan información distinta. Las bases tienen anotaciones de distinta calidad y fecha; una clasificación en una base no debe usarse como diagnóstico autónomo. El acceso a genomas humanos individuales implica privacidad y consentimiento, incluso si se elimina nombre. Aquí solo se consultan anotaciones públicas no personales.
+
+### 8. Ejemplo de anotación pública: HBB
+HBB codifica beta-globina, subunidad de hemoglobina adulta. En M01, estructura de proteínas y equilibrio de unión fueron fundamentales; en fisiología posterior se estudiará transporte de gases. Un producto codificante puede poseer varias secuencias de referencia según transcrito y versión. La relación entre variantes de HBB y fenotipos tiene respaldo molecular, pero en este módulo la tarea es documentar gen normal, CDS, producto, región y evidencia, no analizar variantes de pacientes. Identificador NCBI Gene 3043, símbolo HBB, cromosoma 11; registrar versión de ADN, ARN y proteína al citar. La numeración del residuo puede depender de inclusión de metionina inicial o maduración; por ello se especifica referencia.
+
+### 9. Límites
+Fenotipo ausente no excluye genotipo si penetrancia incompleta, y fenotipo presente no demuestra genotipo. No deducir sexo, identidad, ascendencia o enfermedad a partir de un marcador aislado. Las probabilidades condicionales requieren hipótesis explícitas y contextos comparables. Los modelos simples no sustituyen evaluación profesional ni puertas biomédicas.
+
+## Práctica y cierre
+
+### 10. Ejercicio guiado
+En familia ficticia Aa×Aa, supón P(F|aa)=0,8 y P(F|AA o Aa)=0,1. Calcula P(aa|F).
+<details>
+<summary>Solución paso a paso</summary>
+
+P(aa)=1/4. P(F)=0,8(0,25)+0,1(0,75)=0,275. P(aa∩F)=0,20. Posterior 0,20/0,275=0,7273. No es certeza; tampoco estimación clínica.
+</details>
+
+### 11. Ejercicios independientes
+1. Con penetrancia completa bajo Aa×Aa, P(AA|no fenotipo recesivo).
+2. Para G con p=0,02, s=0,9, q=0,1, calcula P(G|F).
+<details>
+<summary>Soluciones</summary>
+
+1. (1/4)/(3/4)=1/3.
+2. Numerador 0,018, denominador 0,018+0,098=0,116; posterior ≈0,1552. La baja frecuencia previa influye.
+</details>
+
+### 12. Integración
+Un rasgo muestra agrupamiento familiar. ¿Demuestra una variante autosómica dominante?
+<details>
+<summary>Solución razonada</summary>
+
+No: ambiente compartido, múltiples variantes, penetrancia variable, distintos patrones y sesgos pueden producir agrupación. Proponer genotipado con consentimiento y diseño adecuado, medidas normalizadas, comparación de alternativas e investigación funcional. Para el programa se usan familias ficticias y referencias públicas, no casos clínicos.
+</details>
+
+### 13. Laboratorio
+Utiliza las funciones de Bayes, penetrancia y cruces sintéticos del [notebook](../lab.qmd). Varía p y q manteniendo s y describe efecto.
+
+### 14. Evaluación
+Justifica patrones, condicionamiento, varianza y límites; documenta gen normal con identificadores reproducibles.
+
+### 15. Cierre
+*Pedigree, penetrance, expressivity, maternal inheritance, multifactorial trait*. Continúa con técnicas moleculares.
+
+Fuentes de fundamentación: [@bio2] [@klug2006] [@ncbi_hbb] [@nhgri_glossary].
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Mendel, segregación, ligamiento y extensiones](L01.qmd)
+
+[Siguiente: U06 · Herramientas moleculares y proyecto integrador →](../U06/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

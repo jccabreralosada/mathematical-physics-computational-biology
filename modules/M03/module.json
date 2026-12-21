@@ -1,0 +1,354 @@
+{
+  "id": "M03",
+  "title": "Biología molecular y genética",
+  "axis": "Fundamentos",
+  "curriculum_version": "3.1",
+  "study_hours": 40,
+  "prerequisites": [
+    {
+      "id": "M01",
+      "gate": "M01-g",
+      "objective_ids": [
+        "M01.U03.L01.O01",
+        "M01.U03.L02.O01"
+      ]
+    },
+    {
+      "id": "M02",
+      "gate": "M02-g",
+      "objective_ids": [
+        "M02.U04.L01.O01",
+        "M02.U04.L02.O01",
+        "M02.U05.L01.O01"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "M03.U01",
+      "title": "Información hereditaria y arquitectura del genoma",
+      "hours": 6,
+      "lesson_ids": [
+        "M03.U01.L01",
+        "M03.U01.L02"
+      ]
+    },
+    {
+      "id": "M03.U02",
+      "title": "Replicación, mutación y reparación",
+      "hours": 7,
+      "lesson_ids": [
+        "M03.U02.L01",
+        "M03.U02.L02"
+      ]
+    },
+    {
+      "id": "M03.U03",
+      "title": "Expresión de la información genética",
+      "hours": 7,
+      "lesson_ids": [
+        "M03.U03.L01",
+        "M03.U03.L02"
+      ]
+    },
+    {
+      "id": "M03.U04",
+      "title": "Regulación de genes y epigenética",
+      "hours": 7,
+      "lesson_ids": [
+        "M03.U04.L01",
+        "M03.U04.L02"
+      ]
+    },
+    {
+      "id": "M03.U05",
+      "title": "Herencia mendeliana y genética humana",
+      "hours": 7,
+      "lesson_ids": [
+        "M03.U05.L01",
+        "M03.U05.L02"
+      ]
+    },
+    {
+      "id": "M03.U06",
+      "title": "Herramientas moleculares y proyecto integrador",
+      "hours": 6,
+      "lesson_ids": [
+        "M03.U06.L01",
+        "M03.U06.L02"
+      ]
+    }
+  ],
+  "required_objectives": [
+    "M03.U01.L01.O01",
+    "M03.U01.L01.O02",
+    "M03.U01.L01.O03",
+    "M03.U01.L02.O01",
+    "M03.U01.L02.O02",
+    "M03.U01.L02.O03",
+    "M03.U02.L01.O01",
+    "M03.U02.L01.O02",
+    "M03.U02.L01.O03",
+    "M03.U02.L02.O01",
+    "M03.U02.L02.O02",
+    "M03.U02.L02.O03",
+    "M03.U03.L01.O01",
+    "M03.U03.L01.O02",
+    "M03.U03.L01.O03",
+    "M03.U03.L02.O01",
+    "M03.U03.L02.O02",
+    "M03.U03.L02.O03",
+    "M03.U04.L01.O01",
+    "M03.U04.L01.O02",
+    "M03.U04.L01.O03",
+    "M03.U04.L02.O01",
+    "M03.U04.L02.O02",
+    "M03.U04.L02.O03",
+    "M03.U05.L01.O01",
+    "M03.U05.L01.O02",
+    "M03.U05.L01.O03",
+    "M03.U05.L02.O01",
+    "M03.U05.L02.O02",
+    "M03.U05.L02.O03",
+    "M03.U06.L01.O01",
+    "M03.U06.L01.O02",
+    "M03.U06.L01.O03",
+    "M03.U06.L02.O01",
+    "M03.U06.L02.O02",
+    "M03.U06.L02.O03"
+  ],
+  "source_ids": [
+    "alberts6",
+    "bio2",
+    "dna_repair",
+    "klug2006",
+    "ncbi_hbb",
+    "nhgri_editing",
+    "nhgri_epigenetics",
+    "nhgri_glossary",
+    "nhgri_pcr"
+  ],
+  "project_ids": [
+    "M03.P01"
+  ],
+  "coverage": [
+    {
+      "topic": "Explicar estructura, polaridad y complementariedad",
+      "lesson_ids": [
+        "M03.U01.L01"
+      ]
+    },
+    {
+      "topic": "Calcular composición y estabilidad de secuencias",
+      "lesson_ids": [
+        "M03.U01.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir evidencia molecular de inferencia",
+      "lesson_ids": [
+        "M03.U01.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir cromosomas, genes, transcritos y regiones reguladoras",
+      "lesson_ids": [
+        "M03.U01.L02"
+      ]
+    },
+    {
+      "topic": "Calcular compactación y traducir coordenadas",
+      "lesson_ids": [
+        "M03.U01.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar mapas genómicos y accesibilidad",
+      "lesson_ids": [
+        "M03.U01.L02"
+      ]
+    },
+    {
+      "topic": "Reconstruir replicación semiconservativa y horquilla",
+      "lesson_ids": [
+        "M03.U02.L01"
+      ]
+    },
+    {
+      "topic": "Deducir escalas de duplicación y probabilidad de error",
+      "lesson_ids": [
+        "M03.U02.L01"
+      ]
+    },
+    {
+      "topic": "Contrastar medición de replicación y sus límites",
+      "lesson_ids": [
+        "M03.U02.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir daño, mutación, SNV, indel y CNV",
+      "lesson_ids": [
+        "M03.U02.L02"
+      ]
+    },
+    {
+      "topic": "Calcular consecuencias de longitud y modelos de señal",
+      "lesson_ids": [
+        "M03.U02.L02"
+      ]
+    },
+    {
+      "topic": "Relacionar rutas de reparación con observables",
+      "lesson_ids": [
+        "M03.U02.L02"
+      ]
+    },
+    {
+      "topic": "Reconstruir transcripción y maduración del ARN",
+      "lesson_ids": [
+        "M03.U03.L01"
+      ]
+    },
+    {
+      "topic": "Derivar balance de producción y degradación de ARN",
+      "lesson_ids": [
+        "M03.U03.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir transcritos, abundancia y evidencia",
+      "lesson_ids": [
+        "M03.U03.L01"
+      ]
+    },
+    {
+      "topic": "Traducir una secuencia con marco y código explícitos",
+      "lesson_ids": [
+        "M03.U03.L02"
+      ]
+    },
+    {
+      "topic": "Derivar balance de proteína y energía de traducción",
+      "lesson_ids": [
+        "M03.U03.L02"
+      ]
+    },
+    {
+      "topic": "Relacionar variantes con función sin inferencia automática",
+      "lesson_ids": [
+        "M03.U03.L02"
+      ]
+    },
+    {
+      "topic": "Explicar controles transcripcionales y postranscripcionales",
+      "lesson_ids": [
+        "M03.U04.L01"
+      ]
+    },
+    {
+      "topic": "Derivar ocupación y curvas reguladoras",
+      "lesson_ids": [
+        "M03.U04.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir mecanismo de correlación de expresión",
+      "lesson_ids": [
+        "M03.U04.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir secuencia, estado epigenético y regulación",
+      "lesson_ids": [
+        "M03.U04.L02"
+      ]
+    },
+    {
+      "topic": "Calcular proporciones de metilación y modelos de recambio",
+      "lesson_ids": [
+        "M03.U04.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar mediciones y confusores",
+      "lesson_ids": [
+        "M03.U04.L02"
+      ]
+    },
+    {
+      "topic": "Relacionar meiosis con segregación y fenotipo",
+      "lesson_ids": [
+        "M03.U05.L01"
+      ]
+    },
+    {
+      "topic": "Derivar probabilidades mendelianas y recombinación",
+      "lesson_ids": [
+        "M03.U05.L01"
+      ]
+    },
+    {
+      "topic": "Evaluar hipótesis de independencia y desviaciones",
+      "lesson_ids": [
+        "M03.U05.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir patrones autosómicos, ligados al sexo y multifactoriales",
+      "lesson_ids": [
+        "M03.U05.L02"
+      ]
+    },
+    {
+      "topic": "Calcular probabilidad condicional con penetrancia",
+      "lesson_ids": [
+        "M03.U05.L02"
+      ]
+    },
+    {
+      "topic": "Separar variante, función y riesgo bajo supuestos",
+      "lesson_ids": [
+        "M03.U05.L02"
+      ]
+    },
+    {
+      "topic": "Explicar el mecanismo conceptual de amplificación",
+      "lesson_ids": [
+        "M03.U06.L01"
+      ]
+    },
+    {
+      "topic": "Derivar crecimiento y relaciones de Cq",
+      "lesson_ids": [
+        "M03.U06.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar controles y límites de una medición",
+      "lesson_ids": [
+        "M03.U06.L01"
+      ]
+    },
+    {
+      "topic": "Explicar reconocimiento y reparación en edición conceptual",
+      "lesson_ids": [
+        "M03.U06.L02"
+      ]
+    },
+    {
+      "topic": "Calcular proporciones y límites de evidencia",
+      "lesson_ids": [
+        "M03.U06.L02"
+      ]
+    },
+    {
+      "topic": "Documentar un gen humano sin interpretación clínica",
+      "lesson_ids": [
+        "M03.U06.L02"
+      ]
+    }
+  ],
+  "status": "in_review",
+  "content_version": "0.1.0"
+}

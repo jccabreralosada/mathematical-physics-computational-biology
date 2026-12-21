@@ -1,0 +1,128 @@
+---
+id: "M03.U03.L02"
+title: "Código genético, traducción y proteínas"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 210
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M03.U03.L01"]
+objectives: [{"id": "M03.U03.L02.O01", "level": "fundamental", "critical": true, "description": "Traducir una secuencia con marco y código explícitos"}, {"id": "M03.U03.L02.O02", "level": "rigorous", "critical": false, "description": "Derivar balance de proteína y energía de traducción"}, {"id": "M03.U03.L02.O03", "level": "advanced", "critical": false, "description": "Relacionar variantes con función sin inferencia automática"}]
+sources: ["bio2", "klug2006", "alberts6"]
+assets: ["assets/m03/translation.png"]
+labs: ["M03.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M03](../index.qmd) › [U03](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M03.U03.L02 · 210 min orientativos.** Incluye teoría, ejercicios, práctica y repaso.
+
+- Traducir una secuencia con marco y código explícitos.
+- Derivar balance de proteína y energía de traducción.
+- Relacionar variantes con función sin inferencia automática.
+
+## Nivel fundamental
+
+### 1. Motivación
+La traducción convierte información de secuencia de ARNm en una cadena polipeptídica. La relación no se da directamente entre una base y un aminoácido: un codón consta de tres bases leídas en un marco. El resultado inicial no equivale a proteína funcional: plegamiento, ensamblaje, modificación y transporte condicionan actividad. En M01 se estudiaron enlaces peptídicos y aminoácidos; aquí conectamos su orden con información genética.
+
+### 2. Código y maquinaria
+Con cuatro bases y tripletes existen 64 codones. En el código nuclear estándar, 61 codifican aminoácidos y UAA, UAG, UGA actúan como terminación en contexto estándar. AUG suele iniciar y codifica metionina; un AUG interno no significa necesariamente inicio. La degeneración significa varios codones para un aminoácido, no que un codón estándar represente múltiples aminoácidos en condiciones ordinarias. Hay códigos alternativos (mitocondriales) y recodificaciones contextuales. Un ARNt contiene anticodón que reconoce codón antiparalelamente, y extremo 3′ que porta aminoácido. Aminoacil-ARNt sintetasas seleccionan y cargan aminoácidos con ATP; muchas corrigen errores. El ribosoma es complejo de ARN y proteínas; su centro peptidil-transferasa se apoya en ARNr catalítico.
+
+![Esquema de traducción de una región codificante sintética. La flecha marca lectura 5′→3′; STOP termina sin añadir aminoácido.](../../../assets/m03/translation.png){fig-alt="Codones AUG, GAA, UUU, GGC y UAA alineados con metionina, glutamato, fenilalanina, glicina y parada."}
+
+En inicio eucariota típico se reúne subunidad pequeña, factores e ARNt iniciador, se reconoce región de inicio y se asocia subunidad grande. En elongación el sitio A recibe aminoacil-ARNt, P sostiene cadena peptídica, E permite salida de ARNt descargado. Formación peptídica transfiere cadena al aminoácido en A y translocación avanza un codón; cadena crece de extremo N a C. Factores de liberación reconocen parada, promueven hidrólisis del enlace al ARNt y liberan cadena. Bacterias tienen diferencias en inicio y composición ribosomal. Polisomas son múltiples ribosomas leyendo el mismo ARNm; no duplican el ARN.
+
+## Nivel riguroso
+
+### 3. Combinatoria del código y marco
+Para codones de longitud k y alfabeto cuatro, hay $4^k$. Con k=2, 16 posibilidades no bastarían para identificar 20 aminoácidos distintos mediante código de longitud fija; k=3 permite 64. Esto muestra capacidad combinatoria, no deriva históricamente evolución del código ni explica todas las asignaciones. En un ARN orientado, marco 0 empieza en índice 0, marco 1 en índice 1, marco 2 en índice 2. En ADN hay otros tres marcos en hebra complementaria. Identificar CDS exige evidencia de anotación, inicio, terminación y contexto; un ORF largo candidato no prueba que se traduzca. Para secuencia sintética AUG GAA UUU GGC UAA, traducir tabla estándar da M E F G y parada; cuatro residuos, cinco codones. Secuencia sin parada completa puede representar fragmento.
+
+### 4. Coste energético
+Cargar un ARNt usa ATP a AMP y pirofosfato, equivalente aproximado a dos enlaces de alta energía al regenerar ATP. El ciclo de elongación emplea típicamente dos GTP por incorporación después de iniciación (entrega y translocación), además de costes de inicio, terminación, reciclaje y control de calidad. Para n residuos, un modelo de contabilidad simplificado considera $2n+2(n-1)=4n-2$ equivalentes de enlaces de alta energía, sin costes accesorios. Para n=100, 398 equivalentes, no 398 moléculas de ATP ni valor de energía en julios; convertir requiere potencial químico efectivo del contexto. El coste depende del sistema y condiciones, no incluir energía de plegamiento, tráfico o degradación. En cadena lineal n residuos hay n−1 enlaces peptídicos.
+
+### 5. Balance de proteína
+Sea m ARN constante y p cantidad de proteína. Si cada ARN produce en media k proteínas/min y pérdida es $\delta p$, 
+$$\frac{dp}{dt}=km-\delta p.$$
+Estacionario $p_*=km/\delta$. Solución por variable centrada $p(t)=p_*+(p_0-p_*)e^{-\delta t}$. Para m=20, k=0,5 min⁻¹ y delta=0,1 min⁻¹: producción 10/min, p*=100, desde cero p(10)=100(1-e⁻¹)=63,21. Si m varía, p responde con desfase: multiplicando ecuación por $e^{\delta t}$, $(e^{\delta t}p)'=ke^{\delta t}m(t)$, luego $p(t)=p_0e^{-\delta t}+k\int_0^t e^{-\delta(t-u)}m(u)du$. Esto es un promedio temporal ponderado de entrada, no relación instantánea. La derivación integra un modelo lineal sin saturación; se retomará con sistemas dinámicos.
+
+### 6. Plegamiento, localización y modificaciones
+Secuencia determina interacciones posibles; plegamiento depende de entorno, chaperonas, condiciones redox, ligandos y ensamblaje. Una señal peptídica puede dirigir transporte (M02) y ser cortada, de modo que proteína madura difiere de cadena inicial. Fosforilación, glicosilación o proteólisis cambian propiedades sin alterar ADN. Proteostasis incluye síntesis, plegamiento, reparación de daños y degradación por rutas como proteasoma y lisosoma. Un aumento de p no equivale a aumento de actividad si fracción activa cambia. Niveles de ARN y proteína miden capas complementarias y no necesariamente proporcionales.
+
+**Lectura a nivel de codón y energía.** El significado del codón se define con ARN 5′→3′. El anticodón emparejado se orienta antiparalelamente y puede tolerar ciertos pares no canónicos en la posición de oscilación (wobble), de manera que el número de variedades de ARNt no necesita ser idéntico al número de codones con sentido. La aminoacilación es un paso distinto de lectura de codón: la sintetasa debe ligar aminoácido correcto con ARNt correcto, y el ribosoma principalmente comprueba la interacción codón–anticodón; no puede reconstruir por sí solo toda la química de aminoacilación. El coste de ATP→AMP se cuenta como dos equivalentes porque restablecer ATP desde AMP requiere dos incrementos de estado de fosforilación. No confundir energía de hidrólisis estándar con energía celular: depende de actividades efectivas, como en M01. La tasa de producción de una proteína también depende de iniciación, disponibilidad de ARN, elongación y terminación; la ocupación ribosomal alta podría reflejar pausas más prolongadas en lugar de producción alta.
+
+## Nivel avanzado
+
+### 7. Consecuencias de variantes a nivel de codón
+GAA→GAG conserva glutamato en código estándar; GAA→GUA da valina; GAA→UAA genera stop si esa posición se lee. El resultado depende del marco y de ARN procesado. Una terminación prematura puede activar mecanismos de vigilancia y degradación de ARN según contexto; no siempre se produce proteína truncada detectable. Una variante sinónima puede afectar estabilidad, splicing o velocidad de traducción. Una predicción de cambio de aminoácido es distinta de evidencia estructura-función.
+
+### 8. Medición molecular
+Perfilado ribosomal detecta fragmentos de ARN protegidos por ribosomas y ofrece evidencia de ocupación y marcos, no tasa de síntesis exacta sin análisis de pausas y sesgos. Proteómica por espectrometría identifica péptidos y estima abundancia; péptidos compartidos por isoformas no permiten distinguirlas automáticamente. Ensayo de actividad mide función específica en condiciones dadas. Integrar evidencias de secuencia, traducción, abundancia y actividad es tema de M12 y M19.
+
+### 9. Límites
+No traduzcas gen genómico intrónico como si fuera CDS. No asumas código estándar para cualquier orgánulo o especie. La primera metionina puede retirarse; stop no es aminoácido. La relación proteína-ARN depende de tasas y degradación; no extrapolar modelos a tejido sin evidencia.
+
+## Práctica y cierre
+
+### 10. Ejercicio guiado
+Codificante 5′-ATGAAGGCTTGA-3′. Obtén ARN, aminoácidos y enlaces.
+<details>
+<summary>Solución paso a paso</summary>
+
+ARN AUG AAG GCU UGA. Tabla estándar: M K A y terminación. Hay tres residuos, dos enlaces peptídicos, cuatro codones incluyendo stop. En contabilidad simplificada 4×3−2=10 equivalentes, omite otros costes.
+</details>
+
+### 11. Ejercicios independientes
+1. Cambia GCU por GCA o UCU. Clasifica consecuencias en ese marco.
+2. m=30, k=0,2 y delta=0,05; calcula p* y p(0) si estado inicial 10, p(20).
+<details>
+<summary>Soluciones</summary>
+
+1. GCA sigue alanina (sinónima); UCU serina (missense). No demuestra efecto funcional.
+2. p*=0,2×30/0,05=120; p(0)=10; p(20)=120−110e⁻¹≈79,53.
+</details>
+
+### 12. Integración
+Dos condiciones presentan igual ARN pero una mitad de proteína. Da explicaciones alternativas.
+<details>
+<summary>Solución razonada</summary>
+
+En estacionario p*=km/delta, puede reducirse k a mitad o duplicarse delta. Si no hay equilibrio, historias de ARN distintas producen cantidades diferentes. Medir traducción y recambio proteico, además de calidad de medición, contrasta hipótesis; no basta inferir regulación transcripcional.
+</details>
+
+### 13. Laboratorio
+Traduce secuencias sintéticas con tabla estándar en el [notebook](../lab.qmd). Compara cambios de marco, parada y efecto de variaciones de tasas.
+
+### 14. Evaluación
+Explica maquinaria, calcula el producto a partir de CDS orientada, deriva balance y distingue expresión de función.
+
+### 15. Cierre
+*Codon, anticodon, ribosome, open reading frame, translation, proteostasis*. Continúa con regulación.
+
+Fuentes de fundamentación: [@bio2] [@klug2006] [@alberts6].
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Transcripción y procesamiento del ARN](L01.qmd)
+
+[Siguiente: U04 · Regulación de genes y epigenética →](../U04/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

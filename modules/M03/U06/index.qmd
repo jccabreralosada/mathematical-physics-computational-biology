@@ -1,0 +1,32 @@
+---
+title: "Herramientas moleculares y proyecto integrador"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M03](../index.qmd) › U06
+:::
+
+<!-- study-location:end -->
+
+**M03.U06 · 6 horas orientativas.**
+
+- [PCR, cuantificación y controles moleculares](L01.qmd) (180 min)
+- [CRISPR, evidencia funcional y anotación de genes](L02.qmd) (180 min)
+
+Reconstruye mecanismos, deducciones y controles sin apuntes; contrasta las limitaciones.
+
+[Resumen](../review.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Genética humana, genealogías y complejidad](../U05/L02.qmd)
+
+[Siguiente: L01 · PCR, cuantificación y controles moleculares →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

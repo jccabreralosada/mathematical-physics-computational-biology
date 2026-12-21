@@ -1,0 +1,108 @@
+"""Modelos didácticos, secuencias ficticias y anotación pública; no protocolos."""
+from math import exp, expm1, log1p, comb, isclose
+
+def dna(s):
+    s = s.upper()
+    if not s or set(s) - set("ACGT"):
+        raise ValueError("Se requiere ADN sin bases ambiguas")
+    return s
+
+def reverse_complement(s):
+    return dna(s).translate(str.maketrans("ACGT", "TGCA"))[::-1]
+
+def gc(s):
+    s = dna(s)
+    return (s.count("G") + s.count("C")) / len(s)
+
+def transcript(s, template=False):
+    return (reverse_complement(s) if template else dna(s)).replace("T", "U")
+
+def interval(a, b):
+    if a < 1 or b < a:
+        raise ValueError("Intervalo cerrado inválido")
+    return a-1, b
+
+def overlap(x, y):
+    return max(0, min(x[1], y[1])-max(x[0], y[0]))
+
+_CODE = dict(zip((a+b+c for a in "TCAG" for b in "TCAG" for c in "TCAG"),
+                 "FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG"))
+
+def translate(s, frame=0):
+    """Traducción de marco dado, código estándar; termina en primer stop."""
+    s = dna(s.replace("U","T").replace("u","t"))
+    if frame not in (0,1,2) or len(s[frame:]) % 3:
+        raise ValueError("Marco o longitud incompleta")
+    return "".join(_CODE[s[i:i+3]] for i in range(frame, len(s), 3)).split("*")[0]
+
+def hybrid(n):
+    if n < 1 or int(n) != n:
+        raise ValueError("Generaciones enteras positivas")
+    return 2**(1-n)
+
+def error_probability(n, p):
+    if n < 0 or int(n) != n or not 0 <= p <= 1:
+        raise ValueError("Parámetros inválidos")
+    return 0.0 if n == 0 else 1.0 if p == 1 else -expm1(n*log1p(-p))
+
+def vaf(weights, alternatives, copies):
+    if not (len(weights)==len(alternatives)==len(copies)) or not isclose(sum(weights),1):
+        raise ValueError("Pesos o dimensiones inválidos")
+    if any(w<0 or not 0<=a<=c for w,a,c in zip(weights,alternatives,copies)):
+        raise ValueError("Copias o pesos inválidos")
+    total = sum(w*c for w,c in zip(weights,copies))
+    if total<=0:
+        raise ValueError("Sin copias")
+    return sum(w*a for w,a in zip(weights,alternatives))/total
+
+def relaxation(x0, production, decay, t):
+    if min(x0,production,t)<0 or decay<=0:
+        raise ValueError("Parámetros inválidos")
+    eq = production/decay
+    return eq+(x0-eq)*exp(-decay*t)
+
+def hill(L,K,h=1):
+    if L<0 or K<=0 or h<=0:
+        raise ValueError("Parámetros inválidos")
+    return L**h/(K**h+L**h)
+
+def methylation(x0, gain, loss, t):
+    if not 0<=x0<=1 or min(gain,loss,t)<0 or gain+loss==0:
+        raise ValueError("Parámetros inválidos")
+    return relaxation(x0,gain,gain+loss,t)
+
+def cross(a,b):
+    if len(a)!=2 or len(b)!=2 or set(a+b)-set("Aa"):
+        raise ValueError("Genotipos diploides A/a")
+    out = {"AA":0.0,"Aa":0.0,"aa":0.0}
+    for x in a:
+        for y in b:
+            out["".join(sorted(x+y))]+=0.25
+    return out
+
+def linkage(r, coupling=True):
+    if not 0<=r<=0.5:
+        raise ValueError("Fracción inválida")
+    return {k: (1-r)/2 if ((k in ("AB","ab"))==coupling) else r/2
+            for k in ("AB","Ab","aB","ab")}
+
+def bayes(prior, likelihood, other):
+    if any(not 0<=x<=1 for x in (prior,likelihood,other)):
+        raise ValueError("Probabilidad inválida")
+    den=prior*likelihood+(1-prior)*other
+    if den==0:
+        raise ValueError("Evento de probabilidad cero")
+    return prior*likelihood/den
+
+def binomial(n,k,p):
+    if not 0<=k<=n or not 0<=p<=1:
+        raise ValueError("Parámetros inválidos")
+    return comb(n,k)*p**k*(1-p)**(n-k)
+
+def amplification(initial, efficiency, cycles):
+    if initial<0 or not 0<=efficiency<=1 or cycles<0:
+        raise ValueError("Parámetros inválidos")
+    return initial*(1+efficiency)**cycles
+
+def relative_cq(delta_delta):
+    return 2**(-delta_delta)

@@ -29,7 +29,7 @@ Reconstruye primero el mecanismo y sus magnitudes; lee las secciones correspondi
 ::: {.study-navigation}
 [← Anterior: Repaso y formulario](review.qmd)
 
-[Consultar el programa completo →](../../curriculum.qmd)
+[Siguiente: M03 · Biología molecular y genética →](../M03/index.qmd)
 
 [Volver al índice del módulo](index.qmd)
 :::

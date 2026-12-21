@@ -1,0 +1,128 @@
+---
+id: "M03.U01.L01"
+title: "ADN, ARN y evidencia de la información genética"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 180
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M02.U05.L02"]
+objectives: [{"id": "M03.U01.L01.O01", "level": "fundamental", "critical": true, "description": "Explicar estructura, polaridad y complementariedad"}, {"id": "M03.U01.L01.O02", "level": "rigorous", "critical": false, "description": "Calcular composición y estabilidad de secuencias"}, {"id": "M03.U01.L01.O03", "level": "advanced", "critical": false, "description": "Distinguir evidencia molecular de inferencia"}]
+sources: ["bio2", "klug2006", "alberts6"]
+assets: ["assets/m03/dna.png"]
+labs: ["M03.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M03](../index.qmd) › [U01](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M03.U01.L01 · 180 min orientativos.** Incluye teoría, ejercicios, práctica y repaso.
+
+- Explicar estructura, polaridad y complementariedad.
+- Calcular composición y estabilidad de secuencias.
+- Distinguir evidencia molecular de inferencia.
+
+## Nivel fundamental
+
+### 1. Motivación: ¿qué se hereda?
+En M02 aprendimos que dos células pueden compartir casi todo su genoma y tener identidades diferentes. Para entenderlo separaremos el soporte de información, su transmisión y su utilización. Un gen no es un rasgo ni una proteína aislada: es una unidad genómica cuyo uso puede originar uno o varios productos funcionales de ARN, algunos de los cuales se traducen. Un alelo es una versión de una región heredable; genotipo designa el conjunto de variantes considerado, fenotipo las características observables que resultan de interacciones entre genotipo, contexto ambiental, desarrollo y azar. El estudio molecular empieza por reconocer estas escalas.
+
+### 2. Estructura química y polaridad
+El nucleótido se compone de una base nitrogenada, azúcar pentosa y fosfato. Sin fosfato se denomina nucleósido. Adenina y guanina son purinas (dos anillos), citosina, timina y uracilo pirimidinas. El ADN contiene 2-desoxirribosa y normalmente T; el ARN contiene ribosa y normalmente U. El carbono 1′ se une a la base, el 3′ posee el hidroxilo que participa en la formación de enlace fosfodiéster; la posición 5′ se relaciona con fosfato. La cadena es polar: los extremos químicos son diferentes. Por convención se escribe 5′→3′, salvo indicación explícita.
+
+La doble hélice B de ADN (una conformación habitual, no única) contiene dos cadenas antiparalelas. A se aparea con T, G con C, por geometría compatible y puentes de hidrógeno. Las bases quedan apiladas en el interior; el esqueleto fosfato-azúcar cargado negativamente está hacia el exterior. El apilamiento, el medio iónico y la hidratación también determinan la estabilidad. No es correcto atribuir toda la estabilidad al número de puentes de hidrógeno. El surco mayor y menor surgen de la geometría de unión de bases al esqueleto y permiten reconocimiento de información por proteínas.
+
+![Cadenas antiparalelas, pares de bases y orientación 5′/3′. Las líneas cortas unen pares complementarios; no son enlaces fosfodiéster.](../../../assets/m03/dna.png){fig-alt="Esquema de dos cadenas de ADN antiparalelas; A frente a T y G frente a C."}
+
+El ARN puede ser monocatenario y formar hélices locales con apareamiento intramolecular, estructuras como tallos, bucles y motivos terciarios. El OH 2′ facilita reacciones y contribuye a la menor estabilidad química de ciertos ARN en condiciones alcalinas. ARN no significa solamente mensajero: ARNr y ARNt intervienen en traducción, ARN pequeños en regulación y otros en procesamiento o actividad catalítica.
+
+## Nivel riguroso
+
+### 3. Evidencia experimental del material hereditario
+Griffith observó transformación bacteriana: un carácter podía transmitirse entre preparaciones de células. Avery, MacLeod y McCarty emplearon fracciones y degradación selectiva: destruir ADN eliminaba la actividad transformante bajo sus condiciones, proporcionando evidencia de su papel. Hershey y Chase distinguieron experimentalmente entrada de material marcado asociado a ADN frente a proteína en un sistema de bacteriófagos. No basta uno de estos experimentos para generalizar a toda biología; hay virus con genoma de ARN. La relación de Chargaff entre abundancias de bases y datos de difracción de rayos X permitieron contrastar modelos moleculares: la geometría helicoidal y pares predicen complementariedad y proporcionan una hipótesis de copia. La historia ilustra triangulación entre métodos que observan propiedades diferentes.
+
+### 4. Conteo y complementariedad: deducción
+Sea una molécula bicatenaria con $L$ pares de bases sin modificaciones. Hay $2L$ nucleótidos. Cada par AT contribuye una A y una T, cada GC una G y una C. Si $x$ es cantidad de pares AT y $y$ de pares GC, $x+y=L$. Así, en el dúplex completo $N_A=N_T=x$ y $N_G=N_C=y$. Por definición $f_{GC}=(N_G+N_C)/(2L)=y/L$. Si se da $f_A=0,30$, entonces $f_T=0,30$, $f_G+f_C=0,40$ y $f_G=f_C=0,20$. La igualdad no tiene por qué cumplirse en una cadena individual. Para escribir la complementaria en sentido convencional, se sustituye cada base por su pareja y se invierte el orden: complemento inverso. Si secuencia 5′-AGTCC-3′, la pareja alineada es 3′-TCAGG-5′; en 5′→3′ es GGACT.
+
+### 5. Energía libre, equilibrio y temperatura
+La separación de cadenas se estudia como transición entre estados. Para asociación idealizada $A+B\rightleftharpoons AB$, con actividades adimensionales $a$, $K=a_{AB}/(a_Aa_B)$. Usando $\mu_i=\mu_i^\circ+RT\ln a_i$ y equilibrio $\mu_{AB}-\mu_A-\mu_B=0$, resulta $\Delta G^\circ=-RT\ln K$. Si suponemos $\Delta H^\circ,\Delta S^\circ$ constantes, $\Delta G^\circ=\Delta H^\circ-T\Delta S^\circ$. Una entalpía de asociación negativa favorece unión; disminución de entropía penaliza asociación, y aumentar T puede favorecer disociación. El punto donde $\Delta G^\circ=0$ no es en general la temperatura de fusión de una muestra: la concentración, estequiometría, sal, estructura secundaria y secuencia afectan el equilibrio. Para mezclas definidas, se mide curva de absorbancia a 260 nm: el ADN desnaturalizado suele aumentar absorbancia por efecto hipercrómico. Temperatura de fusión se refiere a una transición operacional, cuya interpretación requiere un modelo.
+
+### 6. Escalas y composición
+La longitud de contorno aproximada de ADN B es 0,34 nm por par. Un fragmento de 2 000 bp extendido tendría $680$ nm, es decir 0,68 µm. El volumen y radio de una conformación real dependen de plegamiento y solvente; no se usa esta longitud para inferir automáticamente diámetro nuclear. La masa molar aproximada de ADN bicatenario es 660 g/mol por par (varía con composición y sales). Un fragmento de 1000 bp tiene masa molar aproximada $6,6\times10^5$ g/mol. Con $m=1$ ng, $m/M=1,52\times10^{-15}$ mol, y $N_A\simeq6,022\times10^{23}$ moléculas/mol, unas $9,12\times10^8$ moléculas, bajo pureza y tamaño homogéneos.
+
+**Deducción de una señal de absorbancia.** Considérese una lámina de espesor diferencial dz de un líquido homogéneo, con intensidad I y densidad de absorbentes constante. Si cada lámina retira una fracción proporcional a su espesor, dI/dz=−κI para κ positivo. Separando variables, I(z)=I0 exp(−κz). La absorbancia decimal A=−log₁₀(I/I0)=κz/ln10. Si κ es proporcional a concentración c en un régimen diluido, se obtiene A=εcz, ley de Beer–Lambert. Con ε en L mol⁻¹ cm⁻¹, c en mol/L y z en cm, A es adimensional. Si la absorbancia de una muestra se duplica a igual trayectoria indica concentración doble solo bajo esas hipótesis. Ácidos nucleicos, proteínas y otras sustancias pueden contribuir a absorbancia; dispersión, blanco y concentración elevada pueden violar el modelo. Un cociente de absorbancias no proporciona secuencia ni pureza perfecta. Esta derivación muestra por qué se necesita calibración específica de instrumento y muestra.
+
+## Nivel avanzado
+
+### 7. Información combinatoria y restricciones
+Hay $4^L$ secuencias de una cadena de longitud L si todas las posiciones admiten cuatro bases. Para L=10 hay 1 048 576 posibilidades. Si se define información para resultados equiprobables por $-\log_2 p$, con $p=4^{-L}$ resulta $2L$ bits. Esta es capacidad de un alfabeto ideal, no información funcional de un gen; repeticiones, sesgos y selección generan dependencias. Una cadena complementaria determinada por la primera no duplica grados de libertad. Si $p_A=0,4$ y otras bases no equiprobables, no se puede inferir 2 bits por posición de un sistema observado; profundizaremos en teoría de información en módulos posteriores.
+
+### 8. Aplicaciones y observables
+Absorbancia UV y fluorescencia estiman cantidad bajo calibración; secuenciación estima orden de bases con errores; difracción y técnicas estructurales informan geometría. La misma concentración de ADN puede corresponder a tamaños y secuencias diferentes. En perfiles ómicos se distinguirá ADN de ARN, copia y expresión. Un conteo de ARN no equivale a copia de ADN ni cantidad de proteína; cada nivel tiene procesos de producción, degradación y medición.
+
+### 9. Límites y errores
+Una secuencia puede estar escrita por hebra de referencia, codificante o molde; no conviertas T en U sin determinar la hebra. GC elevado no basta para predecir fusión exacta: orden de vecinos, concentración y entorno importan. Una molécula aislada no predice por sí sola función celular. Las fórmulas idealizadas se contrastan con evidencia y unidades.
+
+## Práctica y cierre
+
+### 10. Ejercicio guiado
+Dado 5′-ATGCGTAA-3′, encuentra complemento inverso, fracción GC y longitud de contorno del dúplex.
+<details>
+<summary>Solución paso a paso</summary>
+
+A→T, T→A, G→C, C→G genera la pareja alineada 3′-TACGCATT-5′. Invertir: 5′-TTACGCAT-3′. Hay G en posiciones 3 y 5, C en 4: 3/8=0,375. El dúplex conserva fGC=0,375. Longitud 8(0,34)=2,72 nm, aproximación B-ADN.
+</details>
+
+### 11. Ejercicios independientes
+1. Un dúplex tiene 2500 bp y 44 % GC, obtén cantidades A, T, G, C del dúplex.
+2. Con L=6, cuenta secuencias posibles de una hebra y explica si se multiplica por cuatro otra vez al añadir complemento.
+<details>
+<summary>Soluciones</summary>
+
+1. Pares GC=2500(0,44)=1100. AT=1400. G=C=1100 y A=T=1400, suman 5000 nucleótidos.
+2. $4^6=4096$. El complemento queda determinado; el total permanece 4096 para una hebra orientada elegida.
+</details>
+
+### 12. Integración
+Se mide 1 ng de ADN, se asume que todo son fragmentos 500 bp, y otro investigador supone 1000 bp. ¿Cuál estima más moléculas?
+<details>
+<summary>Solución razonada</summary>
+
+Masas molares aproximadas $330000$ y $660000$ g/mol. A igual masa, $N=mN_A/M$; la primera estimación es doble: $1,82\times10^9$ frente a $9,12\times10^8$. Sin conocer tamaños y pureza no podemos decidir cuál representa la muestra.
+</details>
+
+### 13. Laboratorio
+Usa el [notebook](../lab.qmd) para calcular GC, complemento inverso y longitud. Comprueba que aplicar dos veces complemento inverso reproduce exactamente el ADN de entrada.
+
+### 14. Evaluación
+Explica la evidencia de herencia y el vínculo entre estructura y copia; calcula composición y orientación e identifica supuestos de un modelo físico.
+
+### 15. Cierre
+*DNA strand, nucleotide, base pair, reverse complement, melting, genotype*. Continúa con arquitectura cromosómica.
+
+Fuentes de fundamentación: [@bio2] [@klug2006] [@alberts6].
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U01 · Información hereditaria y arquitectura del genoma](index.qmd)
+
+[Siguiente: L02 · Cromosomas, cromatina y organización de genes →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

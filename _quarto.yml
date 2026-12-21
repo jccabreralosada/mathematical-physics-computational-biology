@@ -11,6 +11,7 @@ project:
     - template-preview.qmd
     - modules/M01/**/*.qmd
     - modules/M02/**/*.qmd
+    - modules/M03/**/*.qmd
   resources:
     - labs/M01/M01.ipynb
     - labs/M01/model.py
@@ -18,6 +19,9 @@ project:
     - labs/M02/M02.ipynb
     - labs/M02/model.py
     - labs/M02/README.md
+    - labs/M03/M03.ipynb
+    - labs/M03/model.py
+    - labs/M03/README.md
 website:
   title: "Física matemática y biología computacional"
   site-url: https://jccabreralosada.github.io/mathematical-physics-computational-biology/
@@ -132,6 +136,64 @@ website:
                     href: modules/M02/review.qmd
                   - text: "Bibliografía y recursos"
                     href: modules/M02/resources.qmd
+              - section: "M03 · Biología molecular y genética"
+                contents:
+                  - text: "Índice del módulo"
+                    href: modules/M03/index.qmd
+                  - section: "U01 · Información hereditaria y arquitectura del genoma"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M03/U01/index.qmd
+                      - text: "L01 · ADN, ARN y evidencia de la información genética"
+                        href: modules/M03/U01/L01.qmd
+                      - text: "L02 · Cromosomas, cromatina y organización de genes"
+                        href: modules/M03/U01/L02.qmd
+                  - section: "U02 · Replicación, mutación y reparación"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M03/U02/index.qmd
+                      - text: "L01 · Replicación del ADN y fidelidad"
+                        href: modules/M03/U02/L01.qmd
+                      - text: "L02 · Variantes genómicas y reparación del ADN"
+                        href: modules/M03/U02/L02.qmd
+                  - section: "U03 · Expresión de la información genética"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M03/U03/index.qmd
+                      - text: "L01 · Transcripción y procesamiento del ARN"
+                        href: modules/M03/U03/L01.qmd
+                      - text: "L02 · Código genético, traducción y proteínas"
+                        href: modules/M03/U03/L02.qmd
+                  - section: "U04 · Regulación de genes y epigenética"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M03/U04/index.qmd
+                      - text: "L01 · Regulación génica en procariotas y eucariotas"
+                        href: modules/M03/U04/L01.qmd
+                      - text: "L02 · Epigenética, cromatina y memoria celular"
+                        href: modules/M03/U04/L02.qmd
+                  - section: "U05 · Herencia mendeliana y genética humana"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M03/U05/index.qmd
+                      - text: "L01 · Mendel, segregación, ligamiento y extensiones"
+                        href: modules/M03/U05/L01.qmd
+                      - text: "L02 · Genética humana, genealogías y complejidad"
+                        href: modules/M03/U05/L02.qmd
+                  - section: "U06 · Herramientas moleculares y proyecto integrador"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M03/U06/index.qmd
+                      - text: "L01 · PCR, cuantificación y controles moleculares"
+                        href: modules/M03/U06/L01.qmd
+                      - text: "L02 · CRISPR, evidencia funcional y anotación de genes"
+                        href: modules/M03/U06/L02.qmd
+                  - text: "Laboratorio y proyecto"
+                    href: modules/M03/lab.qmd
+                  - text: "Repaso y formulario"
+                    href: modules/M03/review.qmd
+                  - text: "Bibliografía y recursos"
+                    href: modules/M03/resources.qmd
           - text: "Formación científica avanzada (A01–A15) · planificado"
             href: curriculum.qmd#bloque-a
           - text: "Formación biomédica e inmunología (B01–B05) · planificado"

@@ -1,0 +1,32 @@
+---
+title: "Regulación de genes y epigenética"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M03](../index.qmd) › U04
+:::
+
+<!-- study-location:end -->
+
+**M03.U04 · 7 horas orientativas.**
+
+- [Regulación génica en procariotas y eucariotas](L01.qmd) (210 min)
+- [Epigenética, cromatina y memoria celular](L02.qmd) (210 min)
+
+Reconstruye mecanismos, deducciones y controles sin apuntes; contrasta las limitaciones.
+
+[Resumen](../review.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Código genético, traducción y proteínas](../U03/L02.qmd)
+
+[Siguiente: L01 · Regulación génica en procariotas y eucariotas →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->
