@@ -2,7 +2,7 @@
 id: "M01.U04.L01"
 title: "Bioenergética, ATP, reacciones redox y glucólisis"
 curriculum_version: "3.1"
-content_version: "0.2.0"
+content_version: "0.3.0"
 status: "in_review"
 study_minutes: 240
 levels: ["fundamental", "rigorous", "advanced"]
@@ -40,6 +40,16 @@ ATP (adenosín trifosfato) incluye base adenina, ribosa y tres fosfatos ([PubChe
 
 Oxidación = pérdida de electrones; reducción = ganancia. Los portadores NAD⁺ y NADH aceptan/entregan equivalentes reductores; FAD/FADH₂ también, frecuentemente asociados a enzimas. En gliceraldehído-3-fosfato deshidrogenasa, NAD⁺ acepta equivalente de dos electrones y un protón como hidruro (la ecuación global incluye otro H⁺). No confundir ATP con NADH: transfieren tipos de potencial químico diferentes.
 
+#### Qué es una función de estado: energía, trabajo y entropía
+
+Un sistema se delimita para contabilizar intercambios. Un sistema cerrado intercambia energía pero no materia; abierto intercambia ambas; aislado ideal no intercambia ninguna. El estado macroscópico se especifica mediante variables como temperatura, presión, composición y volumen. Energía interna incluye energías microscópicas pero excluye el movimiento global que separemos como energía cinética externa. Calor y trabajo son transferencias durante un proceso, no sustancias almacenadas ni funciones de estado. Dos caminos que conecten el mismo estado inicial y final tienen el mismo $\Delta U$, aunque intercambien distintos Q y W. Si una compresión reversible cambia volumen, el trabajo $W=-\int P_{ext}dV$ es positivo para compresión; para expansión es negativo. A presión externa constante se recupera $-P_{ext}\Delta V$.
+
+Entalpía es útil en procesos con presión constante. Por definición $\Delta H=\Delta U+\Delta(PV)$; a presión constante $\Delta(PV)=P\Delta V$. Aplicar primera ley, $\Delta U=Q_p-P\Delta V$, y sumar $P\Delta V$ da $\Delta H=Q_p$, bajo las hipótesis declaradas. No es una igualdad universal entre entalpía y calor: si hay trabajo eléctrico o cambia presión, deben incluirse los términos apropiados.
+
+La entropía termodinámica mide una propiedad del estado. Para intercambio reversible de calor a temperatura T, $dS=\delta Q_{rev}/T$. En un proceso irreversible hay producción de entropía, y la segunda ley exige $\Delta S_{universo}\ge0$. Ejemplo simple: transferir 100 J de un reservorio a 350 K a otro a 300 K da $\Delta S_{caliente}=-100/350=-0,286$ J/K y $\Delta S_{frío}=100/300=0,333$ J/K; suma +0,0476 J/K. La dirección inversa espontánea tendría signo negativo. Este cálculo ilustra cómo se orienta una relajación sin implicar que cada subsistema deba aumentar entropía. Una célula puede mantener organización mientras genera y exporta calor/productos; no está en equilibrio. El fundamento estadístico completo se estudiará en A06.
+
+ATP no almacena “energía de enlace” como si al romper una unión se liberara automáticamente una cantidad fija. Hidrólisis transforma una especie y agua en productos con estados de solvatación, protonación y concentraciones diferentes. En la célula, enzimas acoplan esa reacción a procesos como transferencia de un fosfato a otro sustrato, transporte y cambios conformacionales. Una reacción desfavorable aislada puede resultar favorable cuando una reacción con intermedio común aporta energía libre. Las concentraciones se mantienen mediante metabolismo; no por una propiedad invariable de la molécula ATP [@bio2, §§6.3–6.4].
+
 ## Nivel riguroso
 
 ### 3. Derivación termodinámica
@@ -64,6 +74,14 @@ $$
 donde $Q_r=\prod_i a_i^{\nu_i}$. En equilibrio $\Delta_rG=0$ y $Q_r=K$, por lo que $\Delta_rG^\circ=-RT\ln K$. El log requiere argumento adimensional. No derivamos aquí la expresión de potencial químico desde mecánica estadística; es relación termodinámica que se fundamentará en A06.
 
 Si dos reacciones comparten intermedio y pueden acoplarse químicamente, sumar sus ecuaciones cancela el intermedio. Como G es función de estado, los cambios de energía libre se suman; p. ej. +13 y −30 kJ/mol dan −17 kJ/mol en condiciones coherentes. Que dos reacciones tengan suma favorable no demuestra que estén acopladas: hace falta mecanismo común.
+
+#### Despejar equilibrio y comprobar dirección con un ejemplo
+
+Para $A\rightleftharpoons B$ ideal a T fija, $Q_r=a_B/a_A$. Si $\Delta_rG^\circ=+5,00$ kJ/mol a 298 K, $RT=2,478$ kJ/mol. De $\ln K=-\Delta_rG^\circ/(RT)$ obtenemos $K=e^{-5/2,478}\simeq0,133$. Si inicialmente $Q_r=0,01$, entonces $\Delta_rG=5+2,478\ln(0,01)$, y como $\ln(0,01)=-4,605$, resulta −6,41 kJ/mol. La dirección directa es favorable a pesar del signo estándar positivo. Si Q=1, el cambio es +5; en Q=K, es cero. Esta comparación distingue estándar, estado real y equilibrio.
+
+La dependencia de energía respecto a composición explica por qué una reacción con energía estándar positiva puede avanzar en una ruta: el producto es consumido y su actividad permanece baja. Para acoplamiento, consideremos $A\to I$ ($\Delta G_1=+12$), $I+ATP\to B+ADP+P_i$ ($\Delta G_2=-25$), en kJ/mol. Sumar consume y produce I en la misma proporción: $A+ATP\to B+ADP+P_i$ y $\Delta G=-13$. Esto es una identidad termodinámica para estados y estequiometrías coherentes, no afirmación de que exista una enzima real para estas especies abstractas. Si I no fuera intermedio común, una reacción favorable en otro lugar no garantizaría el acoplamiento. Una enzima acelera la aproximación al equilibrio sin modificar K, pero una red abierta con ATP repuesto puede sostener otro régimen estacionario.
+
+Conectar con redox: para transferencia de n moles de electrones por mol de reacción, la carga transferida es $nF$. En una celda electroquímica reversible, el máximo trabajo eléctrico útil por mol es $nF\Delta E$ y corresponde a $-\Delta G$. Por tanto $\Delta G=-nF\Delta E$ tomando diferencia potencial aceptor menos donante. Para $n=2$, $\Delta E=0,20$ V, $\Delta G=-2(96485)(0,20)=-38,6$ kJ/mol. Esta relación supone reversibilidad y potenciales especificados para las condiciones; no implica que toda energía sea recuperable como ATP en metabolismo.
 
 ### 4. Ruta de glucólisis
 Ocurre en citosol, no utiliza O₂ directamente. Diez reacciones, divididas en fase de inversión (dos ATP consumidos) y fase de retorno (cuatro producidos). Nombres y balances [@bio2, §7.2]. Distinguimos pasos reversibles aproximados de pasos con fuerte direccionalidad en células; depende de condiciones.
@@ -94,6 +112,18 @@ Protones y cargas explícitas varían con convención de especies; esta ecuació
 
 ![Inversión y retorno en glucólisis: las flechas indican transformación de intermediarios; −2 ATP es el consumo y +4 ATP y +2 NADH son la producción bruta.](../../../assets/m01/glycolysis.png){fig-alt="Glucosa de seis carbonos invierte dos ATP, se divide en dos triosas y produce cuatro ATP, dos NADH y dos piruvatos."}
 
+#### Reconstrucción de mecanismos de la glucólisis, no sólo memorizar diez nombres
+
+**Entrada y redistribución (1–3).** Hexoquinasa transfiere fosforilo desde ATP a glucosa. Al añadir carga al azúcar, la salida directa por transportadores de glucosa deja de ser equivalente; G6P puede dirigirse a glucólisis, síntesis de glucógeno u otras vías. Isomerasa transforma una aldosa en cetosa y prepara la distribución de carbonos para la escisión. PFK-1 transfiere un segundo fosforilo: F1,6BP posee fosfatos en ambos extremos del esqueleto, adecuada para producir dos triosas fosfato. Estos pasos tienen papeles químicos y de control diferentes; el primer gasto de ATP no produce inmediatamente ATP adicional.
+
+**Escisión (4–5).** Aldolasa transforma el azúcar de seis carbonos en dos triosas fosfato: DHAP y GAP. Sólo GAP entra directamente en la etapa oxidativa siguiente, y triosa fosfato isomerasa interconvierte DHAP/GAP. En el balance ideal, las dos moléculas se procesan como GAP. Por eso, a partir de aquí, cada reacción ocurre dos veces por glucosa; para verificar la tabla, marca por separado multiplicidad y estequiometría de una reacción.
+
+**Conservación de energía (6–7).** GAP deshidrogenasa oxida el aldehído de GAP, reduce NAD⁺ y utiliza fosfato inorgánico para formar 1,3-bisfosfoglicerato. No se consume ATP para introducir ese fosforilo. El intermediario puede transferir un fosforilo a ADP mediante fosfoglicerato quinasa, formando ATP por fosforilación a nivel de sustrato. La etapa muestra cómo se acoplan oxidación y conservación de energía química. Si se agota NAD⁺ disponible, no basta disponer de glucosa y ATP para mantener esta reacción.
+
+**Retorno final (8–10).** Mutasa reubica el grupo fosfato del carbono 3 al 2; enolasa elimina agua y produce fosfoenolpiruvato, PEP. Piruvato quinasa transfiere un fosforilo a ADP; la estabilización de piruvato contribuye al balance favorable. Este segundo lugar de fosforilación a nivel de sustrato produce otros dos ATP por glucosa. Resultado: la inversión total son dos ATP, los cuatro ATP brutos se generan en dos etapas duplicadas y queda ganancia neta de dos. El esqueleto carbonado se conserva en dos piruvatos de tres carbonos. No se libera CO₂ ni se consume O₂ directamente, aunque la capacidad de regenerar NAD⁺ condiciona el flujo.
+
+La termodinámica de cada paso depende de actividades. Los pasos con fuerte direccionalidad fisiológica suelen ofrecer oportunidades de regulación, pero no se puede asignar toda la regulación de la ruta a una sola enzima en cualquier contexto. PFK-1 puede responder a disponibilidad energética y metabolitos; la capacidad de transportar glucosa, demanda de ATP y disponibilidad redox también influyen. [@bio2, §§7.2, 7.7].
+
 ### 5. Ejemplo analítico: regeneración de NAD⁺
 Si la respiración no reoxida suficientemente el NADH citosólico, la lactato deshidrogenasa puede reducir piruvato a lactato y oxidar NADH a NAD⁺. Por glucosa, 2 piruvatos consumen 2 NADH y producen 2 lactatos. El balance combinado de glucólisis y esta rama conserva carbono, genera neto 2 ATP y no acumula NADH. La fermentación no agrega ATP en esta conversión. Lactato también se produce en tejidos oxigenados; no equivale a ausencia absoluta de O₂.
 
@@ -107,6 +137,12 @@ En el [laboratorio](../lab.qmd), se registran cantidades por glucosa y se escala
 
 ### 8. Aplicación médica y biológica
 Células normales tienen capacidades metabólicas distintas. Eritrocitos maduros carecen de mitocondrias, por lo que dependen de rutas citosólicas (glucólisis) para producir ATP; otras células usan mitocondrias. Concentración de lactato en una muestra depende de producción, transporte, eliminación, tiempo de muestreo, tejido y conservación. No usarla como prueba aislada de enfermedad. Inmunometabolismo será abordado en B02/B04 con fisiología y mediciones.
+
+#### Distinguir abundancia, recambio y causalidad
+
+Imagina dos cultivos con igual concentración intracelular de piruvato. En uno se produce y consume 1 mmol/L por minuto; en otro, 5. Si ambos están en estado estacionario, producción iguala consumo y la concentración puede coincidir, pero el recambio es distinto. Un único perfil metabólico no distingue los casos. El balance dinámico de cantidad es producción menos consumo más transporte neto; para inferir flujo se pueden combinar mediciones temporales, trazadores isotópicos, modelos y controles de masa/célula. Una señal de lactato fuera de la célula implica que además hubo transporte y acumulación en medio, no sólo formación intracelular.
+
+Células inmunes normales modifican su metabolismo al cambiar demanda biosintética y energética. El programa estudiará esos estados y sus contextos en B02 antes de discutir enfermedad. Una muestra con expresión aumentada de genes de glucólisis no garantiza flujo aumentado; puede reflejar composición celular o regulación que no llegue a proteína activa. Esa separación entre transcrito, enzima y flujo debe acompañar cualquier pregunta de ómicas.
 
 ### 9. Interdisciplina
 Una red de transformación con balances es útil en ingeniería y flujos económicos; la conservación física de átomos y electrones no autoriza asumir conservación de precios o utilidades.
@@ -134,6 +170,17 @@ A T=300 K, $\Delta H=-20$ kJ/mol y $\Delta S=-0.03$ kJ mol⁻¹ K⁻¹; $T\Delta
 2. Inversión 2×3=6 ATP; producción 4×3=12 ATP; neto 12−6=6 ATP. NADH=2×3=6; piruvato=2×3=6. Carbono 18 a ambos lados.
 3. Se producen 6 piruvatos y 6 NADH; reducción de 6 piruvatos consume 6 NADH y genera 6 NAD⁺. Netos 0 NADH acumulado, 6 ATP.
 4. No. Si flujo entrante excede saliente, el intermediario se acumula; una concentración alta también puede acompañar bloqueo de salida, cambio de volumen o transporte. Se requieren mediciones de flujo o un modelo validado y datos adicionales.
+
+</details>
+
+#### Problema de integración y transferencia
+
+Una reacción ideal a 310 K tiene energía estándar −4 kJ/mol. Calcula K y energía si Q=10. Por otra parte, sigue el carbono y los ATP de cuatro glucosas hasta piruvato, indicando en qué etapas aparecen los NADH.
+
+<details>
+<summary>Solución razonada del problema de integración</summary>
+
+RT=8,314(310)/1000=2,577 kJ/mol. $K=\exp(4/2,577)\approx4,72$. Si Q=10, $\Delta G=-4+2,577\ln10\approx+1,93$ kJ/mol; Q supera K, por lo que el sentido directo no es favorable en ese estado. Cuatro glucosas tienen 24 carbonos; forman ocho piruvatos de 3C (24). Inversión ATP: 4 en hexoquinasa y 4 en PFK-1 =8. Retorno: 8 ATP en cada una de las etapas quinasa 7 y 10 =16; neto 8. Ocho NADH en GAP deshidrogenasa (dos triosas por glucosa), sin CO₂ en glucólisis.
 
 </details>
 

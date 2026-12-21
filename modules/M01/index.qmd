@@ -15,7 +15,7 @@ title: "M01 · Química y bioquímica"
 Material de referencia en desarrollo. No habilita el inicio formal del programa ni sustituye la revisión académica.
 :::
 
-**25 horas · 4 unidades · 8 lecciones · 24 objetivos.** No se presupone química previa. Se empieza por la materia y se llega a los balances y la interpretación de datos moleculares. Los tres niveles son una secuencia, no cursos independientes. Alterna lectura, resolución sin consultar, laboratorio y repaso; los tiempos de cada lección incluyen esas actividades.
+**25 horas · 4 unidades · 8 lecciones · 24 objetivos.** No se presupone química previa. Se empieza por la materia y se llega a los balances y la interpretación de datos moleculares. Los tres niveles son una secuencia, no cursos independientes. La versión 0.3.0 profundiza cada lección como capítulo de estudio: mecanismos, derivaciones, ejemplos, casos límite y problemas integradores. Las 25 horas son la estimación curricular, que podrá requerir más dedicación según el ritmo de aprendizaje; no recortes contenidos para ajustarte al reloj. Alterna lectura, resolución sin consultar, laboratorio y repaso; los tiempos de cada lección incluyen esas actividades.
 
 ## Ruta
 - [Materia, enlaces y agua](U01/index.qmd) — 5 h

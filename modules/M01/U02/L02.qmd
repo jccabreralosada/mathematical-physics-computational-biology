@@ -2,7 +2,7 @@
 id: "M01.U02.L02"
 title: "Química del carbono, carbohidratos y lípidos"
 curriculum_version: "3.1"
-content_version: "0.2.0"
+content_version: "0.3.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
@@ -54,6 +54,14 @@ Lípidos: familia química definida en buena parte por comportamiento de solubil
 
 ![Organización de fosfolípidos en agua: círculos verdes, cabezas polares; líneas doradas, colas apolares. Esquema no a escala.](../../../assets/m01/bilayer.png){fig-alt="Bicapa con cabezas polares hacia medios acuosos y dos colas apolares hacia el interior; esquema no a escala."}
 
+#### Carbono, conectividad y diversidad química
+
+El carbono puede formar cuatro enlaces covalentes en muchas moléculas orgánicas. Una cadena lineal, una ramificada y un anillo no representan sólo formas visuales: la conectividad determina qué átomos son vecinos, qué grupos pueden reaccionar y cómo se distribuye la densidad electrónica. En una fórmula de esqueleto, cada vértice no rotulado suele representar C y los H unidos a él se omiten hasta completar valencia; O, N, P y otros elementos aparecen explícitos. La fórmula molecular informa composición, no posiciones de átomos ni geometría tridimensional. El etanol $CH_3CH_2OH$ y el dimetil éter $CH_3OCH_3$ comparten $C_2H_6O$, pero el primero tiene hidroxilo donante de puente de H y el segundo no. No se puede conocer el compuesto por masa exacta únicamente.
+
+Un átomo tetraédrico unido a cuatro sustituyentes distintos puede ser centro estereogénico. Sus dos configuraciones especulares no superponibles son enantiómeros; diastereómeros son estereoisómeros que no son imágenes especulares. Un dibujo en cuña indica un enlace hacia el observador, una cuña discontinua hacia atrás. Girar una molécula entera en el espacio no cambia su configuración. La configuración absoluta (R/S) se define por prioridades y orientación; D/L en azúcares se refiere a una convención relativa al gliceraldehído y no predice por sí sola el signo de rotación óptica. Para glucosa, manosa y galactosa se conservan los seis carbonos y cambia configuración en posiciones concretas. La estereoespecificidad de enzimas hace que estas diferencias tengan consecuencias funcionales [@bio2, §3.2].
+
+En agua, muchos monosacáridos forman anillos por reacción intramolecular de un grupo hidroxilo con el carbonilo. En glucosa, el átomo de carbono que era carbonilo se convierte en centro anomérico. La forma abierta y los anómeros se interconvierten; al formarse un enlace glucosídico en ese carbono puede fijarse su configuración y cambiar posibilidades de reacción. Dos moléculas de glucosa unidas pueden dar maltosa con enlace α(1→4) o celobiosa con β(1→4). Número 1 indica carbono anomérico de la primera unidad, 4 el carbono de la segunda. La configuración modifica geometría global de la cadena y reconocimiento enzimático.
+
 ## Nivel riguroso
 
 ### 3. Composición y balance
@@ -65,8 +73,24 @@ Se conserva C (12), H (24) y O (12). Generalizar para cadena lineal de $n$ gluco
 
 Esterificación esquemática: $RCOOH+R'OH\rightleftharpoons RCOOR'+H_2O$. El mecanismo biológico emplea grupos acilo activados; la hidrólisis rompe el enlace con participación de agua. Los ácidos grasos liberados y triacilglicéridos no son equivalentes en carga o solubilidad.
 
+#### Conteo general de enlaces de condensación
+
+Para visualizar una cadena lineal, dibuja n puntos y une cada punto al siguiente: hay n−1 conexiones. También en una estructura ramificada conectada sin ciclos (árbol) hay n−1 conexiones: comienza con un punto y añade un nuevo punto unido por un solo enlace a los anteriores; cada incorporación aumenta tanto el número de puntos como el de enlaces en uno. Inductivamente, para n puntos son n−1 enlaces. Si cada conexión representa condensación formal con pérdida de una molécula de agua, el balance molecular es la suma de unidades libres menos $(n-1)H_2O$. Una cadena circular con n enlaces requiere restar n aguas bajo la misma regla; no se presupone que todas las rutas de síntesis en células liberen agua literalmente, pues suelen usar intermediarios activados.
+
+Ejemplo: tres glucosas conectadas sin ciclo dan inicialmente $C_{18}H_{36}O_{18}$; al descontar dos aguas, $C_{18}H_{32}O_{16}$. Una rama no altera esta fórmula si hay los mismos n monómeros y n−1 enlaces. Si un instrumento detecta únicamente masa, no distingue cómo se conectan ni la configuración alfa/beta. Las enzimas y métodos de fragmentación pueden aportar datos complementarios.
+
+Un triacilglicérido se describe formalmente mediante glicerol (tres OH) y tres ácidos grasos (cada uno con COOH), con formación de tres enlaces éster. Por ejemplo, con tres ácidos palmíticos $C_{16}H_{32}O_2$ y glicerol $C_3H_8O_3$, la suma da $C_{51}H_{104}O_9$, y al restar tres $H_2O$ resulta $C_{51}H_{98}O_6$. El conteo no es el mecanismo biosintético: en células intervienen derivados activados y enzimas. Un fosfolípido no es simplemente un triacilglicérido con una cabeza pegada; tiene distinta composición y arquitectura.
+
 ### 4. Interpretación estructura-función
 Glucógeno contiene cadenas α(1→4) y puntos de ramificación α(1→6). Las múltiples terminaciones permiten procesar muchas unidades a la vez. Celulosa tiene enlaces β(1→4), cadenas extendidas y redes de interacciones. Cambiar sólo la configuración modifica el reconocimiento por enzimas. La bicapa surge de la competencia entre hidratación de cabezas, interacción de colas, entropía y curvatura. La permeabilidad de una molécula depende de tamaño, polaridad y carga, no sólo masa. El colesterol modula el orden de membrana de forma dependiente de composición y temperatura.
+
+#### Arquitectura de reservas, soporte y membranas
+
+El almidón vegetal contiene amilosa (principalmente α1→4 lineal) y amilopectina (ramas α1→6); el glucógeno animal presenta ramificación más frecuente. Las ramas ofrecen numerosos extremos donde enzimas pueden actuar simultáneamente. Por su parte, la celulosa posee enlaces β1→4 que favorecen cadenas extendidas capaces de asociarse en fibras. Así unidades químicas similares dan estructuras y funciones diferentes. Una persona no posee enzimas digestivas propias capaces de hidrolizar de modo eficiente esos enlaces de celulosa; ciertos microorganismos sí. Este caso muestra que la composición sola no permite deducir digestibilidad o papel estructural.
+
+En un ácido graso saturado no hay dobles enlaces C=C en la cadena; en uno insaturado existe al menos uno. Un doble enlace restringe rotación. La configuración cis tiende a introducir una desviación de la cadena, dificultando empaquetamiento regular; la configuración trans puede permitir un empaquetamiento más parecido al de cadenas saturadas. Temperatura, longitud, composición y colesterol influyen en el estado físico de las membranas. Los lípidos anfipáticos poseen una zona hidrocompatible y otra apolar; en agua pueden organizarse en bicapas o micelas según geometría y condiciones. Una bicapa separa dos medios acuosos, no una pared rígida ni una estructura impermeable a todo.
+
+El efecto hidrofóbico contribuye a disminuir área apolar expuesta al agua, en competencia con entropía de mezcla, interacciones de cabezas y empaquetamiento de cadenas. En un modelo de membrana, un parámetro superficial $\gamma$ representa coste libre por unidad de área expuesta: $\Delta G\simeq\gamma\Delta A$. Es una simplificación fenomenológica: la misma molécula puede tener distintos estados según composición y temperatura. Si se postula $\gamma>0$ y el área expuesta disminuye, el signo del cambio es negativo; esto no demuestra por sí solo que se forme una bicapa, porque otros términos de energía libre e interacciones también importan. En células existe asimetría entre capas, proteínas incorporadas y transporte activo de lípidos. Se retomará en M02.
 
 ### 5. Ejemplos analíticos
 Un trisacárido lineal idealizado de tres glucosas: 3 unidades menos 2 aguas: $C_{18}H_{32}O_{16}$. Un mono- y un disacárido no se distinguen por el nombre "azúcar" sino por estructura. Compara 18:0 y 18:1: la notación indica 18 carbonos, cero y un doble enlace, respectivamente; 18:1 no especifica posición ni cis/trans.
@@ -81,6 +105,12 @@ PubChem proporciona representaciones como SMILES (cadena codificada del grafo), 
 
 ### 8. Aplicación biológica y médica
 Glucoconjugados de membranas normales participan en reconocimiento y adhesión. El patrón de glicanos puede cambiar según célula y estado, e influir en interacciones inmunes; medir un glicano no demuestra su función causal. El perfil lipídico de una muestra es distinto de la composición exacta de cada membrana. Los casos de enfermedad y comparadores se desarrollarán tras B01–B03.
+
+#### Glicanos y lípidos como observables ómicos
+
+Glicoproteínas y glicolípidos presentan cadenas de azúcares que pueden participar en reconocimiento, adhesión y tráfico celular. Un glicano puede tener ramificaciones, enlaces y modificaciones distintas con la misma composición nominal. En espectrometría, una asignación de masa compatible con cierto número de monosacáridos no establece por sí sola estructura completa ni lugar de unión a proteína. Combinar fragmentación, técnicas de separación y conocimiento de biosíntesis permite restringir posibilidades. Para evaluar un cambio en glicoproteínas entre muestras deben distinguirse variación de abundancia de la proteína, ocupación de sitio y cambio de composición del glicano.
+
+En lipidómica, el número total de carbonos y dobles enlaces de las cadenas no identifica necesariamente posiciones ni isomería. Dos lípidos con la misma fórmula pueden tener distinta localización de dobles enlaces. Se reporta el nivel de identificación que permiten los datos, no un nombre excesivamente preciso. Para una célula inmune normal, la membrana contiene lípidos y proteínas que permiten interacción y señalización; la presencia de un lípido en una muestra no demuestra activación de una vía. La inmunología molecular posterior examinará receptores y mecanismos con controles apropiados.
 
 ### 9. Comparación interdisciplinaria
 En física estadística, autoorganización de moléculas anfifílicas corresponde a competencia energética y entrópica; el modelo de Ising no describe directamente una bicapa sin especificar grados de libertad y parámetros. En economía, analogías de agregación no implican interacciones moleculares.
@@ -107,6 +137,17 @@ En ácido láctico, $CH_3CH(OH)COOH$, reconocer metilo, hidroxilo y carboxilo. E
 2. 16:0 = 16 carbonos saturado; 18:2 = 18 carbonos con dos dobles. Posición y configuración no se determinan con ese código.
 3. La configuración cambia orientación del enlace glucosídico y disposición espacial, no los recuentos de átomos. Las cadenas y enzimas reconocen geometría 3D; por eso función y degradabilidad difieren.
 4. Cabezas polares expuestas al agua, colas al interior. Un ion hidratado debe perder parte de hidratación para entrar al núcleo apolar, con costo energético; canales/transportadores pueden cambiar la trayectoria energética. No afirmar impermeabilidad absoluta.
+
+</details>
+
+#### Problema de integración y transferencia
+
+Seis glucosas forman un polímero ramificado sin ciclos. Determina fórmula ideal e indica si masa distingue una cadena lineal. Explica por qué dos fosfolípidos de igual número total de carbonos pero diferente insaturación pueden alterar empaquetamiento.
+
+<details>
+<summary>Solución razonada del problema de integración</summary>
+
+Seis unidades suman C36H72O36. Un árbol de seis nodos tiene cinco enlaces; restamos H10O5, quedando C36H62O31. Una cadena lineal del mismo tamaño también tiene cinco enlaces, así que su masa ideal coincide. Una estructura cíclica tendría otra contabilidad. En fosfolípidos, dobles enlaces cis restringen rotación e introducen desviaciones de cadena; cambian contactos y empaquetamiento. No se predice una temperatura de transición sin conocer composición, naturaleza de dobles enlaces y entorno.
 
 </details>
 

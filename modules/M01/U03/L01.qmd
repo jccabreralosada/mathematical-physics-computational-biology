@@ -2,14 +2,14 @@
 id: "M01.U03.L01"
 title: "Aminoácidos, proteínas, nucleótidos y estructura"
 curriculum_version: "3.1"
-content_version: "0.2.0"
+content_version: "0.3.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M01.U02.L02"]
 objectives: [{"id": "M01.U03.L01.O01", "level": "fundamental", "critical": true, "description": "Explicar enlace peptídico, niveles y estructura"}, {"id": "M01.U03.L01.O02", "level": "rigorous", "critical": false, "description": "Distinguir nucleótidos, ADN y ARN"}, {"id": "M01.U03.L01.O03", "level": "advanced", "critical": false, "description": "Relacionar secuencia con evidencia estructural"}]
 sources: ["bio2", "klug2006", "vega2020"]
-assets: ["assets/m01/building_blocks.png"]
+assets: ["assets/m01/building_blocks.png", "assets/m01/amino_speciation.png"]
 labs: ["M01.LAB01"]
 disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
@@ -51,6 +51,20 @@ Nucleósido = base + pentosa; nucleótido = nucleósido + uno o más fosfatos. P
 
 ![Aminoácido libre zwitteriónico y nucleótido: Cα es el carbono alfa y R la cadena lateral. Los segmentos indican conexiones esquemáticas, no una estructura molecular completa.](../../../assets/m01/building_blocks.png){fig-alt="Comparación conceptual de carbono alfa unido a grupo amonio, carboxilato, H y R, y nucleótido formado por base, pentosa y fosfato."}
 
+#### Aminoácidos, direccionalidad y estructura como proceso
+
+En un aminoácido libre, el grupo carboxilo puede donar un protón y el amino puede aceptarlo. La cadena lateral determina propiedades adicionales: serina tiene OH, cisteína un tiol, aspartato otro carboxilo, lisina otro amino. Es incorrecto clasificar todos los residuos sólo por la carga del aminoácido libre: dentro de una proteína los grupos alfa de muchos residuos están comprometidos en enlaces peptídicos; permanecen titulables los extremos y determinadas cadenas laterales. La glicina es aquiral al tener dos H en Cα; la mayoría de aminoácidos incorporados por ribosomas son de configuración L.
+
+El enlace peptídico $-CO-NH-$ se estabiliza por deslocalización electrónica entre N y carbonilo; el enlace C–N tiene carácter parcial de doble enlace. La rotación alrededor de él es restringida. Los ángulos alrededor de enlaces cercanos (N–Cα y Cα–C carbonílico) sí pueden variar dentro de restricciones estéricas. Por tanto una secuencia no es una cuerda con libertad arbitraria en cada enlace. En hélice alfa, el esqueleto organiza puentes de H locales entre residuos separados por cuatro posiciones; en láminas beta, segmentos extendidos forman contactos entre esqueletos, paralelos o antiparalelos. La secuencia primaria condiciona el paisaje de energía libre, pero el disolvente, temperatura, ligandos y otras cadenas determinan la distribución de conformaciones.
+
+Un dominio es una región estructural/funcional de una cadena con organización propia, no necesariamente una subunidad independiente. La hemoglobina adulta típica contiene cuatro subunidades; una proteína monomérica puede tener múltiples dominios sin poseer estructura cuaternaria. El paso desde cadena a conjunto funcional puede requerir modificaciones, cofactores, tráfico y ensamblaje. Algunas proteínas intrínsecamente desordenadas adquieren estructura parcial al asociarse; otras funcionan por ensembles conformacionales. “Plegada” no significa inmóvil. [@bio2, §3.4; @vega2020, cap. 1].
+
+#### Bases, azúcares y fosfatos
+
+Una base nitrogenada es sólo la parte heterocíclica (p. ej. adenina). Adenosina es adenina más ribosa; AMP, ADP y ATP contienen uno, dos y tres fosfatos, respectivamente. En un ácido nucleico, el fosfato puente une posiciones 3' y 5' de azúcares vecinos; los apóstrofos distinguen posiciones del azúcar de posiciones de la base. El extremo 5' y el 3' identifican orientación química, no izquierda y derecha absolutas en el espacio. La polimerización a partir de nucleótidos activados forma el enlace y libera pirofosfato; no se explica totalmente como pérdida espontánea de agua.
+
+En una doble hebra de ADN, el azúcar-fosfato constituye el esqueleto y las bases se apilan hacia el interior. El apareamiento A–T suele tener dos puentes de H, G–C tres; la estabilidad global también depende de apilamiento, longitud, secuencia, sal y temperatura. El ARN contiene OH en 2', facilita estructuras secundarias como horquillas y puede intervenir en catálisis y regulación. ARN monocatenario no significa ausencia de estructura. El modelo de pares es extraordinariamente útil para replicación, PCR y alineamiento, pero no basta por sí solo para describir toda la estructura molecular [@klug2006, pp. 279–286].
+
 ## Nivel riguroso
 
 ### 3. Carga y conteo
@@ -62,8 +76,29 @@ Esta derivación no se aplica sin cambios a cadenas laterales ionizables ni a pr
 
 Como en polímeros lineales, $n$ residuos contienen $n-1$ enlaces peptídicos y, al construir la fórmula ideal desde aminoácidos libres, se restan $n-1$ moléculas de agua (proteína sin modificaciones, enlaces extra o ciclación).
 
+#### Derivación de las tres fracciones y la carga media
+
+Para las especies C⁺, Z y A⁻ ya definidas, y $h=[H^+]$ normalizado a 1 M, de los equilibrios se obtiene $[Z]=(K_1/h)[C^+]$ y $[A^-]=(K_1K_2/h^2)[C^+]$. Sumamos las tres concentraciones para hallar el total $C_T$. Multiplicar numerador y denominador por $h^2$ da el denominador común $D=h^2+K_1h+K_1K_2$ y las fracciones:
+
+$$f_+=\frac{h^2}{D},\quad f_0=\frac{K_1 h}{D},$$
+$$f_-=\frac{K_1K_2}{D}.$$
+
+La suma es 1 porque el numerador combinado es D; todas son no negativas. La carga media en unidades elementales es $\bar z=f_+-f_-=(h^2-K_1K_2)/D$. Como D es positivo, el único cero para $h>0$ cumple $h=\sqrt{K_1K_2}$, recuperando la deducción del punto isoeléctrico. Cuando h es grande, la fracción positiva tiende a 1; al disminuir hacia cero domina la negativa. La carga media es una esperanza sobre muchas moléculas (o estados de protonación) y puede ser fraccionaria; no indica que una molécula individual porte una fracción arbitraria de carga neta elemental.
+
+Para pKa 2 y 10, a pH 6: $h=10^{-6}$, $K_1=10^{-2}$ y $K_2=10^{-10}$. Así $h^2=K_1K_2=10^{-12}$, $K_1h=10^{-8}$. Dividir cada término por $10^{-8}$ da D normalizado 1,0002; cada fracción cargada es $0,0001/1,0002\simeq0,00010$, y la neutral 0,99980. Aunque la mayoría tiene carga neta cero, conserva grupos de signo opuesto. El cálculo ideal no incorpora cadenas laterales adicionales ni interacción entre sitios.
+
+![Distribución ideal de las tres especies para pKa 2 y 10. Línea roja continua: C⁺; verde discontinua: Z; azul punteada: A⁻. Línea vertical: pI 6.](../../../assets/m01/amino_speciation.png){fig-alt="La especie positiva domina a pH bajo, zwitterión a pH intermedio y negativa a pH alto; las dos especies cargadas se igualan en pH 6."}
+
 ### 4. Interpretación y evidencia
 Un sitio de unión puede situar residuos lejanos en secuencia próximos espacialmente. Los puentes de H hacen patrones, fuerzas de dispersión ajustan empaquetamiento, desolvatación contribuye a estabilidad; cambios conformacionales pueden ser funcionales. Estructura inferida por difracción de rayos X depende de cristal, resolución y refinamiento; RMN y crio-EM aportan distintas evidencias. Predicción computacional no es medición experimental. Para establecer una secuencia proteica se pueden analizar fragmentos y reconstruir su orden; contaminación, fragmentación incompleta o modificaciones posteriores a la traducción pueden alterar la identificación. Un ADN codificante predice una secuencia primaria posible, no demuestra por sí solo la maduración ni la estructura observada [@vega2020, pp. 23–29, 73–74]. Para ADN, el apareamiento permite copiar información, pero replicación requiere enzimas y dNTP (M03).
+
+#### Plegamiento, estabilidad y qué mide un experimento
+
+Si un modelo simplificado tiene estado plegado F y desplegado U, el equilibrio se expresa por $K=[F]/[U]$ (idealidad y dos estados). Para reacción U→F, $\Delta G^\circ=-RT\ln K$. La fracción plegada resulta $K/(1+K)$; un estado más abundante tiene menor energía libre bajo esas condiciones. A 298 K, si $K=9$, $\Delta G^\circ=-8,314(298)\ln9\simeq-5,44$ kJ/mol. El signo favorable no implica velocidad alta; barreras intermedias y agregación pueden dominar. Tampoco demuestra que exista sólo una conformación F. En investigación se utilizan curvas de desnaturalización y otras observaciones para contrastar el modelo.
+
+Difracción de rayos X informa intensidades asociadas a dispersión por electrones en un cristal; reconstruir densidad requiere modelos y fases. RMN usa restricciones de entorno e interacciones nucleares; crio-EM reúne señales de muchas partículas para reconstruir estructura bajo supuestos de procesamiento. Cada técnica proporciona evidencia distinta y posee resolución, incertidumbre y posibles sesgos conformacionales. No confundir un dibujo de cintas con una medición directa de cada átomo. En proteómica, los fragmentos peptídicos medidos pueden mapear a varias proteínas; si un péptido es compartido no identifica de forma única una isoforma.
+
+En el ADN, la secuencia modelo 5'–GATTACA–3' contiene 7 nucleótidos. Su hebra complementaria es 3'–CTAATGT–5'; al invertirla obtenemos 5'–TGTAATC–3'. Volver a complementar e invertir devuelve la entrada. No es lo mismo que simplemente cambiar letras sin cambiar orientación. Una secuencia de siete bases tiene seis conexiones fosfodiéster internas si es una cadena lineal, cualesquiera que sean las letras. La orientación pertenece al dato y debe preservarse en archivos y algoritmos.
 
 ### 5. Ejemplo analítico
 Péptido Gly-Ala: glicina $C_2H_5NO_2$, alanina $C_3H_7NO_2$; sumar $C_5H_{12}N_2O_4$ y restar $H_2O$: $C_5H_{10}N_2O_3$. Ala-Gly tiene la misma composición, distinta secuencia. Para un aminoácido modelo con pKa 2,3 y 9,7, pI=(12)/2=6,0 bajo idealización. En ADN, la complementaria antiparalela de 5'–ACGTTA–3' es 3'–TGCAAT–5'; si se escribe 5'→3': 5'–TAACGT–3'.
@@ -78,6 +113,12 @@ Una tabla de residuos con pKa permite aproximar carga media sumando fracciones p
 
 ### 8. Aplicación clínica y ómica
 En inmunología normal, anticuerpos son proteínas con cadenas y dominios; la secuencia y estructura de regiones de unión influyen en reconocimiento. La modificación postraduccional de una proteína puede cambiar movilidad y señal. Para inferir función de una variante se necesita contexto estructural, experimental y fisiológico; no se deduce enfermedad a partir de composición sola. El estudio específico de lupus y vasculitis espera las puertas biomédicas.
+
+#### Del gen al producto funcional: niveles de evidencia
+
+Una misma región codificante puede generar transcritos distintos, que pueden traducirse o no, y producir proteínas cuya maduración, degradación y localización difieren. Medir ARN por secuenciación aporta información sobre transcritos, medir péptidos por espectrometría sobre señales proteicas, medir actividad mediante un ensayo sobre función bajo condiciones concretas. No son escalas intercambiables. Una modificación postraduccional puede cambiar masa, carga o sitio de reconocimiento sin cambiar la secuencia del ADN. Una estructura predicha de alta confianza local no garantiza que el complejo esté presente en una célula.
+
+En la inmunidad normal, anticuerpos presentan regiones de unión variables y regiones constantes con otras funciones. Dos secuencias parecidas pueden mostrar afinidades distintas; la afinidad requiere un ensayo y un modelo que tenga en cuenta la forma de unión. No utilizar diversidad de secuencias como diagnóstico automático. B02 desarrollará recombinación, reconocimiento y tolerancia; aquí se prepara la base estructural.
 
 ### 9. Aplicación comparativa
 Una cadena puede representarse por un grafo; contactos espaciales forman otro grafo. Los nodos y aristas dependen del modelo. No confundir interacción entre proteínas de distintas células con contacto atómico.
@@ -103,6 +144,17 @@ Secuencia de cuatro residuos sin modificaciones: cuatro monómeros, tres enlaces
 2. Igualar cantidades de forma + y − en modelo diprótico. $[H^+]^2=K_1K_2$; al tomar log negativo, 2pI=pKa1+pKa2. pI=(2,1+9,3)/2=5,7.
 3. Complemento alineado: 3'–TCAGG–5'. Invertir para lectura 5'→3': 5'–GGACT–3'.
 4. Desnaturalización altera conformación, generalmente sin cortar cadena peptídica. Hidrólisis usa agua para romper enlaces covalentes; fragmenta la cadena. Pueden coexistir pero son conceptos distintos.
+
+</details>
+
+#### Problema de integración y transferencia
+
+Para aminoácido ideal pKa 3 y 9, calcula pI y fracciones a pH 6. Después distingue complementaria antiparalela y reversa complementaria de 5'–AACGT–3'.
+
+<details>
+<summary>Solución razonada del problema de integración</summary>
+
+pI=(3+9)/2=6. Con h=10⁻⁶, K1=10⁻³ y K2=10⁻⁹, los términos de D son 10⁻¹², 10⁻⁹ y 10⁻¹². Dividir por 10⁻⁹ da 0,001+1+0,001=1,002. f+=f−=0,001/1,002=0,000998; f0=1/1,002=0,998004. La suma es uno y carga media cero. Sustituir A→T, C→G, G→C, T→A en la secuencia da 3'–TTGCA–5'; invirtiendo el orden resulta 5'–ACGTT–3'. Aclarar orientación evita confundir las dos representaciones.
 
 </details>
 

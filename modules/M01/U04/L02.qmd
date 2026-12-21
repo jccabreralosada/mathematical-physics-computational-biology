@@ -2,14 +2,14 @@
 id: "M01.U04.L02"
 title: "Ciclo de Krebs, respiración mitocondrial y regulación metabólica"
 curriculum_version: "3.1"
-content_version: "0.2.0"
+content_version: "0.3.0"
 status: "in_review"
 study_minutes: 270
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M01.U04.L01"]
 objectives: [{"id": "M01.U04.L02.O01", "level": "fundamental", "critical": true, "description": "Cerrar balances de TCA y respiración"}, {"id": "M01.U04.L02.O02", "level": "rigorous", "critical": false, "description": "Calcular energía de gradiente y rendimiento"}, {"id": "M01.U04.L02.O03", "level": "advanced", "critical": false, "description": "Interpretar regulación y flujo sin inferencia clínica"}]
 sources: ["bio2", "reactometca", "reactomeresp", "khanresp"]
-assets: ["assets/m01/respiration.png"]
+assets: ["assets/m01/respiration.png", "assets/m01/proton_energy.png"]
 labs: ["M01.LAB01"]
 disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
@@ -45,6 +45,12 @@ $$
 
 Tres carbonos del piruvato se distribuyen en un grupo acetilo (2 C) y CO₂ (1 C); CoA es portador, no parte del esqueleto de carbono que se oxida en el balance. Por glucosa ocurren dos conversiones. El ciclo de ácido cítrico (TCA, Krebs) regenera oxaloacetato; es vía anfibólica, participa en catabolismo y suministro de precursores biosintéticos.
 
+#### Compartimentalización y continuidad metabólica
+
+Una mitocondria no es una bolsa homogénea: su membrana externa permite paso de diversas moléculas pequeñas mediante poros, mientras que la interna mantiene una barrera selectiva y contiene transportadores específicos. Las crestas aumentan el área de la membrana interna disponible para complejos respiratorios. La matriz contiene enzimas, sustratos y cofactores; la organización importa porque gradientes sólo se mantienen si las permeabilidades y transportes lo permiten. NADH citosólico no cruza libremente la membrana interna: se transfieren equivalentes reductores mediante sistemas de lanzadera. El carbono de piruvato sí puede entrar mediante transporte específico, y piruvato deshidrogenasa vincula su producción citosólica con oxidación a acetil-CoA.
+
+El complejo piruvato deshidrogenasa cataliza una descarboxilación oxidativa con varios cofactores. De modo esquemático, un grupo derivado del piruvato se descarboxila, sus equivalentes reductores transitan por cofactores del complejo y el grupo acetilo se transfiere a CoA; NAD⁺ recibe finalmente electrones. CoA porta grupos acilo mediante un tioéster cuya química es importante para transferirlos. Es un proceso distinto de la glucólisis y del primer paso de Krebs. El CO₂ liberado en esta reacción procede de una parte del esqueleto de piruvato; el NADH constituye un equivalente reductor para la cadena respiratoria. Si la matriz no puede reoxidar NADH con suficiente rapidez, las condiciones redox cambian y afectan rutas que lo generan. La entrada de carbono tampoco significa que todo termine en CO₂: acetil-CoA y otros intermediarios contribuyen a biosíntesis.
+
 ## Nivel riguroso
 
 ### 3. Ciclo de Krebs
@@ -61,6 +67,19 @@ Tres carbonos del piruvato se distribuyen en un grupo acetilo (2 C) y CO₂ (1 C
 
 Por acetilo: 2 CO₂, 3 NADH, 1 equivalente FADH₂ y 1 GTP/ATP. Se regenera oxaloacetato. Aunque entra un grupo acetilo de dos carbonos y salen dos CO₂, no se deduce que esos átomos recién ingresados sean los que salen en la primera vuelta: hay redistribución isotópica. Precursores pueden salir del ciclo; reacciones anapleróticas (p. ej., carboxilación de piruvato) reponen intermediarios.
 
+#### Las reacciones del ciclo como transformaciones químicas
+
+1. Citrato sintasa condensa el grupo acetilo de dos carbonos con oxaloacetato de cuatro. La hidrólisis del tioéster contribuye a impulsar formación de citrato. No se libera CO₂ en este paso. El oxaloacetato no es “combustible neto” en el balance cerrado ideal; actúa como intermediario que será regenerado.
+2. Aconitasa transforma citrato en isocitrato vía deshidratación/rehidratación; la posición del OH cambia y habilita oxidación posterior.
+3. Isocitrato deshidrogenasa oxidativa produce α-cetoglutarato y CO₂ con reducción de NAD⁺ en la ruta mitocondrial catabólica típica. Hay isoenzimas que usan NADP⁺ en otras funciones; no se deben asignar todos sus datos de expresión a producción respiratoria de NADH.
+4. El complejo α-cetoglutarato deshidrogenasa lleva a succinil-CoA mediante otra descarboxilación oxidativa: sale un CO₂ y se conserva potencial en NADH y en el tioéster.
+5. Succinil-CoA sintetasa aprovecha el tioéster para fosforilación a nivel de sustrato (GTP o ATP según isoforma). Es el paso del ciclo que produce directamente nucleótido trifosfato.
+6. Succinato deshidrogenasa oxida succinato a fumarato; FAD unido transfiere equivalentes a ubiquinona mediante centros redox. Es simultáneamente una enzima de Krebs y complejo II respiratorio.
+7. Fumarasa añade agua al doble enlace de fumarato, formando L-malato con especificidad estereoquímica.
+8. Malato deshidrogenasa regenera oxaloacetato y reduce NAD⁺. En condiciones estándar esta oxidación puede ser desfavorable, pero concentración baja de oxaloacetato por su uso posterior y relación redox pueden favorecerla en el sistema.
+
+La lógica de los dos primeros pasos es preparar el esqueleto para oxidaciones; dos descarboxilaciones disminuyen 6C→5C→4C, luego cuatro transformaciones regeneran el aceptor de acetilo. Sumando los balances y cancelando cada intermediario que se forma y consume una vez se obtienen 2 CO₂, 3 NADH, 1 equivalente a nivel Q y 1 GTP/ATP por acetilo. El carbono no se etiqueta por conteo global: un trazador ¹³C necesita relacionar posiciones a través de las reacciones y modelar dilución en otros reservorios. Si se retira oxaloacetato para biosíntesis, es necesario reponerlo; la piruvato carboxilasa usa ATP y bicarbonato para generar oxaloacetato. El término anaplerosis describe reposición de intermediarios, no creación de carbono [@bio2, §7.3].
+
 ### 4. Cadena de transporte y fuerza protón-motriz
 Complejo I recibe electrones de NADH; complejo II transfiere desde succinato por FAD/centros Fe-S a ubiquinona. La ubiquinona transporta electrones dentro de membrana hacia III, citocromo c desde III hacia IV, y IV reduce O₂ a agua. Por cada par de electrones transferidos, I, III y IV contribuyen idealmente al traslado de 4, 4 y 2 protones, respectivamente; II no bombea. En III el ciclo Q explica el balance neto; IV también consume protones químicos al reducir oxígeno, distintos de los 2 trasladados. Las transferencias no son flujo libre de electrones por solución; ocurren a través de cofactores y según potenciales redox. En condiciones ideales se asocia oxidación de NADH matricial con aproximadamente 10 protones movidos al exterior, y entrada a nivel de ubiquinona como en succinato con aproximadamente 6.
 
@@ -75,6 +94,24 @@ $$\Delta\tilde\mu_H=-RT\ln10\,\Delta pH+F\Delta\psi.$$
 Entrada a matriz más alcalina y eléctricamente negativa tiene $ΔpH>0$, $Δ\psi<0$: ambos aportes favorecen entrada. ATP sintasa aprovecha esa entrada mediante rotación acoplada y cambios conformacionales para sintetizar ATP. No todos los protones bombeados producen ATP útil: transportes y fugas consumen potencial. Validar signos según convención destino-origen. Esta expresión no deriva de mecánica cuántica; es termodinámica electroquímica, profundizada en A06–A07.
 
 ![Cadena respiratoria esquemática y ATP sintasa. Flechas rojas: desplazamiento de H⁺ al espacio intermembrana; oscuras: transferencia de electrones; verdes: retorno de H⁺ a la matriz. Q: ubiquinona; c: citocromo c.](../../../assets/m01/respiration.png){fig-alt="En membrana interna, flechas rojas indican traslado de H⁺ por I, III y IV hacia espacio intermembrana; flechas oscuras conectan I y II con ubiquinona, III, citocromo c y IV. II no bombea protones. Flechas verdes indican retorno de protones a matriz por ATP sintasa."}
+
+#### Cómo se transforma un potencial redox en un gradiente
+
+NADH entrega dos electrones al complejo I a través de cofactores y centros Fe-S. La reducción de ubiquinona Q a QH₂ requiere electrones y protones; el proceso acoplado genera desplazamiento neto de protones hacia el espacio intermembrana. La ubiquinona es liposoluble; puede desplazarse en el plano de la membrana. Complejo II aporta electrones a Q desde succinato sin bombear protones. Por esto los pares de electrones que entran a través de Q omiten la contribución del complejo I. El complejo III conecta Q con citocromo c mediante el ciclo Q: QH₂ lleva dos electrones, pero cada citocromo c acepta uno. El proceso de oxidación/reducción de quinonas en sitios distintos genera traslado neto de protones. Complejo IV recibe electrones de citocromo c y reduce oxígeno; por cuatro electrones, $O_2+4e^-+4H^+\rightarrow2H_2O$ expresa consumo químico de protones, distinto de protones desplazados por mecanismo de bombeo. Los electrones no son protones: viajan por transportadores redox y el gradiente se crea por movimiento acoplado de carga.
+
+La ATP sintasa consta de una parte en membrana que canaliza protones mediante un rotor y de una región catalítica orientada a la matriz. Flujo de protones impulsa rotación; el eje induce cambios conformacionales en sitios catalíticos que permiten unir ADP y Pi, formar ATP y liberarlo. Puede operar en sentido inverso en condiciones apropiadas. La estequiometría del rotor, transporte de fosfato y el intercambio ADP/ATP condicionan el coste energético total. El gradiente es electroquímico porque un protón siente tanto diferencia de actividad como de potencial. La fuerza protón-motriz es un potencial por carga; la energía por mol se obtiene multiplicando por F con la convención de signo elegida.
+
+#### De potencial electroquímico a Nernst
+
+Para una especie de carga z no nula, en equilibrio exclusivo de su transporte pasivo $\Delta\tilde\mu=0$. En la fórmula previa, despejar $\Delta\psi$:
+
+$$\Delta\psi=-\frac{RT}{zF}\ln(a_{dest}/a_{orig}).$$
+
+Para H⁺, $\Delta\psi=(RT\ln10/F)\Delta pH$. A 310 K, $RT\ln10/F\simeq0,0615$ V por unidad de pH. Si matriz es 0,5 unidades más alcalina, se necesitaría potencial de matriz **positivo** en 30,75 mV respecto del origen para contrarrestar químicamente la entrada; la situación fisiológica de potencial matricial negativo, en cambio, refuerza la fuerza favorable a entrada. No intercambiar la expresión con valores de potencial medidos usando referencia inversa. Esta deducción supone equilibrio de una especie, temperatura uniforme y actividades conocidas; una membrana real con múltiples iones, corrientes y bombas no está necesariamente en equilibrio para todos.
+
+La síntesis de ATP requiere un balance favorable de transporte y reacción. Si hipotéticamente $\Delta G$ de síntesis es +50 kJ/mol y cada mol de protones que vuelve aporta −17,44 kJ/mol, el mínimo energético ideal sería $50/17,44=2,87$ mol de protones por mol de ATP; tres aportarían aproximadamente −52,3 kJ/mol y margen de sólo −2,3 kJ/mol. No deducir de esta razón la estequiometría estructural ni el rendimiento real: transportes, fugas, fricción y condiciones influyen.
+
+![Energía electroquímica calculada a 310 K. Tres líneas para ΔpH 0, 0,5 y 1; destino menos origen. La horizontal cero indica equilibrio ideal del protón.](../../../assets/m01/proton_energy.png){fig-alt="A potencial negativo y ΔpH positivo, la energía de entrada es negativa; cada incremento de ΔpH desplaza la recta hacia abajo."}
 
 ### 5. Balance completo y cálculo
 Por glucosa, suponiendo oxidación completa y contabilidad de dos piruvatos y dos acetilos:
@@ -95,6 +132,16 @@ En metabolismo, regulación puede ocurrir en expresión, modificaciones covalent
 
 Balance simplificado de metabolito intermedio $x$: $dx/dt=J_{entrada}-J_{salida}$; derivación a partir de conservación de cantidad en volumen constante. En estado estacionario, $dx/dt=0$, por lo que flujos iguales; no exige que ambos sean cero, a diferencia de equilibrio termodinámico sin flujo neto. Si $J_{out}=kx$ y entrada constante I, $x^*=I/k$; se puede duplicar $I$ y $k$ y conservar $x^*$ mientras se duplica flujo. Esto explica por qué concentración no identifica flujo.
 
+#### Modelo dinámico de energía y retroalimentación
+
+Considere un reservorio de intermediario con cantidad x. Entrada constante u y salida proporcional $kx$ dan $dx/dt=u-kx$. Si u en μmol/min, x en μmol y k en min⁻¹, ambos términos tienen unidad μmol/min. El estado estacionario satisface $x_*=u/k$ (para k>0). Definiendo $y=x-x_*$ obtenemos $dy/dt=-ky$, cuya solución es $x(t)=x_*+(x(0)-x_*)e^{-kt}$. Si $x(0)>x_*$, disminuye; si menor, aumenta. La diferencia respecto del estacionario decrece exponencialmente. Esto es estabilidad del modelo lineal, no estabilidad universal de una red metabólica. Si k=0, con u>0 se acumula linealmente y no hay estado estacionario finito.
+
+Para mitocondria, imaginemos que J_bombeo es flujo de protones hacia espacio intermembrana y J_ATP, J_fuga los flujos de retorno. En estado estacionario, $J_{bombeo}=J_{ATP}+J_{fuga}$ si sólo existen esas rutas. Aun si el gradiente medio no cambia, la transferencia sigue ocurriendo; no es equilibrio. Si aumenta conductancia de fuga, a igual bombeo suele disminuir gradiente disponible y la fracción de flujo acoplada a ATP. Pero la cadena responde al gradiente y disponibilidad de sustrato, por lo que el bombeo no necesariamente permanece igual. El modelo es un balance útil, no una identificación de todas las dependencias cinéticas. Un experimento que mida sólo consumo de oxígeno no distingue todas las contribuciones.
+
+#### Lanzaderas y eficiencia
+
+La lanzadera malato-aspartato transfiere equivalentes reductores al NAD⁺ matricial mediante reacciones de malato/oxaloacetato e intercambio de metabolitos. La de glicerol-3-fosfato convierte equivalentes citosólicos en entrada a nivel Q mediante una deshidrogenasa mitocondrial; se evita complejo I. La estimación de ATP menor en la segunda refleja esa diferencia de protones transferidos, no una desaparición del electrón. Distintos tipos celulares pueden usar ambas en diverso grado y el rendimiento se modifica con demanda y fugas. El cociente P/O designa fosfato incorporado por átomo de oxígeno reducido (equivalente a dos electrones); especificar convención evita un factor dos en comparación con O₂ molecular. Los valores 2,5 y 1,5 son estimaciones didácticas para acoplamiento, no cocientes medidos en todas las células.
+
 ## Nivel avanzado
 
 ### 7. Aplicación computacional
@@ -102,6 +149,12 @@ En [laboratorio](../lab.qmd), ajustar escenarios de flujo y balances, calcular g
 
 ### 8. Aplicación médica e inmunológica
 Células normales ajustan uso de sustratos a demanda y función; linfocitos activados cambian su programa metabólico en respuesta a señales inmunológicas. La biología de activación, tolerancia y enfermedad se estudiará en B02–B04; no extrapolar que una ruta elevada en expresión génica causa una enfermedad autoinmune ni que la glucólisis elevada es exclusiva de cáncer. Datos transcriptómicos, metabolómicos y ensayos de flujo tienen relaciones diferentes con regulación y fenotipo. En estudios comparativos debe documentarse unidad experimental (paciente, donante o cultivo), tiempo, lote, normalidad y controles.
+
+#### Qué evidencias necesita un estudio de metabolismo celular
+
+Consumo de oxígeno por unidad de tiempo aporta información sobre respiración, pero procesos no mitocondriales también pueden consumirlo. Acidificación del medio puede resultar de CO₂ y otras fuentes además de lactato. Medir potencial de membrana con una sonda depende de carga, distribución, volumen y calibración. Medir ATP total no informa por sí solo cuánto se sintetiza por glucólisis o respiración. Para distinguir mecanismos se necesitan ensayos complementarios, controles, normalización a células o proteína y un diseño temporal apropiado.
+
+En inmunidad normal, activación y diferenciación de poblaciones celulares pueden modificar demandas de ATP, carbono y precursores; no todas las poblaciones tienen mismo metabolismo ni se alteran de igual forma. Para comparar datos de tejidos, separar composición celular de cambios dentro de cada población; una diferencia en concentración media puede aparecer por cambio de proporciones. El programa abordará fisiología, regulación inmune y patología antes de aplicar modelos a cáncer, lupus y vasculitis. El propósito aquí es comprender el sistema normal y formular hipótesis medibles, no usar una ruta metabólica como diagnóstico.
 
 ### 9. Comparación interdisciplinaria
 Sistemas de no equilibrio, motores moleculares y redes de flujos son problemas físicos y matemáticos. Un modelo económico de transferencias puede compartir balances pero no la fuerza protón-motriz ni la segunda ley como mecanismo directo.
@@ -131,6 +184,17 @@ Para una glucosa, 2 piruvatos generan 2 acetilos y 2 CO₂; dos vueltas producen
 3. Término químico $-8.314(298)(2.3026)(0.3)=-1711$ J/mol; eléctrico $96485(-0.1)=-9648.5$ J/mol; total ≈−11.36 kJ/mol. El signo favorece entrada bajo convención elegida.
 4. $x_1^*=4/2=2$; $x_2^*=8/4=2$. Flujos de salida 2×2=4 y 4×2=8. Misma concentración, diferente flujo.
 5. Inhibición reduce el transporte electrónico por un bloqueo; desacoplamiento permite disipar gradiente independientemente de ATP sintasa, por lo que puede aumentar demanda respiratoria mientras se reduce rendimiento. El resultado concreto depende de condiciones y control.
+
+</details>
+
+#### Problema de integración y transferencia
+
+A 310 K, matriz 0,8 pH más alcalina y potencial −120 mV respecto al exterior. Calcula energía por protones y potencial que equilibraría H⁺ si se mantuviera ΔpH. En un modelo de flujo u=6 μmol/min y k=3 min⁻¹, con x(0)=0, calcula x a 1 min.
+
+<details>
+<summary>Solución razonada del problema de integración</summary>
+
+Convertir −120 mV=−0,120 V. Término químico $-8,314(310)\ln10(0,8)/1000\simeq-4,75$ kJ/mol; término eléctrico $96485(-0,120)/1000=-11,58$ kJ/mol. Total −16,33 kJ/mol, favorable a entrada. Para equilibrio $\Delta\psi=RT\ln10\Delta pH/F\simeq+0,0492$ V; es positivo, no negativo. En el balance, $x_*=6/3=2$ μmol, $x(1)=2(1-e^{-3})\simeq1,9004$ μmol. Flujo de salida a 1 min=3(1,9004)=5,7012 μmol/min, todavía menor que entrada 6. El sistema se acerca al estacionario.
 
 </details>
 

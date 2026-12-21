@@ -25,6 +25,11 @@ Cada actividad tiene una celda ejecutable y salidas de control en el notebook. L
 5. **Metabolismo.** Por mol de glucosa, 2 mol de piruvato conservan 6 mol de átomos de C; 4−2=2 mol de ATP neto en glucólisis. En oxidación completa, 6 CO₂, 10 NADH (8 matriciales), 2 equivalentes FAD y 4 ATP/GTP netos por sustrato. La estimación con lanzaderas malato-aspartato/glicerol-fosfato es 32/30 ATP respectivamente, con P/O aproximados.
 6. **Gradiente y flujo.** Para movimiento hacia matriz a 310 K, ΔpH=0,5 y Δψ=−0,15 V: suma los términos químico y eléctrico de la ecuación de U04.L02; obtendrás −17,44 kJ/mol. En dx/dt=u−kx, el par (u,k)=(4,2) y (8,4) da x*=2 en ambos casos, pero flujos 4 y 8. Identifica por qué abundancias iguales no implican flujos iguales.
 
+## Profundización del laboratorio (versión 0.3.0)
+
+7. **Capacidad y especiación.** Con concentraciones totales 0,020 y 0,100 M a pH=pKa, calcula capacidades 0,01151 y 0,05756 M/unidad pH. Para aminoácido con pKa 2 y 10, a pH 6 obtén las fracciones aproximadamente 0,00010; 0,99980; 0,00010. Verifica que suman uno y la carga media es cero. Cambia pH a 2 y 10 y explica la diferencia. El algoritmo escala los pesos antes de elevar a 10 para evitar desbordamiento.
+8. **Transitorio y energía.** Para k1=2 mM⁻¹s⁻¹, k−1=1 s⁻¹, kcat=3 s⁻¹ y sustrato fijo 3 mM, evalúa ES/Et a 0, 0,1, 0,3 y 1 s; se acerca a 0,6. Compara energía para Q=0,01, 1 y 10 con energía estándar +5 kJ/mol a 298 K. En el balance u=6 μmol/min, k=3 min⁻¹, x inicial cero, el estacionario es 2 μmol y a t=1 min x≈1,9004 μmol. Verifica signo, unidades y límites. Estos ejercicios usan las fórmulas derivadas en U02–U04, no modelos validados para una muestra real.
+
 Entrega posterior: notebook ejecutado, cálculos con unidades, comprobaciones y limitaciones. No constituye evaluación formal. Contrasta estructuras en [PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/5793) y rutas en [Reactome](https://reactome.org/content/detail/R-HSA-71403); las observaciones del laboratorio son sintéticas.
 
 [Módulo](index.qmd)
