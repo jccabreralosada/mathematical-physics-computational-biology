@@ -105,7 +105,7 @@ La integral interior vale $[-e^{-u}]_0^\infty=1$. Como $I>0$, resulta $I=\sqrt{2
 
 ### 4. Momentos normales
 
-Para Z estándar, E[Z]=0 por integrando impar e integrable. Como $\phi'(z)=-z\phi(z)$, $\mathbb E[Z^2]=-\int z\phi'(z)\,dz$. Integración por partes:
+Para Z estándar, E[Z]=0 por integrando impar e integrable. Como $\phi'(z)=-z\phi(z)$, $\mathbb E[Z^2]=-\int_{-\infty}^{\infty} z\phi'(z)\,dz$. Integración por partes:
 
 $$
 -\left[z\phi(z)\right]_{-\infty}^{\infty}+\int_{\mathbb R}\phi(z)\,dz=1,

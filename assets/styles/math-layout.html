@@ -15,8 +15,13 @@
       const style = getComputedStyle(parent);
       const available = parent.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
       if (available <= 0) continue;
-      const width = Math.max(math.scrollWidth, math.getBoundingClientRect().width);
-      span.classList.toggle('math-inline-wide', width > available + 2);
+      const inner = math.querySelector('mjx-math') || math;
+      const width = Math.max(math.scrollWidth, math.getBoundingClientRect().width,
+                             inner.scrollWidth, inner.getBoundingClientRect().width);
+      // Include the containing block's actual space, including nested list/table cells.
+      // A clipped inline-block can be narrower than its glyphs.
+
+      span.classList.toggle('math-inline-wide', width > available + 1 || width > span.clientWidth + 2);
     }
   }
   function schedule() {

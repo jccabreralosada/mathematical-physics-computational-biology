@@ -135,7 +135,7 @@ main.content .math.inline mjx-container {
   max-inline-size: none; overflow: visible; padding: 0;
 }
 main.content .math.inline.math-inline-wide {
-  overflow-x: auto; overflow-y: hidden; vertical-align: middle;
+  overflow-x: auto; overflow-y: hidden; vertical-align: middle; max-width: 100%;
 }
 main.content .math.display { overflow-wrap: normal; }
 
