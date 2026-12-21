@@ -60,7 +60,7 @@ Se suma componente a componente y se multiplica por un escalar en cada coordenad
 
 ### 2. Geometría y matrices
 
-Producto escalar $u^Tv=\sum_i u_iv_i$; norma euclidiana $\|v\|=\sqrt{v^Tv}$, distancia $\|u-v\|$. Para vectores no nulos, el coseno del ángulo es uᵀv/(||u||||v||). Se demuestra Cauchy–Schwarz considerando $\|u-tv\|^2=\|u\|^2-2t u^Tv+t^2\|v\|^2\ge0$: elegir t=uᵀv/||v||² da (uᵀv)²≤||u||²||v||²; igualdad si colineales. Ortogonalidad significa producto cero. Una matriz A de m×n representa aplicación lineal $\mathbb R^n\to\mathbb R^m$. El producto $Ax$ es combinación de columnas con coeficientes $x$. Por ejemplo,
+Producto escalar $u^Tv=\sum_i u_iv_i$; norma euclidiana $\|v\|=\sqrt{v^Tv}$, distancia $\|u-v\|$. Para vectores no nulos, el coseno del ángulo es uᵀv/(||u||||v||). Se demuestra Cauchy–Schwarz considerando $\|u-tv\|^2=\|u\|^2-2t u^Tv+t^2\|v\|^2\ge0$: elegir $t=u^{T}v/$||v||² da (uᵀv)²≤||u||²||v||²; igualdad si colineales. Ortogonalidad significa producto cero. Una matriz A de m×n representa aplicación lineal $\mathbb R^n\to\mathbb R^m$. El producto $Ax$ es combinación de columnas con coeficientes $x$. Por ejemplo,
 
 $$
 \begin{pmatrix}2&1\\3&4\end{pmatrix}
@@ -71,7 +71,7 @@ $$
 \begin{pmatrix}4\\11\end{pmatrix}.
 $$
 
-Las dimensiones son $2\times2$ por $2\times1$, dando $2\times1$. En general $(AB)_{ij}=\sum_k a_{ik}b_{kj}$. Componer aplicaciones corresponde a AB, si dimensiones compatibles. Transpuesta intercambia filas y columnas; (AB)ᵀ=BᵀAᵀ por definición de entradas. Identidad I deja x intacto. En general AB≠BA.
+Las dimensiones son $2\times2$ por $2\times1$, dando $2\times1$. En general $(AB)_{ij}=\sum_k a_{ik}b_{kj}$. Componer aplicaciones corresponde a AB, si dimensiones compatibles. Transpuesta intercambia filas y columnas; (AB)ᵀ=BᵀAᵀ por definición de entradas. Identidad I deja x intacto. En general $AB\ne BA$.
 
 ![Vector x, proyección sobre la recta y residuo ortogonal.](../../../assets/m05/projection.png){fig-alt="Vector x, proyección sobre la recta y residuo ortogonal."}
 
@@ -79,7 +79,7 @@ Las dimensiones son $2\times2$ por $2\times1$, dando $2\times1$. En general $(AB
 
 ### 3. Sistemas lineales y eliminación
 
-Resolver Ax=b es hallar coordenadas de b en columnas de A. Para el sistema
+Resolver $Ax=b$ es hallar coordenadas de b en columnas de A. Para el sistema
 
 $$
 \begin{pmatrix}2&1\\1&-1\end{pmatrix}
@@ -97,7 +97,7 @@ $$
 \end{aligned}
 $$
 
-La primera fila da $3y=3$, luego $y=1$; la segunda da $x=2$. Las operaciones elementales (intercambiar ecuaciones, multiplicar por no cero, agregar múltiplo de otra) son reversibles, preservan soluciones. Rango: número de pivotes de una reducción; corresponde a dimensión de espacio columna. Núcleo: soluciones Ax=0. Si rango r, hay n−r variables libres: rango–nulidad por parametrización de forma escalonada. Consistencia si b pertenece a espacio columna. Si solución particular x₀ existe, todas son x₀+z con Az=0 (restar ecuaciones). Única si núcleo trivial.
+La primera fila da $3y=3$, luego $y=1$; la segunda da $x=2$. Las operaciones elementales (intercambiar ecuaciones, multiplicar por no cero, agregar múltiplo de otra) son reversibles, preservan soluciones. Rango: número de pivotes de una reducción; corresponde a dimensión de espacio columna. Núcleo: soluciones $Ax=0$. Si rango r, hay n−r variables libres: rango–nulidad por parametrización de forma escalonada. Consistencia si b pertenece a espacio columna. Si solución particular x₀ existe, todas son x₀+z con $Az=0$ (restar ecuaciones). Única si núcleo trivial.
 
 ### 4. Determinante e inversa
 
@@ -114,7 +114,7 @@ $$
 A^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.
 $$
 
-Multiplicar da diagonal ad−bc y fuera diagonal −ab+ba=0, etc., luego AA⁻¹=I. Si det=0, columnas dependientes: por ejemplo con a≠0, segunda=(b/a) primera pues d=bc/a; casos a=0 se verifican intercambiando filas o columna nula. Geométricamente |det| es factor de área; determinante negativo invierte orientación. Para matrices n×n, eliminación reduce a triangular; producto de pivotes ajustado por permutas y escalados da determinante. Invertibilidad equivale a rango n.
+Multiplicar da diagonal ad−bc y fuera diagonal $-ab+ba=0$, etc., luego AA⁻¹=I. Si $\det =0$, columnas dependientes: por ejemplo con $a\ne 0$, segunda=(b/a) primera pues $d=\frac{bc}{a}$; casos $a=0$ se verifican intercambiando filas o columna nula. Geométricamente |det| es factor de área; determinante negativo invierte orientación. Para matrices n×n, eliminación reduce a triangular; producto de pivotes ajustado por permutas y escalados da determinante. Invertibilidad equivale a rango n.
 
 ### 5. Proyección y mínimos cuadrados
 
@@ -125,7 +125,7 @@ a=\frac{v^Tx}{v^Tv},\qquad
 P=\frac{vv^T}{v^Tv}.
 $$
 
-Aquí $a$ es un escalar y $P$ una matriz. La segunda derivada 2vᵀv>0 garantiza mínimo único. Residuo e=x−av cumple vᵀe=0. El proyector $P$ satisface P²=P y Pᵀ=P. Para varias columnas independientes X, minimizar ||y−Xβ||² da ecuaciones normales XᵀXβ=Xᵀy, porque derivada en dirección h es −2hᵀXᵀ(y−Xβ). XᵀX positiva definida: zᵀXᵀXz=||Xz||²>0 para z≠0. Proyección única; si columnas dependientes, predicción puede ser única sin coeficientes únicos. U06 desarrolla inferencia.
+Aquí $a$ es un escalar y $P$ una matriz. La segunda derivada $2v^{T}v>0$ garantiza mínimo único. Residuo $e=x-av$ cumple $v^{T}e=0$. El proyector $P$ satisface $P^{2}=P$ y Pᵀ=P. Para varias columnas independientes X, minimizar ||y−Xβ||² da ecuaciones normales $X^{T}X\beta =X^{T}y$, porque derivada en dirección h es −2hᵀXᵀ(y−Xβ). XᵀX positiva definida: zᵀXᵀXz=||Xz||$^{2}>0$ para $z\ne 0$. Proyección única; si columnas dependientes, predicción puede ser única sin coeficientes únicos. U06 desarrolla inferencia.
 
 ### 6. Cálculo reproducible
 
@@ -149,7 +149,7 @@ Pequeña perturbación, gran cambio de coeficientes. Comprueba residuo y no conf
 
 ### 7. Espacios y bases físicas
 
-Un cambio ortonormal de coordenadas Q con QᵀQ=I preserva norma: ||Qv||²=vᵀQᵀQv=||v||². La transformación no altera distancias; escalar columnas sí. En medicina computacional combinar variables con unidades diferentes sin normalización impone pesos arbitrarios.
+Un cambio ortonormal de coordenadas Q con $Q^{T}Q=I$ preserva norma: ||Qv||$^{2}=v^{T}Q^{T}Qv=$||v||². La transformación no altera distancias; escalar columnas sí. En medicina computacional combinar variables con unidades diferentes sin normalización impone pesos arbitrarios.
 
 ### 8. Aplicación ómica
 
@@ -162,20 +162,20 @@ Una matriz de conectividad en física o una tabla de transiciones económicas pu
 
 ### 10. Ejemplo guiado
 
-x=(3,1), v=(1,2). vᵀx=5, vᵀv=5, a=1, proyección=(1,2). Residuo=(2,−1), producto vᵀe=2−2=0. ||x||²=10, ||av||²=5 y ||e||²=5; Pitágoras por ortogonalidad.
+$x=(3,1)$, $v=(1,2)$. $v^{T}x=5$, $v^{T}v=5$, $a=1$, proyección=(1,2). Residuo=(2,−1), producto $v^{T}e=2-2=0$. ||x||$^{2}=10$, ||av||$^{2}=5$ y ||e||$^{2}=5$; Pitágoras por ortogonalidad.
 
 ### 11. Ejercicios independientes
 
-1. Resuelve 3x+y=7, x+y=3.
+1. Resuelve $3x+y=7$, $x+y=3$.
 2. Calcula rango y núcleo de $\begin{pmatrix}1&2\\2&4\end{pmatrix}$.
 3. Proyecta (2,3) sobre (2,0), y verifica distancia.
 
 <details>
 <summary>Soluciones paso a paso</summary>
 
-1. Restar segunda a primera: 2x=4 ⇒ x=2; y=3−2=1.
-2. F₂−2F₁=0, un pivote ⇒ rango 1. x+2y=0 ⇒ (x,y)=t(−2,1).
-3. Producto 4, norma² 4 ⇒ a=1; proyección (2,0), residuo (0,3), distancia 3. Producto residual con dirección cero.
+1. Restar segunda a primera: $2x=4$ ⇒ $x=2$; $y=3-2=1$.
+2. $F_{2}-2F_{1}=0$, un pivote ⇒ rango 1. $x+2y=0$ ⇒ $(x,y)=t(-2,1)$.
+3. Producto 4, norma² 4 ⇒ $a=1$; proyección (2,0), residuo (0,3), distancia 3. Producto residual con dirección cero.
 
 </details>
 

@@ -40,7 +40,7 @@ Distribución normal es modelo continuo simétrico de localización y escala, no
 
 ### 2. Densidad y estandarización
 
-Para μ real, σ>0, normal N(μ,σ²):
+Para μ real, $\sigma >0$, normal N(μ,σ²):
 
 $$
 f(x)=\frac{1}{\sigma\sqrt{2\pi}}\exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right).
@@ -66,7 +66,7 @@ P(a\le X\le b)=\Phi\left(\frac{b-\mu}{\sigma}\right)
 -\Phi\left(\frac{a-\mu}{\sigma}\right).
 $$
 
-Por simetría $\Phi(-z)=1-\Phi(z)$ y $\Phi(0)=1/2$. El intervalo $\mu\pm1{,}96\sigma$ cubre aproximadamente 95% de la distribución, no es un intervalo de confianza para $\mu$.
+Por simetría $\Phi(-z)=1-\Phi(z)$ y $\Phi(0)=\frac{1}{2}$. El intervalo $\mu\pm1{,}96\sigma$ cubre aproximadamente 95% de la distribución, no es un intervalo de confianza para $\mu$.
 
 ![Normal estándar, región central entre −1,96 y 1,96.](../../../assets/m05/normal.png){fig-alt="Normal estándar, región central entre −1,96 y 1,96."}
 
@@ -95,7 +95,7 @@ I^2&=\int_0^{2\pi}\int_0^\infty e^{-r^2/2}r\,dr\,d\theta\\
 \end{aligned}
 $$
 
-Con $u=r^2/2$ se tiene $du=r\,dr$; los límites siguen siendo 0 e infinito:
+Con $u=\frac{r^2}{2}$ se tiene $du=r\,dr$; los límites siguen siendo 0 e infinito:
 
 $$
 I^2=2\pi\int_0^\infty e^{-u}\,du=2\pi.
@@ -105,13 +105,13 @@ La integral interior vale $[-e^{-u}]_0^\infty=1$. Como $I>0$, resulta $I=\sqrt{2
 
 ### 4. Momentos normales
 
-Para Z estándar, E[Z]=0 por integrando impar e integrable. Como $\phi'(z)=-z\phi(z)$, $\mathbb E[Z^2]=-\int_{-\infty}^{\infty} z\phi'(z)\,dz$. Integración por partes:
+Para Z estándar, $E[Z]=0$ por integrando impar e integrable. Como $\phi'(z)=-z\phi(z)$, $\mathbb E[Z^2]=-\int_{-\infty}^{\infty} z\phi'(z)\,dz$. Integración por partes:
 
 $$
 -\left[z\phi(z)\right]_{-\infty}^{\infty}+\int_{\mathbb R}\phi(z)\,dz=1,
 $$
 
-pues $z\exp(-z^2/2)\to0$. Entonces Var Z=1; X=μ+σZ tiene E μ y Var σ². Función generadora de momentos $M_Z(t)=\mathbb E[e^{tZ}]$: completar cuadrado
+pues $z\exp(-z^2/2)\to0$. Entonces Var $Z=1$; $X=\mu +\sigma Z$ tiene E μ y Var σ². Función generadora de momentos $M_Z(t)=\mathbb E[e^{tZ}]$: completar cuadrado
 
 $$
 tz-z^2/2=-(z-t)^2/2+t^2/2.
@@ -127,7 +127,7 @@ Producto de M independientes (factorizar esperanza) demuestra que sumas independ
 
 ### 5. Teorema central del límite: caso con generadora
 
-Sean $X_i$ i.i.d. con media $\mu$, varianza $\sigma^2>0$ y generadora existente en un entorno de cero. Estandarizamos $Y_i=(X_i-\mu)/\sigma$. Por Taylor,
+Sean $X_i$ i.i.d. con media $\mu$, varianza $\sigma^2>0$ y generadora existente en un entorno de cero. Estandarizamos $Y_i=\frac{X_i-\mu}{\sigma}$. Por Taylor,
 
 $$
 M_Y(u)=1+\frac{u^2}{2}+o(u^2).
@@ -161,7 +161,7 @@ $$
 \int_0^z e^{-t^2/2}\,dt.
 $$
 
-Sustituimos $u=t/\sqrt2$, de modo que $dt=\sqrt2\,du$ y el límite superior es $z/\sqrt2$:
+Sustituimos $u=\frac{t}{\sqrt2}$, de modo que $dt=\sqrt2\,du$ y el límite superior es $\frac{z}{\sqrt2}$:
 
 $$
 \begin{aligned}
@@ -227,21 +227,21 @@ La gaussiana aparece en caminatas aleatorias, fluctuaciones térmicas y agregaci
 ## Práctica y cierre
 
 ### 10. Ejemplo guiado
-X~N(50,5²). P(45<X<60)=Φ(2)−Φ(−1)≈0,97725−0,15866=0,81859. Para 25 observaciones independientes, media N(50,1) porque Var media=25·25/625=1 y suma normal. Son modelos distintos.
+X~N(50,5²). $P(45<X<60)=\Phi (2)-\Phi (-1)\approx 0,97725-0,15866=0,81859$. Para 25 observaciones independientes, media N(50,1) porque Var media=25·25/625=1 y suma normal. Son modelos distintos.
 
 ### 11. Ejercicios independientes
-1. Para N(8,4), P(X>10) y P(X<6).
-2. Media de 16 variables i.i.d. μ=12, σ=4: media y desviación estándar.
-3. Lognormal x₀=1, μ=0, σ²=ln 2: media y mediana.
-4. Deduce la CDF normal desde erf y calcula la cola superior para una normal de media 10 y desviación 2 en x=14.
+1. Para N(8,4), $P(X>10)$ y $P(X<6)$.
+2. Media de 16 variables i.i.d. $\mu =12$, $\sigma =4$: media y desviación estándar.
+3. Lognormal $x_{0}=1$, $\mu =0$, $\sigma ^{2}=\ln $ 2: media y mediana.
+4. Deduce la CDF normal desde erf y calcula la cola superior para una normal de media 10 y desviación 2 en $x=14$.
 
 <details>
 <summary>Soluciones paso a paso</summary>
 
-1. σ=2. z para 10=1, cola 1−Φ(1)=0,158655. Para 6, z=−1, Φ(−1)=0,158655.
-2. E=12, Var=16/16=1; SD=1. Normalidad de media aproximada si TCL aplica; exacta si variables normales.
-3. Media exp(ln2/2)=√2. Mediana exp(0)=1.
-4. Estandarizar produce $z=(14-10)/2=2$. Por el cambio de variable de la sección 6, la cola es
+1. $\sigma =2$. z para $10=1$, cola $1-\Phi (1)=0,158655$. Para 6, $z=-1$, $\Phi (-1)=0,158655$.
+2. $E=12$, $\operatorname{Var}=\frac{16}{16}=1$; $SD=1$. Normalidad de media aproximada si TCL aplica; exacta si variables normales.
+3. Media exp(ln2/2)=√2. Mediana $\exp (0)=1$.
+4. Estandarizar produce $z=\frac{14-10}{2}=2$. Por el cambio de variable de la sección 6, la cola es
 
    $$
    P(X>14)=\frac12\operatorname{erfc}(\sqrt2)\approx0{,}02275.

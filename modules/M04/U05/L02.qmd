@@ -45,44 +45,44 @@ Una variable regulada x posee unidad (por ejemplo temperatura o cantidad de señ
 ## Nivel riguroso
 
 ### 3. Balance e interpretación del modelo
-Sea x cantidad de sustancia en un compartimento homogéneo. Balance: cambio de cantidad=entrada−salida+producción interna−consumo. Con entrada constante J, pérdida proporcional kx y sin otros términos, $\dot x=J-kx$, k>0. J tiene cantidad/tiempo, k tiempo⁻¹. Estacionario al anular derivada: $x_*=J/k$. Restar equilibrio, $e=x-x_*$, $\dot e=-ke$. Para e no nulo, $de/e=-kdt$; integrar $\ln|e|=-kt+C$, recuperar signo e0 y obtener $e(t)=e_0e^{-kt}$. También e0=0 da solución cero. Entonces $x=x_*+(x_0-x_*)e^{-kt}$. Tiempo de relajación τ=1/k, mitad del desvío ln2/k. Demostración de estabilidad: para k>0 y cualquier e0 finito, |e|→0; una perturbación inicial pequeña nunca crece. Si k<0, magnitud aumenta exponencialmente (inestabilidad); k=0 no retorna.
+Sea x cantidad de sustancia en un compartimento homogéneo. Balance: cambio de cantidad=entrada−salida+producción interna−consumo. Con entrada constante J, pérdida proporcional kx y sin otros términos, $\dot x=J-kx$, $k>0$. J tiene cantidad/tiempo, k tiempo⁻¹. Estacionario al anular derivada: $x_*=\frac{J}{k}$. Restar equilibrio, $e=x-x_*$, $\dot e=-ke$. Para e no nulo, $\frac{de}{e}=-kdt$; integrar $\ln|e|=-kt+C$, recuperar signo e0 y obtener $e(t)=e_0e^{-kt}$. También $e0=0$ da solución cero. Entonces $x=x_*+(x_0-x_*)e^{-kt}$. Tiempo de relajación $\tau =\frac{1}{k}$, mitad del desvío ln2/k. Demostración de estabilidad: para $k>0$ y cualquier e0 finito, |e|→0; una perturbación inicial pequeña nunca crece. Si $k<0$, magnitud aumenta exponencialmente (inestabilidad); $k=0$ no retorna.
 
 ### 4. Control proporcional y perturbación
-Supongamos variable desviada e, dinámica $\dot e=-k_0 e+u+d$, k0≥0, u acción reguladora en unidades de x/tiempo. Control negativo $u=-g e$, g≥0. Sustituyendo $\dot e=-(k_0+g)e+d$. Para d constante y λ=k0+g>0, $e_*=d/\lambda$, $e(t)=e_*+(e_0-e_*)e^{-\lambda t}$. Aumentar g reduce desvío estacionario y acelera relajación en modelo sin retardo. Si realimentación positiva u=+g e, coeficiente $g-k_0$. Con d=0 y g>k0, desviación aumenta; con g<k0, decae. El signo del lazo no basta para afirmar estabilidad con múltiples variables y retardos. Control proporcional no garantiza eliminar perturbación constante; control integral será tratado en A07.
+Supongamos variable desviada e, dinámica $\dot e=-k_0 e+u+d$, $k0\ge 0$, u acción reguladora en unidades de x/tiempo. Control negativo $u=-g e$, $g\ge 0$. Sustituyendo $\dot e=-(k_0+g)e+d$. Para d constante y $\lambda =k0+g>0$, $e_*=\frac{d}{\lambda}$, $e(t)=e_*+(e_0-e_*)e^{-\lambda t}$. Aumentar g reduce desvío estacionario y acelera relajación en modelo sin retardo. Si realimentación positiva u=+g e, coeficiente $g-k_0$. Con $d=0$ y $g>k0$, desviación aumenta; con $g<k0$, decae. El signo del lazo no basta para afirmar estabilidad con múltiples variables y retardos. Control proporcional no garantiza eliminar perturbación constante; control integral será tratado en A07.
 
 ### 5. Estabilidad numérica: Euler explícito
-Para $\dot e=-\lambda e$ y paso h>0, aproximamos derivada $(e_{n+1}-e_n)/h=-\lambda e_n$. Despejar $e_{n+1}=(1-h\lambda)e_n$. Inducción $e_n=(1-h\lambda)^ne_0$. Si $|1-h\lambda|<1$, converge a cero; equivale a $0<h\lambda<2$. Si hλ entre 1 y 2, signos alternan artificialmente; hλ=2 oscila sin decrecer; mayor a 2 diverge pese a solución física estable. Para λ=0,5, h=1, factor 0,5 vs exacto e⁻⁰·⁵≈0,6065. Reducir h mejora error. Por Taylor del exponencial $e^{-\lambda h}=1-\lambda h+(\lambda h)^2/2+O(h^3)$; error local O(h²), y para tiempo fijo error global O(h) en este problema estable. Prueba: $\ln(1-\lambda h)=-\lambda h+O(h^2)$, multiplicar n=t/h produce $-\lambda t+O(h)$; exponenciar conserva orden bajo t fijo.
+Para $\dot e=-\lambda e$ y paso $h>0$, aproximamos derivada $\frac{e_{n+1}-e_n}{h}=-\lambda e_n$. Despejar $e_{n+1}=(1-h\lambda)e_n$. Inducción $e_n=(1-h\lambda)^ne_0$. Si $|1-h\lambda|<1$, converge a cero; equivale a $0<h\lambda<2$. Si hλ entre 1 y 2, signos alternan artificialmente; $h\lambda =2$ oscila sin decrecer; mayor a 2 diverge pese a solución física estable. Para $\lambda =0,5$, $h=1$, factor 0,5 vs exacto $e^{-0}\cdot ^{5}\approx 0,6065$. Reducir h mejora error. Por Taylor del exponencial $e^{-\lambda h}=1-\lambda h+(\lambda h)^2/2+O(h^3)$; error local O(h²), y para tiempo fijo error global O(h) en este problema estable. Prueba: $\ln(1-\lambda h)=-\lambda h+O(h^2)$, multiplicar $n=\frac{t}{h}$ produce $-\lambda t+O(h)$; exponenciar conserva orden bajo t fijo.
 
 ### 6. Modelo de balance térmico
-C es capacidad calorífica total (J/K), T temperatura absoluta (K), Ta entorno, P potencia neta generada (W), G conductancia térmica efectiva (W/K). Bajo compartimento uniforme y parámetros constantes, $C\dot T=P-G(T-T_a)$. Unidades J/K·K/s=J/s=W. Equilibrio $T_*=T_a+P/G$, τ=C/G. Derivación igual a primer orden. Con P=0, T→Ta; con G=0 y P constante, T=T0+Pt/C, no estado estacionario salvo P=0. Si respuesta regulatoria ajusta P o G, el modelo deja de ser de parámetros fijos. Un animal real intercambia calor por radiación, convección, conducción, evaporación; G lineal es aproximación local y omite heterogeneidad. No se usa este ejemplo para interpretar temperatura de un paciente.
+C es capacidad calorífica total (J/K), T temperatura absoluta (K), Ta entorno, P potencia neta generada (W), G conductancia térmica efectiva (W/K). Bajo compartimento uniforme y parámetros constantes, $C\dot T=P-G(T-T_a)$. Unidades $J/K\cdot K/s=\frac{J}{s}=W$. Equilibrio $T_*=T_a+P/G$, $\tau =\frac{C}{G}$. Derivación igual a primer orden. Con $P=0$, T→Ta; con $G=0$ y P constante, $T=T0+Pt/C$, no estado estacionario salvo $P=0$. Si respuesta regulatoria ajusta P o G, el modelo deja de ser de parámetros fijos. Un animal real intercambia calor por radiación, convección, conducción, evaporación; G lineal es aproximación local y omite heterogeneidad. No se usa este ejemplo para interpretar temperatura de un paciente.
 
 ## Nivel avanzado
 
 ### 7. Redes de regulación y estabilidad local
-En dos variables x,y, modelo $\dot x=-a x+b y$, $\dot y=-c x-d y$ para desviaciones, a,d positivos y b,c no negativos con unidades compatibles. x estimula y en el sentido opuesto según signos: y aumenta x, x disminuye y, lazo negativo. Para unidades reescaladas y b,c>0, función $V=(c x^2+b y^2)/2$ positiva. Derivando $\dot V=c x(-a x+b y)+b y(-c x-d y)=-acx^2-bdy^2$; cruzados cancelan. Con m=min(a,d), $\dot V\le-2mV$. Multiplicar por $e^{2mt}$ da derivada de producto no positiva, luego $V(t)\le V(0)e^{-2mt}$. Ambas desviaciones tienden a cero bajo estos supuestos. Es una prueba de Lyapunov sencilla; A07 estudia casos no lineales, bifurcaciones y retardos. No transferir la conclusión a una red biológica no identificada.
+En dos variables x,y, modelo $\dot x=-a x+b y$, $\dot y=-c x-d y$ para desviaciones, a,d positivos y b,c no negativos con unidades compatibles. x estimula y en el sentido opuesto según signos: y aumenta x, x disminuye y, lazo negativo. Para unidades reescaladas y $b,c>0$, función $V=\frac{c x^2+b y^2}{2}$ positiva. Derivando $\dot V=c x(-a x+b y)+b y(-c x-d y)=-acx^2-bdy^2$; cruzados cancelan. Con $m=\min (a,d)$, $\dot V\le-2mV$. Multiplicar por $e^{2mt}$ da derivada de producto no positiva, luego $V(t)\le V(0)e^{-2mt}$. Ambas desviaciones tienden a cero bajo estos supuestos. Es una prueba de Lyapunov sencilla; A07 estudia casos no lineales, bifurcaciones y retardos. No transferir la conclusión a una red biológica no identificada.
 
 ### 8. Fisiología, inmunología y datos
 En barrera epitelial normal, producción de células, recambio y señales regulan integridad; inmunidad innata y adaptativa detectan cambios, y mecanismos reguladores limitan respuestas y permiten resolución. Una concentración de mediador es resultado de varios flujos; valor alto puede reflejar producción o menor eliminación, no identifica mecanismo. Lupus, vasculitis e infecciones se abordarán después de estudiar fisiología de tejidos, reconocimiento, tolerancia y mecanismos de lesión. Datos longitudinales, tejido, estado y contexto son necesarios para formular modelo. Aquí no se modela enfermedad. Una observación estacionaria sola identifica J/k, no J y k por separado.
 
 ### 9. Transferencia física e interdisciplinaria
-Un termostato, circuito RC o inventario con reposición comparte realimentación de primer orden. Para RC: $C\dot V=(V_s-V)/R$ con τ=RC; corriente, voltaje y carga tienen significado físico, distinto de señal biológica. En economía, corrección de inventario puede contener retardo y producir oscilaciones; no se equipara fisiología con preferencias humanas. Lo que se transfiere es estructura matemática bajo hipótesis.
+Un termostato, circuito RC o inventario con reposición comparte realimentación de primer orden. Para RC: $C\dot V=\frac{V_s-V}{R}$ con $\tau =RC$; corriente, voltaje y carga tienen significado físico, distinto de señal biológica. En economía, corrección de inventario puede contener retardo y producir oscilaciones; no se equipara fisiología con preferencias humanas. Lo que se transfiere es estructura matemática bajo hipótesis.
 
 ## Práctica y cierre
 
 ### 10. Ejemplo guiado
-J=12 unidades/h, k=0,3 h⁻¹, x0=10. x*=40, τ=3,333 h. A 5 h: 40−30e⁻¹·⁵≈33,31. Si J y k se duplican, x*=40 permanece y τ=1,667 h; a 5 h, 40−30e⁻³≈38,51. Una medición final no identifica velocidades.
+$J=12$ unidades/h, $k=0,3$ h⁻¹, $x0=10$. x*=40, $\tau =3,333$ h. A 5 h: $40-30e^{-1}\cdot ^{5}\approx 33,31$. Si J y k se duplican, x*=40 permanece y $\tau =1,667$ h; a 5 h, $40-30e^{-3}\approx 38,51$. Una medición final no identifica velocidades.
 
 ### 11. Ejercicios independientes
-1. e0=3, λ=0,4 h⁻¹, perturbación constante d=0,8 unidades/h. Calcula equilibrio y e(5).
-2. Euler con λ=0,4 y h=6, explica resultado.
-3. Modelo térmico abstracto C=100 J/K, G=5 W/K y P=10 W: τ y diferencia estacionaria.
+1. $e0=3$, $\lambda =0,4$ h⁻¹, perturbación constante $d=0,8$ unidades/h. Calcula equilibrio y e(5).
+2. Euler con $\lambda =0,4$ y $h=6$, explica resultado.
+3. Modelo térmico abstracto $C=100$ J/K, $G=5$ W/K y $P=10$ W: τ y diferencia estacionaria.
 
 <details>
 <summary>Soluciones paso a paso</summary>
 
-1. e*=0,8/0,4=2. e(5)=2+(3−2)e⁻²≈2,1353 unidades.
-2. hλ=2,4, factor=−1,4. Magnitud crece por 1,4 en cada paso y signo alterna; solución física exacta decae. Es inestabilidad numérica.
-3. τ=100/5=20 s. T*−Ta=P/G=10/5=2 K. Dimensiones y condición G>0 válidas.
+1. e*=0,8/0,4=2. $e(5)=2+(3-2)e^{-2}\approx 2,1353$ unidades.
+2. $h\lambda =2,4$, factor=−1,4. Magnitud crece por 1,4 en cada paso y signo alterna; solución física exacta decae. Es inestabilidad numérica.
+3. $\tau =\frac{100}{5}=20$ s. T*−Ta=P/G=10/5=2 K. Dimensiones y condición $G>0$ válidas.
 
 </details>
 

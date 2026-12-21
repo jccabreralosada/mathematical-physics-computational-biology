@@ -55,18 +55,18 @@ Restamos p. El numerador de cambio es $p^2w_{AA}+pqw_{Aa}-p\bar w$. Agrupando AA
 
 $$\Delta p=\frac{pq[p(w_{AA}-w_{Aa})+q(w_{Aa}-w_{aa})]}{\bar w}.$$
 
-Si todas w son iguales el corchete se anula. Si p=0 o 1 no aparecen nuevos alelos. Multiplicar todas w por una constante positiva escala igualmente numerador y denominador: aptitudes relativas.
+Si todas w son iguales el corchete se anula. Si $p=0$ o 1 no aparecen nuevos alelos. Multiplicar todas w por una constante positiva escala igualmente numerador y denominador: aptitudes relativas.
 
 ![Curvas calculadas con wAA=0,9, wAa=1, waa=0,7; horizontal discontinua: equilibrio 0,75.](../../../assets/m04/selection.png){fig-alt="Curvas calculadas con wAA=0,9, wAa=1, waa=0,7; horizontal discontinua: equilibrio 0,75."}
 
 ### 4. Ejemplo y equilibrio balanceado
-Con p=0,4, wAA=1,2, wAa=1,1, waa=1: contribuciones 0,192; 0,528; 0,36, total 1,08. p'=(0,192+0,264)/1,08=0,42222. Si ventaja del heterocigoto, wAA=1−s, wAa=1, waa=1−t, s,t positivos menores que uno. El corchete es −ps+qt=t−p(s+t). Se anula en $p_*=t/(s+t)$. Para p menor, cambio positivo; para p mayor, negativo. Demostramos convergencia sin salto: $p'-p_*=(p-p_*)[1-pq(s+t)/\bar w]$. El factor es positivo, pues $\bar w-pq(s+t)=1-sp-tq>0$, y menor que uno en interior. La sucesión se acerca monótonamente al único punto fijo interior. En extremos el sistema queda fijo. Selección puede mantener diversidad.
+Con $p=0,4$, wAA=1,2, wAa=1,1, waa=1: contribuciones 0,192; 0,528; 0,36, total 1,08. $p'=\frac{0,192+0,264}{1,08}=0,42222$. Si ventaja del heterocigoto, wAA=1−s, wAa=1, waa=1−t, s,t positivos menores que uno. El corchete es $-ps+qt=t-p(s+t)$. Se anula en $p_*=\frac{t}{s+t}$. Para p menor, cambio positivo; para p mayor, negativo. Demostramos convergencia sin salto: $p'-p_*=(p-p_*)[1-pq(s+t)/\bar w]$. El factor es positivo, pues $\bar w-pq(s+t)=1-sp-tq>0$, y menor que uno en interior. La sucesión se acerca monótonamente al único punto fijo interior. En extremos el sistema queda fijo. Selección puede mantener diversidad.
 
 ### 5. Caso haploide y solución exacta
-Si cada organismo posee una copia, con aptitud $w_A$ y $w_a$ positivas, $p'=pw_A/[pw_A+(1-p)w_a]$. Para $0<p<1$, razón $R=p/(1-p)$ satisface $R'=R(w_A/w_a)$ al sustituir ambas frecuencias. Por inducción $R_n=R_0(w_A/w_a)^n$, despejando $p_n=R_n/(1+R_n)$. Con razón uno se conserva frecuencia; mayor que uno tiende a uno; menor tiende a cero. Idealización determinista, no modelo universal de microorganismos.
+Si cada organismo posee una copia, con aptitud $w_A$ y $w_a$ positivas, $p'=\frac{pw_A}{[pw_A+(1-p)w_a]}$. Para $0<p<1$, razón $R=\frac{p}{1-p}$ satisface $R'=R(w_A/w_a)$ al sustituir ambas frecuencias. Por inducción $R_n=R_0(w_A/w_a)^n$, despejando $p_n=\frac{R_n}{1+R_n}$. Con razón uno se conserva frecuencia; mayor que uno tiende a uno; menor tiende a cero. Idealización determinista, no modelo universal de microorganismos.
 
 ### 6. Mutación como fuente de variación
-Sea u probabilidad A→a, v probabilidad a→A por generación. Por probabilidad total $p'=p(1-u)+(1-p)v$. Restamos p: $\Delta p=v-(u+v)p$. Si u+v>0, equilibrio $p_*=v/(u+v)$. Restando equilibrio: $p'-p_*=(1-u-v)(p-p_*)$. Iterar da $p_n=p_*+(p_0-p_*)(1-u-v)^n$. Si 0<u+v<2, converge en magnitud; u=v=1 produce oscilación. No se presupone mutación porque sea necesaria.
+Sea u probabilidad A→a, v probabilidad a→A por generación. Por probabilidad total $p'=p(1-u)+(1-p)v$. Restamos p: $\Delta p=v-(u+v)p$. Si $u+v>0$, equilibrio $p_*=\frac{v}{u+v}$. Restando equilibrio: $p'-p_*=(1-u-v)(p-p_*)$. Iterar da $p_n=p_*+(p_0-p_*)(1-u-v)^n$. Si $0<u+v<2$, converge en magnitud; $u=v=1$ produce oscilación. No se presupone mutación porque sea necesaria.
 
 ## Nivel avanzado
 
@@ -82,19 +82,19 @@ Normalización por aptitud se parece a actualización de proporciones de estrate
 ## Práctica y cierre
 
 ### 10. Ejemplo guiado
-p=0,2 y wA/wa=1,5. R0=0,2/0,8=0,25. Tras tres generaciones R3=0,25·1,5³=0,84375. p3=0,84375/1,84375≈0,4576. Está entre cero y uno; con razón uno no cambia.
+$p=0,2$ y $\frac{wA}{wa}=1,5$. $R0=\frac{0,2}{0,8}=0,25$. Tras tres generaciones $R3=0,25\cdot 1,5^{3}=0,84375$. $p3=\frac{0,84375}{1,84375}\approx 0,4576$. Está entre cero y uno; con razón uno no cambia.
 
 ### 11. Ejercicios independientes
-1. p=0,5, wAA=1, wAa=1,2, waa=0,8: calcula p'.
-2. s=0,1 y t=0,3: equilibrio heterocigoto y dirección desde p=0,5.
-3. u=0,02, v=0,01, p0=0,8: equilibrio y p1.
+1. $p=0,5$, wAA=1, wAa=1,2, waa=0,8: calcula p'.
+2. $s=0,1$ y $t=0,3$: equilibrio heterocigoto y dirección desde $p=0,5$.
+3. $u=0,02$, $v=0,01$, $p0=0,8$: equilibrio y p1.
 
 <details>
 <summary>Soluciones paso a paso</summary>
 
-1. q=0,5; contribuciones 0,25,0,6,0,2; suma=1,05. A=0,25+0,6/2=0,55. p'=0,55/1,05≈0,52381.
-2. p*=0,3/0,4=0,75; corchete a p=0,5: 0,3−0,5·0,4=0,1 positivo. pq y aptitud media positivos, p aumenta.
-3. Equilibrio=0,01/0,03=1/3. p1=0,8·0,98+0,2·0,01=0,786. Verifica con recurrencia.
+1. $q=0,5$; contribuciones 0,25,0,6,0,2; suma=1,05. $A=0,25+0,6/2=0,55$. $p'=\frac{0,55}{1,05}\approx 0,52381$.
+2. p*=0,3/0,4=0,75; corchete a $p=0,5$: $0,3-0,5\cdot 0,4=0,1$ positivo. pq y aptitud media positivos, p aumenta.
+3. Equilibrio=0,01/0,03=1/3. $p1=0,8\cdot 0,98+0,2\cdot 0,01=0,786$. Verifica con recurrencia.
 
 </details>
 

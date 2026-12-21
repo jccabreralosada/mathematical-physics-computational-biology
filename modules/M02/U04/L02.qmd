@@ -62,7 +62,7 @@ En ausencia de pérdida de ADN, al final los cuatro núcleos contienen en conjun
 Para $n$ pares de homólogos, imaginemos que cada par se orienta de dos maneras posibles en metafase I; que cada orientación es equiprobable e independiente de las restantes y que ignoramos recombinación. El primer par aporta 2 opciones; para cada opción hay dos del siguiente: 4 combinaciones. Si $N_k=2^k$, añadir un par da $N_{k+1}=2N_k=2^{k+1}$. Por inducción hay $2^n$ combinaciones posibles de cromosomas parentales en un gameto. Cada combinación tiene probabilidad $(1/2)^n$ bajo los supuestos. Humanos típicamente $n=23$, por lo que $2^{23}=8\,388\,608$ combinaciones de origen cromosómico, no de secuencia completa. La unión de dos gametos independientes sería $2^{46}$ combinaciones idealizadas. Cuatro productos de una misma meiosis no son independientes, y recombinación vastamente incrementa las combinaciones posibles de segmentos.
 
 ### 5. Ejemplo con loci
-Si un heterocigoto para dos loci en cromosomas distintos es $AaBb$, la orientación aleatoria da $P(A)=P(a)=1/2$ y $P(B)=P(b)=1/2$. La independencia implica $P(AB)=P(A)P(B)=1/4$ y simétricamente para $Ab,aB,ab$. Para loci cercanos en el mismo cromosoma, las combinaciones no son necesariamente equiprobables. Si los haplotipos son $AB/ab$ y la fracción de gametos recombinantes es $r$, en el modelo simétrico $P(Ab)=P(aB)=r/2$ y $P(AB)=P(ab)=(1-r)/2$. Con $r=0,1$, los dos parentales tienen probabilidad 0,45 y cada recombinante 0,05. La suma 0,45+0,45+0,05+0,05=1 sirve como control. La fracción de recombinación entre dos marcadores no cuenta directamente todos los eventos de entrecruzamiento: intercambios múltiples pueden restaurar las configuraciones parentales.
+Si un heterocigoto para dos loci en cromosomas distintos es $AaBb$, la orientación aleatoria da $P(A)=P(a)=\frac{1}{2}$ y $P(B)=P(b)=\frac{1}{2}$. La independencia implica $P(AB)=P(A)P(B)=\frac{1}{4}$ y simétricamente para $Ab,aB,ab$. Para loci cercanos en el mismo cromosoma, las combinaciones no son necesariamente equiprobables. Si los haplotipos son $\frac{AB}{ab}$ y la fracción de gametos recombinantes es $r$, en el modelo simétrico $P(Ab)=P(aB)=\frac{r}{2}$ y $P(AB)=P(ab)=\frac{1-r}{2}$. Con $r=0,1$, los dos parentales tienen probabilidad 0,45 y cada recombinante 0,05. La suma $0,45+0,45+0,05+0,05=1$ sirve como control. La fracción de recombinación entre dos marcadores no cuenta directamente todos los eventos de entrecruzamiento: intercambios múltiples pueden restaurar las configuraciones parentales.
 
 ### 6. Error de segregación
 La no disyunción es la falta de separación correcta de cromosomas. Para un par, si ambos homólogos se desplazan al mismo polo en meiosis I y II procede normalmente, se obtienen dos productos $n+1$ y dos $n-1$. Si la meiosis I es normal pero en una célula falla la separación de cromátidas en II, se obtienen un $n+1$, un $n-1$ y dos $n$. Contar el par afectado (dos, cero o una copia) y añadir los restantes $n-1$ cromosomas da estos resultados. Son modelos de una sola no disyunción, sin rescate, selección ni otros fallos; no predicen viabilidad.
@@ -70,7 +70,7 @@ La no disyunción es la falta de separación correcta de cromosomas. Para un par
 ## Nivel avanzado
 
 ### 7. Evidencia y escalas
-Microscopía de cromosomas marcados permite seguir asociación y segregación. La localización de marcadores de recombinación indica eventos candidatos, no todas las secuencias finales. Genotipar marcadores parentales y descendencia permite inferir haplotipos y estimar fracción recombinante. Por ejemplo, de 200 productos independientes, 18 recombinantes dan $\hat r=18/200=0,09$, proporción observada que fluctuaría al repetir la muestra. Si se reúnen cuatro productos de cada meiosis, no se debe usar el mismo modelo de muestreo independiente sin estudiar agrupamiento. El análisis formal de incertidumbre se desarrollará en estadística; aquí es importante comprender por qué la unidad biológica define la unidad estadística.
+Microscopía de cromosomas marcados permite seguir asociación y segregación. La localización de marcadores de recombinación indica eventos candidatos, no todas las secuencias finales. Genotipar marcadores parentales y descendencia permite inferir haplotipos y estimar fracción recombinante. Por ejemplo, de 200 productos independientes, 18 recombinantes dan $\hat r=\frac{18}{200}=0,09$, proporción observada que fluctuaría al repetir la muestra. Si se reúnen cuatro productos de cada meiosis, no se debe usar el mismo modelo de muestreo independiente sin estudiar agrupamiento. El análisis formal de incertidumbre se desarrollará en estadística; aquí es importante comprender por qué la unidad biológica define la unidad estadística.
 
 ### 8. Aplicaciones y conexiones
 Los estudios de ligamiento conectan co-segregación de variantes con regiones de interés; estudiar genomas requiere distinguir cromosoma, locus, alelo y haplotipo. Secuenciar una mezcla de células o tejido puede mostrar cambios en dosis aparente, pero cobertura desigual, composición, ploidía y errores de lectura deben controlarse. En investigación biomédica una ganancia o pérdida cromosómica no dice automáticamente cómo ocurrió ni constituye diagnóstico en aislamiento. En cáncer pueden aparecer errores somáticos de segregación mitótica, distintos del ejemplo meiótico de la línea germinal.
@@ -81,21 +81,21 @@ La recombinación varía a lo largo del genoma, entre especies y contextos. No s
 ## Práctica y cierre
 
 ### 10. Ejercicio guiado
-Un organismo diploide tiene 2n=8 y 12 pg de ADN en G1. Calcula estados y combinaciones sin recombinación.
+Un organismo diploide tiene $2n=8$ y 12 pg de ADN en G1. Calcula estados y combinaciones sin recombinación.
 <details>
 <summary>Solución paso a paso</summary>
 
-$n=4$. Tras S: 8 cromosomas, 16 cromátidas y 24 pg ($4C$). Tras división I: 4 cromosomas, 8 cromátidas, 12 pg por núcleo. Tras división II: 4 cromosomas, 4 cromátidas, 6 pg por núcleo. Cuatro núcleos suman 24 pg. Por orientación de cuatro pares hay $2^4=16$ combinaciones posibles, con probabilidad ideal $1/16$ cada una.
+$n=4$. Tras S: 8 cromosomas, 16 cromátidas y 24 pg ($4C$). Tras división I: 4 cromosomas, 8 cromátidas, 12 pg por núcleo. Tras división II: 4 cromosomas, 4 cromátidas, 6 pg por núcleo. Cuatro núcleos suman 24 pg. Por orientación de cuatro pares hay $2^4=16$ combinaciones posibles, con probabilidad ideal $\frac{1}{16}$ cada una.
 </details>
 
 ### 11. Ejercicios independientes
-1. Para haplotipos $AB/ab$ y $r=0,24$, calcula las cuatro probabilidades.
+1. Para haplotipos $\frac{AB}{ab}$ y $r=0,24$, calcula las cuatro probabilidades.
 2. Para $n=5$, compara una no disyunción única en I con una en II.
 
 <details>
 <summary>Soluciones</summary>
 
-1. Recombinantes $Ab,aB$: $0,24/2=0,12$ cada uno; parentales $AB,ab$: $0,76/2=0,38$ cada uno. Suma 1.
+1. Recombinantes $Ab,aB$: $\frac{0,24}{2}=0,12$ cada uno; parentales $AB,ab$: $\frac{0,76}{2}=0,38$ cada uno. Suma 1.
 2. Error I: dos núcleos de 6 cromosomas y dos de 4. Error II: uno de 6, uno de 4, dos de 5. En ambos el total es 20 sin pérdida adicional; distribuir no equivale a cambiar el total.
 </details>
 
@@ -104,7 +104,7 @@ En un experimento ideal se recuperan 100 productos: 45 AB, 40 ab, 8 Ab y 7 aB. C
 <details>
 <summary>Solución razonada</summary>
 
-Recombinantes 8+7=15, total 100, $\hat r=0,15$. El modelo simétrico esperaría 42,5 parentales de cada tipo y 7,5 recombinantes de cada tipo. Las diferencias no bastan para afirmar sesgo: faltan diseño de muestreo, independencia y evaluación de variabilidad. No observar un evento en un conjunto pequeño no implica probabilidad cero.
+Recombinantes $8+7=15$, total 100, $\hat r=0,15$. El modelo simétrico esperaría 42,5 parentales de cada tipo y 7,5 recombinantes de cada tipo. Las diferencias no bastan para afirmar sesgo: faltan diseño de muestreo, independencia y evaluación de variabilidad. No observar un evento en un conjunto pequeño no implica probabilidad cero.
 </details>
 
 ### 13. Laboratorio

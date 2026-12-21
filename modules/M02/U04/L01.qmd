@@ -70,11 +70,11 @@ Definimos $n$ como número de cromosomas de un juego haploide y $C$ como cantida
 ![Contenido relativo de ADN en fases del ciclo.](../../../assets/m02/dna_content.png){fig-alt="Histograma sintético con picos 2C y 4C y una distribución intermedia S; no corresponde a datos experimentales."}
 
 ### 5. Ejemplo cuantitativo: crecimiento
-Si una población homogénea no pierde células y cada célula tiene una tasa constante de división efectiva, se propone $dN/dt=rN$. Separando variables para $N>0$, $dN/N=r\,dt$ e integrando entre 0 y $t$,
+Si una población homogénea no pierde células y cada célula tiene una tasa constante de división efectiva, se propone $\frac{dN}{dt}=rN$. Separando variables para $N>0$, $\frac{dN}{N}=r\,dt$ e integrando entre 0 y $t$,
 
 $$\ln[N(t)/N_0]=rt,\qquad N(t)=N_0e^{rt}.$$
 
-Cuando el número se duplica, $2=e^{rT_d}$, así que $T_d=\ln2/r$. Para 800 células y $T_d=24$ h, $r=0,02888$ h$^{-1}$ y tras 36 h $N=800\,2^{1,5}\simeq2263$. Es una esperanza continua, no una predicción de número entero exacto. Si hay células quiescentes, división no sincronizada, limitación de recursos o muerte, la tasa efectiva puede cambiar. Medir únicamente dos recuentos no identifica por separado división y pérdida.
+Cuando el número se duplica, $2=e^{rT_d}$, así que $T_d=\frac{\ln2}{r}$. Para 800 células y $T_d=24$ h, $r=0,02888$ h$^{-1}$ y tras 36 h $N=800\,2^{1,5}\simeq2263$. Es una esperanza continua, no una predicción de número entero exacto. Si hay células quiescentes, división no sincronizada, limitación de recursos o muerte, la tasa efectiva puede cambiar. Medir únicamente dos recuentos no identifica por separado división y pérdida.
 
 ### 6. Método numérico y experimental
 Citometría de flujo de ADN: un fluoróforo que se une al ADN genera señal aproximadamente proporcional al contenido dentro de condiciones controladas. Se mide intensidad por evento, se excluyen restos y dobles mediante información de área/altura o anchura de pulso y se calibra respecto de una población conocida. Un pico alrededor de $2C$ reúne G1 y potencialmente G0; $4C$ reúne G2/M y puede incluir dobles si no se excluyen. Entre picos se encuentra una población compatible con S. Una incorporación de EdU puede aportar evidencia de síntesis, mientras fosfo-histona H3 puede ayudar a distinguir mitosis. Ninguno es perfecto fuera de condiciones de validación.
@@ -82,7 +82,7 @@ Citometría de flujo de ADN: un fluoróforo que se une al ADN genera señal apro
 ## Nivel avanzado
 
 ### 7. Lectura de evidencia
-En cultivo asincrónico, 60 % de eventos 2C, 25 % intermedios y 15 % 4C no prueban duraciones de 60 %, 25 %, 15 % del ciclo. En una población que crece exponencialmente, las células recién nacidas son más abundantes que las de edad próxima a división. Para un ciclo determinista de duración $T$, la densidad normalizada de edades $a$ es proporcional a $e^{-ra}$, con $r=\ln2/T$; al integrar de 0 a $T$ el factor de normalización resulta $2r$. La fracción acumulada hasta edad $a$ es $2(1-e^{-ra})$. Para un 60 % acumulado, $e^{-ra}=0,7$ y $a/T=-\ln(0,7)/\ln2\simeq0,515$. Esta relación depende de estabilidad, ausencia de muerte, ciclo determinista y clasificación exacta; no debe aplicarse a muestras arbitrarias.
+En cultivo asincrónico, 60 % de eventos 2C, 25 % intermedios y 15 % 4C no prueban duraciones de 60 %, 25 %, 15 % del ciclo. En una población que crece exponencialmente, las células recién nacidas son más abundantes que las de edad próxima a división. Para un ciclo determinista de duración $T$, la densidad normalizada de edades $a$ es proporcional a $e^{-ra}$, con $r=\frac{\ln2}{T}$; al integrar de 0 a $T$ el factor de normalización resulta $2r$. La fracción acumulada hasta edad $a$ es $2(1-e^{-ra})$. Para un 60 % acumulado, $e^{-ra}=0,7$ y $\frac{a}{T}=\frac{-\ln(0{,}7)}{\ln2}\simeq0{,}515$. Esta relación depende de estabilidad, ausencia de muerte, ciclo determinista y clasificación exacta; no debe aplicarse a muestras arbitrarias.
 
 ### 8. Conexiones y aplicación
 Tanto transcripción de genes del ciclo como marcadores proteicos y contenido de ADN aportan capas complementarias. Un aumento de expresión de genes de S en una muestra mezclada puede representar un cambio en proporción de células, no una regulación dentro de cada célula. Más adelante M03 estudiará replicación; los módulos ómicos distinguirán composición, ruido y señal. Antes de interpretar alteraciones en cáncer se necesita dominar fisiología del tejido, controles de medición y contexto patológico.
@@ -93,7 +93,7 @@ No se identifica una célula diploide solo por el pico 2C sin una referencia de 
 ## Práctica y cierre
 
 ### 10. Ejercicio guiado
-Una célula con 2n=10 tiene ADN de 8 pg en G1. ¿Cuántas cromátidas y cuánto ADN en G2 y cada hija?
+Una célula con $2n=10$ tiene ADN de 8 pg en G1. ¿Cuántas cromátidas y cuánto ADN en G2 y cada hija?
 <details>
 <summary>Solución paso a paso</summary>
 
@@ -107,7 +107,7 @@ En G1: 10 cromosomas de una cromátida. En S se duplica cada molécula, no cambi
 <details>
 <summary>Soluciones</summary>
 
-1. $r=\ln(1800/1000)/18=0,03266$ h$^{-1}$; $T_d=\ln2/r=21,2$ h. La estimación es neta.
+1. $r=\frac{\ln(1800/1000)}{18}=0,03266$ h$^{-1}$; $T_d=\frac{\ln2}{r}=21,2$ h. La estimación es neta.
 2. Pueden acumularse células en G2/M o aparecer agregados de dos células G1. Control de singletes con geometría de pulso y marcador mitótico ayudan a separar interpretaciones; verificar viabilidad y referencia de ADN.
 </details>
 

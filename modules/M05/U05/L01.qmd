@@ -60,7 +60,7 @@ $$
 
 ### 2. Media, varianza y error estándar
 
-Para i.i.d. con media μ y varianza σ² finita, E[X̄]=μ y Var(X̄)=σ²/n por independencia y linealidad. El error estándar (SE) es la desviación estándar de la distribución muestral del estimador:
+Para i.i.d. con media μ y varianza σ² finita, $E[X̄]=\mu $ y $\operatorname{Var}(X̄)=\frac{\sigma ^{2}}{n}$ por independencia y linealidad. El error estándar (SE) es la desviación estándar de la distribución muestral del estimador:
 
 $$
 \operatorname{SE}(\bar X)=\frac{\sigma}{\sqrt n},
@@ -75,13 +75,13 @@ $$
 
 ### 3. Ley de los grandes números
 
-Para Y≥0, E[Y]≥aP(Y≥a) porque $Y\ge a\mathbf 1_{\{Y\ge a\}}$. Markov: P(Y≥a)≤E[Y]/a, a>0. Aplicar a (T−E T)², Chebyshev:
+Para $Y\ge 0$, $E[Y]\ge aP(Y\ge a)$ porque $Y\ge a\mathbf 1_{\{Y\ge a\}}$. Markov: $P(Y\ge a)\le\frac{E[Y]}{a}$, $a>0$. Aplicar a (T−E T)², Chebyshev:
 
 $$
 P(|T-\mathbb E T|\ge\epsilon)\le \frac{\operatorname{Var}(T)}{\epsilon^2}.
 $$
 
-Para X̄, límite σ²/(nε²)→0: ley débil para i.i.d. con varianza finita. No afirma que cada observación se acerque a μ, ni garantiza convergencia a verdad si modelo muestral sesgado. La ley fuerte y casos más generales se estudian en A02. TCL describe forma de fluctuaciones escaladas (U04), LGN concentración. Ejemplo σ²=4,n=100,ε=0,5, cota 4/(100·0,25)=0,16, conservadora.
+Para X̄, límite σ²/(nε²)→0: ley débil para i.i.d. con varianza finita. No afirma que cada observación se acerque a μ, ni garantiza convergencia a verdad si modelo muestral sesgado. La ley fuerte y casos más generales se estudian en A02. TCL describe forma de fluctuaciones escaladas (U04), LGN concentración. Ejemplo $\sigma ^{2}=4,n=100,\epsilon =0,5$, cota $\frac{4}{100\cdot 0,25}=0,16$, conservadora.
 
 ### 4. Varianza muestral insesgada
 
@@ -93,13 +93,13 @@ $$
 &=\sum_{i=1}^n(X_i-\mu)^2\\
 &\quad-n(\bar X-\mu)^2.
 \end{aligned}
-$$ Esperanza primer término nσ², segundo n Var(X̄)=σ², diferencia (n−1)σ². Así el estimador
+$$ Esperanza primer término nσ², segundo n $\operatorname{Var}(X̄)=\sigma ^{2}$, diferencia (n−1)σ². Así el estimador
 
 $$
 s^2=\frac{1}{n-1}\sum_{i=1}^n(X_i-\bar X)^2
 $$
 
-es insesgado. Divisor n produce promedio de cuadrados observado pero E=(n−1)σ²/n. n−1 grados de libertad: desviaciones tienen restricción suma cero. s=√s² no necesariamente insesgada por concavidad de raíz.
+es insesgado. Divisor n produce promedio de cuadrados observado pero $E=\frac{(n-1)\sigma ^{2}}{n}$. n−1 grados de libertad: desviaciones tienen restricción suma cero. s=√s² no necesariamente insesgada por concavidad de raíz.
 
 ### 5. Verosimilitud y máxima verosimilitud
 
@@ -140,7 +140,7 @@ $$
 Esto supone que los datos no son todos iguales. No todos los estimadores de máxima verosimilitud son insesgados.
 
 ### 6. Método de momentos y remuestreo
-Igualar momento empírico a teórico: en Poisson E[X]=λ ⇒ estimador media, también MLE ($\ell(\lambda)=-n\lambda+\sum_i x_i\ln\lambda-\sum_i\ln(x_i!)$). Bootstrap no paramétrico: remuestrear n observaciones con reemplazo de muestra, recalcular estadístico B veces; SD de réplicas aproxima error estándar bajo condiciones. Si observaciones anidadas, remuestrear unidades independientes (donantes) no células como si independientes. Bootstrap no corrige sesgo de selección ni inventa variación ausente.
+Igualar momento empírico a teórico: en Poisson $E[X]=\lambda $ ⇒ estimador media, también MLE ($\ell(\lambda)=-n\lambda+\sum_i x_i\ln\lambda-\sum_i\ln(x_i!)$). Bootstrap no paramétrico: remuestrear n observaciones con reemplazo de muestra, recalcular estadístico B veces; SD de réplicas aproxima error estándar bajo condiciones. Si observaciones anidadas, remuestrear unidades independientes (donantes) no células como si independientes. Bootstrap no corrige sesgo de selección ni inventa variación ausente.
 
 ## Nivel avanzado
 
@@ -197,18 +197,18 @@ Promedios temporales de un proceso físico no equivalen a muestra i.i.d.; sería
 ## Práctica y cierre
 
 ### 10. Ejemplo guiado
-Datos 1,2,3,6: x̄=3; cuadrados 4+1+0+9=14. s²=14/3=4,6667, SE=√(14/3)/2≈1,0801. MLE var normal=14/4=3,5. Con Bernoulli k=7 de n=10, p̂=0,7, SE plug-in=√(0,21/10)=0,1449.
+Datos 1,2,3,6: $\bar x =3$; cuadrados $4+1+0+9=14$. $s^{2}=\frac{14}{3}=4,6667$, SE=√(14/3)/2≈1,0801. MLE var normal=14/4=3,5. Con Bernoulli $k=7$ de $n=10$, $p̂=0,7$, SE plug-in=√(0,21/10)=0,1449.
 
 ### 11. Ejercicios independientes
-1. σ=8, n=64, SE; n necesario para SE=0,5.
+1. $\sigma =8$, $n=64$, SE; n necesario para SE=0,5.
 2. Deriva MLE de Poisson para suma 15 de 5 observaciones.
 3. Estimador sesgo 2 y varianza 3: MSE; compara otro insesgado varianza 6.
 
 <details>
 <summary>Soluciones paso a paso</summary>
 
-1. 8/√64=1; 8/√n=0,5 ⇒ √n=16 ⇒ n=256.
-2. ℓ=−5λ+15lnλ+const; ℓ'=−5+15/λ=0 ⇒ λ=3; ℓ''=−15/λ²<0.
+1. 8/√64=1; 8/√n=0,5 ⇒ √n=16 ⇒ $n=256$.
+2. ℓ=−5λ+15lnλ+const; $ℓ'=-5+15/\lambda =0$ ⇒ $\lambda =3$; $ℓ''=\frac{-15}{\lambda ^{2}}<0$.
 3. MSE=3+2²=7; segundo MSE=6; segundo menor bajo pérdida cuadrática.
 
 </details>

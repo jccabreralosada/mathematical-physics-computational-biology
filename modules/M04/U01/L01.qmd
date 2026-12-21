@@ -40,7 +40,7 @@ La evolución biológica explica cómo cambian características heredables de po
 Una población (population) reúne individuos de una especie en espacio y tiempo definidos, entre quienes puede haber reproducción o intercambio de genes. Es una definición operativa: para analizar datos hay que especificar los límites espaciales y temporales. El acervo génico (gene pool) comprende las variantes genéticas de esa población. La frecuencia alélica es fracción de copias de un locus que llevan un alelo; la genotípica es fracción de individuos de un genotipo. No son intercambiables.
 
 ### 2. Contar copias
-Supongamos un autosoma diploide con alelos A y a. Cada individuo aporta dos copias. En 36 AA, 48 Aa y 16 aa, tenemos 100 individuos y 200 copias. Los AA aportan 72 copias A, los Aa 48 y los aa ninguna. Por tanto p=120/200=0,60. Para a, q=80/200=0,40. La frecuencia Aa es 48/100=0,48. La frecuencia de heterocigotos no es la frecuencia del alelo menos abundante.
+Supongamos un autosoma diploide con alelos A y a. Cada individuo aporta dos copias. En 36 AA, 48 Aa y 16 aa, tenemos 100 individuos y 200 copias. Los AA aportan 72 copias A, los Aa 48 y los aa ninguna. Por tanto $p=\frac{120}{200}=0,60$. Para a, $q=\frac{80}{200}=0,40$. La frecuencia Aa es $\frac{48}{100}=0,48$. La frecuencia de heterocigotos no es la frecuencia del alelo menos abundante.
 
 En general, con conteos $n_{AA},n_{Aa},n_{aa}$ y $N=n_{AA}+n_{Aa}+n_{aa}>0$,
 
@@ -60,7 +60,7 @@ La normalización se obtiene de $(p+q)^2=1$. En la siguiente generación, contar
 ![Curvas calculadas: AA sólida, Aa discontinua, aa punteada; eje p de frecuencia A.](../../../assets/m04/hardy.png){fig-alt="Curvas calculadas: AA sólida, Aa discontinua, aa punteada; eje p de frecuencia A."}
 
 ### 4. Conteos esperados y estructura poblacional
-Con N=100, p=0,6, esperados 36,48,16. En una muestra de 45 AA,30 Aa,25 aa, p=(90+30)/200=0,6, pero H observada 0,30. Una mezcla de dos poblaciones que se aparean internamente puede explicar la diferencia sin selección: si mitad tiene p=0,9 y mitad 0,3, media 0,6 y H promedio $(2·0,9·0,1+2·0,3·0,7)/2=0,30$. En general con pesos $w_i$, $ \bar p=\sum_i w_ip_i$, $\sum_i w_i=1$,
+Con $N=100$, $p=0,6$, esperados 36,48,16. En una muestra de 45 AA,30 Aa,25 aa, $p=\frac{90+30}{200}=0,6$, pero H observada 0,30. Una mezcla de dos poblaciones que se aparean internamente puede explicar la diferencia sin selección: si mitad tiene $p=0,9$ y mitad 0,3, media 0,6 y H promedio $\frac{2·0,9·0,1+2·0,3·0,7}{2}=0,30$. En general con pesos $w_i$, $ \bar p=\sum_i w_ip_i$, $\sum_i w_i=1$,
 
 $$2\bar p(1-\bar p)-\sum_i 2w_ip_i(1-p_i)$$
 $$=2(\sum_i w_ip_i^2-\bar p^2).$$
@@ -68,10 +68,10 @@ $$=2(\sum_i w_ip_i^2-\bar p^2).$$
 El paréntesis equivale a $\sum_i w_i(p_i-\bar p)^2$, no negativo. Se prueba el déficit de heterocigotos por mezcla (efecto Wahlund). No es prueba única de estructura.
 
 ### 5. Discrepancia entre modelo y observación
-La discrepancia de Pearson suma $(O-E)^2/E$ por categoría con esperado positivo. Para 45,30,25 frente a 36,48,16: 81/36+324/48+81/16=14,0625. No es probabilidad ni diagnóstico. Bajo muestreo independiente, esperados suficientemente grandes y nulo correcto, la referencia asintótica para dos alelos con p estimado tiene un grado de libertad: tres conteos menos una restricción de suma y un parámetro ajustado. La justificación asintótica se reserva a M05/A02; en variantes raras conviene un método exacto. Datos faltantes, errores de genotipado y parentesco alteran interpretación.
+La discrepancia de Pearson suma $\frac{(O-E)^2}{E}$ por categoría con esperado positivo. Para 45,30,25 frente a 36,48,16: $81/36+324/48+81/16=14,0625$. No es probabilidad ni diagnóstico. Bajo muestreo independiente, esperados suficientemente grandes y nulo correcto, la referencia asintótica para dos alelos con p estimado tiene un grado de libertad: tres conteos menos una restricción de suma y un parámetro ajustado. La justificación asintótica se reserva a M05/A02; en variantes raras conviene un método exacto. Datos faltantes, errores de genotipado y parentesco alteran interpretación.
 
 ### 6. Implementación y controles
-El algoritmo toma tres enteros no negativos, valida N positivo, calcula p y el vector de esperados. No redondear antes de calcular discrepancia. Si p=0 y solo hay aa, esperados AA/Aa son cero: no dividir por cero. Complejidad constante por locus. Comprueba que esperados suman N y que p reconstruida coincide con la original.
+El algoritmo toma tres enteros no negativos, valida N positivo, calcula p y el vector de esperados. No redondear antes de calcular discrepancia. Si $p=0$ y solo hay aa, esperados AA/Aa son cero: no dividir por cero. Complejidad constante por locus. Comprueba que esperados suman N y que p reconstruida coincide con la original.
 
 ## Nivel avanzado
 
@@ -87,19 +87,19 @@ Un modelo nulo de independencia también es útil en física o en mezcla de grup
 ## Práctica y cierre
 
 ### 10. Ejemplo guiado
-En 50 individuos hay 20 AA,20 Aa,10 aa. Copias A=40+20=60 de 100: p=0,6; q=0,4. Esperados 18,24,8. H observada=0,4, esperada=0,48. Discrepancia=4/18+16/24+4/8=1,389. No afirmar mecanismo causal.
+En 50 individuos hay 20 AA,20 Aa,10 aa. Copias $A=40+20=60$ de 100: $p=0,6$; $q=0,4$. Esperados 18,24,8. H observada=0,4, esperada=0,48. Discrepancia=4/18+16/24+4/8=1,389. No afirmar mecanismo causal.
 
 ### 11. Ejercicios independientes
 1. Para 80 AA,40 Aa,80 aa, calcula p, H esperada y observada y discrepancia.
-2. Dos grupos de igual peso tienen p=0,2 y 0,8. Deriva diferencia de heterocigosis agregada.
-3. Explica por qué p=0,5 no significa que mitad de individuos sean AA.
+2. Dos grupos de igual peso tienen $p=0,2$ y 0,8. Deriva diferencia de heterocigosis agregada.
+3. Explica por qué $p=0,5$ no significa que mitad de individuos sean AA.
 
 <details>
 <summary>Soluciones paso a paso</summary>
 
-1. N=200, A=160+40=200; p=200/400=0,5. H esperada=2·0,25=0,5, observada=40/200=0,2. Esperados 50,100,50; discrepancia=900/50+3600/100+900/50=72.
-2. Media=0,5; H agregada esperada=0,5. Internamente H=2·0,2·0,8=0,32 para ambos. Diferencia=0,18, igual a 2·[(0,2−0,5)²+(0,8−0,5)²]/2.
-3. AA aporta dos A; Aa aporta uno. En unión aleatoria AA=0,25 y Aa=0,5, luego p=0,25+0,25=0,5.
+1. $N=200$, $A=160+40=200$; $p=\frac{200}{400}=0,5$. H esperada=2·0,25=0,5, observada=40/200=0,2. Esperados 50,100,50; discrepancia=900/50+3600/100+900/50=72.
+2. Media=0,5; H agregada esperada=0,5. Internamente $H=2\cdot 0,2\cdot 0,8=0,32$ para ambos. Diferencia=0,18, igual a 2·[(0,2−0,5)²+(0,8−0,5)²]/2.
+3. AA aporta dos A; Aa aporta uno. En unión aleatoria $AA=0,25$ y $Aa=0,5$, luego $p=0,25+0,25=0,5$.
 
 </details>
 

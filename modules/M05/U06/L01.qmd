@@ -190,7 +190,7 @@ $$
 \operatorname{Cov}(\widehat\beta\mid X)=\sigma^2(X^TX)^{-1}.
 $$
 
-En regresión simple, si $S_{xx}=\sum_i(x_i-\bar x)^2>0$, la varianza de la pendiente es $\sigma^2/S_{xx}$. Definimos el proyector
+En regresión simple, si $S_{xx}=\sum_i(x_i-\bar x)^2>0$, la varianza de la pendiente es $\frac{\sigma^2}{S_{xx}}$. Definimos el proyector
 
 $$
 H=X(X^TX)^{-1}X^T.
@@ -227,7 +227,7 @@ $$
 Para nueva fila $x_0^T$, la varianza de estimar la media es $\sigma^2x_0^T(X^TX)^{-1}x_0$; predecir una observación futura independiente añade $\sigma^2$.
 
 ### 5. Regresión múltiple y confusión
-Y=β₀+β₁X+β₂Z+ε. Coeficiente β₁ es cambio medio asociado a X manteniendo Z fija. Si se omite Z, pendiente poblacional simple Cov(X,Y)/Var X=β₁+β₂Cov(X,Z)/Var X bajo E[ε|X,Z]=0. Derivación: linealidad de covarianza y Cov(X,ε)=0 por esperanza condicional. Si Z asociado a X y Y, aparece sesgo de variable omitida respecto al coeficiente ajustado. Ajustar por mediadores o variables de selección puede también distorsionar estimandos causales; no ajustar todo automáticamente. Si X y Z colineales, imposible separar efectos sin restricciones.
+$Y=\beta _{0}+\beta _{1}X+\beta _{2}Z+\epsilon $. Coeficiente β₁ es cambio medio asociado a X manteniendo Z fija. Si se omite Z, pendiente poblacional simple Cov(X,Y)/Var $X=\beta _{1}+\beta _{2}\operatorname{Cov}(X,Z)/\operatorname{Var}$ X bajo E[ε|X,Z]=0. Derivación: linealidad de covarianza y $\operatorname{Cov}(X,\epsilon )=0$ por esperanza condicional. Si Z asociado a X y Y, aparece sesgo de variable omitida respecto al coeficiente ajustado. Ajustar por mediadores o variables de selección puede también distorsionar estimandos causales; no ajustar todo automáticamente. Si X y Z colineales, imposible separar efectos sin restricciones.
 
 ### 6. Diagnóstico
 Graficar residuos frente a ajustados permite buscar curvatura o dispersión no constante; Q–Q permite revisar colas. Investigar observaciones influyentes y documentar su origen, no descartarlas por inconveniencia.
@@ -247,7 +247,7 @@ $$
 \frac{(y_i-x_i^T\beta)^2}{\sigma_i^2}.
 $$
 
-Maximizar respecto a $\beta$ equivale a mínimos cuadrados ponderados, con pesos $w_i=1/\sigma_i^2$. Cuando las varianzas no se conocen, se puede modelarlas o emplear errores estándar robustos bajo sus condiciones de validez. No corrigen confusión, dependencia ni una media mal especificada. Validar por sujeto/lote, no dividir réplicas de un donante entre entrenamiento y prueba.
+Maximizar respecto a $\beta$ equivale a mínimos cuadrados ponderados, con pesos $w_i=\frac{1}{\sigma_i^2}$. Cuando las varianzas no se conocen, se puede modelarlas o emplear errores estándar robustos bajo sus condiciones de validez. No corrigen confusión, dependencia ni una media mal especificada. Validar por sujeto/lote, no dividir réplicas de un donante entre entrenamiento y prueba.
 
 ## Nivel avanzado
 
@@ -308,20 +308,20 @@ Regresión de calibración instrumental en física y modelos salariales en econo
 ## Práctica y cierre
 
 ### 10. Ejemplo guiado
-x=(0,1,2), y=(1,2,4): x̄=1,ȳ=7/3. $S_{xx}=2$, $S_{xy}=3$, b₁=1,5, b₀=5/6. ŷ=(5/6,7/3,23/6); residuos (1/6,−1/3,1/6); SSE=1/6. SST=14/3; R²=1−(1/6)/(14/3)=27/28. n−p=1, $s_e^2=\frac16$; $\operatorname{SE}(\hat\beta_1)=\sqrt{1/12}\approx0{,}2887$ con supuestos. Alto R² con tres puntos no garantiza generalización.
+$x=(0,1,2)$, $y=(1,2,4)$: $\bar x =1,\bar y =\frac{7}{3}$. $S_{xx}=2$, $S_{xy}=3$, $b_{1}=1,5$, $b_{0}=\frac{5}{6}$. $\hat y =(5/6,7/3,23/6)$; residuos (1/6,−1/3,1/6); SSE=1/6. SST=14/3; $R^{2}=1-(1/6)/(14/3)=\frac{27}{28}$. $n-p=1$, $s_e^2=\frac16$; $\operatorname{SE}(\hat\beta_1)=\sqrt{1/12}\approx0{,}2887$ con supuestos. Alto R² con tres puntos no garantiza generalización.
 
 ### 11. Ejercicios independientes
-1. Ajusta x=(1,2,3), y=(2,4,6).
-2. β₁=1, β₂=3, Cov(X,Z)=2, Var X=4. Pendiente sin Z.
-3. En GLM log con β=ln2, efecto de subir x una unidad.
+1. Ajusta $x=(1,2,3)$, $y=(2,4,6)$.
+2. $\beta _{1}=1$, $\beta _{2}=3$, $\operatorname{Cov}(X,Z)=2$, Var $X=4$. Pendiente sin Z.
+3. En GLM log con $\beta =\ln 2$, efecto de subir x una unidad.
 4. Si $Y=2+3X+\varepsilon$, con $\varepsilon\mid X=x\sim\mathcal N(0,4)$, determina la ley de $Y$ dado $X=1$ y $X=2$. ¿Qué cambia si la varianza es $4x^2$?
 
 <details>
 <summary>Soluciones paso a paso</summary>
 
-1. x̄=2,ȳ=4; Sxx=2, Sxy=4; b₁=2,b₀=0; residuos cero. No estima ruido poblacional razonablemente con datos perfectos artificiales.
-2. 1+3·2/4=2,5; diferencia 1,5 por omisión.
-3. μ(x+1)/μ(x)=exp(β)=2; multiplicador, no +2 unidades.
+1. $\bar x =2,\bar y =4$; Sxx=2, Sxy=4; $b_{1}=2,b_{0}=0$; residuos cero. No estima ruido poblacional razonablemente con datos perfectos artificiales.
+2. $1+3\cdot 2/4=2,5$; diferencia 1,5 por omisión.
+3. $\frac{\mu (x+1)}{\mu (x)}=\exp (\beta )=2$; multiplicador, no +2 unidades.
 4. Sustituir en la media da $2+3(1)=5$ y $2+3(2)=8$. Por traslación de la normal,
 
    $$

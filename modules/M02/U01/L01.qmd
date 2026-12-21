@@ -67,7 +67,7 @@ El último ancestro común universal (LUCA) es un ancestro inferido de los linaj
 
 ### 3. Formulación matemática: geometría y disponibilidad de materia
 
-Una esfera de radio positivo r tiene área superficial $A=4\pi r^2$ y volumen $V=4\pi r^3/3$. La superficie se obtiene integrando circunferencias elementales con factor geométrico; el volumen puede deducirse sumando capas esféricas de grosor diferencial:
+Una esfera de radio positivo r tiene área superficial $A=4\pi r^2$ y volumen $V=\frac{4\pi r^3}{3}$. La superficie se obtiene integrando circunferencias elementales con factor geométrico; el volumen puede deducirse sumando capas esféricas de grosor diferencial:
 
 $$V(r)=\int_0^r 4\pi s^2\,ds=\frac{4\pi r^3}{3}.$$
 
@@ -75,7 +75,7 @@ La relación área/volumen es
 
 $$\frac{A}{V}=\frac{4\pi r^2}{4\pi r^3/3}=\frac{3}{r}.$$
 
-Tiene dimensión longitud inversa. Si la entrada total de nutriente se aproxima como $jA$ (j: mol por área y tiempo), y consumo homogéneo como $qV$ (q: mol por volumen y tiempo), el balance es $dn/dt=jA-qV$. En estado estacionario ideal se requiere $jA=qV$, o $q=3j/r$. Si se mantiene j, aumentar r reduce la capacidad de entrada por volumen. Esto no demuestra un radio universal de células: geometría, transporte, reservas, demanda y estructuras internas cambian j y q. Es un argumento físico de escala, no una ley biológica sin excepciones.
+Tiene dimensión longitud inversa. Si la entrada total de nutriente se aproxima como $jA$ (j: mol por área y tiempo), y consumo homogéneo como $qV$ (q: mol por volumen y tiempo), el balance es $\frac{dn}{dt}=jA-qV$. En estado estacionario ideal se requiere $jA=qV$, o $q=\frac{3j}{r}$. Si se mantiene j, aumentar r reduce la capacidad de entrada por volumen. Esto no demuestra un radio universal de células: geometría, transporte, reservas, demanda y estructuras internas cambian j y q. Es un argumento físico de escala, no una ley biológica sin excepciones.
 
 ![Relación superficie/volumen para esferas, calculada con 3/r. Una célula más grande tiene menos área por unidad de volumen; no se representan datos experimentales.](../../../assets/m02/scale.png){fig-alt="Gráfico decreciente de área dividida por volumen frente al radio en micrómetros; la curva se reduce a la mitad al duplicar el radio."}
 
@@ -87,13 +87,13 @@ Un sistema de replicadores sin frontera puede perder productos por difusión. En
 
 ### 5. Solución analítica y casos límite
 
-Ejemplo: comparar radios 2 y 10 µm. Para 2, A=16π ≈50,27 µm² y V=32π/3≈33,51 µm³. A/V=1,5 µm⁻¹. Para 10, A=400π≈1256,64 y V=4000π/3≈4188,79; A/V=0,3 µm⁻¹. El segundo radio es cinco veces mayor, la superficie 25 veces y el volumen 125 veces. No concluyas que la célula grande tiene menos área absoluta: tiene más, pero relativamente menos por volumen. La relación diverge si r tiende a cero; ese límite matemático no describe una célula por debajo de escalas moleculares. Microvellosidades, forma extendida y sistemas de transporte alteran la comparación.
+Ejemplo: comparar radios 2 y 10 µm. Para 2, $A=16\pi $ ≈50,27 µm² y $V=\frac{32\pi}{3}\approx 33,51$ µm³. $\frac{A}{V}=1,5$ µm⁻¹. Para 10, $A=400\pi \approx 1256,64$ y $V=\frac{4000\pi}{3}\approx 4188,79$; $\frac{A}{V}=0,3$ µm⁻¹. El segundo radio es cinco veces mayor, la superficie 25 veces y el volumen 125 veces. No concluyas que la célula grande tiene menos área absoluta: tiene más, pero relativamente menos por volumen. La relación diverge si r tiende a cero; ese límite matemático no describe una célula por debajo de escalas moleculares. Microvellosidades, forma extendida y sistemas de transporte alteran la comparación.
 
 El volumen de una vesícula de 1 µm de radio es unos 4,19 µm³. Un micrómetro cúbico equivale a $10^{-15}$ L. A 1 µM de moléculas y mezcla ideal, el número promedio es $10^{-6}(4,19\times10^{-15})(6,022\times10^{23})\approx2523$. A 1 nM serían unas 2,52 moléculas en promedio. No existen 0,52 moléculas de una especie individual: las concentraciones a número bajo son descripciones de promedios. Esto anticipa por qué modelos estocásticos de reacciones pueden ser necesarios.
 
 ### 6. Método numérico y controles
 
-En el laboratorio se varía r y se calculan A, V y A/V; prueba r=1, 2, 4 y verifica que duplicar multiplica A por 4, V por 8 y divide A/V por 2. Rechaza radio cero o negativo como entrada. Para un caso no esférico no reutilices fórmula: para cubo de arista a, seis caras de área a² dan A/V=6/a. A igual volumen, la forma modifica superficie. No todos los problemas requieren simulación: aquí la fórmula exacta sirve de referencia computacional.
+En el laboratorio se varía r y se calculan A, V y A/V; prueba $r=1$, 2, 4 y verifica que duplicar multiplica A por 4, V por 8 y divide A/V por 2. Rechaza radio cero o negativo como entrada. Para un caso no esférico no reutilices fórmula: para cubo de arista a, seis caras de área a² dan $\frac{A}{V}=\frac{6}{a}$. A igual volumen, la forma modifica superficie. No todos los problemas requieren simulación: aquí la fórmula exacta sirve de referencia computacional.
 
 ## Nivel avanzado
 
@@ -119,7 +119,7 @@ Una empresa que crece en volumen de operaciones puede requerir mayor capacidad d
 
 ### 11. Práctica guiada
 
-Una esfera de r=3 µm tiene A=36π µm² y V=36π µm³. Dividiendo A/V=1 µm⁻¹. Si r=6, A=144π y V=288π; cociente 0,5 µm⁻¹. Para j=2 mol/(m²·s) hipotéticos y q=1 mol/(m³·s), no insertes radios en µm: primero convertir r a m. La comparación evita mezclar escalas entre j y q.
+Una esfera de $r=3$ µm tiene $A=36\pi $ µm² y $V=36\pi $ µm³. Dividiendo $\frac{A}{V}=1$ µm⁻¹. Si $r=6$, $A=144\pi $ y $V=288\pi $; cociente 0,5 µm⁻¹. Para $j=2$ mol/(m²·s) hipotéticos y $q=1$ mol/(m³·s), no insertes radios en µm: primero convertir r a m. La comparación evita mezclar escalas entre j y q.
 
 ### 12. Práctica independiente
 

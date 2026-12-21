@@ -52,20 +52,26 @@ Si hebra molde 3′-TACGGAATT-5′, ARN 5′-AUGCCUUAA-3′; complementación ma
 ### 4. Balance de abundancia de ARN
 Sea $m(t)$ número esperado de moléculas de un ARN en una población o célula ideal. Supón producción constante $\alpha$ moléculas/min y degradación proporcional $\gamma m$ moléculas/min, $\gamma>0$. En $\Delta t$ cambio esperado $(\alpha-\gamma m)\Delta t$. Por definición derivada,
 $$\frac{dm}{dt}=\alpha-\gamma m.$$
-Estacionario $m_*=\alpha/\gamma$. Restar esta solución constante, $u=m-m_*$, da $du/dt=-\gamma u$. Separando e integrando (con solución cero incluida), $u(t)=u_0 e^{-\gamma t}$. Así,
+Estacionario $m_*=\frac{\alpha}{\gamma}$. Restar esta solución constante, $u=m-m_*$, da $\frac{du}{dt}=-\gamma u$. Separando e integrando (con solución cero incluida), $u(t)=u_0 e^{-\gamma t}$. Así,
 $$m(t)=m_*+[m(0)-m_*]e^{-\gamma t}.$$
-Con producción apagada $\alpha=0$, semivida $t_{1/2}=\ln2/\gamma$, derivada de $m(t)/m(0)=1/2$. Si $\alpha=12$ moléculas/min y $\gamma=0,2$ min⁻¹, equilibrio 60. Desde cero, después de 5 min $60(1-e^{-1})=37,93$. La cantidad esperada no tiene por qué ser entera; una célula individual contiene número discreto.
+Con producción apagada $\alpha=0$, semivida $t_{1/2}=\frac{\ln2}{\gamma}$, derivada de $\frac{m(t)}{m(0)}=\frac{1}{2}$. Si $\alpha=12$ moléculas/min y $\gamma=0,2$ min⁻¹, equilibrio 60. Desde cero, después de 5 min $60(1-e^{-1})=37,93$. La cantidad esperada no tiene por qué ser entera; una célula individual contiene número discreto.
 
 ### 5. Procesamiento y compartimentos
 Sea p pre-ARN, m ARN maduro; producción $\alpha$, maduración k, pérdidas $\delta_p,\delta_m$. Balances lineales:
 $$\frac{dp}{dt}=\alpha-(k+\delta_p)p,$$
 $$\frac{dm}{dt}=kp-\delta_m m.$$
-El flujo kp sale de pre-ARN y entra en maduro; sumando se cancela, prueba contable. Para tasas positivas, $p_*=\alpha/(k+\delta_p)$, $m_*=\alpha k/[(k+\delta_p)\delta_m]$. Si $\delta_p=0$, a equilibrio todo flujo alfa alcanza maduro aunque k cambie, por lo que $m_*=\alpha/\delta_m$. Con $\delta_p>0$ aumentar k puede aumentar producción madura competitivamente. Modelo ignora splicing alternativo, transporte y saturación, útil para separar hipótesis.
+El flujo kp sale de pre-ARN y entra en maduro; sumando se cancela, prueba contable. Para tasas positivas, $p_*=\frac{\alpha}{k+\delta_p}$, $m_*=\frac{\alpha k}{[(k+\delta_p)\delta_m]}$. Si $\delta_p=0$, a equilibrio todo flujo alfa alcanza maduro aunque k cambie, por lo que $m_*=\frac{\alpha}{\delta_m}$. Con $\delta_p>0$ aumentar k puede aumentar producción madura competitivamente. Modelo ignora splicing alternativo, transporte y saturación, útil para separar hipótesis.
 
 ### 6. Evidencia y medición
 Ensayos de ARN naciente pueden estimar actividad de síntesis; qPCR con retrotranscripción estima abundancia de un transcrito objetivo en condiciones controladas; RNA-seq recupera fragmentos de ARN preparados en bibliotecas. Lecturas en exón compartido no identifican una isoforma; uniones específicas proporcionan evidencia adicional. Un conteo por gen se afecta por profundidad, longitud, composición, captura y normalización. Una medición puntual no separa producción y degradación. Para distinguirlas se requieren datos temporales o ensayos independientes, sin asumir que inhibir un proceso deja los demás iguales.
 
-**Transcripción y degradación dependientes de historia.** Si el sistema está inicialmente en equilibrio m0=α0/γ y en t=0 α pasa a α1, la solución m(t)=α1/γ+(α0−α1)e^(−γt)/γ describe un cambio de nivel, no cambio instantáneo de cantidad. Una inhibición ideal de síntesis corresponde α1=0. Para α0=10, α1=20 y γ=0,2 min⁻¹, el ARN pasa de 50 hacia 100, y a cinco min alcanza 81,61. Una serie temporal demasiado breve puede mostrar aumento pequeño aun cuando el nuevo equilibrio sea grande. Si un ARN inicialmente se mide en un tejido con composición no estable, la curva observada agrega poblaciones con tasas distintas y una única constante de decaimiento puede no ajustarse. El modelo permite diseñar una pregunta de investigación: ¿se explica la observación por cambio de producción, vida media o composición? Se cotejan cantidades absolutas, normalización, contexto de medición y observación independiente de producción.
+**Transcripción y degradación dependientes de historia.** Si el sistema está inicialmente en equilibrio $m_0=\frac{\alpha_0}{\gamma}$ y en $t=0$ $\alpha$ pasa a $\alpha_1$, la solución es
+
+$$
+m(t)=\frac{\alpha_1}{\gamma}+\frac{\alpha_0-\alpha_1}{\gamma}e^{-\gamma t}.
+$$
+
+La expresión describe un cambio de nivel, no cambio instantáneo de cantidad. Una inhibición ideal de síntesis corresponde $\alpha_1=0$. Para $\alpha_0=10$, $\alpha_1=20$ y $\gamma =0,2$ min⁻¹, el ARN pasa de 50 hacia 100, y a cinco min alcanza 81,61. Una serie temporal demasiado breve puede mostrar aumento pequeño aun cuando el nuevo equilibrio sea grande. Si un ARN inicialmente se mide en un tejido con composición no estable, la curva observada agrega poblaciones con tasas distintas y una única constante de decaimiento puede no ajustarse. El modelo permite diseñar una pregunta de investigación: ¿se explica la observación por cambio de producción, vida media o composición? Se cotejan cantidades absolutas, normalización, contexto de medición y observación independiente de producción.
 
 ## Nivel avanzado
 
@@ -85,7 +91,7 @@ Molde escrito 5′-CTATTCCAT-3′. Encuentra ARN y calcula semivida si gamma=0,0
 <details>
 <summary>Solución paso a paso</summary>
 
-Invertir y complementar da 5′-ATGGAATAG-3′; sustituir T por U: AUGGAAUAG. Semivida $\ln2/0,05=13,86$ min. La secuencia no implica que necesariamente exista transcrito en una célula real.
+Invertir y complementar da 5′-ATGGAATAG-3′; sustituir T por U: AUGGAAUAG. Semivida $\frac{\ln2}{0,05}=13,86$ min. La secuencia no implica que necesariamente exista transcrito en una célula real.
 </details>
 
 ### 11. Ejercicios independientes

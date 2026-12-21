@@ -50,10 +50,10 @@ En bacterias suele haber replicación desde origen de un cromosoma circular (hay
 Meselson y Stahl distinguieron ADN de densidad diferente al cambiar el medio isotópico y analizar bandas de ADN. En un modelo con dos cadenas marcadas inicialmente, tras una generación cada molécula tiene una pesada y otra ligera, produciendo densidad intermedia. Tras dos, la mitad es híbrida y mitad ligera. Una hipótesis conservativa habría predicho moléculas pesadas intactas y nuevas ligeras ya tras primera generación; una dispersiva puede producir densidades intermedias que cambian sin dos grupos discretos. La comparación de predicciones permitió distinguir mecanismos. No se deduce la secuencia de bases a partir de densidad.
 
 ### 4. Modelo de fracción marcada
-Sean $N_0$ moléculas con dos cadenas pesadas. Tras n rondas ideales de duplicación completa, $N_n=N_0 2^n$ por recurrencia $N_{n+1}=2N_n$. Para $n\ge1$, cada una de las $2N_0$ cadenas originales está en un dúplex diferente con una cadena nueva ligera. El número híbrido permanece $2N_0$, así que fracción híbrida $2N_0/(N_0 2^n)=2^{1-n}$. Fracción ligera $1-2^{1-n}$. En n=4 es 1/8 híbrida. El modelo supone ausencia de recambio o pérdida, sincronía y que no se incorporan nuevas etiquetas pesadas. La etiqueta sigue cadenas, no genes.
+Sean $N_0$ moléculas con dos cadenas pesadas. Tras n rondas ideales de duplicación completa, $N_n=N_0 2^n$ por recurrencia $N_{n+1}=2N_n$. Para $n\ge1$, cada una de las $2N_0$ cadenas originales está en un dúplex diferente con una cadena nueva ligera. El número híbrido permanece $2N_0$, así que fracción híbrida $\frac{2N_0}{N_0 2^n}=2^{1-n}$. Fracción ligera $1-2^{1-n}$. En $n=4$ es 1/8 híbrida. El modelo supone ausencia de recambio o pérdida, sincronía y que no se incorporan nuevas etiquetas pesadas. La etiqueta sigue cadenas, no genes.
 
 ### 5. Velocidad, orígenes y tiempo
-Una región ideal de longitud L, replicada desde un origen central con dos horquillas de velocidad v, completa cuando cada recorre L/2: $T=L/(2v)$. Si L=120 kb y v=1000 bp/min, $T=60$ min. Para m regiones idénticas de longitud L/m iniciadas simultáneamente, $T=L/(2mv)$ si no hay sobreposición ni parada. En realidad cada origen puede activarse a distinta hora, las horquillas cambian de velocidad y se encuentran; duración no obtenible por dividir todo el ADN por la suma de velocidades instantáneas. Si una horquilla se detiene, la otra puede avanzar más, pero el tiempo dependerá de reinicio y orígenes vecinos. Una medición de tasa promedio no es tasa local universal.
+Una región ideal de longitud L, replicada desde un origen central con dos horquillas de velocidad v, completa cuando cada recorre L/2: $T=\frac{L}{2v}$. Si $L=120$ kb y $v=1000$ bp/min, $T=60$ min. Para m regiones idénticas de longitud L/m iniciadas simultáneamente, $T=\frac{L}{2mv}$ si no hay sobreposición ni parada. En realidad cada origen puede activarse a distinta hora, las horquillas cambian de velocidad y se encuentran; duración no obtenible por dividir todo el ADN por la suma de velocidades instantáneas. Si una horquilla se detiene, la otra puede avanzar más, pero el tiempo dependerá de reinicio y orígenes vecinos. Una medición de tasa promedio no es tasa local universal.
 
 ### 6. Selección y corrección de errores
 La polimerasa reconoce geometría y química de sustrato; el apareamiento incorrecto puede reducir extensión. Muchas polimerasas replicativas tienen actividad exonucleasa 3′→5′ que elimina nucleótidos mal incorporados antes de continuar. La reparación de apareamientos erróneos (MMR) corrige parte de lo restante tras replicación. Si se incorporan L bases y cada tiene probabilidad independiente $\epsilon$, el número esperado de errores es $L\epsilon$ por linealidad de esperanza aun cuando no haya independencia; para probabilidad de cero se necesita independencia: $(1-\epsilon)^L$. Su complemento $1-(1-\epsilon)^L$ aproxima $L\epsilon$ cuando $L\epsilon\ll1$. Para $L=10^6$, $\epsilon=10^{-8}$, probabilidad de al menos uno ≈0,00995, esperanza 0,01. No se equipara error inmediato con tasa de variante fijada.
@@ -63,7 +63,7 @@ La polimerasa reconoce geometría y química de sustrato; el apareamiento incorr
 ## Nivel avanzado
 
 ### 7. Fidelidad condicionada y energía
-Si el error inicial ocurre con probabilidad q, probabilidad de escapar a proofreading dado error es a y escapar a MMR dado supervivencia previa es b, entonces $P(\mathrm{error\ persistente})=qab$ por regla de cadena, sin necesitar independencia si a,b son condicionales apropiadas. Para q=10⁻⁵, a=0,01, b=0,1, resultado $10^{-8}$. El producto no vale si se sustituyen a,b por frecuencias marginales no comparables. Mayor fidelidad cuesta tiempo y energía; equilibrio de apareamiento ideal no determina por sí solo precisión de una máquina lejos del equilibrio. La hidrólisis y ciclos de reconocimiento permiten discriminación cinética, tema que puede formalizarse posteriormente.
+Si el error inicial ocurre con probabilidad q, probabilidad de escapar a proofreading dado error es a y escapar a MMR dado supervivencia previa es b, entonces $P(\mathrm{error\ persistente})=qab$ por regla de cadena, sin necesitar independencia si a,b son condicionales apropiadas. Para $q=10^{-5}$, $a=0,01$, $b=0,1$, resultado $10^{-8}$. El producto no vale si se sustituyen a,b por frecuencias marginales no comparables. Mayor fidelidad cuesta tiempo y energía; equilibrio de apareamiento ideal no determina por sí solo precisión de una máquina lejos del equilibrio. La hidrólisis y ciclos de reconocimiento permiten discriminación cinética, tema que puede formalizarse posteriormente.
 
 ### 8. Relación con datos
 Marcación de ADN recién sintetizado y técnicas de fibras de ADN permiten inferir avance y distribución de orígenes; medidas de contenido nuclear ayudan a situar fase S. Cobertura de secuencia cambia con ploidía, replicación y sesgos técnicos; en poblaciones no sincronizadas puede variar por composición. Una lectura discordante puede reflejar artefacto o variante, no necesariamente error de polimerasa. Se requieren controles de calidad y, cuando proceda, mediciones independientes.
@@ -78,7 +78,7 @@ Una molécula doblemente marcada replica tres veces en medio ligero. ¿Cuántos 
 <details>
 <summary>Solución paso a paso</summary>
 
-n=0: 1 pesada. n=1: 2 híbridas. n=2: 2 híbridas y 2 ligeras. n=3: 2 híbridas y 6 ligeras. Fracción híbrida 2/8=0,25, conserva las dos cadenas pesadas.
+$n=0$: 1 pesada. $n=1$: 2 híbridas. $n=2$: 2 híbridas y 2 ligeras. $n=3$: 2 híbridas y 6 ligeras. Fracción híbrida $\frac{2}{8}=0,25$, conserva las dos cadenas pesadas.
 </details>
 
 ### 11. Ejercicios independientes
@@ -87,7 +87,7 @@ n=0: 1 pesada. n=1: 2 híbridas. n=2: 2 híbridas y 2 ligeras. n=3: 2 híbridas 
 <details>
 <summary>Soluciones</summary>
 
-1. Cada horquilla recorre 120 kb; 120/2=60 min.
+1. Cada horquilla recorre 120 kb; $\frac{120}{2}=60$ min.
 2. Esperanza 0,1; probabilidad $1-(1-10^{-6})^{100000}\simeq0,0952$. No es 10 % exacto.
 </details>
 

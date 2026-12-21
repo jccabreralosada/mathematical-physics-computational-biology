@@ -1,4 +1,9 @@
 # Cambios
+## Auditoría transversal de notación y materiales complementarios (M01–M05)
+
+- Normaliza expresiones compactas y cocientes inequívocos de los cinco módulos, incluidas soluciones, formularios y repaso.
+- Amplía el análisis de sintaxis y la validación en navegador al conjunto de páginas de los módulos desarrollados, incluidas las soluciones desplegadas.
+
 ## Corrección transversal de notación matemática (M01–M05)
 
 - Tipografía matemática de las 16 lecciones y materiales M05, y auditoría de notación residual en M01–M04; corrección de desplazamiento en línea y pruebas de renderizado.

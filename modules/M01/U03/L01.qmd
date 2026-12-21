@@ -68,9 +68,9 @@ En una doble hebra de ADN, el azúcar-fosfato constituye el esqueleto y las base
 ## Nivel riguroso
 
 ### 3. Carga y conteo
-Para aminoácido sin grupos laterales ionizables y con dos disociaciones del sistema diprótico, a pH bajo predomina la forma de carga +1, a pH intermedio la forma de carga neta 0 y a pH alto la de carga −1. Denotamos C⁺ (amonio y carboxilo protonado), Z (zwitterión) y A⁻ (amino y carboxilato); suponemos una disolución ideal diluida. En punto isoeléctrico (idealizado) carga neta media cero: concentraciones de formas + y − iguales. Sean $K_1=[H^+][Z]/[C^+]$ y $K_2=[H^+][A^-]/[Z]$. Multiplicar: $K_1K_2=[H^+]^2[A^-]/[C^+]$. Si $[A^-]=[C^+]$, $[H^+]^2=K_1K_2$. Tomar raíz positiva y después logaritmo negativo de base 10, usando la convención de concentraciones referidas a 1 mol/L:
+Para aminoácido sin grupos laterales ionizables y con dos disociaciones del sistema diprótico, a pH bajo predomina la forma de carga +1, a pH intermedio la forma de carga neta 0 y a pH alto la de carga −1. Denotamos C⁺ (amonio y carboxilo protonado), Z (zwitterión) y A⁻ (amino y carboxilato); suponemos una disolución ideal diluida. En punto isoeléctrico (idealizado) carga neta media cero: concentraciones de formas + y − iguales. Sean $K_1=\frac{[H^+][Z]}{[C^+]}$ y $K_2=\frac{[H^+][A^-]}{[Z]}$. Multiplicar: $K_1K_2=\frac{[H^+]^2[A^-]}{[C^+]}$. Si $[A^-]=[C^+]$, $[H^+]^2=K_1K_2$. Tomar raíz positiva y después logaritmo negativo de base 10, usando la convención de concentraciones referidas a 1 mol/L:
 
-$$pI=(pK_1+pK_2)/2.$$
+$$pI=\frac{pK_1+pK_2}{2.}$$
 
 Esta derivación no se aplica sin cambios a cadenas laterales ionizables ni a proteínas con múltiples grupos. Carga neta cero no significa ausencia de cargas locales.
 
@@ -83,9 +83,9 @@ Para las especies C⁺, Z y A⁻ ya definidas, y $h=[H^+]$ normalizado a 1 M, de
 $$f_+=\frac{h^2}{D},\quad f_0=\frac{K_1 h}{D},$$
 $$f_-=\frac{K_1K_2}{D}.$$
 
-La suma es 1 porque el numerador combinado es D; todas son no negativas. La carga media en unidades elementales es $\bar z=f_+-f_-=(h^2-K_1K_2)/D$. Como D es positivo, el único cero para $h>0$ cumple $h=\sqrt{K_1K_2}$, recuperando la deducción del punto isoeléctrico. Cuando h es grande, la fracción positiva tiende a 1; al disminuir hacia cero domina la negativa. La carga media es una esperanza sobre muchas moléculas (o estados de protonación) y puede ser fraccionaria; no indica que una molécula individual porte una fracción arbitraria de carga neta elemental.
+La suma es 1 porque el numerador combinado es D; todas son no negativas. La carga media en unidades elementales es $\bar z=f_+-f_-=\frac{h^2-K_1K_2}{D}$. Como D es positivo, el único cero para $h>0$ cumple $h=\sqrt{K_1K_2}$, recuperando la deducción del punto isoeléctrico. Cuando h es grande, la fracción positiva tiende a 1; al disminuir hacia cero domina la negativa. La carga media es una esperanza sobre muchas moléculas (o estados de protonación) y puede ser fraccionaria; no indica que una molécula individual porte una fracción arbitraria de carga neta elemental.
 
-Para pKa 2 y 10, a pH 6: $h=10^{-6}$, $K_1=10^{-2}$ y $K_2=10^{-10}$. Así $h^2=K_1K_2=10^{-12}$, $K_1h=10^{-8}$. Dividir cada término por $10^{-8}$ da D normalizado 1,0002; cada fracción cargada es $0,0001/1,0002\simeq0,00010$, y la neutral 0,99980. Aunque la mayoría tiene carga neta cero, conserva grupos de signo opuesto. El cálculo ideal no incorpora cadenas laterales adicionales ni interacción entre sitios.
+Para pKa 2 y 10, a pH 6: $h=10^{-6}$, $K_1=10^{-2}$ y $K_2=10^{-10}$. Así $h^2=K_1K_2=10^{-12}$, $K_1h=10^{-8}$. Dividir cada término por $10^{-8}$ da D normalizado 1,0002; cada fracción cargada es $\frac{0{,}0001}{1{,}0002}\simeq0{,}00010$, y la neutral 0,99980. Aunque la mayoría tiene carga neta cero, conserva grupos de signo opuesto. El cálculo ideal no incorpora cadenas laterales adicionales ni interacción entre sitios.
 
 ![Distribución ideal de las tres especies para pKa 2 y 10. Línea roja continua: C⁺; verde discontinua: Z; azul punteada: A⁻. Línea vertical: pI 6.](../../../assets/m01/amino_speciation.png){fig-alt="La especie positiva domina a pH bajo, zwitterión a pH intermedio y negativa a pH alto; las dos especies cargadas se igualan en pH 6."}
 
@@ -94,14 +94,14 @@ Un sitio de unión puede situar residuos lejanos en secuencia próximos espacial
 
 #### Plegamiento, estabilidad y qué mide un experimento
 
-Si un modelo simplificado tiene estado plegado F y desplegado U, el equilibrio se expresa por $K=[F]/[U]$ (idealidad y dos estados). Para reacción U→F, $\Delta G^\circ=-RT\ln K$. La fracción plegada resulta $K/(1+K)$; un estado más abundante tiene menor energía libre bajo esas condiciones. A 298 K, si $K=9$, $\Delta G^\circ=-8,314(298)\ln9\simeq-5,44$ kJ/mol. El signo favorable no implica velocidad alta; barreras intermedias y agregación pueden dominar. Tampoco demuestra que exista sólo una conformación F. En investigación se utilizan curvas de desnaturalización y otras observaciones para contrastar el modelo.
+Si un modelo simplificado tiene estado plegado F y desplegado U, el equilibrio se expresa por $K=\frac{[F]}{[U]}$ (idealidad y dos estados). Para reacción U→F, $\Delta G^\circ=-RT\ln K$. La fracción plegada resulta $\frac{K}{1+K}$; un estado más abundante tiene menor energía libre bajo esas condiciones. A 298 K, si $K=9$, $\Delta G^\circ=-8,314(298)\ln9\simeq-5,44$ kJ/mol. El signo favorable no implica velocidad alta; barreras intermedias y agregación pueden dominar. Tampoco demuestra que exista sólo una conformación F. En investigación se utilizan curvas de desnaturalización y otras observaciones para contrastar el modelo.
 
 Difracción de rayos X informa intensidades asociadas a dispersión por electrones en un cristal; reconstruir densidad requiere modelos y fases. RMN usa restricciones de entorno e interacciones nucleares; crio-EM reúne señales de muchas partículas para reconstruir estructura bajo supuestos de procesamiento. Cada técnica proporciona evidencia distinta y posee resolución, incertidumbre y posibles sesgos conformacionales. No confundir un dibujo de cintas con una medición directa de cada átomo. En proteómica, los fragmentos peptídicos medidos pueden mapear a varias proteínas; si un péptido es compartido no identifica de forma única una isoforma.
 
 En el ADN, la secuencia modelo 5'–GATTACA–3' contiene 7 nucleótidos. Su hebra complementaria es 3'–CTAATGT–5'; al invertirla obtenemos 5'–TGTAATC–3'. Volver a complementar e invertir devuelve la entrada. No es lo mismo que simplemente cambiar letras sin cambiar orientación. Una secuencia de siete bases tiene seis conexiones fosfodiéster internas si es una cadena lineal, cualesquiera que sean las letras. La orientación pertenece al dato y debe preservarse en archivos y algoritmos.
 
 ### 5. Ejemplo analítico
-Péptido Gly-Ala: glicina $C_2H_5NO_2$, alanina $C_3H_7NO_2$; sumar $C_5H_{12}N_2O_4$ y restar $H_2O$: $C_5H_{10}N_2O_3$. Ala-Gly tiene la misma composición, distinta secuencia. Para un aminoácido modelo con pKa 2,3 y 9,7, pI=(12)/2=6,0 bajo idealización. En ADN, la complementaria antiparalela de 5'–ACGTTA–3' es 3'–TGCAAT–5'; si se escribe 5'→3': 5'–TAACGT–3'.
+Péptido Gly-Ala: glicina $C_2H_5NO_2$, alanina $C_3H_7NO_2$; sumar $C_5H_{12}N_2O_4$ y restar $H_2O$: $C_5H_{10}N_2O_3$. Ala-Gly tiene la misma composición, distinta secuencia. Para un aminoácido modelo con pKa 2,3 y 9,7, $pI=\frac{12}{2}=6,0$ bajo idealización. En ADN, la complementaria antiparalela de 5'–ACGTTA–3' es 3'–TGCAAT–5'; si se escribe 5'→3': 5'–TAACGT–3'.
 
 ### 6. Método numérico
 Una secuencia se representa como cadena de símbolos; longitud y conteo son deterministas. Dos secuencias con misma composición pueden tener funciones distintas. No predecir estructura sumando masas sin considerar orden. En M03 se formaliza complementación, códigos y lectura de secuencias; aquí basta manipulación manual.
@@ -129,7 +129,7 @@ OpenStax *Biology 2e*, [3.4 proteínas](https://openstax.org/books/biology-2e/pa
 ## Práctica y cierre
 
 ### 11. Guiada
-Secuencia de cuatro residuos sin modificaciones: cuatro monómeros, tres enlaces peptídicos. Si masas molares libres son 75, 89, 105 y 121 g/mol, suma=390; restar 3(18.015)=54.045; masa aproximada 335.955 g/mol. La fórmula no especifica secuencia.
+Secuencia de cuatro residuos sin modificaciones: cuatro monómeros, tres enlaces peptídicos. Si masas molares libres son 75, 89, 105 y 121 g/mol, suma=390; restar $3(18.015)=54.045$; masa aproximada 335.955 g/mol. La fórmula no especifica secuencia.
 
 ### 12. Independiente
 1. Para polipéptido lineal de ocho residuos, ¿cuántos enlaces peptídicos? ¿Qué se resta al sumar masas libres?
@@ -140,8 +140,8 @@ Secuencia de cuatro residuos sin modificaciones: cuatro monómeros, tres enlaces
 <details>
 <summary>Soluciones paso a paso</summary>
 
-1. $n-1=7$ enlaces; siete aguas: 7×18,015=126,105 g/mol. No incluye disulfuros/modificaciones.
-2. Igualar cantidades de forma + y − en modelo diprótico. $[H^+]^2=K_1K_2$; al tomar log negativo, 2pI=pKa1+pKa2. pI=(2,1+9,3)/2=5,7.
+1. $n-1=7$ enlaces; siete aguas: $7\times 18,015=126,105$ g/mol. No incluye disulfuros/modificaciones.
+2. Igualar cantidades de forma + y − en modelo diprótico. $[H^+]^2=K_1K_2$; al tomar log negativo, $2pI=\mathrm{p}K_{a,1}+\mathrm{p}K_{a,2}$. $pI=\frac{2,1+9,3}{2}=5,7$.
 3. Complemento alineado: 3'–TCAGG–5'. Invertir para lectura 5'→3': 5'–GGACT–3'.
 4. Desnaturalización altera conformación, generalmente sin cortar cadena peptídica. Hidrólisis usa agua para romper enlaces covalentes; fragmenta la cadena. Pueden coexistir pero son conceptos distintos.
 
@@ -154,7 +154,7 @@ Para aminoácido ideal pKa 3 y 9, calcula pI y fracciones a pH 6. Después disti
 <details>
 <summary>Solución razonada del problema de integración</summary>
 
-pI=(3+9)/2=6. Con h=10⁻⁶, K1=10⁻³ y K2=10⁻⁹, los términos de D son 10⁻¹², 10⁻⁹ y 10⁻¹². Dividir por 10⁻⁹ da 0,001+1+0,001=1,002. f+=f−=0,001/1,002=0,000998; f0=1/1,002=0,998004. La suma es uno y carga media cero. Sustituir A→T, C→G, G→C, T→A en la secuencia da 3'–TTGCA–5'; invirtiendo el orden resulta 5'–ACGTT–3'. Aclarar orientación evita confundir las dos representaciones.
+$pI=\frac{3+9}{2}=6$. Con $h=10^{-6}$, $K1=10^{-3}$ y $K2=10^{-9}$, los términos de D son 10⁻¹², 10⁻⁹ y 10⁻¹². Dividir por 10⁻⁹ da $0,001+1+0,001=1,002$. $f+=f-=\frac{0,001}{1,002}=0,000998$; $f0=\frac{1}{1,002}=0,998004$. La suma es uno y carga media cero. Sustituir A→T, C→G, G→C, T→A en la secuencia da 3'–TTGCA–5'; invirtiendo el orden resulta 5'–ACGTT–3'. Aclarar orientación evita confundir las dos representaciones.
 
 </details>
 

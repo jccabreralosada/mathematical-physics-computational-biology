@@ -34,7 +34,7 @@ bibliography: "../../../references/references.bib"
 La célula es un sistema abierto: transforma materia, intercambia calor, consume nutrientes y mantiene estructuras lejos del equilibrio. No viola la segunda ley; el sistema más su entorno deben respetarla. Comprender rutas permite formular hipótesis sobre metabolómica normal sin interpretar abundancias como flujos.
 
 ### 2. Conceptos
-Energía interna $U$ es función de estado. Primera ley $\Delta U=Q+W$ con calor Q entrando y trabajo W sobre el sistema. Para sólo trabajo presión-volumen a presión externa constante, $W=-P_{ext}\Delta V$. Entalpía $H=U+PV$. Entropía $S$ caracteriza multiplicidad de configuraciones compatibles con la descripción macroscópica (se formalizará en A06); para proceso reversible $dS=\delta Q_{rev}/T$. Energía libre de Gibbs $G=H-TS$. En condiciones constantes de T, P, $\Delta G<0$ indica dirección espontánea bajo restricciones químicas, no velocidad. Metabolismo = reacciones de síntesis y degradación. Catabolismo libera energía libre aprovechable y anabolismo utiliza energía y precursores.
+Energía interna $U$ es función de estado. Primera ley $\Delta U=Q+W$ con calor Q entrando y trabajo W sobre el sistema. Para sólo trabajo presión-volumen a presión externa constante, $W=-P_{ext}\Delta V$. Entalpía $H=U+PV$. Entropía $S$ caracteriza multiplicidad de configuraciones compatibles con la descripción macroscópica (se formalizará en A06); para proceso reversible $dS=\frac{\delta Q_{rev}}{T}$. Energía libre de Gibbs $G=H-TS$. En condiciones constantes de T, P, $\Delta G<0$ indica dirección espontánea bajo restricciones químicas, no velocidad. Metabolismo = reacciones de síntesis y degradación. Catabolismo libera energía libre aprovechable y anabolismo utiliza energía y precursores.
 
 ATP (adenosín trifosfato) incluye base adenina, ribosa y tres fosfatos ([PubChem 5957](https://pubchem.ncbi.nlm.nih.gov/compound/5957)). La hidrólisis idealizada $ATP+H_2O\rightarrow ADP+P_i$ tiene energía libre negativa con ciertas condiciones; la energía no proviene de romper enlace aislado (romper enlaces requiere energía), sino del balance completo de productos/reactivos, solvatación y condiciones. Las cargas y especies reales dependen de protonación y Mg. La convención bioquímica estándar transformada $\Delta G^{\circ\prime}$ fija pH de referencia; la energía real depende de actividades y temperatura.
 
@@ -46,14 +46,14 @@ Un sistema se delimita para contabilizar intercambios. Un sistema cerrado interc
 
 Entalpía es útil en procesos con presión constante. Por definición $\Delta H=\Delta U+\Delta(PV)$; a presión constante $\Delta(PV)=P\Delta V$. Aplicar primera ley, $\Delta U=Q_p-P\Delta V$, y sumar $P\Delta V$ da $\Delta H=Q_p$, bajo las hipótesis declaradas. No es una igualdad universal entre entalpía y calor: si hay trabajo eléctrico o cambia presión, deben incluirse los términos apropiados.
 
-La entropía termodinámica mide una propiedad del estado. Para intercambio reversible de calor a temperatura T, $dS=\delta Q_{rev}/T$. En un proceso irreversible hay producción de entropía, y la segunda ley exige $\Delta S_{universo}\ge0$. Ejemplo simple: transferir 100 J de un reservorio a 350 K a otro a 300 K da $\Delta S_{caliente}=-100/350=-0,286$ J/K y $\Delta S_{frío}=100/300=0,333$ J/K; suma +0,0476 J/K. La dirección inversa espontánea tendría signo negativo. Este cálculo ilustra cómo se orienta una relajación sin implicar que cada subsistema deba aumentar entropía. Una célula puede mantener organización mientras genera y exporta calor/productos; no está en equilibrio. El fundamento estadístico completo se estudiará en A06.
+La entropía termodinámica mide una propiedad del estado. Para intercambio reversible de calor a temperatura T, $dS=\frac{\delta Q_{rev}}{T}$. En un proceso irreversible hay producción de entropía, y la segunda ley exige $\Delta S_{universo}\ge0$. Ejemplo simple: transferir 100 J de un reservorio a 350 K a otro a 300 K da $\Delta S_{caliente}=\frac{-100}{350}=-0,286$ J/K y $\Delta S_{frío}=\frac{100}{300}=0,333$ J/K; suma +0,0476 J/K. La dirección inversa espontánea tendría signo negativo. Este cálculo ilustra cómo se orienta una relajación sin implicar que cada subsistema deba aumentar entropía. Una célula puede mantener organización mientras genera y exporta calor/productos; no está en equilibrio. El fundamento estadístico completo se estudiará en A06.
 
 ATP no almacena “energía de enlace” como si al romper una unión se liberara automáticamente una cantidad fija. Hidrólisis transforma una especie y agua en productos con estados de solvatación, protonación y concentraciones diferentes. En la célula, enzimas acoplan esa reacción a procesos como transferencia de un fosfato a otro sustrato, transporte y cambios conformacionales. Una reacción desfavorable aislada puede resultar favorable cuando una reacción con intermedio común aporta energía libre. Las concentraciones se mantienen mediante metabolismo; no por una propiedad invariable de la molécula ATP [@bio2, §§6.3–6.4].
 
 ## Nivel riguroso
 
 ### 3. Derivación termodinámica
-A T y P constantes, para un sistema cerrado con estados inicial y final a presión igual a la presión externa constante, sólo trabajo PV, el calor intercambiado por el sistema es $Q_p=\Delta H$. El entorno a T constante recibe $-Q_p$; su cambio de entropía es $-\Delta H/T$. De la segunda ley:
+A T y P constantes, para un sistema cerrado con estados inicial y final a presión igual a la presión externa constante, sólo trabajo PV, el calor intercambiado por el sistema es $Q_p=\Delta H$. El entorno a T constante recibe $-Q_p$; su cambio de entropía es $\frac{-\Delta H}{T}$. De la segunda ley:
 
 $$\Delta S_{universo}=\Delta S_{sistema}-\frac{\Delta H}{T}\ge0.$$
 
@@ -77,7 +77,7 @@ Si dos reacciones comparten intermedio y pueden acoplarse químicamente, sumar s
 
 #### Despejar equilibrio y comprobar dirección con un ejemplo
 
-Para $A\rightleftharpoons B$ ideal a T fija, $Q_r=a_B/a_A$. Si $\Delta_rG^\circ=+5,00$ kJ/mol a 298 K, $RT=2,478$ kJ/mol. De $\ln K=-\Delta_rG^\circ/(RT)$ obtenemos $K=e^{-5/2,478}\simeq0,133$. Si inicialmente $Q_r=0,01$, entonces $\Delta_rG=5+2,478\ln(0,01)$, y como $\ln(0,01)=-4,605$, resulta −6,41 kJ/mol. La dirección directa es favorable a pesar del signo estándar positivo. Si Q=1, el cambio es +5; en Q=K, es cero. Esta comparación distingue estándar, estado real y equilibrio.
+Para $A\rightleftharpoons B$ ideal a T fija, $Q_r=\frac{a_B}{a_A}$. Si $\Delta_rG^\circ=+5,00$ kJ/mol a 298 K, $RT=2,478$ kJ/mol. De $\ln K=\frac{-\Delta_rG^\circ}{RT}$ obtenemos $K=e^{-5/2,478}\simeq0,133$. Si inicialmente $Q_r=0,01$, entonces $\Delta_rG=5+2,478\ln(0,01)$, y como $\ln(0,01)=-4,605$, resulta −6,41 kJ/mol. La dirección directa es favorable a pesar del signo estándar positivo. Si $Q=1$, el cambio es +5; en $Q=K$, es cero. Esta comparación distingue estándar, estado real y equilibrio.
 
 La dependencia de energía respecto a composición explica por qué una reacción con energía estándar positiva puede avanzar en una ruta: el producto es consumido y su actividad permanece baja. Para acoplamiento, consideremos $A\to I$ ($\Delta G_1=+12$), $I+ATP\to B+ADP+P_i$ ($\Delta G_2=-25$), en kJ/mol. Sumar consume y produce I en la misma proporción: $A+ATP\to B+ADP+P_i$ y $\Delta G=-13$. Esto es una identidad termodinámica para estados y estequiometrías coherentes, no afirmación de que exista una enzima real para estas especies abstractas. Si I no fuera intermedio común, una reacción favorable en otro lugar no garantizaría el acoplamiento. Una enzima acelera la aproximación al equilibrio sin modificar K, pero una red abierta con ATP repuesto puede sostener otro régimen estacionario.
 
@@ -128,12 +128,12 @@ La termodinámica de cada paso depende de actividades. Los pasos con fuerte dire
 Si la respiración no reoxida suficientemente el NADH citosólico, la lactato deshidrogenasa puede reducir piruvato a lactato y oxidar NADH a NAD⁺. Por glucosa, 2 piruvatos consumen 2 NADH y producen 2 lactatos. El balance combinado de glucólisis y esta rama conserva carbono, genera neto 2 ATP y no acumula NADH. La fermentación no agrega ATP en esta conversión. Lactato también se produce en tejidos oxigenados; no equivale a ausencia absoluta de O₂.
 
 ### 6. Método numérico
-Si el flujo hipotético de glucosa es $J$ mmol/min, en una ruta cerrada ideal a tasa estacionaria $J_{pir}=2J$, $J_{ATP,net}=2J$, $J_{NADH}=2J$. Para J=3, cada tasa es 6 mmol/min. Si hay ramas, acumulación o consumo alternativo, estas proporcionalidades requieren modificar balances. El ejemplo no modela regulación ni un organismo real.
+Si el flujo hipotético de glucosa es $J$ mmol/min, en una ruta cerrada ideal a tasa estacionaria $J_{pir}=2J$, $J_{ATP,net}=2J$, $J_{NADH}=2J$. Para $J=3$, cada tasa es 6 mmol/min. Si hay ramas, acumulación o consumo alternativo, estas proporcionalidades requieren modificar balances. El ejemplo no modela regulación ni un organismo real.
 
 ## Nivel avanzado
 
 ### 7. Implementación
-En el [laboratorio](../lab.qmd), se registran cantidades por glucosa y se escala por flujo; se comprueba carbono, ATP bruto y neto y NADH. La matriz estequiométrica $S$ tendrá filas metabolitos y columnas reacciones; balances $dx/dt=Sv$ se formalizarán en M19/A07, sin asumir estado estacionario desde el inicio.
+En el [laboratorio](../lab.qmd), se registran cantidades por glucosa y se escala por flujo; se comprueba carbono, ATP bruto y neto y NADH. La matriz estequiométrica $S$ tendrá filas metabolitos y columnas reacciones; balances $\frac{dx}{dt}=Sv$ se formalizarán en M19/A07, sin asumir estado estacionario desde el inicio.
 
 ### 8. Aplicación médica y biológica
 Células normales tienen capacidades metabólicas distintas. Eritrocitos maduros carecen de mitocondrias, por lo que dependen de rutas citosólicas (glucólisis) para producir ATP; otras células usan mitocondrias. Concentración de lactato en una muestra depende de producción, transporte, eliminación, tiempo de muestreo, tejido y conservación. No usarla como prueba aislada de enfermedad. Inmunometabolismo será abordado en B02/B04 con fisiología y mediciones.
@@ -155,7 +155,7 @@ Una red de transformación con balances es útil en ingeniería y flujos económ
 ## Práctica y cierre
 
 ### 11. Guiada
-A T=300 K, $\Delta H=-20$ kJ/mol y $\Delta S=-0.03$ kJ mol⁻¹ K⁻¹; $T\Delta S=-9$ kJ/mol; $\Delta G=-20-(-9)=-11$ kJ/mol. Favorable en las condiciones, no necesariamente rápida.
+A $T=300$ K, $\Delta H=-20$ kJ/mol y $\Delta S=-0.03$ kJ mol⁻¹ K⁻¹; $T\Delta S=-9$ kJ/mol; $\Delta G=-20-(-9)=-11$ kJ/mol. Favorable en las condiciones, no necesariamente rápida.
 
 ### 12. Independiente
 1. Con $\Delta H=10$ kJ/mol, $\Delta S=0.05$ kJ mol⁻¹ K⁻¹, calcula $\Delta G$ a 298 K. Explica unidades.
@@ -167,7 +167,7 @@ A T=300 K, $\Delta H=-20$ kJ/mol y $\Delta S=-0.03$ kJ mol⁻¹ K⁻¹; $T\Delta
 <summary>Soluciones paso a paso</summary>
 
 1. $T\Delta S=298\times0.05=14.9$ kJ/mol (K se cancela). $\Delta G=10-14.9=-4.9$ kJ/mol. Favorable, sin dato cinético.
-2. Inversión 2×3=6 ATP; producción 4×3=12 ATP; neto 12−6=6 ATP. NADH=2×3=6; piruvato=2×3=6. Carbono 18 a ambos lados.
+2. Inversión $2\times 3=6$ ATP; producción $4\times 3=12$ ATP; neto $12-6=6$ ATP. NADH=2×3=6; piruvato=2×3=6. Carbono 18 a ambos lados.
 3. Se producen 6 piruvatos y 6 NADH; reducción de 6 piruvatos consume 6 NADH y genera 6 NAD⁺. Netos 0 NADH acumulado, 6 ATP.
 4. No. Si flujo entrante excede saliente, el intermediario se acumula; una concentración alta también puede acompañar bloqueo de salida, cambio de volumen o transporte. Se requieren mediciones de flujo o un modelo validado y datos adicionales.
 
@@ -175,12 +175,12 @@ A T=300 K, $\Delta H=-20$ kJ/mol y $\Delta S=-0.03$ kJ mol⁻¹ K⁻¹; $T\Delta
 
 #### Problema de integración y transferencia
 
-Una reacción ideal a 310 K tiene energía estándar −4 kJ/mol. Calcula K y energía si Q=10. Por otra parte, sigue el carbono y los ATP de cuatro glucosas hasta piruvato, indicando en qué etapas aparecen los NADH.
+Una reacción ideal a 310 K tiene energía estándar −4 kJ/mol. Calcula K y energía si $Q=10$. Por otra parte, sigue el carbono y los ATP de cuatro glucosas hasta piruvato, indicando en qué etapas aparecen los NADH.
 
 <details>
 <summary>Solución razonada del problema de integración</summary>
 
-RT=8,314(310)/1000=2,577 kJ/mol. $K=\exp(4/2,577)\approx4,72$. Si Q=10, $\Delta G=-4+2,577\ln10\approx+1,93$ kJ/mol; Q supera K, por lo que el sentido directo no es favorable en ese estado. Cuatro glucosas tienen 24 carbonos; forman ocho piruvatos de 3C (24). Inversión ATP: 4 en hexoquinasa y 4 en PFK-1 =8. Retorno: 8 ATP en cada una de las etapas quinasa 7 y 10 =16; neto 8. Ocho NADH en GAP deshidrogenasa (dos triosas por glucosa), sin CO₂ en glucólisis.
+$RT=\frac{8,314(310)}{1000}=2,577$ kJ/mol. $K=\exp(4/2,577)\approx4,72$. Si $Q=10$, $\Delta G=-4+2,577\ln10\approx+1,93$ kJ/mol; Q supera K, por lo que el sentido directo no es favorable en ese estado. Cuatro glucosas tienen 24 carbonos; forman ocho piruvatos de 3C (24). Inversión ATP: 4 en hexoquinasa y 4 en PFK-1 =8. Retorno: 8 ATP en cada una de las etapas quinasa 7 y 10 =16; neto 8. Ocho NADH en GAP deshidrogenasa (dos triosas por glucosa), sin CO₂ en glucólisis.
 
 </details>
 

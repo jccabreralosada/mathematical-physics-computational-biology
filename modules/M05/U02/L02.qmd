@@ -104,7 +104,7 @@ Es indefinida si alguna varianza es cero. Aplicar Cauchy–Schwarz a vectores ce
 
 ### 5. Escalas, faltantes y error
 
-Si y=ax+b, media y=a x̄+b, varianza y=a²var x por cancelar b al centrar. Estandarización z=(x−x̄)/s produce media cero y varianza muestral uno si s>0. Dato faltante no es cero. Un instrumento que censura por debajo de límite de detección crea faltantes dependientes de señal; eliminar o imputar puede sesgar. Identificar metadatos, unidades, validez, distribución y unidad experimental antes de analizar. Medir repetidamente permite separar error técnico de variabilidad biológica bajo modelo; no elimina sesgo sistemático de calibración.
+Si $y=ax+b$, media $y=a$ x̄+b, varianza y=a²var x por cancelar b al centrar. Estandarización z=(x−x̄)/s produce media cero y varianza muestral uno si $s>0$. Dato faltante no es cero. Un instrumento que censura por debajo de límite de detección crea faltantes dependientes de señal; eliminar o imputar puede sesgar. Identificar metadatos, unidades, validez, distribución y unidad experimental antes de analizar. Medir repetidamente permite separar error técnico de variabilidad biológica bajo modelo; no elimina sesgo sistemático de calibración.
 
 ### 6. Ejemplo de cálculo en tabla
 
@@ -142,18 +142,18 @@ El centrado separa fluctuación de nivel medio en física estadística; dispersi
 ## Práctica y cierre
 
 ### 10. Ejemplo guiado
-x=(2,4,6), media 4, desviaciones −2,0,2. Suma cuadrados 8. Varianza descriptiva 8/3, muestral 4, s=2. Estandarizados −1,0,1: suma cero y s²=(1+0+1)/2=1. Si la concentración se expresa en unidades diez veces mayores, s=20.
+$x=(2,4,6)$, media 4, desviaciones −2,0,2. Suma cuadrados 8. Varianza descriptiva 8/3, muestral 4, $s=2$. Estandarizados −1,0,1: suma cero y $s^{2}=\frac{1+0+1}{2}=1$. Si la concentración se expresa en unidades diez veces mayores, $s=20$.
 
 ### 11. Ejercicios independientes
 
 1. En 1,1,3,9, calcula media, mediana y cuantiles por inversa empírica.
 2. Demuestra que trasladar una variable por 100 no cambia su varianza.
-3. Dos donantes tienen 100 y 200 células medidas, ¿n=300 sujetos independientes?
+3. Dos donantes tienen 100 y 200 células medidas, $¿n=300$ sujetos independientes?
 
 <details>
 <summary>Soluciones paso a paso</summary>
 
-1. Suma 14, media 3,5; mediana=(1+3)/2=2. $F_n$ alcanza 0,25 en 1, 0,75 en 3 ⇒ q₁=1, q₃=3 e IQR=2.
+1. Suma 14, media 3,5; mediana=(1+3)/2=2. $F_n$ alcanza 0,25 en 1, 0,75 en 3 ⇒ $q_{1}=1$, $q_{3}=3$ e IQR=2.
 2. Si $y_i=x_i+100$, $\bar y=\bar x+100$, luego $y_i-\bar y=x_i-\bar x$. Los cuadrados y denominador no cambian.
 3. No. Hay 2 donantes, 300 observaciones celulares anidadas; dependencia por donante. El estimando celular o del donante exige modelo distinto.
 

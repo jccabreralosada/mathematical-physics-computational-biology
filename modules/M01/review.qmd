@@ -11,22 +11,22 @@ title: "M01 · Repaso por unidad"
 <!-- study-location:end -->
 
 ## U01
-Átomo, ion, isótopo; número atómico $Z$, número másico $A=Z+N$. Cantidad $n=m/M$, concentración $c=n/V$, dilución $c_1V_1=c_2V_2$ si se conserva soluto. El agua es angular y polar; geometría y simetría determinan el dipolo. Verifica unidades y diferencia masa de señal.
+Átomo, ion, isótopo; número atómico $Z$, número másico $A=Z+N$. Cantidad $n=\frac{m}{M}$, concentración $c=\frac{n}{V}$, dilución $c_1V_1=c_2V_2$ si se conserva soluto. El agua es angular y polar; geometría y simetría determinan el dipolo. Verifica unidades y diferencia masa de señal.
 
 ## U02
-Equilibrio dinámico no implica ausencia de reacciones. $\mathrm{pH}=-\log_{10}a_{H^+}$; en solución ideal diluida, $\mathrm{pH}=\mathrm{p}K_a+\log_{10}([A^-]/[HA])$. La fracción desprotonada es $1/(1+10^{pK_a-pH})$. Identifica hidroxilo, carboxilo, amino y fosfato; distingue enlaces glucosídicos, lípidos y autoorganización. Un tampón se agota: no extrapoles la fórmula.
+Equilibrio dinámico no implica ausencia de reacciones. $\mathrm{pH}=-\log_{10}a_{H^+}$; en solución ideal diluida, $\mathrm{pH}=\mathrm{p}K_a+\log_{10}\left(\frac{[A^-]}{[HA]}\right)$. La fracción desprotonada es $\frac{1}{1+10^{pK_a-\mathrm{pH}}}$. Identifica hidroxilo, carboxilo, amino y fosfato; distingue enlaces glucosídicos, lípidos y autoorganización. Un tampón se agota: no extrapoles la fórmula.
 
 ## U03
-Enlace peptídico, plegamiento, nucleótido y enlace fosfodiéster. Proteína no equivale a transcrito. Para estado cuasiestacionario y velocidad inicial, $v=V_{\max}[S]/(K_m+[S])$, $K_m=(k_{-1}+k_{cat})/k_1$. Comprueba $v(0)=0$, $v(K_m)=V_{\max}/2$ y saturación.
+Enlace peptídico, plegamiento, nucleótido y enlace fosfodiéster. Proteína no equivale a transcrito. Para estado cuasiestacionario y velocidad inicial, $v=\frac{V_{\max}[S]}{K_m+[S]}$, $K_m=\frac{k_{-1}+k_{cat}}{k_1}$. Comprueba $v(0)=0$, $v(K_m)=\frac{V_{\max}}{2}$ y saturación.
 
 ## U04
-$\Delta G=\Delta H-T\Delta S$ a temperatura fija; $\Delta G=\Delta G^\circ+RT\ln Q$ bajo convenciones consistentes. La glucólisis conserva carbono de una glucosa en 2 piruvatos: 2 ATP netos y 2 NADH. Oxidación completa: 6 CO₂, 10 NADH, 2 equivalentes FAD y 4 ATP/GTP netos antes de cadena. Estimaciones 30–32 ATP según lanzadera y supuestos. Gradiente de protones: $\Delta\mu=-RT\ln(10)\Delta pH+F\Delta\psi$. Estado estacionario no es necesariamente equilibrio; igual abundancia no prueba igual flujo.
+$\Delta G=\Delta H-T\Delta S$ a temperatura fija; $\Delta G=\Delta G^\circ+RT\ln Q$ bajo convenciones consistentes. La glucólisis conserva carbono de una glucosa en 2 piruvatos: 2 ATP netos y 2 NADH. Oxidación completa: 6 CO₂, 10 NADH, 2 equivalentes FAD y 4 ATP/GTP netos antes de cadena. Estimaciones 30–32 ATP según lanzadera y supuestos. Gradiente de protones: $\Delta\mu=-RT\ln(10)\Delta \mathrm{pH}+F\Delta\psi$. Estado estacionario no es necesariamente equilibrio; igual abundancia no prueba igual flujo.
 
 ## Fórmulas adicionales y condiciones
-- Dipolo de dos contribuciones iguales: $p_{net}=2p\cos(\theta/2)$ (ángulo entre vectores, simetría).
-- Ácido débil monoprótico ideal: $x^2/(C-x)=K_a$; se desprecia la autoionización del agua.
-- Aminoácido sin cadena lateral ionizable: $pI=(pK_1+pK_2)/2$, bajo el modelo de tres especies.
-- Estado estacionario lineal: $x^*=u/k$ con $k>0$; el flujo de salida es $kx^*=u$.
+- Dipolo de dos contribuciones iguales: $p_{net}=2p\cos\left(\frac{\theta}{2}\right)$ (ángulo entre vectores, simetría).
+- Ácido débil monoprótico ideal: $\frac{x^2}{C-x}=K_a$; se desprecia la autoionización del agua.
+- Aminoácido sin cadena lateral ionizable: $pI=\frac{pK_1+pK_2}{2}$, bajo el modelo de tres especies.
+- Estado estacionario lineal: $x^*=\frac{u}{k}$ con $k>0$; el flujo de salida es $kx^*=u$.
 - La energía de reacción predice dirección termodinámica, no velocidad; el cociente de reacción es adimensional.
 
 ## Glosario mínimo ES–EN
@@ -56,7 +56,7 @@ $\Delta G=\Delta H-T\Delta S$ a temperatura fija; $\Delta G=\Delta G^\circ+RT\ln
 - Fracciones dipróticas: denominador $D=h^2+K_1h+K_1K_2$; numeradores respectivos de C⁺, Z, A⁻ son los tres términos.
 - Transitorio enzimático con S fija: $[ES](t)=[ES]_* (1-e^{-\lambda t})$ para complejo inicialmente cero; $\lambda=k_1 S+k_{-1}+k_{cat}$.
 - Equilibrio químico: $K=e^{-\Delta_rG^\circ/(RT)}$; no confundir Q con K.
-- Equilibrio de transporte para H⁺: $\Delta\psi=(RT\ln10/F)\Delta pH$ con destino menos origen.
+- Equilibrio de transporte para H⁺: $\Delta\psi=(RT\ln10/F)\Delta \mathrm{pH}$ con destino menos origen.
 
 ## Recuperación sin apuntes
 Reconstruye de memoria las derivaciones de pH, cinética, energía y balance. Compara con las lecciones; justifica hipótesis y unidades. Dibuja estructura y función de cada biomolécula. Explica por qué un dato ómico aislado no prueba mecanismo ni diagnóstico.

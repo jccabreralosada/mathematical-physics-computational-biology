@@ -21,15 +21,15 @@ title: "Repaso y formulario M03"
 
 ## Formulario razonado
 
-- Contenido GC: $(N_G+N_C)/N$, fracción de bases, no contenido de genes.
+- Contenido GC: $\frac{N_G+N_C}{N}$, fracción de bases, no contenido de genes.
 - Intervalo cerrado 1-based $[a,b]$ tiene $b-a+1$ bases; representación 0-based semiabierta $[a-1,b)$.
 - Replicación ideal: fracción híbrida $2^{1-n}$ para $n\ge1$ generaciones con cambio de marcador; probabilidad de al menos un error independiente $1-(1-p)^N$.
-- Fracción alélica ideal: $\sum_i w_i A_i/\sum_i w_i C_i$; $A_i$ copias alternativas y $C_i$ copias totales.
-- ARN: $\dot m=\alpha-\gamma m$, $m_*=\alpha/\gamma$; $m(t)=m_*+(m_0-m_*)e^{-\gamma t}$. Proteína: $\dot P=\beta m-\delta P$, $P_*=\beta m_*/\delta$.
-- Ocupación tipo Hill: $\theta=L^h/(K^h+L^h)$; $h$ fenomenológico.
-- Metilación poblacional ideal: $\dot x=k_+(1-x)-k_-x$, equilibrio $k_+/(k_++k_-)$.
-- Ligamiento: haplotipos parentales $(1-r)/2$, recombinantes $r/2$, $0\le r\le 1/2$.
-- Bayes: $P(G\mid E)=P(E\mid G)P(G)/P(E)$.
+- Fracción alélica ideal: $\frac{\sum_i w_i A_i}{\sum_i w_i C_i}$; $A_i$ copias alternativas y $C_i$ copias totales.
+- ARN: $\dot m=\alpha-\gamma m$, $m_*=\frac{\alpha}{\gamma}$; $m(t)=m_*+(m_0-m_*)e^{-\gamma t}$. Proteína: $\dot P=\beta m-\delta P$, $P_*=\frac{\beta m_*}{\delta}$.
+- Ocupación tipo Hill: $\theta=\frac{L^h}{K^h+L^h}$; $h$ fenomenológico.
+- Metilación poblacional ideal: $\dot x=k_+(1-x)-k_-x$, equilibrio $\frac{k_+}{k_++k_-}$.
+- Ligamiento: haplotipos parentales $\frac{1-r}{2}$, recombinantes $\frac{r}{2}$, $0\le r\le\frac{1}{2}$.
+- Bayes: $P(G\mid E)=\frac{P(E\mid G)P(G)}{P(E)}$.
 - Binomial: $P(X=k)=\binom nk p^k(1-p)^{n-k}$, media $np$, varianza $np(1-p)$.
 - Modelo de amplificación: $N_c=N_0(1+E)^c$, y, bajo eficiencias iguales e ideales, cambio relativo $2^{-\Delta\Delta Cq}$. No inferir abundancia sin calibración y controles.
 

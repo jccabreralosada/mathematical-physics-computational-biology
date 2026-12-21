@@ -36,7 +36,7 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: direcciones que conservan orientación
 
-Una matriz representa una transformación. Algunas direcciones se transforman únicamente por un factor, posibilidad esencial para modos colectivos y reducción dimensional. Para A real cuadrada, un vector v≠0 es autovector si $Av=\lambda v$; $\lambda$ es autovalor. λ=0 es permitido; v=0 no identifica dirección alguna. El mismo λ corresponde a todos los múltiplos no nulos de v. La aplicación puede invertir orientación (λ negativo), conservarla (positivo) o anular (cero).
+Una matriz representa una transformación. Algunas direcciones se transforman únicamente por un factor, posibilidad esencial para modos colectivos y reducción dimensional. Para A real cuadrada, un vector $v\ne 0$ es autovector si $Av=\lambda v$; $\lambda$ es autovalor. $\lambda =0$ es permitido; $v=0$ no identifica dirección alguna. El mismo λ corresponde a todos los múltiplos no nulos de v. La aplicación puede invertir orientación (λ negativo), conservarla (positivo) o anular (cero).
 
 ### 2. Cálculo en dimensión dos
 
@@ -87,7 +87,7 @@ Verificamos que $v_1^Tv_2=\frac{1-1}{2}=0$. Multiplicar por $A$ estira tres vece
 
 ### 3. Simetría y ortogonalidad
 
-Para A=Aᵀ, si Av=λv, Aw=μw con reales, entonces vᵀAw=μvᵀw y también (Av)ᵀw=λvᵀw. Restar: (λ−μ)vᵀw=0, por tanto λ≠μ implica ortogonalidad. Para demostrar existencia de autovector real, maximizar q(x)=xᵀAx en esfera ||x||=1 (compacta, q continua). Sea v maximizador. Para w ortogonal a v, curva x(t)=(v+tw)/||v+tw|| tiene derivada w en t=0. Derivada de q es 2wᵀAv=0. Entonces Av no tiene componente perpendicular a v, es λv con λ=vᵀAv. Complemento ortogonal invariante: si w⊥v, vᵀAw=(Av)ᵀw=0. Restringir A a este subespacio sigue siendo simétrica; repetir por inducción hasta dimensión uno. Así existe base ortonormal de autovectores, incluso cuando $\lambda$ se repite (teorema espectral simétrico).
+Para $A=A^{T}$, si $Av=\lambda v$, $Aw=\mu w$ con reales, entonces $v^{T}Aw=\mu v^{T}w$ y también $(Av)^{T}w=\lambda v^{T}w$. Restar: $(\lambda -\mu )v^{T}w=0$, por tanto $\lambda \ne \mu $ implica ortogonalidad. Para demostrar existencia de autovector real, maximizar q(x)=xᵀAx en esfera ||x||=1 (compacta, q continua). Sea v maximizador. Para w ortogonal a v, curva x(t)=(v+tw)/||v+tw|| tiene derivada w en $t=0$. Derivada de q es $2w^{T}Av=0$. Entonces Av no tiene componente perpendicular a v, es λv con $\lambda =v^{T}Av$. Complemento ortogonal invariante: si w⊥v, $v^{T}Aw=(Av)^{T}w=0$. Restringir A a este subespacio sigue siendo simétrica; repetir por inducción hasta dimensión uno. Así existe base ortonormal de autovectores, incluso cuando $\lambda$ se repite (teorema espectral simétrico).
 
 $$
 A=Q\Lambda Q^T,\qquad Q^TQ=I.
@@ -95,25 +95,25 @@ $$
 
 ### 4. Descomposición espectral y cociente de Rayleigh
 
-Apilar autovectores en Q, AQ=QΛ ⇒ A=QΛQᵀ. Para x=Qz, $\|x\|^2=\sum_i z_i^2$ y $x^TAx=\sum_i\lambda_i z_i^2$. El cociente de Rayleigh es
+Apilar autovectores en Q, $AQ=Q\Lambda $ ⇒ $A=Q\Lambda Q^{T}$. Para $x=Qz$, $\|x\|^2=\sum_i z_i^2$ y $x^TAx=\sum_i\lambda_i z_i^2$. El cociente de Rayleigh es
 
 $$
 R_A(x)=\frac{x^TAx}{x^Tx}
 =\frac{\sum_i\lambda_i z_i^2}{\sum_i z_i^2}.
 $$
 
-Es un promedio ponderado de autovalores; máximo $\lambda_{\max}$ y mínimo $\lambda_{\min}$, alcanzables en autovectores. Una matriz es semidefinida positiva si xᵀAx≥0 para todo x, equivalente a todos λ≥0 para simétricas. La igualdad para algunos x≠0 indica núcleo. La traza (suma diagonal) es $\sum_i\lambda_i$ porque $\operatorname{tr}(BC)=\operatorname{tr}(CB)$, por intercambiar índices en $\sum_{i,j}B_{ij}C_{ji}$. El determinante es producto de λ porque det(Q)det(Qᵀ)=1. 
+Es un promedio ponderado de autovalores; máximo $\lambda_{\max}$ y mínimo $\lambda_{\min}$, alcanzables en autovectores. Una matriz es semidefinida positiva si $x^{T}Ax\ge 0$ para todo x, equivalente a todos $\lambda \ge 0$ para simétricas. La igualdad para algunos $x\ne 0$ indica núcleo. La traza (suma diagonal) es $\sum_i\lambda_i$ porque $\operatorname{tr}(BC)=\operatorname{tr}(CB)$, por intercambiar índices en $\sum_{i,j}B_{ij}C_{ji}$. El determinante es producto de λ porque $\det (Q)\det (Q^{T})=1$. 
 
 ### 5. Covarianza y espectro
 
-Si Z es n×p centrada, $C=\frac{Z^TZ}{n-1}$, $n>1$. C es simétrica; xᵀCx=||Zx||²/(n−1)≥0. Cada λ mide variación en dirección asociada, no tasa causal. En dos dimensiones consideramos
+Si Z es n×p centrada, $C=\frac{Z^TZ}{n-1}$, $n>1$. C es simétrica; xᵀCx=||Zx||$\frac{^{2}}{n-1}\ge 0$. Cada λ mide variación en dirección asociada, no tasa causal. En dos dimensiones consideramos
 
 $$
 C=\begin{pmatrix}4&2\\2&1\end{pmatrix},
 \quad v_1=\frac{1}{\sqrt5}\begin{pmatrix}2\\1\end{pmatrix}.
 $$
 
-La traza es 5, el determinante 0 y los autovalores 5 y 0. Datos viven sobre recta; segunda dimensión no tiene variación. SVD (descomposición en valores singulares) generaliza a matrices rectangulares: $Z=U\Sigma V^T$ con valores singulares $s_i=\sqrt{(n-1)\lambda_i}$; las columnas V diagonalizan ZᵀZ. Para $s_i>0$, $u_i=Zv_i/s_i$, y $u_i^Tu_j=\delta_{ij}$ por ortonormalidad. Las direcciones nulas se completan con bases ortonormales.
+La traza es 5, el determinante 0 y los autovalores 5 y 0. Datos viven sobre recta; segunda dimensión no tiene variación. SVD (descomposición en valores singulares) generaliza a matrices rectangulares: $Z=U\Sigma V^T$ con valores singulares $s_i=\sqrt{(n-1)\lambda_i}$; las columnas V diagonalizan ZᵀZ. Para $s_i>0$, $u_i=\frac{Zv_i}{s_i}$, y $u_i^Tu_j=\delta_{ij}$ por ortonormalidad. Las direcciones nulas se completan con bases ortonormales.
 
 ### 6. Algoritmos y comprobación
 
@@ -123,13 +123,13 @@ $$
 \lambda_\pm=\frac{a+d\pm\sqrt{(a-d)^2+4b^2}}{2}.
 $$
 
- Verifica Av−λv por norma, QᵀQ≈I y reconstrucción. Para matrices grandes, algoritmos QR/SVD; iteración de potencia multiplica y normaliza, converge a autovector dominante si |λ₁|>|λ₂| y componente inicial no nula (expandir x en base y dividir por $\lambda_1^k$). Signo puede alternar si λ₁ negativo. Con espectro repetido no hay identificabilidad de orientación dentro del subespacio.
+ Verifica Av−λv por norma, $Q^{T}Q\approx I$ y reconstrucción. Para matrices grandes, algoritmos QR/SVD; iteración de potencia multiplica y normaliza, converge a autovector dominante si |λ₁|>|λ₂| y componente inicial no nula (expandir x en base y dividir por $\lambda_1^k$). Signo puede alternar si λ₁ negativo. Con espectro repetido no hay identificabilidad de orientación dentro del subespacio.
 
 ## Nivel avanzado
 
 ### 7. No generalizar el teorema
 
-$A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ tiene λ=1 doble, ecuación y=0; solo un autovector independiente. No es diagonalizable, no es simétrica. Una rotación 90° real tiene polinomio λ²+1 y no autovectores reales. En redes dirigidas o modelos de dinámica no simétricos se requieren herramientas adicionales; no emplear PCA como análisis general de estabilidad.
+$A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ tiene $\lambda =1$ doble, ecuación $y=0$; solo un autovector independiente. No es diagonalizable, no es simétrica. Una rotación 90° real tiene polinomio λ²+1 y no autovectores reales. En redes dirigidas o modelos de dinámica no simétricos se requieren herramientas adicionales; no emplear PCA como análisis general de estabilidad.
 
 ### 8. Aplicación física y ómica
 
@@ -148,20 +148,20 @@ $$
 A=\begin{pmatrix}3&0\\0&1\end{pmatrix}.
 $$
 
- λ=3,1, e₁,e₂. Para x=(1,2), cociente=(3+4)/5=1,4 entre 1 y 3. A²x=(9,2), verificable aplicando dos veces.
+ $\lambda =3,1$, e₁,e₂. Para $x=(1,2)$, cociente=(3+4)/5=1,4 entre 1 y 3. $A^{2}x=(9,2)$, verificable aplicando dos veces.
 
 ### 11. Ejercicios independientes
 
 1. Encuentra λ y v de $\begin{pmatrix}5&2\\2&5\end{pmatrix}$.
 2. Demuestra que $\begin{pmatrix}1&2\\2&1\end{pmatrix}$ no es semidefinida positiva.
-3. Si Z posee rango 2 y p=5, ¿cuántos autovalores positivos tiene C?
+3. Si Z posee rango 2 y $p=5$, ¿cuántos autovalores positivos tiene C?
 
 <details>
 <summary>Soluciones paso a paso</summary>
 
-1. (5−λ)²−4=0 ⇒ 5−λ=±2 ⇒ λ=7,3; direcciones (1,1)/√2 y (1,−1)/√2.
-2. v=(1,−1); Av=(−1,1)=−v, vᵀAv=−2<0; basta contraejemplo.
-3. Cz=0 implica zᵀCz=||Zz||²/(n−1)=0 ⇒ Zz=0. Núcleos iguales y dimensión 3; por espectro no negativo hay exactamente dos λ positivos.
+1. $(5-\lambda )^{2}-4=0$ ⇒ $5-\lambda =\pm 2$ ⇒ $\lambda =7,3$; direcciones (1,1)/√2 y (1,−1)/√2.
+2. $v=(1,-1)$; $Av=(-1,1)=-v$, $v^{T}Av=-2<0$; basta contraejemplo.
+3. $Cz=0$ implica zᵀCz=||Zz||$\frac{^{2}}{n-1}=0$ ⇒ $Zz=0$. Núcleos iguales y dimensión 3; por espectro no negativo hay exactamente dos λ positivos.
 
 </details>
 

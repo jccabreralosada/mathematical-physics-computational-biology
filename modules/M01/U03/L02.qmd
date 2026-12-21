@@ -54,7 +54,7 @@ Supongamos esquema de un único sustrato:
 
 $$E+S \underset{k_{-1}}{\overset{k_1}{\rightleftharpoons}} ES\overset{k_{cat}}{\longrightarrow} E+P.$$
 
-$k_1$ tiene unidades concentración⁻¹ tiempo⁻¹; $k_{-1}$ y $k_{cat}$, tiempo⁻¹. Ley de acción de masas: tasa asociación $k_1[E][S]$, pérdidas $(k_{-1}+k_{cat})[ES]$. Conservación de enzima $[E]_T=[E]+[ES]$; la velocidad de producto es $v=k_{cat}[ES]$. Tras transitorio inicial, aproximar $d[ES]/dt\approx0$:
+$k_1$ tiene unidades concentración⁻¹ tiempo⁻¹; $k_{-1}$ y $k_{cat}$, tiempo⁻¹. Ley de acción de masas: tasa asociación $k_1[E][S]$, pérdidas $(k_{-1}+k_{cat})[ES]$. Conservación de enzima $[E]_T=[E]+[ES]$; la velocidad de producto es $v=k_{cat}[ES]$. Tras transitorio inicial, aproximar $\frac{d[ES]}{dt}\approx0$:
 
 $$0=k_1([E]_T-[ES])[S]-(k_{-1}+k_{cat})[ES].$$
 
@@ -64,11 +64,11 @@ $$k_1[E]_T[S]=[ES](k_1[S]+k_{-1}+k_{cat}).$$
 Dividir entre $k_1$ y reordenar:
 $$[ES]=\frac{[E]_T[S]}{[S]+(k_{-1}+k_{cat})/k_1}.$$
 
-Definir $K_M=(k_{-1}+k_{cat})/k_1$ (concentración), $V_{max}=k_{cat}[E]_T$ (concentración/tiempo) y sustituir:
+Definir $K_M=\frac{k_{-1}+k_{cat}}{k_1}$ (concentración), $V_{max}=k_{cat}[E]_T$ (concentración/tiempo) y sustituir:
 
 $$v=\frac{V_{max}[S]}{K_M+[S]}.$$
 
-Hipótesis: enzima total conservada, concentración de sustrato libre aproximadamente constante durante medición inicial, producto no impulsa reacción inversa relevante, estado cuasiestacionario de complejo, mezcla homogénea sin transporte limitante. $K_M$ no es en general constante de disociación $K_D=k_{-1}/k_1$; sólo se aproxima si $k_{cat}\ll k_{-1}$ bajo este esquema.
+Hipótesis: enzima total conservada, concentración de sustrato libre aproximadamente constante durante medición inicial, producto no impulsa reacción inversa relevante, estado cuasiestacionario de complejo, mezcla homogénea sin transporte limitante. $K_M$ no es en general constante de disociación $K_D=\frac{k_{-1}}{k_1}$; sólo se aproxima si $k_{cat}\ll k_{-1}$ bajo este esquema.
 
 #### Justificación cinética del régimen cuasiestacionario
 
@@ -79,32 +79,32 @@ $$\frac{d[S]}{dt}=-k_1[E][S]+k_{-1}[ES],$$
 $$\frac{d[ES]}{dt}=k_1[E][S]-(k_{-1}+k_{cat})[ES],$$
 $$\frac{d[P]}{dt}=k_{cat}[ES].$$
 
-Sumar la primera con la tercera da cero: se conserva $[E]+[ES]$. Sumar la segunda, tercera y cuarta da cero: se conserva $[S]+[ES]+[P]$ en el volumen fijo. Esto verifica consistencia del modelo. Si iniciamos con $[ES]=0$, la derivada inicial del complejo es positiva cuando hay enzima y sustrato; no puede ser cuasiestacionario desde t=0 exactamente.
+Sumar la primera con la tercera da cero: se conserva $[E]+[ES]$. Sumar la segunda, tercera y cuarta da cero: se conserva $[S]+[ES]+[P]$ en el volumen fijo. Esto verifica consistencia del modelo. Si iniciamos con $[ES]=0$, la derivada inicial del complejo es positiva cuando hay enzima y sustrato; no puede ser cuasiestacionario desde $t=0$ exactamente.
 
 Durante un corto intervalo posterior, si la concentración libre de sustrato puede aproximarse constante $S_0$, sustituir $[E]=E_T-[ES]$ da una ecuación lineal:
 
 $$\dot x=k_1E_T S_0-\lambda x,$$
 $$\lambda=k_1 S_0+k_{-1}+k_{cat},\quad x=[ES].$$
 
-Con $x_*=k_1E_TS_0/\lambda$, definir $y=x-x_*$ lleva a $dy/dt=-\lambda y$. Separar variables e integrar $dy/y=-\lambda dt$ da $y(t)=y(0)e^{-\lambda t}$ (la solución constante cero se verifica aparte). Para $x(0)=0$, $x(t)=x_*(1-e^{-\lambda t})$. El tiempo característico $\tau=1/\lambda$ cuantifica cuánto tarda el complejo en aproximarse al valor cuasiestacionario. Pasados $3\tau$, alcanza $1-e^{-3}\simeq95\%$ de $x_*$. Esta deducción es completa dentro de la hipótesis S fija; en el sistema real S decrece y debe cumplirse separación de escalas: complejo se ajusta antes de un cambio apreciable de sustrato. Para medir velocidad inicial se escoge una ventana posterior al transitorio pero anterior al agotamiento de S o acumulación significativa de P. $k_{cat}$ y $k_{-1}$ tienen unidades de tiempo inverso, $k_1$ de concentración inversa por tiempo; así $\lambda$ tiene unidades de tiempo inverso.
+Con $x_*=\frac{k_1E_TS_0}{\lambda}$, definir $y=x-x_*$ lleva a $\frac{dy}{dt}=-\lambda y$. Separar variables e integrar $\frac{dy}{y}=-\lambda dt$ da $y(t)=y(0)e^{-\lambda t}$ (la solución constante cero se verifica aparte). Para $x(0)=0$, $x(t)=x_*(1-e^{-\lambda t})$. El tiempo característico $\tau=\frac{1}{\lambda}$ cuantifica cuánto tarda el complejo en aproximarse al valor cuasiestacionario. Pasados $3\tau$, alcanza $1-e^{-3}\simeq95\%$ de $x_*$. Esta deducción es completa dentro de la hipótesis S fija; en el sistema real S decrece y debe cumplirse separación de escalas: complejo se ajusta antes de un cambio apreciable de sustrato. Para medir velocidad inicial se escoge una ventana posterior al transitorio pero anterior al agotamiento de S o acumulación significativa de P. $k_{cat}$ y $k_{-1}$ tienen unidades de tiempo inverso, $k_1$ de concentración inversa por tiempo; así $\lambda$ tiene unidades de tiempo inverso.
 
 ### 4. Interpretación física/biológica
-Si $[S]=K_M$, $v=V_{max}/2$. Para $[S]\ll K_M$, reemplazar denominador por $K_M$ da $v\approx(V_{max}/K_M)[S]$; si $[S]\gg K_M$, dividir numerador/denominador por $[S]$ da $V_{max}/(1+K_M/[S])\to V_{max}$. La tasa se satura porque hay un número finito de sitios activos. El cociente $k_{cat}/K_M$ caracteriza eficiencia en régimen diluido. Una enzima alostérica puede comportarse cooperativamente y requerir otro modelo.
+Si $[S]=K_M$, $v=\frac{V_{max}}{2}$. Para $[S]\ll K_M$, reemplazar denominador por $K_M$ da $v\approx(V_{max}/K_M)[S]$; si $[S]\gg K_M$, dividir numerador/denominador por $[S]$ da $V_{max}/(1+K_M/[S])\to V_{max}$. La tasa se satura porque hay un número finito de sitios activos. El cociente $\frac{k_{cat}}{K_M}$ caracteriza eficiencia en régimen diluido. Una enzima alostérica puede comportarse cooperativamente y requerir otro modelo.
 
 ![Curvas calculadas de Michaelis–Menten: línea continua, modelo basal; discontinua, inhibición competitiva ideal; punteada horizontal, Vmax; punto, Km y Vmax/2 del modelo basal.](../../../assets/m01/kinetics.png){fig-alt="Curvas calculadas con Vmax común de 12 micromolar por minuto. El modelo basal, Km 2 milimolar, alcanza 6 a 2 milimolar; el competitivo ideal tiene Km aparente 4 milimolar."}
 
 ### 5. Inhibición y ejemplo analítico
-En inhibición competitiva reversible ideal, inhibidor y sustrato compiten por enzima libre; $K_{M,ap}=K_M(1+[I]/K_I)$, y $V_{max}$ no cambia. Esto supone unión mutuamente excluyente y modelo específico. En no competitiva pura, $V_{max}$ disminuye y $K_M$ permanece; en inhibición mixta ambos pueden cambiar; acompetitiva disminuye ambos en ese submodelo. Para derivar el caso competitivo, define $K_I=[E][I]/[EI]$ en equilibrio rápido del inhibidor y conserva $[E]_T=[E]+[ES]+[EI]$. La condición estacionaria del complejo produce $[ES]=[E][S]/K_M$. Sustituir ambas relaciones: $[E]_T=[E](1+[S]/K_M+[I]/K_I)$. Despejar $[E]$, sustituir en $v=k_{cat}[ES]$ y multiplicar numerador y denominador por $K_M$, lo que da $v=V_{max}[S]/(K_M(1+[I]/K_I)+[S])$. Suponemos inhibidor libre aproximadamente constante. No diagnosticar mecanismo sólo por una curva.
+En inhibición competitiva reversible ideal, inhibidor y sustrato compiten por enzima libre; $K_{M,ap}=K_M(1+[I]/K_I)$, y $V_{max}$ no cambia. Esto supone unión mutuamente excluyente y modelo específico. En no competitiva pura, $V_{max}$ disminuye y $K_M$ permanece; en inhibición mixta ambos pueden cambiar; acompetitiva disminuye ambos en ese submodelo. Para derivar el caso competitivo, define $K_I=\frac{[E][I]}{[EI]}$ en equilibrio rápido del inhibidor y conserva $[E]_T=[E]+[ES]+[EI]$. La condición estacionaria del complejo produce $[ES]=\frac{[E][S]}{K_M}$. Sustituir ambas relaciones: $[E]_T=[E](1+[S]/K_M+[I]/K_I)$. Despejar $[E]$, sustituir en $v=k_{cat}[ES]$ y multiplicar numerador y denominador por $K_M$, lo que da $v=\frac{V_{max}[S]}{K_M(1+[I]/K_I)+[S]}$. Suponemos inhibidor libre aproximadamente constante. No diagnosticar mecanismo sólo por una curva.
 
-Ejemplo: $K_M=2$ mM, $V_{max}=12$ μM/min. A 0,5 mM, $v=12(0.5)/2.5=2.4$ μM/min; a 2, 6; a 10, 10. Si el inhibidor competitivo eleva $K_M$ a 4, a 2 mM la tasa cae a $12(2)/(4+2)=4$. A sustrato muy alto, ambas curvas tienden al mismo máximo ideal.
+Ejemplo: $K_M=2$ mM, $V_{max}=12$ μM/min. A 0,5 mM, $v=\frac{12(0.5)}{2.5}=2.4$ μM/min; a 2, 6; a 10, 10. Si el inhibidor competitivo eleva $K_M$ a 4, a 2 mM la tasa cae a $\frac{12(2)}{4+2}=4$. A sustrato muy alto, ambas curvas tienden al mismo máximo ideal.
 
 #### Diferenciar mecanismos de inhibición
 
-La inhibición competitiva reversible ideal supone que sustrato e inhibidor se excluyen mutuamente del sitio de unión en el modelo. Para inhibición acompetitiva ideal, el inhibidor se une sólo a ES; si a equilibrio rápido $[ESI]=[ES][I]/K_I'$, la conservación de enzima pasa a $E_T=[E]+(1+[I]/K_I')[ES]$. Combinando con $[ES]=[E]S/K_M$ (régimen cuasiestacionario y supuestos de inhibidor), despejamos
+La inhibición competitiva reversible ideal supone que sustrato e inhibidor se excluyen mutuamente del sitio de unión en el modelo. Para inhibición acompetitiva ideal, el inhibidor se une sólo a ES; si a equilibrio rápido $[ESI]=\frac{[ES][I]}{K_I'}$, la conservación de enzima pasa a $E_T=[E]+(1+[I]/K_I')[ES]$. Combinando con $[ES]=\frac{[E]S}{K_M}$ (régimen cuasiestacionario y supuestos de inhibidor), despejamos
 
 $$v=\frac{V_{max}S}{K_M+\alpha' S},\quad \alpha'=1+[I]/K_I'.$$
 
-Dividir por $\alpha'$ muestra $V_{max,app}=V_{max}/\alpha'$ y $K_{M,app}=K_M/\alpha'$. Para inhibición mixta, con unión a E y ES, la expresión ideal es $v=V_{max}S/(\alpha K_M+\alpha'S)$. No competitiva pura es el caso especial $\alpha=\alpha'$: $K_M$ no varía y $V_{max}$ disminuye. Estos resultados son modelos de régimen particular, no criterios infalibles para identificar mecanismos sólo con una curva.
+Dividir por $\alpha'$ muestra $V_{max,app}=\frac{V_{max}}{\alpha'}$ y $K_{M,app}=\frac{K_M}{\alpha'}$. Para inhibición mixta, con unión a E y ES, la expresión ideal es $v=\frac{V_{max}S}{\alpha K_M+\alpha'S}$. No competitiva pura es el caso especial $\alpha=\alpha'$: $K_M$ no varía y $V_{max}$ disminuye. Estos resultados son modelos de régimen particular, no criterios infalibles para identificar mecanismos sólo con una curva.
 
 | Caso ideal | Vmáx aparente | Km aparente |
 |---|---|---|
@@ -113,14 +113,14 @@ Dividir por $\alpha'$ muestra $V_{max,app}=V_{max}/\alpha'$ y $K_{M,app}=K_M/\al
 | No competitiva pura | Disminuye | Igual |
 | Mixta | Disminuye | Puede aumentar o disminuir |
 
-Ejemplo: $V_{max}=12$, $K_M=2$, $\alpha'=2$, $\alpha=1$ (acompetitiva): a S=2, $v=24/(2+4)=4$; a S muy grande la velocidad se aproxima a 6. En competitiva con $\alpha=2$, $\alpha'=1$, a S=2 también resulta 4, pero a S grande recupera 12. Un solo punto no discrimina los dos mecanismos. Diseñar un ensayo requiere cubrir saturación, usar controles y considerar inhibición irreversible, producto o cooperatividad como hipótesis alternativas.
+Ejemplo: $V_{max}=12$, $K_M=2$, $\alpha'=2$, $\alpha=1$ (acompetitiva): a $S=2$, $v=\frac{24}{2+4}=4$; a S muy grande la velocidad se aproxima a 6. En competitiva con $\alpha=2$, $\alpha'=1$, a $S=2$ también resulta 4, pero a S grande recupera 12. Un solo punto no discrimina los dos mecanismos. Diseñar un ensayo requiere cubrir saturación, usar controles y considerar inhibición irreversible, producto o cooperatividad como hipótesis alternativas.
 
 ### 6. Ajuste e incertidumbre
 Medir v en varias concentraciones incluyendo bajo, medio y alto sustrato. Con datos idealizados, una cuadrícula de $(V_{max},K_M)$ puede minimizar suma de residuos al cuadrado. La suma $\sum_i (v_i-v(S_i))^2$ depende de unidades; el mejor ajuste no garantiza mecanismo. Datos que no alcanzan saturación producen parámetros correlacionados y poco identificables. Una transformación recíproca amplifica ruido cerca de cero; preferir ajuste no lineal cuando se estudie inferencia. La figura de esta lección fue calculada, no ajustada a datos reales.
 
 #### Identificabilidad y elección de un experimento
 
-Para $S\ll K_M$, dividir denominador por $K_M$ da $v=(V_{max}/K_M)S/(1+S/K_M)\approx(V_{max}/K_M)S$. En ese rango se aprende sobre todo la razón, no cada parámetro. Dos curvas hipotéticas (V=10, Km=2) y (V=20, Km=4) tienen la misma pendiente inicial 5, aunque saturan a 10 y 20. A S=0,01 predicen aproximadamente 0,04975 y 0,04988; diferencia difícil de medir. A S=10 predicen 8,33 y 14,29. Por eso la selección de concentraciones importa tanto como el optimizador. Una malla discreta puede aproximar el mínimo si incluye la región relevante; no es un intervalo de confianza. Si el mínimo aparece en su frontera, amplía el rango, comprueba unidades y observa si valle de soluciones continúa más allá.
+Para $S\ll K_M$, dividir denominador por $K_M$ da $v=\frac{(V_{max}/K_M)S}{1+S/K_M}\approx(V_{max}/K_M)S$. En ese rango se aprende sobre todo la razón, no cada parámetro. Dos curvas hipotéticas (V=10, Km=2) y (V=20, Km=4) tienen la misma pendiente inicial 5, aunque saturan a 10 y 20. A $S=0,01$ predicen aproximadamente 0,04975 y 0,04988; diferencia difícil de medir. A $S=10$ predicen 8,33 y 14,29. Por eso la selección de concentraciones importa tanto como el optimizador. Una malla discreta puede aproximar el mínimo si incluye la región relevante; no es un intervalo de confianza. Si el mínimo aparece en su frontera, amplía el rango, comprueba unidades y observa si valle de soluciones continúa más allá.
 
 En datos reales pueden variar precisión de medición y replicación por concentración. Graficar residuos frente a S permite detectar patrón sistemático, pero no identificar por sí solo la causa. M05 y A11 desarrollarán estimadores, verosimilitud, incertidumbre y diagnóstico. Aquí se diferencia una predicción de velocidad de un estimando de concentración de enzima.
 
@@ -149,7 +149,7 @@ OpenStax *Biology 2e*, [6.5 enzimas](https://openstax.org/books/biology-2e/pages
 ## Práctica y cierre
 
 ### 11. Guiada
-Si $[E]_T=0.1$ μM y $k_{cat}=20$ s⁻¹, $V_{max}=2$ μM/s. Con $K_M=1$ mM y $[S]=3$ mM, $v=2\times3/(1+3)=1.5$ μM/s. Razón de concentraciones sin unidades. No mezclar μM con mM dentro del denominador.
+Si $[E]_T=0.1$ μM y $k_{cat}=20$ s⁻¹, $V_{max}=2$ μM/s. Con $K_M=1$ mM y $[S]=3$ mM, $v=\frac{2\times3}{1+3}=1.5$ μM/s. Razón de concentraciones sin unidades. No mezclar μM con mM dentro del denominador.
 
 ### 12. Independiente
 1. Para $V_{max}=8$ μM/s y $K_M=4$ mM, calcula v a 1, 4 y 16 mM.
@@ -160,9 +160,9 @@ Si $[E]_T=0.1$ μM y $k_{cat}=20$ s⁻¹, $V_{max}=2$ μM/s. Con $K_M=1$ mM y $[
 <details>
 <summary>Soluciones</summary>
 
-1. A 1 mM: 8×1/(4+1)=1,6. A 4: 8×4/8=4. A 16: 8×16/20=6,4. Unidades μM/s.
+1. A 1 mM: $\frac{8\times 1}{4+1}=1,6$. A 4: $\frac{8\times 4}{8}=4$. A 16: $\frac{8\times 16}{20}=6,4$. Unidades μM/s.
 2. $V_{max}=k_{cat}[E]_T$ pasa a la mitad. $K_M$ depende de constantes del mecanismo, no directamente de concentración enzimática.
-3. $K_M=(2+8)/5=2$ mM; $K_D=2/5=0,4$ mM. No son iguales porque la conversión a producto no es despreciable.
+3. $K_M=\frac{2+8}{5}=2$ mM; $K_D=\frac{2}{5}=0,4$ mM. No son iguales porque la conversión a producto no es despreciable.
 4. Cambia trayectorias y barreras, no energías libres de estados inicial y final en las mismas condiciones. Acelera las reacciones en ambas direcciones compatibles con equilibrio; no cambia $K$.
 
 </details>
@@ -174,7 +174,7 @@ Con $k_1=2$ mM⁻¹s⁻¹, $k_{-1}=1$ s⁻¹, $k_{cat}=3$ s⁻¹ y S fija de 3 m
 <details>
 <summary>Solución razonada del problema de integración</summary>
 
-$K_M=(1+3)/2=2$ mM. $\lambda=k_1S+k_{-1}+k_{cat}=2(3)+1+3=10$ s⁻¹. $\tau=1/10=0,1$ s. Con complejo inicial cero, en 0,3 s (3τ) la fracción del valor estacionario es $1-e^{-10(0,3)}=1-e^{-3}=0,9502$. Respecto a enzima total, el valor estacionario es $3/(2+3)=0,6$ y el instantáneo $0,6(0,9502)\approx0,570$. No confundir 95% del estacionario con 95% de enzima total.
+$K_M=\frac{1+3}{2}=2$ mM. $\lambda=k_1S+k_{-1}+k_{cat}=2(3)+1+3=10$ s⁻¹. $\tau=\frac{1}{10}=0,1$ s. Con complejo inicial cero, en 0,3 s (3τ) la fracción del valor estacionario es $1-e^{-10(0,3)}=1-e^{-3}=0,9502$. Respecto a enzima total, el valor estacionario es $\frac{3}{2+3}=0,6$ y el instantáneo $0,6(0,9502)\approx0,570$. No confundir 95% del estacionario con 95% de enzima total.
 
 </details>
 

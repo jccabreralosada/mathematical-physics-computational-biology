@@ -22,18 +22,18 @@ title: "Repaso y formulario M04"
 
 ## Formulario
 
-- Frecuencia A: $p=(2n_{AA}+n_{Aa})/(2N)$; Hardy–Weinberg: $p^2,2pq,q^2$, $q=1-p$.
-- Selección: $\bar w=p^2w_{AA}+2pqw_{Aa}+q^2w_{aa}$; $p'=(p^2w_{AA}+pqw_{Aa})/\bar w$.
-- Mutación: $p'=p(1-u)+(1-p)v$; equilibrio $v/(u+v)$.
-- Wright–Fisher: $K\mid p\sim\mathrm{Bin}(2N,p)$; $p'=K/(2N)$; varianza $pq/(2N)$; $E[H_t]=H_0(1-1/(2N))^t$.
+- Frecuencia A: $p=\frac{2n_{AA}+n_{Aa}}{2N}$; Hardy–Weinberg: $p^2,2pq,q^2$, $q=1-p$.
+- Selección: $\bar w=p^2w_{AA}+2pqw_{Aa}+q^2w_{aa}$; $p'=\frac{p^2w_{AA}+pqw_{Aa}}{\bar w}$.
+- Mutación: $p'=p(1-u)+(1-p)v$; equilibrio $\frac{v}{u+v}$.
+- Wright–Fisher: $K\mid p\sim\mathrm{Bin}(2N,p)$; $p'=\frac{K}{2N}$; varianza $\frac{pq}{2N}$; $E[H_t]=H_0(1-\frac{1}{2N})^t$.
 - Flujo: $p'=(1-m)p+mp_m$; intercambio simétrico $D'=(1-2m)D$.
-- Estructura: $F_{ST}=(H_T-H_S)/H_T$ para definición ideal y $H_T>0$.
-- Hamming: $d_H=\sum I(x_i\ne y_i)$; p-distancia $d_H/L$; Jukes–Cantor $d=-3\ln(1-4p/3)/4$ con p<0,75.
-- UPGMA: distancia de unión ponderada por tamaños; altura $d/2$.
-- Crecimiento: $N=N_0e^{rt}$; logística $N=K/[1+(K/N_0-1)e^{-rt}]$.
+- Estructura: $F_{ST}=\frac{H_T-H_S}{H_T}$ para definición ideal y $H_T>0$.
+- Hamming: $d_H=\sum I(x_i\ne y_i)$; p-distancia $\frac{d_H}{L}$; Jukes–Cantor $d=\frac{-3\ln(1-\frac{4p}{3})}{4}$ con $p<0,75$.
+- UPGMA: distancia de unión ponderada por tamaños; altura $\frac{d}{2}$.
+- Crecimiento: $N=N_0e^{rt}$; logística $N=\frac{K}{[1+(\frac{K}{N_0}-1)e^{-rt}]}$.
 - Medición: $r=v+(u-v)f$; identificabilidad si $u\ne v$.
-- Composición: $p_i=x_i/\sum x_j$; Shannon $H=-\sum p_i\ln p_i$; Simpson concentración $\sum p_i^2$; Bray–Curtis $B=\sum|x_i-y_i|/\sum(x_i+y_i)$.
-- Balance: $\dot x=J-kx$; $x_*=J/k$ y $x(t)=x_*+(x_0-x_*)e^{-kt}$; τ=1/k. Euler estable en relajación si $0<hk<2$.
+- Composición: $p_i=\frac{x_i}{\sum x_j}$; Shannon $H=-\sum p_i\ln p_i$; Simpson concentración $\sum p_i^2$; Bray–Curtis $B=\frac{\sum_i|x_i-y_i|}{\sum_i(x_i+y_i)}$.
+- Balance: $\dot x=J-kx$; $x_*=\frac{J}{k}$ y $x(t)=x_*+(x_0-x_*)e^{-kt}$; $\tau =\frac{1}{k}$. Euler estable en relajación si $0<hk<2$.
 
 ## Repaso activo
 

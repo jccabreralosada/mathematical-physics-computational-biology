@@ -45,22 +45,22 @@ Un pedigree representa individuos y relaciones familiares: convencionalmente cua
 ## Nivel riguroso
 
 ### 3. Condicionamiento desde conteos
-Para dos padres Aa, distribución AA=1/4,Aa=1/2,aa=1/4. Si fenotipo recesivo se presenta exactamente en aa y observamos que descendiente no lo tiene, el espacio compatible tiene peso 3/4. P(Aa|no fenotipo)=(1/2)/(3/4)=2/3, no 1/2. La regla general $P(A|B)=P(A\cap B)/P(B)$ si P(B)>0 surge de restringir espacio al evento B y renormalizar. La probabilidad cambia por información observada, no por modificación biológica del genotipo. Si fenotipo no se detecta perfectamente, se modifica la evidencia. 
+Para dos padres Aa, distribución $AA=1/4,Aa=1/2,aa=\frac{1}{4}$. Si fenotipo recesivo se presenta exactamente en aa y observamos que descendiente no lo tiene, el espacio compatible tiene peso 3/4. P(Aa|no fenotipo)=(1/2)/(3/4)=2/3, no 1/2. La regla general $P(A|B)=\frac{P(A\cap B)}{P(B)}$ si $P(B)>0$ surge de restringir espacio al evento B y renormalizar. La probabilidad cambia por información observada, no por modificación biológica del genotipo. Si fenotipo no se detecta perfectamente, se modifica la evidencia. 
 
 ### 4. Penetrancia y Bayes
-Sea G un genotipo de interés con frecuencia previa p en un escenario ficticio; P(F|G)=s y P(F|no G)=q para fenotipo F. Por partición, P(F)=sp+q(1−p). Bayes resulta de escribir conjunta de dos modos:
+Sea G un genotipo de interés con frecuencia previa p en un escenario ficticio; P(F|G)=s y P(F|no G)=q para fenotipo F. Por partición, $P(F)=sp+q(1-p)$. Bayes resulta de escribir conjunta de dos modos:
 $$P(G|F)=\frac{sp}{sp+q(1-p)}.$$
-Para p=0,10,s=0,8,q=0,2, numerador 0,08, denominador 0,08+0,18=0,26; posterior 0,3077. No es 80 %. Igual penetrancia puede dar distinto posterior si p cambia. Un fenotipo común por múltiples causas reduce poder informativo. Este cálculo es ilustrativo y no utiliza frecuencias humanas reales; parámetros dependen de definición, población y edad. No equivaler penetrancia a sensibilidad diagnóstica sin especificar observación.
+Para $p=0,10,s=0,8,q=0,2$, numerador 0,08, denominador $0,08+0,18=0,26$; posterior 0,3077. No es 80 %. Igual penetrancia puede dar distinto posterior si p cambia. Un fenotipo común por múltiples causas reduce poder informativo. Este cálculo es ilustrativo y no utiliza frecuencias humanas reales; parámetros dependen de definición, población y edad. No equivaler penetrancia a sensibilidad diagnóstica sin especificar observación.
 
 ### 5. Transmisión ligada al X: caso ideal
-Madre heterocigota $X^AX^a$ y padre $X^AY$. Supón fenotipo recesivo únicamente cuando no hay A, igual transmisión de cromosomas sexuales y sin variantes adicionales. Condicionando en hijo XY, $P(X^aY)=\frac12$; condicionando en hija XX, $P(X^AX^a)=\frac12$, $P(X^aX^a)=0$. Si se pregunta probabilidad conjunta de XY y $X^a$, sería 1/2×1/2=1/4, bajo proporción XY 1/2. El denominador cambia entre «de los hijos XY» y «de toda la descendencia». En sistemas reales penetrancia y mosaicismo pueden apartarse del esquema. No se extrapolan riesgos a personas.
+Madre heterocigota $X^AX^a$ y padre $X^AY$. Supón fenotipo recesivo únicamente cuando no hay A, igual transmisión de cromosomas sexuales y sin variantes adicionales. Condicionando en hijo XY, $P(X^aY)=\frac12$; condicionando en hija XX, $P(X^AX^a)=\frac12$, $P(X^aX^a)=0$. Si se pregunta probabilidad conjunta de XY y $X^a$, sería $1/2\times 1/2=\frac{1}{4}$, bajo proporción XY 1/2. El denominador cambia entre «de los hijos XY» y «de toda la descendencia». En sistemas reales penetrancia y mosaicismo pueden apartarse del esquema. No se extrapolan riesgos a personas.
 
 ### 6. Rasgos multifactoriales y varianza
 Una representación cuantitativa simple $Y=\mu+G+E$, con G efecto genético agregado y E resto, da
-$$\mathrm{Var}(Y)=\mathrm{Var}(G)+\mathrm{Var}(E)+2\mathrm{Cov}(G,E).$$
-Se deriva expandiendo cuadrado de desviación del promedio: $\mathrm{Var}(G+E)=\mathbb E[((G-\mathbb E[G])+(E-\mathbb E[E]))^2]$, términos cruzados dos covarianzas (aquí E como variable ambiental y esperanza se distinguen por notación). Si Cov=0 y var(G)=4,var(E)=6, var(Y)=10. En un modelo con independencia y definición genética apropiada, fracción 4/10=0,4 es una proporción de varianza de población, no «40 % de un individuo». Heredabilidad en sentido amplio o estrecho depende de componentes genéticos definidos, ambiente y población. Interacción G×E añade términos; no se concluye determinismo. M04 y módulos de estadística desarrollarán estos modelos.
+$$\mathrm{\operatorname{Var}}(Y)=\mathrm{\operatorname{Var}}(G)+\mathrm{\operatorname{Var}}(E)+2\mathrm{\operatorname{Cov}}(G,E).$$
+Se deriva expandiendo cuadrado de desviación del promedio: $\mathrm{\operatorname{Var}}(G+E)=\mathbb E[((G-\mathbb E[G])+(E-\mathbb E[E]))^2]$, términos cruzados dos covarianzas (aquí E como variable ambiental y esperanza se distinguen por notación). Si $\operatorname{Cov}=0$ y var(G)=4,var(E)=6, var(Y)=10. En un modelo con independencia y definición genética apropiada, fracción $\frac{4}{10}=0,4$ es una proporción de varianza de población, no «40 % de un individuo». Heredabilidad en sentido amplio o estrecho depende de componentes genéticos definidos, ambiente y población. Interacción G×E añade términos; no se concluye determinismo. M04 y módulos de estadística desarrollarán estos modelos.
 
-**Población, penetrancia y selección de muestras.** Si P(F|G)=0,8 se estima a partir de familias seleccionadas por un fenotipo, puede no representar la penetrancia de portadores no seleccionados. Una muestra basada en casos tiene proporciones definidas por diseño; frecuencia de genotipo extraída directamente de ella no equivale a previa de población. Para p=0,5, s=0,8, q=0,2, posterior P(G|F)=0,8. Con p=0,01, mismos s,q, posterior 0,008/(0,008+0,198)=0,0388. El contraste aclara cuánto importa el contexto poblacional aun con igual mecanismo condicional. De modo similar, una heredabilidad elevada en una población no prueba imposibilidad de modificar el rasgo mediante ambiente: si un ambiente cambia uniformemente puede desplazar media sin cambiar varianza. Estudios humanos incorporan parentesco, estructura poblacional y limitaciones de medición; las simplificaciones de esta unidad no autorizan evaluaciones individuales.
+**Población, penetrancia y selección de muestras.** Si P(F|G)=0,8 se estima a partir de familias seleccionadas por un fenotipo, puede no representar la penetrancia de portadores no seleccionados. Una muestra basada en casos tiene proporciones definidas por diseño; frecuencia de genotipo extraída directamente de ella no equivale a previa de población. Para $p=0,5$, $s=0,8$, $q=0,2$, posterior P(G|F)=0,8. Con $p=0,01$, mismos s,q, posterior $\frac{0,008}{0,008+0,198}=0,0388$. El contraste aclara cuánto importa el contexto poblacional aun con igual mecanismo condicional. De modo similar, una heredabilidad elevada en una población no prueba imposibilidad de modificar el rasgo mediante ambiente: si un ambiente cambia uniformemente puede desplazar media sin cambiar varianza. Estudios humanos incorporan parentesco, estructura poblacional y limitaciones de medición; las simplificaciones de esta unidad no autorizan evaluaciones individuales.
 
 ## Nivel avanzado
 
@@ -80,17 +80,17 @@ En familia ficticia Aa×Aa, supón P(F|aa)=0,8 y P(F|AA o Aa)=0,1. Calcula P(aa|
 <details>
 <summary>Solución paso a paso</summary>
 
-P(aa)=1/4. P(F)=0,8(0,25)+0,1(0,75)=0,275. P(aa∩F)=0,20. Posterior 0,20/0,275=0,7273. No es certeza; tampoco estimación clínica.
+$P(aa)=\frac{1}{4}$. $P(F)=0,8(0,25)+0,1(0,75)=0,275$. $P(aa\cap F)=0,20$. Posterior $\frac{0,20}{0,275}=0,7273$. No es certeza; tampoco estimación clínica.
 </details>
 
 ### 11. Ejercicios independientes
 1. Con penetrancia completa bajo Aa×Aa, P(AA|no fenotipo recesivo).
-2. Para G con p=0,02, s=0,9, q=0,1, calcula P(G|F).
+2. Para G con $p=0,02$, $s=0,9$, $q=0,1$, calcula P(G|F).
 <details>
 <summary>Soluciones</summary>
 
-1. (1/4)/(3/4)=1/3.
-2. Numerador 0,018, denominador 0,018+0,098=0,116; posterior ≈0,1552. La baja frecuencia previa influye.
+1. $\frac{1/4}{3/4}=\frac{1}{3}$.
+2. Numerador 0,018, denominador $0,018+0,098=0,116$; posterior ≈0,1552. La baja frecuencia previa influye.
 </details>
 
 ### 12. Integración

@@ -14,12 +14,12 @@ title: "Laboratorio y proyecto M05"
 
 ## U01. Funciones y vectores
 
-Calcula el log-ratio de 40/160, encuentra la inversa de la calibración f(c)=12c/(3+c) para señal 8, y proyecta (3,1) sobre (1,2). Verifica ortogonalidad de residuo. En el notebook, ejecuta projection; cambia dirección a (0,0) y verifica que rechaza. Python usa índices desde cero, listas representan vectores y zip empareja coordenadas.
+Calcula el log-ratio de $\frac{40}{160}$, encuentra la inversa de la calibración $f(c)=\frac{12c}{3+c}$ para señal 8, y proyecta (3,1) sobre (1,2). Verifica ortogonalidad de residuo. En el notebook, ejecuta projection; cambia dirección a (0,0) y verifica que rechaza. Python usa índices desde cero, listas representan vectores y zip empareja coordenadas.
 
 <details>
 <summary>Comprobación</summary>
 
-log₂(40/160)=−2. 8(3+c)=12c ⇒ c=6. Derivada f'(6)=36/81; error inverso aproximado δc=δy·81/36. Proyección: producto 5, norma² 5, coeficiente 1; (1,2). Residuo (2,−1) y producto 2−2=0. Dirección cero no permite división por norma².
+$\log_2\left(\frac{40}{160}\right)=-2$. $8(3+c)=12c$ ⇒ $c=6$. Derivada $f'(6)=\frac{36}{81}$; error inverso aproximado $\delta c=\frac{\delta y\cdot 81}{36}$. Proyección: producto 5, norma² 5, coeficiente 1; (1,2). Residuo (2,−1) y producto $2-2=0$. Dirección cero no permite división por norma².
 
 </details>
 
@@ -30,7 +30,7 @@ Para tres filas (−2,−1),(0,0),(2,1), calcula manual y computacionalmente cov
 <details>
 <summary>Comprobación</summary>
 
-$C=\begin{pmatrix}4&2\\2&1\end{pmatrix}$, tr=5, det=0; λ=5 y 0. Dirección principal ±(2,1)/√5, el signo no altera proyección. Con multiplicador 10, $C=\begin{pmatrix}4&20\\20&100\end{pmatrix}$, λ=104,0 y dirección proporcional a (2,10). Estandarizar ambas columnas conduce a $C=\begin{pmatrix}1&1\\1&1\end{pmatrix}$.
+$C=\begin{pmatrix}4&2\\2&1\end{pmatrix}$, $\operatorname{tr}(C)=5$, $\det(C)=0$; $\lambda =5$ y 0. Dirección principal $\displaystyle \pm\frac{1}{\sqrt5}\begin{pmatrix}2\\1\end{pmatrix}$, el signo no altera proyección. Con multiplicador 10, $C=\begin{pmatrix}4&20\\20&100\end{pmatrix}$, $\lambda =104,0$ y dirección proporcional a $\begin{pmatrix}2\\10\end{pmatrix}$. Estandarizar ambas columnas conduce a $C=\begin{pmatrix}1&1\\1&1\end{pmatrix}$.
 
 </details>
 
@@ -41,51 +41,51 @@ Con tasas ficticias previa 0,01, sensibilidad 0,9 y falso positivo 0,05, calcula
 <details>
 <summary>Comprobación</summary>
 
-Primera posterior 0,009/(0,009+0,0495)=0,15385; segunda 0,09/(0,09+0,045)=2/3. E[X]=1,4; E[X²]=3,2; var=1,24. Las simulaciones fluctúan alrededor de estos valores, no coinciden exactamente. No son probabilidades clínicas reales.
+Primera posterior $\frac{0,009}{0,009+0,0495}=0,15385$; segunda $\frac{0,09}{0,09+0,045}=\frac{2}{3}$. $E[X]=1,4$; $E[X^{2}]=3,2$; $\operatorname{Var}(X)=1{,}24$. Las simulaciones fluctúan alrededor de estos valores, no coinciden exactamente. No son probabilidades clínicas reales.
 
 </details>
 
 ## U04. Distribuciones y TCL
 
-Calcula masas para k=0…30 en binomial(20,0,5), Poisson(10), NB(μ=10,r=2). Suma hasta 300 para Poisson y NB, compara momentos; no normalizar artificialmente truncamiento sin explicarlo. Simula distribución de medias de 1 y 30 Bernoulli p=0,2.
+Calcula masas para $k=0\ldots 30$ en binomial(20,0,5), Poisson(10), $NB(\mu =10,r=2)$. Suma hasta 300 para Poisson y NB, compara momentos; no normalizar artificialmente truncamiento sin explicarlo. Simula distribución de medias de 1 y 30 Bernoulli $p=0,2$.
 
 <details>
 <summary>Comprobación</summary>
 
-Medias todas 10, varianzas 5,10 y60. La NB tiene más masa en cola y cero; suma de rango 0–30 menor que uno, que se aproxima al extender rango. Medias de Bernoulli E=0,2; varianzas 0,16 y 0,16/30; estandarizar permite observar aproximación gaussiana al crecer n.
+Medias todas 10, varianzas 5,10 y60. La NB tiene más masa en cola y cero; suma de rango 0–30 menor que uno, que se aproxima al extender rango. Medias de Bernoulli $E=0,2$; varianzas 0,16 y 0,16/30; estandarizar permite observar aproximación gaussiana al crecer n.
 
 </details>
 
 ## U05. Estimación e inferencia
 
-Calcula media y varianza de 1,2,3,6; compara divisor n y n−1; IC z para media 12, σ=4,n=16; Wilson con k=0,n=10; permutación exacta para 1,2 vs 5,6. Repite 500 muestras normales con media 0, σ=1 y n=16, calcula fracción de IC que contienen cero.
+Calcula media y varianza de 1,2,3,6; compara divisor n y n−1; IC z para media 12, $\sigma =4,n=16$; Wilson con $k=0,n=10$; permutación exacta para 1,2 vs 5,6. Repite 500 muestras normales con media 0, $\sigma =1$ y $n=16$, calcula fracción de IC que contienen cero.
 
 <details>
 <summary>Comprobación</summary>
 
-Media 3; suma cuadrados 14; varianzas 3,5 y 14/3. IC z [10,04;13,96]. Wilson [0;0,27753] aproximadamente; p permutación 2/6=1/3. Cobertura teórica z 95%, variación Monte Carlo aproximada √(0,95·0,05/500)=0,00975.
+Media 3; suma cuadrados 14; varianzas 3,5 y 14/3. IC z [10,04;13,96]. Wilson [0;0,27753] aproximadamente; p permutación $\frac{2}{6}=\frac{1}{3}$. Cobertura teórica z 95%, variación Monte Carlo aproximada √(0,95·0,05/500)=0,00975.
 
 </details>
 
 ## U06. Regresión y multiplicidad
 
-Ajusta (x,y)=(0,1),(1,2),(2,4); verifica suma residuos y producto con x cero. Aplica BH a p=(0,04;0,002;0,08;0,02), q=0,05. Cambia q a 0,01 y 0,1.
+Ajusta $(x,y)=(0,1),(1,2),(2,4)$; verifica suma residuos y producto con x cero. Aplica BH a p=(0,04;0,002;0,08;0,02), $q=0,05$. Cambia q a 0,01 y 0,1.
 
 <details>
 <summary>Comprobación</summary>
 
-Intercepto 5/6, pendiente 1,5; residuos (1/6,−1/3,1/6). p ajustados en orden original (0,053333;0,008;0,08;0,04). Con q=0,05 rechazos 2 y 4; q=0,01 solo 2; q=0,1 todos. No cambiar q después de mirar los resultados para afirmar control preespecificado.
+Intercepto 5/6, pendiente 1,5; residuos (1/6,−1/3,1/6). p ajustados en orden original (0,053333;0,008;0,08;0,04). Con $q=0,05$ rechazos 2 y 4; $q=0,01$ solo 2; $q=0,1$ todos. No cambiar q después de mirar los resultados para afirmar control preespecificado.
 
 </details>
 
 ## U07. Diseño y estudios de simulación
 
-Ejecuta realization con n=16 y compara tabla T×B: balanceado 8 por celda, confundido 16 en diagonal y 0 en otras. Con $\sigma_u^2=3$, $\sigma_e^2=1$ y m=20, calcula varianza media donante. En el proyecto se simulan contrastes gaussianos equivalentes para repetir experimentos de forma eficiente.
+Ejecuta realization con $n=16$ y compara tabla T×B: balanceado 8 por celda, confundido 16 en diagonal y 0 en otras. Con $\sigma_u^2=3$, $\sigma_e^2=1$ y $m=20$, calcula varianza media donante. En el proyecto se simulan contrastes gaussianos equivalentes para repetir experimentos de forma eficiente.
 
 <details>
 <summary>Comprobación</summary>
 
-Balance permite comparar dentro del lote; confusión T=B impide separar coeficientes. Varianza de promedio donante=3+1/20=3,05; ingenua=4/20=0,2. Más células no reemplazan donantes.
+Balance permite comparar dentro del lote; confusión $T=B$ impide separar coeficientes. Varianza de promedio donante=3+1/20=3,05; ingenua=4/20=0,2. Más células no reemplazan donantes.
 
 </details>
 
@@ -96,15 +96,15 @@ Para mismas filas U02, extrae scores y reconstruye usando solo PC1; verifica err
 <details>
 <summary>Comprobación</summary>
 
-Scores principales ±√5 y 0, secundarios cero numéricamente. Reconstrucción con PC1 exacta salvo redondeo. Clusters {0,1} y {5,6}, centroides 0,5 y 5,5, J=1. Verifica J no creciente y recuerda que estabilidad local no asegura mínimo global.
+Scores principales ±√5 y 0, secundarios cero numéricamente. Reconstrucción con PC1 exacta salvo redondeo. Clusters {0,1} y {5,6}, centroides 0,5 y 5,5, $J=1$. Verifica J no creciente y recuerda que estabilidad local no asegura mínimo global.
 
 </details>
 
 ## Proyecto integrador: simulación de experimento ómico
 
-Pregunta: ¿cómo afectan tamaño muestral, multiplicidad, correlación entre genes y confusión por lote al error y la potencia? Usamos 100 características ficticias de log-intensidad, 20 con efecto δ=1 en escenarios de mezcla, desviación por unidad σ=1 conocida. Dos grupos independientes de n sujetos artificiales cada uno. El modelo de nivel muestra es Y=μ+δT+γB+ε, T=condición, B=lote. El notebook incluye una realización de este modelo. El bucle Monte Carlo usa directamente D~N(δ+γ si confundido, 2σ²/n), o D~N(δ,2σ²/n) en balance. Esto es exactamente la ley de la diferencia de medias bajo el modelo, no una aproximación de datos reales. En dependencia, Z de genes comparte un ruido estándar con peso √ρ y ruido individual √(1−ρ).
+Pregunta: ¿cómo afectan tamaño muestral, multiplicidad, correlación entre genes y confusión por lote al error y la potencia? Usamos 100 características ficticias de log-intensidad, 20 con efecto $\delta =1$ en escenarios de mezcla, desviación por unidad $\sigma =1$ conocida. Dos grupos independientes de n sujetos artificiales cada uno. El modelo de nivel muestra es $Y=\mu +\delta T+\gamma B+\epsilon $, T=condición, B=lote. El notebook incluye una realización de este modelo. El bucle Monte Carlo usa directamente D~N(δ+γ si confundido, 2σ²/n), o D~N(δ,2σ²/n) en balance. Esto es exactamente la ley de la diferencia de medias bajo el modelo, no una aproximación de datos reales. En dependencia, Z de genes comparte un ruido estándar con peso √ρ y ruido individual √(1−ρ).
 
-Contrastar cada gen con p bilateral z, referencia válida en balance y σ conocida. Comparar sin ajustar q=0,05, Bonferroni y BH. Calcular FDP realizado, FWER, R, potencia en alternativas y errores Monte Carlo por repetición. La verdad δ=0 es conocida en simulación, no en experimentos reales.
+Contrastar cada gen con p bilateral z, referencia válida en balance y σ conocida. Comparar sin ajustar $q=0,05$, Bonferroni y BH. Calcular FDP realizado, FWER, R, potencia en alternativas y errores Monte Carlo por repetición. La verdad $\delta =0$ es conocida en simulación, no en experimentos reales.
 
 ### Implementación esencial
 
@@ -132,7 +132,7 @@ fdp = V/max(k, 1)
 power = S/m1 if m1 else None
 ~~~
 
-Se fija gamma=0 para balanceado. En confusión gamma=0,7 en la diferencia aun para los nulos de δ. No es posible estimar δ separadamente con esos datos. El objeto de simulación devuelve pares (media, SE Monte Carlo). FDR estimada es la media de FDP, no cociente de falsos totales y rechazos totales. Potencia no definida en M1=0. 
+Se fija gamma=0 para balanceado. En confusión gamma=0,7 en la diferencia aun para los nulos de δ. No es posible estimar δ separadamente con esos datos. El objeto de simulación devuelve pares (media, SE Monte Carlo). FDR estimada es la media de FDP, no cociente de falsos totales y rechazos totales. Potencia no definida en $M1=0$. 
 
 ### Resultados reproducibles de referencia
 
@@ -140,24 +140,24 @@ Se fija gamma=0 para balanceado. En confusión gamma=0,7 en la diferencia aun pa
 
 | Escenario | Método | FDR estimada ± $\mathrm{SE}_{\mathrm{MC}}$ | FWER | Potencia |
 |---|---|---:|---:|---:|
-| Nulo global, n=16 | Sin ajustar | 1,000 ± 0,000 | 1,000 | — |
+| Nulo global, $n=16$ | Sin ajustar | 1,000 ± 0,000 | 1,000 | — |
 | Nulo global | Bonferroni | 0,050 ± 0,010 | 0,050 | — |
 | Nulo global | BH | 0,052 ± 0,010 | 0,052 | — |
-| Mezcla, n=16 | Sin ajustar | 0,190 ± 0,004 | 0,982 | 0,810 |
+| Mezcla, $n=16$ | Sin ajustar | 0,190 ± 0,004 | 0,982 | 0,810 |
 | Mezcla | Bonferroni | 0,008 ± 0,002 | 0,040 | 0,256 |
 | Mezcla | BH | 0,039 ± 0,003 | 0,352 | 0,529 |
-| Mezcla, ρ=0,5 | BH | 0,036 ± 0,006 | 0,158 | 0,499 |
-| Confundido γ=0,7 | BH | 0,611 ± 0,002 | 1,000 | 0,995 |
-| Mezcla, n=64 | BH | 0,039 ± 0,002 | 0,576 | 0,999 |
+| Mezcla, $\rho =0,5$ | BH | 0,036 ± 0,006 | 0,158 | 0,499 |
+| Confundido $\gamma =0,7$ | BH | 0,611 ± 0,002 | 1,000 | 0,995 |
+| Mezcla, $n=64$ | BH | 0,039 ± 0,002 | 0,576 | 0,999 |
 
-Bajo nulo global teórico FWER sin ajuste=1−0,95¹⁰⁰≈0,99408; el código encontró 500/500, no certeza del 100% (ver Wilson para límite). BH 0,052 es compatible con 0,05 dentro de error Monte Carlo. Bajo mezcla independiente, límite teórico m₀q/m=0,04, comportamiento compatible. FWER puede ser superior a 0,05 con BH pues no es lo que controla. En la confusión, la columna FDR representa fracción falsa respecto a δ biológico; p prueba diferencia total y no es válido para ese nulo. Potencia elevada allí es engañosa. Aumentar n no corrige confusión ni mala definición del estimando.
+Bajo nulo global teórico FWER sin ajuste=1−0,95¹⁰⁰≈0,99408; el código encontró 500/500, no certeza del 100% (ver Wilson para límite). BH 0,052 es compatible con 0,05 dentro de error Monte Carlo. Bajo mezcla independiente, límite teórico $\frac{m_{0}q}{m}=0,04$, comportamiento compatible. FWER puede ser superior a 0,05 con BH pues no es lo que controla. En la confusión, la columna FDR representa fracción falsa respecto a δ biológico; p prueba diferencia total y no es válido para ese nulo. Potencia elevada allí es engañosa. Aumentar n no corrige confusión ni mala definición del estimando.
 
 ### Entregable de estudio
 
 1. Describe el generador con unidades, parámetros, hipótesis y verdad conocida; declara límites de normalidad y σ conocida.
-2. Construye tabla de resultados con n=8,16,64, δ=0,25,0,5,1 y m₁=0,20,50 (puedes usar menos repeticiones para primera exploración).
+2. Construye tabla de resultados con $n=8,16,64$, $\delta =0,25,0,5,1$ y $m_{1}=0,20,50$ (puedes usar menos repeticiones para primera exploración).
 3. Grafica potencia teórica individual y empírica ajustada, FDR e incertidumbre Monte Carlo. Compara dos semillas y justifica diferencias.
-4. Contrasta ρ=0 y 0,5 y confusión; explica qué teorema vale y cuál no. Compara diseños balanceados y no identificables.
+4. Contrasta $\rho =0$ y 0,5 y confusión; explica qué teorema vale y cuál no. Compara diseños balanceados y no identificables.
 5. Redacta conclusión con efecto, precisión, multiplicidad y límites; no generalices a pacientes. Propondrás escenarios realistas tras M10 y las bases de inmunología y fisiopatología.
 
 La evaluación formal del módulo quedará separada del laboratorio y se realizará por chat conforme al protocolo.
