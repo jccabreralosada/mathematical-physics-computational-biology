@@ -101,11 +101,6 @@ main .table-responsive { max-width: 100%; overflow-x: auto; }
 .quarto-secondary-nav .quarto-btn-toggle, .quarto-secondary-nav .aa-DetachedSearchButton {
   color: #f4faf9 !important;
 }
-/* The native toolbar title is an h1, not merely a link. Override the academic heading color here only. */
-.quarto-secondary-nav .quarto-secondary-nav-title,
-.quarto-secondary-nav a .quarto-secondary-nav-title {
-  color: #f4faf9 !important;
-}
 .quarto-secondary-nav .quarto-btn-toggle {
   min-width: 44px; min-height: 44px;
   display: inline-grid; place-items: center;
@@ -127,4 +122,19 @@ main .table-responsive { max-width: 100%; overflow-x: auto; }
   #quarto-margin-sidebar { display: none; }
   .study-location { font-size: .875rem; }
   main .quarto-figure img { max-width: 100%; width: auto; }
+}
+
+/* Long compact mathematical notation in prose must not widen the document.
+   Break text only when it would otherwise overflow; equations retain local scrolling. */
+main.content { overflow-wrap: anywhere; }
+main.content p, main.content li, main.content figcaption, main.content td {
+  min-width: 0; max-inline-size: 100%;
+}
+main.content .math.inline { display: inline-block; max-inline-size: 100%; overflow-x: auto; vertical-align: middle; }
+main.content .math.display { overflow-wrap: normal; }
+
+/* The toolbar title is not necessarily an anchor; set the color explicitly. */
+.quarto-secondary-nav .quarto-secondary-nav-title,
+.quarto-secondary-nav .quarto-secondary-nav-title * {
+  color: #f4faf9 !important;
 }

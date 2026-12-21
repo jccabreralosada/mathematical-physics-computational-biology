@@ -1,0 +1,30 @@
+---
+title: "Regresión y multiplicidad"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M05](../index.qmd) › U06
+:::
+
+<!-- study-location:end -->
+
+**M05.U06 · 6 horas orientativas.**
+
+- [Regresión lineal y fundamentos de GLM](L01.qmd) (180 min)
+- [Pruebas múltiples, FWER y FDR](L02.qmd) (180 min)
+
+Reconstruye las demostraciones sin apuntes, resuelve los ejercicios y realiza la práctica correspondiente. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Intervalos, contrastes y potencia](../U05/L02.qmd)
+
+[Siguiente: L01 · Regresión lineal y fundamentos de GLM →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -1,0 +1,30 @@
+---
+title: "Análisis multivariante"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M05](../index.qmd) › U08
+:::
+
+<!-- study-location:end -->
+
+**M05.U08 · 4 horas orientativas.**
+
+- [PCA: geometría, espectro y reconstrucción](L01.qmd) (120 min)
+- [Clustering: objetivos, enlaces y validación](L02.qmd) (120 min)
+
+Reconstruye las demostraciones sin apuntes, resuelve los ejercicios y realiza la práctica correspondiente. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Simulación, calibración y potencia empírica](../U07/L02.qmd)
+
+[Siguiente: L01 · PCA: geometría, espectro y reconstrucción →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

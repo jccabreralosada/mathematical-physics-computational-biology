@@ -1,0 +1,131 @@
+---
+id: "M05.U02.L01"
+title: "Autovalores y teorema espectral"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 180
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M05.U01.L02"]
+objectives: [{"id": "M05.U02.L01.O01", "level": "fundamental", "critical": true, "description": "Calcular autovalores y autovectores"}, {"id": "M05.U02.L01.O02", "level": "rigorous", "critical": false, "description": "Demostrar teorema espectral simétrico"}, {"id": "M05.U02.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar modos, espectro y covarianza"}]
+sources: ["strang2010", "msmb2019"]
+assets: ["assets/m05/eigen.png"]
+labs: ["M05.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M05](../index.qmd) › [U02](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M05.U02.L01 · 180 min orientativos.** Tiempo flexible: lectura, demostraciones, práctica y repaso.
+
+- Calcular autovalores y autovectores.
+- Demostrar teorema espectral simétrico.
+- Interpretar modos, espectro y covarianza.
+
+## Nivel fundamental
+
+### 1. Motivación: direcciones que conservan orientación
+
+Una matriz representa una transformación. Algunas direcciones se transforman únicamente por un factor, posibilidad esencial para modos colectivos y reducción dimensional. Para A real cuadrada, un vector v≠0 es autovector si $Av=\lambda v$; $\lambda$ es autovalor. λ=0 es permitido; v=0 no identifica dirección alguna. El mismo λ corresponde a todos los múltiplos no nulos de v. La aplicación puede invertir orientación (λ negativo), conservarla (positivo) o anular (cero).
+
+### 2. Cálculo en dimensión dos
+
+Reordenar $Av=\lambda v$ da $(A-\lambda I)v=0$. Existe solución no trivial si y solo si A−λI es singular, $\det(A-\lambda I)=0$. Para A=[[2,1],[1,2]], det=(2−λ)²−1=λ²−4λ+3=(λ−1)(λ−3). λ₁=3: −x+y=0 ⇒ v₁=(1,1)/√2. λ₂=1: x+y=0 ⇒ v₂=(1,−1)/√2. Normalizar divide por norma. Producto v₁ᵀv₂=0. A estira tres veces la diagonal ascendente y una la descendente.
+
+![Círculo unitario, transformación por matriz simétrica y direcciones propias.](../../../assets/m05/eigen.png){fig-alt="Círculo unitario, transformación por matriz simétrica y direcciones propias."}
+
+## Nivel riguroso
+
+### 3. Simetría y ortogonalidad
+
+Para A=Aᵀ, si Av=λv, Aw=μw con reales, entonces vᵀAw=μvᵀw y también (Av)ᵀw=λvᵀw. Restar: (λ−μ)vᵀw=0, por tanto λ≠μ implica ortogonalidad. Para demostrar existencia de autovector real, maximizar q(x)=xᵀAx en esfera ||x||=1 (compacta, q continua). Sea v maximizador. Para w ortogonal a v, curva x(t)=(v+tw)/||v+tw|| tiene derivada w en t=0. Derivada de q es 2wᵀAv=0. Entonces Av no tiene componente perpendicular a v, es λv con λ=vᵀAv. Complemento ortogonal invariante: si w⊥v, vᵀAw=(Av)ᵀw=0. Restringir A a este subespacio sigue siendo simétrica; repetir por inducción hasta dimensión uno. Así existe base ortonormal de autovectores, incluso cuando $\lambda$ se repite (teorema espectral simétrico).
+
+$$A=Q\Lambda Q^T,\qquad Q^TQ=I.$$
+
+### 4. Descomposición espectral y cociente de Rayleigh
+
+Apilar autovectores en Q, AQ=QΛ ⇒ A=QΛQᵀ. Para x=Qz, ||x||²=Σz_i² y xᵀAx=Σλ_i z_i². El cociente xᵀAx/xᵀx es promedio ponderado de autovalores con pesos z_i²/Σz_i²; máximo λ_max y mínimo λ_min, alcanzables en autovectores. Una matriz es semidefinida positiva si xᵀAx≥0 para todo x, equivalente a todos λ≥0 para simétricas. La igualdad para algunos x≠0 indica núcleo. La traza (suma diagonal) es Σλ porque tr(BC)=tr(CB), por intercambiar índices en ΣB_ij C_ji. El determinante es producto de λ porque det(Q)det(Qᵀ)=1. 
+
+### 5. Covarianza y espectro
+
+Si Z es n×p centrada, $C=Z^TZ/(n-1)$, $n>1$. C es simétrica; xᵀCx=||Zx||²/(n−1)≥0. Cada λ mide variación en dirección asociada, no tasa causal. En dos dimensiones C=[[4,2],[2,1]], tr=5, det=0, λ=5,0; primera dirección (2,1)/√5. Datos viven sobre recta; segunda dimensión no tiene variación. SVD (descomposición en valores singulares) generaliza a matrices rectangulares: Z=UΣVᵀ con singularidades s_i=√((n−1)λ_i); las columnas V diagonalizan ZᵀZ. Para s_i>0, u_i=Zv_i/s_i, y u_iᵀu_j=δ_ij por ortonormalidad. Las direcciones nulas se completan con bases ortonormales.
+
+### 6. Algoritmos y comprobación
+
+Para matriz 2×2 simétrica, λ±=(a+d±√((a−d)²+4b²))/2 (fórmula cuadrática). Verifica Av−λv por norma, QᵀQ≈I y reconstrucción. Para matrices grandes, algoritmos QR/SVD; iteración de potencia multiplica y normaliza, converge a autovector dominante si |λ₁|>|λ₂| y componente inicial no nula (expandir x en base y dividir por λ₁^k). Signo puede alternar si λ₁ negativo. Con espectro repetido no hay identificabilidad de orientación dentro del subespacio.
+
+## Nivel avanzado
+
+### 7. No generalizar el teorema
+
+A=[[1,1],[0,1]] tiene λ=1 doble, ecuación y=0; solo un autovector independiente. No es diagonalizable, no es simétrica. Una rotación 90° real tiene polinomio λ²+1 y no autovectores reales. En redes dirigidas o modelos de dinámica no simétricos se requieren herramientas adicionales; no emplear PCA como análisis general de estabilidad.
+
+### 8. Aplicación física y ómica
+
+En dinámica lineal discreta x_{t+1}=Ax_t, x_t=QΛ^tQᵀx₀ para A simétrica; |λ|<1 amortigua y |λ|>1 amplifica. En covarianzas λ posee unidades de varianza, no significa crecimiento temporal. Un modo de genes altamente variable puede corresponder a lote, composición celular o biología. A08 y A13 conectarán espectros de grafos y alta dimensión.
+
+### 9. Transferencia
+Comparar modos normales de sistemas acoplados, matrices de covarianza económica y expresión. La similitud algebraica no transfiere unidades ni significado de amplitudes.
+
+## Práctica y cierre
+
+### 10. Ejemplo guiado
+
+A=[[3,0],[0,1]]. λ=3,1, e₁,e₂. Para x=(1,2), cociente=(3+4)/5=1,4 entre 1 y 3. A²x=(9,2), verificable aplicando dos veces.
+
+### 11. Ejercicios independientes
+
+1. Encuentra λ y v de [[5,2],[2,5]].
+2. Demuestra que [[1,2],[2,1]] no es semidefinida positiva.
+3. Si Z posee rango 2 y p=5, ¿cuántos autovalores positivos tiene C?
+
+<details>
+<summary>Soluciones paso a paso</summary>
+
+1. (5−λ)²−4=0 ⇒ 5−λ=±2 ⇒ λ=7,3; direcciones (1,1)/√2 y (1,−1)/√2.
+2. v=(1,−1); Av=(−1,1)=−v, vᵀAv=−2<0; basta contraejemplo.
+3. Cz=0 implica zᵀCz=||Zz||²/(n−1)=0 ⇒ Zz=0. Núcleos iguales y dimensión 3; por espectro no negativo hay exactamente dos λ positivos.
+
+</details>
+
+### 12. Integración
+Diferencia una transformación dinámica de una matriz de covarianza y formula condiciones de uso del espectro.
+
+### 13. Laboratorio
+U02: diagonalizar covarianza de dos rasgos y comprobar autovalores y reconstrucción.
+
+### 14. Evaluación
+Demostrar ortogonalidad y teorema espectral simétrico; identificar un contraejemplo sin simetría.
+
+### 15. Cierre
+Glosario: eigenvalue, eigenvector, spectral decomposition, Rayleigh quotient, singular value. Repasar con matrices diagonales y no simétricas.
+
+
+## Referencias
+
+Fundamentación y lecturas complementarias: [@strang2010] [@msmb2019]. Consulta [Bibliografía y recursos](../resources.qmd) para la ruta de lectura y el alcance de revisión.
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U02 · Espectro y estadística descriptiva](index.qmd)
+
+[Siguiente: L02 · Medición, descripción y covarianza →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -195,3 +195,67 @@ assets:
     lesson: M04.U05.L02
     source: original, generado mediante scripts/figures_m04.py
     license: pendiente de definición
+  - path: assets/m05/functions.png
+    lesson: M05.U01.L01
+    source: original, generado mediante scripts/figures_m05.py
+    license: pendiente de definición
+  - path: assets/m05/projection.png
+    lesson: M05.U01.L02
+    source: original, generado mediante scripts/figures_m05.py
+    license: pendiente de definición
+  - path: assets/m05/eigen.png
+    lesson: M05.U02.L01
+    source: original, generado mediante scripts/figures_m05.py
+    license: pendiente de definición
+  - path: assets/m05/descriptive.png
+    lesson: M05.U02.L02
+    source: original, generado mediante scripts/figures_m05.py
+    license: pendiente de definición
+  - path: assets/m05/events.png
+    lesson: M05.U03.L01
+    source: original, generado mediante scripts/figures_m05.py
+    license: pendiente de definición
+  - path: assets/m05/cdf.png
+    lesson: M05.U03.L02
+    source: original, generado mediante scripts/figures_m05.py
+    license: pendiente de definición
+  - path: assets/m05/counts.png
+    lesson: M05.U04.L01
+    source: original, generado mediante scripts/figures_m05.py
+    license: pendiente de definición
+  - path: assets/m05/normal.png
+    lesson: M05.U04.L02
+    source: original, generado mediante scripts/figures_m05.py
+    license: pendiente de definición
+  - path: assets/m05/se.png
+    lesson: M05.U05.L01
+    source: original, generado mediante scripts/figures_m05.py
+    license: pendiente de definición
+  - path: assets/m05/testing.png
+    lesson: M05.U05.L02
+    source: original, generado mediante scripts/figures_m05.py
+    license: pendiente de definición
+  - path: assets/m05/regression.png
+    lesson: M05.U06.L01
+    source: original, generado mediante scripts/figures_m05.py
+    license: pendiente de definición
+  - path: assets/m05/bh.png
+    lesson: M05.U06.L02
+    source: original, generado mediante scripts/figures_m05.py
+    license: pendiente de definición
+  - path: assets/m05/design.png
+    lesson: M05.U07.L01
+    source: original, generado mediante scripts/figures_m05.py
+    license: pendiente de definición
+  - path: assets/m05/power.png
+    lesson: M05.U07.L02
+    source: original, generado mediante scripts/figures_m05.py
+    license: pendiente de definición
+  - path: assets/m05/pca.png
+    lesson: M05.U08.L01
+    source: original, generado mediante scripts/figures_m05.py
+    license: pendiente de definición
+  - path: assets/m05/cluster.png
+    lesson: M05.U08.L02
+    source: original, generado mediante scripts/figures_m05.py
+    license: pendiente de definición

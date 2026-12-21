@@ -1,0 +1,127 @@
+---
+id: "M05.U05.L01"
+title: "Estimación, verosimilitud y leyes límite"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 180
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M05.U04.L02"]
+objectives: [{"id": "M05.U05.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir parámetro, estimador, sesgo y SE"}, {"id": "M05.U05.L01.O02", "level": "rigorous", "critical": false, "description": "Demostrar LGN, insesgadez y máxima verosimilitud"}, {"id": "M05.U05.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar información de Fisher y remuestreo"}]
+sources: ["ross2010", "openintro2019", "msmb2019"]
+assets: ["assets/m05/se.png"]
+labs: ["M05.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M05](../index.qmd) › [U05](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M05.U05.L01 · 180 min orientativos.** Tiempo flexible: lectura, demostraciones, práctica y repaso.
+
+- Distinguir parámetro, estimador, sesgo y SE.
+- Demostrar LGN, insesgadez y máxima verosimilitud.
+- Interpretar información de Fisher y remuestreo.
+
+## Nivel fundamental
+
+### 1. Motivación: estimar algo que no observamos completo
+
+Inferencia distingue población o proceso, parámetro desconocido, mecanismo muestral y estimador. Sea X₁,…,X_n muestra i.i.d. de distribución con parámetro θ. Estimador T(X) es función de datos, y su distribución muestral describe repetición del procedimiento; valor observado t no es parámetro. Sesgo b(θ)=E_θ[T]−θ. Error cuadrático medio MSE=E[(T−θ)²]; escribir T−θ=(T−E T)+b, expandir y desaparecer término cruzado por esperanza cero, MSE=Var(T)+b². Insesgado no implica preciso. Consistencia significa T_n→θ en probabilidad, es decir P(|T_n−θ|>ε)→0 para todo ε>0.
+
+### 2. Media, varianza y error estándar
+
+Para i.i.d. con media μ y varianza σ² finita, E[X̄]=μ y Var(X̄)=σ²/n por independencia y linealidad. Error estándar (SE) es desviación muestral de estimador: σ/√n conocida o estimada s/√n. No confundir s (variación de individuos) con SE (precisión estimada de media). Si n se cuadruplica, SE se divide por dos, no cuatro. Si datos no independientes, fórmula cambia. Para proporción Bernoulli, p̂=ΣX_i/n, Var=p(1−p)/n.
+
+![Error estándar teórico con σ=4 para muestras independientes.](../../../assets/m05/se.png){fig-alt="Error estándar teórico con σ=4 para muestras independientes."}
+
+## Nivel riguroso
+
+### 3. Ley de los grandes números
+
+Para Y≥0, E[Y]≥aP(Y≥a) porque Y≥a1_{Y≥a}. Markov: P(Y≥a)≤E[Y]/a, a>0. Aplicar a (T−E T)², Chebyshev:
+$$P(|T-\mathbb E T|\ge\epsilon)\le \operatorname{Var}(T)/\epsilon^2.$$
+Para X̄, límite σ²/(nε²)→0: ley débil para i.i.d. con varianza finita. No afirma que cada observación se acerque a μ, ni garantiza convergencia a verdad si modelo muestral sesgado. La ley fuerte y casos más generales se estudian en A02. TCL describe forma de fluctuaciones escaladas (U04), LGN concentración. Ejemplo σ²=4,n=100,ε=0,5, cota 4/(100·0,25)=0,16, conservadora.
+
+### 4. Varianza muestral insesgada
+
+Identidad Σ(X_i−X̄)²=Σ(X_i−μ)²−n(X̄−μ)², demostrada al expandir. Esperanza primer término nσ², segundo n Var(X̄)=σ², diferencia (n−1)σ². Así s²=Σ(X_i−X̄)²/(n−1) es insesgado. Divisor n produce promedio de cuadrados observado pero E=(n−1)σ²/n. n−1 grados de libertad: desviaciones tienen restricción suma cero. s=√s² no necesariamente insesgada por concavidad de raíz.
+
+### 5. Verosimilitud y máxima verosimilitud
+
+Para datos i.i.d. x_i, L(θ)=∏f_θ(x_i). Es función de θ con datos fijos, no densidad de θ. Maximizar log L equivale por monotonía. Bernoulli: k=Σx_i, ℓ=k ln p+(n−k)ln(1−p), derivada k/p−(n−k)/(1−p); cero ⇒ p̂=k/n. Segunda derivada −k/p²−(n−k)/(1−p)²<0 interior si 0<k<n. Si k=0 o n el máximo es frontera 0 o 1. Para normal σ² conocida, ℓ=const−Σ(x_i−μ)²/(2σ²), máximo μ̂=x̄ (U02). Con ambos desconocidos, σ̂²_ML=Σ(x_i−x̄)²/n por derivar ℓ respecto a varianza positiva (si datos no todos iguales). No todos los MLE son insesgados.
+
+### 6. Método de momentos y remuestreo
+Igualar momento empírico a teórico: en Poisson E[X]=λ ⇒ estimador media, también MLE (ℓ=−nλ+Σx lnλ−Σln(x!)). Bootstrap no paramétrico: remuestrear n observaciones con reemplazo de muestra, recalcular estadístico B veces; SD de réplicas aproxima error estándar bajo condiciones. Si observaciones anidadas, remuestrear unidades independientes (donantes) no células como si independientes. Bootstrap no corrige sesgo de selección ni inventa variación ausente.
+
+## Nivel avanzado
+
+### 7. Información de Fisher introductoria
+
+Score s(θ)=∂ log f_θ(X)/∂θ. Bajo regularidad (soporte fijo, derivar bajo integral), E[s]=∫∂f_θ=∂1=0. Información I=E[s²]. Bernoulli s=X/p−(1−X)/(1−p); E[s²]=p/p²+(1−p)/(1−p)²=1/[p(1−p)]. Para T insesgado diferenciable bajo integral, E[(T−θ)Σs_i]=∂E[T]/∂θ=1. Cauchy–Schwarz ⇒ Var(T)nI≥1, cota Cramér–Rao bajo regularidad. p̂ alcanza cota interior. No aplicar a soporte dependiente de parámetro o frontera sin revisar hipótesis.
+
+### 8. Aplicación
+Un estimador de proporción de reads de una característica no es necesariamente proporción de individuos ni moléculas; eficiencia de captura modifica estimando. Definir población objetivo, denominador, diseño y mecanismo de observación. M10 y A02–A03 amplían métodos.
+
+### 9. Transferencia
+Promedios temporales de un proceso físico no equivalen a muestra i.i.d.; sería necesario ergodicidad y dependencia. En economía muestras oportunistas pueden converger a parámetro de población seleccionada.
+
+## Práctica y cierre
+
+### 10. Ejemplo guiado
+Datos 1,2,3,6: x̄=3; cuadrados 4+1+0+9=14. s²=14/3=4,6667, SE=√(14/3)/2≈1,0801. MLE var normal=14/4=3,5. Con Bernoulli k=7 de n=10, p̂=0,7, SE plug-in=√(0,21/10)=0,1449.
+
+### 11. Ejercicios independientes
+1. σ=8, n=64, SE; n necesario para SE=0,5.
+2. Deriva MLE de Poisson para suma 15 de 5 observaciones.
+3. Estimador sesgo 2 y varianza 3: MSE; compara otro insesgado varianza 6.
+
+<details>
+<summary>Soluciones paso a paso</summary>
+
+1. 8/√64=1; 8/√n=0,5 ⇒ √n=16 ⇒ n=256.
+2. ℓ=−5λ+15lnλ+const; ℓ'=−5+15/λ=0 ⇒ λ=3; ℓ''=−15/λ²<0.
+3. MSE=3+2²=7; segundo MSE=6; segundo menor bajo pérdida cuadrática.
+
+</details>
+
+### 12. Integración
+Distingue población objetivo, parámetro, estimador, sesgo y precisión en un estudio simulado.
+
+### 13. Laboratorio
+U05: repetir muestreo, comprobar dispersión de medias y sesgo de divisores.
+
+### 14. Evaluación
+Demostrar ley débil, insesgadez de s² y MLE Bernoulli; explicar condiciones.
+
+### 15. Cierre
+Glosario: bias, consistency, standard error, likelihood, Fisher information, bootstrap.
+
+
+## Referencias
+
+Fundamentación y lecturas complementarias: [@ross2010] [@openintro2019] [@msmb2019]. Consulta [Bibliografía y recursos](../resources.qmd) para la ruta de lectura y el alcance de revisión.
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U05 · Inferencia estadística](index.qmd)
+
+[Siguiente: L02 · Intervalos, contrastes y potencia →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

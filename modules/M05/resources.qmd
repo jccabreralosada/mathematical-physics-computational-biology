@@ -1,0 +1,51 @@
+---
+title: "Bibliografía y recursos M05"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M05](index.qmd) › Bibliografía y recursos
+:::
+
+<!-- study-location:end -->
+
+El contenido del sitio es autónomo. Estas referencias amplían y contrastan, no sustituyen teoría, demostraciones ni ejercicios. Los ejercicios son escritos para el curso, no reproducciones de evaluaciones privadas.
+
+## Ruta de lectura por unidad
+
+| Unidad | Fundamentación principal y lecturas específicas |
+|---|---|
+| U01 | Strang, [MIT 18.06](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/), eliminación, espacios vectoriales, ortogonalidad y proyecciones; OpenIntro, visualización y escalas. |
+| U02 | MIT 18.06, eigenvalues, eigenvectors, symmetric matrices; [OpenIntro Statistics](https://www.openintro.org/book/os/), caps. 1–2 (datos y resúmenes). |
+| U03 | Ross, *A First Course in Probability*, 8.ª ed., caps. 1–4 (conteo, axiomas, condicionales y variables); OpenIntro cap. 3. |
+| U04 | Ross, distribuciones discretas y continuas; OpenIntro cap. 4; Holmes y Huber, [MSMB](https://www.huber.embl.de/msmb/), Generative Models for Discrete Data, Mixture Models, High-Throughput Count Data. |
+| U05 | OpenIntro caps. 5–7, inferencia; MSMB, Statistical Modeling y Testing; Ross, esperanza y teoremas límite. |
+| U06 | OpenIntro caps. 8–9; [ISL](https://www.statlearning.com/), cap. 3; MSMB, Testing y High-Throughput Count Data; [Benjamini y Hochberg (1995)](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x), artículo original. |
+| U07 | MSMB, Design of High Throughput Experiments and their Analyses; OpenIntro cap. 1 (diseño), caps. 5–7 (inferencia); simulación de autoría del curso. |
+| U08 | MIT 18.06, spectral theorem/SVD; ISL, 2.ª ed., cap. 12 (Unsupervised Learning); MSMB, Clustering y Multivariate Analysis. |
+
+## Colección privada del programa
+
+El catálogo V3.1 ya indexó los materiales locales. Lecturas candidatas para cotejo adicional: Aranda (matrices, espectro, páginas PDF 38, 94, 138, 194 y 230); *Inferencia Estadística* UNAL (PDF 27, 125, 175, 231, 287); *Manual de Probabilidad* UV (PDF 9–24 espacio y condicionales, 53–77 variables y distribuciones, 97–116 conjunta y marginales); Ross 8.ª edición, PDF 16, 37, 73, 132, inicios de capítulos 1–4. Los formularios y clases UV de Probabilidad/Simulación e inferencia bayesiana y materiales UGR son candidatos para profundización en A02–A03. Esta versión usa el inventario y tablas de contenido previamente auditadas, **no certifica nueva lectura integral de documentos privados**, ni reproduce sus ejercicios. Las demostraciones y ejemplos están redactados de forma original y se apoyan en las referencias explícitas, verificadas como fuentes bibliográficas abiertas (excepto Ross, referencia privada indexada y artículo con DOI).
+
+## Multimedia opcional
+
+- [MIT 18.06, video lectures](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/video_galleries/video-lectures/): sistemas, proyecciones, autovalores, SVD.
+- [OpenIntro](https://www.openintro.org/book/os/): videos y prácticas de inferencia, estadística descriptiva y regresión.
+- [StatQuest](https://statquest.org/video-index/): probabilidad, p-values, FDR, PCA y clustering; consulta por nombre de tema.
+- [ISL](https://www.statlearning.com/): cursos y materiales abiertos de regresión y aprendizaje no supervisado.
+
+No se requiere comprar libros ni servicios. Las figuras del módulo son originales, calculadas o conceptuales según su leyenda; pueden regenerarse con el script del repositorio.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Repaso y formulario](review.qmd)
+
+[Consultar el programa completo →](../../curriculum.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

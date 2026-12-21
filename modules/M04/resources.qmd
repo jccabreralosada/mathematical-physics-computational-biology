@@ -39,7 +39,7 @@ Licencia de datos UniProt: CC BY 4.0 para partes protegibles según [NCBI PubChe
 ::: {.study-navigation}
 [← Anterior: Repaso y formulario](review.qmd)
 
-[Consultar el programa completo →](../../curriculum.qmd)
+[Siguiente: M05 · Matemáticas, probabilidad y bioestadística →](../M05/index.qmd)
 
 [Volver al índice del módulo](index.qmd)
 :::

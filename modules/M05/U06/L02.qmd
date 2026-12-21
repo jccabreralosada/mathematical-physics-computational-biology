@@ -1,0 +1,120 @@
+---
+id: "M05.U06.L02"
+title: "Pruebas múltiples, FWER y FDR"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 180
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M05.U06.L01"]
+objectives: [{"id": "M05.U06.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir FWER, FDP, FDR y familia"}, {"id": "M05.U06.L02.O02", "level": "rigorous", "critical": false, "description": "Demostrar Bonferroni, Holm y BH independiente"}, {"id": "M05.U06.L02.O03", "level": "advanced", "critical": false, "description": "Interpretar dependencia, calibración y multiplicidad ómica"}]
+sources: ["bh1995", "msmb2019"]
+assets: ["assets/m05/bh.png"]
+labs: ["M05.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M05](../index.qmd) › [U06](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M05.U06.L02 · 180 min orientativos.** Tiempo flexible: lectura, demostraciones, práctica y repaso.
+
+- Distinguir FWER, FDP, FDR y familia.
+- Demostrar Bonferroni, Holm y BH independiente.
+- Interpretar dependencia, calibración y multiplicidad ómica.
+
+## Nivel fundamental
+
+### 1. Motivación: miles de hipótesis
+
+En genómica miles de genes se contrastan. Un valor p válido bajo nulo satisface P(p≤u)≤u para u∈[0,1] (superuniformidad; uniformidad bajo nulo continuo exacto). En m nulos independientes, P(al menos uno p≤α)=1−(1−α)^m: con m=20 y 0,05 ≈0,6415. Esperanza de falsos positivos mα para p uniformes por linealidad, incluso sin independencia. No basta reportar p<0,05 por gen.
+
+### 2. Definiciones de error
+m=m₀+m₁ nulos verdaderos y falsos (desconocidos en datos reales). V=falsos rechazos, R=rechazos totales, S=R−V verdaderos descubrimientos. FWER=P(V≥1). FDP=V/max(R,1), convenir cero si R=0. FDR=E[FDP], no es E[V]/E[R] en general ni probabilidad de que un gen específico sea falso. Cuando todos nulos ciertos, V=R y FDP=1 si R>0, así FDR=FWER.
+
+![p ordenados y umbrales BH; máximo rango admisible 4.](../../../assets/m05/bh.png){fig-alt="p ordenados y umbrales BH; máximo rango admisible 4."}
+
+## Nivel riguroso
+
+### 3. Bonferroni y Holm
+Rechazar p_i≤α/m. Por cota de unión P(∪A_i)≤ΣP(A_i) (descomponer en porciones disjuntas), FWER≤m₀α/m≤α sin exigir independencia. Holm (procedimiento escalonado): ordenar p_(1)≤…≤p_(m); rechazar consecutivamente mientras p_(i)≤α/(m−i+1), parar en primera falla. Si existe falso rechazo, primer nulo verdadero ocupa índice j; al menos m₀ hipótesis permanecen, así p mínimo verdadero ≤α/(m−j+1)≤α/m₀. Cota de unión sobre m₀ verdaderos da FWER≤α. Control familiar más estricto que FDR cuando se esperan muchos descubrimientos.
+
+### 4. Benjamini–Hochberg (BH)
+Ordenar p. Buscar k máximo con p_(k)≤q k/m; si ninguno k=0. Rechazar todos p_(1)…p_(k) (incluidos menores que tal umbral; no detenerse en primera falla). Valores ajustados monotónicos: $\tilde p_{(i)}=\min(1,\min_{j\ge i}(m/j)p_{(j)})$, luego recuperar orden original. Se justifica porque el menor q que permite algún j≥i es ese mínimo. Ejemplo m=5,q=0,05, p=(0,001,0,012,0,028,0,04,0,2). Umbrales (0,01,0,02,0,03,0,04,0,05), k=4, cuatro rechazos. Ajustados desde final: 0,2; min(0,2,0,05)=0,05; min(0,05,0,046667)=0,046667; min(0,046667,0,03)=0,03; min(0,03,0,005)=0,005.
+
+### 5. Demostración del control bajo independencia
+Para cada nulo verdadero i, escribimos FDR=Σ_{i nulo}E[1{i rechazado}/max(R,1)]. Fijar los otros p y sustituir p_i=0; número de rechazos así R_i≥1 y es función de otros p, independiente de p_i bajo independencia. Afirmación: i rechazado en datos originales si y solo si p_i≤qR_i/m; en tal caso R=R_i. Prueba: reducir un p no disminuye R, así R≤R_i; si i ya rechazado, reemplazar su p por 0 no cambia los p ordenados de rangos mayores R, por lo que no puede crear un rango admisible mayor, R_i=R. En sentido inverso, si p_i≤qR_i/m, al sustituir el cero de vuelta quedan al menos R_i valores ≤qR_i/m, así R≥R_i, y por monotonía igualdad; i rechazado. Entonces condicionado a otros p, contribución E[1{p_i≤qR_i/m}/R_i]≤(qR_i/m)/R_i=q/m por superuniformidad, e igualdad si p uniforme exacto. Sumar da FDR≤m₀q/m≤q. No se ha demostrado control bajo dependencia arbitraria. BH vale también en ciertas dependencias positivas (PRDS, fuera de esta prueba); Benjamini–Yekutieli usa q/H_m con H_m=Σ1/j para dependencia general bajo condiciones de p válidos.
+
+### 6. Procedimiento computacional
+Validar p finitos en [0,1], ordenar con índice original, calcular máximo índice admisible, ajustar por mínimo acumulado desde final. Complejidad O(m log m) por ordenación. Empates conservan resultados coherentes. No filtrar genes por p inicial y después usar m reducido sin justificar filtro independiente bajo nulo; una familia se define previo al análisis. Reportar p original, ajustado, efecto, IC y criterio.
+
+## Nivel avanzado
+
+### 7. FDR frente a reproducibilidad
+Un conjunto con FDR objetivo 5% puede contener cero falsos en una realización y muchos en otra; control es promedio bajo repeticiones. Si nulos mal calibrados, p no superuniformes y prueba deja de garantizar. Correlación entre genes, muestras y composición puede cambiar comportamiento; simular dependencia relevante, usar diseño y modelos adecuados. Control de p no sustituye validación independiente, magnitud biológica ni mecanismos.
+
+### 8. Aplicación
+En RNA-seq un resultado de expresión diferencial debe indicar número de tests, normalización, dispersión, covariables y criterio BH. Enfermedades inflamatorias y cáncer pueden tener señales de composición celular, tratamiento o lote. No interpretar lista de genes como diagnóstico ni evidencia causal sin fisiopatología y controles.
+
+### 9. Transferencia
+En física, búsqueda de señales en muchos canales y en economía selección de factores requieren controlar multiplicidad; determinar qué familia y error importan científicamente.
+
+## Práctica y cierre
+
+### 10. Ejemplo guiado
+m=4, q=0,05, p=[0,04,0,002,0,08,0,02]. Orden 0,002;0,02;0,04;0,08. Umbrales 0,0125;0,025;0,0375;0,05. k=2; rechazos originales segundo y cuarto. Ajustados ordenados: desde 0,08, luego min(0,08,0,053333)=0,053333; min(0,053333,0,04)=0,04; min(0,04,0,008)=0,008. Bonferroni solo segundo.
+
+### 11. Ejercicios independientes
+1. m=10 nulos independientes, α=0,05; FWER sin ajuste.
+2. m=4 q=0,05, p ordenados 0,015,0,020,0,049,0,9. Aplica BH.
+3. Si R=20,V=3, calcula FDP; ¿es FDR?
+
+<details>
+<summary>Soluciones paso a paso</summary>
+
+1. P(ningún rechazo)=0,95¹⁰≈0,598737; complemento≈0,401263.
+2. Umbrales 0,0125,0,025,0,0375,0,05. Primero falla, segundo pasa, tercero y cuarto fallan. k=2 ⇒ se rechazan los dos primeros. No es Holm.
+3. FDP=3/20=0,15. FDR es esperanza sobre repeticiones, no puede identificarse de una sola realización (en datos reales V desconocido).
+
+</details>
+
+### 12. Integración
+Explica la diferencia entre controlar una familia de hipótesis y estimar la probabilidad de un mecanismo biológico.
+
+### 13. Laboratorio
+U06: algoritmo BH y Monte Carlo con nulos conocidos; comparar Bonferroni y sin ajustar.
+
+### 14. Evaluación
+Demostrar Bonferroni y BH independiente, interpretar FDP/FDR y detectar filtrado inválido.
+
+### 15. Cierre
+Glosario: multiple testing, FWER, FDP, FDR, adjusted p-value, step-up procedure. Reconstruir demostración.
+
+
+## Referencias
+
+Fundamentación y lecturas complementarias: [@bh1995] [@msmb2019]. Consulta [Bibliografía y recursos](../resources.qmd) para la ruta de lectura y el alcance de revisión.
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Regresión lineal y fundamentos de GLM](L01.qmd)
+
+[Siguiente: U07 · Diseño experimental y simulación →](../U07/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

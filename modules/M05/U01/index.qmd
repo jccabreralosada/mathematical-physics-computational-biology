@@ -1,0 +1,30 @@
+---
+title: "Funciones y álgebra lineal"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M05](../index.qmd) › U01
+:::
+
+<!-- study-location:end -->
+
+**M05.U01 · 6 horas orientativas.**
+
+- [Funciones, logaritmos y sensibilidad](L01.qmd) (180 min)
+- [Vectores, matrices y proyecciones](L02.qmd) (180 min)
+
+Reconstruye las demostraciones sin apuntes, resuelve los ejercicios y realiza la práctica correspondiente. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: M05 · Matemáticas, probabilidad y bioestadística](../index.qmd)
+
+[Siguiente: L01 · Funciones, logaritmos y sensibilidad →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

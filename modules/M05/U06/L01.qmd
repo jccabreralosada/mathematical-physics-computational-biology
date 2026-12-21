@@ -1,0 +1,122 @@
+---
+id: "M05.U06.L01"
+title: "Regresión lineal y fundamentos de GLM"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 180
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M05.U05.L02"]
+objectives: [{"id": "M05.U06.L01.O01", "level": "fundamental", "critical": true, "description": "Interpretar recta, residuos y estimando"}, {"id": "M05.U06.L01.O02", "level": "rigorous", "critical": false, "description": "Derivar OLS, varianza y prueba de coeficiente"}, {"id": "M05.U06.L01.O03", "level": "advanced", "critical": false, "description": "Explicar confusión, diagnóstico y enlace"}]
+sources: ["openintro2019", "isl2021", "msmb2019"]
+assets: ["assets/m05/regression.png"]
+labs: ["M05.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M05](../index.qmd) › [U06](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M05.U06.L01 · 180 min orientativos.** Tiempo flexible: lectura, demostraciones, práctica y repaso.
+
+- Interpretar recta, residuos y estimando.
+- Derivar OLS, varianza y prueba de coeficiente.
+- Explicar confusión, diagnóstico y enlace.
+
+## Nivel fundamental
+
+### 1. Motivación: relación ajustada entre variables
+
+Regresión expresa una media condicional: Y_i=β₀+β₁x_i+ε_i. β₀ intercepto cuando x=0 (puede carecer de interpretación si fuera de dominio), β₁ cambio medio de Y por unidad de x; ε es variación no explicada por modelo. Para inferir media condicional, E[ε|X]=0. La regresión no prueba dirección causal. Por ejemplo intensidad de proteína y concentración en calibración pueden asociarse, pero en datos observacionales, ambas pueden depender de lote o tipo celular.
+
+### 2. Recta y residuo
+Predicción ŷ_i=b₀+b₁x_i; residuo e_i=y_i−ŷ_i, observable tras ajustar; error ε_i no se observa. Mínimos cuadrados ordinarios (OLS) minimiza SSE=Σe_i². En x=(0,1,2), y=(1,2,4), la línea no pasa por todos los puntos; el mejor ajuste en pérdida cuadrática equilibra residuos. Interpolación dentro de dominio no implica extrapolación válida, y predicción individual es más incierta que estimación de media.
+
+![Recta OLS calculada, residuos discontinuos.](../../../assets/m05/regression.png){fig-alt="Recta OLS calculada, residuos discontinuos."}
+
+## Nivel riguroso
+
+### 3. Derivación OLS simple
+Derivadas de SSE respecto b₀, b₁: −2Σ(y_i−b₀−b₁x_i)=0 y −2Σx_i(y_i−b₀−b₁x_i)=0. Primera da b₀=ȳ−b₁x̄. Sustituir en segunda:
+$$\hat\beta_1=\frac{\sum (x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2},\quad \hat\beta_0=\bar y-\hat\beta_1\bar x.$$
+Si Sxx>0, matriz diseño [1,x] rango 2; por convexidad estricta de SSE en parámetros (Hessiana 2XᵀX positiva definida), mínimo único. Residuo ortogonal a columna unos y x, de forma que Σe=0, Σxe=0. De y−ȳ=(ŷ−ȳ)+e y ortogonalidad, SST=SSR+SSE. R²=1−SSE/SST si SST>0, entre 0 y 1 para OLS con intercepto en entrenamiento. R² alto no implica validez causal ni predictiva externa.
+
+### 4. Inferencia en el modelo lineal
+Con X fija, errores independientes media cero, Var=σ² común, β̂₁=β₁+Σ(x_i−x̄)ε_i/Sxx. E=β₁. Var=σ²Σ(x_i−x̄)²/Sxx²=σ²/Sxx. Para matriz completa β̂=(XᵀX)⁻¹Xᵀy; E β̂=β y Cov β̂=σ²(XᵀX)⁻¹ por covarianza de transformación lineal. Proyector H=X(XᵀX)⁻¹Xᵀ. e=(I−H)ε. E SSE=σ² tr(I−H)=σ²(n−p), p número de parámetros (tr H=p por propiedad cíclica). s_e²=SSE/(n−p). Con errores gaussianos, rotar en espacio columna y complemento prueba independencia de β̂ y SSE/σ²~χ²_{n−p}; t para contraste de coeficiente usa SE=s_e√[(XᵀX)⁻¹_jj]. Intervalo para media en x₀ usa Var predicción media σ²x₀ᵀ(XᵀX)⁻¹x₀; para observación independiente futura añade σ² de su error.
+
+### 5. Regresión múltiple y confusión
+Y=β₀+β₁X+β₂Z+ε. Coeficiente β₁ es cambio medio asociado a X manteniendo Z fija. Si se omite Z, pendiente poblacional simple Cov(X,Y)/Var X=β₁+β₂Cov(X,Z)/Var X bajo E[ε|X,Z]=0. Derivación: linealidad de covarianza y Cov(X,ε)=0 por esperanza condicional. Si Z asociado a X y Y, aparece sesgo de variable omitida respecto al coeficiente ajustado. Ajustar por mediadores o variables de selección puede también distorsionar estimandos causales; no ajustar todo automáticamente. Si X y Z colineales, imposible separar efectos sin restricciones.
+
+### 6. Diagnóstico
+Graficar residuos vs ajustados para curvatura o varianza no constante; Q–Q para colas; comprobar observaciones influyentes y documentación (no descartar por inconveniencia). Heterocedasticidad no invalida necesariamente estimación de media bajo exogeneidad, pero SE clásico falla; usar inferencia robusta o modelo de varianza. Validar por sujeto/lote, no dividir réplicas del mismo donante entre entrenamiento y prueba. 
+
+## Nivel avanzado
+
+### 7. Generalización a GLM
+Modelos lineales generalizados conectan media a predictor mediante enlace g(μ)=Xβ. Poisson log enlace garantiza μ=e^{Xβ}>0; coeficiente β implica factor multiplicativo e^β para incremento unitario. Bernoulli logit g(p)=ln[p/(1−p)] y despeje p=e^η/(1+e^η) mantienen p∈(0,1); coeficiente es log odds ratio ajustado, no diferencia de probabilidad. Ajuste por verosimilitud no OLS. M10 y A03 amplían inferencia y regularización.
+
+### 8. Aplicación
+Si expresión relativa y lote perfectamente alineados con grupo, columnas diseño duplicadas; efecto biológico y técnico no separables. Registrar profundidad, estado normal, covariables, procesamiento, y evitar inferir causalidad a partir del coeficiente. No hacer uso clínico con modelo sintético.
+
+### 9. Transferencia
+Regresión de calibración instrumental en física y modelos salariales en economía comparten método, no necesariamente interpretación causal. Extrapolar puede violar límites físicos.
+
+## Práctica y cierre
+
+### 10. Ejemplo guiado
+x=(0,1,2), y=(1,2,4): x̄=1,ȳ=7/3. Sxx=2, Sxy=3, b₁=1,5, b₀=5/6. ŷ=(5/6,7/3,23/6); residuos (1/6,−1/3,1/6); SSE=1/6. SST=14/3; R²=1−(1/6)/(14/3)=27/28. n−p=1, s_e²=1/6; SE pendiente=√(1/12)=0,2887 con supuestos. Alto R² con tres puntos no garantiza generalización.
+
+### 11. Ejercicios independientes
+1. Ajusta x=(1,2,3), y=(2,4,6).
+2. β₁=1, β₂=3, Cov(X,Z)=2, Var X=4. Pendiente sin Z.
+3. En GLM log con β=ln2, efecto de subir x una unidad.
+
+<details>
+<summary>Soluciones paso a paso</summary>
+
+1. x̄=2,ȳ=4; Sxx=2, Sxy=4; b₁=2,b₀=0; residuos cero. No estima ruido poblacional razonablemente con datos perfectos artificiales.
+2. 1+3·2/4=2,5; diferencia 1,5 por omisión.
+3. μ(x+1)/μ(x)=exp(β)=2; multiplicador, no +2 unidades.
+
+</details>
+
+### 12. Integración
+Formula estimando y matriz de diseño de dos condiciones y dos lotes balanceados; explica qué sucede si están confundidos.
+
+### 13. Laboratorio
+U06: ajustar y verificar ecuaciones normales, comparar residuo y efecto ajustado.
+
+### 14. Evaluación
+Derivar OLS y varianza de pendiente, identificar limitaciones causales y diagnóstico.
+
+### 15. Cierre
+Glosario: ordinary least squares, residual, design matrix, confounding, link, offset.
+
+
+## Referencias
+
+Fundamentación y lecturas complementarias: [@openintro2019] [@isl2021] [@msmb2019]. Consulta [Bibliografía y recursos](../resources.qmd) para la ruta de lectura y el alcance de revisión.
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U06 · Regresión y multiplicidad](index.qmd)
+
+[Siguiente: L02 · Pruebas múltiples, FWER y FDR →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

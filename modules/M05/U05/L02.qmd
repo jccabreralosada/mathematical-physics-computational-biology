@@ -1,0 +1,128 @@
+---
+id: "M05.U05.L02"
+title: "Intervalos, contrastes y potencia"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 180
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M05.U05.L01"]
+objectives: [{"id": "M05.U05.L02.O01", "level": "fundamental", "critical": true, "description": "Interpretar cobertura, p y errores"}, {"id": "M05.U05.L02.O02", "level": "rigorous", "critical": false, "description": "Derivar intervalos z, t, Wilson y potencia"}, {"id": "M05.U05.L02.O03", "level": "advanced", "critical": false, "description": "Elegir contrastes según diseño y modelo"}]
+sources: ["openintro2019", "msmb2019"]
+assets: ["assets/m05/testing.png"]
+labs: ["M05.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M05](../index.qmd) › [U05](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M05.U05.L02 · 180 min orientativos.** Tiempo flexible: lectura, demostraciones, práctica y repaso.
+
+- Interpretar cobertura, p y errores.
+- Derivar intervalos z, t, Wilson y potencia.
+- Elegir contrastes según diseño y modelo.
+
+## Nivel fundamental
+
+### 1. Motivación: cuantificar incertidumbre y decidir
+
+Un intervalo de confianza es procedimiento aleatorio C(X) con cobertura P_θ(θ∈C(X))≥1−α según modelo. En interpretación frecuentista, θ fijo y los intervalos varían; una vez observado intervalo, contiene o no contiene θ, no se asigna probabilidad 95% a θ sin modelo bayesiano. Un contraste define H₀ y alternativa H₁ antes de observar, estadístico, distribución de referencia y región de rechazo. Error tipo I rechazar H₀ cierta, tipo II no rechazar bajo alternativa concreta. Potencia=1−β. No rechazar no prueba igualdad; sin diseño adecuado, puede faltar potencia.
+
+### 2. Intervalo normal y prueba bilateral
+Para X_i normales independientes, σ conocida, Z=(X̄−μ)/(σ/√n) estándar. Si z_{1−α/2} es cuantil, P(−z≤Z≤z)=1−α. Multiplicar por SE>0 y despejar μ da:
+$$[\bar X-z\,\sigma/\sqrt n,\ \bar X+z\,\sigma/\sqrt n].$$
+Al contrastar H₀:μ=μ₀, p=2[1−Φ(|z_obs|)]. Rechazar si p≤α equivale a μ₀ fuera del IC bilateral correspondiente (salvo frontera). p es probabilidad bajo nulo de estadístico al menos tan extremo según regla, no probabilidad de nulo dado datos.
+
+![Distribución nula normal, dos regiones de rechazo.](../../../assets/m05/testing.png){fig-alt="Distribución nula normal, dos regiones de rechazo."}
+
+## Nivel riguroso
+
+### 3. t de Student y varianza desconocida
+Para muestra normal i.i.d., vector estandarizado de n coordenadas gaussianas tiene densidad proporcional a exp(−||z||²/2). Rotar ortonormalmente con primera dirección (1,…,1)/√n conserva norma y jacobiano absoluto 1; densidad factoriza, coordenadas resultantes independientes estándar. Primera es √n(X̄−μ)/σ, suma cuadrados restantes es (n−1)s²/σ². Por definición suma de cuadrados de ν normales estándar independientes tiene χ²_ν. Así
+$$T=\frac{\bar X-\mu}{s/\sqrt n}=\frac Z{\sqrt{U/(n-1)}}\sim t_{n-1}$$
+con Z,U independientes. t tiene colas más pesadas por incertidumbre denominador. IC usa cuantil t, no 1,96 automáticamente. Para dos grupos normales independientes, diferencia de medias con SE=√(s₁²/n₁+s₂²/n₂). Welch aproxima grados de libertad $\nu=(v_1+v_2)^2/[v_1^2/(n_1-1)+v_2^2/(n_2-1)]$ con v_i=s_i²/n_i: igualar media y varianza de suma de estimadores de varianza a χ² escalada (Var v_i≈2v_i²/(n_i−1)). Para pares del mismo donante, aplicar t de una muestra a diferencias, no tratar como grupos independientes.
+
+### 4. Proporciones y aproximaciones
+El Wald p̂±z√(p̂(1−p̂)/n) puede generar extremos fuera [0,1] o ancho cero en p̂=0. Wilson se obtiene invirtiendo contraste score:
+$$n(\hat p-p)^2\le z^2p(1-p).$$
+Mover términos: (n+z²)p²−(2n p̂+z²)p+n p̂²≤0. Raíces mediante fórmula cuadrática; dividir por n:
+$$\frac{\hat p+z^2/(2n)\pm z\sqrt{\hat p(1-\hat p)/n+z^2/(4n^2)}}{1+z^2/n}.$$
+Cobertura aproximada, no exacta. Intervalos exactos binomiales por inversión de colas dan al menos cobertura nominal (discreción puede ser conservadora). Verificar modelo Bernoulli y muestreo antes.
+
+### 5. Pruebas exactas y permutación
+Bajo nulo de no efecto en experimento asignado al azar, etiquetas de grupos son intercambiables según mecanismo. Enumerar asignaciones posibles, calcular T cada una; p=fracción con |T|≥|T_obs| para regla bilateral. Para valores 1,2,5,6, grupos 1,2 vs 5,6; diferencias medias absolutas entre pares posibles 4,1,0,0,1,4 ⇒ p=2/6=1/3. Este contraste exacto requiere asignación válida; dependencia o bloque exigen permutar dentro del bloque. Monte Carlo con B permutaciones usa (b+1)/(B+1) cuando incluye observado como intercambio válido, evita p=0.
+
+### 6. Potencia y tamaño de muestra
+Para unilateral superior normal con σ conocida, rechazar X̄>μ₀+z_{1−α}σ/√n. Si verdad μ=μ₀+δ, potencia $1-\Phi(z_{1-\alpha}-\delta\sqrt n/\sigma)$. Exigir potencia 1−β para δ>0 da δ√n/σ≥z_{1−α}+z_{1−β}; n mínimo techo del cuadrado. Bilateral requiere ambas colas; aproximación con z_{1−α/2} conservadora para efecto positivo. Efecto mínimo relevante debe justificarse científicamente antes de dimensionar. 
+
+## Nivel avanzado
+
+### 7. Robustez y decisión
+t es exacta bajo normalidad i.i.d., puede aproximarse con n suficiente bajo condiciones TCL; colas fuertes, asimetría y n pequeño exigen cuidado. Mann–Whitney contrasta distribuciones bajo independencia, no siempre diferencia de medianas (formas pueden diferir). Prueba χ² de Pearson para tablas requiere conteos esperados adecuados y unidades independientes; 2×2 con pocos conteos usar Fisher exacto condicionado a márgenes, distribución hipergeométrica U04. Elegir prueba por estimando y diseño, no por una batería hasta encontrar p pequeño.
+
+### 8. Aplicación
+En expresión de genes, diferencia estadísticamente significativa no indica relevancia biológica: reportar efecto, unidades, IC y multiplicidad U06. Datos de enfermedad necesitan comparador fisiológico y mecanismos previos B01–B03. No usar p para clasificación clínica individual.
+
+### 9. Transferencia
+Potencia en física de medición o economía evalúa detectabilidad bajo efectos y ruido concretos. Un resultado no significativo puede reflejar precisión insuficiente.
+
+## Práctica y cierre
+
+### 10. Ejemplo guiado
+X̄=12, σ=4,n=16; SE=1. IC95 [10,04,13,96]. H₀ μ=10, z=2, p≈0,0455; rechazo al 5%, efecto estimado 2 y margen 1,96. Si s=4 desconocida y n=16, t15 crítico≈2,131; IC [9,869,14,131], no rechazo correspondiente. Diferencia se debe a incertidumbre en σ.
+
+### 11. Ejercicios independientes
+1. Media 5, s=2,n=9, t8 crítico 2,306: IC.
+2. En prueba unilateral α=0,05, δ=σ/2, potencia 0,8, z=1,645 y 0,842: n.
+3. k=0 de 10, ¿por qué Wald falla? calcula extremo superior Wilson con z²≈3,842.
+
+<details>
+<summary>Soluciones paso a paso</summary>
+
+1. SE=2/3; margen 2,306·2/3≈1,5373; [3,4627,6,5373].
+2. √n≥(1,645+0,842)/0,5=4,974; n≥24,7407 ⇒ 25.
+3. p̂=0, SE Wald=0; intervalo [0,0] irreal. Wilson extremo superior z²/(n+z²)=3,842/13,842≈0,2776, inferior 0.
+
+</details>
+
+### 12. Integración
+Diseña estrategia de inferencia con estimando, hipótesis, efecto, incertidumbre y supuestos antes de mirar datos.
+
+### 13. Laboratorio
+U05: intervalos z, Wilson y permutación exacta; simular cobertura.
+
+### 14. Evaluación
+Derivar IC y t, explicar p y potencia e identificar la prueba adecuada al diseño.
+
+### 15. Cierre
+Glosario: coverage, p-value, type I/II error, power, permutation, effect size.
+
+
+## Referencias
+
+Fundamentación y lecturas complementarias: [@openintro2019] [@msmb2019]. Consulta [Bibliografía y recursos](../resources.qmd) para la ruta de lectura y el alcance de revisión.
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Estimación, verosimilitud y leyes límite](L01.qmd)
+
+[Siguiente: U06 · Regresión y multiplicidad →](../U06/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

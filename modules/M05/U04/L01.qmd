@@ -1,0 +1,132 @@
+---
+id: "M05.U04.L01"
+title: "Bernoulli, binomial, Poisson y binomial negativa"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 180
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M05.U03.L02"]
+objectives: [{"id": "M05.U04.L01.O01", "level": "fundamental", "critical": true, "description": "Identificar modelos discretos y parámetros"}, {"id": "M05.U04.L01.O02", "level": "rigorous", "critical": false, "description": "Derivar masas, momentos y mezcla gamma–Poisson"}, {"id": "M05.U04.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar sobredispersión y exposición"}]
+sources: ["ross2010", "msmb2019"]
+assets: ["assets/m05/counts.png"]
+labs: ["M05.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M05](../index.qmd) › [U04](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M05.U04.L01 · 180 min orientativos.** Tiempo flexible: lectura, demostraciones, práctica y repaso.
+
+- Identificar modelos discretos y parámetros.
+- Derivar masas, momentos y mezcla gamma–Poisson.
+- Interpretar sobredispersión y exposición.
+
+## Nivel fundamental
+
+### 1. Motivación: conteos y ensayos
+
+Una distribución representa un mecanismo ideal, no una etiqueta de forma. Ensayo Bernoulli tiene X=1 con p y 0 con 1−p, 0≤p≤1; E[X]=p, E[X²]=p porque X²=X, Var=p(1−p). Un conteo de éxitos de n ensayos independientes con p común sigue binomial. Ejemplo abstracto: observar n moléculas, cada una marcada con probabilidad p. Si selección sin reemplazo de población finita con número fijo positivo, independencia falla y se usa hipergeométrica.
+
+### 2. Binomial y conteos finitos
+
+Para k éxitos específicos, producto p^k(1−p)^{n−k}. Hay C(n,k) posiciones posibles disjuntas; por tanto
+$$P(K=k)=\binom nk p^k(1-p)^{n-k},\quad k=0,\ldots,n.$$
+Binomio de Newton (expandir n factores eligiendo k términos p) da suma (p+1−p)^n=1. K=ΣX_i; linealidad e independencia: E[K]=np, Var=np(1−p). Para hipergeométrica N población, M positivas, n extracción sin reemplazo, masa C(M,k)C(N−M,n−k)/C(N,n) cuando términos posibles; justificación por conteo de subconjuntos. Si n=N no hay variación en cuenta positiva. Para binomial, n=10 p=0,2, P(K=0)=0,8¹⁰≈0,10737, P(K≥1)=0,89263.
+
+![Masas de tres distribuciones con media 10; colas más allá de k=30 no se muestran.](../../../assets/m05/counts.png){fig-alt="Masas de tres distribuciones con media 10; colas más allá de k=30 no se muestran."}
+
+## Nivel riguroso
+
+### 3. Poisson como límite y sus momentos
+
+Si n→∞, p=λ/n con λ>0 fijo, para k fijo,
+$$\binom nk(\lambda/n)^k(1-\lambda/n)^{n-k}$$
+$$=\frac{\lambda^k}{k!}\prod_{j=0}^{k-1}(1-j/n)(1-\lambda/n)^n(1-\lambda/n)^{-k}.$$
+Cada factor producto tiende a 1, último a 1 y central a e^{-λ} (tomar log: n ln(1−λ/n)→−λ). Masa Poisson $e^{-\lambda}\lambda^k/k!$ para k entero ≥0; suma e^{-λ}e^λ=1 por serie exponencial. E[K]=Σ_{k≥1} k e^{-λ}λ^k/k!=λΣ_{j≥0}e^{-λ}λ^j/j!=λ. E[K(K−1)]=λ² de análogo corrimiento; E[K²]=λ²+λ, Var=λ. En ventana de exposición t con eventos homogéneos independientes, λ=rt (r tasa por tiempo); intensidad no es probabilidad. En secuenciación la exposición puede ser profundidad de biblioteca, no tiempo.
+
+### 4. Binomial negativa: dos construcciones
+
+Para r entero positivo, K número de fracasos antes de r-ésimo éxito con éxito p∈(0,1]. Último ensayo éxito; entre anteriores k+r−1 hay r−1 éxitos. Masa $\binom{k+r-1}{k}p^r(1-p)^k$. Para r=1 geométrica sobre k≥0, serie Σq^k=1/(1−q), derivar da Σkq^{k−1}=1/(1−q)², E=q/p. Derivar dos veces da E[K(K−1)]=2q²/p² y Var=q/p². Suma r tiempos de espera independientes por memoria del ensayo ⇒ E=rq/p y Var=rq/p². Parametrizar por μ=rq/p, entonces p=r/(r+μ), Var=μ+μ²/r. La dispersión α=1/r.
+
+### 5. Mezcla gamma–Poisson
+
+Para extensión a r real>0, tasa Λ positiva con densidad gamma forma r, tasa β=r/μ: $g(l)=\beta^r l^{r-1}e^{-\beta l}/\Gamma(r)$. Γ(r)=∫₀∞u^{r−1}e^{-u}du; sustitución u=βl normaliza. Integración por partes da Γ(r+1)=rΓ(r), luego E[Λ]=r/β=μ y Var=r/β²=μ²/r. Condicional K|Λ=l~Poisson(l). Multiplicar masa y densidad e integrar:
+$$P(K=k)=\frac{\beta^r\Gamma(k+r)}{k!\Gamma(r)(1+\beta)^{k+r}}.$$
+Con p=β/(1+β) coincide con binomial negativa extendida. Ley total E[K]=μ y Var=E[Λ]+Var(Λ)=μ+αμ². La mezcla explica una construcción posible, no demuestra que la distribución de tasas de un gen sea gamma real.
+
+### 6. Comparar modelos
+A μ=10, Poisson Var=10; NB con r=2 Var=60 (α=0,5). Binomial con n=20,p=0,5 Var=5. Para datos observados, varianza muestral puede diferir por azar; comparar residuos, exposición y ajuste, no solo media-varianza. En implementación, usar log gamma math.lgamma para masas grandes, no factoriales convertidos a float. Comprobar casos λ=0 degenerado K=0 y p=1.
+
+## Nivel avanzado
+
+### 7. Compensación de profundidad y límites
+
+Para K_i|μ_i, log μ_i=log s_i+η_i, s_i>0 factor de exposición; log s_i es offset (coeficiente fijo 1). Esto modela media positiva y variación conforme a exposición. No division por tamaño y aplicar Poisson sin justificar: los conteos normalizados pueden no ser enteros ni tener la misma ley. NB se aproxima a Poisson para α→0 (tasa mezclada se concentra por Chebyshev, o función generadora). Alta dimensionalidad requiere estimar dispersiones con regularización; M10.
+
+### 8. Aplicación
+Contar transcritos, variantes o lecturas microbianas requiere explicar preparación de muestra, asignación de reads, profundidad y dependencia. Sobredispersión puede provenir de lote, donante, mezcla de células, heterogeneidad real; no identifica una causa por sí misma.
+
+### 9. Transferencia
+Poisson describe procesos ideales de eventos físicos o llegadas económicas, pero independencia y tasa constante no valen universalmente. NB modela heterogeneidad; no es sinónimo de evento raro.
+
+## Práctica y cierre
+
+### 10. Ejemplo guiado
+K binomial n=4, p=0,25. P(K=2)=6·0,25²·0,75²=0,2109375. Media 1, Var 0,75. Poisson λ=1 da P(K=2)=e⁻¹/2≈0,18394. NB μ=1,r=1 da p=1/2, P(K=2)=p(1−p)²=0,125, Var=2.
+
+### 11. Ejercicios independientes
+1. K~Bin(5,0,4), P(K=1) y E.
+2. K~Pois(3), P(K≤1), Var.
+3. μ=20, α=0,2, calcula Var NB y r.
+
+<details>
+<summary>Soluciones paso a paso</summary>
+
+1. C(5,1)=5; 5·0,4·0,6⁴=0,2592; E=5·0,4=2.
+2. P(0)+P(1)=e⁻³+3e⁻³=4e⁻³≈0,19915; Var=3.
+3. r=1/α=5; Var=20+0,2·400=100.
+
+</details>
+
+### 12. Integración
+Selecciona un modelo de conteo y explica qué evidencia se necesitaría para justificarlo.
+
+### 13. Laboratorio
+U04: calcular masas y simular comparación de modelos con media fija.
+
+### 14. Evaluación
+Demostrar Poisson como límite y derivar binomial negativa por mezcla.
+
+### 15. Cierre
+Glosario: Bernoulli trial, binomial, Poisson, exposure, negative binomial, overdispersion.
+
+
+## Referencias
+
+Fundamentación y lecturas complementarias: [@ross2010] [@msmb2019]. Consulta [Bibliografía y recursos](../resources.qmd) para la ruta de lectura y el alcance de revisión.
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U04 · Distribuciones y modelos de medición](index.qmd)
+
+[Siguiente: L02 · Distribución normal y teorema central del límite →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

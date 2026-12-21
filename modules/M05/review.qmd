@@ -1,0 +1,67 @@
+---
+title: "Repaso y formulario M05"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M05](index.qmd) › Repaso y formulario
+:::
+
+<!-- study-location:end -->
+
+Este formulario no sustituye las demostraciones. Para cada resultado, reconstruye su derivación y enumera hipótesis.
+
+| Unidad | Resultado | Condición crítica |
+|---|---|---|
+| U01 | log₂(B/A); proyección $P_v x=v(v^Tx)/(v^Tv)$ | A,B positivos, mismas unidades; v no nulo |
+| U02 | $A=Q\Lambda Q^T$; $C=Z^TZ/(n-1)$ | A real simétrica; Z centrada, n>1 |
+| U03 | $P(A\mid B)=P(A\cap B)/P(B)$; $P(B\mid A)=P(A\mid B)P(B)/P(A)$ | denominadores positivos |
+| U03 | $\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y)$ | segundos momentos finitos |
+| U04 | Binomial: μ=np, var=np(1−p); Poisson: μ=var=λ; NB: var=μ+αμ² | ensayos independientes o modelo de conteos especificado |
+| U04 | $Z=(X-\mu)/\sigma$ | σ>0; normal estándar solo si X normal |
+| U05 | $\operatorname{SE}(\bar X)=\sigma/\sqrt n$ | unidades i.i.d., var finita |
+| U05 | IC z: $\bar x\pm z_{1-\alpha/2}\sigma/\sqrt n$ | normal con σ conocida o aproximación justificada |
+| U06 | $\hat\beta_1=S_{xy}/S_{xx}$ | Sxx>0; inferencia requiere supuestos adicionales |
+| U06 | BH: mayor k con $p_{(k)}\le qk/m$ | p válidos e independencia en prueba desarrollada |
+| U07 | $V(\bar Y_i)=\sigma_u^2+\sigma_e^2/m$ | efecto aleatorio de donante y error independiente |
+| U07 | $\operatorname{SE}_{MC}=\sqrt{\hat\pi(1-\hat\pi)/B}$ | B repeticiones independientes, indicador |
+| U08 | PCA: $t=Zv$, $\lambda=v^TCv$ en dirección propia unitaria | datos centrados, covarianza |
+| U08 | $J=\sum_i\|x_i-\mu_{c_i}\|^2$ | k-means euclidiano, centroides no vacíos |
+
+## Preguntas de recuperación
+
+- U01: ¿cuándo una inversa existe? Demuestra Cauchy–Schwarz y proyección.
+- U02: prueba espectral y diferencia covarianza/correlación; distingue unidad experimental.
+- U03: deriva Bayes y varianza total; construye contraejemplo de independencia por pares.
+- U04: deduce Poisson como límite, NB por mezcla y normalización de gaussiana.
+- U05: prueba LGN y diferencia t de z; deriva Wilson y explica cobertura.
+- U06: deriva ecuaciones normales y demuestra control de BH; distingue p de FDR.
+- U07: demuestra que confusión perfecta no es corregible con regresión; determina potencia y error Monte Carlo.
+- U08: deriva varianza máxima y reconstrucción, centroides y Ward; explica por qué cluster no equivale a mecanismo.
+
+## Glosario
+
+- Parámetro: cantidad de población/modelo; estimador: función de datos; estimando: objetivo científico.
+- Covarianza: producto medio centrado; correlación: covarianza adimensional normalizada.
+- Verosimilitud: función del parámetro con datos fijados; no posterior.
+- Error estándar: desviación del estimador bajo repetición; potencia: probabilidad de rechazo en alternativa especificada.
+- FWER: probabilidad de al menos un falso rechazo; FDP: fracción falsa realizada; FDR: esperanza de FDP.
+- Lote: grupo de procesamiento compartido; pseudorreplicación: tratar datos dependientes como unidades independientes.
+- Score PCA: coordenada de observación; loading: dirección (documentar convención); centroid: media vectorial de grupo.
+
+## Puertas de dominio
+
+Reconstruye pruebas y cálculos sin mirar, verifica con el notebook y explica los supuestos en lenguaje físico y biológico. Replica con parámetros distintos. Formalmente se evaluará por chat cuando el programa esté autorizado; aquí no se publican evaluaciones formales ni datos de progreso.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Laboratorio y proyecto](lab.qmd)
+
+[Siguiente: Bibliografía y recursos →](resources.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->
