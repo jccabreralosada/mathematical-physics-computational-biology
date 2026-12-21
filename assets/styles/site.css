@@ -132,3 +132,9 @@ main.content p, main.content li, main.content figcaption, main.content td {
 }
 main.content .math.inline { display: inline-block; max-inline-size: 100%; overflow-x: auto; vertical-align: middle; }
 main.content .math.display { overflow-wrap: normal; }
+
+/* The toolbar title is not necessarily an anchor; set the color explicitly. */
+.quarto-secondary-nav .quarto-secondary-nav-title,
+.quarto-secondary-nav .quarto-secondary-nav-title * {
+  color: #f4faf9 !important;
+}
