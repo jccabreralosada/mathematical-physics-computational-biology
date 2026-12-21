@@ -15,6 +15,15 @@ disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
 bibliography: "../../../references/references.bib"
 ---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M01](../index.qmd) › [U02](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
 ## Objetivos
 
 **M01.U02.L02 · 180 min.** Reconocer grupos funcionales y estereoquímica elemental, relacionar monosacáridos y polisacáridos, distinguir clases de lípidos y explicar autoorganización de bicapas. Prerrequisitos: U01, U02.L01.
@@ -110,8 +119,19 @@ Identificar grupos y conexiones estructura-función, balance y límites de ident
 ### 15. Cierre
 *Functional group, stereoisomer, glycosidic bond, fatty acid, bilayer*. Continúa con [proteínas y nucleótidos](../U03/L01.qmd).
 
-## Referencias
-
 Fuentes de fundamentación: [@bio2] [@pubchemglucose].
 
-[Volver a la unidad](index.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Ácidos, bases, equilibrio y tampones](L01.qmd)
+
+[Siguiente: U03 · Información molecular y enzimas →](../U03/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

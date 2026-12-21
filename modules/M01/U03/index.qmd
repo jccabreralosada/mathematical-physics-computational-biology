@@ -2,9 +2,29 @@
 title: "Información molecular y enzimas"
 ---
 
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M01](../index.qmd) › U03
+:::
+
+<!-- study-location:end -->
+
 **M01.U03 · 6 horas orientativas.**
 
 - [Aminoácidos, proteínas, nucleótidos y estructura](L01.qmd) (180 min)
 - [Enzimas: catálisis, cinética y regulación](L02.qmd) (180 min)
 
 [Resumen y fórmulas](../review.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Química del carbono, carbohidratos y lípidos](../U02/L02.qmd)
+
+[Siguiente: L01 · Aminoácidos, proteínas, nucleótidos y estructura →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

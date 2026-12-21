@@ -52,4 +52,10 @@ Sólo alcance, objetivos, criterios y rúbrica; nunca enunciados reservados ni s
 ### 15. Cierre y continuidad
 Síntesis, glosario, errores frecuentes, repaso 1/7/21/60 días, enlaces anterior/siguiente.
 
-## Referencias
+## Referencias y ayudas visuales
+Usar figuras cuando aporten comprensión, con texto alternativo, pie explicativo, fuente/licencia y código o datos reproducibles cuando corresponda. Corroborar precisión, unidades y relación con el formalismo. No duplicar el encabezado de referencias generado por citeproc; colocar el div de referencias antes de la navegación.
+
+::: {#refs}
+:::
+
+La navegación final se genera con `python scripts/navigation.py` desde el manifiesto del módulo.

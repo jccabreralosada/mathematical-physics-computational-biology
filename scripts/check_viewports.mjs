@@ -1,0 +1,38 @@
+// Real Chromium checks against rendered static site. No npm packages.
+// Run after quarto render on a machine with Chrome/Chromium and Node 22+.
+import {spawn, spawnSync} from 'node:child_process';
+import {mkdtempSync, readFileSync, rmSync, existsSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+const chrome=process.env.CHROME_BIN || ['google-chrome','chromium','chromium-browser'].find(x=>spawnSync('which',[x]).status===0);
+if(!chrome) throw Error('Chrome/Chromium required');
+const profile=mkdtempSync(join(tmpdir(),'study-chrome-'));
+const proc=spawn(chrome,['--headless','--no-sandbox','--disable-dev-shm-usage','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+const port=await new Promise((resolve,reject)=>{let n=0;let id=setInterval(()=>{const p=join(profile,'DevToolsActivePort');if(existsSync(p)){clearInterval(id);resolve(readFileSync(p,'utf8').split('\n')[0]);}else if(++n>100){clearInterval(id);reject(Error('Chrome startup timeout'));}},100);});
+const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1','--directory','_site'],{stdio:'ignore'});
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+await delay(500);
+let ws;
+try{
+ const pages=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();
+ ws=new WebSocket(pages.find(p=>p.type==='page').webSocketDebuggerUrl);
+ await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});
+ let id=0;const pending=new Map();
+ ws.onmessage=e=>{const d=JSON.parse(e.data);if(d.id&&pending.has(d.id)){const [r,j]=pending.get(d.id);pending.delete(d.id);d.error?j(Error(JSON.stringify(d.error))):r(d.result)}};
+ const cdp=(method,params={})=>new Promise((r,j)=>{const key=++id;pending.set(key,[r,j]);ws.send(JSON.stringify({id:key,method,params}));});
+ const ev=async expression=>{const r=await cdp('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;};
+ await cdp('Page.enable');
+ for(const width of [360,390,768,1280]){
+  await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<768});
+  for(const path of ['modules/M01/index.html','modules/M01/U04/L01.html']){
+   const url='http://127.0.0.1:8765/'+path;
+   await cdp('Page.navigate',{url});
+   for(let n=0;n<80;n++){await delay(200);if(await ev(`location.href===${JSON.stringify(url)} && document.readyState==='complete'`))break;if(n===79)throw Error('Page load timeout '+path);}
+   const math=path.endsWith('L01.html');
+   if(math){for(let n=0;n<100;n++){if(await ev("!!document.querySelector('mjx-container, .MathJax, .MathJax_Display')"))break;await delay(200);if(n===99)throw Error('MathJax not rendered '+path);}}
+   const result=await ev(`(() => {const root=document.documentElement, main=document.querySelector('main'), nav=document.querySelector('.study-navigation'); return {viewport:root.clientWidth,document:root.scrollWidth,main:main?.getBoundingClientRect().width,nav:!!nav,sidebar:!!document.querySelector('#quarto-sidebar'),math:document.querySelectorAll('mjx-container, .MathJax').length,refs:document.querySelectorAll('#refs').length};})()`);
+   console.log(width,path,JSON.stringify(result));
+   if(result.viewport>width+2||result.document>result.viewport+3||!result.nav||!result.sidebar||math&&(!result.math||result.refs!==1))throw Error('Viewport/navigation regression '+JSON.stringify(result));
+  }
+ }
+}finally{ws?.close();server.kill();proc.kill();await delay(250);rmSync(profile,{recursive:true,force:true});}

@@ -15,6 +15,15 @@ disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
 bibliography: "../../../references/references.bib"
 ---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M01](../index.qmd) › [U03](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
 ## Objetivos
 
 **M01.U03.L02 · 180 min.** Distinguir cinética de equilibrio, explicar catálisis y regulación enzimática, derivar Michaelis–Menten y analizar sus límites; comparar datos sintéticos con predicciones.
@@ -110,8 +119,19 @@ Derivación, unidades, límites, interpretación, reproducibilidad.
 ### 15. Cierre
 *Active site, catalyst, substrate, steady state, saturation*. Siguiente: [bioenergética y glucólisis](../U04/L01.qmd).
 
-## Referencias
-
 Fuentes de fundamentación: [@bio2] [@babrahamkinetics] [@khanenz].
 
-[Volver a la unidad](index.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Aminoácidos, proteínas, nucleótidos y estructura](L01.qmd)
+
+[Siguiente: U04 · Bioenergética y metabolismo →](../U04/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -48,6 +48,8 @@ jobs:
           version: '1.8.27'
       - run: quarto --version && quarto render
       - run: python3 scripts/validate.py output
+      - name: Responsive browser checks
+        run: node scripts/check_viewports.mjs
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:

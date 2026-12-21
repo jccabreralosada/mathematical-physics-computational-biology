@@ -15,6 +15,15 @@ disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
 bibliography: "../../../references/references.bib"
 ---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M01](../index.qmd) › [U01](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
 ## Objetivos y punto de partida
 
 **M01.U01.L01 · 150 min.** No requiere química previa. Al terminar podrás identificar partículas y composición isotópica, calcular cantidades de sustancia y concentraciones, conservar átomos y carga, y distinguir la magnitud medida de la inferida. Dedica aproximadamente 45 min a lectura, 45 a ejemplos y 60 a resolución y repaso. Los tiempos son orientativos.
@@ -120,8 +129,19 @@ Se evalúan conservación de átomos y carga, unidades e interpretación de medi
 ### 15. Síntesis
 Átomo ≠ ion; masa ≠ cantidad; concentración ≠ intensidad instrumental. Revisa estos conceptos antes de [enlaces y agua](L02.qmd). Glosario: *atomic number*, *isotope*, *molarity*, *mass-to-charge ratio*.
 
-## Referencias
-
 Fuentes de fundamentación: [@chem2].
 
-[Volver a la unidad](index.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U01 · Materia, enlaces y agua](index.qmd)
+
+[Siguiente: L02 · Enlaces, geometría, polaridad y agua →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

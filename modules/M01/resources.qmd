@@ -1,6 +1,15 @@
 ---
 title: "M01 · Bibliografía y recursos"
 ---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M01](index.qmd) › Bibliografía y recursos
+:::
+
+<!-- study-location:end -->
+
 ## Lecturas principales
 - [OpenStax Chemistry 2e](https://openstax.org/books/chemistry-2e/pages/1-introduction): capítulos 2–3 (materia, concentración), 7 (enlace), 14 (ácido-base), 16 (energía libre).
 - [OpenStax Biology 2e](https://openstax.org/books/biology-2e/pages/1-introduction): capítulos 2–3 (química biológica), 6 (energía y enzimas), 7 (respiración).
@@ -15,3 +24,15 @@ title: "M01 · Bibliografía y recursos"
 Las lecciones aportan localizadores más precisos. Las figuras y los ejercicios son originales; la bibliografía aportada por el estudiante se cotejará por edición y capítulo antes de declarar validación académica. No se redistribuyen libros.
 
 [Módulo](index.qmd)
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Repaso y formulario](review.qmd)
+
+[Consultar el programa completo →](../../curriculum.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -83,3 +83,6 @@ Versión de contenido por módulo y release (propuesta semver; sitio inicial 0.x
 - Costos y presupuestos: https://docs.github.com/en/billing/concepts/product-billing/github-actions ; https://docs.github.com/en/billing/how-tos/set-up-budgets
 - Quarto deploy: https://quarto.org/docs/publishing/github-pages.html
 Verificar documentación y capacidades de cuenta en fecha de implementación. Ningún PR, runner, presupuesto o repo ha sido creado por este documento.
+
+## Control de navegación y ayudas gráficas (20-12-2026)
+Al incorporar o cambiar módulos ejecutar `python scripts/navigation.py` y verificar `python scripts/navigation.py --check`. Revisar la secuencia a través de unidades, laboratorio, repaso y recursos; los enlaces deben apuntar al contenido existente. Probar encabezados, referencias, navegación y enlaces en HTML renderizado. Revisar diseño en teléfono, tableta y escritorio (anchos representativos 360/390/768/1280 px), incluyendo ecuaciones largas, tablas, imágenes, foco de controles y menú jerárquico. Verificar pertinencia, precisión, procedencia y texto alternativo de gráficos según el estándar académico. Registrar limitaciones de pruebas y no dar por realizada una revisión visual no ejecutada.

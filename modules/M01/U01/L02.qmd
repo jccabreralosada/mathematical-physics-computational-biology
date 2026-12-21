@@ -15,6 +15,15 @@ disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
 bibliography: "../../../references/references.bib"
 ---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M01](../index.qmd) › [U01](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
 ## Objetivos
 
 **M01.U01.L02 · 150 min.** Prerrequisito: L01. Distinguir interacciones covalentes, iónicas y no covalentes; construir estructuras de Lewis simples; explicar polaridad por geometría; conectar hidratación y efecto hidrofóbico con estructura y función.
@@ -107,8 +116,19 @@ Justificar estructura, carga y geometría; explicar límite del modelo. Sin banc
 ### 15. Síntesis
 Los enlaces y geometría explican las propiedades de agua y son base de [pH y equilibrio](../U02/L01.qmd). Vocabulario: *covalent bond*, *hydrogen bond*, *dipole moment*, *hydrophobic effect*.
 
-## Referencias
-
 Fuentes de fundamentación: [@chem2] [@bio2].
 
-[Volver a la unidad](index.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Átomos, elementos, iones y medida química](L01.qmd)
+
+[Siguiente: U02 · Equilibrio y biomoléculas →](../U02/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

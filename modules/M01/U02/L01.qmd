@@ -15,6 +15,15 @@ disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
 bibliography: "../../../references/references.bib"
 ---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M01](../index.qmd) › [U02](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
 ## Objetivos
 
 **M01.U02.L01 · 150 min.** Explicar equilibrio dinámico, pH, pKa y especies conjugadas; derivar la relación de Henderson–Hasselbalch; distinguir concentración, actividad y capacidad amortiguadora. Prerrequisito: U01.
@@ -102,8 +111,19 @@ Derivación, cálculo, supuestos, conservación de materia y lectura crítica de
 ### 15. Cierre
 pH, pKa, *conjugate acid/base*, *buffer capacity*. Siguiente: [química orgánica](L02.qmd).
 
-## Referencias
-
 Fuentes de fundamentación: [@chem2].
 
-[Volver a la unidad](index.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U02 · Equilibrio y biomoléculas](index.qmd)
+
+[Siguiente: L02 · Química del carbono, carbohidratos y lípidos →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -2,9 +2,29 @@
 title: "Bioenergética y metabolismo"
 ---
 
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M01](../index.qmd) › U04
+:::
+
+<!-- study-location:end -->
+
 **M01.U04 · 8.5 horas orientativas.**
 
 - [Bioenergética, ATP, reacciones redox y glucólisis](L01.qmd) (240 min)
 - [Ciclo de Krebs, respiración mitocondrial y regulación metabólica](L02.qmd) (270 min)
 
 [Resumen y fórmulas](../review.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Enzimas: catálisis, cinética y regulación](../U03/L02.qmd)
+
+[Siguiente: L01 · Bioenergética, ATP, reacciones redox y glucólisis →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

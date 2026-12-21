@@ -15,6 +15,15 @@ disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
 bibliography: "../../../references/references.bib"
 ---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M01](../index.qmd) › [U04](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
 ## Objetivos
 
 **M01.U04.L01 · 240 min.** Explicar primera y segunda leyes, derivar criterio de energía libre en condiciones definidas, distinguir redox y transferencia de fosforilo, recorrer diez reacciones de glucólisis y cerrar balance de carbono, ATP y NADH. Prerrequisitos: unidades 1–3.
@@ -44,7 +53,13 @@ $$-T\Delta S_{universo}=\Delta H-T\Delta S=\Delta G\le0.$$
 
 En equilibrio reversible no hay fuerza termodinámica neta; en un sistema abierto debe incluir intercambios químicos y otras restricciones. Para reacción química, la energía libre molar de reacción se obtiene de potenciales químicos $\mu_i=\mu_i^\circ+RT\ln a_i$. Si $\nu_i$ positivo para productos y negativo para reactivos:
 
-$$\Delta_rG=\sum_i\nu_i\mu_i=\sum_i\nu_i\mu_i^\circ+RT\sum_i\nu_i\ln a_i=\Delta_rG^\circ+RT\ln Q_r,$$
+$$
+\begin{aligned}
+\Delta_rG &= \sum_i\nu_i\mu_i \\
+&=\sum_i\nu_i\mu_i^\circ+RT\sum_i\nu_i\ln a_i \\
+&=\Delta_rG^\circ+RT\ln Q_r,
+\end{aligned}
+$$
 
 donde $Q_r=\prod_i a_i^{\nu_i}$. En equilibrio $\Delta_rG=0$ y $Q_r=K$, por lo que $\Delta_rG^\circ=-RT\ln K$. El log requiere argumento adimensional. No derivamos aquí la expresión de potencial químico desde mecánica estadística; es relación termodinámica que se fundamentará en A06.
 
@@ -68,7 +83,12 @@ Ocurre en citosol, no utiliza O₂ directamente. Diez reacciones, divididas en f
 
 Los pasos 6–10 ocurren dos veces por glucosa. Los dos ATP de inversión se consumen en 1 y 3; $2\times2=4$ ATP se producen por glucosa en 7 y 10. En 6 se producen dos NADH. Por conservación de carbono, 6 C entran en glucosa y 2×3 en piruvato: no sale CO2 en glucólisis. Ecuación bioquímica convencional:
 
-$$\text{glucosa}+2ADP+2P_i+2NAD^+\rightarrow 2\text{piruvato}+2ATP+2NADH+2H^++2H_2O.$$
+$$
+\begin{aligned}
+\text{glucosa}+2ADP+2P_i+2NAD^+ &\longrightarrow \\
+2\text{piruvato}+2ATP+2NADH&+2H^++2H_2O.
+\end{aligned}
+$$
 
 Protones y cargas explícitas varían con convención de especies; esta ecuación sirve como balance bioquímico, no para fijar pH.
 
@@ -126,8 +146,19 @@ Definir sistemas, hipótesis y unidades; derivar energía y balance; distinguir 
 ### 15. Cierre
 *Gibbs free energy, redox, ATP, substrate-level phosphorylation, glycolysis*. Continúa con [respiración y regulación](L02.qmd).
 
-## Referencias
-
 Fuentes de fundamentación: [@chem2] [@bio2] [@reactomeglycolysis] [@pubchematp] [@khanglyco].
 
-[Volver a la unidad](index.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U04 · Bioenergética y metabolismo](index.qmd)
+
+[Siguiente: L02 · Ciclo de Krebs, respiración mitocondrial y regulación metabólica →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->
