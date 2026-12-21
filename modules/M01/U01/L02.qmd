@@ -2,7 +2,7 @@
 id: "M01.U01.L02"
 title: "Enlaces, geometría, polaridad y agua"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -34,7 +34,7 @@ bibliography: "../../../references/references.bib"
 Las moléculas celulares no interactúan al azar sin restricciones. Carga, geometría, energía y el agua determinan qué configuraciones son relativamente favorables. Conocerlas evita interpretar una asociación entre dos señales ómicas como si fuese un enlace molecular.
 
 ### 2. Conceptos
-Un enlace covalente comparte densidad electrónica entre núcleos. En un modelo iónico idealizado, cargas opuestas se atraen; los sólidos iónicos son redes, y sus iones en agua están hidratados. La electronegatividad es la tendencia relativa de un átomo enlazado a atraer densidad electrónica. Si el enlace tiene distribución desigual, se representa con cargas parciales $\delta^+$ y $\delta^-$, no cargas enteras. Un enlace simple tiene dos electrones en la descripción de Lewis; uno doble, cuatro. Los pares libres no forman directamente enlaces covalentes. Lewis es una representación de contabilidad, no un mapa exacto de densidad. La regla del octeto funciona para muchos compuestos de segunda fila, con excepciones.
+Un enlace covalente comparte densidad electrónica entre núcleos. En un modelo iónico idealizado, cargas opuestas se atraen; los sólidos iónicos son redes, y sus iones en agua están hidratados. La electronegatividad es la tendencia relativa de un átomo enlazado a atraer densidad electrónica. Si el enlace tiene distribución desigual, se representa con cargas parciales $\delta^+$ y $\delta^-$, no cargas enteras. Un enlace simple tiene dos electrones en la descripción de Lewis; uno doble, cuatro. Los pares libres son electrones de valencia no compartidos en la estructura dibujada; pueden participar en la formación de un enlace coordinado en otra reacción. Lewis es una representación de contabilidad, no un mapa exacto de densidad. La regla del octeto funciona para muchos compuestos de segunda fila, con excepciones.
 
 | Interacción | Qué la origina | Ejemplo normal |
 |---|---|---|
@@ -46,10 +46,12 @@ Un enlace covalente comparte densidad electrónica entre núcleos. En un modelo 
 
 El efecto hidrofóbico no es un enlace químico individual. Al agrupar superficies apolares puede reducirse la exposición al agua y cambiar favorablemente la energía libre, dependiendo del tamaño, temperatura y contexto.
 
+**Procedimiento de Lewis.** Suma electrones de valencia de todos los átomos; para un anión agrega electrones según su carga y para un catión réstalos. Elige el esqueleto de conexiones (H es terminal), asigna un par por enlace simple y completa capas externas; coloca los electrones restantes en el centro. Si resulta necesario, convierte pares libres en enlaces múltiples y verifica el total. La carga formal se calcula como $CF=V-L-B/2$, con $V$ electrones de valencia del átomo aislado, $L$ electrones no enlazantes y $B$ electrones de enlace. Su suma debe igualar la carga total. Por ejemplo, en $NH_4^+$ el N tiene cuatro enlaces y cero pares libres: $CF_N=5-0-8/2=+1$; cada H tiene $1-0-2/2=0$. La resonancia representa varias distribuciones de electrones compatibles con la conectividad; no implica que la molécula viaje entre dibujos independientes.
+
 ## Nivel riguroso
 
 ### 3. Formulación física
-Para dos cargas puntuales en un medio homogéneo de permitividad $\varepsilon$:
+Para dos cargas puntuales inmóviles o cuasiestáticas a distancia $r>0$ en un medio homogéneo de permitividad $\varepsilon$:
 
 $$U(r)=\frac{q_1q_2}{4\pi\varepsilon r},\quad F_r=-\frac{dU}{dr}=\frac{q_1q_2}{4\pi\varepsilon r^2}.$$
 

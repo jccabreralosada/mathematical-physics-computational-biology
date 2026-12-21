@@ -22,6 +22,32 @@ Enlace peptídico, plegamiento, nucleótido y enlace fosfodiéster. Proteína no
 ## U04
 $\Delta G=\Delta H-T\Delta S$ a temperatura fija; $\Delta G=\Delta G^\circ+RT\ln Q$ bajo convenciones consistentes. La glucólisis conserva carbono de una glucosa en 2 piruvatos: 2 ATP netos y 2 NADH. Oxidación completa: 6 CO₂, 10 NADH, 2 equivalentes FAD y 4 ATP/GTP netos antes de cadena. Estimaciones 30–32 ATP según lanzadera y supuestos. Gradiente de protones: $\Delta\mu=-RT\ln(10)\Delta pH+F\Delta\psi$. Estado estacionario no es necesariamente equilibrio; igual abundancia no prueba igual flujo.
 
+## Fórmulas adicionales y condiciones
+- Dipolo de dos contribuciones iguales: $p_{net}=2p\cos(\theta/2)$ (ángulo entre vectores, simetría).
+- Ácido débil monoprótico ideal: $x^2/(C-x)=K_a$; se desprecia la autoionización del agua.
+- Aminoácido sin cadena lateral ionizable: $pI=(pK_1+pK_2)/2$, bajo el modelo de tres especies.
+- Estado estacionario lineal: $x^*=u/k$ con $k>0$; el flujo de salida es $kx^*=u$.
+- La energía de reacción predice dirección termodinámica, no velocidad; el cociente de reacción es adimensional.
+
+## Glosario mínimo ES–EN
+| Español | Inglés |
+|---|---|
+| Cantidad de sustancia | Amount of substance |
+| Masa molar | Molar mass |
+| Reactivo limitante | Limiting reagent |
+| Carga formal | Formal charge |
+| Par libre | Lone pair |
+| Momento dipolar | Dipole moment |
+| Tampón | Buffer |
+| Actividad química | Chemical activity |
+| Enantiómero | Enantiomer |
+| Enlace peptídico | Peptide bond |
+| Enlace fosfodiéster | Phosphodiester bond |
+| Velocidad inicial | Initial rate |
+| Energía libre de Gibbs | Gibbs free energy |
+| Fuerza protón-motriz | Proton-motive force |
+| Estado estacionario | Steady state |
+
 ## Recuperación sin apuntes
 Reconstruye de memoria las derivaciones de pH, cinética, energía y balance. Compara con las lecciones; justifica hipótesis y unidades. Dibuja estructura y función de cada biomolécula. Explica por qué un dato ómico aislado no prueba mecanismo ni diagnóstico.
 

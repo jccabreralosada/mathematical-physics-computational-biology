@@ -15,13 +15,17 @@ title: "M01 · Bibliografía y recursos"
 - [OpenStax Biology 2e](https://openstax.org/books/biology-2e/pages/1-introduction): capítulos 2–3 (química biológica), 6 (energía y enzimas), 7 (respiración).
 - [Nelson y Cox, Lehninger, 8.ª ed.](https://store.macmillanlearning.com/us/product/Lehninger-Principles-of-Biochemistry/p/1319228003): capítulos 2–8, 10–11, 13–14, 16, 19, 23. Localizadores verificados por índice editorial, no por lectura completa del texto ni páginas. Complementario; no es necesario comprarlo.
 
+## Bibliografía aportada y cotejada
+- Vega Castro y Reyes Montaño (2020), *Introducción al análisis estructural de proteínas y glicoproteínas*, cap. 1, pp. 23–29 y 73–74; cap. 2, pp. 83–85. Estructura proteica y espectrometría de masas.
+- Klug, Cummings y Spencer (2006), *Conceptos de genética*, 8.ª ed., cap. 10, pp. 279–286 de la edición impresa. Estructura de ácidos nucleicos.
+
 ## Herramientas y videos
 - PubChem: [glucosa](https://pubchem.ncbi.nlm.nih.gov/compound/5793), [ATP](https://pubchem.ncbi.nlm.nih.gov/compound/5957).
 - Reactome: [glucólisis](https://reactome.org/content/detail/R-HSA-70171), [TCA](https://www.reactome.org/content/detail/R-HSA-71403), [respiración](https://www.reactome.org/content/detail/R-HSA-1428517).
 - Khan Academy: [enzimas](https://www.khanacademy.org/science/high-school-biology/hs-energy-and-transport/v/enzymes), [glucólisis](https://www.khanacademy.org/v/glycolysis), [respiración](https://www.khanacademy.org/science/biology/v/introduction-to-cellular-respiration).
 - [Babraham Institute: cinética química](https://www.bioinformatics.babraham.ac.uk/training/Mathematical_Modelling/Introduction_to_Chemical_Kinetics.pdf).
 
-Las lecciones aportan localizadores más precisos. Las figuras y los ejercicios son originales; la bibliografía aportada por el estudiante se cotejará por edición y capítulo antes de declarar validación académica. No se redistribuyen libros.
+Las lecciones aportan localizadores más precisos. Las figuras y los ejercicios son originales; Los dos textos aportados se cotejaron en las secciones arriba indicadas; no equivale a lectura completa de ambos libros. Los videos son complementarios: duración y disponibilidad exacta pendientes de comprobación. La paginación del recurso Babraham queda pendiente. No se redistribuyen libros.
 
 [Módulo](index.qmd)
 

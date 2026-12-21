@@ -76,12 +76,14 @@
     "khanenz",
     "khanglyco",
     "khanresp",
+    "klug2006",
     "lehninger8",
     "pubchematp",
     "pubchemglucose",
     "reactomeglycolysis",
     "reactomeresp",
-    "reactometca"
+    "reactometca",
+    "vega2020"
   ],
   "project_ids": [
     "M01.P01"
@@ -233,5 +235,5 @@
     }
   ],
   "status": "in_review",
-  "content_version": "0.1.0"
+  "content_version": "0.2.0"
 }

@@ -2,13 +2,13 @@
 id: "M01.U03.L01"
 title: "Aminoácidos, proteínas, nucleótidos y estructura"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M01.U02.L02"]
 objectives: [{"id": "M01.U03.L01.O01", "level": "fundamental", "critical": true, "description": "Explicar enlace peptídico, niveles y estructura"}, {"id": "M01.U03.L01.O02", "level": "rigorous", "critical": false, "description": "Distinguir nucleótidos, ADN y ARN"}, {"id": "M01.U03.L01.O03", "level": "advanced", "critical": false, "description": "Relacionar secuencia con evidencia estructural"}]
-sources: ["bio2"]
+sources: ["bio2", "klug2006", "vega2020"]
 assets: ["assets/m01/building_blocks.png"]
 labs: ["M01.LAB01"]
 disease_gates: []
@@ -54,7 +54,7 @@ Nucleósido = base + pentosa; nucleótido = nucleósido + uno o más fosfatos. P
 ## Nivel riguroso
 
 ### 3. Carga y conteo
-Para aminoácido sin grupos laterales ionizables y con dos disociaciones del sistema diprótico, a baja pH predomina forma cargada +1, intermedia 0, alta −1. En punto isoeléctrico (idealizado) carga neta media cero: concentraciones de formas + y − iguales. Sean $K_1=[H^+][Z]/[C^+]$ y $K_2=[H^+][A^-]/[Z]$. Multiplicar: $K_1K_2=[H^+]^2[A^-]/[C^+]$. Si $[A^-]=[C^+]$, $[H^+]^2=K_1K_2$. Tomar raíz y logaritmo:
+Para aminoácido sin grupos laterales ionizables y con dos disociaciones del sistema diprótico, a pH bajo predomina la forma de carga +1, a pH intermedio la forma de carga neta 0 y a pH alto la de carga −1. Denotamos C⁺ (amonio y carboxilo protonado), Z (zwitterión) y A⁻ (amino y carboxilato); suponemos una disolución ideal diluida. En punto isoeléctrico (idealizado) carga neta media cero: concentraciones de formas + y − iguales. Sean $K_1=[H^+][Z]/[C^+]$ y $K_2=[H^+][A^-]/[Z]$. Multiplicar: $K_1K_2=[H^+]^2[A^-]/[C^+]$. Si $[A^-]=[C^+]$, $[H^+]^2=K_1K_2$. Tomar raíz positiva y después logaritmo negativo de base 10, usando la convención de concentraciones referidas a 1 mol/L:
 
 $$pI=(pK_1+pK_2)/2.$$
 
@@ -63,7 +63,7 @@ Esta derivación no se aplica sin cambios a cadenas laterales ionizables ni a pr
 Como en polímeros lineales, $n$ residuos contienen $n-1$ enlaces peptídicos y, al construir la fórmula ideal desde aminoácidos libres, se restan $n-1$ moléculas de agua (proteína sin modificaciones, enlaces extra o ciclación).
 
 ### 4. Interpretación y evidencia
-Un sitio de unión puede situar residuos lejanos en secuencia próximos espacialmente. Los puentes de H hacen patrones, fuerzas de dispersión ajustan empaquetamiento, desolvatación contribuye a estabilidad; cambios conformacionales pueden ser funcionales. Estructura inferida por difracción de rayos X depende de cristal, resolución y refinamiento; RMN y crio-EM aportan distintas evidencias. Predicción computacional no es medición experimental. Para ADN, el apareamiento permite copiar información, pero replicación requiere enzimas y dNTP (M03).
+Un sitio de unión puede situar residuos lejanos en secuencia próximos espacialmente. Los puentes de H hacen patrones, fuerzas de dispersión ajustan empaquetamiento, desolvatación contribuye a estabilidad; cambios conformacionales pueden ser funcionales. Estructura inferida por difracción de rayos X depende de cristal, resolución y refinamiento; RMN y crio-EM aportan distintas evidencias. Predicción computacional no es medición experimental. Para establecer una secuencia proteica se pueden analizar fragmentos y reconstruir su orden; contaminación, fragmentación incompleta o modificaciones posteriores a la traducción pueden alterar la identificación. Un ADN codificante predice una secuencia primaria posible, no demuestra por sí solo la maduración ni la estructura observada [@vega2020, pp. 23–29, 73–74]. Para ADN, el apareamiento permite copiar información, pero replicación requiere enzimas y dNTP (M03).
 
 ### 5. Ejemplo analítico
 Péptido Gly-Ala: glicina $C_2H_5NO_2$, alanina $C_3H_7NO_2$; sumar $C_5H_{12}N_2O_4$ y restar $H_2O$: $C_5H_{10}N_2O_3$. Ala-Gly tiene la misma composición, distinta secuencia. Para un aminoácido modelo con pKa 2,3 y 9,7, pI=(12)/2=6,0 bajo idealización. En ADN, la complementaria antiparalela de 5'–ACGTTA–3' es 3'–TGCAAT–5'; si se escribe 5'→3': 5'–TAACGT–3'.
@@ -83,7 +83,7 @@ En inmunología normal, anticuerpos son proteínas con cadenas y dominios; la se
 Una cadena puede representarse por un grafo; contactos espaciales forman otro grafo. Los nodos y aristas dependen del modelo. No confundir interacción entre proteínas de distintas células con contacto atómico.
 
 ### 10. Lecturas
-OpenStax *Biology 2e*, [3.4 proteínas](https://openstax.org/books/biology-2e/pages/3-4-proteins), [3.5 ácidos nucleicos](https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids). Lehninger 8.ª, caps. 3–5 y 8. Klug/Cummings, genética, será fuente complementaria previa comprobación de edición y capítulos locales.
+OpenStax *Biology 2e*, [3.4 proteínas](https://openstax.org/books/biology-2e/pages/3-4-proteins), [3.5 ácidos nucleicos](https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids). Lehninger 8.ª, caps. 3–5 y 8. Klug, Cummings y Spencer (2006), 8.ª ed., cap. 10, pp. impresas 279–286 (PDF 313–320), enlaces fosfodiéster, estructura y orientación del ADN/ARN; Vega Castro y Reyes Montaño (2020), cap. 1, pp. impresas y PDF 23–29, 73–74, determinación de la secuencia y sus límites. Lecturas complementarias cotejadas.
 
 ## Práctica y cierre
 
@@ -115,7 +115,7 @@ Composición, carga, estructura-función y orientación de cadenas.
 ### 15. Cierre
 *Peptide bond, protein fold, nucleotide, phosphodiester, antiparallel*. Continúa con [enzimas](L02.qmd).
 
-Fuentes de fundamentación: [@bio2].
+Fuentes de fundamentación: [@bio2] [@klug2006] [@vega2020].
 
 ::: {#refs}
 :::

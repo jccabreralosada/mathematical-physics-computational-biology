@@ -2,7 +2,7 @@
 id: "M01.U02.L02"
 title: "Química del carbono, carbohidratos y lípidos"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
@@ -46,11 +46,11 @@ El carbono permite cadenas, anillos y ramificaciones porque puede establecer cua
 | Metilo | R–CH₃ | Apolar en muchos contextos |
 | Éster | R–C(=O)–O–R' | Hidrolizable, frecuente en lípidos |
 
-R representa el resto molecular, no elemento ni dato perdido. La carga efectiva depende del pH y el entorno. Un carbono con cuatro sustituyentes distintos puede ser centro estereogénico; dos configuraciones especulares no superponibles son enantiómeros. Los diastereómeros no son imágenes especulares. D/L indica configuración relativa, no signo automático de rotación óptica. No confundir enlace simple (permite muchas conformaciones) con configuración que requiere reorganización de enlaces para interconvertir.
+R representa el resto molecular, no elemento ni dato perdido. Una fórmula molecular cuenta átomos; una fórmula estructural añade conectividad y una representación estereoquímica añade disposición espacial. Por ejemplo, etanol CH₃CH₂OH y dimetil éter CH₃OCH₃ son isómeros constitucionales de C₂H₆O (conectividad distinta). En cambio, los dos enantiómeros del ácido láctico tienen idéntica conectividad pero distinta disposición tridimensional. Para distinguir α/β en la representación de Haworth de D-glucosa, compara el OH del carbono anomérico (C1) con CH₂OH de C5: α en lados opuestos, β en el mismo lado. No generalices “α abajo” a todos los azúcares; la configuración de referencia importa. La carga efectiva depende del pH y el entorno. Un carbono con cuatro sustituyentes distintos puede ser centro estereogénico; dos configuraciones especulares no superponibles son enantiómeros. Los diastereómeros no son imágenes especulares. D/L indica configuración relativa, no signo automático de rotación óptica. No confundir enlace simple (permite muchas conformaciones) con configuración que requiere reorganización de enlaces para interconvertir.
 
 Los carbohidratos contienen grupos hidroxilo y carbonilo en la forma abierta de muchos monosacáridos; glucosa (aldosa) y fructosa (cetosa) tienen fórmula $C_6H_{12}O_6$. En agua, muchas moléculas forman anillos: ataque de hidroxilo a carbonilo crea hemiacetal/hemicetal; el carbono anomérico adquiere configuración α o β. Glucosa se une a otras unidades mediante enlaces glucosídicos. Sacarosa, lactosa y maltosa son disacáridos; almidón y glucógeno almacenan glucosa, celulosa cumple función estructural.
 
-Lípidos: familia química definida en buena parte por comportamiento de solubilidad, no por ser un polímero único. Ácidos grasos tienen cadena hidrocarbonada y carboxilo; saturados sin dobles C=C, insaturados con uno o más. Cis introduce un codo típico, trans puede permitir empaquetamiento más recto. Triacilglicerol: glicerol + tres acilos, reserva de energía. Fosfolípidos: cabeza polar y colas apolares; colesterol: estructura esteroidea con hidroxilo y anillos, modula propiedades de bicapas. Esfingolípidos incorporan esqueleto de esfingosina.
+Lípidos: familia química definida en buena parte por comportamiento de solubilidad, no por ser un polímero único. Ácidos grasos tienen cadena hidrocarbonada y carboxilo; saturados sin dobles C=C, insaturados con uno o más. Cis introduce un codo típico, trans puede permitir empaquetamiento más recto. Triacilglicerol: glicerol + tres acilos, reserva de energía. Fosfolípidos: cabeza polar y colas apolares (el esquema representa un fosfolípido típico de dos colas); colesterol: estructura esteroidea con hidroxilo y anillos, modula propiedades de bicapas. Esfingolípidos incorporan esqueleto de esfingosina.
 
 ![Organización de fosfolípidos en agua: círculos verdes, cabezas polares; líneas doradas, colas apolares. Esquema no a escala.](../../../assets/m01/bilayer.png){fig-alt="Bicapa con cabezas polares hacia medios acuosos y dos colas apolares hacia el interior; esquema no a escala."}
 
@@ -61,7 +61,7 @@ Una condensación idealizada entre dos glucosas:
 
 $$2 C_6H_{12}O_6\rightarrow C_{12}H_{22}O_{11}+H_2O.$$
 
-Se conserva C (12), H (24) y O (12). Generalizar para cadena lineal de $n$ glucosas: hay $n-1$ enlaces entre unidades (cada enlace une dos segmentos y disminuye el número de componentes en uno); se pierden $n-1$ aguas. Al restar, C=$6n$, H=$12n-2(n-1)=10n+2$, O=$6n-(n-1)=5n+1$. No describe polímeros cíclicos, ramificaciones con enlaces adicionales, extremos modificados ni mecanismo celular. En células, síntesis requiere azúcares activados y enzimas, no deshidratación espontánea por mezclar glucosa.
+Se conserva C (12), H (24) y O (12). Generalizar para cadena lineal de $n$ glucosas: hay $n-1$ enlaces entre unidades (cada enlace une dos segmentos y disminuye el número de componentes en uno); se pierden $n-1$ aguas. Al restar, C=$6n$, H=$12n-2(n-1)=10n+2$, O=$6n-(n-1)=5n+1$. No describe polímeros cíclicos, enlaces adicionales (por ejemplo, entre ramas que forman ciclos), extremos modificados ni mecanismo celular. En células, síntesis requiere azúcares activados y enzimas, no deshidratación espontánea por mezclar glucosa.
 
 Esterificación esquemática: $RCOOH+R'OH\rightleftharpoons RCOOR'+H_2O$. El mecanismo biológico emplea grupos acilo activados; la hidrólisis rompe el enlace con participación de agua. Los ácidos grasos liberados y triacilglicéridos no son equivalentes en carga o solubilidad.
 
@@ -77,7 +77,7 @@ Un listado de lípidos puede contener cadena total y número total de dobles enl
 ## Nivel avanzado
 
 ### 7. Aplicación computacional
-PubChem proporciona representaciones como SMILES (cadena codificada del grafo), InChI y estructura visual. Abre [CID 5793](https://pubchem.ncbi.nlm.nih.gov/compound/5793), examina fórmula y compares representaciones; un identificador no indica abundancia en una muestra. No se requiere software especializado: registra qué campo es fórmula y cuál codifica conectividad/estereoquímica.
+PubChem proporciona representaciones como SMILES (cadena codificada del grafo), InChI y estructura visual. Abre [CID 5793](https://pubchem.ncbi.nlm.nih.gov/compound/5793), examina fórmula y compara representaciones; un identificador no indica abundancia en una muestra. No se requiere software especializado: registra qué campo es fórmula y cuál codifica conectividad/estereoquímica.
 
 ### 8. Aplicación biológica y médica
 Glucoconjugados de membranas normales participan en reconocimiento y adhesión. El patrón de glicanos puede cambiar según célula y estado, e influir en interacciones inmunes; medir un glicano no demuestra su función causal. El perfil lipídico de una muestra es distinto de la composición exacta de cada membrana. Los casos de enfermedad y comparadores se desarrollarán tras B01–B03.

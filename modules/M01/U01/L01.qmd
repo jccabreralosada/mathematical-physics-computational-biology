@@ -2,13 +2,13 @@
 id: "M01.U01.L01"
 title: "Átomos, elementos, iones y medida química"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: []
 objectives: [{"id": "M01.U01.L01.O01", "level": "fundamental", "critical": true, "description": "Conservar átomos y carga; calcular cantidad y concentración"}, {"id": "M01.U01.L01.O02", "level": "rigorous", "critical": false, "description": "Interpretar isótopos y señal instrumental"}, {"id": "M01.U01.L01.O03", "level": "advanced", "critical": false, "description": "Distinguir medida directa de inferencia"}]
-sources: ["chem2"]
+sources: ["chem2", "pubchemglucose", "vega2020"]
 assets: []
 labs: ["M01.LAB01"]
 disease_gates: []
@@ -46,7 +46,7 @@ Un **elemento** se identifica por su número atómico $Z$, el número de protone
 | Neutrón | 0 | Núcleo |
 | Electrón | −1 | Distribución electrónica |
 
-El número másico $A=Z+N$ cuenta protones y neutrones. No es la masa isotópica exacta: la energía de enlace nuclear y las masas de constituyentes importan. En química se utiliza la unidad de masa atómica u y, a escala macroscópica, masa molar $M$ (g/mol). La tabla periódica ordena elementos por $Z$; grupos similares muestran patrones de electrones de valencia. El carbono (C), hidrógeno (H), oxígeno (O), nitrógeno (N), fósforo (P) y azufre (S) son especialmente importantes en biomoléculas. Ca, Na, K, Mg y Cl también cumplen funciones cruciales sin ser la base covalente de la mayoría de ellas.
+El número másico $A=Z+N$ cuenta protones y neutrones. No es la masa isotópica exacta: la energía de enlace nuclear y las masas de constituyentes importan. En química se utiliza la unidad de masa atómica u y, a escala macroscópica, masa molar $M$ (g/mol). La masa molar es la masa de un mol de entidades; no es la masa de un átomo individual. Una molécula de masa aproximada 18 u corresponde a una masa molar aproximada de 18 g/mol. La tabla periódica ordena elementos por $Z$; grupos similares muestran patrones de electrones de valencia. El carbono (C), hidrógeno (H), oxígeno (O), nitrógeno (N), fósforo (P) y azufre (S) son especialmente importantes en biomoléculas. Ca, Na, K, Mg y Cl también cumplen funciones cruciales sin ser la base covalente de la mayoría de ellas.
 
 Una molécula tiene átomos unidos químicamente, p. ej. agua $H_2O$; un compuesto puede tener una red iónica sin moléculas discretas, p. ej. sal cristalina. Los subíndices cuentan átomos dentro de una fórmula. No confundir $2H_2O$ (dos entidades agua) con $H_2O_2$ (peróxido de hidrógeno).
 
@@ -70,6 +70,8 @@ La media isotópica de un elemento es una media ponderada. Si $f_i$ es la fracci
 
 La reacción $CH_4+2O_2\rightarrow CO_2+2H_2O$ conserva C, H y O porque los vectores de conteo a ambos lados son (1,4,4). Los coeficientes, no los subíndices, se ajustan al balancear. Este principio anticipa las matrices estequiométricas del metabolismo.
 
+**Cómo balancear una reacción desde cero.** Para $aCH_4+bO_2\rightarrow cCO_2+dH_2O$, igualamos por separado cada elemento: C exige $a=c$; H exige $4a=2d$; O exige $2b=2c+d$. Elegimos $a=1$ (escala arbitraria), entonces $c=1$, $d=2$ y $2b=4$, es decir $b=2$. Sustituimos para comprobar los recuentos. Se aplica igual a ecuaciones iónicas, pero se exige también conservar la carga: $H^++OH^-\rightarrow H_2O$ tiene carga total cero y conserva H y O. Las cantidades molares siguen las mismas proporciones. Si un mol de metano reacciona con sólo un mol de oxígeno, este último es el reactivo limitante: la extensión máxima de reacción es $1/2$ mol, se forman 0,5 mol de CO₂ y sobra 0,5 mol de metano en el modelo de conversión completa, sin reacciones paralelas.
+
 ### 4. Interpretación física
 
 Los electrones no orbitan como planetas; la mecánica cuántica describe estados mediante distribuciones. Las energías de los estados, la interacción electromagnética y la estructura de valencia explican tendencias químicas. No derivaremos aquí la ecuación de Schrödinger: la aproximación de capas y electrones de valencia sirve para interpretar enlaces, no para predecir espectros con precisión.
@@ -90,7 +92,7 @@ En el [laboratorio integrador](../lab.qmd) se incluyen cálculos reproducibles. 
 
 ### 8. Aplicación biológica y médica
 
-En espectrometría de masas se mide la relación masa/carga de iones, $m/z$, no directamente la masa de un metabolito neutro. Protonación, pérdida de protones, aductos e isótopos cambian los picos observados. La intensidad puede depender de ionización y matriz; no es automáticamente concentración. Un dato sintético de dos picos separados aproximadamente 1 u puede motivar una hipótesis isotópica, no identificar por sí solo un compuesto ni una enfermedad. El metabolismo normal se estudia antes de interpretar muestras de pacientes.
+En espectrometría de masas se mide la relación masa/carga de iones, $m/z$, no directamente la masa de un metabolito neutro. Protonación, pérdida de protones, aductos e isótopos cambian los picos observados. La intensidad puede depender de ionización y matriz; no es automáticamente concentración. Dos picos separados aproximadamente 1 unidad de m/z pueden corresponder a isótopos de un ion con carga unitaria; con carga doble, una diferencia de masa de 1 u produce una separación de aproximadamente 0,5 unidades de m/z. Se necesitan otros datos para identificar un compuesto o una enfermedad. El metabolismo normal se estudia antes de interpretar muestras de pacientes.
 
 ### 9. Aplicación interdisciplinaria
 
@@ -98,7 +100,7 @@ Un balance de masa es análogo a un balance de inventario (entradas − salidas 
 
 ### 10. Lecturas
 
-- OpenStax *Chemistry 2e*, [cap. 2, secciones 2.1–2.3](https://openstax.org/books/chemistry-2e/pages/2-summary), [3.3, molaridad](https://openstax.org/books/chemistry-2e/pages/3-3-molarity).
+- OpenStax *Chemistry 2e*, [cap. 2, secciones 2.1–2.3](https://openstax.org/books/chemistry-2e/pages/2-summary), [3.3, molaridad](https://openstax.org/books/chemistry-2e/pages/3-3-molarity), [4.1, balance](https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations). Vega Castro y Reyes Montaño (2020), cap. 2, pp. impresas y PDF 83–85, introducción a m/z e ionización (lectura complementaria).
 - PubChem, [D-glucosa, CID 5793](https://pubchem.ncbi.nlm.nih.gov/compound/5793) (fórmula, masa molar y representaciones). No tratar la ficha como medición propia.
 
 ## Práctica y cierre
@@ -129,7 +131,7 @@ Se evalúan conservación de átomos y carga, unidades e interpretación de medi
 ### 15. Síntesis
 Átomo ≠ ion; masa ≠ cantidad; concentración ≠ intensidad instrumental. Revisa estos conceptos antes de [enlaces y agua](L02.qmd). Glosario: *atomic number*, *isotope*, *molarity*, *mass-to-charge ratio*.
 
-Fuentes de fundamentación: [@chem2].
+Fuentes de fundamentación: [@chem2] [@pubchemglucose] [@vega2020, pp. 83–85].
 
 ::: {#refs}
 :::
