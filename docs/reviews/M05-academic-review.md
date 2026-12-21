@@ -13,3 +13,12 @@ Se implementaron pruebas unitarias que comprueban normalización y momentos de c
 - U04: CDF normal derivada mediante erf, cola complementaria erfc; conexión gamma–Poisson, varianza total y modelos condicionales.
 - U06: distribución normal condicional, error/residuo, MCO/MV y grados de libertad, homocedasticidad/heterocedasticidad, enlace y verosimilitud de GLM.
 - Fuente adicional NIST DLMF §7.2; se conserva el plan y estado in_review. No equivale a revisión integral de fuentes privadas o certificación académica.
+
+### Auditoría de notación y presentación
+
+Revisión de las 16 lecciones y materiales complementarios: conversión de
+notación plana con índices, potencias y operadores a LaTeX delimitado;
+desarrollos de estadística descriptiva, integral gaussiana, inferencia,
+regresión, multiplicidad, diseño experimental, PCA y agrupamiento en bloques
+legibles. Prueba automatizada en fuente para detectar notación sin delimitadores
+y validación Chromium de ecuaciones y barras de desplazamiento en línea.

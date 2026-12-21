@@ -36,7 +36,13 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: del evento a una variable
 
-Una variable aleatoria X es una función medible Ω→R: para cada umbral x, {X≤x} es evento. Un resultado del experimento puede incluir toda una célula; X puede ser el conteo de una molécula. La distribución es la asignación de probabilidad a valores de X. Función de distribución acumulada F(x)=P(X≤x), creciente no decreciente, continua por derecha y con límites 0 y 1. Para a<b, P(a<X≤b)=F(b)−F(a), por unión disjunta. Discreta: masa p(x)=P(X=x), p≥0, Σp=1. Continua absolutamente continua: densidad f≥0, integral 1, F(x)=∫_{−∞}^x f(t)dt. P(X=x)=0 en modelo continuo, no porque el instrumento jamás observe un número sino porque punto tiene longitud cero.
+Una variable aleatoria X es una función medible Ω→R: para cada umbral x, {X≤x} es evento. Un resultado del experimento puede incluir toda una célula; X puede ser el conteo de una molécula. La distribución es la asignación de probabilidad a valores de X. Función de distribución acumulada F(x)=P(X≤x), creciente no decreciente, continua por derecha y con límites 0 y 1. Para a<b, P(a<X≤b)=F(b)−F(a), por unión disjunta. Discreta: masa p(x)=P(X=x), p≥0, $\sum_x p(x)=1$. Continua absolutamente continua: densidad f≥0, integral 1, La acumulada es
+
+$$
+F(x)=\int_{-\infty}^x f(t)\,dt.
+$$
+
+ P(X=x)=0 en modelo continuo, no porque el instrumento jamás observe un número sino porque punto tiene longitud cero.
 
 ### 2. Normalización e interpretación
 
@@ -48,21 +54,48 @@ Densidad tiene unidad inversa a x; puede exceder 1, el área no. Para uniforme [
 
 ### 3. Esperanza, transformaciones y linealidad
 
-Esperanza $\mathbb E[g(X)]=\sum_x g(x)p(x)$ para discreta; integral ∫g(x)f(x)dx para continua, si absolutamente integrable. La esperanza es promedio teórico, puede no ser valor posible. Para X en {0,2} equiprobable, E[X]=1. Por linealidad de suma/integral, E[aX+b]=aE[X]+b. Para conjunta discreta p(x,y), E[X+Y]=Σ_xy (x+y)p=Σ_x x p_X(x)+Σ_y y p_Y(y); no exige independencia. Si X,Y independientes, conjunta factoriza y E[XY]=E[X]E[Y] (integrabilidad). Para variable no negativa, E[X] puede ser infinita; estos resultados finitos requieren momentos existentes.
+Esperanza $\mathbb E[g(X)]=\sum_x g(x)p(x)$ para discreta; $\int_{\mathbb R}g(x)f(x)\,dx$ para continua, si absolutamente integrable. La esperanza es promedio teórico, puede no ser valor posible. Para X en {0,2} equiprobable, E[X]=1. Por linealidad de suma/integral, E[aX+b]=aE[X]+b. Para conjunta discreta p(x,y), 
+
+$$
+\begin{aligned}
+\mathbb E[X+Y]&=\sum_{x,y}(x+y)p(x,y)\\
+&=\sum_x xp_X(x)+\sum_y yp_Y(y).
+\end{aligned}
+$$
+
+ no exige independencia. Si X,Y independientes, conjunta factoriza y E[XY]=E[X]E[Y] (integrabilidad). Para variable no negativa, E[X] puede ser infinita; estos resultados finitos requieren momentos existentes.
 
 ### 4. Varianza y covarianza
 
-Con μ=E[X], Var(X)=E[(X−μ)²]=E[X²]−μ² al expandir y usar E[X]=μ. Var(aX+b)=a²Var(X). Cov(X,Y)=E[(X−μ_X)(Y−μ_Y)]=E[XY]−μ_Xμ_Y. Expandir cuadrado de suma centrada:
+Con μ=E[X], Var(X)=E[(X−μ)²]=E[X²]−μ² al expandir y usar E[X]=μ. Var(aX+b)=a²Var(X). 
+
+$$
+\begin{aligned}
+\operatorname{Cov}(X,Y)&=\mathbb E[(X-\mu_X)(Y-\mu_Y)]\\
+&=\mathbb E[XY]-\mu_X\mu_Y.
+\end{aligned}
+$$
+
+ Expandir cuadrado de suma centrada:
 
 $$
 \operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y).
 $$
 
-Para n variables, suma varianzas+2Σ_{i<j}covarianzas. Independencia implica covarianza cero con segundos momentos finitos, pero inversa falsa (contraejemplo U02). Correlación normaliza covarianza. Con X uniforme [0,2], E[X]=∫_0² x/2 dx=1, E[X²]=∫_0² x²/2 dx=4/3; Var=1/3.
+Para n variables, suma varianzas+$2\sum_{i<j}\operatorname{Cov}(X_i,X_j)$. Independencia implica covarianza cero con segundos momentos finitos, pero inversa falsa (contraejemplo U02). Correlación normaliza covarianza. Con X uniforme [0,2], 
+
+$$
+\begin{aligned}
+\mathbb E[X]&=\int_0^2\frac{x}{2}\,dx=1,\\
+\mathbb E[X^2]&=\int_0^2\frac{x^2}{2}\,dx=\frac43.
+\end{aligned}
+$$
+
+Así $\operatorname{Var}(X)=1/3$.
 
 ### 5. Condicional y descomposición
 
-Para estados Y discreto, E[X|Y=y]=Σ_x xP(X=x|Y=y). Multiplicar por P(Y=y) y sumar usa ley total, E[E[X|Y]]=E[X]. Escribir X−μ=(X−m(Y))+(m(Y)−μ), m(Y)=E[X|Y]. Al condicionar a Y, E[X−m(Y)|Y]=0, cruzado desaparece:
+Para estados Y discreto, $\mathbb E[X\mid Y=y]=\sum_x xP(X=x\mid Y=y)$. Multiplicar por P(Y=y) y sumar usa ley total, E[E[X|Y]]=E[X]. Escribir X−μ=(X−m(Y))+(m(Y)−μ), m(Y)=E[X|Y]. Al condicionar a Y, E[X−m(Y)|Y]=0, cruzado desaparece:
 
 $$
 \operatorname{Var}(X)=\mathbb E[\operatorname{Var}(X|Y)]+\operatorname{Var}(\mathbb E[X|Y]).
@@ -78,7 +111,7 @@ Para distribución discreta, genera U uniforme [0,1) y asigna primer valor con F
 
 ### 7. Dependencia y suma de mediciones
 
-Error común de dividir varianza por n bajo correlación. Si X_i varianza σ² y covarianza común ρσ², Var(X̄)=σ²/n + (n−1)ρσ²/n, por expansión anterior. Si ρ>0 fijo, límite ρσ². Modelo de efecto compartido por donante produce esa dependencia. Más lecturas técnicas no eliminan fluctuación del donante. La correlación negativa está acotada por semidefinitud; no elegir ρ arbitrariamente.
+Error común de dividir varianza por n bajo correlación. Si $X_i$ tiene varianza σ² y covarianza común ρσ², Var(X̄)=σ²/n + (n−1)ρσ²/n, por expansión anterior. Si ρ>0 fijo, límite ρσ². Modelo de efecto compartido por donante produce esa dependencia. Más lecturas técnicas no eliminan fluctuación del donante. La correlación negativa está acotada por semidefinitud; no elegir ρ arbitrariamente.
 
 ### 8. Aplicación ómica
 Datos de reads por gen suelen presentar discreción y mezcla de condiciones. Modelar masa y momentos permite contrastar sobre-dispersión, no asumir normalidad automáticamente. La ley total será clave para binomial negativa. Una variable latente es no observada directamente; asignar modelo no prueba que exista como mecanismo biológico.
@@ -99,7 +132,7 @@ X toma 0,1,3 con probabilidades 0,2;0,5;0,3. E=0+0,5+0,9=1,4. E[X²]=0+0,5+2,7=3
 <details>
 <summary>Soluciones paso a paso</summary>
 
-1. ∫2x dx=[x²]_0¹=1. E=∫2x²dx=2/3; E[X²]=∫2x³dx=1/2; Var=1/2−4/9=1/18.
+1. $\int_0^1 2x\,dx=[x^2]_0^1=1$. Luego $\mathbb E[X]=\int_0^1 2x^2\,dx=2/3$, $\mathbb E[X^2]=\int_0^1 2x^3\,dx=1/2$, y $\operatorname{Var}(X)=1/2-4/9=1/18$.
 2. 4+9+2(−2)=9.
 3. E var=(2+4)/2=3. Media total=3; Var medias=[(1−3)²+(5−3)²]/2=4. Total=7.
 

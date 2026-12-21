@@ -46,22 +46,83 @@ Muestreo aleatorio selecciona población, ayuda representatividad; asignación a
 ## Nivel riguroso
 
 ### 3. Resultados potenciales y randomización
-Para N unidades fijas, Y_i(1),Y_i(0) resultados potenciales bajo dos condiciones, efecto medio finito τ=N⁻¹Σ[Y_i(1)−Y_i(0)]. Observamos Y_i=T_iY_i(1)+(1−T_i)Y_i(0). Supuestos: tratamiento bien definido, consistencia, ausencia de interferencia entre unidades (versión simple SUTVA); si células comparten entorno, analizar unidad de asignación. Con asignación completa al azar de n₁ tratadas y n₀=N−n₁ controles, E[T_i]=n₁/N. Estimador diferencia de medias observado:
+Para $N$ unidades fijas, $Y_i(1)$ y $Y_i(0)$ son resultados potenciales bajo ambas condiciones. El efecto medio finito es
+
+$$
+\tau=\frac1N\sum_{i=1}^N[Y_i(1)-Y_i(0)].
+$$
+
+Observamos
+
+$$
+Y_i=T_iY_i(1)+(1-T_i)Y_i(0).
+$$
+
+Supuestos: tratamiento bien definido, consistencia, ausencia de interferencia entre unidades (versión simple SUTVA); si células comparten entorno, analizar unidad de asignación. Con asignación completa al azar de $n_1$ tratadas y $n_0=N-n_1$ controles, $\mathbb E[T_i]=n_1/N$. Estimador diferencia de medias observado:
 
 $$
 \hat\tau=\frac1{n_1}\sum_i T_iY_i(1)-\frac1{n_0}\sum_i(1-T_i)Y_i(0).
 $$
 
-Tomar esperanza sobre asignación da ΣY_i(1)/N−ΣY_i(0)/N=τ. Así insesgadez respecto a randomización no requiere normalidad de Y. Generalización a otras poblaciones requiere muestreo o supuestos adicionales. Observacionales no tienen esta garantía de asignación.
+Tomar esperanza sobre asignación da
+
+$$
+\begin{aligned}
+\mathbb E[\hat\tau]
+&=\frac1N\sum_iY_i(1)-\frac1N\sum_iY_i(0)\\
+&=\tau.
+\end{aligned}
+$$
+
+Así insesgadez respecto a randomización no requiere normalidad de $Y$. Generalización a otras poblaciones requiere muestreo o supuestos adicionales. Observacionales no tienen esta garantía de asignación.
 
 ### 4. Lote y diseño factorial
-Supongamos Y=μ+τT+γB+ε con T,B indicadores 0/1. Si todas muestras control B=0 y todas tratadas B=1, entonces T=B y modelo μ+(τ+γ)T. Cualquier par (τ+c,γ−c) predice lo mismo; diseño no identificable. Balance: en cada lote incluir ambas condiciones; diferencia dentro de cada lote elimina γ aditivo. Si interacción τ depende de B, introducir β_TB·TB y estimar efectos por lote; requiere réplicas y ambas condiciones. Modelo factorial 2×2 tiene medias μ, μ+τ, μ+γ, μ+τ+γ+ι. Interacción ι=Ȳ_11−Ȳ_10−Ȳ_01+Ȳ_00, diferencia de diferencias; no confundir interacción en escala original con logarítmica.
+Supongamos Y=μ+τT+γB+ε con T,B indicadores 0/1. Si todas muestras control B=0 y todas tratadas B=1, entonces T=B y modelo μ+(τ+γ)T. Cualquier par (τ+c,γ−c) predice lo mismo; diseño no identificable. Balance: en cada lote incluir ambas condiciones; diferencia dentro de cada lote elimina γ aditivo. Si interacción τ depende de B, introducir $\beta_{TB}TB$ y estimar efectos por lote; requiere réplicas y ambas condiciones. Modelo factorial 2×2 tiene medias μ, μ+τ, μ+γ, μ+τ+γ+ι. Interacción (diferencia de diferencias):
+
+$$
+\iota=\bar Y_{11}-\bar Y_{10}-\bar Y_{01}+\bar Y_{00}.
+$$
+
+ no confundir interacción en escala original con logarítmica.
 
 ### 5. Dependencia y pseudorreplicación
-Modelo Y_ij=μ+δT_i+u_i+ε_ij, i donante y j célula. Supón u_i independientes media cero var σ_u², ε independientes var σ_e², entre sí independientes. Cov(Y_ij,Y_ik|T)=σ_u² si j≠k mismo donante; var total σ_u²+σ_e²; ICC=σ_u²/(σ_u²+σ_e²). Promedio donante m células var=σ_u²+σ_e²/m, no (σ_u²+σ_e²)/m. Para n donantes y m células cada uno, var media=σ_u²/n+σ_e²/(nm). Si m→∞, var→σ_u²/n. Efecto de diseño 1+(m−1)ICC respecto a independencia falsa. Base de modelos mixtos (A03), no sustituye ajuste de donante.
+Consideremos el modelo
+
+$$
+Y_{ij}=\mu+\delta T_i+u_i+\varepsilon_{ij},
+$$
+
+donde $i$ identifica donante y $j$ célula. Supón $u_i$ independientes de media cero y varianza $\sigma_u^2$, errores independientes $\varepsilon_{ij}$ de varianza $\sigma_e^2$, independientes también de los efectos de donante. Condicionalmente al diseño,
+
+$$
+\begin{aligned}
+\operatorname{Cov}(Y_{ij},Y_{ik}\mid T)&=\sigma_u^2\quad(j\ne k),\\
+\operatorname{Var}(Y_{ij}\mid T)&=\sigma_u^2+\sigma_e^2.
+\end{aligned}
+$$
+
+La correlación intraclase es
+
+$$
+\mathrm{ICC}=\frac{\sigma_u^2}{\sigma_u^2+\sigma_e^2}.
+$$
+
+Promedio de $m$ células de un donante:
+
+$$
+\operatorname{Var}(\bar Y_i\mid T)=\sigma_u^2+\frac{\sigma_e^2}{m},
+$$
+
+no $(\sigma_u^2+\sigma_e^2)/m$. Para $n$ donantes de $m$ células,
+
+$$
+\operatorname{Var}(\bar Y\mid T)=\frac{\sigma_u^2}{n}+\frac{\sigma_e^2}{nm}.
+$$
+
+Si $m\to\infty$, queda $\sigma_u^2/n$. Efecto de diseño $1+(m-1)\mathrm{ICC}$ respecto a independencia falsa. Base de modelos mixtos (A03), no sustituye ajuste de donante.
 
 ### 6. Plan de análisis y trazabilidad
-Preespecificar estimando, tamaño de muestra y efecto relevante, exclusiones, calidad, lotes, aleatorización, faltantes, familia de pruebas, análisis primario y sensibilidad. Identificar diccionario: sample_id único, donor_id, condition, batch, time, measurement, unit. Registrar semilla y versión de código, no nombres personales. Dividir validación por unidad independiente. Un análisis exploratorio puede generar hipótesis, etiquetarlo como tal. 
+Preespecificar estimando, tamaño de muestra y efecto relevante, exclusiones, calidad, lotes, aleatorización, faltantes, familia de pruebas, análisis primario y sensibilidad. Identificar diccionario: `sample_id` único, `donor_id`, condition, batch, time, measurement, unit. Registrar semilla y versión de código, no nombres personales. Dividir validación por unidad independiente. Un análisis exploratorio puede generar hipótesis, etiquetarlo como tal. 
 
 ## Nivel avanzado
 
@@ -81,7 +142,7 @@ Lote A control 10, condición 12; lote B control 15, condición 17 (medias ilust
 
 ### 11. Ejercicios independientes
 1. Medias de tabla 00=4,10=5,01=7,11=10: efectos principales en B=0/T=0 e interacción.
-2. σ_u²=3, σ_e²=1, m=20: ICC y varianza media donante.
+2. $\sigma_u^2=3$, $\sigma_e^2=1$, m=20: ICC y varianza media donante.
 3. 2 donantes por grupo con 500 células cada uno; identifica n experimental y riesgo de dividir células al azar para validación.
 
 <details>

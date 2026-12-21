@@ -36,29 +36,47 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: cuantificar incertidumbre y decidir
 
-Un intervalo de confianza es procedimiento aleatorio C(X) con cobertura P_θ(θ∈C(X))≥1−α según modelo. En interpretación frecuentista, θ fijo y los intervalos varían; una vez observado intervalo, contiene o no contiene θ, no se asigna probabilidad 95% a θ sin modelo bayesiano. Un contraste define H₀ y alternativa H₁ antes de observar, estadístico, distribución de referencia y región de rechazo. Error tipo I rechazar H₀ cierta, tipo II no rechazar bajo alternativa concreta. Potencia=1−β. No rechazar no prueba igualdad; sin diseño adecuado, puede faltar potencia.
+Un intervalo de confianza es procedimiento aleatorio C(X) con cobertura $P_\theta(\theta\in C(X))\ge1-\alpha$ según modelo. En interpretación frecuentista, θ fijo y los intervalos varían; una vez observado intervalo, contiene o no contiene θ, no se asigna probabilidad 95% a θ sin modelo bayesiano. Un contraste define H₀ y alternativa H₁ antes de observar, estadístico, distribución de referencia y región de rechazo. Error tipo I rechazar H₀ cierta, tipo II no rechazar bajo alternativa concreta. Potencia=1−β. No rechazar no prueba igualdad; sin diseño adecuado, puede faltar potencia.
 
 ### 2. Intervalo normal y prueba bilateral
-Para X_i normales independientes, σ conocida, Z=(X̄−μ)/(σ/√n) estándar. Si z_{1−α/2} es cuantil, P(−z≤Z≤z)=1−α. Multiplicar por SE>0 y despejar μ da:
+Para $X_i$ normales independientes con $\sigma$ conocida,
+
+$$
+Z=\frac{\bar X-\mu}{\sigma/\sqrt n}
+$$
+
+sigue una normal estándar. Si $z=z_{1-\alpha/2}$ es su cuantil, entonces $P(-z\le Z\le z)=1-\alpha$. Multiplicar por el error estándar positivo y despejar $\mu$ da:
 
 $$
 [\bar X-z\,\sigma/\sqrt n,\ \bar X+z\,\sigma/\sqrt n].
 $$
 
-Al contrastar H₀:μ=μ₀, p=2[1−Φ(|z_obs|)]. Rechazar si p≤α equivale a μ₀ fuera del IC bilateral correspondiente (salvo frontera). p es probabilidad bajo nulo de estadístico al menos tan extremo según regla, no probabilidad de nulo dado datos.
+Al contrastar H₀:μ=μ₀, $p=2[1-\Phi(|z_{\mathrm{obs}}|)]$. Rechazar si p≤α equivale a μ₀ fuera del IC bilateral correspondiente (salvo frontera). p es probabilidad bajo nulo de estadístico al menos tan extremo según regla, no probabilidad de nulo dado datos.
 
 ![Distribución nula normal, dos regiones de rechazo.](../../../assets/m05/testing.png){fig-alt="Distribución nula normal, dos regiones de rechazo."}
 
 ## Nivel riguroso
 
 ### 3. t de Student y varianza desconocida
-Para muestra normal i.i.d., vector estandarizado de n coordenadas gaussianas tiene densidad proporcional a exp(−||z||²/2). Rotar ortonormalmente con primera dirección (1,…,1)/√n conserva norma y jacobiano absoluto 1; densidad factoriza, coordenadas resultantes independientes estándar. Primera es √n(X̄−μ)/σ, suma cuadrados restantes es (n−1)s²/σ². Por definición suma de cuadrados de ν normales estándar independientes tiene χ²_ν. Así
+Para muestra normal i.i.d., vector estandarizado de n coordenadas gaussianas tiene densidad proporcional a exp(−||z||²/2). Rotar ortonormalmente con primera dirección (1,…,1)/√n conserva norma y jacobiano absoluto 1; densidad factoriza, coordenadas resultantes independientes estándar. Primera es √n(X̄−μ)/σ, suma cuadrados restantes es (n−1)s²/σ². Por definición suma de cuadrados de ν normales estándar independientes tiene $\chi^2_\nu$. Así
 
 $$
 T=\frac{\bar X-\mu}{s/\sqrt n}=\frac Z{\sqrt{U/(n-1)}}\sim t_{n-1}
 $$
 
-con Z,U independientes. t tiene colas más pesadas por incertidumbre denominador. IC usa cuantil t, no 1,96 automáticamente. Para dos grupos normales independientes, diferencia de medias con SE=√(s₁²/n₁+s₂²/n₂). Welch aproxima grados de libertad $\nu=(v_1+v_2)^2/[v_1^2/(n_1-1)+v_2^2/(n_2-1)]$ con v_i=s_i²/n_i: igualar media y varianza de suma de estimadores de varianza a χ² escalada (Var v_i≈2v_i²/(n_i−1)). Para pares del mismo donante, aplicar t de una muestra a diferencias, no tratar como grupos independientes.
+con $Z,U$ independientes. La t tiene colas más pesadas por incertidumbre en el denominador. El IC usa el cuantil t, no 1,96 automáticamente. Para dos grupos normales independientes,
+
+$$
+\operatorname{SE}=\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}.
+$$
+
+Definiendo $v_i=s_i^2/n_i$, Welch aproxima los grados de libertad:
+
+$$
+\nu=\frac{(v_1+v_2)^2}{\frac{v_1^2}{n_1-1}+\frac{v_2^2}{n_2-1}}.
+$$
+
+Se iguala media y varianza de la suma de estimadores de varianza a una chi-cuadrado escalada, usando $\widehat{\operatorname{Var}}(v_i)=2v_i^2/(n_i-1)$. Para pares del mismo donante, aplicar t de una muestra a diferencias, no tratar como grupos independientes.
 
 ### 4. Proporciones y aproximaciones
 El Wald p̂±z√(p̂(1−p̂)/n) puede generar extremos fuera [0,1] o ancho cero en p̂=0. Wilson se obtiene invirtiendo contraste score:
@@ -76,10 +94,34 @@ $$
 Cobertura aproximada, no exacta. Intervalos exactos binomiales por inversión de colas dan al menos cobertura nominal (discreción puede ser conservadora). Verificar modelo Bernoulli y muestreo antes.
 
 ### 5. Pruebas exactas y permutación
-Bajo nulo de no efecto en experimento asignado al azar, etiquetas de grupos son intercambiables según mecanismo. Enumerar asignaciones posibles, calcular T cada una; p=fracción con |T|≥|T_obs| para regla bilateral. Para valores 1,2,5,6, grupos 1,2 vs 5,6; diferencias medias absolutas entre pares posibles 4,1,0,0,1,4 ⇒ p=2/6=1/3. Este contraste exacto requiere asignación válida; dependencia o bloque exigen permutar dentro del bloque. Monte Carlo con B permutaciones usa (b+1)/(B+1) cuando incluye observado como intercambio válido, evita p=0.
+Bajo nulo de no efecto en experimento asignado al azar, etiquetas de grupos son intercambiables según mecanismo. Enumerar asignaciones posibles, calcular T cada una; p=fracción con $|T|\ge|T_{\mathrm{obs}}|$ para regla bilateral. Para valores 1,2,5,6, grupos 1,2 vs 5,6; diferencias medias absolutas entre pares posibles 4,1,0,0,1,4 ⇒ p=2/6=1/3. Este contraste exacto requiere asignación válida; dependencia o bloque exigen permutar dentro del bloque. Monte Carlo con B permutaciones usa (b+1)/(B+1) cuando incluye observado como intercambio válido, evita p=0.
 
 ### 6. Potencia y tamaño de muestra
-Para unilateral superior normal con σ conocida, rechazar X̄>μ₀+z_{1−α}σ/√n. Si verdad μ=μ₀+δ, potencia $1-\Phi(z_{1-\alpha}-\delta\sqrt n/\sigma)$. Exigir potencia 1−β para δ>0 da δ√n/σ≥z_{1−α}+z_{1−β}; n mínimo techo del cuadrado. Bilateral requiere ambas colas; aproximación con z_{1−α/2} conservadora para efecto positivo. Efecto mínimo relevante debe justificarse científicamente antes de dimensionar. 
+Para un contraste unilateral superior normal con $\sigma$ conocida, rechazamos cuando
+
+$$
+\bar X>\mu_0+z_{1-\alpha}\frac{\sigma}{\sqrt n}.
+$$
+
+Si la verdad es $\mu=\mu_0+\delta$, la potencia es
+
+$$
+1-\Phi\left(z_{1-\alpha}-\frac{\delta\sqrt n}{\sigma}\right).
+$$
+
+Exigir potencia al menos $1-\beta$ para $\delta>0$ da
+
+$$
+\frac{\delta\sqrt n}{\sigma}\ge z_{1-\alpha}+z_{1-\beta}.
+$$
+
+Si la suma de cuantiles es positiva, el tamaño mínimo es el techo de
+
+$$
+\left(\frac{\sigma(z_{1-\alpha}+z_{1-\beta})}{\delta}\right)^2.
+$$
+
+Bilateral requiere ambas colas; sustituir por $z_{1-\alpha/2}$ proporciona una aproximación conservadora para efecto positivo. El efecto mínimo relevante debe justificarse científicamente antes de dimensionar.
 
 ## Nivel avanzado
 

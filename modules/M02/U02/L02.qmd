@@ -64,7 +64,7 @@ $$E_z=\frac{RT}{zF}\ln(a_o/a_i).$$
 
 E es el potencial de equilibrio de esa especie, no necesariamente el potencial medido de toda la membrana. A 310 K, RT/F≈0,0267 V; para log base diez se multiplica por ln10≈2,303 y resulta 61,5 mV/z por década de actividad. Para un catión con más concentración interna E es negativo; para un anión se invierte el signo por z. La actividad adimensional puede aproximarse por concentración normalizada en soluciones ideales.
 
-Sustituyendo E, $\Delta\tilde\mu=zF(V_m-E_z)$. Para z positivo, V_m menor que E favorece entrada (Δμ negativo); V_m mayor favorece salida. Para z negativo se invierte. No confundir energía por mol con voltaje. Una corriente iónica convencional de salida puede definirse $I_z=g_z(V_m-E_z)$ (S·V=A) en un modelo óhmico de conductancia g; su signo se refiere a carga positiva neta hacia fuera. Para aniones el signo de flujo de partículas puede ser opuesto al de corriente. Esta relación es aproximación lineal de conductancia, no ley para todo canal.
+Sustituyendo E, $\Delta\tilde\mu=zF(V_m-E_z)$. Para z positivo, $V_m$ menor que E favorece entrada (Δμ negativo); $V_m$ mayor favorece salida. Para z negativo se invierte. No confundir energía por mol con voltaje. Una corriente iónica convencional de salida puede definirse $I_z=g_z(V_m-E_z)$ (S·V=A) en un modelo óhmico de conductancia g; su signo se refiere a carga positiva neta hacia fuera. Para aniones el signo de flujo de partículas puede ser opuesto al de corriente. Esta relación es aproximación lineal de conductancia, no ley para todo canal.
 
 #### Membrana como capacitor y corriente
 
@@ -90,7 +90,7 @@ Representa una cota termodinámica ideal si acoplamiento estricto y gradientes e
 
 ### 5. Ejemplos analíticos
 
-Con K exterior 5 mM, interior 140 mM, a 310 K: $E_K=26,7\ln(5/140)$ mV ≈−89,0 mV. Si V_m=−60 mV, V_m−E=+29 mV, favorece salida de K⁺; a −100 mV, entrada. Para Na exterior 145, interior 15, E≈+60,6 mV; V_m=−60 hace Δμ negativa: $96485(-0,1206)/1000=-11,64$ kJ/mol. Dos Na que entran aportarían −23,3 kJ/mol en este ejemplo ideal. Si una glucosa neutra entra contra gradiente de diez veces, coste $RT\ln10\simeq5,94$ kJ/mol a 310 K. La suma es favorable, pero no afirma que cualquier transportador use dos Na ni que las concentraciones sean las de una célula específica.
+Con K exterior 5 mM, interior 140 mM, a 310 K: $E_K=26,7\ln(5/140)$ mV ≈−89,0 mV. Si $V_m=-60$ mV, $V_m-E=+29$ mV, favorece salida de K⁺; a −100 mV, entrada. Para Na exterior 145, interior 15, E≈+60,6 mV; $V_m=-60$ hace Δμ negativa: $96485(-0,1206)/1000=-11,64$ kJ/mol. Dos Na que entran aportarían −23,3 kJ/mol en este ejemplo ideal. Si una glucosa neutra entra contra gradiente de diez veces, coste $RT\ln10\simeq5,94$ kJ/mol a 310 K. La suma es favorable, pero no afirma que cualquier transportador use dos Na ni que las concentraciones sean las de una célula específica.
 
 Para C=20 pF y g=2 nS, τ=20×10⁻¹²/(2×10⁻⁹)=0,010 s. Si E=−80 mV y V0=−40, a 10 ms V=−80+40e⁻¹≈−65,3 mV. A t=0 se recupera −40 y a infinito −80.
 
@@ -120,11 +120,11 @@ OpenStax [5.3](https://openstax.org/books/biology-2e/pages/5-3-active-transport)
 
 ### 11. Práctica guiada
 
-Cl⁻ con a_o/a_i=10, z=−1, a 310 K: E=−61,5 mV. A V=−80, Δμ=zF(V−E) es positivo (−1×−18,5 mV×F), por tanto entrada de Cl⁻ desfavorable bajo dichos gradientes. Corriente de salida convencional negativa correspondería a salida de carga negativa o entrada de carga positiva según definición; en este caso modelo óhmico I=g(V−E)<0 y flujo de Cl⁻ hacia fuera es consistente. Comprueba signos por energía, no por memoria.
+Cl⁻ con $\frac{a_o}{a_i}=10$, z=−1, a 310 K: E=−61,5 mV. A V=−80, Δμ=zF(V−E) es positivo (−1×−18,5 mV×F), por tanto entrada de Cl⁻ desfavorable bajo dichos gradientes. Corriente de salida convencional negativa correspondería a salida de carga negativa o entrada de carga positiva según definición; en este caso modelo óhmico I=g(V−E)<0 y flujo de Cl⁻ hacia fuera es consistente. Comprueba signos por energía, no por memoria.
 
 ### 12. Práctica independiente
 
-1. Na con a_o/a_i=5 a 310 K, calcula E y energía de entrada a −70 mV.
+1. Na con $\frac{a_o}{a_i}=5$ a 310 K, calcula E y energía de entrada a −70 mV.
 2. Calcula carga neta trasladada hacia fuera por 1000 ciclos de Na/K.
 3. C=10 pF, g=1 nS, E=−70 mV, V0=−30 mV: V a 20 ms. Comprueba con límite.
 4. Explica por qué bloquear ATPasa no implica desaparición instantánea de gradientes.

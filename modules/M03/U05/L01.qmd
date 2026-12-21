@@ -48,7 +48,7 @@ Durante meiosis I se separan homólogos y en II cromátidas. Para Aa, sin no dis
 ## Nivel riguroso
 
 ### 4. Reglas de probabilidad y cruce dihíbrido
-Si eventos mutuamente excluyentes ocurren con probabilidades p1,p2, la probabilidad de unión es suma. Para eventos independientes P(A∩B)=P(A)P(B). En AaBb×AaBb con dos loci que segregan independientemente, P(A_)=3/4, P(B_)=3/4; P(A_B_)=9/16. A_bb: 3/4×1/4=3/16. aaB_: 3/16; aabb: 1/16. Suman 1. Este 9:3:3:1 requiere dominancia completa en ambos loci y ausencia de epistasis y selección. Para cruzamiento triple independiente, P(aabbcc)=(1/4)^3=1/64 bajo heterocigotos en ambos padres. La independencia se justifica por orientación independiente de cromosomas distintos y transmisión sin sesgo (o aproximación de loci muy separados), no por mera presencia de genes diferentes.
+Si eventos mutuamente excluyentes ocurren con probabilidades p1,p2, la probabilidad de unión es suma. Para eventos independientes P(A∩B)=P(A)P(B). En AaBb×AaBb con dos loci que segregan independientemente, $P(A\_)$=3/4, $P(B\_)$=3/4; $P(A\_B\_)$=9/16. $A\_bb$: 3/4×1/4=3/16. $aaB\_$: 3/16; aabb: 1/16. Suman 1. Este 9:3:3:1 requiere dominancia completa en ambos loci y ausencia de epistasis y selección. Para cruzamiento triple independiente, $P(aabbcc)=\left(\frac14\right)^3=\frac1{64}$ bajo heterocigotos en ambos padres. La independencia se justifica por orientación independiente de cromosomas distintos y transmisión sin sesgo (o aproximación de loci muy separados), no por mera presencia de genes diferentes.
 
 ### 5. Número de descendientes de cierto fenotipo
 Con probabilidad p constante e independencia de n descendientes, la probabilidad de exactamente k es $\binom nk p^k(1-p)^{n-k}$. La derivación cuenta secuencias de k éxitos: elegir k posiciones entre n, cada patrón tiene probabilidad producto. $\binom nk=n!/[k!(n-k)!]$ porque permutaciones de k éxitos y n−k fracasos no distinguen patrón. Para n=4, p=1/4, exactamente uno: 4(1/4)(3/4)^3=27/64≈0,422. Al menos uno: complemento de ninguno $1-(3/4)^4=175/256≈0,684$. La expectativa np=1 no implica que el valor más probable sea cierto. En casos humanos reales, se requieren datos genéticos, supuestos y contexto; no se usan ejemplos para asesoramiento.
@@ -61,7 +61,7 @@ Si dos loci están en el mismo cromosoma, haplotipos corresponden a variantes de
 ## Nivel avanzado
 
 ### 7. Epistasis, penetrancia y expresividad
-Para dos genes independientes, si aa impide producción de un precursor requerido, fenotipos aaB_ y aabb pueden coincidir. Partir 9:3:3:1, combinar últimos grupos 3+1=4 → 9:3:4. No cambia segregación ni requiere ligamiento; cambia mapa genotipo-fenotipo. Penetrancia de genotipo es probabilidad de observar fenotipo definido en condiciones, edad y población específicas. Expresividad es grado o tipo entre quienes lo manifiestan. Si P(fenotipo|Aa)=0,7, no se puede agrupar heterocigotos automáticamente con AA. El modelo probabilístico completo suma P(fenotipo|g)P(g) para genotipos excluyentes. Rasgos cuantitativos pueden depender de múltiples loci y ambiente.
+Para dos genes independientes, si aa impide producción de un precursor requerido, fenotipos $aaB\_$ y aabb pueden coincidir. Partir 9:3:3:1, combinar últimos grupos 3+1=4 → 9:3:4. No cambia segregación ni requiere ligamiento; cambia mapa genotipo-fenotipo. Penetrancia de genotipo es probabilidad de observar fenotipo definido en condiciones, edad y población específicas. Expresividad es grado o tipo entre quienes lo manifiestan. Si P(fenotipo|Aa)=0,7, no se puede agrupar heterocigotos automáticamente con AA. El modelo probabilístico completo suma P(fenotipo|g)P(g) para genotipos excluyentes. Rasgos cuantitativos pueden depender de múltiples loci y ambiente.
 
 ### 8. Evidencia y validación
 Observaciones de frecuencia difieren de probabilidad por azar, supervivencia diferencial, sesgo de observación, error genotípico y codificación fenotípica. Un desvío de proporciones no identifica mecanismo sin alternativas. En un cruce de 100 observaciones con p=0,25, expectativa 25 y desviación estándar $\sqrt{100(0,25)(0,75)}=4,33$. Observar 29 no es necesariamente incompatibilidad. En M05 y A11 se estudian inferencia, contraste, tamaño muestral y múltiples hipótesis. En estudios genéticos reales familias comparten antecedentes; no considerar hermanos independientes para toda variable sin modelo.
@@ -76,7 +76,7 @@ En AaBb×Aabb con independencia, calcula P(aaBb) y P(fenotipo doble dominante) s
 <details>
 <summary>Solución paso a paso</summary>
 
-Locus A Aa×Aa: P(aa)=1/4, P(A_)=3/4. Locus B Bb×bb: P(Bb)=1/2, P(B_)=1/2. P(aaBb)=1/4×1/2=1/8. P(A_B_)=3/4×1/2=3/8. Verificar que producto requiere independencia.
+Locus A Aa×Aa: P(aa)=1/4, $P(A\_)$=3/4. Locus B Bb×bb: P(Bb)=1/2, $P(B\_)$=1/2. P(aaBb)=1/4×1/2=1/8. $P(A\_B\_)$=3/4×1/2=3/8. Verificar que producto requiere independencia.
 </details>
 
 ### 11. Ejercicios independientes

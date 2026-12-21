@@ -78,7 +78,7 @@ Proporciones (0,5,0,5), (0,25,0,75). Shannon=0,6931 y 0,5623; Simpson concentrac
 | Especie | Homo sapiens, TaxID 9606 | Mus musculus, TaxID 10090 |
 | NCBI Gene | [2597](https://www.ncbi.nlm.nih.gov/gene/2597) | [14433](https://www.ncbi.nlm.nih.gov/gene/14433) |
 | Ensamblaje | GRCh38.p14 | GRCm39 |
-| Intervalo inclusivo, hebra | NC_000012.12: 6534517–6538371, + | NC_000072.7: 125138812–125143450, − |
+| Intervalo inclusivo, hebra | `NC_000012.12`: 6534517–6538371, + | `NC_000072.7`: 125138812–125143450, − |
 | Longitud genómica | 3855 bases | 4639 bases |
 | Conteo de exones anotado por Gene | 10 | 8 |
 | UniProt proteína canónica | P04406, 335 aa | P16858, 333 aa |

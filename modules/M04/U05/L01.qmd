@@ -50,11 +50,11 @@ Sea $x_i\ge0$ cantidad absoluta de taxón i y total $T=\sum_i x_i>0$. Definimos 
 ### 4. Diversidad alfa, beta y entropía
 Diversidad alfa describe diversidad dentro de muestra; riqueza S es número de categorías observadas con p>0. No mide equidad: dos muestras con 2 taxones 99/1 y 50/50 tienen S=2. Entropía de Shannon $H=-\sum_{i:p_i>0}p_i\ln p_i$ en nats si log natural; término de p=0 se define por límite p ln p→0. Motivación: sorpresa de evento de probabilidad p es $-\ln p$; independencia multiplica probabilidad y suma sorpresa; esperanza ponderada da H. Si solo un taxón, H=0. Para distribución uniforme en S taxones, H=−S(1/S)ln(1/S)=ln S.
 
-Prueba de cota superior para p positivas sobre S taxones: para x>0, $\ln x\le x-1$ porque función x−1−ln x tiene derivada 1−1/x, mínimo global en x=1, valor cero. Aplicar x=1/(Sp_i), multiplicar por p_i y sumar:
+Prueba de cota superior para p positivas sobre S taxones: para x>0, $\ln x\le x-1$ porque función x−1−ln x tiene derivada 1−1/x, mínimo global en x=1, valor cero. Aplicar $x=\frac{1}{Sp_i}$, multiplicar por $p_i$ y sumar:
 
 $$H-\ln S=\sum p_i\ln(1/(Sp_i))\le\sum (1/S-p_i)=0.$$
 
-Como −ln p_i≥0, $0\le H\le\ln S$. Igualdad superior solo uniforme. Índice de Simpson de concentración D=$\sum_i p_i^2$ es probabilidad de que dos sorteos independientes sean mismo taxón; diversidad de Gini–Simpson=1−D. Shannon no es entropía física termodinámica sin modelo que relacione estados y energía.
+Como $-\ln p_i\ge0$, $0\le H\le\ln S$. Igualdad superior solo uniforme. Índice de Simpson de concentración D=$\sum_i p_i^2$ es probabilidad de que dos sorteos independientes sean mismo taxón; diversidad de Gini–Simpson=1−D. Shannon no es entropía física termodinámica sin modelo que relacione estados y energía.
 
 ### 5. Diferencias entre comunidades
 Diversidad beta describe diferencias entre muestras, no un único índice. Para conteos no negativos x,y, disimilitud Bray–Curtis $B=\sum_i|x_i-y_i|/\sum_i(x_i+y_i)$ si denominador positivo. Numerador no supera denominador porque |x−y|≤x+y para no negativos; B entre cero y uno. Si x=y, B=0; si soportes disjuntos, cada término igual a suma y B=1. No siempre es métrica (triangular falla: x=(1,0), y=(1,1), z=(0,1); B(x,z)=1>1/3+1/3). Si usamos composiciones ambos suman uno, B es mitad de distancia L1. Jaccard de presencia/ausencia = 1−intersección/unión si unión no vacía; ignora abundancias.
@@ -65,7 +65,7 @@ Secuenciación de marcadores como 16S rRNA informa composición bacteriana/arque
 ## Nivel avanzado
 
 ### 7. Razones y escala
-Para dos taxones positivos, $p_i/p_j=x_i/x_j$ porque cancela T. Log-ratio $\ln(p_i/p_j)$ convierte cambios multiplicativos a aditivos. Si x_i duplica e x_j constante, diferencia log-ratio=ln2 aunque p_i no duplique. Si x_j cambia también, interpretación relativa; cero hace log no definido. Pseudoconteos pueden alterar resultados, especialmente categorías raras: no existe constante universal. Análisis composicional formal se reserva A13.
+Para dos taxones positivos, $p_i/p_j=x_i/x_j$ porque cancela T. Log-ratio $\ln(p_i/p_j)$ convierte cambios multiplicativos a aditivos. Si $x_i$ duplica e $x_j$ constante, diferencia log-ratio=ln2 aunque $p_i$ no duplique. Si $x_j$ cambia también, interpretación relativa; cero hace log no definido. Pseudoconteos pueden alterar resultados, especialmente categorías raras: no existe constante universal. Análisis composicional formal se reserva A13.
 
 ### 8. Evidencia científica e inmunología
 El Human Microbiome Project caracterizó la variación de comunidades en personas consideradas sanas; es ejemplo de diversidad entre sitios e individuos y de diferencia entre taxones y capacidad funcional. No implica una composición ideal universal. El epitelio y la inmunidad contribuyen al equilibrio normal; asociación entre microbiota y lupus, vasculitis, cáncer u otras enfermedades no demuestra causa ni efecto sin diseño y fisiopatología. El estudio específico se hará tras B01–B03, incluyendo heterogeneidad, confusión, temporalidad y datos.

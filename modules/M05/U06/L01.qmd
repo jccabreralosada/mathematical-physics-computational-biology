@@ -113,13 +113,37 @@ En tres observaciones con $x=(0,1,2)$, $y=(1,2,4)$, ninguna recta pasa por todos
 ## Nivel riguroso
 
 ### 3. Derivación OLS simple
-Derivadas de SSE respecto b₀, b₁: −2Σ(y_i−b₀−b₁x_i)=0 y −2Σx_i(y_i−b₀−b₁x_i)=0. Primera da b₀=ȳ−b₁x̄. Sustituir en segunda:
+Derivamos SSE respecto de $b_0$ y $b_1$, e igualamos a cero:
+
+$$
+\begin{aligned}
+\frac{\partial \mathrm{SSE}}{\partial b_0}
+&=-2\sum_i(y_i-b_0-b_1x_i)=0,\\
+\frac{\partial \mathrm{SSE}}{\partial b_1}
+&=-2\sum_i x_i(y_i-b_0-b_1x_i)=0.
+\end{aligned}
+$$
+
+La primera da $b_0=\bar y-b_1\bar x$. Al sustituir en la segunda y despejar:
 
 $$
 \hat\beta_1=\frac{\sum (x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2},\quad \hat\beta_0=\bar y-\hat\beta_1\bar x.
 $$
 
-Si Sxx>0, matriz diseño [1,x] rango 2; por convexidad estricta de SSE en parámetros (Hessiana 2XᵀX positiva definida), mínimo único. Residuo ortogonal a columna unos y x, de forma que Σe=0, Σxe=0. De y−ȳ=(ŷ−ȳ)+e y ortogonalidad, SST=SSR+SSE. R²=1−SSE/SST si SST>0, entre 0 y 1 para OLS con intercepto en entrenamiento. R² alto no implica validez causal ni predictiva externa.
+Si $S_{xx}=\sum_i(x_i-\bar x)^2>0$, la matriz de diseño $X=(\mathbf1,\mathbf x)$ tiene rango 2. Por convexidad estricta de SSE (hessiana $2X^TX$ positiva definida), el mínimo es único. El residuo es ortogonal a ambas columnas:
+
+$$
+\sum_i e_i=0,\qquad \sum_i x_ie_i=0.
+$$
+
+De $y-\bar y=(\hat y-\bar y)+e$ y ortogonalidad,
+
+$$
+\mathrm{SST}=\mathrm{SSR}+\mathrm{SSE},\qquad
+R^2=1-\frac{\mathrm{SSE}}{\mathrm{SST}}.
+$$
+
+Si SST es positiva, $R^2$ está entre 0 y 1 para OLS con intercepto en entrenamiento. Un valor alto no implica validez causal ni predictiva externa.
 
 ### 4. Inferencia en el modelo lineal
 **De normalidad a máxima verosimilitud.** Con observaciones condicionalmente independientes y errores gaussianos de varianza común positiva, la verosimilitud es producto de densidades. $X$ representa la matriz de diseño, $\beta$ el vector de $p$ parámetros (incluido el intercepto si lo hay):
@@ -284,7 +308,7 @@ Regresión de calibración instrumental en física y modelos salariales en econo
 ## Práctica y cierre
 
 ### 10. Ejemplo guiado
-x=(0,1,2), y=(1,2,4): x̄=1,ȳ=7/3. Sxx=2, Sxy=3, b₁=1,5, b₀=5/6. ŷ=(5/6,7/3,23/6); residuos (1/6,−1/3,1/6); SSE=1/6. SST=14/3; R²=1−(1/6)/(14/3)=27/28. n−p=1, s_e²=1/6; SE pendiente=√(1/12)=0,2887 con supuestos. Alto R² con tres puntos no garantiza generalización.
+x=(0,1,2), y=(1,2,4): x̄=1,ȳ=7/3. $S_{xx}=2$, $S_{xy}=3$, b₁=1,5, b₀=5/6. ŷ=(5/6,7/3,23/6); residuos (1/6,−1/3,1/6); SSE=1/6. SST=14/3; R²=1−(1/6)/(14/3)=27/28. n−p=1, $s_e^2=\frac16$; $\operatorname{SE}(\hat\beta_1)=\sqrt{1/12}\approx0{,}2887$ con supuestos. Alto R² con tres puntos no garantiza generalización.
 
 ### 11. Ejercicios independientes
 1. Ajusta x=(1,2,3), y=(2,4,6).

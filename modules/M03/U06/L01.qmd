@@ -45,7 +45,7 @@ Cada ronda conceptual altera las condiciones térmicas para separar las cadenas,
 ## Nivel riguroso
 
 ### 3. Modelo de amplificación
-Sea N_n número esperado de moléculas amplificables al ciclo n. Si una fracción efectiva E de moléculas produce una nueva por ciclo, con 0≤E≤1, $N_{n+1}=N_n+EN_n=(1+E)N_n$. Por inducción $N_n=N_0(1+E)^n$. E=1 es duplicación ideal; E=0 no crecimiento. Con N0=100,E=0,8,n=5, N=100×1,8⁵=1889,57. El valor fraccionario representa media del modelo, no molécula parcial. Las fases iniciales y limitación de reactivos, inhibición y saturación pueden violar exponencial. Si eficiencia cambia E_i, $N_n=N_0\prod_{i=0}^{n-1}(1+E_i)$; no se sustituye sin justificación por media aritmética de eficiencias. Se analiza aquí únicamente comportamiento matemático sintético.
+Sea $N_n$ número esperado de moléculas amplificables al ciclo n. Si una fracción efectiva E de moléculas produce una nueva por ciclo, con 0≤E≤1, $N_{n+1}=N_n+EN_n=(1+E)N_n$. Por inducción $N_n=N_0(1+E)^n$. E=1 es duplicación ideal; E=0 no crecimiento. Con N0=100,E=0,8,n=5, N=100×1,8⁵=1889,57. El valor fraccionario representa media del modelo, no molécula parcial. Las fases iniciales y limitación de reactivos, inhibición y saturación pueden violar exponencial. Si eficiencia cambia $E_i$, $N_n=N_0\prod_{i=0}^{n-1}(1+E_i)$; no se sustituye sin justificación por media aritmética de eficiencias. Se analiza aquí únicamente comportamiento matemático sintético.
 
 ### 4. Umbral cuantitativo
 Supongamos señal proporcional a moléculas después de restar fondo: $F_n=cN_n$ con c>0. Definimos umbral F*, equivalente N*=F*/c, y Cq como ciclo ideal (real o interpolado) donde se alcanza umbral:
@@ -53,12 +53,12 @@ $$N_*=N_0(1+E)^{Cq},$$
 $$Cq=\frac{\ln(N_*/N_0)}{\ln(1+E)}$$
 para E>0, N*>N0>0. Consecuencia: a igual E, umbral y respuesta, mayor N0 implica menor Cq. Para muestras A,B:
 $$\frac{N_{0,A}}{N_{0,B}}=(1+E)^{Cq_B-Cq_A}.$$
-Con E=1 y Cq_A=20,Cq_B=23, A tiene 8 veces más cantidad inicial amplificable en modelo. No implica ocho veces más células. Si eficiencias difieren, la relación no depende solo de diferencia de ciclos. Un Cq no detectado no equivale a cero ni debe imputarse arbitrariamente al último ciclo.
+Con E=1 y $Cq_A=20$, $Cq_B=23$, A tiene 8 veces más cantidad inicial amplificable en modelo. No implica ocho veces más células. Si eficiencias difieren, la relación no depende solo de diferencia de ciclos. Un Cq no detectado no equivale a cero ni debe imputarse arbitrariamente al último ciclo.
 
 ### 5. Normalización relativa
 Para abundancia relativa de ARN, se compara objetivo T con referencia R y ambas condiciones A,B. Si eficiencias iguales de duplicación ideal y umbrales/respuesta por ensayo constantes entre condiciones, $\Delta Cq_A=Cq_{T,A}-Cq_{R,A}$, análogo B. Cociente de cocientes:
 $$\frac{T_A/R_A}{T_B/R_B}=2^{-\Delta\Delta Cq},\quad \Delta\Delta Cq=\Delta Cq_A-\Delta Cq_B.$$
-Derivación: T_A/T_B=2^{Cq_{T,B}-Cq_{T,A}}, R_A/R_B=2^{Cq_{R,B}-Cq_{R,A}}. Dividir, sumar exponentes y reorganizar produce fórmula. Ejemplo A: T=21,R=19, delta=2; B: T=24,R=20, delta=4; diferencial −2, factor relativo 4. No se usa referencia sin demostrar estabilidad; diferencias de extracción, eficiencia de transcripción inversa y composición pueden sesgar. Si solo se conoce Cq y no validez del ensayo, cálculo no prueba expresión diferencial.
+Derivación: $\frac{T_A}{T_B}=2^{Cq_{T,B}-Cq_{T,A}}$, $\frac{R_A}{R_B}=2^{Cq_{R,B}-Cq_{R,A}}$. Dividir, sumar exponentes y reorganizar produce fórmula. Ejemplo A: T=21,R=19, delta=2; B: T=24,R=20, delta=4; diferencial −2, factor relativo 4. No se usa referencia sin demostrar estabilidad; diferencias de extracción, eficiencia de transcripción inversa y composición pueden sesgar. Si solo se conoce Cq y no validez del ensayo, cálculo no prueba expresión diferencial.
 
 ### 6. Calibración y controles
 En modelo de eficiencia constante, $Cq=\ln N_*/\ln(1+E)-\ln N_0/\ln(1+E)$. Si eje x=log₁₀ N0, pendiente $s=-\ln10/\ln(1+E)$, entonces $E=10^{-1/s}-1$. Una pendiente −3,322 en ideal duplica. Desviaciones de linealidad pueden ser inhibición, fondo o saturación. La incertidumbre se evalúa con replicación, rango validado, controles y método, no por fórmula sola. Conceptualmente un control sin molde evalúa señal por contaminación/productos no objetivo; control sin retrotranscripción examina contribución genómica en ensayo de ARN; control positivo comprueba capacidad de detectar señal adecuada; referencias y controles internos ayudan a identificar matriz y normalización. Resultados discordantes requieren investigación, no se reinterpretan como éxito. No se enseñan parámetros operativos de laboratorio ni diseño de cebadores.
@@ -83,7 +83,7 @@ Dos muestras tienen Cq 18 y 21, eficiencia ideal igual E=0,9. Calcula cociente i
 <details>
 <summary>Solución paso a paso</summary>
 
-Cruzan mismo umbral; N_A(1,9)^18=N_B(1,9)^21. Dividir por N_B(1,9)^18: N_A/N_B=(1,9)^3=6,859. Con E=1 sería 8; no sustituir automáticamente por 2.
+Cruzan mismo umbral; $N_A(1{,}9)^{18}=N_B(1{,}9)^{21}$. Dividir por $N_B(1{,}9)^{18}$: $\frac{N_A}{N_B}=(1{,}9)^3=6{,}859$. Con E=1 sería 8; no sustituir automáticamente por 2.
 </details>
 
 ### 11. Ejercicios independientes

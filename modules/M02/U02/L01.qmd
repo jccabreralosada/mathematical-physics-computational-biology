@@ -112,7 +112,7 @@ OpenStax Biology 2e [5.1](https://openstax.org/books/biology-2e/pages/5-1-compon
 
 ### 11. Práctica guiada
 
-Con r=9 µm y P=0,3 µm/s, V/AP=r/(3P)=10 s. Exterior 2 mM, interior 1 mM: a 10 s interior =2+(1−2)e⁻¹=1,632 mM. La diferencia se reduce a 36,8%. Si c externa fuera menor, la misma solución se aproximaría desde arriba. La tasa inicial AP(c_e−c_i) cambia signo, no la constante temporal.
+Con r=9 µm y P=0,3 µm/s, V/AP=r/(3P)=10 s. Exterior 2 mM, interior 1 mM: a 10 s interior =2+(1−2)e⁻¹=1,632 mM. La diferencia se reduce a 36,8%. Si c externa fuera menor, la misma solución se aproximaría desde arriba. La tasa inicial $AP(c_e-c_i)$ cambia signo, no la constante temporal.
 
 ### 12. Práctica independiente
 

@@ -51,7 +51,7 @@ Dos poblaciones con diferencias de frecuencia, p1 y p2, intercambian fracción m
 En un sistema de plantas hipotético comparamos floración en dos poblaciones. La mera separación de fechas observadas no prueba barrera genética: temperatura y disponibilidad de recursos pueden cambiar fechas. Un jardín común (concepto de diseño comparativo) permite examinar si diferencias persisten en ambiente compartido; progenie y datos de cruzamiento permiten plantear separación heredable. No toda diferencia genética produce aislamiento. Barrera geográfica puede desaparecer y restablecerse flujo.
 
 ### 5. Diversidad dentro y entre poblaciones
-Definimos $H_S=\sum_i w_i2p_i(1-p_i)$ y $H_T=2\bar p(1-\bar p)$; cuando $H_T>0$, índice ilustrativo $F_{ST}=(H_T-H_S)/H_T$. Por prueba de U01, numerador=2 varianza de p; por no negatividad de H_S, $0\le F_{ST}\le1$ en esta definición ideal. Grupos iguales p=0,2 y 0,8: H_S=0,32, H_T=0,5, F_ST=0,18/0,5=0,36. Es medida relativa de estructura en un locus, no tasa directa de cruzamiento ni umbral de especie. Estimadores reales deben corregir tamaños y muestreo.
+Definimos $H_S=\sum_i w_i2p_i(1-p_i)$ y $H_T=2\bar p(1-\bar p)$; cuando $H_T>0$, índice ilustrativo $F_{ST}=(H_T-H_S)/H_T$. Por prueba de U01, numerador=2 varianza de p; por no negatividad de $H_S$, $0\le F_{ST}\le1$ en esta definición ideal. Grupos iguales p=0,2 y 0,8: $H_S=0{,}32$, $H_T=0{,}5$, $F_{ST}=\frac{0{,}18}{0{,}5}=0{,}36$. Es medida relativa de estructura en un locus, no tasa directa de cruzamiento ni umbral de especie. Estimadores reales deben corregir tamaños y muestreo.
 
 ### 6. De loci a genomas
 Una región puede tener historia distinta a otra por recombinación, selección o introgresión. Por eso comparamos múltiples marcadores, homologías y patrones de ascendencia en vez de decidir por un único marcador. Los conteos de secuencias deben representar organismos o genomas independientes según estimando; miles de reads de uno no son miles de organismos.
@@ -74,14 +74,14 @@ m=0,2, a=0,04, D0=0. Equilibrio 0,2, factor 0,6. D1=0,08; D2=0,6·0,08+0,08=0,12
 
 ### 11. Ejercicios independientes
 1. m=0,1, a=0,03, D0=0, calcula D2 y equilibrio.
-2. Grupos iguales p=0,1 y 0,9: H_S, H_T y F_ST.
+2. Grupos iguales p=0,1 y 0,9: $H_S$, $H_T$ y $F_{ST}$.
 3. Una barrera temporal desaparece en ambiente común; ¿qué conclusión permite?
 
 <details>
 <summary>Soluciones paso a paso</summary>
 
 1. Equilibrio=0,03/0,1=0,3; D1=0,06; D2=0,8·0,06+0,06=0,108.
-2. H_S=2·0,1·0,9=0,18; promedio p=0,5, H_T=0,5; F_ST=0,32/0,5=0,64. No determina especie.
+2. $H_S=2\cdot0{,}1\cdot0{,}9=0{,}18$; promedio p=0,5, $H_T=0{,}5$; $F_{ST}=\frac{0{,}32}{0{,}5}=0{,}64$. No determina especie.
 3. Apoya plasticidad o influencia ambiental sobre la diferencia; no demuestra ausencia de toda barrera heredable ni que exista flujo efectivo.
 
 </details>

@@ -39,26 +39,53 @@ bibliography: "../../../references/references.bib"
 Clustering organiza observaciones sin etiquetas según semejanza o modelo. No existe «agrupación verdadera» universal sin definir representación, distancia, resolución y objetivo. Una muestra puede pertenecer a mezcla de estados celulares o a gradiente continuo; imponer grupos discretos puede ocultarlo. Clustering de genes (columnas) y de muestras (filas) responde preguntas distintas. Una etiqueta algorítmica no es identidad celular ni subtipo patológico sin validación.
 
 ### 2. Distancias y escalas
-Distancia métrica d cumple no negatividad, d(x,y)=0 iff x=y, simetría y desigualdad triangular. Euclidiana por norma; triangular se obtiene expandiendo ||x+y||² y aplicar Cauchy–Schwarz ≤(||x||+||y||)². Manhattan d=Σ|x_i−y_i|, triangular componente a componente. Para vectores no cero, similitud coseno=uᵀv/(||u||||v||) mide orientación, 1−cos no siempre métrica (ángulos 0°,60°,120°: disimilitudes 0,5+0,5<1,5). Datos con unidades distintas requieren escala justificada. Distancias en alta dimensión pueden concentrarse, afectando vecindad. Para composiciones usar geometría específica (M14/A13), no aplicar euclidiana sin considerar cierre.
+Distancia métrica d cumple no negatividad, d(x,y)=0 iff x=y, simetría y desigualdad triangular. Euclidiana por norma; triangular se obtiene expandiendo ||x+y||² y aplicar Cauchy–Schwarz ≤(||x||+||y||)². Manhattan $d(x,y)=\sum_i|x_i-y_i|$, triangular componente a componente. Para vectores no cero, similitud coseno=uᵀv/(||u||||v||) mide orientación, 1−cos no siempre métrica (ángulos 0°,60°,120°: disimilitudes 0,5+0,5<1,5). Datos con unidades distintas requieren escala justificada. Distancias en alta dimensión pueden concentrarse, afectando vecindad. Para composiciones usar geometría específica (M14/A13), no aplicar euclidiana sin considerar cierre.
 
 ![Dos clusters unidimensionales: verde azulado (0,1), ocre (5,6), cruces rojas para centroides y línea discontinua para frontera.](../../../assets/m05/cluster.png){fig-alt="Dos clusters unidimensionales: verde azulado (0,1), ocre (5,6), cruces rojas para centroides y línea discontinua para frontera."}
 
 ## Nivel riguroso
 
 ### 3. k-means y objetivo
-Para k no vacío, partición labels c_i∈{1,…,k} y centroides μ_j,
+Para k no vacío, partición con etiquetas $c_i\in\{1,\ldots,k\}$ y centroides $\mu_j$,
 
 $$
 J=\sum_{j=1}^k\sum_{i:c_i=j}\|x_i-\mu_j\|^2.
 $$
 
-Fijada partición, expandir x_i−μ_j=(x_i−x̄_j)+(x̄_j−μ_j); cruzado desaparece, J_j=Σ||x_i−x̄_j||²+n_j||x̄_j−μ_j||². Mínimo único μ_j=x̄_j. Fijados centroides, mínimo para cada i es grupo de menor distancia², independiente de otros puntos salvo requisito no vacío. Lloyd alterna asignar al más cercano y actualizar medias. Cada paso no aumenta J; J≥0, converge en valores. Con número finito de particiones, reglas deterministas y sin empates/ciclos ni clusters vacíos, termina en partición estable. No garantiza mínimo global: inicialización influye. Grupos vacíos necesitan regla explícita (reinicializar o declarar fallo). Repetir semillas y reportar solución y estabilidad. k=1 media global; k=n objetivo cero pero no útil; J no aumenta con k porque subdividir no empeora mínimo óptimo.
+Fijada la partición, escribimos $x_i-\mu_j=(x_i-\bar x_j)+(\bar x_j-\mu_j)$. Al expandir, el término cruzado desaparece porque las desviaciones del grupo suman cero:
+
+$$
+\begin{aligned}
+J_j&=\sum_{i:c_i=j}\|x_i-\bar x_j\|^2\\
+&\quad+n_j\|\bar x_j-\mu_j\|^2.
+\end{aligned}
+$$
+
+Mínimo único $\mu_j=\bar x_j$ para $n_j>0$. Fijados centroides, el mínimo para cada $i$ es grupo de menor distancia al cuadrado, salvo requisito no vacío. Lloyd alterna asignar al más cercano y actualizar medias. Cada paso no aumenta $J$; $J\ge0$, converge en valores. Con número finito de particiones, reglas deterministas y sin empates/ciclos ni clusters vacíos, termina en partición estable. No garantiza mínimo global: inicialización influye. Grupos vacíos necesitan regla explícita (reinicializar o declarar fallo). Repetir semillas y reportar solución y estabilidad. $k=1$ media global; $k=n$ objetivo cero pero no útil; el mínimo óptimo no aumenta con $k$ porque subdividir no lo empeora.
 
 ### 4. Clustering jerárquico
-Aglomerativo empieza con n singleton, fusiona dos grupos de menor disimilitud, actualiza, hasta uno. Single linkage: min distancias cruzadas; complete: max; average: promedio sobre |A||B| pares; Ward para euclidiana minimiza incremento de SSE. Derivación de Ward: para grupos A,B, media conjunta (n_A μ_A+n_B μ_B)/(n_A+n_B); diferencia SSE conjunta−SSE_A−SSE_B=n_A||μ_A−μ||²+n_B||μ_B−μ||². Sustituir μ, factor $n_An_B/(n_A+n_B)\|\mu_A-\mu_B\|^2$. Dendrograma representa orden y nivel de fusión según criterio, no árbol evolutivo. Cortar altura fija número de grupos, no prueba separación real. Single puede encadenar puentes, complete favorece grupos de diámetro pequeño; escalamiento afecta todos.
+Aglomerativo empieza con n singleton, fusiona dos grupos de menor disimilitud, actualiza, hasta uno. Single linkage: min distancias cruzadas; complete: max; average: promedio sobre |A||B| pares; Ward para euclidiana minimiza incremento de SSE. Derivación de Ward: para grupos A,B, media conjunta la media conjunta es
+
+$$
+\mu=\frac{n_A\mu_A+n_B\mu_B}{n_A+n_B}.
+$$
+
+La diferencia entre SSE conjunta y las dos SSE originales es
+
+$$
+\Delta J=n_A\|\mu_A-\mu\|^2+n_B\|\mu_B-\mu\|^2.
+$$
+
+ Sustituir μ, factor $n_An_B/(n_A+n_B)\|\mu_A-\mu_B\|^2$. Dendrograma representa orden y nivel de fusión según criterio, no árbol evolutivo. Cortar altura fija número de grupos, no prueba separación real. Single puede encadenar puentes, complete favorece grupos de diámetro pequeño; escalamiento afecta todos.
 
 ### 5. Validación interna y externa
-Silhouette para i: a_i distancia media a otros de su grupo, b_i mínima media a otro grupo no vacío, s_i=(b_i−a_i)/max(a_i,b_i) si denominador positivo. Entre −1 y1; singleton se define s=0 usualmente; si ambas cero, usar convención cero. Alto valor indica separación bajo distancia elegida, no verdad biológica. Estabilidad: repetir remuestreo, inicialización, escalas, k y comparar coasignación (evitar dependencia de nombre del grupo). Validación externa con etiquetas independientes, marcadores definidos antes y nuevas muestras. Elegir k por objetivo, estabilidad, error y evidencia; no solo máximo silhouette ni codo visual.
+Silhouette para i: $a_i$ es distancia media a otros de su grupo y $b_i$ mínima media a otro grupo no vacío. Si denominador positivo,
+
+$$
+s_i=\frac{b_i-a_i}{\max(a_i,b_i)}.
+$$
+
+ Entre −1 y1; singleton se define s=0 usualmente; si ambas cero, usar convención cero. Alto valor indica separación bajo distancia elegida, no verdad biológica. Estabilidad: repetir remuestreo, inicialización, escalas, k y comparar coasignación (evitar dependencia de nombre del grupo). Validación externa con etiquetas independientes, marcadores definidos antes y nuevas muestras. Elegir k por objetivo, estabilidad, error y evidencia; no solo máximo silhouette ni codo visual.
 
 ### 6. Ejemplo computacional
 1D puntos (0,1,5,6), k=2 inicial 0,6. Asignar 0,1→grupo 1 y 5,6→grupo 2. Centroides 0,5 y 5,5; SSE=4·0,25=1. Siguiente asignación no cambia. Para punto 1, a=1, b=(4+5)/2=4,5; s=(4,5−1)/4,5=0,7778. Para jerárquico, fusionar (0,1) y (5,6) a altura 1 (empates); distancia single entre grupos 4, complete 6, average 5. Verify manual y código. 
@@ -77,7 +104,7 @@ En física, clusters pueden representar estados o dominios; en estudios sociales
 ## Práctica y cierre
 
 ### 10. Ejemplo guiado
-Puntos 0,2,3,8 con centroides iniciales 0,8. Grupo A 0,2,3 (distancias a 0 menores) y B 8. Medias 5/3 y 8; J_A=(25+1+16)/9=42/9=14/3, J_B=0. En nueva asignación, 3 dista 4/3 vs 5, sigue A. Objetivo inicial 0+4+9=13, final 4,6667. No prueba óptimo global.
+Puntos 0,2,3,8 con centroides iniciales 0,8. Grupo A 0,2,3 (distancias a 0 menores) y B 8. Medias 5/3 y 8; $J_A=\frac{25+1+16}{9}=\frac{14}{3}$ y $J_B=0$. En nueva asignación, 3 dista 4/3 vs 5, sigue A. Objetivo inicial 0+4+9=13, final 4,6667. No prueba óptimo global.
 
 ### 11. Ejercicios independientes
 1. Puntos (1,2,9,10), k=2 inicial 1,10: un paso y J.
@@ -88,7 +115,7 @@ Puntos 0,2,3,8 con centroides iniciales 0,8. Grupo A 0,2,3 (distancias a 0 menor
 <summary>Soluciones paso a paso</summary>
 
 1. A 1,2 y B 9,10. Centroides 1,5 y 9,5; J=4·0,5²=1.
-2. Distancias 6 y4: single 4, complete 6, average 5. μ_A=1, μ_B=6, n_A=2,n_B=1. Ward=2/3·25=50/3.
+2. Distancias 6 y4: single 4, complete 6, average 5. $\mu_A=1$, $\mu_B=6$, $n_A=2$, $n_B=1$. Ward=2/3·25=50/3.
 3. s=(1−2)/2=−0,5, más próximo en promedio al otro grupo; investigar, no reclasificar sin criterio.
 
 </details>

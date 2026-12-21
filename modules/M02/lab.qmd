@@ -28,7 +28,7 @@ title: "Laboratorio y proyecto M02"
 1. A/V=3/r; radios 5 y 15 dan 0,6 y 0,2 µm⁻¹. El tiempo característico escala con r. En caminata, los términos cruzados tienen esperanza cero.
 2. Nernst 145/12 para Na a 310 K: aproximadamente +66,6 mV; para Cl 120/10 aproximadamente −66,4 mV. La energía de entrada es zF(V−E); a V=E se anula. Presión ideal RT·10 ≈ 25,8 kPa.
 3. KD es la concentración a mitad de ocupación, no el tiempo de respuesta. Estado estacionario 2/0,5=4. Duplicar tasas conserva equilibrio y reduce tiempo característico a la mitad.
-4. Hay 2³ configuraciones; los productos comparten la orientación del mismo evento. 800·2^1,5≈2263.
+4. Hay 2³ configuraciones; los productos comparten la orientación del mismo evento. $800\cdot 2^{1,5}\approx 2263$.
 5. Déficits 250 exp(−0,5)≈151,6 y 250 exp(−1)≈92,0. Crecimiento neto depende de diferencia de tasas; se necesita medir división y pérdida separadamente.
 
 </details>
