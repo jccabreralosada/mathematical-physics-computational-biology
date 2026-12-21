@@ -23,3 +23,9 @@ class NavigationTests(unittest.TestCase):
             s=p.read_text()
             self.assertEqual(s.count('{#refs}'),1)
             self.assertLess(s.index('{#refs}'),s.index('<!-- study-navigation:start -->'))
+
+    def test_compact_toolbar_keeps_study_location(self):
+        self.assertIn('bread-crumbs: false',(ROOT/'_quarto.yml').read_text())
+        _, seq=catalog()
+        for path, _, _ in seq:
+            self.assertIn('{.study-location}',(ROOT/path).read_text())

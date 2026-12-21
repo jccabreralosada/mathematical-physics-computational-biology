@@ -72,7 +72,7 @@ def sidebar(groups):
             study.append(('curriculum.qmd#bloque-'+k.lower(),label+' · planificado'))
     item((None,'Módulos de estudio',study),6)
     for x in GLOBAL[3:]: item(x,6)
-    out += [SIDE_END,'  bread-crumbs: true','  page-navigation: false']
+    out += [SIDE_END,'  bread-crumbs: false','  page-navigation: false']
     return '\n'.join(out)
 
 def footer(sequence, index):
