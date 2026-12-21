@@ -22,3 +22,63 @@ table { font-size: .96rem; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #276fbf; outline-offset: 3px; }
 #TOC { font-size: .9rem; }
 @media(max-width: 768px) { main { line-height: 1.65; } .lesson-meta, .definition-block, .proof-block { padding: .85rem; } .math.display { overflow-x:auto; } }
+
+/* All study pages: constrain intrinsic widths before MathJax lays out equations. */
+#quarto-content, #quarto-document-content, main.content, .page-columns,
+main section, .cell, .cell-output, .quarto-figure, .callout-body { min-width: 0; }
+main img, main svg, main video { max-width: 100%; height: auto; }
+main a { overflow-wrap: anywhere; }
+main .math.display, main mjx-container[display="true"], main .MathJax_Display {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: .25rem;
+  overscroll-behavior-inline: contain;
+}
+main .math.inline, main mjx-container:not([display="true"]) { max-width: 100%; }
+main pre, main .sourceCode { max-width: 100%; overflow-x: auto; }
+main table { max-width: 100%; }
+main .table-responsive { max-width: 100%; overflow-x: auto; }
+#quarto-sidebar { overflow-wrap: anywhere; }
+#quarto-sidebar .sidebar-item-text.active, #quarto-sidebar a.active {
+  color: #105c65; font-weight: 700;
+  border-left: 3px solid #176d73; padding-left: .45rem;
+}
+#quarto-sidebar .sidebar-item-container { min-height: 2.25rem; align-items: center; }
+#quarto-sidebar .sidebar-item-toggle { min-width: 2rem; min-height: 2rem; }
+#quarto-secondary-nav { background: #12313e; color: #f4faf9; }
+#quarto-secondary-nav a, #quarto-secondary-nav button, #quarto-secondary-nav .quarto-btn-toggle { color: #f4faf9; }
+.study-navigation {
+  margin-block: 2.25rem 1rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--academic-rule);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem;
+}
+.study-navigation p { margin: 0; }
+.study-navigation p:last-child { grid-column: 1 / -1; text-align: center; }
+.study-navigation p:not(:last-child) a {
+  display: flex; min-height: 3rem; height: 100%; align-items:center;
+  padding: .8rem 1rem; border: 1px solid #b9d2d4; border-radius: .5rem;
+  text-decoration: none; color: #135e64; background: #f7faf9; font-weight: 600;
+}
+.study-navigation p:nth-child(2) a { justify-content: flex-end; background: #e8f4f2; }
+.study-navigation a:hover { text-decoration: underline; }
+@media (max-width: 768px) {
+  main.content { min-width: 0; max-width: 100%; }
+  .study-navigation { grid-template-columns: minmax(0,1fr); }
+  .study-navigation p:nth-child(2) a { justify-content: flex-start; }
+  /* Data tables scroll as a local region, never resize the full viewport. */
+  main table { display: block; overflow-x: auto; width: 100%; }
+  main figure { max-width: 100%; margin-inline: 0; }
+  main .math.display, main mjx-container[display="true"] { text-align: start !important; }
+  #quarto-sidebar .sidebar-item-container { min-height: 44px; }
+  #quarto-sidebar .sidebar-item-toggle { min-width: 44px; min-height: 44px; }
+}
+.study-location { font-size: .85rem; color: #435c65; margin-bottom: 1rem; overflow-wrap: anywhere; }
+.study-location a { color: #176d73; }
+@media (max-width: 768px) {
+  main mjx-container:not([display="true"]) {
+    display: inline-block; max-inline-size: 100%; overflow-x: auto;
+    vertical-align: middle; padding-block: .1rem;
+  }
+}

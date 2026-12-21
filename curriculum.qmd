@@ -4,6 +4,8 @@ title: "Plan de estudios V3.1"
 
 **Estado: en construcción.** 40 módulos, 2.975 horas orientativas; 0 módulos publicados. No iniciar aún el estudio formal. El orden de esta tabla es de identificación, no de prerrequisitos.
 
+## Formación base {#bloque-m}
+
 | ID | Módulo | Horas | Estado editorial |
 |---|---|---:|---|
 | M01 | [Química y bioquímica](modules/M01/index.qmd) | 25 | En revisión |
@@ -26,6 +28,11 @@ title: "Plan de estudios V3.1"
 | M18 | Machine learning biológico | 35 | Planificado |
 | M19 | Integración multiómica | 35 | Planificado |
 | M20 | Ingeniería e investigación | 80 | Planificado |
+
+## Formación científica avanzada {#bloque-a}
+
+| ID | Módulo | Horas | Estado editorial |
+|---|---|---:|---|
 | A01 | Análisis, álgebra lineal y matemática aplicada | 145 | Planificado |
 | A02 | Probabilidad rigurosa e inferencia estadística | 110 | Planificado |
 | A03 | Procesos estocásticos discretos y continuos | 120 | Planificado |
@@ -41,6 +48,11 @@ title: "Plan de estudios V3.1"
 | A13 | Métodos multivariados, datos funcionales y composicionales | 95 | Planificado |
 | A14 | Series temporales, procesos espacio-temporales y estimación de señales | 95 | Planificado |
 | A15 | Seminario y proyecto de investigación matemática/computacional | 90 | Planificado |
+
+## Formación biomédica e inmunología {#bloque-b}
+
+| ID | Módulo | Horas | Estado editorial |
+|---|---|---:|---|
 | B01 | Anatomía, histología y fisiología humana | 90 | Planificado |
 | B02 | Inmunología fundamental, celular y molecular | 110 | Planificado |
 | B03 | Fisiopatología, patología molecular y medicina de sistemas | 100 | Planificado |

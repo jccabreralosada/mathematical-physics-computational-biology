@@ -50,3 +50,6 @@ Si hay conflicto, aplicar restricciones del usuario y los principios; preservaci
 
 ## 9. Cierre de etapa
 La fase formal de diseño está documentada. La inicialización de repositorios, reglas, CI, sitio piloto y producción académica son etapas posteriores; la aprobación de esta arquitectura no equivale a aprobación automática de gastos ni de cambios de alcance.
+
+## Principio complementario de ayudas gráficas (20-12-2026)
+Aplicar el principio aprobado de apoyo gráfico de `academic_standard.md`: ilustraciones, esquemas, simulaciones y visualizaciones cuando faciliten la comprensión, sin sustituir el formalismo ni la evidencia. Verificar precisión, licencia, citas, accesibilidad y reproducibilidad. La navegación jerárquica y secuencial, junto con la adaptación a móviles, constituye un requisito permanente de calidad.

@@ -2,9 +2,29 @@
 title: "Equilibrio y biomoléculas"
 ---
 
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M01](../index.qmd) › U02
+:::
+
+<!-- study-location:end -->
+
 **M01.U02 · 5.5 horas orientativas.**
 
 - [Ácidos, bases, equilibrio y tampones](L01.qmd) (150 min)
 - [Química del carbono, carbohidratos y lípidos](L02.qmd) (180 min)
 
 [Resumen y fórmulas](../review.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Enlaces, geometría, polaridad y agua](../U01/L02.qmd)
+
+[Siguiente: L01 · Ácidos, bases, equilibrio y tampones →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

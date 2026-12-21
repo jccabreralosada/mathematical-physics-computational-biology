@@ -14,3 +14,5 @@ status: draft
 ## Repaso por unidades
 ## Formulario, glosario y errores frecuentes
 ## Bibliografía por tema y descargas
+
+La navegación final se genera con `python scripts/navigation.py` desde el manifiesto del módulo.

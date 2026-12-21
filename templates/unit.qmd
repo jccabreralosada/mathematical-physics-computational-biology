@@ -11,3 +11,5 @@ status: draft
 ## Práctica de transferencia
 ## Síntesis, evaluación y continuidad
 ## Referencias y recursos
+
+La navegación final se genera con `python scripts/navigation.py` desde el manifiesto del módulo.

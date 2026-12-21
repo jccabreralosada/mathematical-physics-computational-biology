@@ -170,3 +170,9 @@ La evidencia de cada puerta se registra con IDs de objetivos, actividad independ
 - ¿Datos reales accesibles con consentimiento y permisos adecuados? ¿Se evita redistribuir información protegida?
 - ¿El modelo explica, predice o es una hipótesis? ¿Se evalúa incertidumbre, identificabilidad, validez externa y explicaciones alternativas?
 - ¿Se conservaron los contenidos matemáticos/físicos y la prioridad biomédica originales?
+
+### 12. Principio complementario de apoyo gráfico (aprobado 20-12-2026)
+
+Toda explicación científica incorporará, cuando aporte valor pedagógico, representaciones gráficas, esquemas, simulaciones o visualizaciones que faciliten la comprensión intuitiva, complementen el rigor formal y permitan interpretar los fenómenos estudiados. Las ayudas visuales nunca sustituirán la fundamentación teórica, matemática o experimental correspondiente.
+
+Aplicación: seleccionar una figura por su objetivo de aprendizaje (no por decoración); introducirla y explicarla en el texto; verificar estructura, flechas, escalas, unidades, ejes, leyendas, colores y limitaciones; diferenciar datos observados, simulados e ilustraciones conceptuales. En biología, medicina e inmunología, verificar mecanismos y estructuras frente a fuentes; no inferir causalidad de una representación. En matemáticas/física/estadística, conectar intuición visual con hipótesis, derivación y resultados. Toda figura tendrá descripción alternativa, pie interpretativo, fuente y licencia verificable o identificación original; los gráficos computacionales conservarán código, datos autorizados, parámetros y semilla cuando proceda. No redistribuir figuras sin permiso; si falta licencia, crear alternativa original. Revisar legibilidad y navegación móvil/desktop antes de la validación de la lección. No exigir una imagen para conceptos que no se benefician de ella; justificar su pertinencia.

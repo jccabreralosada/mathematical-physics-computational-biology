@@ -168,3 +168,9 @@ Configurar presupuesto de gasto $0/bloqueo si disponible, no sólo alertas. Veri
 - Facturación: https://docs.github.com/en/billing/concepts/product-billing/github-actions ; https://docs.github.com/en/billing/how-tos/set-up-budgets
 - Colab: https://research.google.com/colaboratory/faq.html
 - Versiones concretas de Quarto, motores, Actions, paquetes y plantillas se verificarán al implementar, no se fijan arbitrariamente en un diseño aún no ejecutado.
+
+## 9. Navegación y diseño adaptable (20-12-2026)
+
+Quarto mantiene una barra lateral jerárquica global, plegable, con búsqueda, rama activa y ruta de ubicación. En escritorio se muestra junto al texto; en pantallas estrechas se accede desde el control de menú de Quarto. Orden académico: bloque, módulo, unidad, lecciones, laboratorio/proyecto, repaso y recursos. Los 39 módulos planificados no tienen páginas ficticias; el programa completo permite consultarlos. El generador `scripts/navigation.py` deriva los enlaces de los manifiestos, comprueba la existencia de contenidos reales y crea enlaces anterior/siguiente e índice al final de cada página de estudio. La última página disponible vuelve al programa; una transición posterior se incorpora cuando exista contenido. No confundir navegación con progreso ni autorización.
+
+Todas las ecuaciones de bloque, tablas, código y figuras deben ajustarse al ancho de lectura. En pantalla estrecha, una expresión extensa se dividirá en líneas matemáticamente válidas o tendrá desplazamiento horizontal local; no se reducirá el tamaño de todo el documento ni se ocultarán símbolos. Verificar dimensiones intrínsecas de MathJax y elementos de cuadrícula, textos alternativos, foco, controles táctiles y ramas del menú. Comprobar 360, 390, 768 y 1280 px como anchos representativos; registrar la prueba real de navegador y lo no comprobado. Verificar también que la bibliografía se renderice una única vez y que la navegación quede después de las referencias.

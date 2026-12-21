@@ -1,6 +1,15 @@
 ---
 title: "M01 · Laboratorio integrador"
 ---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M01](index.qmd) › Laboratorio y proyecto
+:::
+
+<!-- study-location:end -->
+
 [Descargar notebook Jupyter](../../labs/M01/M01.ipynb) · [Código Python](../../labs/M01/model.py) · [Instrucciones](../../labs/M01/README.md).
 
 El notebook no necesita paquetes de terceros para sus cálculos. Descarga y abre en Jupyter local o súbelo manualmente a Colab gratuito; no requiere cuenta de pago ni datos de pacientes. Ejecuta en orden. Las salidas son sintéticas.
@@ -19,3 +28,15 @@ Resultados de control: 6,25 mL de stock, fracción 0,5 en pH=pKa, ajuste sintét
 
 ## Proyecto M01.P01: estructuras y rutas
 Construye una lámina propia con las estructuras de glucosa, un aminoácido y un fosfolípido (identifica grupos, enlaces y polaridad), y un mapa desde glucosa hasta CO₂ con compartimentos, balance de átomos y equivalentes reductores. Contrasta la identidad con PubChem y las rutas con Reactome; distingue datos de su interpretación. Entrega lámina y referencias, junto con el notebook y discusión de supuestos. La evaluación y defensa se harán en chat.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Ciclo de Krebs, respiración mitocondrial y regulación metabólica](U04/L02.qmd)
+
+[Siguiente: Repaso y formulario →](review.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

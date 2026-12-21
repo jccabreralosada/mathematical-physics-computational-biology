@@ -1,5 +1,5 @@
 # Mathematical Physics and Computational Biology
-Programa académico V3.1: 40 módulos, 2.975 horas; **piloto técnico**, sin lecciones publicadas.
+Programa académico V3.1: 40 módulos, 2.975 horas; M01 desarrollado y en revisión; los demás módulos planificados.
 
 - Sitio previsto: https://jccabreralosada.github.io/mathematical-physics-computational-biology/
 - Normas: [docs/governance](docs/governance/).
@@ -8,6 +8,8 @@ Programa académico V3.1: 40 módulos, 2.975 horas; **piloto técnico**, sin lec
 ## Ejecución local
 Instalar [Quarto 1.8.27](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.8.27) y Python 3.11+; no se requieren paquetes Python adicionales en esta fase.
 ```sh
+python scripts/navigation.py
+python scripts/navigation.py --check
 python scripts/validate.py source
 python -m unittest discover -s tests
 quarto check

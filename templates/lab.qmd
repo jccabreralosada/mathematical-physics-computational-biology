@@ -11,3 +11,5 @@ status: draft
 ## Interpretación y limitaciones
 ## Descarga local y Colab gratuito opcional
 ## Referencias, evidencia y reproducibilidad
+
+La navegación final se genera con `python scripts/navigation.py` desde el manifiesto del módulo.

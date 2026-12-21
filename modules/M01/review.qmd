@@ -1,6 +1,15 @@
 ---
 title: "M01 · Repaso por unidad"
 ---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M01](index.qmd) › Repaso y formulario
+:::
+
+<!-- study-location:end -->
+
 ## U01
 Átomo, ion, isótopo; número atómico $Z$, número másico $A=Z+N$. Cantidad $n=m/M$, concentración $c=n/V$, dilución $c_1V_1=c_2V_2$ si se conserva soluto. El agua es angular y polar; geometría y simetría determinan el dipolo. Verifica unidades y diferencia masa de señal.
 
@@ -17,3 +26,15 @@ $\Delta G=\Delta H-T\Delta S$ a temperatura fija; $\Delta G=\Delta G^\circ+RT\ln
 Reconstruye de memoria las derivaciones de pH, cinética, energía y balance. Compara con las lecciones; justifica hipótesis y unidades. Dibuja estructura y función de cada biomolécula. Explica por qué un dato ómico aislado no prueba mecanismo ni diagnóstico.
 
 [Módulo](index.qmd) · [Laboratorio](lab.qmd)
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Laboratorio y proyecto](lab.qmd)
+
+[Siguiente: Bibliografía y recursos →](resources.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

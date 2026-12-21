@@ -5,6 +5,10 @@ import sys
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
+try:
+    from .navigation import expected as navigation_expected, catalog
+except ImportError:
+    from navigation import expected as navigation_expected, catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ('index','about','curriculum','study-guide','bibliography','glossary','template-preview')
@@ -17,6 +21,7 @@ SECRET = re.compile(r'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr
 def require(ok, msg):
     if not ok: raise ValueError(msg)
 def source():
+    require(all(p.read_text()==content for p,content in navigation_expected().items()),'navigation out of date; run scripts/navigation.py')
     data=json.loads((ROOT/'modules/manifest.json').read_text())
     modules=data['modules']
     expected=[f'M{i:02}' for i in range(1,21)]+[f'A{i:02}' for i in range(1,16)]+[f'B{i:02}' for i in range(1,6)]
@@ -91,6 +96,18 @@ def output():
                 target=site/path[len(BASE):] if path.startswith(BASE) else (site/path.lstrip('/') if path.startswith('/') else p.parent/path)
                 require(target.resolve().is_relative_to(site.resolve()),f'outside site: {link}')
                 require(target.exists(),f'broken local reference {rel}: {link}')
-    print(f'{len(files)} generated files, {total} bytes; local paths valid')
+    _,sequence=catalog()
+    for i,(path, label, parent) in enumerate(sequence):
+        page=site/Path(path).with_suffix('.html')
+        html=page.read_text()
+        require('class="study-navigation"' in html,'missing study navigation: '+path)
+        require('quarto-sidebar' in html,'missing sidebar: '+path)
+        require('## Material de estudio' not in html,'unrendered heading: '+path)
+        if re.search(r'/U\d+/L\d+\.qmd$',path):
+            require(len(re.findall(r'id="refs"',html))==1,'missing or duplicate bibliography: '+path)
+            require(html.index('id="refs"')<html.index('class="study-navigation"'),'bibliography must precede navigation: '+path)
+            require(len(re.findall(r'<h[2-6][^>]*>\s*Referencias\s*(?:</h|<a)',html))<=1,'duplicate references heading: '+path)
+    require(re.search(r'<h[2-6][^>]*>\s*Material de estudio',(site/'modules/M01/index.html').read_text()),'material heading not rendered')
+    print(f'{len(files)} generated files, {total} bytes; local paths and study navigation valid')
 if __name__=='__main__':
     {'source':source,'safety':safety,'output':output}[sys.argv[1]]()

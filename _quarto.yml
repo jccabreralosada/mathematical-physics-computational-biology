@@ -17,18 +17,82 @@ project:
 website:
   title: "Física matemática y biología computacional"
   site-url: https://jccabreralosada.github.io/mathematical-physics-computational-biology/
-  navbar:
-    left:
-      - href: curriculum.qmd
-        text: Programa
-      - href: study-guide.qmd
-        text: Guía de estudio
-      - href: bibliography.qmd
-        text: Bibliografía
-      - href: glossary.qmd
-        text: Glosario
-      - href: about.qmd
-        text: Acerca de
+  # study-sidebar:start
+  sidebar:
+    style: docked
+    background: "#f6f9f9"
+    foreground: "#173d4b"
+    collapse-level: 1
+    pinned: true
+    search: true
+    contents:
+      - text: "Inicio"
+        href: index.qmd
+      - text: "Programa completo"
+        href: curriculum.qmd
+      - text: "Guía de estudio"
+        href: study-guide.qmd
+      - section: "Módulos de estudio"
+        contents:
+          - section: "Formación base (M01–M20)"
+            contents:
+              - section: "M01 · Química y bioquímica"
+                contents:
+                  - text: "Índice del módulo"
+                    href: modules/M01/index.qmd
+                  - section: "U01 · Materia, enlaces y agua"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M01/U01/index.qmd
+                      - text: "L01 · Átomos, elementos, iones y medida química"
+                        href: modules/M01/U01/L01.qmd
+                      - text: "L02 · Enlaces, geometría, polaridad y agua"
+                        href: modules/M01/U01/L02.qmd
+                  - section: "U02 · Equilibrio y biomoléculas"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M01/U02/index.qmd
+                      - text: "L01 · Ácidos, bases, equilibrio y tampones"
+                        href: modules/M01/U02/L01.qmd
+                      - text: "L02 · Química del carbono, carbohidratos y lípidos"
+                        href: modules/M01/U02/L02.qmd
+                  - section: "U03 · Información molecular y enzimas"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M01/U03/index.qmd
+                      - text: "L01 · Aminoácidos, proteínas, nucleótidos y estructura"
+                        href: modules/M01/U03/L01.qmd
+                      - text: "L02 · Enzimas: catálisis, cinética y regulación"
+                        href: modules/M01/U03/L02.qmd
+                  - section: "U04 · Bioenergética y metabolismo"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M01/U04/index.qmd
+                      - text: "L01 · Bioenergética, ATP, reacciones redox y glucólisis"
+                        href: modules/M01/U04/L01.qmd
+                      - text: "L02 · Ciclo de Krebs, respiración mitocondrial y regulación metabólica"
+                        href: modules/M01/U04/L02.qmd
+                  - text: "Laboratorio y proyecto"
+                    href: modules/M01/lab.qmd
+                  - text: "Repaso y formulario"
+                    href: modules/M01/review.qmd
+                  - text: "Bibliografía y recursos"
+                    href: modules/M01/resources.qmd
+          - text: "Formación científica avanzada (A01–A15) · planificado"
+            href: curriculum.qmd#bloque-a
+          - text: "Formación biomédica e inmunología (B01–B05) · planificado"
+            href: curriculum.qmd#bloque-b
+      - text: "Bibliografía general"
+        href: bibliography.qmd
+      - text: "Glosario general"
+        href: glossary.qmd
+      - text: "Acerca del programa"
+        href: about.qmd
+      - text: "Plantilla académica"
+        href: template-preview.qmd
+  # study-sidebar:end
+  bread-crumbs: true
+  page-navigation: false
   search: true
   page-footer:
     left: "Programa V3.1 · Plataforma académica en construcción"

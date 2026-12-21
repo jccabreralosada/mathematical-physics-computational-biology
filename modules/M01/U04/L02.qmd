@@ -15,6 +15,15 @@ disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
 bibliography: "../../../references/references.bib"
 ---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M01](../index.qmd) › [U04](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
 ## Objetivos
 
 **M01.U04.L02 · 270 min.** Explicar oxidación de piruvato, ciclo del ácido cítrico, transporte electrónico y gradiente electroquímico; calcular rendimientos bajo hipótesis; distinguir regulación de flujo, abundancia y estado celular; integrar el módulo.
@@ -27,7 +36,12 @@ La glucólisis conserva carbono en piruvato y recupera una fracción de energía
 ### 2. Normalidad celular
 La mitocondria posee membrana externa, espacio intermembrana, membrana interna (crestas) y matriz. En la matriz ocurre gran parte del ciclo de Krebs; complejo II (succinato deshidrogenasa) está en membrana interna. Los complejos respiratorios y ATP sintasa residen en la membrana interna. El piruvato se transporta a la matriz y se oxida mediante complejo piruvato deshidrogenasa:
 
-$$\mathrm{piruvato+CoA+NAD^+\rightarrow acetil\!\!-\!\!CoA+CO_2+NADH+H^+}.$$
+$$
+\begin{aligned}
+\mathrm{piruvato+CoA+NAD^+}&\longrightarrow \\
+\mathrm{acetil\!\!-\!\!CoA+CO_2+NADH+H^+}&.
+\end{aligned}
+$$
 
 Tres carbonos del piruvato se distribuyen en un grupo acetilo (2 C) y CO₂ (1 C); CoA es portador, no parte del esqueleto de carbono que se oxida en el balance. Por glucosa ocurren dos conversiones. El ciclo de ácido cítrico (TCA, Krebs) regenera oxaloacetato; es vía anfibólica, participa en catabolismo y suministro de precursores biosintéticos.
 
@@ -129,8 +143,19 @@ Balance de materia/energía, explicación de mecanismo normal, comparación cuan
 ### 15. Cierre
 *Citric acid cycle, oxidative phosphorylation, proton motive force, steady state, metabolic flux*. Revisa [resúmenes de módulo](../review.qmd) y [bibliografía](../resources.qmd). No se ha iniciado el estudio formal.
 
-## Referencias
-
 Fuentes de fundamentación: [@bio2] [@reactometca] [@reactomeresp] [@khanresp].
 
-[Volver a la unidad](index.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Bioenergética, ATP, reacciones redox y glucólisis](L01.qmd)
+
+[Siguiente: Laboratorio y proyecto →](../lab.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

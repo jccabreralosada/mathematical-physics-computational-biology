@@ -15,6 +15,15 @@ disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
 bibliography: "../../../references/references.bib"
 ---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M01](../index.qmd) › [U03](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
 ## Objetivos
 
 **M01.U03.L01 · 180 min.** Interpretar estructura de aminoácidos, enlace peptídico, niveles proteicos y nucleótidos; distinguir secuencia, estructura, función y evidencia experimental; conocer enlaces de ADN y ARN.
@@ -106,8 +115,19 @@ Composición, carga, estructura-función y orientación de cadenas.
 ### 15. Cierre
 *Peptide bond, protein fold, nucleotide, phosphodiester, antiparallel*. Continúa con [enzimas](L02.qmd).
 
-## Referencias
-
 Fuentes de fundamentación: [@bio2].
 
-[Volver a la unidad](index.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U03 · Información molecular y enzimas](index.qmd)
+
+[Siguiente: L02 · Enzimas: catálisis, cinética y regulación →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

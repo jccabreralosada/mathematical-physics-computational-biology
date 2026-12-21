@@ -13,3 +13,9 @@
 - 4 unidades, 8 lecciones, 24 objetivos, 25 horas; figuras originales, ejercicios con solución, laboratorio descargable, proyecto estructuras/rutas y bibliografía por lección.
 - Se amplían validaciones de contenidos y seguridad, sin alterar el currículo V3.1 ni habilitar estudio formal.
 - Pendientes: revisión académica integral, cotejo de documentación aportada, revisión visual y accesibilidad.
+
+## Navegación y legibilidad — 2026-12-20
+- Menú jerárquico, ubicación, enlaces anterior/siguiente e índice generados desde manifiestos.
+- Corrección de encabezado de material de estudio y ubicación explícita de bibliografía.
+- Ajustes de ancho para fórmulas, tablas, código e imágenes; ecuaciones extensas divididas sin cambiar términos.
+- Principio pedagógico de apoyo gráfico y protocolo de validación móvil incorporados; M01 sigue en revisión.
