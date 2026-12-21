@@ -1,0 +1,124 @@
+---
+id: "M04.U03.L02"
+title: "Árboles filogenéticos y comparación interespecies"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 120
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M04.U03.L01"]
+objectives: [{"id": "M04.U03.L02.O01", "level": "fundamental", "critical": true, "description": "Interpretar topología, raíces y ramas"}, {"id": "M04.U03.L02.O02", "level": "rigorous", "critical": false, "description": "Derivar y ejecutar UPGMA, verificar ultrametricidad"}, {"id": "M04.U03.L02.O03", "level": "advanced", "critical": false, "description": "Comparar dos genes de referencia y discutir soporte"}]
+sources: ["bio2", "xiong2006", "klug2006", "hhmi_phylo", "gapdh_human", "gapdh_mouse", "uniprot_gapdh_human", "uniprot_gapdh_mouse"]
+assets: ["assets/m04/tree.png"]
+labs: ["M04.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M04](../index.qmd) › [U03](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M04.U03.L02 · 120 min orientativos.** Incluye teoría, resolución, laboratorio y repaso.
+
+- Interpretar topología, raíces y ramas.
+- Derivar y ejecutar UPGMA, verificar ultrametricidad.
+- Comparar dos genes de referencia y discutir soporte.
+
+## Nivel fundamental
+
+### 1. Motivación: inferir un árbol
+La matriz de distancias resume diferencias por pares. Un árbol filogenético busca representar una historia de divergencia compatible con datos y modelo. La distancia entre dos hojas en un árbol con ramas ponderadas es suma de longitudes del único camino entre ellas. Si todas las hojas están a igual distancia de raíz, el árbol es ultramétrico. Esto corresponde a muestras contemporáneas bajo reloj molecular estricto en unidades evolutivas. Si las tasas de cambio son diferentes, puede no ser ultramétrico aunque siga siendo aditivo. El sentido horizontal de un dibujo puede representar distancia o tiempo; el vertical suele organizar etiquetas, no una magnitud.
+
+### 2. Interpretación de topología
+Para un árbol enraizado ((A,B),C), A y B comparten ancestro más reciente entre ellos que con C. C no es ancestro de A ni B, sino otro linaje terminal. Un nodo con más de dos ramas puede representar falta de resolución. Un grupo externo (outgroup) es un linaje relacionado fuera del grupo focal que aporta información para orientar raíz; debe elegirse por evidencia previa. No tomar como grupo externo la cadena con más diferencias sin justificación. Un nodo hipotético no prueba que conozcamos la secuencia ancestral.
+
+## Nivel riguroso
+
+### 3. UPGMA: promedio de distancias
+UPGMA agrupa secuencialmente por mínima distancia media. Cada grupo comienza con una hoja. Si grupos A y B se unen, distancia al tercero C es promedio de todos pares entre A∪B y C. Sean tamaños a,b,c; suma original se divide en ac y bc pares. Por definición,
+
+$$d(A\cup B,C)=\frac{ac\,d(A,C)+bc\,d(B,C)}{(a+b)c}$$
+$$=\frac{a\,d(A,C)+b\,d(B,C)}{a+b}.$$
+
+Esto demuestra por qué pesar por tamaño de grupo, no simplemente promediar dos distancias sin importar tamaño. Altura del nodo unión $h=d(A,B)/2$ porque de nodo a ambas hojas hay longitud h en modelo ultramétrico. Longitud desde nodo hasta hijo es h menos altura del hijo; hojas altura cero. Modelo exacto si matriz ultramétrica compatible, sin empates ambiguos ni error; con datos no ultramétricos es un agrupamiento aproximado.
+
+### 4. Ejemplo completo
+Cuatro hojas ficticias con distancias AB=2, CD=4, AC=AD=BC=BD=8 (unidades arbitrarias de diferencia evolutiva). Primer mínimo AB=2: altura 1, ramas A y B longitud 1. Distancias AB–C=(8+8)/2=8 y AB–D=8. Siguiente mínimo CD=4: altura 2, ramas C,D longitud 2. Distancia AB–CD=(8+8+8+8)/4=8. Raíz altura 4, ramas hacia AB longitud 3 y hacia CD longitud 2. Camino A→B=2; A→C=1+3+2+2=8; D→C=4. Todos caminos raíz-hoja=4. Árbol Newick: ((A:1,B:1):3,(C:2,D:2):2);. El formato usa paréntesis para agrupación y dos puntos para longitud. Punto y coma cierra el árbol.
+
+![Árbol calculado de ejemplo AB=2, CD=4 y distancias cruzadas 8; horizontal representa distancia desde raíz.](../../../assets/m04/tree.png){fig-alt="Árbol calculado de ejemplo AB=2, CD=4 y distancias cruzadas 8; horizontal representa distancia desde raíz."}
+
+### 5. Ultramétrica y caso de fallo
+Una ultramétrica satisface $d(x,z)\le\max(d(x,y),d(y,z))$. Para árbol enraizado con mismas alturas de hojas, distancia entre dos hojas=2 altura del ancestro común más reciente medida desde hojas. Entre tres hojas, dos de las tres parejas tendrán el mismo ancestro más alto o las tres compartirán el mismo; la tercera no supera esa altura. Por tanto el mayor valor se repite al menos dos veces y se cumple desigualdad. Contraejemplo: distancias AB=2, AC=4, BC=5 cumplen triangular ordinaria pero no ultramétrica (5>4). UPGMA une AB y luego distancia a C 4,5; ajusta AC y BC a 4,5, no reproduce ambas. El residuo de aproximación es evidencia de limitación, no prueba del mecanismo de tasas.
+
+### 6. Algoritmo y controles
+Mantener grupos con lista de hojas y altura. En cada iteración revisar pares, elegir mínimo con desempate determinista, actualizar distancias y registrar ramas. Para n hojas, búsqueda ingenua O(n²) por iteración, n−1 uniones, O(n³) tiempo y O(n²) memoria. Validar matriz simétrica, diagonal cero, distancias finitas no negativas. Comparar distancias reconstruidas con entradas. El notebook implementa la versión mínima de UPGMA y obtiene Newick sin biblioteca externa.
+
+## Nivel avanzado
+
+### 7. Métodos alternativos y soporte
+Neighbor joining construye árbol no enraizado usando corrección por distancias globales y no exige reloj estricto; parsimonia busca minimizar cambios asignados a caracteres; máxima verosimilitud maximiza probabilidad de datos bajo modelo de sustituciones y árbol; inferencia bayesiana integra distribución posterior sobre parámetros y topologías. Estas son ideas, no demostraciones completas de algoritmos, que se desarrollarán posteriormente. Bootstrap filogenético remuestrea columnas de alineación con reemplazo, reconstruye árbol por réplica y cuenta fracción con clado dado; no es probabilidad posterior de verdad. Correlación de sitios, sesgo de modelo y alineación pueden producir soporte alto a árbol incorrecto.
+
+### 8. Proyecto de comparación interespecies
+GAPDH humano y Gapdh murino tienen anotaciones de genes codificantes y función glucolítica, pero diferentes loci y anotaciones. En fichas públicas NCBI identificar TaxID 9606 y 10090, ID 2597 y 14433. Verificar ortología a partir de fuente anotada y no solo nombre. En la práctica principal las cadenas sintéticas y referencias de genes están incluidas; una extensión opcional descarga productos de referencia versionados, alinea la misma clase de molécula y documenta cobertura y método. No mezclar ADN genómico con CDS ni proteína. Usar una sola pareja no permite reconstruir árbol informativo de múltiples especies.
+
+### 9. Relación con grafos
+Un árbol con n vértices tiene n−1 aristas: para n=1 ninguna; en cualquier árbol finito con más de un vértice existe hoja (camino simple máximo, extremo sin vecino nuevo). Al quitarla y su única arista queda árbol de n−1 vértices; por inducción tenía n−2 aristas, al añadir una queda n−1. La conectividad y ausencia de ciclos son propiedades estructurales que más adelante usamos en redes filogenéticas y sistemas. Una red con reticulación no satisface el mismo teorema necesariamente.
+
+## Práctica y cierre
+
+### 10. Ejemplo guiado
+Tres hojas con AB=2, AC=BC=6. Une A,B a altura 1; distancia AB–C=6, raíz altura 3. Rama del grupo AB a raíz 2, C a raíz 3. Camino B–C=1+2+3=6. Newick ((A:1,B:1):2,C:3);.
+
+### 11. Ejercicios independientes
+1. AB=4, AC=BC=10: alturas y ramas.
+2. AB=2, AC=6, BC=8: verifica ultramétrica y calcula distancias UPGMA ajustadas.
+3. ¿Qué cambia si se rota nodo AB?
+
+<details>
+<summary>Soluciones paso a paso</summary>
+
+1. AB altura 2; raíz altura 5; ramas A,B 2, grupo AB a raíz 3, C a raíz 5. Camino A–C=2+3+5=10.
+2. Mayor distancia 8 no se repite, falla ultramétrica. AB se une primero a altura 1; promedio (6+8)/2=7, raíz 3,5. A–C y B–C ajustados a 7, residuos +1 y −1.
+3. Solo orden gráfico. Ancestros comunes, caminos y topología no cambian.
+
+</details>
+
+### 12. Integración
+Escribe ficha de árbol: datos, unidad de distancia, hipótesis de reloj, agrupación, rama, raíz y residuo. Diferencia evidencia y predicción.
+
+### 13. Laboratorio
+Construye matriz y Newick a partir de ejemplos y contrasta con distancias originales. El proyecto incluye referencias de genes normales.
+
+### 14. Evaluación
+Derivar promedio ponderado, reconstruir árbol, detectar incumplimiento de reloj y discutir incertidumbre.
+
+### 15. Cierre
+Glosario: rooting, branch length, ultrametric, UPGMA, bootstrap, Newick. Revisa prueba de árbol y conexión con teoría de grafos.
+
+
+## Referencias
+
+Fuentes de fundamentación: [@bio2] [@xiong2006] [@klug2006] [@hhmi_phylo] [@gapdh_human] [@gapdh_mouse] [@uniprot_gapdh_human] [@uniprot_gapdh_mouse]. Las lecturas específicas se encuentran en [Bibliografía y recursos](../resources.qmd).
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Homología, alineación y distancia evolutiva](L01.qmd)
+
+[Siguiente: U04 · Microbiología y virus →](../U04/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

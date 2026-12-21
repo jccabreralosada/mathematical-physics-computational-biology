@@ -1,0 +1,131 @@
+---
+id: "M04.U03.L01"
+title: "Homología, alineación y distancia evolutiva"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 120
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M04.U02.L02"]
+objectives: [{"id": "M04.U03.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir homología, ortología y paralogía"}, {"id": "M04.U03.L01.O02", "level": "rigorous", "critical": false, "description": "Demostrar Hamming y derivar Jukes–Cantor"}, {"id": "M04.U03.L01.O03", "level": "advanced", "critical": false, "description": "Derivar algoritmo de alineación y discutir límites"}]
+sources: ["bio2", "xiong2006", "hhmi_phylo"]
+assets: ["assets/m04/homology.png"]
+labs: ["M04.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M04](../index.qmd) › [U03](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M04.U03.L01 · 120 min orientativos.** Incluye teoría, resolución, laboratorio y repaso.
+
+- Distinguir homología, ortología y paralogía.
+- Demostrar Hamming y derivar Jukes–Cantor.
+- Derivar algoritmo de alineación y discutir límites.
+
+## Nivel fundamental
+
+### 1. Motivación: reconstruir historias
+Filogenética (phylogenetics) estudia relaciones de ascendencia entre linajes. Una filogenia es hipótesis histórica, no una fotografía de ancestros. Un árbol es un grafo conexo sin ciclos: entre dos vértices existe un único camino simple. Los vértices terminales (hojas) representan unidades analizadas; los internos, ancestros hipotéticos o eventos de divergencia. La raíz indica dirección desde ancestro hacia descendientes; un árbol no enraizado no identifica esa dirección. Una arista expresa conexión, y su longitud puede representar tiempo, distancia evolutiva o ser solo gráfica según leyenda. Un clado comprende un ancestro y todos sus descendientes. Dos linajes hermanos comparten ancestro inmediato; girar ramas en un nodo no cambia la topología.
+
+### 2. Homología y comparación de secuencias
+Homología significa ascendencia común. Dos genes ortólogos divergen por especiación; parálogos derivan de duplicación génica. Pueden existir ortólogos múltiples si hay duplicaciones posteriores. La identidad es proporción de caracteres iguales en posiciones alineadas, no probabilidad de homología. Similitud puede incorporar sustituciones fisicoquímicamente conservadoras. No se dice "80 % homólogo": el porcentaje se refiere a identidad o similitud bajo una definición de puntuación. Una alineación organiza posiciones con hipótesis de correspondencia histórica; guiones representan inserciones/deleciones hipotéticas y tienen incertidumbre. Comparar dos regiones distintas o pseudogenes produce una historia equivocada.
+
+![Esquema de duplicación y especiación: ramas del mismo gen en dos especies son ortólogas; X frente a Y son parálogas. Longitud no a escala.](../../../assets/m04/homology.png){fig-alt="Esquema de duplicación y especiación: ramas del mismo gen en dos especies son ortólogas; X frente a Y son parálogas. Longitud no a escala."}
+
+## Nivel riguroso
+
+### 3. Distancia de Hamming y prueba métrica
+Para cadenas x,y de igual longitud L>0 sobre un alfabeto, definimos $d_H(x,y)=\sum_{i=1}^L I(x_i\ne y_i)$, donde I=1 si condición cierta. No negativo, cero si y solo si todas las posiciones coinciden, simétrico porque desigualdad es simétrica. Para una tercera cadena z, si x_i≠z_i, al menos x_i≠y_i o y_i≠z_i, pues de lo contrario x_i=y_i=z_i. Si x_i=z_i, el indicador izquierdo es cero. En ambos casos $I(x_i\ne z_i)\le I(x_i\ne y_i)+I(y_i\ne z_i)$. Sumar prueba desigualdad triangular. Por tanto es una métrica para cadenas de longitud fija. Dividir por L preserva propiedades; llamamos p-distancia. Si se excluyen sitios faltantes por pares con denominadores diferentes, la desigualdad triangular puede fallar.
+
+### 4. Ejemplo de comparación y corrección de saturación
+Cadenas ficticias A=ACGTACGT, B=ACGTTCGT, C=TTGTTCGA. A/B difieren en posición 5: 1/8=0,125; B/C difieren en 1,2,8: 3/8=0,375; A/C en 1,2,5,8: 4/8=0,5. La p-distancia no cuenta sustituciones ocultas. Consideremos un modelo ideal Jukes–Cantor: cada estado cambia a cada uno de los otros tres con tasa α por unidad de tiempo. Si S(t) es probabilidad de seguir en estado inicial (incluye retornos), flujo de salida=3αS y entrada=α(1−S). Entonces $\dot S=\alpha-4\alpha S$. Con S(0)=1, solución $S(t)=1/4+(3/4)e^{-4\alpha t}$. Se verifica derivando y sustituyendo. La probabilidad de diferencia $p=1-S=(3/4)(1-e^{-4\alpha t})$. Número esperado de sustituciones d=3αt. Despejando:
+
+$$d=-\tfrac34\ln(1-\tfrac43p),\quad 0\le p<3/4.$$
+
+Cuando p≈0, expansión $\ln(1-x)=-x+O(x^2)$ da d≈p; cuando p→3/4, d diverge. Si p≥3/4 en muestra finita, fórmula no produce un valor finito real: no truncar arbitrariamente. Es modelo de tasas iguales y sitios homogéneos, no universal.
+
+### 5. Alineación global: recurrencia elemental
+Para x de longitud m, y de longitud n, puntuar coincidencia +1, diferencia −1, hueco −2 (regla didáctica). F(i,j) máxima puntuación de alineación de prefijos de longitudes i,j. Base F(0,0)=0, F(i,0)=−2i, F(0,j)=−2j. La última columna puede alinear dos letras, una letra x con hueco o hueco con y. Entonces
+
+$$F(i,j)=\max\begin{cases}
+F(i-1,j-1)+s(x_i,y_j),\\
+F(i-1,j)-2,\\
+F(i,j-1)-2.
+\end{cases}$$
+
+Prueba por optimalidad: cualquier alineación termina en uno de esos casos. Si su prefijo no fuera óptimo, sustituirlo por uno mejor aumentaría puntuación, contradicción. A su vez extender óptimos de prefijos produce alineaciones válidas, luego el máximo es alcanzable. Inducción en i+j completa prueba. Retroceder desde F(m,n) siguiendo predecesores recupera una alineación óptima; empates implican varias. Coste O(mn) tiempo y memoria con matriz completa. En M07 se desarrollarán algoritmos y significancia.
+
+### 6. Ejemplo de matriz
+Para x=AC y y=AG, fila 0: 0,−2,−4; fila 1: −2,1,−1; fila 2: −4,−1,0. En celda final diagonal=1−1=0, arriba=−1−2=−3, izquierda=−1−2=−3. Alineación AC/AG puntúa 0. No confundir puntuación con distancia de Hamming ni significancia estadística.
+
+## Nivel avanzado
+
+### 7. Árboles de genes y especies
+Duplicación antes de especiación puede llevar un parálogo de una especie a parecer cercano a otro gen de la misma familia; no es comparación uno a uno. Linajes alélicos pueden coalescer antes de separación de especies, y el árbol de un locus no coincidir con el de especies. Transferencia horizontal y recombinación tampoco se ajustan necesariamente a una historia arbórea única. A08/A09 profundizarán grafos y redes.
+
+### 8. Comparación de genes en biomedicina
+La proteína GAPDH participa en glucólisis estudiada en M01. NCBI registra GAPDH humano (Gene ID 2597) y Gapdh de ratón (14433). Comparar anotaciones exige identificar especie, transcrito, versión, producto y pseudogenes. La presencia de un gen similar no prueba que sea referencia de expresión estable en todos los tejidos. La conservación puede orientar hipótesis funcionales, no sustituye mediciones.
+
+### 9. Límite interdisciplinario
+Distancias discretas también comparan cadenas de símbolos en informática o textos. Hamming no establece historia causal ni parentesco cultural. Un árbol de agrupamiento no siempre es filogenia.
+
+## Práctica y cierre
+
+### 10. Ejemplo guiado
+ATCG y AGCG: una diferencia de cuatro, identidad 3/4=75 %, p=0,25. Jukes–Cantor d=−0,75 ln(1−1/3)=0,3041 sustituciones/sitio. Diferencia por saturación modelada. No equivale a tiempo sin tasa.
+
+### 11. Ejercicios independientes
+1. Compara AACC, AACT y GACT por pares.
+2. Calcula d corregida para p=0,5; explica p=0,75.
+3. Obtén F(1,1) para letras A y T y comprueba por qué no conviene dos huecos.
+
+<details>
+<summary>Soluciones paso a paso</summary>
+
+1. AACC/AACT difieren solo en 4: p=0,25; AACT/GACT en 1: p=0,25; AACC/GACT en 1 y 4: p=0,5. Cumple igualdad triangular.
+2. Argumento=1−4·0,5/3=1/3; d=−0,75 ln(1/3)≈0,824. Con p=0,75 argumento cero, distancia no finita.
+3. Diagonal 0−1=−1; caminos desde borde −2−2=−4. Máximo −1. Dos huecos cuestan más que una diferencia bajo esta regla.
+
+</details>
+
+### 12. Integración
+Identifica qué sería una observación (letras, diferencias) y qué inferencia (alineación, homología, ancestro).
+
+### 13. Laboratorio
+Compara secuencias sintéticas, calcula Hamming, p-distancia, corrección y puntuación global. Controla longitud y saturación.
+
+### 14. Evaluación
+Demostrar propiedades, derivar corrección, explicar significado de ortología y límites de árbol génico.
+
+### 15. Cierre
+Glosario: phylogeny, clade, ortholog, paralog, sequence alignment, substitution. Construiremos árboles desde matriz en próxima lección.
+
+
+## Referencias
+
+Fuentes de fundamentación: [@bio2] [@xiong2006] [@hhmi_phylo]. Las lecturas específicas se encuentran en [Bibliografía y recursos](../resources.qmd).
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U03 · Filogenética y comparación molecular](index.qmd)
+
+[Siguiente: L02 · Árboles filogenéticos y comparación interespecies →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -60,3 +60,8 @@
 - Laboratorio Python y notebook reproducible; proyecto de anotación pública HBB sin datos de pacientes.
 - Fuentes por unidad, navegación jerárquica y secuencial, revisión de construcción y pruebas ampliadas.
 - M03 continúa en revisión; no habilita estudio formal ni cambia el currículo.
+
+## M04 v0.1.0 — evolución, microbiología y sistemas (2026-12-21)
+- Cinco unidades, diez lecciones, 30 objetivos y 20 horas. Hardy–Weinberg, selección, deriva, especiación, filogenética, microorganismos, virus, microbiota y homeostasis.
+- Derivaciones, diez figuras originales (simuladas/calculadas o esquemáticas), ejercicios con soluciones, laboratorio autocontenido y comparación real de proteínas GAPDH.
+- Bibliografía localizada, navegación, validaciones y revisión de cobertura. Sin datos de pacientes ni protocolos experimentales. M04 en revisión.

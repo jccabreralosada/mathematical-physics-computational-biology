@@ -1,0 +1,30 @@
+---
+title: "Filogenética y comparación molecular"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M04](../index.qmd) › U03
+:::
+
+<!-- study-location:end -->
+
+**M04.U03 · 4 horas orientativas.**
+
+- [Homología, alineación y distancia evolutiva](L01.qmd) (120 min)
+- [Árboles filogenéticos y comparación interespecies](L02.qmd) (120 min)
+
+Reconstruye definiciones y derivaciones sin apuntes, completa ejercicios y contrasta resultados. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Especiación y diferenciación](../U02/L02.qmd)
+
+[Siguiente: L01 · Homología, alineación y distancia evolutiva →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

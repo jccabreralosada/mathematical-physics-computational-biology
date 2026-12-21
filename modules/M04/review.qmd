@@ -1,0 +1,52 @@
+---
+title: "Repaso y formulario M04"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M04](index.qmd) › Repaso y formulario
+:::
+
+<!-- study-location:end -->
+
+## Síntesis y glosario
+
+| Unidad | Reconstruir sin material | Vocabulario |
+|---|---|---|
+| U01 | Conteos, independencia de gametos, selección relativa, equilibrio | acervo génico, aptitud, heterocigosis, mutación, sustitución |
+| U02 | Binomial Wright–Fisher, flujo génico, divergencia y barreras | deriva, fijación, cuello de botella, aislamiento, introgresión |
+| U03 | Alineación, Hamming, Jukes–Cantor, UPGMA y límites | homología, ortólogo, parálogo, clado, ultramétrica |
+| U04 | Estructuras celulares, metabolismo, crecimiento, virus y medición | nucleoide, pared, cápside, tropismo, viabilidad |
+| U05 | Microbiota, composición, diversidad, balance y estabilidad | microbioma, nicho, entropía, homeostasis, feedback |
+
+## Formulario
+
+- Frecuencia A: $p=(2n_{AA}+n_{Aa})/(2N)$; Hardy–Weinberg: $p^2,2pq,q^2$, $q=1-p$.
+- Selección: $\bar w=p^2w_{AA}+2pqw_{Aa}+q^2w_{aa}$; $p'=(p^2w_{AA}+pqw_{Aa})/\bar w$.
+- Mutación: $p'=p(1-u)+(1-p)v$; equilibrio $v/(u+v)$.
+- Wright–Fisher: $K\mid p\sim\mathrm{Bin}(2N,p)$; $p'=K/(2N)$; varianza $pq/(2N)$; $E[H_t]=H_0(1-1/(2N))^t$.
+- Flujo: $p'=(1-m)p+mp_m$; intercambio simétrico $D'=(1-2m)D$.
+- Estructura: $F_{ST}=(H_T-H_S)/H_T$ para definición ideal y $H_T>0$.
+- Hamming: $d_H=\sum I(x_i\ne y_i)$; p-distancia $d_H/L$; Jukes–Cantor $d=-3\ln(1-4p/3)/4$ con p<0,75.
+- UPGMA: distancia de unión ponderada por tamaños; altura $d/2$.
+- Crecimiento: $N=N_0e^{rt}$; logística $N=K/[1+(K/N_0-1)e^{-rt}]$.
+- Medición: $r=v+(u-v)f$; identificabilidad si $u\ne v$.
+- Composición: $p_i=x_i/\sum x_j$; Shannon $H=-\sum p_i\ln p_i$; Simpson concentración $\sum p_i^2$; Bray–Curtis $B=\sum|x_i-y_i|/\sum(x_i+y_i)$.
+- Balance: $\dot x=J-kx$; $x_*=J/k$ y $x(t)=x_*+(x_0-x_*)e^{-kt}$; τ=1/k. Euler estable en relajación si $0<hk<2$.
+
+## Repaso activo
+
+Construye tus propias definiciones antes de abrir las soluciones. Explica qué hipótesis hace que una fórmula deje de valer. Reconstruye un árbol de cuatro hojas, una tabla de abundancias absolutas y proporciones, y un balance físico con unidades. Relaciona cada observable con el procedimiento que lo mide. Diferencia variación, mecanismo e identificación causal. Las evaluaciones formales permanecen fuera del sitio.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Laboratorio y proyecto](lab.qmd)
+
+[Siguiente: Bibliografía y recursos →](resources.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

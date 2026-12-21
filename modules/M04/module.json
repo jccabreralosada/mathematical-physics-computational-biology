@@ -1,0 +1,297 @@
+{
+  "id": "M04",
+  "title": "Evolución, microbiología y sistemas",
+  "axis": "Fundamentos",
+  "curriculum_version": "3.1",
+  "study_hours": 20,
+  "prerequisites": [
+    {
+      "id": "M03",
+      "gate": "M03-g",
+      "objective_ids": [
+        "M03.U05.L01.O01",
+        "M03.U05.L02.O01",
+        "M03.U06.L02.O01"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "M04.U01",
+      "title": "Genética de poblaciones y selección",
+      "hours": 4,
+      "lesson_ids": [
+        "M04.U01.L01",
+        "M04.U01.L02"
+      ]
+    },
+    {
+      "id": "M04.U02",
+      "title": "Deriva, flujo génico y especiación",
+      "hours": 4,
+      "lesson_ids": [
+        "M04.U02.L01",
+        "M04.U02.L02"
+      ]
+    },
+    {
+      "id": "M04.U03",
+      "title": "Filogenética y comparación molecular",
+      "hours": 4,
+      "lesson_ids": [
+        "M04.U03.L01",
+        "M04.U03.L02"
+      ]
+    },
+    {
+      "id": "M04.U04",
+      "title": "Microbiología y virus",
+      "hours": 4,
+      "lesson_ids": [
+        "M04.U04.L01",
+        "M04.U04.L02"
+      ]
+    },
+    {
+      "id": "M04.U05",
+      "title": "Microbiota, homeostasis y sistemas",
+      "hours": 4,
+      "lesson_ids": [
+        "M04.U05.L01",
+        "M04.U05.L02"
+      ]
+    }
+  ],
+  "required_objectives": [
+    "M04.U01.L01.O01",
+    "M04.U01.L01.O02",
+    "M04.U01.L01.O03",
+    "M04.U01.L02.O01",
+    "M04.U01.L02.O02",
+    "M04.U01.L02.O03",
+    "M04.U02.L01.O01",
+    "M04.U02.L01.O02",
+    "M04.U02.L01.O03",
+    "M04.U02.L02.O01",
+    "M04.U02.L02.O02",
+    "M04.U02.L02.O03",
+    "M04.U03.L01.O01",
+    "M04.U03.L01.O02",
+    "M04.U03.L01.O03",
+    "M04.U03.L02.O01",
+    "M04.U03.L02.O02",
+    "M04.U03.L02.O03",
+    "M04.U04.L01.O01",
+    "M04.U04.L01.O02",
+    "M04.U04.L01.O03",
+    "M04.U04.L02.O01",
+    "M04.U04.L02.O02",
+    "M04.U04.L02.O03",
+    "M04.U05.L01.O01",
+    "M04.U05.L01.O02",
+    "M04.U05.L01.O03",
+    "M04.U05.L02.O01",
+    "M04.U05.L02.O02",
+    "M04.U05.L02.O03"
+  ],
+  "source_ids": [
+    "berkeley_evo",
+    "bio2",
+    "gapdh_human",
+    "gapdh_mouse",
+    "hhmi_phylo",
+    "hmp2012",
+    "klug2006",
+    "microbiology",
+    "uniprot_gapdh_human",
+    "uniprot_gapdh_mouse",
+    "xiong2006"
+  ],
+  "project_ids": [
+    "M04.P01"
+  ],
+  "coverage": [
+    {
+      "topic": "Calcular frecuencias alélicas y genotípicas",
+      "lesson_ids": [
+        "M04.U01.L01"
+      ]
+    },
+    {
+      "topic": "Demostrar el equilibrio de Hardy–Weinberg",
+      "lesson_ids": [
+        "M04.U01.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar discrepancias y mezcla poblacional",
+      "lesson_ids": [
+        "M04.U01.L01"
+      ]
+    },
+    {
+      "topic": "Explicar aptitud, herencia y tipos de selección",
+      "lesson_ids": [
+        "M04.U01.L02"
+      ]
+    },
+    {
+      "topic": "Derivar recurrencias de selección y mutación",
+      "lesson_ids": [
+        "M04.U01.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar equilibrio y evidencia molecular",
+      "lesson_ids": [
+        "M04.U01.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir deriva, efecto fundador y migración",
+      "lesson_ids": [
+        "M04.U02.L01"
+      ]
+    },
+    {
+      "topic": "Derivar momentos Wright–Fisher y pérdida de diversidad",
+      "lesson_ids": [
+        "M04.U02.L01"
+      ]
+    },
+    {
+      "topic": "Comparar trayectorias aleatorias y flujo génico",
+      "lesson_ids": [
+        "M04.U02.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir criterios de especie y barreras",
+      "lesson_ids": [
+        "M04.U02.L02"
+      ]
+    },
+    {
+      "topic": "Derivar divergencia local y estructura FST",
+      "lesson_ids": [
+        "M04.U02.L02"
+      ]
+    },
+    {
+      "topic": "Evaluar evidencia de aislamiento y reloj molecular",
+      "lesson_ids": [
+        "M04.U02.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir homología, ortología y paralogía",
+      "lesson_ids": [
+        "M04.U03.L01"
+      ]
+    },
+    {
+      "topic": "Demostrar Hamming y derivar Jukes–Cantor",
+      "lesson_ids": [
+        "M04.U03.L01"
+      ]
+    },
+    {
+      "topic": "Derivar algoritmo de alineación y discutir límites",
+      "lesson_ids": [
+        "M04.U03.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar topología, raíces y ramas",
+      "lesson_ids": [
+        "M04.U03.L02"
+      ]
+    },
+    {
+      "topic": "Derivar y ejecutar UPGMA, verificar ultrametricidad",
+      "lesson_ids": [
+        "M04.U03.L02"
+      ]
+    },
+    {
+      "topic": "Comparar dos genes de referencia y discutir soporte",
+      "lesson_ids": [
+        "M04.U03.L02"
+      ]
+    },
+    {
+      "topic": "Comparar estructura de bacterias, arqueas y eucariotas",
+      "lesson_ids": [
+        "M04.U04.L01"
+      ]
+    },
+    {
+      "topic": "Derivar modelos exponencial y logístico",
+      "lesson_ids": [
+        "M04.U04.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir evidencia de estructura, función y actividad",
+      "lesson_ids": [
+        "M04.U04.L01"
+      ]
+    },
+    {
+      "topic": "Explicar arquitectura viral y dependencia de huésped",
+      "lesson_ids": [
+        "M04.U04.L02"
+      ]
+    },
+    {
+      "topic": "Derivar modelo de observación imperfecta",
+      "lesson_ids": [
+        "M04.U04.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir detección, actividad y respuesta inmune",
+      "lesson_ids": [
+        "M04.U04.L02"
+      ]
+    },
+    {
+      "topic": "Explicar nicho, microbiota y relaciones con huésped",
+      "lesson_ids": [
+        "M04.U05.L01"
+      ]
+    },
+    {
+      "topic": "Derivar composiciones y propiedades de diversidad",
+      "lesson_ids": [
+        "M04.U05.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar datos ómicos relativos y límites causales",
+      "lesson_ids": [
+        "M04.U05.L01"
+      ]
+    },
+    {
+      "topic": "Identificar variables, flujos y realimentación",
+      "lesson_ids": [
+        "M04.U05.L02"
+      ]
+    },
+    {
+      "topic": "Derivar balance, solución y estabilidad numérica",
+      "lesson_ids": [
+        "M04.U05.L02"
+      ]
+    },
+    {
+      "topic": "Relacionar modelo con fisiología normal y sistemas",
+      "lesson_ids": [
+        "M04.U05.L02"
+      ]
+    }
+  ],
+  "status": "in_review",
+  "content_version": "0.1.0"
+}

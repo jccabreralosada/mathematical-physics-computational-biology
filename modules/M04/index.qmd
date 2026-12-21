@@ -1,0 +1,47 @@
+---
+title: "M04 · Evolución, microbiología y sistemas"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › M04
+:::
+
+<!-- study-location:end -->
+
+::: {.callout-important}
+## En revisión
+Material de referencia en desarrollo. No habilita el inicio formal del programa ni sustituye la revisión académica.
+:::
+
+**20 horas · 5 unidades · 10 lecciones · 30 objetivos.** Prerrequisito [M03](../M03/index.qmd), genética mendeliana, mutación y expresión; se retoman M01 y M02 para metabolismo, membranas y señales. Desde el cambio de frecuencias en poblaciones hasta comunidades microbianas y sistemas regulados. Cada lección contiene teoría, derivaciones, ejemplos y prácticas autocontenidas; las referencias son complementarias. El laboratorio usa Python estándar y anotaciones públicas de genes normales.
+
+## Ruta
+
+- [Genética de poblaciones y selección](U01/index.qmd) — 4 h
+- [Deriva, flujo génico y especiación](U02/index.qmd) — 4 h
+- [Filogenética y comparación molecular](U03/index.qmd) — 4 h
+- [Microbiología y virus](U04/index.qmd) — 4 h
+- [Microbiota, homeostasis y sistemas](U05/index.qmd) — 4 h
+
+## Material de estudio
+
+- [Laboratorio y proyecto comparativo](lab.qmd).
+- [Repaso y formulario](review.qmd).
+- [Bibliografía y recursos](resources.qmd).
+- Evaluación formal independiente por chat, después de autorizar estudio; rúbrica 25/15/25/20/15 y mínimo 90 con objetivos críticos.
+
+El eje inmunitario se desarrolla desde barreras, reconocimiento y tolerancia normal. No se hace inferencia clínica ni se utilizan datos de pacientes. Las puertas B01–B03 se mantienen.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Bibliografía y recursos](../M03/resources.qmd)
+
+[Siguiente: U01 · Genética de poblaciones y selección →](U01/index.qmd)
+
+[Programa completo](../../curriculum.qmd)
+:::
+
+<!-- study-navigation:end -->

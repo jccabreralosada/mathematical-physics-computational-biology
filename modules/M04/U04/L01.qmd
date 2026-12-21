@@ -1,0 +1,129 @@
+---
+id: "M04.U04.L01"
+title: "Microorganismos, metabolismo y crecimiento"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 120
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M04.U03.L02"]
+objectives: [{"id": "M04.U04.L01.O01", "level": "fundamental", "critical": true, "description": "Comparar estructura de bacterias, arqueas y eucariotas"}, {"id": "M04.U04.L01.O02", "level": "rigorous", "critical": false, "description": "Derivar modelos exponencial y logístico"}, {"id": "M04.U04.L01.O03", "level": "advanced", "critical": false, "description": "Distinguir evidencia de estructura, función y actividad"}]
+sources: ["microbiology", "bio2"]
+assets: ["assets/m04/microbes.png"]
+labs: ["M04.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M04](../index.qmd) › [U04](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M04.U04.L01 · 120 min orientativos.** Incluye teoría, resolución, laboratorio y repaso.
+
+- Comparar estructura de bacterias, arqueas y eucariotas.
+- Derivar modelos exponencial y logístico.
+- Distinguir evidencia de estructura, función y actividad.
+
+## Nivel fundamental
+
+### 1. Motivación: microorganismos son sistemas celulares diversos
+Microbiología estudia organismos microscópicos y entidades acelulares relacionadas. Microorganismo no significa patógeno. Hay bacterias, arqueas, eucariotas microscópicos y virus (estos últimos no son células). Algunos participan en ciclos de carbono y nitrógeno, degradación de materia, simbiosis y microbiota. La clasificación por dominios separa Bacteria, Archaea y Eukarya según relaciones evolutivas, no tamaño o peligrosidad. Una bacteria no es una célula animal reducida: comparte membrana, información genética, ribosomas y metabolismo, pero tiene organización y envolturas distintas.
+
+### 2. Estructura, función y diversidad
+En bacterias, membrana plasmática delimita citoplasma y mantiene gradientes electroquímicos; cromosoma suele ser circular pero existen excepciones; el nucleoide no está rodeado por envoltura nuclear. Plásmidos son replicones extracromosómicos, no siempre presentes. Ribosomas bacterianos 70S (subunidades 30S y 50S) traducen ARN; S es unidad sedimentación, no masa aditiva. Pared con peptidoglucano contribuye a resistencia mecánica y forma; algunas bacterias carecen de pared. En bacterias grampositivas típicas hay capa gruesa de peptidoglucano; gramnegativas típicas poseen membrana externa y capa delgada en periplasma. Gram es resultado de una tinción y tiene excepciones.
+
+Arqueas poseen membranas con lípidos unidos por enlaces éter a glicerol de estereoquímica característica; no tienen peptidoglucano bacteriano típico; maquinaria de información presenta similitudes con eucariotas. Eucariotas microscópicos incluyen hongos unicelulares y diversos protistas; contienen núcleo y organelos, con formas de nutrición y reproducción diversas. Hongos suelen poseer pared de glucanos y quitina; protistas no constituyen un único linaje natural. Ni arqueas ni bacterias son «inferiores» a eucariotas: cada linaje tiene historia.
+
+![Cortes esquemáticos típicos; colores indican capas, no a escala. Espacios separan capas para visualizar, no representan todos los componentes.](../../../assets/m04/microbes.png){fig-alt="Cortes esquemáticos típicos; colores indican capas, no a escala. Espacios separan capas para visualizar, no representan todos los componentes."}
+
+## Nivel riguroso
+
+### 3. Metabolismo, energía y nicho
+Recuerda de M01: ATP y gradientes acoplan procesos. Fuente de energía puede ser luz (fototrofía) o transformaciones químicas (quimiotrofía); fuente de electrones puede ser compuestos orgánicos o inorgánicos; fuente de carbono orgánica (heterotrofía) o CO2 (autotrofía). Son ejes distintos. Respiración utiliza cadena de transporte electrónico y aceptor final, que no necesariamente es oxígeno. Fermentación regenera cofactores mediante reacciones internas y obtiene ATP por fosforilación a nivel de sustrato en casos típicos. Respiración anaerobia y fermentación no son sinónimos. Nicho incluye recursos, condiciones, interacciones y espacio donde el organismo mantiene su población. La diversidad metabólica explica complementariedad en comunidades y ciclos biogeoquímicos.
+
+### 4. Reproducción y crecimiento: modelo matemático ideal
+Fisión binaria divide una célula en dos hijas; duplicación de ADN y segregación son procesos coordinados, no mitosis eucariótica. Consideremos población abstracta N(t) con tasa específica neta constante r (tiempo⁻¹). Durante intervalo pequeño dt se esperan incrementos rN dt. Límite determinista $\dot N=rN$. Para N>0 se separan variables: $dN/N=r\,dt$, integramos desde N0 hasta N(t), $\ln N(t)-\ln N_0=rt$, exponenciamos $N=N_0 e^{rt}$. Si r>0, al imponer N=2N0 resulta tiempo de duplicación ln2/r. Si r=0 permanece; r<0 decrece. N=0 es solución cero. N es una esperanza o aproximación continua; no implica fracciones físicas de células. Este modelo es abstracto, no una receta de cultivo.
+
+### 5. Capacidad de carga y modelo logístico
+Suponemos tasa per cápita disminuye linealmente con N por limitación agregada: $\dot N=rN(1-N/K)$, r>0, K>0. K tiene unidades de N. No es ley universal: recursos, flujos y otros organismos pueden cambiar K. Para 0<N<K, separar
+
+$$\frac{dN}{N(1-N/K)}=\left(\frac1N+\frac1{K-N}\right)dN=r\,dt.$$
+
+Integrar $\ln N-\ln(K-N)=rt+C$, despejar razón $N/(K-N)=N_0 e^{rt}/(K-N_0)$ y resolver:
+
+$$N(t)=\frac{K}{1+(K/N_0-1)e^{-rt}}.$$
+
+La expresión también es válida para N0>K y t≥0. N0=K es equilibrio; N0=0 solución cero aparte. Para 0<N<K, derivada positiva; para N>K negativa. Así K atrae estados positivos, cero es inestable frente a incremento. Máxima tasa absoluta: derivar $f(N)=rN-rN^2/K$; $f'=r-2rN/K$, cero N=K/2, $f''=-2r/K<0$. No confundir tasa absoluta y per cápita.
+
+### 6. Observación y medida
+Microscopía cuenta objetos distinguibles; una colonia no equivale necesariamente a una célula (agrupaciones, viabilidad y condiciones de observación); señal óptica puede responder a turbidez, no solo número; ADN puede persistir cuando células ya no son viables. Si concentración C=250 objetos/mL y volumen V=2 mL, estimación N=CV=500 objetos bajo homogeneidad. Diferenciar unidades y muestreo. Modelos de crecimiento no estiman un r intrínseco si hay cambios de flujo, dispersión o medición. En el laboratorio usamos cantidades abstractas y fórmulas, no microorganismos reales.
+
+## Nivel avanzado
+
+### 7. Transferencia horizontal
+Además de herencia vertical, bacterias y arqueas pueden adquirir material hereditario por mecanismos naturales: transformación (captación de ADN ambiental), transducción (mediación por virus) y conjugación (transferencia asociada a contacto celular). No toda transferencia se mantiene ni produce función. Esta historia puede diferir del árbol de especies y justificar redes y análisis genómico. La selección puede afectar variantes ya presentes; no deducimos función de presencia de un gen.
+
+### 8. Aplicación bioingeniería/biomedicina
+En sistemas de tratamiento de agua o biorreactores, balance de masa y recursos relaciona población con flujo; en el organismo humano, superficies, nutrientes, epitelio e inmunidad forman nichos distintos. Un patrón de crecimiento celular normal o microorganismos ambientales no define riesgo clínico ni colonización. B01–B03 estudiarán mecanismos fisiológicos y patológicos. Se excluyen procedimientos experimentales de propagación.
+
+### 9. Límites
+La logística aparece en difusión de productos o crecimiento de población social como modelo agregado, pero K no es necesariamente recurso fijo y las decisiones sociales no equivalen a fisión. En física, flujo y conservación ayudan a plantear balances.
+
+## Práctica y cierre
+
+### 10. Ejemplo guiado
+Población abstracta N0=100 unidades, K=500 y r=0,2 por unidad temporal. En t=0, denominador 1+4=5, N=100. Si N=250, tasa 0,2·250·(1−0,5)=25 unidades/tiempo. A t muy grande N→500. En modelo exponencial, N no se satura.
+
+### 11. Ejercicios independientes
+1. Modelo abstracto N0=25, r=0,1, t=10: N exponencial.
+2. K=80, N=100, r=0,5: signo y valor de derivada logística.
+3. Distingue marcador de ADN y viabilidad.
+
+<details>
+<summary>Soluciones paso a paso</summary>
+
+1. rt=1, N=25e≈67,96 unidades.
+2. Factor 1−100/80=−0,25; tasa=0,5·100·(−0,25)=−12,5 unidades/tiempo. Sistema retorna hacia K bajo modelo.
+3. ADN detectado es evidencia de molécula; viabilidad requiere capacidad funcional o reproductiva medida con método apropiado. No hay equivalencia lógica.
+
+</details>
+
+### 12. Integración
+Compara bacterias, arqueas y eucariotas microscópicos por envoltura, genoma, ribosomas y metabolismo; indica excepción a cada típica generalización.
+
+### 13. Laboratorio
+Evalúa exponencial y logística abstractas; verifica equilibrios, dimensiones y tasa máxima.
+
+### 14. Evaluación
+Derivar soluciones y distinguir estructura/proceso/observación; interpretar límites del modelo.
+
+### 15. Cierre
+Glosario: prokaryote, cell wall, nucleoid, plasmid, carrying capacity, horizontal gene transfer. No confundir microbio con patógeno ni detección con actividad.
+
+
+## Referencias
+
+Fuentes de fundamentación: [@microbiology] [@bio2]. Las lecturas específicas se encuentran en [Bibliografía y recursos](../resources.qmd).
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U04 · Microbiología y virus](index.qmd)
+
+[Siguiente: L02 · Virus, huésped y medición molecular →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

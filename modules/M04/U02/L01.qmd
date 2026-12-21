@@ -1,0 +1,133 @@
+---
+id: "M04.U02.L01"
+title: "Deriva genética y flujo génico"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 120
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M04.U01.L02"]
+objectives: [{"id": "M04.U02.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir deriva, efecto fundador y migración"}, {"id": "M04.U02.L01.O02", "level": "rigorous", "critical": false, "description": "Derivar momentos Wright–Fisher y pérdida de diversidad"}, {"id": "M04.U02.L01.O03", "level": "advanced", "critical": false, "description": "Comparar trayectorias aleatorias y flujo génico"}]
+sources: ["bio2", "klug2006", "berkeley_evo"]
+assets: ["assets/m04/drift.png"]
+labs: ["M04.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M04](../index.qmd) › [U02](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M04.U02.L01 · 120 min orientativos.** Incluye teoría, resolución, laboratorio y repaso.
+
+- Distinguir deriva, efecto fundador y migración.
+- Derivar momentos Wright–Fisher y pérdida de diversidad.
+- Comparar trayectorias aleatorias y flujo génico.
+
+## Nivel fundamental
+
+### 1. Motivación: azar y tamaño finito
+Incluso si alelos tienen idéntica aptitud, sus representantes pueden dejar números distintos de descendientes por azar. Deriva genética (genetic drift) es fluctuación de frecuencia por muestreo finito de copias heredadas. En población pequeña, perder al azar un alelo puede ser frecuente; en una grande, frecuencia fluctúa menos por generación. Efecto fundador: nueva población parte de pocos individuos; cuello de botella: reducción pronunciada del tamaño. En ambos puede disminuir diversidad y cambiar composición sin ventaja adaptativa. No garantizan pérdida de un alelo específico.
+
+### 2. Flujo génico y estructura
+Flujo génico (gene flow) es transferencia efectiva de variantes entre poblaciones mediante reproducción o intercambio hereditario. Migrar físicamente sin aportar copias al acervo no basta. Si población recibe parte de sus copias de otro grupo, frecuencia puede acercarse a fuente. Poblaciones permanecen diferenciadas por barreras geográficas, ecología, reproducción, selección divergente o deriva. Distingue frecuencia local de promedio regional.
+
+## Nivel riguroso
+
+### 3. Wright–Fisher: distribución de transición
+N diploides ideales, 2N copias en generación siguiente; no selección, mutación ni migración. Muestreamos copias independientemente con reemplazo de generación actual. Condicionada a frecuencia $p_t$, indicador $X_i$ vale 1 para A con probabilidad p, 0 de otro modo. Suma K binomial:
+
+$$P(K=k\mid p_t)=\binom{2N}{k}p_t^k(1-p_t)^{2N-k}.$$
+
+Cada patrón con k unos tiene probabilidad $p_t^k(1-p_t)^{2N-k}$ y hay $\binom{2N}{k}$ patrones. $p_{t+1}=K/(2N)$. Como $E[X_i]=p_t$ y $E[X_i^2]=p_t$, varianza de indicador=$p_t(1-p_t)$. Independencia implica covarianzas cero; sumar y escalar da
+
+$$E[p_{t+1}\mid p_t]=p_t,$$
+$$\mathrm{Var}(p_{t+1}\mid p_t)=\frac{p_t(1-p_t)}{2N}.$$
+
+Es promedio sobre trayectorias posibles, no conservación exacta en una. Desviación típica p=0,5 N=20 es $\sqrt{0,25/40}=0,0791$; N=200 es 0,025. Tamaño efectivo $N_e$ resume intensidad de deriva bajo un modelo; varía con desigualdad reproductiva, estructura e historia y no necesariamente igual a censo.
+
+![Seis trayectorias simuladas por panel, semillas 20–25; cada color una realización; N=20 frente a N=200.](../../../assets/m04/drift.png){fig-alt="Seis trayectorias simuladas por panel, semillas 20–25; cada color una realización; N=20 frente a N=200."}
+
+### 4. Pérdida esperada de diversidad
+Heterocigosis potencial $H_t=2p_t(1-p_t)$ es probabilidad de dos copias independientes distintas. Condicionando en p y usando $E[p_{t+1}^2]=\mathrm{Var}(p_{t+1})+p_t^2$,
+
+$$E[H_{t+1}\mid p_t]=2[p_t-p_t^2-p_t(1-p_t)/(2N)]$$
+$$=H_t(1-1/(2N)).$$
+
+Promediando y repitiendo, $E[H_t]=H_0(1-1/(2N))^t$ para N constante. N=20 p0=0,5, 20 generaciones: 0,5·0,975²⁰≈0,301. N=200 da 0,476. Dos genes del mismo linaje pueden compartir historia; sitios no siempre independientes.
+
+### 5. Fijación y pérdida
+Estados 0 y 1 son absorbentes: no pueden abandonarse en este modelo. Para estado interior, probabilidad de saltar a extremo en un paso es $p^{2N}+(1-p)^{2N}>0$. Como estados finitos, mínimo c positivo. Probabilidad de seguir interior tras t pasos ≤$(1-c)^t$, que tiende a cero. Se alcanza extremo casi seguramente. Por iteración de esperanza condicional $E[p_t]=p_0$. Como p_t acotado converge a indicador de fijación, su esperanza límite es probabilidad de fijación (resultado de convergencia acotada que se formaliza en A02). Luego $P(\text{fijación})=p_0$. No implica ventaja.
+
+### 6. Migración y solución
+Fracción m de copias de fuente con frecuencia $p_m$. Por probabilidad total $p'=(1-m)p+mp_m$. Restar equilibrio $p_m$: $p'-p_m=(1-m)(p-p_m)$; iterar $p_t=p_m+(p_0-p_m)(1-m)^t$. Con m=0 se conserva p; m=1 reemplaza todo; m=0,1, p0=0,2, fuente 0,8, p1=0,26. Dos poblaciones intercambian fracción m simétricamente: $p_1'=(1-m)p_1+mp_2$, análogo para 2. Diferencia resulta $(1-2m)(p_1-p_2)$ y media se conserva. m=1 intercambia frecuencias completas: la diferencia cambia signo sin disminuir.
+
+## Nivel avanzado
+
+### 7. Simulación estocástica
+Dado K inicial, repetir 2N sorteos Bernoulli con probabilidad K/(2N), escalar conteo nuevo. Coste O(NT) por trayectoria T pasos. Semilla fija reproduce realización; muchas réplicas aproximan esperanza. Incrementos dependen del estado, varianza cero en extremos. A03/A04 estudiarán Markov y difusión continua, que exige reescalar tiempo y demostrar condiciones. No asumimos ruido gaussiano aditivo constante.
+
+### 8. Interpretación biológica
+Poca diversidad puede deberse a cuello de botella, selección, flujo génico, muestreo, región genómica o ligamiento. Comparar múltiples loci y estructura antes de inferir mecanismo. En datos médicos, muestra sesgada por centro o ascendencia no permite generalizar frecuencia. No inferir función inmune o enfermedad desde fluctuación neutral.
+
+### 9. Analogía física
+La caminata aleatoria M02 comparte eventos aleatorios y varianza, pero posición no acotada en modelo elemental. En deriva p está acotada [0,1] y amplitud depende de p. No hay fuerza mecánica de deriva.
+
+## Práctica y cierre
+
+### 10. Ejemplo guiado
+N=2, p=0,5. K cuatro ensayos. P(K=2)=6/16=0,375; K=0 o 4 tiene 1/16 cada uno, absorción inmediata 1/8. E(p')=0,5, varianza=0,25/4=0,0625, desviación 0,25. Promedio no describe resultado único.
+
+### 11. Ejercicios independientes
+1. N=50 p=0,2: desviación típica.
+2. H0=0,4 N=10: esperanza tras dos generaciones.
+3. p0=0,8, fuente 0,2, m=0,25: p1 y p2.
+
+<details>
+<summary>Soluciones paso a paso</summary>
+
+1. Varianza=0,2·0,8/100=0,0016; raíz=0,04.
+2. Factor 1−1/20=0,95; esperanza=0,4·0,95²=0,361.
+3. p1=0,75·0,8+0,25·0,2=0,65. p2=0,75·0,65+0,05=0,5375. También 0,2+0,6·0,75².
+
+</details>
+
+### 12. Integración
+Explica cómo Hardy–Weinberg dentro de grupos puede coexistir con cambio de p entre generaciones. Predicciones para distinguir mezcla y deriva ideal.
+
+### 13. Laboratorio
+Ejecuta trayectorias neutrales y compara media y heterocigosis empírica con fórmula; cambia semilla.
+
+### 14. Evaluación
+Derivar momentos condicionales, pérdida esperada y mezcla; identificar datos que faltan antes de inferir mecanismo.
+
+### 15. Cierre
+Glosario: drift, fixation, bottleneck, founder effect, gene flow, effective population size. No confundir azar con error instrumental. Repasa recurrencia y condiciones.
+
+
+## Referencias
+
+Fuentes de fundamentación: [@bio2] [@klug2006] [@berkeley_evo]. Las lecturas específicas se encuentran en [Bibliografía y recursos](../resources.qmd).
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U02 · Deriva, flujo génico y especiación](index.qmd)
+
+[Siguiente: L02 · Especiación y diferenciación →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

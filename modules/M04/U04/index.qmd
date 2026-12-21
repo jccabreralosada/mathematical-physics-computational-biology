@@ -1,0 +1,30 @@
+---
+title: "Microbiología y virus"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M04](../index.qmd) › U04
+:::
+
+<!-- study-location:end -->
+
+**M04.U04 · 4 horas orientativas.**
+
+- [Microorganismos, metabolismo y crecimiento](L01.qmd) (120 min)
+- [Virus, huésped y medición molecular](L02.qmd) (120 min)
+
+Reconstruye definiciones y derivaciones sin apuntes, completa ejercicios y contrasta resultados. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Árboles filogenéticos y comparación interespecies](../U03/L02.qmd)
+
+[Siguiente: L01 · Microorganismos, metabolismo y crecimiento →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

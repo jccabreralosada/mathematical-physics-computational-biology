@@ -1,0 +1,30 @@
+---
+title: "Deriva, flujo génico y especiación"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M04](../index.qmd) › U02
+:::
+
+<!-- study-location:end -->
+
+**M04.U02 · 4 horas orientativas.**
+
+- [Deriva genética y flujo génico](L01.qmd) (120 min)
+- [Especiación y diferenciación](L02.qmd) (120 min)
+
+Reconstruye definiciones y derivaciones sin apuntes, completa ejercicios y contrasta resultados. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Selección natural y evolución molecular](../U01/L02.qmd)
+
+[Siguiente: L01 · Deriva genética y flujo génico →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

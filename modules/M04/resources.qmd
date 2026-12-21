@@ -1,0 +1,47 @@
+---
+title: "Bibliografía y recursos M04"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M04](index.qmd) › Bibliografía y recursos
+:::
+
+<!-- study-location:end -->
+
+Las referencias permiten contrastar o ampliar lo explicado en el sitio. Ningún libro comercial, sitio externo o video es requisito para resolver las actividades publicadas.
+
+## Bibliografía por unidad
+
+| Unidad | Texto privado y secciones de interés | Recurso abierto |
+|---|---|---|
+| U01 | Klug, Cummings y Spencer, *Conceptos de genética*, 8.ª ed. (2006), cap. 25, pp. 725–738; 25.1–25.6 | [OpenStax Biology 2e, 19.1](https://openstax.org/books/biology-2e/pages/19-1-population-evolution), [19.2](https://openstax.org/books/biology-2e/pages/19-2-population-genetics); [Understanding Evolution](https://evolution.berkeley.edu/evolution-101/mechanisms-the-processes-of-evolution/) |
+| U02 | Klug, cap. 25, pp. 738–744, secciones 25.6–25.9; cap. 26, pp. 751–765, 26.1–26.5 | [OpenStax 18](https://openstax.org/books/biology-2e/pages/18-introduction), [19.2](https://openstax.org/books/biology-2e/pages/19-2-population-genetics), Berkeley Evo 101 |
+| U03 | Klug, cap. 26, pp. 765–768, sección 26.6; Xiong, *Essential Bioinformatics* (2006), cap. 3, pp. 31–49, cap. 10, pp. 127–141 y cap. 11, pp. 142–169 | [OpenStax 20](https://openstax.org/books/biology-2e/pages/20-introduction); [HHMI, árboles a partir de ADN](https://www.biointeractive.org/es/classroom-resources/construyendo-rboles-filogen-ticos-partir-de-secuencias-de-adn) |
+| U04 | OpenStax *Microbiology*, caps. 3, 4 y 6 | [Estructura procariota 3.3](https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells), [Virus 6.1](https://openstax.org/books/microbiology/pages/6-1-viruses), [Crecimiento: Biology 2e, 45.3](https://openstax.org/books/biology-2e/pages/45-3-environmental-limits-to-population-growth) |
+| U05 | OpenStax *Microbiology*, 4.1; *Biology 2e*, 33.3 y 45 | [Microbiomas 4.1](https://openstax.org/books/microbiology/pages/4-1-prokaryote-habitats-relationships-and-microbiomes), [Homeostasis 33.3](https://openstax.org/books/biology-2e/pages/33-3-homeostasis) |
+
+Paginación impresa cotejada en las tablas de contenido privadas. Klug: páginas PDF = impresas +34, capítulos 25–26 completos como rango de consulta (PDF 759–808); se revisaron apartados seleccionados. Xiong: capítulos 3, 10–11, se verificó índice y se consultaron extractos de 10–11 sobre terminología y UPGMA. No se afirma lectura íntegra. Los libros privados no se redistribuyen. 
+
+## Artículos, multimedia y bases
+
+- [Human Microbiome Project Consortium (2012)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3564958/), DOI 10.1038/nature11234. Lee objetivos, diseño, diferencias taxonómicas/funcionales y limitaciones. El sitio explica composición y diversidad independientemente de este artículo.
+- [HHMI BioInteractive en español](https://www.biointeractive.org/es/classroom-resources/construyendo-rboles-filogen-ticos-partir-de-secuencias-de-adn), animación/interactivo de árboles y alineación. Complemento visual gratuito.
+- [Berkeley, Understanding Evolution](https://evolution.berkeley.edu/evolution-101/mechanisms-the-processes-of-evolution/): selección, mutación, migración y deriva. Consulta los ejemplos después de reconstruir las derivaciones.
+- NCBI Gene [2597](https://www.ncbi.nlm.nih.gov/gene/2597) y [14433](https://www.ncbi.nlm.nih.gov/gene/14433); UniProt [P04406](https://www.uniprot.org/uniprotkb/P04406) y [P16858](https://www.uniprot.org/uniprotkb/P16858), secuencia idéntica en [UniRef100_P16858](https://www.uniprot.org/uniref/UniRef100_P16858). Datos públicos de referencia, consulta 21-12-2026. Ver [términos de UniProt](https://www.uniprot.org/help/license). Secuencias y checksums registrados en el laboratorio.
+
+
+Licencia de datos UniProt: CC BY 4.0 para partes protegibles según [NCBI PubChem, ficha de fuente UniProt](https://pubchem.ncbi.nlm.nih.gov/source/UniProt). Atribución al UniProt Consortium; se conservaron secuencias y se calculó alineación propia.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Repaso y formulario](review.qmd)
+
+[Consultar el programa completo →](../../curriculum.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

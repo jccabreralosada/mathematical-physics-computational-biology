@@ -12,6 +12,7 @@ project:
     - modules/M01/**/*.qmd
     - modules/M02/**/*.qmd
     - modules/M03/**/*.qmd
+    - modules/M04/**/*.qmd
   resources:
     - labs/M01/M01.ipynb
     - labs/M01/model.py
@@ -22,6 +23,9 @@ project:
     - labs/M03/M03.ipynb
     - labs/M03/model.py
     - labs/M03/README.md
+    - labs/M04/M04.ipynb
+    - labs/M04/model.py
+    - labs/M04/README.md
 website:
   title: "Física matemática y biología computacional"
   site-url: https://jccabreralosada.github.io/mathematical-physics-computational-biology/
@@ -194,6 +198,56 @@ website:
                     href: modules/M03/review.qmd
                   - text: "Bibliografía y recursos"
                     href: modules/M03/resources.qmd
+              - section: "M04 · Evolución, microbiología y sistemas"
+                contents:
+                  - text: "Índice del módulo"
+                    href: modules/M04/index.qmd
+                  - section: "U01 · Genética de poblaciones y selección"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M04/U01/index.qmd
+                      - text: "L01 · Frecuencias alélicas y equilibrio de Hardy–Weinberg"
+                        href: modules/M04/U01/L01.qmd
+                      - text: "L02 · Selección natural y evolución molecular"
+                        href: modules/M04/U01/L02.qmd
+                  - section: "U02 · Deriva, flujo génico y especiación"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M04/U02/index.qmd
+                      - text: "L01 · Deriva genética y flujo génico"
+                        href: modules/M04/U02/L01.qmd
+                      - text: "L02 · Especiación y diferenciación"
+                        href: modules/M04/U02/L02.qmd
+                  - section: "U03 · Filogenética y comparación molecular"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M04/U03/index.qmd
+                      - text: "L01 · Homología, alineación y distancia evolutiva"
+                        href: modules/M04/U03/L01.qmd
+                      - text: "L02 · Árboles filogenéticos y comparación interespecies"
+                        href: modules/M04/U03/L02.qmd
+                  - section: "U04 · Microbiología y virus"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M04/U04/index.qmd
+                      - text: "L01 · Microorganismos, metabolismo y crecimiento"
+                        href: modules/M04/U04/L01.qmd
+                      - text: "L02 · Virus, huésped y medición molecular"
+                        href: modules/M04/U04/L02.qmd
+                  - section: "U05 · Microbiota, homeostasis y sistemas"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M04/U05/index.qmd
+                      - text: "L01 · Microbiota y ecología de comunidades"
+                        href: modules/M04/U05/L01.qmd
+                      - text: "L02 · Homeostasis, retroalimentación y estabilidad"
+                        href: modules/M04/U05/L02.qmd
+                  - text: "Laboratorio y proyecto"
+                    href: modules/M04/lab.qmd
+                  - text: "Repaso y formulario"
+                    href: modules/M04/review.qmd
+                  - text: "Bibliografía y recursos"
+                    href: modules/M04/resources.qmd
           - text: "Formación científica avanzada (A01–A15) · planificado"
             href: curriculum.qmd#bloque-a
           - text: "Formación biomédica e inmunología (B01–B05) · planificado"

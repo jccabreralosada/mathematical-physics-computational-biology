@@ -155,3 +155,43 @@ assets:
     lesson: M03.U06.L02
     source: original, generado mediante scripts/figures_m03.py
     license: pendiente de definición
+  - path: assets/m04/hardy.png
+    lesson: M04.U01.L01
+    source: original, generado mediante scripts/figures_m04.py
+    license: pendiente de definición
+  - path: assets/m04/selection.png
+    lesson: M04.U01.L02
+    source: original, generado mediante scripts/figures_m04.py
+    license: pendiente de definición
+  - path: assets/m04/drift.png
+    lesson: M04.U02.L01
+    source: original, generado mediante scripts/figures_m04.py
+    license: pendiente de definición
+  - path: assets/m04/speciation.png
+    lesson: M04.U02.L02
+    source: original, generado mediante scripts/figures_m04.py
+    license: pendiente de definición
+  - path: assets/m04/homology.png
+    lesson: M04.U03.L01
+    source: original, generado mediante scripts/figures_m04.py
+    license: pendiente de definición
+  - path: assets/m04/tree.png
+    lesson: M04.U03.L02
+    source: original, generado mediante scripts/figures_m04.py
+    license: pendiente de definición
+  - path: assets/m04/microbes.png
+    lesson: M04.U04.L01
+    source: original, generado mediante scripts/figures_m04.py
+    license: pendiente de definición
+  - path: assets/m04/virus.png
+    lesson: M04.U04.L02
+    source: original, generado mediante scripts/figures_m04.py
+    license: pendiente de definición
+  - path: assets/m04/composition.png
+    lesson: M04.U05.L01
+    source: original, generado mediante scripts/figures_m04.py
+    license: pendiente de definición
+  - path: assets/m04/feedback.png
+    lesson: M04.U05.L02
+    source: original, generado mediante scripts/figures_m04.py
+    license: pendiente de definición

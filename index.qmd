@@ -4,7 +4,7 @@ subtitle: "Programa integral autodidacta · V3.1"
 ---
 ::: {.callout-important}
 ## Sitio piloto en construcción
-M01, M02 y M03 contienen 30 lecciones en revisión; 37 módulos continúan planificados. [M01: Química y bioquímica](modules/M01/index.qmd) · [M02: Biología celular](modules/M02/index.qmd) · [M03: Biología molecular y genética](modules/M03/index.qmd). El estudio comenzará después de validar los 40 módulos.
+M01, M02, M03 y M04 contienen 40 lecciones en revisión; 36 módulos continúan planificados. [M01: Química y bioquímica](modules/M01/index.qmd) · [M02: Biología celular](modules/M02/index.qmd) · [M03: Biología molecular y genética](modules/M03/index.qmd) · [M04: Evolución, microbiología y sistemas](modules/M04/index.qmd). El estudio comenzará después de validar los 40 módulos.
 :::
 
 De los fundamentos químicos, biológicos y matemáticos a la investigación matemática y la biología computacional avanzada, con aplicaciones en datos ómicos, medicina, física estadística y bioingeniería.
