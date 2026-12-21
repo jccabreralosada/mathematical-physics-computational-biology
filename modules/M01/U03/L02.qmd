@@ -2,7 +2,7 @@
 id: "M01.U03.L02"
 title: "Enzimas: catálisis, cinética y regulación"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
@@ -34,7 +34,7 @@ bibliography: "../../../references/references.bib"
 Una transformación termodinámicamente favorable puede ser prácticamente lenta. Las enzimas hacen posible el flujo selectivo de reacciones celulares, no crean energía ni cambian el equilibrio de una reacción aislada. Michaelis y Menten describieron saturación en 1913; Briggs y Haldane extendieron el análisis con una aproximación estacionaria. Es un modelo, no una ley universal de todas las enzimas.
 
 ### 2. Fundamentos
-La energía de activación o barrera cinética separa reactivo y estado de transición. Un catalizador ofrece una vía alternativa, reduce barreras cinéticas y acelera llegada al equilibrio. Enzimas son catalizadores biológicos (proteínas y también ciertos ARN). El sustrato se une al sitio activo; orientación, catálisis ácido-base, metal, formación de intermedios y estabilización del estado de transición pueden contribuir. La especificidad no implica ausencia de otros sustratos. Cofactor puede ser ión/metalo o molécula orgánica (coenzima); un grupo prostético permanece asociado estrechamente. Ajuste inducido y selección conformacional son descripciones de dinámica molecular.
+La energía de activación o barrera cinética separa reactivo y estado de transición. Un catalizador ofrece una vía alternativa, reduce barreras cinéticas y acelera llegada al equilibrio. Enzimas son catalizadores biológicos (proteínas y también ciertos ARN). El sustrato se une al sitio activo; orientación, catálisis ácido-base, metal, formación de intermedios y estabilización del estado de transición pueden contribuir. La especificidad no implica ausencia de otros sustratos. Cofactor puede ser un ion metálico o molécula orgánica (coenzima); un grupo prostético permanece asociado estrechamente. Ajuste inducido y selección conformacional son descripciones de dinámica molecular.
 
 Una velocidad de reacción $v$ es cambio de concentración por tiempo (mol L⁻¹ s⁻¹). Una concentración no es una velocidad. Medir velocidad inicial requiere múltiples tiempos en intervalo aproximadamente lineal, sustrato casi constante y producto insignificante. La temperatura y pH alteran estados y velocidades; no se asume que una enzima conserve actividad a cualquier temperatura.
 
@@ -68,7 +68,7 @@ Si $[S]=K_M$, $v=V_{max}/2$. Para $[S]\ll K_M$, reemplazar denominador por $K_M$
 ![Curvas calculadas de Michaelis–Menten: línea continua, modelo basal; discontinua, inhibición competitiva ideal; punteada horizontal, Vmax; punto, Km y Vmax/2 del modelo basal.](../../../assets/m01/kinetics.png){fig-alt="Curvas calculadas con Vmax común de 12 micromolar por minuto. El modelo basal, Km 2 milimolar, alcanza 6 a 2 milimolar; el competitivo ideal tiene Km aparente 4 milimolar."}
 
 ### 5. Inhibición y ejemplo analítico
-En inhibición competitiva reversible ideal, inhibidor y sustrato compiten por enzima libre; $K_{M,ap}=K_M(1+[I]/K_I)$, y $V_{max}$ no cambia. Esto supone unión mutuamente excluyente y modelo específico. En no competitiva pura, $V_{max}$ disminuye y $K_M$ permanece; en inhibición mixta ambos pueden cambiar; acompetitiva disminuye ambos en ese submodelo. No diagnosticar mecanismo sólo por una curva.
+En inhibición competitiva reversible ideal, inhibidor y sustrato compiten por enzima libre; $K_{M,ap}=K_M(1+[I]/K_I)$, y $V_{max}$ no cambia. Esto supone unión mutuamente excluyente y modelo específico. En no competitiva pura, $V_{max}$ disminuye y $K_M$ permanece; en inhibición mixta ambos pueden cambiar; acompetitiva disminuye ambos en ese submodelo. Para derivar el caso competitivo, define $K_I=[E][I]/[EI]$ en equilibrio rápido del inhibidor y conserva $[E]_T=[E]+[ES]+[EI]$. La condición estacionaria del complejo produce $[ES]=[E][S]/K_M$. Sustituir ambas relaciones: $[E]_T=[E](1+[S]/K_M+[I]/K_I)$. Despejar $[E]$, sustituir en $v=k_{cat}[ES]$ y multiplicar numerador y denominador por $K_M$, lo que da $v=V_{max}[S]/(K_M(1+[I]/K_I)+[S])$. Suponemos inhibidor libre aproximadamente constante. No diagnosticar mecanismo sólo por una curva.
 
 Ejemplo: $K_M=2$ mM, $V_{max}=12$ μM/min. A 0,5 mM, $v=12(0.5)/2.5=2.4$ μM/min; a 2, 6; a 10, 10. Si el inhibidor competitivo eleva $K_M$ a 4, a 2 mM la tasa cae a $12(2)/(4+2)=4$. A sustrato muy alto, ambas curvas tienden al mismo máximo ideal.
 
@@ -87,7 +87,7 @@ En el estado normal, las enzimas responden a concentraciones, cofactores, pH, mo
 Saturaciones se observan en modelos de tráfico, economía y transporte; una función hiperbólica similar no significa que exista un complejo enzima-sustrato. Contrastar unidades, conservación y mecanismos.
 
 ### 10. Lecturas
-OpenStax *Biology 2e*, [6.5 enzimas](https://openstax.org/books/biology-2e/pages/6-5-enzymes); Babraham Institute, *Introduction to modelling in biology*, [cinética de Briggs–Haldane, p. 28 del PDF](https://www.bioinformatics.babraham.ac.uk/training/Mathematical_Modelling/Introduction_to_Chemical_Kinetics.pdf#page=28); Lehninger 8.ª, cap. 6 (índice). Video complementario: [Khan Academy, Enzymes, 8:13](https://www.khanacademy.org/science/high-school-biology/hs-energy-and-transport/v/enzymes) — revisar sitio si cambia.
+OpenStax *Biology 2e*, [6.5 enzimas](https://openstax.org/books/biology-2e/pages/6-5-enzymes); Babraham Institute, *Introduction to modelling in biology*, [cinética química; localizador de página pendiente de cotejo](https://www.bioinformatics.babraham.ac.uk/training/Mathematical_Modelling/Introduction_to_Chemical_Kinetics.pdf); Lehninger 8.ª, cap. 6 (índice). Video complementario: [Khan Academy, Enzymes](https://www.khanacademy.org/science/high-school-biology/hs-energy-and-transport/v/enzymes) — revisar sitio si cambia.
 
 ## Práctica y cierre
 

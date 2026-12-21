@@ -2,7 +2,7 @@
 id: "M01.U04.L02"
 title: "Ciclo de Krebs, respiración mitocondrial y regulación metabólica"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 270
 levels: ["fundamental", "rigorous", "advanced"]
@@ -62,7 +62,7 @@ Tres carbonos del piruvato se distribuyen en un grupo acetilo (2 C) y CO₂ (1 C
 Por acetilo: 2 CO₂, 3 NADH, 1 equivalente FADH₂ y 1 GTP/ATP. Se regenera oxaloacetato. Aunque entra un grupo acetilo de dos carbonos y salen dos CO₂, no se deduce que esos átomos recién ingresados sean los que salen en la primera vuelta: hay redistribución isotópica. Precursores pueden salir del ciclo; reacciones anapleróticas (p. ej., carboxilación de piruvato) reponen intermediarios.
 
 ### 4. Cadena de transporte y fuerza protón-motriz
-Complejo I recibe electrones de NADH; complejo II transfiere desde succinato por FAD/centros Fe-S a ubiquinona. La ubiquinona transporta electrones dentro de membrana hacia III, citocromo c desde III hacia IV, y IV reduce O₂ a agua. I, III y IV contribuyen a trasladar protones; II no bombea. Las transferencias no son flujo libre de electrones por solución; ocurren a través de cofactores y según potenciales redox. En condiciones ideales se asocia oxidación de NADH matricial con aproximadamente 10 protones movidos al exterior, y entrada a nivel de ubiquinona como en succinato con aproximadamente 6.
+Complejo I recibe electrones de NADH; complejo II transfiere desde succinato por FAD/centros Fe-S a ubiquinona. La ubiquinona transporta electrones dentro de membrana hacia III, citocromo c desde III hacia IV, y IV reduce O₂ a agua. Por cada par de electrones transferidos, I, III y IV contribuyen idealmente al traslado de 4, 4 y 2 protones, respectivamente; II no bombea. En III el ciclo Q explica el balance neto; IV también consume protones químicos al reducir oxígeno, distintos de los 2 trasladados. Las transferencias no son flujo libre de electrones por solución; ocurren a través de cofactores y según potenciales redox. En condiciones ideales se asocia oxidación de NADH matricial con aproximadamente 10 protones movidos al exterior, y entrada a nivel de ubiquinona como en succinato con aproximadamente 6.
 
 Derivación electroquímica. Para mol de especie i de carga z, potencial electroquímico $\tilde\mu=\mu^\circ+RT\ln a+zF\psi$; $R$ constante gas, $F$ constante Faraday, $\psi$ potencial eléctrico. Restar destino menos origen:
 
@@ -77,7 +77,7 @@ Entrada a matriz más alcalina y eléctricamente negativa tiene $ΔpH>0$, $Δ\ps
 ![Cadena respiratoria esquemática y ATP sintasa. Flechas rojas: desplazamiento de H⁺ al espacio intermembrana; oscuras: transferencia de electrones; verdes: retorno de H⁺ a la matriz. Q: ubiquinona; c: citocromo c.](../../../assets/m01/respiration.png){fig-alt="En membrana interna, flechas rojas indican traslado de H⁺ por I, III y IV hacia espacio intermembrana; flechas oscuras conectan I y II con ubiquinona, III, citocromo c y IV. II no bombea protones. Flechas verdes indican retorno de protones a matriz por ATP sintasa."}
 
 ### 5. Balance completo y cálculo
-Por glucosa, suponiendo oxidación completa y todas las unidades:
+Por glucosa, suponiendo oxidación completa y contabilidad de dos piruvatos y dos acetilos:
 
 | Etapa | ATP/GTP por sustrato | NADH | FADH₂ equivalente | CO₂ |
 |---|---:|---:|---:|---:|
@@ -109,7 +109,7 @@ Sistemas de no equilibrio, motores moleculares y redes de flujos son problemas f
 ### 10. Lecturas
 - OpenStax *Biology 2e*, [7.3 piruvato y ciclo](https://openstax.org/books/biology-2e/pages/7-3-oxidation-of-pyruvate-and-the-citric-acid-cycle), [7.4 fosforilación oxidativa](https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation), [7.7 regulación](https://openstax.org/books/biology-2e/pages/7-7-regulation-of-cellular-respiration).
 - Reactome [TCA R-HSA-71403](https://www.reactome.org/content/detail/R-HSA-71403) y [respiración aerobia R-HSA-1428517](https://www.reactome.org/content/detail/R-HSA-1428517).
-- Lehninger 8.ª, caps. 16, 19, 23 (índice). Video [Khan Academy, introducción a respiración, 14:19](https://www.khanacademy.org/science/biology/v/introduction-to-cellular-respiration).
+- Lehninger 8.ª, caps. 16, 19, 23 (índice). Video [Khan Academy, introducción a respiración](https://www.khanacademy.org/science/biology/v/introduction-to-cellular-respiration).
 
 ## Práctica y cierre
 
@@ -117,7 +117,7 @@ Sistemas de no equilibrio, motores moleculares y redes de flujos son problemas f
 Para una glucosa, 2 piruvatos generan 2 acetilos y 2 CO₂; dos vueltas producen 4 CO₂ y 2 GTP. Total 6 CO₂; antes de cadena, 4 ATP/GTP netos, 10 NADH (2 citosólicos), 2 FAD equivalentes. Revisar que $2+2+6=10$ para NADH.
 
 ### 12. Independiente
-1. Calcula balance de dos vueltas de TCA por un acetilo doble, luego por dos glucosas.
+1. Calcula el balance de dos vueltas de TCA (dos acetilos), luego el balance total previo a la cadena respiratoria para dos glucosas.
 2. Calcula ATP estimado con lanzadera glicerol-3-P para 3 glucosas.
 3. A 298 K, gradiente de 0,3 pH y −0,1 V hacia matriz: calcula energía molar.
 4. Dos sistemas estacionarios con $I=4,k=2$ y $I=8,k=4$ (unidades coherentes): compara x y flujo.

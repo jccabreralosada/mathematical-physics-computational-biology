@@ -1,30 +1,73 @@
-"""M01 deterministic calculations; all data synthetic, no external dependencies."""
+"""M01: cálculos deterministas de datos sintéticos; biblioteca estándar."""
 import math
-def moles(mass_g,molar_mass): return mass_g/molar_mass
-def dilution(stock_molar,target_molar,final_ml): return target_molar*final_ml/stock_molar
-def fraction(pH,pKa): return 1/(1+10**(pKa-pH))
+
+def finite(*values):
+    if not all(math.isfinite(v) for v in values):
+        raise ValueError('finite values required')
+
+def moles(mass_g, molar_mass):
+    finite(mass_g, molar_mass)
+    if mass_g < 0 or molar_mass <= 0: raise ValueError('invalid mass')
+    return mass_g / molar_mass
+
+def dilution(stock_molar, target_molar, final_ml):
+    finite(stock_molar,target_molar,final_ml)
+    if not 0 <= target_molar <= stock_molar or stock_molar <= 0 or final_ml <= 0:
+        raise ValueError('invalid dilution')
+    return target_molar * final_ml / stock_molar
+
+def fraction(pH,pKa):
+    finite(pH,pKa)
+    d = pH-pKa
+    if d >= 0: return 1/(1+10**(-d))
+    r = 10**d
+    return r/(1+r)
+
 def weak_acid(ka,c):
-    # Rationalize quadratic root to avoid cancellation.
-    return 2*ka*c/(ka+math.sqrt(ka**2+4*ka*c))
+    finite(ka,c)
+    if ka <= 0 or c <= 0: raise ValueError('positive Ka and concentration required')
+    # Positive root, without cancellation; neglects water autoionization.
+    return 2*c/(1+math.sqrt(1+4*c/ka))
+
 def buffer(pka,acid,base):
+    finite(pka,acid,base)
     if acid<=0 or base<=0: raise ValueError('buffer depleted')
-    return pka+math.log10(base/acid)
-def complement(seq): return seq.translate(str.maketrans('ACGT','TGCA'))[::-1]
+    return pka+math.log10(base)-math.log10(acid)
+
+def complement(seq):
+    seq=seq.upper()
+    if not seq or set(seq)-set('ACGT'): raise ValueError('canonical DNA required')
+    return seq.translate(str.maketrans('ACGT','TGCA'))[::-1]
+
 def velocity(s,km,vmax):
+    finite(s,km,vmax)
     if s<0 or km<=0 or vmax<0: raise ValueError('invalid kinetic parameters')
     return vmax*s/(km+s)
+
 def fit_grid(ss,ys):
-    # transparent exhaustive grid, not an uncertainty estimate
+    # Exhaustive finite grid, not an uncertainty estimate.
     if not ss or len(ss)!=len(ys): raise ValueError('paired observations required')
+    finite(*ss,*ys)
+    if any(s<0 for s in ss): raise ValueError('nonnegative substrate required')
     def sse(km,vmax): return sum((y-velocity(s,km,vmax))**2 for s,y in zip(ss,ys))
     return min((sse(k/10,v/10),k/10,v/10) for k in range(1,61) for v in range(1,201))
+
 def metabolic_balance(glucose):
+    finite(glucose)
     if glucose<0: raise ValueError('negative amount')
     return dict(glucose=glucose,pyruvate=2*glucose,atp_invest=2*glucose,atp_gross=4*glucose,atp_glycolysis=2*glucose,nadh_cytosol=2*glucose,nadh_matrix=8*glucose,co2=6*glucose,fad_equiv=2*glucose,atp_substrate_net=4*glucose)
+
 def atp_estimate(g,shuttle):
     b=metabolic_balance(g)
     factor={'malate_aspartate':2.5,'glycerol_phosphate':1.5}[shuttle]
     return b['atp_substrate_net']+2.5*b['nadh_matrix']+1.5*b['fad_equiv']+factor*b['nadh_cytosol']
+
 def proton_energy(temp_k,delta_ph,delta_psi):
+    finite(temp_k,delta_ph,delta_psi)
+    if temp_k<=0: raise ValueError('temperature must be positive')
     return (-8.314462618*temp_k*math.log(10)*delta_ph+96485.33212*delta_psi)/1000
-def steady_state(inp,k): return inp/k,inp
+
+def steady_state(inp,k):
+    finite(inp,k)
+    if inp<0 or k<=0: raise ValueError('invalid flow parameters')
+    return inp/k,inp

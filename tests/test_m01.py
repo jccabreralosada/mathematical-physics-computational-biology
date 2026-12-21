@@ -22,3 +22,9 @@ class M01Tests(unittest.TestCase):
     def test_invalid(self):
         with self.assertRaises(ValueError):m.buffer(5,0,2)
         with self.assertRaises(ValueError):m.velocity(-1,2,12)
+    def test_domains_and_extremes(self):
+        self.assertEqual(m.fraction(1000,0),1)
+        self.assertEqual(m.fraction(-1000,0),0)
+        self.assertEqual(m.complement('agtcc'),'GGACT')
+        for fn,args in [(m.moles,(1,0)),(m.dilution,(.1,.2,50)),(m.weak_acid,(0,.1)),(m.complement,('AN',)),(m.proton_energy,(0,.5,-.15)),(m.steady_state,(4,0)),(m.velocity,(float('nan'),2,12))]:
+            with self.subTest(fn=fn.__name__), self.assertRaises(ValueError): fn(*args)

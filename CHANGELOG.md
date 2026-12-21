@@ -32,3 +32,9 @@
 ## Leyendas y convenciones científicas — 2026-12-20
 - Revisión de siete figuras de M01: cinco gráficos mejorados y pies interpretativos para los siete; flechas de dipolo en convención física, protones y electrones diferenciados, marcadores y símbolos explícitos.
 - Norma permanente de leyendas cuando aportan significado, alternativas textuales y controles móviles ampliados.
+
+## M01 v0.2.0 — revisión académica interna (2026-12-20)
+- Revisión de 8 lecciones y 24 objetivos: refuerzo conceptual, derivaciones, condiciones y correcciones de química y bioenergética.
+- Dos textos aportados cotejados por páginas; fuentes abiertas contrastadas y límites de consulta documentados.
+- Laboratorio guiado y notebook con resultados reproducibles, formulario y glosario ampliados; pruebas de dominio y casos límite.
+- Informe en docs/reviews/M01-academic-review.md. Se mantiene in_review y se conserva el currículo V3.1.

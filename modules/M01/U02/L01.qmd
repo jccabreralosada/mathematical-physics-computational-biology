@@ -2,7 +2,7 @@
 id: "M01.U02.L01"
 title: "Ácidos, bases, equilibrio y tampones"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -52,9 +52,9 @@ $$
 \end{aligned}
 $$
 
-Al aproximar razón de actividades por razón de concentraciones, se llega a Henderson–Hasselbalch [@chem2, §14.6]. Es una relación de especies en equilibrio, no justifica sustituir indiscriminadamente concentraciones iniciales por finales. Si $r=10^{\mathrm{pH}-\mathrm{p}K_a}$, la fracción desprotonada es $f=[A^-]/([HA]+[A^-])=r/(1+r)$. Derivación: dividir numerador y denominador entre $[HA]$. En pH=pKa ambas fracciones son 1/2.
+Al aproximar razón de actividades por razón de concentraciones, se llega a Henderson–Hasselbalch [@chem2, §14.6]. Es una relación de especies en equilibrio, no justifica sustituir indiscriminadamente concentraciones iniciales por finales. Si $r=10^{\mathrm{pH}-\mathrm{p}K_a}$, la fracción desprotonada es $f=[A^-]/([HA]+[A^-])=r/(1+r)$. Derivación: dividir numerador y denominador entre $[HA]$. En pH=pKa ambas fracciones son 1/2 bajo esa aproximación. Las cantidades que se introducen en los logaritmos son razones adimensionales; en el cálculo de ácido débil que sigue se usan valores numéricos de concentraciones respecto de $c^\circ=1$ mol/L.
 
-Autoionización $2H_2O\rightleftharpoons H_3O^++OH^-$: $K_w=a_{H^+}a_{OH^-}$. Aplicar $-\log$ a producto da pH+pOH=pKw, aproximadamente 14 a 25 °C. Neutralidad significa actividades iguales (pH=pKw/2), no universalmente pH 7.
+Autoionización $2H_2O\rightleftharpoons H_3O^++OH^-$: $K_w=a_{H^+}a_{OH^-}$. Aplicar $-\log$ a producto da pH+pOH=pKw, aproximadamente 14 a 25 °C. En el modelo acuoso diluido, neutralidad corresponde a cantidades equivalentes de hidronio e hidróxido; al aproximar sus actividades por concentraciones, resulta pH=pKw/2, no universalmente pH 7.
 
 ![Fracción desprotonada calculada en función de pH menos pKa. Las líneas discontinuas señalan pH = pKa y fracción 0,5; el punto marca su intersección.](../../../assets/m01/buffer.png){fig-alt="Curva sigmoidal entre cero y uno, con fracción 0,5 cuando pH es igual a pKa."}
 
@@ -96,7 +96,7 @@ Si $a_{H^+}=10^{-5}$, pH=5. Para $a_{H^+}=10^{-7}$, pH=7; la primera actividad e
 <details>
 <summary>Solución detallada</summary>
 
-1. A pH5, r=0,1: f=0,1/1,1=0,0909. A pH6, r=1: f=0,5. A pH7, r=10: f=10/11=0,9091. El pKa no es el pH universal de neutralidad.
+1. A pH 5, r=0,1: f=0,1/1,1=0,0909. A pH6, r=1: f=0,5. A pH7, r=10: f=10/11=0,9091. El pKa no es el pH universal de neutralidad.
 2. Inicial $5+\log(8/2)=5.6021$. Después se consume 1 mmol de base y se forma 1 de ácido: 7 y 3; $5+\log(7/3)=5.3680$. Baja el pH; la especie base aún existe.
 3. $x\approx\sqrt{10^{-5}0.1}=\sqrt{10^{-6}}=10^{-3}$ M. $x/C=0,01$, aproximadamente 1%, pequeño. pH≈3. La expresión exacta da cerca de $0.000995$ M; la diferencia es pequeña.
 

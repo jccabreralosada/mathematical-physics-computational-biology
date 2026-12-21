@@ -14,15 +14,18 @@ title: "M01 · Laboratorio integrador"
 
 El notebook no necesita paquetes de terceros para sus cálculos. Descarga y abre en Jupyter local o súbelo manualmente a Colab gratuito; no requiere cuenta de pago ni datos de pacientes. Ejecuta en orden. Las salidas son sintéticas.
 
-## Actividades
-1. Calcula una dilución y verifica conservación del soluto.
-2. Compara fracción de especies alrededor del pKa y equilibrio de ácido débil.
-3. Invierte y complementa una secuencia de ADN.
-4. Ajusta una curva de velocidad; explica el error residual y los supuestos.
-5. Verifica balance de carbono, ATP y NADH; compara lanzaderas.
-6. Calcula energía electroquímica y compara dos estados estacionarios.
+## Actividades guiadas
 
-Resultados de control: 6,25 mL de stock, fracción 0,5 en pH=pKa, ajuste sintético Km=2 y Vmax=12, 30–32 ATP estimados por glucosa. Cambia los parámetros y explica cada resultado. Entrega posterior: notebook ejecutado, unidades, comprobaciones y limitaciones. No constituye evaluación formal.
+Cada actividad tiene una celda ejecutable y salidas de control en el notebook. Lee las unidades y reproduce el cálculo a mano antes de ejecutar.
+
+1. **Cantidad y dilución.** 1,8 g de glucosa con masa molar 180,16 g/mol corresponden a 0,009991 mol. Para preparar 50 mL de 0,025 M desde 0,2 M, aplica conservación: 0,025 × 50 / 0,2 = 6,25 mL de stock; completa hasta 50 mL. Verifica 0,00125 mol a ambos lados. Duplica el volumen final y predice el resultado.
+2. **Equilibrio.** Con pKa=6 y pH 5, 6 y 7, las fracciones desprotonadas son 1/11, 1/2 y 10/11. Para ácido monoprótico de 0,1 M con Ka=10⁻⁵, resuelve x²/(0,1−x)=10⁻⁵: x≈0,000995 M, pH≈3,002. Comprueba cuándo ya no es válida la omisión del agua. Un tampón con pKa=5 y relación base/ácido 7/3 da pH≈5,368.
+3. **ADN.** Complementa 5′-AGTCC-3′ base por base para obtener 3′-TCAGG-5′; invierte para escribir 5′-GGACT-3′. La doble transformación reconstruye la entrada.
+4. **Cinética.** Genera velocidades con Km=2 mM y Vmax=12 μM/min para seis concentraciones (0,2; 0,5; 1; 2; 4; 10 mM). Minimiza la suma de cuadrados en la malla indicada en notebook. El mínimo sin ruido es cero en (2,12). Perturba las observaciones y compara los parámetros sin interpretar el ajuste como evidencia causal.
+5. **Metabolismo.** Por mol de glucosa, 2 mol de piruvato conservan 6 mol de átomos de C; 4−2=2 mol de ATP neto en glucólisis. En oxidación completa, 6 CO₂, 10 NADH (8 matriciales), 2 equivalentes FAD y 4 ATP/GTP netos por sustrato. La estimación con lanzaderas malato-aspartato/glicerol-fosfato es 32/30 ATP respectivamente, con P/O aproximados.
+6. **Gradiente y flujo.** Para movimiento hacia matriz a 310 K, ΔpH=0,5 y Δψ=−0,15 V: suma los términos químico y eléctrico de la ecuación de U04.L02; obtendrás −17,44 kJ/mol. En dx/dt=u−kx, el par (u,k)=(4,2) y (8,4) da x*=2 en ambos casos, pero flujos 4 y 8. Identifica por qué abundancias iguales no implican flujos iguales.
+
+Entrega posterior: notebook ejecutado, cálculos con unidades, comprobaciones y limitaciones. No constituye evaluación formal. Contrasta estructuras en [PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/5793) y rutas en [Reactome](https://reactome.org/content/detail/R-HSA-71403); las observaciones del laboratorio son sintéticas.
 
 [Módulo](index.qmd)
 

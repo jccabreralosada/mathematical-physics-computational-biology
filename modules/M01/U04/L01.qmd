@@ -2,7 +2,7 @@
 id: "M01.U04.L01"
 title: "Bioenergética, ATP, reacciones redox y glucólisis"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 240
 levels: ["fundamental", "rigorous", "advanced"]
@@ -43,7 +43,7 @@ Oxidación = pérdida de electrones; reducción = ganancia. Los portadores NAD�
 ## Nivel riguroso
 
 ### 3. Derivación termodinámica
-A T y P constantes, con sistema cerrado para un proceso a presión constante, sólo trabajo PV, el calor intercambiado por el sistema es $Q_p=\Delta H$. El entorno a T constante recibe $-Q_p$; su cambio de entropía es $-\Delta H/T$. De la segunda ley:
+A T y P constantes, para un sistema cerrado con estados inicial y final a presión igual a la presión externa constante, sólo trabajo PV, el calor intercambiado por el sistema es $Q_p=\Delta H$. El entorno a T constante recibe $-Q_p$; su cambio de entropía es $-\Delta H/T$. De la segunda ley:
 
 $$\Delta S_{universo}=\Delta S_{sistema}-\frac{\Delta H}{T}\ge0.$$
 
@@ -51,7 +51,7 @@ Como $T>0$, multiplicar por $-T$ invierte desigualdad:
 
 $$-T\Delta S_{universo}=\Delta H-T\Delta S=\Delta G\le0.$$
 
-En equilibrio reversible no hay fuerza termodinámica neta; en un sistema abierto debe incluir intercambios químicos y otras restricciones. Para reacción química, la energía libre molar de reacción se obtiene de potenciales químicos $\mu_i=\mu_i^\circ+RT\ln a_i$. Si $\nu_i$ positivo para productos y negativo para reactivos:
+En equilibrio reversible no hay fuerza termodinámica neta para los procesos permitidos; en un sistema abierto debe incluir intercambios químicos y otras restricciones. Para una reacción química, define la extensión $\xi$ mediante $dn_i=\nu_i d\xi$, de modo que $\Delta_rG=(\partial G/\partial\xi)_{T,P}=\sum_i\nu_i\mu_i$ usando $dG=\sum_i\mu_i dn_i$ a T y P fijas. La energía libre molar de reacción se obtiene de potenciales químicos $\mu_i=\mu_i^\circ+RT\ln a_i$. Si $\nu_i$ positivo para productos y negativo para reactivos:
 
 $$
 \begin{aligned}
@@ -114,7 +114,7 @@ Una red de transformación con balances es útil en ingeniería y flujos económ
 ### 10. Lecturas
 - OpenStax *Chemistry 2e*, [16.4 energía libre](https://openstax.org/books/chemistry-2e/pages/16-4-free-energy); *Biology 2e*, [cap. 6](https://openstax.org/books/biology-2e/pages/6-chapter-summary), [7.2 glucólisis](https://openstax.org/books/biology-2e/pages/7-2-glycolysis).
 - Reactome [R-HSA-70171](https://reactome.org/content/detail/R-HSA-70171), ruta humana citosólica (la descripción empieza en G6P; nuestro balance incluye entrada de glucosa en hexoquinasa).
-- Lehninger 8.ª caps. 13–14, índice. [Khan Academy: glucólisis, 13:30](https://www.khanacademy.org/v/glycolysis).
+- Lehninger 8.ª caps. 13–14, índice. [Khan Academy: glucólisis](https://www.khanacademy.org/v/glycolysis).
 
 ## Práctica y cierre
 
