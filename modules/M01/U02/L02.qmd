@@ -52,7 +52,7 @@ Los carbohidratos contienen grupos hidroxilo y carbonilo en la forma abierta de 
 
 Lípidos: familia química definida en buena parte por comportamiento de solubilidad, no por ser un polímero único. Ácidos grasos tienen cadena hidrocarbonada y carboxilo; saturados sin dobles C=C, insaturados con uno o más. Cis introduce un codo típico, trans puede permitir empaquetamiento más recto. Triacilglicerol: glicerol + tres acilos, reserva de energía. Fosfolípidos: cabeza polar y colas apolares; colesterol: estructura esteroidea con hidroxilo y anillos, modula propiedades de bicapas. Esfingolípidos incorporan esqueleto de esfingosina.
 
-![Esquema de organización de fosfolípidos en agua.](../../../assets/m01/bilayer.png){fig-alt="Bicapa con cabezas polares hacia medios acuosos y dos colas apolares hacia el interior; esquema no a escala."}
+![Organización de fosfolípidos en agua: círculos verdes, cabezas polares; líneas doradas, colas apolares. Esquema no a escala.](../../../assets/m01/bilayer.png){fig-alt="Bicapa con cabezas polares hacia medios acuosos y dos colas apolares hacia el interior; esquema no a escala."}
 
 ## Nivel riguroso
 

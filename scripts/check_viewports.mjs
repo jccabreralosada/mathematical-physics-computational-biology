@@ -24,7 +24,7 @@ try{
  await cdp('Page.enable');
  for(const width of [360,390,768,1280]){
   await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<768});
-  for(const path of ['modules/M01/index.html','modules/M01/U01/L02.html','modules/M01/U03/L01.html','modules/M01/U04/L01.html']){
+  for(const path of ['modules/M01/index.html','modules/M01/U01/L02.html','modules/M01/U02/L01.html','modules/M01/U02/L02.html','modules/M01/U03/L01.html','modules/M01/U03/L02.html','modules/M01/U04/L01.html','modules/M01/U04/L02.html']){
    const url='http://127.0.0.1:8765/'+path;
    await cdp('Page.navigate',{url});
    for(let n=0;n<80;n++){await delay(200);if(await ev(`location.href===${JSON.stringify(url)} && document.readyState==='complete'`))break;if(n===79)throw Error('Page load timeout '+path);}

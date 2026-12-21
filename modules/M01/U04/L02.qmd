@@ -74,7 +74,7 @@ $$\Delta\tilde\mu_H=-RT\ln10\,\Delta pH+F\Delta\psi.$$
 
 Entrada a matriz más alcalina y eléctricamente negativa tiene $ΔpH>0$, $Δ\psi<0$: ambos aportes favorecen entrada. ATP sintasa aprovecha esa entrada mediante rotación acoplada y cambios conformacionales para sintetizar ATP. No todos los protones bombeados producen ATP útil: transportes y fugas consumen potencial. Validar signos según convención destino-origen. Esta expresión no deriva de mecánica cuántica; es termodinámica electroquímica, profundizada en A06–A07.
 
-![Cadena respiratoria esquemática y ATP sintasa.](../../../assets/m01/respiration.png){fig-alt="En membrana interna, I, III y IV bombean protones hacia espacio intermembrana; II entrega electrones a Q sin bombeo. H+ retorna por ATP sintasa a matriz."}
+![Cadena respiratoria esquemática y ATP sintasa. Flechas rojas: desplazamiento de H⁺ al espacio intermembrana; oscuras: transferencia de electrones; verdes: retorno de H⁺ a la matriz. Q: ubiquinona; c: citocromo c.](../../../assets/m01/respiration.png){fig-alt="En membrana interna, flechas rojas indican traslado de H⁺ por I, III y IV hacia espacio intermembrana; flechas oscuras conectan I y II con ubiquinona, III, citocromo c y IV. II no bombea protones. Flechas verdes indican retorno de protones a matriz por ATP sintasa."}
 
 ### 5. Balance completo y cálculo
 Por glucosa, suponiendo oxidación completa y todas las unidades:
