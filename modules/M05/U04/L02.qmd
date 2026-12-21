@@ -56,13 +56,23 @@ En polares x=r cosθ, y=r sinθ, jacobiano r (det de matriz derivadas =r), r≥0
 
 ### 4. Momentos normales
 
-Para Z estándar, E[Z]=0 por integrando impar e integrable. Como φ'(z)=−zφ(z), E[Z²]=−∫zφ'(z)dz. Integración por partes da −[zφ(z)]_{−∞}∞+∫φ(z)dz=1, pues z exp(−z²/2)→0. Entonces Var Z=1; X=μ+σZ tiene E μ y Var σ². Función generadora de momentos M_Z(t)=E[e^{tZ}]: completar cuadrado tz−z²/2=−(z−t)²/2+t²/2 y la integral desplazada es 1; M=e^{t²/2}. Para X, M=e^{μt+σ²t²/2}. Producto de M independientes (factorizar esperanza) demuestra que sumas independientes normales son normales, usando unicidad de función generadora cuando existe cerca de 0. No toda suma de dependientes normales marginales es normal.
+Para Z estándar, E[Z]=0 por integrando impar e integrable. Como $\phi'(z)=-z\phi(z)$, $\mathbb E[Z^2]=-\int z\phi'(z)\,dz$. Integración por partes:
+
+$$-\left[z\phi(z)\right]_{-\infty}^{\infty}+\int_{\mathbb R}\phi(z)\,dz=1,$$
+
+pues $z\exp(-z^2/2)\to0$. Entonces Var Z=1; X=μ+σZ tiene E μ y Var σ². Función generadora de momentos $M_Z(t)=\mathbb E[e^{tZ}]$: completar cuadrado
+
+$$tz-z^2/2=-(z-t)^2/2+t^2/2.$$
+
+La integral desplazada es 1, luego $M_Z(t)=e^{t^2/2}$. Para $X$,
+
+$$M_X(t)=e^{\mu t+\sigma^2t^2/2}.$$ Producto de M independientes (factorizar esperanza) demuestra que sumas independientes normales son normales, usando unicidad de función generadora cuando existe cerca de 0. No toda suma de dependientes normales marginales es normal.
 
 ### 5. Teorema central del límite: caso con generadora
 
 Sean X_i i.i.d. con media μ, varianza σ²>0 y generadora existente en entorno de cero. Estandariza Y_i=(X_i−μ)/σ. M_Y(u)=1+u²/2+o(u²) por Taylor (derivadas bajo integral justificadas por momento exponencial en entorno). Para S_n=ΣY_i/√n,
 $$M_{S_n}(t)=M_Y(t/\sqrt n)^n.$$
-Tomar log: n ln(1+t²/(2n)+o(1/n))→t²/2. Por continuidad de convergencia de generadoras en entorno de cero (teorema que se emplea aquí, no se prueba), S_n converge en distribución a estándar normal. El TCL general para i.i.d. con varianza finita no exige generadora; se estudia con funciones características en A02. Convergencia en distribución significa convergencia de CDF en puntos de continuidad; no garantiza exactitud con n pequeño ni ausencia de sesgo. En particular una media de conteos puede ser aproximadamente normal aunque conteos individuales no lo sean.
+Tomar log: $n\ln(1+t^2/(2n)+o(1/n))\to t^2/2$. Por continuidad de convergencia de generadoras en entorno de cero (teorema que se emplea aquí, no se prueba), S_n converge en distribución a estándar normal. El TCL general para i.i.d. con varianza finita no exige generadora; se estudia con funciones características en A02. Convergencia en distribución significa convergencia de CDF en puntos de continuidad; no garantiza exactitud con n pequeño ni ausencia de sesgo. En particular una media de conteos puede ser aproximadamente normal aunque conteos individuales no lo sean.
 
 ### 6. Cálculo y simulación
 Usar Φ(z)=0,5[1+erf(z/√2)], donde erf es integral escalada del exponencial cuadrático; para colas usar erfc evitando cancelación. P(X>12) para N(10,2²) tiene z=1, P≈0,158655. Un diagrama Q–Q compara cuantiles observados con cuantiles de normal teórica; curvatura o colas sugieren discrepancia, no es prueba definitiva. Simula medias binomiales y compara estandarización.
