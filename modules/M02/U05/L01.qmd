@@ -44,7 +44,9 @@ Una célula madre combina capacidad de autorrenovación a largo plazo y producci
 
 El nicho comprende células vecinas, matriz extracelular, factores solubles, propiedades mecánicas y metabólicas que afectan supervivencia y destino. Receptores interpretan estas señales como se estudió en U03. Factores de transcripción se unen a secuencias reguladoras, reclutan complejos y alteran expresión; mecanismos de cromatina influyen en accesibilidad y estabilidad del estado. No existe una regla universal que traduzca un solo marcador en identidad inequívoca. Reprogramación bajo condiciones definidas demuestra que algunos estados son reversibles, pero no implica que cualquier célula pueda cambiar espontáneamente.
 
-![Diagrama de autorrenovación y destinos celulares.](../../../assets/m02/differentiation.png){fig-alt="Compartimento de células madre con autorrenovación, flecha de diferenciación a células maduras y pérdida; flechas indican flujos."}
+![Destinos posibles de las dos hijas de una célula madre en el modelo de la sección 3. Las flechas representan alternativas de división, no desplazamiento físico.](../../../assets/m02/differentiation.png){fig-alt="Una célula madre se divide en dos hijas: dos madres con probabilidad p2, una madre y una diferenciada con probabilidad p1, dos diferenciadas con probabilidad p0. Los cambios netos de S y D se indican debajo."}
+
+La autorrenovación no significa que una célula salga de su compartimento y vuelva a entrar: es la conservación de la identidad de célula madre en al menos una hija tras la división. La figura representa tres resultados alternativos. Se cuenta la madre inicial como una célula consumida por el evento; por eso obtener dos madres aumenta S en una unidad, no dos. En el modelo D representa el destino diferenciado idealizado, que en tejidos reales puede incluir etapas de progenitores antes de madurar. La pérdida celular se incorpora aparte en los balances mediante las tasas de recambio.
 
 ## Nivel riguroso
 

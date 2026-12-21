@@ -68,7 +68,9 @@ Una proteína secretada entra al lumen del RE; al brotar vesícula en su membran
 
 Transporte vesicular implica selección de carga, curvatura, escisión, desplazamiento, reconocimiento y fusión. Cubiertas como COPII se asocian típicamente a salida de RE hacia Golgi; COPI a rutas retrógradas/reciclaje y tráfico intra-Golgi; clatrina a determinadas rutas endocíticas y de clasificación. Rab GTPasas y factores de anclaje ayudan a especificidad; SNAREs participan en aproximar y fusionar membranas. La hidrólisis de nucleótidos y trabajo de motores permiten ciclos direccionales; el estado estacionario depende de recambio y regulación, no de una formación irreversible de todos los organelos.
 
-![Ruta vesicular simplificada. Flechas oscuras: ruta secretora; discontinuas: recuperación y rutas de clasificación; etiquetas indican compartimentos, no una reacción química única.](../../../assets/m02/traffic.png){fig-alt="Diagrama desde RE a Golgi, membrana y exterior, con tráfico a endosoma/lisosoma y rutas de retorno. Las flechas no implican todos los intermediarios."}
+![Ruta vesicular simplificada. Las flechas sólidas muestran el flujo secretor; las discontinuas muestran recuperación y tráfico endocítico. Sus puntas indican el destino de la carga.](../../../assets/m02/traffic.png){fig-alt="RE hacia Golgi por COPII y retorno Golgi hacia RE por COPI en dos carriles separados; Golgi hacia membrana y exterior, membrana hacia endosoma y retorno, endosoma hacia Golgi y lisosoma."}
+
+La flecha discontinua **Golgi → RE** representa recuperación selectiva de componentes del retículo endoplasmático, como proteínas residentes que llegaron al Golgi y deben regresar; no representa una inversión de toda la secreción. La flecha opuesta RE → Golgi representa la salida anterógrada asociada a COPII. Desde la membrana, la endocitosis dirige carga a endosomas: parte puede reciclarse a la membrana, retornar al Golgi o seguir hacia degradación lisosomal. El esquema omite compartimentos intermedios y no implica que todas las moléculas recorran todas las rutas.
 
 ### 4. Modelo físico: difusión frente a transporte activo
 
