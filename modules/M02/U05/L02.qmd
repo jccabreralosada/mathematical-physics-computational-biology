@@ -73,7 +73,13 @@ Protooncogenes codifican componentes normales que pueden favorecer proliferació
 ## Nivel avanzado
 
 ### 7. De la normalidad a la hipótesis patológica
-Cáncer es un conjunto heterogéneo de enfermedades en que poblaciones celulares adquieren características que favorecen expansión anómala y, en tumores malignos, invasión y potencial diseminación. No es solo división rápida; pueden cambiar supervivencia, regulación metabólica, comunicación y relaciones con el sistema inmune y la matriz. Variación heredable entre células y diferencias de éxito reproductivo pueden producir selección clonal. En un modelo sin interacción, dos clones crecen con tasas $r_1,r_2$. Su cociente cumple $N_2(t)/N_1(t)=[N_2(0)/N_1(0)]e^{(r_2-r_1)t}$. Si empiezan con cociente 0,1 y diferencia 0,05 día$^{-1}$, tras 20 días el cociente es $0,1e^1=0,272$. No significa que ese cambio sea clínicamente predecible, ni que la tasa sea constante en tejido real.
+Cáncer es un conjunto heterogéneo de enfermedades en que poblaciones celulares adquieren características que favorecen expansión anómala y, en tumores malignos, invasión y potencial diseminación. No es solo división rápida; pueden cambiar supervivencia, regulación metabólica, comunicación y relaciones con el sistema inmune y la matriz. Variación heredable entre células y diferencias de éxito reproductivo pueden producir selección clonal. En un modelo sin interacción, dos clones crecen con tasas $r_1,r_2$. Su cociente cumple
+
+$$
+\frac{N_2(t)}{N_1(t)}=\frac{N_2(0)}{N_1(0)}e^{(r_2-r_1)t}.
+$$
+
+ Si empiezan con cociente 0,1 y diferencia 0,05 día$^{-1}$, tras 20 días el cociente es $0,1e^1=0,272$. No significa que ese cambio sea clínicamente predecible, ni que la tasa sea constante en tejido real.
 
 ### 8. Observables y aplicaciones futuras
 Expresión de genes de proliferación o apoptosis, copias de ADN, variantes, fosforilación, recuento celular y localización tisular son observaciones diferentes. ARN de caspasa no mide caspasa activa; se requiere actividad o evidencia proteica específica. Un cambio de expresión agregado puede deberse a proporciones celulares (U05.L01). En un tejido la falta de eliminación de células o restos puede modificar señales inmunológicas, pero no se concluye que observar un marcador permita identificar cáncer, autoinmunidad o infección. Antes de estudios de cáncer se integrarán histología, inmunología, fisiopatología, diseño de investigación, incertidumbre y calidad de datos. La lección tampoco establece mecanismos clínicos para lupus o vasculitis.

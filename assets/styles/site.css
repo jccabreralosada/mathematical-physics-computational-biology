@@ -144,3 +144,15 @@ main.content .math.display { overflow-wrap: normal; }
 .quarto-secondary-nav .quarto-secondary-nav-title * {
   color: #f4faf9 !important;
 }
+
+/* MathJax's screen-reader MathML must not participate in visual layout.
+   Visually hide it without removing it from the accessibility tree. */
+main mjx-assistive-mml {
+  position: absolute !important;
+  inset: 0 auto auto 0 !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
