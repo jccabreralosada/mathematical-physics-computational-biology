@@ -46,7 +46,7 @@ $$
 q_{ij}=10^6\frac{c_{ij}}{L_i}.
 $$
 
-La suma de cada fila es un millón. Dos muestras con conteos (10,30) y (20,60) tienen las mismas proporciones, aunque el total se duplica. Un aumento global real puede desaparecer por cierre composicional. Si hay ceros de biblioteca, no dividir; decidir exclusión o corrección con criterio explícito. Métodos ómicos específicos de factores de tamaño se desarrollarán en M10.
+La suma de cada fila es un millón. Dos muestras con conteos (10,30) y (20,60) tienen las mismas proporciones, aunque el total se duplica. Un aumento global real puede desaparecer por cierre composicional (las proporciones quedan sujetas a una suma fija y pierden información del total). En secuenciación, profundidad o tamaño de biblioteca es el total de lecturas o conteos según la medida usada. Si hay ceros de biblioteca, no dividir; decidir exclusión o corrección con criterio explícito. Métodos ómicos específicos de factores de tamaño se desarrollarán en M10.
 
 ![Conteos sintéticos de dos rasgos: duplicar todos los conteos conserva las proporciones.](../../../assets/m06/u04.png){fig-alt="Conteos sintéticos de dos rasgos: duplicar todos los conteos conserva las proporciones."}
 
@@ -76,11 +76,11 @@ En R: `Q <- sweep(X,1,rowSums(X),"/")*1e6` para matriz no negativa con totales p
 
 ### 5. Mecanismos de ausencia
 
-Un valor faltante se distingue de cero, cadena vacía y no aplicable. MCAR: ausencia independiente de valores y covariables (ideal); MAR: condicionando en observados, ausencia no depende de lo no observado; MNAR: dependencia restante de no observado. Estas son hipótesis sobre mecanismo, no etiquetas deducibles únicamente por contar ausencias. Ejemplo: sensor que no registra señales bajo límite introduce ausencia relacionada con magnitud.
+Un valor faltante se distingue de cero, cadena vacía y no aplicable. MCAR (missing completely at random, ausencia completamente al azar): ausencia independiente de valores y covariables (ideal); MAR (missing at random, ausencia al azar condicionada a lo observado): condicionando en observados, ausencia no depende de lo no observado; MNAR (missing not at random, ausencia no al azar): dependencia restante de no observado. Estas son hipótesis sobre mecanismo, no etiquetas deducibles únicamente por contar ausencias. Ejemplo: sensor que no registra señales bajo límite introduce ausencia relacionada con magnitud.
 
 ### 6. Efecto sobre estimación
 
-Si valores verdaderos hipotéticos son 2,4,9 y falta 9, media observada es 3 mientras media completa sería 5. Imputar cero da 2, introduce supuesto adicional; imputar media observada deja media 3 y puede reducir varianza artificialmente. Comparar estrategias y reportar denominadores. Para predicción, la mediana de entrenamiento puede ser imputación simple, pero estimar usando test filtra información. Para inferencia sobre efectos, considerar modelo de ausencia y análisis de sensibilidad; imputación simple no incorpora incertidumbre.
+Si valores verdaderos hipotéticos son 2,4,9 y falta 9, media observada es 3 mientras media completa sería 5. Imputar (sustituir faltantes por valores estimados) con cero da 2, introduce supuesto adicional; imputar media observada deja media 3 y puede reducir varianza artificialmente. Comparar estrategias y reportar denominadores. Para predicción, la mediana de entrenamiento puede ser imputación simple, pero estimar usando test filtra información. Para inferencia sobre efectos, considerar modelo de ausencia y análisis de sensibilidad; imputación simple no incorpora incertidumbre.
 
 ## Nivel avanzado
 
@@ -96,7 +96,7 @@ En R, `mean(c(2,4,NA),na.rm=TRUE)` produce 3. Si todos faltan, no hay una median
 
 ### 8. Aplicación biológica
 
-En mediciones sintéticas de proteínas, límites de detección pueden dar ausencias no aleatorias. La normalización por composición puede alterar contraste global; métodos no deben interpretarse como mecanismo inflamatorio. Antes de inferencia clínica se requieren fisiología, mecanismos y validación.
+En mediciones sintéticas de proteínas, límites de detección (magnitud mínima distinguible de forma fiable bajo el método de medición) pueden dar ausencias no aleatorias. La normalización por composición puede alterar contraste global; métodos no deben interpretarse como mecanismo inflamatorio. Antes de inferencia clínica se requieren fisiología, mecanismos y validación.
 
 ### 9. Transferencia
 
