@@ -48,7 +48,7 @@ bibliography: "../../references/references.bib"
 ::: {.study-navigation}
 [← Anterior: Repaso y formulario](review.qmd)
 
-[Consultar el programa completo →](../../curriculum.qmd)
+[Siguiente: M08 · Secuenciación y procesamiento →](../M08/index.qmd)
 
 [Volver al índice del módulo](index.qmd)
 :::

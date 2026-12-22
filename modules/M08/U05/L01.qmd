@@ -1,0 +1,127 @@
+---
+id: "M08.U05.L01"
+title: "Galaxy y flujos reproducibles"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M08.U04.L02"]
+objectives: [{"id": "M08.U05.L01.O01", "level": "fundamental", "critical": true, "description": "Organizar etapas como grafo de dependencias"}, {"id": "M08.U05.L01.O02", "level": "rigorous", "critical": true, "description": "Conservar versiones, hashes y controles"}, {"id": "M08.U05.L01.O03", "level": "advanced", "critical": false, "description": "Auditar métricas y fallos sin perder trazabilidad"}]
+sources: ["galaxy_qc", "galaxy_mapping", "multiqc_docs", "samtools_docs"]
+assets: ["assets/m08/l09.png"]
+labs: ["M08.LAB05"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M08](../index.qmd) › [U05](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M08.U05.L01 · 150 min orientativos.** Conecta con M07 (formatos, probabilidad y alineamientos).
+
+- Organizar etapas como grafo de dependencias.
+- Conservar versiones, hashes y controles.
+- Auditar métricas y fallos sin perder trazabilidad.
+
+## Nivel fundamental
+
+### 1. Motivación: de comandos a procedimiento
+
+Workflow (flujo de trabajo) representa etapas, dependencias, entradas y salidas. Galaxy es plataforma de análisis con historial e integración de herramientas y flujos exportables. Un historial sin versiones, entradas o parámetros no garantiza reproducibilidad. El laboratorio base no necesita cuenta externa.
+
+### 2. DAG y procedencia
+
+DAG (directed acyclic graph, grafo dirigido acíclico) representa dependencias: entrada → QC inicial → procesamiento → QC posterior → mapeo → orden/índice → métricas. Referencia e índice son entradas separadas al mapeo. MultiQC incorpora informes. Un nodo no debe consumir su propia salida.
+
+![Grafo de dependencias de QC, procesamiento y mapeo.](../../../assets/m08/l09.png){fig-alt="Grafo de dependencias de QC, procesamiento y mapeo."}
+
+## Nivel riguroso
+
+### 3. Tiempo y paralelismo
+
+Dos tareas independientes toman $t_1,t_2$ y agregación $t_3$. Con recursos suficientes, tiempo ideal de rama $\max(t_1,t_2)+t_3$, secuencial $t_1+t_2+t_3$. Para 3,4,1 minutos, 5 frente a 8. Modelo ideal: E/S, memoria y cola afectan tiempo real.
+
+### 4. Contrato de datos
+
+Registrar IDs, formato, cardinalidad esperada, versiones, argumentos, huella de bytes, estado de salida y productos. Una etapa exitosa no garantiza semántica. Validar calidad y longitud FASTQ, pares, nombres de referencia, orden, denominadores y existencia de resultados. Hash confirma igualdad de bytes, no corrección biológica.
+
+### 5. Historial Galaxy
+
+Un historial conserva datasets y ejecuciones; un workflow puede extraerse o construirse con nodos configurados y ejecutarse sobre entradas equivalentes. Práctica opcional: exclusivamente archivos artificiales del módulo, sin datos privados ni servicios de pago. Registra servidor, wrapper (envoltorio de herramienta), versión y parámetros.
+
+### 6. Ejecución local
+
+Alternativa local separa lectura, resumen, transformación, mapeo exacto y cobertura; usa JSON para comparar ejecuciones. Los comandos estándar se presentan como alternativa no requerida; modelo Python no reproduce algoritmos/reportes completos de las herramientas reales.
+
+## Nivel avanzado
+
+### 7. Fallo y sensibilidad
+
+El proceso debe fallar visiblemente si entrada no cumple contrato. No tratar salida faltante como cero. Mantener originales en lectura, registrar cambios de parámetros, comprobar productos corresponden a las mismas entradas. Herramientas pueden depender de concurrencia y semilla.
+
+### 8. Aplicación biológica
+
+Dos bibliotecas simuladas de distintos lotes requieren criterios comparables o excepciones preespecificadas. Reproducibilidad técnica no elimina confusión de diseño.
+
+### 9. Transferencia
+
+Dibuja flujo con etapas independientes y salidas a inspeccionar. Proyecto compara dos políticas de retención. Registra limitaciones de herramientas opcionales no ejecutadas.
+
+### 10. Lecturas y evidencia
+
+[@galaxy_qc] · [@galaxy_mapping] · [@multiqc_docs] · [@samtools_docs]. Figuras y ejemplos originales; consulta las referencias según el tema.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+QC A 2 min, B 6 min y agregación 2 min: paralelo ideal 8, secuencial 10.
+
+### 12. Práctica independiente
+
+¿Puede reutilizarse índice si referencia cambió pero conserva el nombre?
+
+<details>
+<summary>Solución razonada</summary>
+
+No por nombre. Verificar hash, referencia, versión de herramienta e índice; regenerar o validar compatibilidad.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [U05 del laboratorio](../lab.qmd#u05). Ejecuta desde un kernel limpio y prueba otra entrada; entrega la salida y explica límites.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas nuevos y defensa reproducible de supuestos. Evaluación en chat tras autorización formal del estudio; no se publica su solucionario.
+
+### 15. Cierre y continuidad
+
+Reformula el concepto, reconstruye el ejemplo sin código y explica una limitación. Usa [repaso y formulario](../review.qmd) para recuperación activa los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U05 · Flujos reproducibles y proyecto integrador](index.qmd)
+
+[Siguiente: L02 · Proyecto: de FASTQ a cobertura y evidencia →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -1,0 +1,32 @@
+---
+title: "Control de calidad y procesamiento de lecturas"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M08](../index.qmd) › U03
+:::
+
+<!-- study-location:end -->
+
+**M08.U03 · 5 horas orientativas.**
+
+- [FastQC y MultiQC: diagnóstico de calidad](L01.qmd) (150 min)
+- [Adaptadores, recorte, filtrado y contaminación](L02.qmd) (150 min)
+
+## Síntesis y transferencia
+
+Interpretar perfiles de calidad, GC, N y adaptadores; Calcular métricas con denominadores explícitos; Comparar informes sin exclusiones automáticas; Distinguir recorte y exclusión de registros; Calcular retención y cambio de error esperado; Evaluar decisiones y sesgo de selección. Verifica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Phred, profundidad y amplitud de cobertura](../U02/L02.qmd)
+
+[Siguiente: L01 · FastQC y MultiQC: diagnóstico de calidad →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

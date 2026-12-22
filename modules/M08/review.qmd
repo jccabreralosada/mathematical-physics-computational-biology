@@ -1,0 +1,62 @@
+---
+title: "Repaso y formulario M08"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M08](index.qmd) › Repaso y formulario
+:::
+
+<!-- study-location:end -->
+
+## Fórmulas y supuestos
+
+- Selección: $p_{\rm sel}=p r_A/[p r_A+(1-p)r_B]$ si el denominador es positivo.
+- Mayoría binaria de tres observaciones independientes: $P_{\rm err}=3p^2(1-p)+p^3$.
+- Solapamiento PE ideal: $O=\max(0,L_1+L_2-F)$, si longitudes no exceden fragmento.
+- Phred: $p_i=10^{-Q_i/10}$, error esperado $\sum_i p_i$, sin exigir independencia.
+- Profundidad y amplitud: $\bar d=G^{-1}\sum_j d_j$, $b_k=G^{-1}\sum_j\mathbf 1_{\{d_j\ge k\}}$.
+
+$$
+P(D\ge k)\approx 1-e^{-c}\sum_{j=0}^{k-1}\frac{c^j}{j!}.
+$$
+
+Modelo Poisson de inicios independientes uniformes, sin sesgo ni error, no resolución clínica.
+
+- Retención: $r_N=N_1/N_0$ y $r_B=B_1/B_0$; declarar denominadores.
+- Mapeo único: número de lecturas con una coincidencia dividido por lecturas elegibles; no es MAPQ.
+- Conservación: $\sum_j d_j=\sum_i |A_i|$ para posiciones observadas por registros aceptados, no intervalo completo de CIGAR.
+
+## Vocabulario contextual por unidad
+
+- U01: **extracción** separación de ácidos nucleicos; **biblioteca** moléculas preparadas para lectura; **basecalling** inferencia de bases; **barcode** índice de biblioteca; **UMI** identificador molecular único; **demultiplexar** separar por índices; **SBS** síntesis, **SMRT** observación de molécula única, **HiFi** consenso de alta fidelidad; **NGS** secuenciación de nueva generación.
+- U02: **SE/PE** lectura simple/pareada; **mate** compañera de par; **insert size** longitud del fragmento; **N50** longitud al alcanzar mitad de bases ordenadas; **depth** profundidad; **breadth** amplitud; **Phred** calidad logarítmica estimada.
+- U03: **QC** control de calidad; **Q30** fracción de bases que alcanzan calidad 30; **trimming** recorte; **filtering** exclusión de registros; **adaptador** secuencia técnica; **GC** guanina y citosina; **N** base indeterminada; **contaminación** señal o material no pretendido.
+- U04: **mapeo** asignación plausible a referencia; **seed** semilla de búsqueda; **k-mer** palabra de longitud k; **FM-index** índice comprimido; **MAPQ** calidad de mapeo; **CIGAR** operaciones de alineamiento; **FLAG** banderas binarias; **BAI/CSI** índices de alineamiento.
+- U05: **workflow** flujo de trabajo; **DAG** grafo dirigido acíclico; **hash** huella de bytes; **wrapper** interfaz de herramienta en una plataforma; **control negativo** caso diseñado sin señal objetivo; **sensibilidad** variación de resultados al cambiar supuestos o parámetros.
+
+## Recuperación activa
+
+1. Dibuja la cadena de medición. ¿Por qué un rendimiento alto no prueba representatividad?
+2. Compara señal Sanger, Illumina, PacBio y Nanopore; deriva error por mayoría bajo independencia.
+3. Calcula N50 y solapamiento; distingue profundidad y amplitud y explica el modelo Poisson.
+4. Calcula Q30, error esperado, retención y soporte de posición. Explica alertas de adaptadores.
+5. Diferencia mapeo múltiple, duplicados, MAPQ y calidad de base. Reconstruye un CIGAR.
+6. Defiende el proyecto con estados por ID, denominadores, dependencia y controles de reproducibilidad.
+
+## Puerta de dominio
+
+Repite el proyecto con otra entrada y política, conserva originales, explica cambios de cobertura y qué hipótesis fallan. No constituye evaluación formal ni habilita decisiones biomédicas.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Laboratorio y proyecto](lab.qmd)
+
+[Siguiente: Bibliografía y recursos →](resources.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

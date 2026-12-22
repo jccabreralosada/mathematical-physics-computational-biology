@@ -56,6 +56,9 @@ jobs:
       - name: Execute M07 notebook from clean kernel
         working-directory: labs/M07
         run: jupyter nbconvert --to notebook --execute M07.ipynb --output-dir /tmp --ExecutePreprocessor.timeout=120
+      - name: Execute M08 notebook from clean kernel
+        working-directory: labs/M08
+        run: jupyter nbconvert --to notebook --execute M08.ipynb --output-dir /tmp --ExecutePreprocessor.timeout=120
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: '1.8.27'

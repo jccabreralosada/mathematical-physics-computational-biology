@@ -1,0 +1,139 @@
+---
+id: "M08.U04.L02"
+title: "SAMtools, banderas, profundidad y estadísticas"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M08.U04.L01"]
+objectives: [{"id": "M08.U04.L02.O01", "level": "fundamental", "critical": true, "description": "Interpretar banderas y CIGAR"}, {"id": "M08.U04.L02.O02", "level": "rigorous", "critical": true, "description": "Derivar profundidad de posiciones observadas"}, {"id": "M08.U04.L02.O03", "level": "advanced", "critical": false, "description": "Distinguir orden, índice y métricas de alineamiento"}]
+sources: ["hts_specs", "samtools_docs", "samtools_coverage"]
+assets: ["assets/m08/l08.png"]
+labs: ["M08.LAB04"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M08](../index.qmd) › [U04](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M08.U04.L02 · 150 min orientativos.** Conecta con M07 (formatos, probabilidad y alineamientos).
+
+- Interpretar banderas y CIGAR.
+- Derivar profundidad de posiciones observadas.
+- Distinguir orden, índice y métricas de alineamiento.
+
+## Nivel fundamental
+
+### 1. Motivación: alineamientos como evidencia
+
+SAM, BAM y CRAM representan registros de alineamiento (M07). SAMtools agrupa utilidades de consulta, orden, índice y resumen. Un registro secundario o suplementario no equivale a otra molécula.
+
+### 2. Banderas y campos
+
+FLAG combina bits: 0x4 sin mapear, 0x10 orientación inversa, 0x100 secundario, 0x200 fallo QC, 0x400 duplicado, 0x800 suplementario. Para comprobar bit $b$, operación binaria AND entre FLAG y $b$ no debe ser cero. CIGAR describe consumos; MAPQ confianza de mapeo, no calidad por base.
+
+![Profundidad por bases observadas frente al intervalo consumido por CIGAR.](../../../assets/m08/l08.png){fig-alt="Profundidad por bases observadas frente al intervalo consumido por CIGAR."}
+
+## Nivel riguroso
+
+### 3. Intervalos y operaciones
+
+Posición SAM $p$ basada en uno. Para longitudes $a_o$, extremo BED
+
+$$
+e=p-1+\sum_{o\in\{M,D,N,=,X\}}a_o.
+$$
+
+Profundidad por base observada suma M,=,X en política docente; D/N consumen referencia sin base alineada. I/S consumen lectura pero no referencia. 2M1D2M con POS=3: BED [2,7), profundidad en índices 2,3,5,6; índice 4 sin base.
+
+### 4. Diferencia entre métricas
+
+flagstat resume categorías de banderas; idxstats resume registros por referencia; coverage informa profundidad y amplitud; depth informa profundidades por posición con opciones explícitas. Pueden aplicar distintos filtros, omitir ceros o tratar pares de modo distinto. No comparar sin armonizar criterios.
+
+### 5. Conservación de profundidad
+
+Si alineamiento aceptado aporta conjunto $A_i$ de posiciones observadas, $d_j=\sum_i\mathbf 1_{\{j\in A_i\}}$. Al cambiar orden de sumas finitas,
+
+$$
+\sum_j d_j=\sum_i |A_i|.
+$$
+
+Si se cuenta un fragmento PE una vez en zonas solapadas, usar unión de posiciones de mates. Práctica SE: M,=,X.
+
+### 6. Orden e índice
+
+BAM puede ordenarse por nombre o coordenada; indexar acceso regional exige orden/formato adecuados. Índice BAI/CSI no cambia contenido ni garantiza referencia correcta. quickcheck detecta algunos problemas estructurales, no todos los registros corruptos ni errores de interpretación.
+
+## Nivel avanzado
+
+### 7. Controles y denominadores
+
+Tasa de mapeo por lectura exige denominador de lecturas elegibles y definición de primario. Reportar sin mapeo y ambiguas; filtro de duplicados/MAPQ explícito y justificado. Tasa alta puede coexistir con mapeo incorrecto.
+
+### 8. Aplicación biológica
+
+Cobertura alta en región ficticia no asegura independencia ni inferencia de variante. D, N y mapeo múltiple dependen del contexto. M09 y M10 estudiarán variantes y expresión.
+
+### 9. Transferencia
+
+Reconstruye profundidad desde CIGAR de registros pequeños, compara con intervalo completo y explica discrepancias. En práctica opcional, examina BAM generado de datos artificiales.
+
+### 10. Lecturas y evidencia
+
+[@hts_specs] · [@samtools_docs] · [@samtools_coverage]. Figuras y ejemplos originales; consulta las referencias según el tema.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+POS=1, 3M2N2M: siete posiciones consumidas en referencia, cinco bases de lectura, profundidad en índices 0,1,2,5,6.
+
+### 12. Práctica independiente
+
+POS=5, 2S3M1I2M1D: consumo de lectura, referencia y bases que aportan profundidad.
+
+<details>
+<summary>Solución razonada</summary>
+
+Lectura 8, referencia 6, profundidad aportada por 5 bases. BED [4,10).
+
+</details>
+
+### 13. Laboratorio
+
+Completa [U04 del laboratorio](../lab.qmd#u04). Ejecuta desde un kernel limpio y prueba otra entrada; entrega la salida y explica límites.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas nuevos y defensa reproducible de supuestos. Evaluación en chat tras autorización formal del estudio; no se publica su solucionario.
+
+### 15. Cierre y continuidad
+
+Reformula el concepto, reconstruye el ejemplo sin código y explica una limitación. Usa [repaso y formulario](../review.qmd) para recuperación activa los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Mapeo: índices, semillas y ambigüedad](L01.qmd)
+
+[Siguiente: U05 · Flujos reproducibles y proyecto integrador →](../U05/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

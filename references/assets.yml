@@ -329,3 +329,53 @@ assets:
     lesson: M07.U07.L02
     source: original, generado mediante scripts/figures_m07.py
     license: pendiente de definición
+
+  - path: assets/m08/l01.png
+    lesson: M08.U01.L01
+    source: original, generado mediante scripts/figures_m08.py
+    license: pendiente de definición
+
+  - path: assets/m08/l02.png
+    lesson: M08.U01.L02
+    source: original, generado mediante scripts/figures_m08.py
+    license: pendiente de definición
+
+  - path: assets/m08/l03.png
+    lesson: M08.U02.L01
+    source: original, generado mediante scripts/figures_m08.py
+    license: pendiente de definición
+
+  - path: assets/m08/l04.png
+    lesson: M08.U02.L02
+    source: original, generado mediante scripts/figures_m08.py
+    license: pendiente de definición
+
+  - path: assets/m08/l05.png
+    lesson: M08.U03.L01
+    source: original, generado mediante scripts/figures_m08.py
+    license: pendiente de definición
+
+  - path: assets/m08/l06.png
+    lesson: M08.U03.L02
+    source: original, generado mediante scripts/figures_m08.py
+    license: pendiente de definición
+
+  - path: assets/m08/l07.png
+    lesson: M08.U04.L01
+    source: original, generado mediante scripts/figures_m08.py
+    license: pendiente de definición
+
+  - path: assets/m08/l08.png
+    lesson: M08.U04.L02
+    source: original, generado mediante scripts/figures_m08.py
+    license: pendiente de definición
+
+  - path: assets/m08/l09.png
+    lesson: M08.U05.L01
+    source: original, generado mediante scripts/figures_m08.py
+    license: pendiente de definición
+
+  - path: assets/m08/l10.png
+    lesson: M08.U05.L02
+    source: original, generado mediante scripts/figures_m08.py
+    license: pendiente de definición

@@ -1,0 +1,145 @@
+---
+id: "M08.U02.L02"
+title: "Phred, profundidad y amplitud de cobertura"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M08.U02.L01"]
+objectives: [{"id": "M08.U02.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir calidad, volumen, profundidad y amplitud"}, {"id": "M08.U02.L02.O02", "level": "rigorous", "critical": true, "description": "Derivar cobertura esperada bajo muestreo uniforme"}, {"id": "M08.U02.L02.O03", "level": "advanced", "critical": false, "description": "Interpretar sesgo y regiones sin información"}]
+sources: ["fastq_paper", "samtools_coverage", "galaxy_qc"]
+assets: ["assets/m08/l04.png"]
+labs: ["M08.LAB02"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M08](../index.qmd) › [U02](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M08.U02.L02 · 150 min orientativos.** Conecta con M07 (formatos, probabilidad y alineamientos).
+
+- Distinguir calidad, volumen, profundidad y amplitud.
+- Derivar cobertura esperada bajo muestreo uniforme.
+- Interpretar sesgo y regiones sin información.
+
+## Nivel fundamental
+
+### 1. Motivación: cuántas veces vemos una base
+
+Profundidad (depth) es cuántas observaciones alineadas cubren una posición según las reglas de conteo. Amplitud (breadth) es fracción de posiciones que alcanzan profundidad mínima. Cobertura nominal usa bases producidas sobre tamaño de referencia y no garantiza las métricas observadas.
+
+### 2. Calidad de base
+
+De M07, $Q=-10\log_{10}p$ con $p$ probabilidad estimada de error, no error observado. Q20 y Q30 representan 0,01 y 0,001 si están calibradas. Para calidades heterogéneas, transformar primero a probabilidades antes de agregar. Calidad de base no informa si el mapeo es correcto.
+
+![Amplitud esperada bajo Poisson para profundidades mínimas distintas.](../../../assets/m08/l04.png){fig-alt="Amplitud esperada bajo Poisson para profundidades mínimas distintas."}
+
+## Nivel riguroso
+
+### 3. Profundidad y amplitud
+
+Para referencia de longitud $G$ y profundidades $d_j$,
+
+$$
+\bar d=\frac1G\sum_{j=1}^G d_j,\qquad b_k=\frac1G\sum_{j=1}^G\mathbf 1_{\{d_j\ge k\}}.
+$$
+
+La indicadora vale uno si se cumple el criterio. Profundidades 0,2,2,4: media 2, $b_1=3/4$, $b_3=1/4$. Incluir ceros y declarar filtros de calidad, duplicados, pares solapados y deleciones.
+
+### 4. Derivación probabilística
+
+En referencia circular ideal de $G$ posiciones, $n$ lecturas independientes de longitud fija $L\le G$, inicio uniforme y mapeo perfecto, una base es cubierta con probabilidad $L/G$ por lectura. Profundidad marginal binomial de media $c=nL/G$. Si $L/G$ es pequeño y $n$ grande con $c$ fijo,
+
+$$
+P(D=0)=(1-L/G)^n\longrightarrow e^{-c}.
+$$
+
+Amplitud esperada a una lectura es $1-e^{-c}$ en aproximación de Poisson. Profundidades vecinas pueden estar correlacionadas por solapamiento.
+
+### 5. Umbral de cobertura
+
+Bajo Poisson de media $c$, para entero positivo $k$,
+
+$$
+P(D\ge k)=1-e^{-c}\sum_{j=0}^{k-1}\frac{c^j}{j!}.
+$$
+
+Con $c=3$, amplitud a una lectura aproximadamente 0,9502 y a dos 0,8009. Media 3 no significa mínimo 3. No modela sesgo de GC, límites lineales, amplificación ni mapeabilidad desigual.
+
+### 6. Error esperado y volumen útil
+
+Para probabilidades de error $p_i$, el número esperado de bases erróneas es $\sum_i p_i$ por linealidad. Una lectura de 100 bases Q20 tiene un error esperado, no exactamente uno. El cálculo nominal $B/G$ puede incluir bases recortadas, no mapeadas o excluidas.
+
+## Nivel avanzado
+
+### 7. Heterogeneidad
+
+Perfiles (0,0,4,4) y (2,2,2,2) comparten media 2, amplitudes 1/2 y 1. Por convexidad de la exponencial, para Poisson local de medias distintas, el promedio de probabilidades de cero es al menos la probabilidad predicha por la media global. No extrapolar a un mínimo clínico.
+
+### 8. Aplicación biológica
+
+Una región artificial de baja cobertura no permite decidir ausencia de variante o expresión. Ausencia de evidencia no es evidencia de ausencia. M09 y M10 introducirán modelos de inferencia.
+
+### 9. Transferencia
+
+Compara amplitud observada con ideal Poisson y explica discrepancias por supuestos; reporta distribución, ceros y bases útiles. El laboratorio incluye simulación circular.
+
+### 10. Lecturas y evidencia
+
+[@fastq_paper] · [@samtools_coverage] · [@galaxy_qc]. Figuras y ejemplos originales; consulta las referencias según el tema.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+2 millones de lecturas de 100 bases y referencia de 100 millones: nominal 2×. Poisson ideal predice amplitud próxima a 0,865.
+
+### 12. Práctica independiente
+
+Profundidades 0,1,1,3,5: calcula media y amplitudes a 1 y 3.
+
+<details>
+<summary>Solución razonada</summary>
+
+Media 2, amplitudes 4/5 y 2/5. No hay cobertura completa, porque una posición tiene profundidad cero.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [U02 del laboratorio](../lab.qmd#u02). Ejecuta desde un kernel limpio y prueba otra entrada; entrega la salida y explica límites.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas nuevos y defensa reproducible de supuestos. Evaluación en chat tras autorización formal del estudio; no se publica su solucionario.
+
+### 15. Cierre y continuidad
+
+Reformula el concepto, reconstruye el ejemplo sin código y explica una limitación. Usa [repaso y formulario](../review.qmd) para recuperación activa los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Geometría de lecturas y pares](L01.qmd)
+
+[Siguiente: U03 · Control de calidad y procesamiento de lecturas →](../U03/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -1,0 +1,304 @@
+{
+  "id": "M08",
+  "title": "Secuenciación y procesamiento",
+  "axis": "Fundamentos",
+  "curriculum_version": "3.1",
+  "study_hours": 25,
+  "prerequisites": [
+    {
+      "id": "M07",
+      "gate": "M07-g",
+      "objective_ids": [
+        "M07.U02.L01.O02",
+        "M07.U03.L01.O01",
+        "M07.U04.L01.O02"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "M08.U01",
+      "title": "De la muestra a las tecnologías de secuenciación",
+      "hours": 5,
+      "lesson_ids": [
+        "M08.U01.L01",
+        "M08.U01.L02"
+      ]
+    },
+    {
+      "id": "M08.U02",
+      "title": "Lecturas, calidad probabilística y cobertura",
+      "hours": 5,
+      "lesson_ids": [
+        "M08.U02.L01",
+        "M08.U02.L02"
+      ]
+    },
+    {
+      "id": "M08.U03",
+      "title": "Control de calidad y procesamiento de lecturas",
+      "hours": 5,
+      "lesson_ids": [
+        "M08.U03.L01",
+        "M08.U03.L02"
+      ]
+    },
+    {
+      "id": "M08.U04",
+      "title": "Mapeo a referencia y archivos de alineamiento",
+      "hours": 5,
+      "lesson_ids": [
+        "M08.U04.L01",
+        "M08.U04.L02"
+      ]
+    },
+    {
+      "id": "M08.U05",
+      "title": "Flujos reproducibles y proyecto integrador",
+      "hours": 5,
+      "lesson_ids": [
+        "M08.U05.L01",
+        "M08.U05.L02"
+      ]
+    }
+  ],
+  "required_objectives": [
+    "M08.U01.L01.O01",
+    "M08.U01.L01.O02",
+    "M08.U01.L01.O03",
+    "M08.U01.L02.O01",
+    "M08.U01.L02.O02",
+    "M08.U01.L02.O03",
+    "M08.U02.L01.O01",
+    "M08.U02.L01.O02",
+    "M08.U02.L01.O03",
+    "M08.U02.L02.O01",
+    "M08.U02.L02.O02",
+    "M08.U02.L02.O03",
+    "M08.U03.L01.O01",
+    "M08.U03.L01.O02",
+    "M08.U03.L01.O03",
+    "M08.U03.L02.O01",
+    "M08.U03.L02.O02",
+    "M08.U03.L02.O03",
+    "M08.U04.L01.O01",
+    "M08.U04.L01.O02",
+    "M08.U04.L01.O03",
+    "M08.U04.L02.O01",
+    "M08.U04.L02.O02",
+    "M08.U04.L02.O03",
+    "M08.U05.L01.O01",
+    "M08.U05.L01.O02",
+    "M08.U05.L01.O03",
+    "M08.U05.L02.O01",
+    "M08.U05.L02.O02",
+    "M08.U05.L02.O03"
+  ],
+  "source_ids": [
+    "bowtie2_docs",
+    "bwa_mem2_docs",
+    "fastp_docs",
+    "fastq_paper",
+    "fastqc_adapter",
+    "fastqc_docs",
+    "galaxy_mapping",
+    "galaxy_qc",
+    "hts_specs",
+    "illumina_sbs",
+    "minimap2_docs",
+    "multiqc_docs",
+    "nanopore_tech",
+    "pacbio_hifi",
+    "samtools_coverage",
+    "samtools_docs",
+    "sanger1977",
+    "trimmomatic_docs"
+  ],
+  "project_ids": [
+    "M08.P01"
+  ],
+  "coverage": [
+    {
+      "topic": "Distinguir muestra, molécula, biblioteca y lectura",
+      "lesson_ids": [
+        "M08.U01.L01"
+      ]
+    },
+    {
+      "topic": "Relacionar rendimiento, representatividad y sesgo de selección",
+      "lesson_ids": [
+        "M08.U01.L01"
+      ]
+    },
+    {
+      "topic": "Diseñar trazabilidad con réplicas y controles",
+      "lesson_ids": [
+        "M08.U01.L01"
+      ]
+    },
+    {
+      "topic": "Comparar principios físicos de tecnologías de secuenciación",
+      "lesson_ids": [
+        "M08.U01.L02"
+      ]
+    },
+    {
+      "topic": "Derivar un modelo idealizado de consenso",
+      "lesson_ids": [
+        "M08.U01.L02"
+      ]
+    },
+    {
+      "topic": "Elegir criterios de comparación según pregunta y límites",
+      "lesson_ids": [
+        "M08.U01.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir lectura simple, par, fragmento y orientación",
+      "lesson_ids": [
+        "M08.U02.L01"
+      ]
+    },
+    {
+      "topic": "Calcular bases, solapamiento y N50",
+      "lesson_ids": [
+        "M08.U02.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar distribuciones de longitud y dependencia",
+      "lesson_ids": [
+        "M08.U02.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir calidad, volumen, profundidad y amplitud",
+      "lesson_ids": [
+        "M08.U02.L02"
+      ]
+    },
+    {
+      "topic": "Derivar cobertura esperada bajo muestreo uniforme",
+      "lesson_ids": [
+        "M08.U02.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar sesgo y regiones sin información",
+      "lesson_ids": [
+        "M08.U02.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar perfiles de calidad, GC, N y adaptadores",
+      "lesson_ids": [
+        "M08.U03.L01"
+      ]
+    },
+    {
+      "topic": "Calcular métricas con denominadores explícitos",
+      "lesson_ids": [
+        "M08.U03.L01"
+      ]
+    },
+    {
+      "topic": "Comparar informes sin exclusiones automáticas",
+      "lesson_ids": [
+        "M08.U03.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir recorte y exclusión de registros",
+      "lesson_ids": [
+        "M08.U03.L02"
+      ]
+    },
+    {
+      "topic": "Calcular retención y cambio de error esperado",
+      "lesson_ids": [
+        "M08.U03.L02"
+      ]
+    },
+    {
+      "topic": "Evaluar decisiones y sesgo de selección",
+      "lesson_ids": [
+        "M08.U03.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir alineamiento exacto, heurística e índice",
+      "lesson_ids": [
+        "M08.U04.L01"
+      ]
+    },
+    {
+      "topic": "Derivar costo de búsqueda y candidatos en ambas hebras",
+      "lesson_ids": [
+        "M08.U04.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar MAPQ, repetición y referencias",
+      "lesson_ids": [
+        "M08.U04.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar banderas y CIGAR",
+      "lesson_ids": [
+        "M08.U04.L02"
+      ]
+    },
+    {
+      "topic": "Derivar profundidad de posiciones observadas",
+      "lesson_ids": [
+        "M08.U04.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir orden, índice y métricas de alineamiento",
+      "lesson_ids": [
+        "M08.U04.L02"
+      ]
+    },
+    {
+      "topic": "Organizar etapas como grafo de dependencias",
+      "lesson_ids": [
+        "M08.U05.L01"
+      ]
+    },
+    {
+      "topic": "Conservar versiones, hashes y controles",
+      "lesson_ids": [
+        "M08.U05.L01"
+      ]
+    },
+    {
+      "topic": "Auditar métricas y fallos sin perder trazabilidad",
+      "lesson_ids": [
+        "M08.U05.L01"
+      ]
+    },
+    {
+      "topic": "Diseñar proyecto sintético con controles",
+      "lesson_ids": [
+        "M08.U05.L02"
+      ]
+    },
+    {
+      "topic": "Integrar QC, recorte, mapeo y profundidad verificables",
+      "lesson_ids": [
+        "M08.U05.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar métricas, sensibilidad y límites",
+      "lesson_ids": [
+        "M08.U05.L02"
+      ]
+    }
+  ],
+  "status": "in_review",
+  "content_version": "0.1.0"
+}

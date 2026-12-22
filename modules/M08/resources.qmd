@@ -1,0 +1,55 @@
+---
+title: "Bibliografía y recursos M08"
+bibliography: "../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M08](index.qmd) › Bibliografía y recursos
+:::
+
+<!-- study-location:end -->
+
+## Lecturas principales
+
+- Galaxy Training Network: control de calidad y mapeo, prácticas y flujos (consulta de documentación en este módulo).
+- Sanger et al. (1977): principio histórico de secuenciación por terminación, no protocolo de práctica.
+- Documentación de tecnologías: interpretar tecnologías y señales sin usar cifras de precisión comercial como evidencia independiente.
+
+## Localizadores abiertos por tema
+
+- [DNA sequencing with chain-terminating inhibitors (1977)](https://doi.org/10.1073/pnas.74.12.5463) [@sanger1977].
+- [Sequencing by synthesis: technology overview](https://www.illumina.com/science/technology/next-generation-sequencing/sequencing-technology.html) [@illumina_sbs].
+- [Long-read sequencing and HiFi consensus](https://www.pacb.com/blog/long-read-sequencing/) [@pacbio_hifi].
+- [How nanopore sequencing works](https://nanoporetech.com/platform/technology) [@nanopore_tech].
+- [FastQC: quality control tool](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) [@fastqc_docs].
+- [FastQC Help: Adapter Content](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/10%20Adapter%20Content.html) [@fastqc_adapter].
+- [MultiQC documentation](https://docs.seqera.io/multiqc/) [@multiqc_docs].
+- [fastp documentation](https://github.com/OpenGene/fastp) [@fastp_docs].
+- [Trimmomatic documentation](https://github.com/usadellab/Trimmomatic) [@trimmomatic_docs].
+- [BWA-MEM2 documentation](https://github.com/bwa-mem2/bwa-mem2) [@bwa_mem2_docs].
+- [Bowtie 2 manual](https://bowtie-bio.sourceforge.net/bowtie2/manual.shtml) [@bowtie2_docs].
+- [Minimap2 documentation](https://github.com/lh3/minimap2) [@minimap2_docs].
+- [SAMtools manual](https://www.htslib.org/doc/samtools.html) [@samtools_docs].
+- [SAMtools coverage manual](https://www.htslib.org/doc/samtools-coverage) [@samtools_coverage].
+- [Quality Control tutorial](https://training.galaxyproject.org/training-material/topics/sequence-analysis/tutorials/quality-control/tutorial.html) [@galaxy_qc].
+- [Sequence Analysis: Mapping and Quality Control](https://training.galaxyproject.org/training-material/topics/sequence-analysis/) [@galaxy_mapping].
+- FASTQ y especificaciones SAM/BAM/CRAM [@fastq_paper; @hts_specs], ya introducidas en M07.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Repaso y formulario](review.qmd)
+
+[Consultar el programa completo →](../../curriculum.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -1,0 +1,139 @@
+---
+id: "M08.U05.L02"
+title: "Proyecto: de FASTQ a cobertura y evidencia"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M08.U05.L01"]
+objectives: [{"id": "M08.U05.L02.O01", "level": "fundamental", "critical": true, "description": "Diseñar proyecto sintético con controles"}, {"id": "M08.U05.L02.O02", "level": "rigorous", "critical": true, "description": "Integrar QC, recorte, mapeo y profundidad verificables"}, {"id": "M08.U05.L02.O03", "level": "advanced", "critical": false, "description": "Interpretar métricas, sensibilidad y límites"}]
+sources: ["galaxy_qc", "galaxy_mapping", "samtools_coverage", "fastp_docs"]
+assets: ["assets/m08/l10.png"]
+labs: ["M08.LAB05"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M08](../index.qmd) › [U05](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M08.U05.L02 · 150 min orientativos.** Conecta con M07 (formatos, probabilidad y alineamientos).
+
+- Diseñar proyecto sintético con controles.
+- Integrar QC, recorte, mapeo y profundidad verificables.
+- Interpretar métricas, sensibilidad y límites.
+
+## Nivel fundamental
+
+### 1. Motivación: evaluar una política
+
+Pregunta: en una colección pequeña de lecturas inventadas, ¿cómo cambian calidad, volumen, unicidad de mapeo y amplitud al retirar sufijos técnicos ficticios y colas de baja calidad? No se busca maximizar una métrica a cualquier costo. No son genes reales.
+
+### 2. Entradas controladas
+
+Referencia docente con palabra repetida y flancos únicos. Cinco lecturas ilustran caso limpio, sufijo técnico, cola de baja calidad, ambigua y control sin coincidencia. Registrar ID, secuencia y calidad, conservar entrada intacta y comparar sin procesamiento y con recorte ilustrativo.
+
+![Comparación de categorías de mapeo y amplitud en el proyecto sintético.](../../../assets/m08/l10.png){fig-alt="Comparación de categorías de mapeo y amplitud en el proyecto sintético."}
+
+## Nivel riguroso
+
+### 3. Resumen y transformación
+
+Calcula registros, bases, fracción Q30 y error esperado. Con conjunto $R_0$ inicial y $R_1$ retenido, IDs conservados son subconjunto. Para cada ID, estado único, múltiple, sin coincidencia o descartado. Tasa única
+
+$$
+u=\frac{\#\{i:|H_i|=1\}}{|R|},
+$$
+
+donde $H_i$ enumera posiciones y hebras exactas y $R$ es universo de lecturas en la etapa. No comparar sin declarar cuántas se excluyeron.
+
+### 4. Mapeo y profundidad
+
+El modelo busca lectura y reverso complementario. Acepta para profundidad solo una coincidencia posición-hebra; no asigna al azar ambigua. No admite sustituciones o huecos ni estima MAPQ, no sustituye BWA-MEM2, Bowtie2 o Minimap2. Reportar ceros de referencia y amplitudes a 1 y 2.
+
+### 5. Invariantes
+
+Para cada lectura conservada y asignada única,
+
+$$
+\sum_{j=1}^G d_j=\sum_{i\in U}L_i.
+$$
+
+Aquí $U$ excluye descartadas, sin coincidencia y ambiguas. Si falla, detener y revisar posiciones/orientación. No contar adaptadores, inserciones o huecos como bases de referencia.
+
+### 6. Resultados y sensibilidad
+
+Ejecuta modelo y notebook, comprueba métricas de ambas políticas. Cambiar longitud mínima o umbral de cola puede reducir coincidencias únicas al eliminar contexto, aunque aumente Q30. Comparar IDs, bases, categorías, profundidad y amplitud, no solo porcentajes. El sufijo exacto es analogía docente, puede dar falsos positivos.
+
+## Nivel avanzado
+
+### 7. Interpretación
+
+El proyecto usa verdad conocida por construcción, no señales físicas, comunidad biológica, distribución real de error ni mapeo aproximado. Una mejora en juguete no es benchmark de plataforma. Resultados no estiman cobertura clínica ni recomiendan experimentación.
+
+### 8. Aplicación biológica
+
+En colección ómica real, controles y metadatos informan sesgo. Evitar convertir ausencia de mapeo en ausencia de gen. Usar recursos públicos o autorizados solo con criterios de privacidad y competencia.
+
+### 9. Transferencia
+
+Entrega reporte de entradas/parámetros, tabla y gráfico, comprobaciones e interpretación. Repite con caso ambiguo distinto y explica cambios de mapeo y cobertura.
+
+### 10. Lecturas y evidencia
+
+[@galaxy_qc] · [@galaxy_mapping] · [@samtools_coverage] · [@fastp_docs]. Figuras y ejemplos originales; consulta las referencias según el tema.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Ejecuta ambas políticas; verifica conservación de IDs y suma de profundidad igual a bases asignadas. Calcula amplitud de referencia completa.
+
+### 12. Práctica independiente
+
+Si se elimina una lectura sin mapear y se conservan todas las asignadas, ¿sube tasa única sin aumento de bases mapeadas?
+
+<details>
+<summary>Solución razonada</summary>
+
+Sí: baja denominador, numerador igual. No hay nueva evidencia; reportar conteos absolutos, denominador y cobertura.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [U05 del laboratorio](../lab.qmd#u05). Ejecuta desde un kernel limpio y prueba otra entrada; entrega la salida y explica límites.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas nuevos y defensa reproducible de supuestos. Evaluación en chat tras autorización formal del estudio; no se publica su solucionario.
+
+### 15. Cierre y continuidad
+
+Reformula el concepto, reconstruye el ejemplo sin código y explica una limitación. Usa [repaso y formulario](../review.qmd) para recuperación activa los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Galaxy y flujos reproducibles](L01.qmd)
+
+[Siguiente: Laboratorio y proyecto →](../lab.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->
