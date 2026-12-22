@@ -36,7 +36,7 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: claves
 
-Una tabla de mediciones y una tabla de metadatos contienen información distinta. La unión o join relaciona mediante claves, no por posición de fila. Una clave primaria identifica una fila de su tabla y una foránea referencia otra tabla. En la tabla de mediciones es frecuente que una muestra tenga muchas características, mientras que metadatos de muestra deben tener una fila por muestra. Si el segundo contrato se rompe, una unión puede multiplicar lecturas y sesgar resúmenes.
+Una tabla de mediciones y una tabla de metadatos (información que describe el contexto de las medidas, como identificador, condición o lote) contienen información distinta. La unión o join relaciona mediante claves, no por posición de fila. Una clave primaria identifica una fila de su tabla y una foránea referencia otra tabla. En la tabla de mediciones es frecuente que una muestra tenga muchas características, mientras que metadatos de muestra deben tener una fila por muestra. Si el segundo contrato se rompe, una unión puede multiplicar lecturas y sesgar resúmenes.
 
 ### 2. Cardinalidad de uniones
 
@@ -52,7 +52,7 @@ $$
 N_{\mathrm{left}}=\sum_k a_k\max(1,b_k).
 $$
 
-Si todas las claves derechas son únicas, $b_k$ es cero o uno y el tamaño izquierdo no cambia. La igualdad de conteo no garantiza que los metadatos coincidan correctamente: revisar huérfanos.
+Si todas las claves derechas son únicas, $b_k$ es cero o uno y el tamaño izquierdo no cambia. La igualdad de conteo no garantiza que los metadatos coincidan correctamente: revisar huérfanos (claves sin correspondencia en la otra tabla).
 
 ![Unión izquierda de tres lecturas con metadatos únicos; el lote se replica sin aumentar filas.](../../../assets/m06/u02.png){fig-alt="Unión izquierda de tres lecturas con metadatos únicos; el lote se replica sin aumentar filas."}
 
@@ -70,7 +70,7 @@ out = m.merge(meta, on="sample", how="left",
 assert len(out) == len(m) and out["_merge"].eq("both").all()
 ```
 
-Una unión interna descarta no coincidencias; izquierda preserva la tabla primaria; completa preserva claves de ambos lados. Pandas puede combinar claves nulas entre sí; SQL usualmente no, así que prohíbe ausencia de claves antes de unir.
+La cardinalidad (multiplicidad de correspondencias por clave: uno-a-uno, uno-a-muchos o muchos-a-muchos) determina cuántas filas se generan. Una unión interna descarta no coincidencias; izquierda preserva la tabla primaria; completa preserva claves de ambos lados. Pandas puede combinar claves nulas entre sí; SQL usualmente no, así que prohíbe ausencia de claves antes de unir.
 
 ### 4. Control con tidyverse
 
@@ -88,11 +88,11 @@ Anti-join devuelve filas sin correspondencia; semi-join retiene las que tienen c
 
 ### 5. Diagnóstico y costo
 
-Antes de unir, haz perfil por clave: tamaños, tipos, nulos, unicidad, duplicados exactos y contradictorios. Comprueba también huérfanos del otro sentido si se esperaba cobertura completa. No elimines duplicados automáticamente: dos filas con misma muestra pero distinto lote pueden reflejar unidades diferentes o error de captura. Una tabla de reconciliación con claves y conteos permite decidir. Para grandes tablas, operaciones por hash esperan tiempo aproximadamente lineal en entradas más tamaño de salida bajo supuestos de hashing; una salida cartesiana puede dominar tiempo y memoria.
+Antes de unir, haz perfil por clave: tamaños, tipos, nulos, unicidad, duplicados exactos y contradictorios. Comprueba también huérfanos del otro sentido si se esperaba cobertura completa. No elimines duplicados automáticamente: dos filas con misma muestra pero distinto lote pueden reflejar unidades diferentes o error de captura. Una tabla de reconciliación con claves y conteos permite decidir. Para grandes tablas, operaciones por hash (función que asigna claves a posiciones de búsqueda) esperan tiempo aproximadamente lineal en entradas más tamaño de salida bajo supuestos de hashing; una salida cartesiana puede dominar tiempo y memoria.
 
 ### 6. Lote y diseño
 
-Un lote es procesamiento compartido, no un grupo biológico. Construye tabla cruzada de condición y lote. Si condición coincide exactamente con lote, efectos de ambos no son identificables mediante ajustes estadísticos ordinarios (M05.U07). La unión correcta no remedia confusión. Detectar un lote faltante tampoco permite inventarlo de los valores de expresión. Registrar porcentajes de ausencia y cambios de conteo por grupo.
+Un lote (batch) es un conjunto de muestras procesadas bajo condiciones técnicas compartidas, no un grupo biológico. Un efecto de lote es una diferencia sistemática asociada a ese procesamiento. Construye tabla cruzada de condición y lote. Si condición coincide exactamente con lote, efectos de ambos no son identificables mediante ajustes estadísticos ordinarios (M05.U07). La unión correcta no remedia confusión. Detectar un lote faltante tampoco permite inventarlo de los valores de expresión. Registrar porcentajes de ausencia y cambios de conteo por grupo.
 
 ## Nivel avanzado
 
@@ -102,11 +102,11 @@ La calidad se define mediante reglas comprobables: integridad de clave, dominio,
 
 ### 8. Aplicación biológica
 
-En un experimento sintético de células T, agrupación de células por donante puede unir rasgos de cada célula con edad u otra característica de donante. Ese join no aumenta el número de donantes. Análisis posterior debe respetar la jerarquía: replicar el atributo de donante en mil filas no produce mil observaciones independientes.
+En un experimento sintético de células T (linfocitos de la inmunidad adaptativa), agrupación de células por donante puede unir rasgos de cada célula con edad u otra característica de donante. Ese join no aumenta el número de donantes. Análisis posterior debe respetar la jerarquía: replicar el atributo de donante en mil filas no produce mil observaciones independientes.
 
 ### 9. Transferencia
 
-Transfiere a unión de anotaciones génicas: un gen puede tener múltiples transcritos. Unir por gen a anotación de transcrito es uno-a-muchos, adecuado si el nuevo objetivo es transcrito e inadecuado si la salida debe conservar una fila por gen. El contrato depende del estimando y de la versión de anotación.
+Transfiere a unión de anotaciones génicas: un gen puede tener múltiples transcritos (moléculas de ARN producidas a partir del gen, que pueden diferir por procesamiento). Unir por gen a anotación de transcrito es uno-a-muchos, adecuado si el nuevo objetivo es transcrito e inadecuado si la salida debe conservar una fila por gen. El contrato depende del estimando y de la versión de anotación.
 
 ### 10. Lecturas y evidencia
 

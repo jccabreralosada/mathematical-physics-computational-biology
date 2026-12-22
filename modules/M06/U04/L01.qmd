@@ -38,7 +38,7 @@ bibliography: "../../../references/references.bib"
 
 Un gráfico científico es una transformación de datos en marcas visuales: posición, color, tamaño o forma. La pregunta guía la elección. Para dos variables cuantitativas, dispersión; para distribución de una variable, histograma o puntos; para comparar grupos, puntos y resumen que muestre denominador. Una línea conecta orden establecido, como tiempo; no debe introducir orden artificial entre donantes. Un gráfico no demuestra por sí mismo un mecanismo.
 
-Matplotlib ofrece objetos Figure y Axes; ggplot2 organiza capas con gramática de gráficos: datos, mapeo estético, geometría, escala y sistema de coordenadas. En ambos, documenta unidades, tamaño de muestra, procesamiento y leyenda. Distingue colores de grupos y colores de magnitudes; no depender de rojo/verde únicamente.
+Matplotlib ofrece objetos Figure y Axes; ggplot2 organiza capas con gramática de gráficos: datos, mapeo estético (asignación de variables a posición, color u otras propiedades visuales), geometría, escala y sistema de coordenadas. En ambos, documenta unidades, tamaño de muestra, procesamiento y leyenda. Distingue colores de grupos y colores de magnitudes; no depender de rojo/verde únicamente.
 
 ### 2. Histograma y densidad
 
@@ -74,7 +74,7 @@ d <- data.frame(time=c(1,2,3,4), signal=c(2,4,3,7))
 ggplot(d,aes(time,signal)) + geom_point() +
   labs(x="Time (h)", y="Signal (a.u.)") + theme_minimal()
 ```
-Un título debe decir qué se mira, no lo que se quiere concluir.
+En los ejemplos, a.u. significa arbitrary units (unidades arbitrarias de señal, no una concentración absoluta). Un título debe decir qué se mira, no lo que se quiere concluir.
 
 ### 4. Escalas
 
@@ -82,21 +82,21 @@ Una escala logarítmica transforma posición y distancias: para valores positivo
 
 ### 5. Resumen e incertidumbre
 
-Un boxplot resume mediana y cuartiles; los bigotes dependen de definición de software y no siempre son máximos/mínimos. Puntos fuera de bigotes no son automáticamente errores. Al añadir barra de error, indica si es SD, SE o intervalo de confianza. En M05, $\operatorname{SE}(\bar X)=s/\sqrt n$ para unidades independientes y estimación de desviación estándar; replicación técnica no aumenta $n$ biológico.
+Un boxplot (diagrama de caja y bigotes) resume mediana y cuartiles; los bigotes dependen de definición de software y no siempre son máximos/mínimos. Puntos fuera de bigotes no son automáticamente errores. Al añadir barra de error, indica si es SD (desviación estándar, dispersión de observaciones), SE (error estándar, incertidumbre de un estimador) o intervalo de confianza. En M05, $\operatorname{SE}(\bar X)=s/\sqrt n$ para unidades independientes y estimación de desviación estándar; replicación técnica no aumenta $n$ biológico.
 
 ### 6. Accesibilidad y exportación
 
-Un gráfico accesible mantiene texto legible, contraste, unidades y formas alternativas para distinguir grupos. Un diagrama de dispersión con superposición puede necesitar transparencia o jitter de visualización; no alterar medición guardada. En exportación elige resolución apropiada (PNG para raster, PDF/SVG para vector cuando permitido), no recortes etiquetas. Para reproducibilidad, guarda código, fuente y versión de datos; especifica la semilla de jitter si importa la posición.
+Un gráfico accesible mantiene texto legible, contraste, unidades y formas alternativas para distinguir grupos. Un diagrama de dispersión con superposición puede necesitar transparencia o jitter (pequeño desplazamiento visual para distinguir puntos superpuestos); no alterar medición guardada. En exportación elige resolución apropiada (PNG para imágenes de píxeles, PDF/SVG para gráficos vectoriales cuando permitido), no recortes etiquetas. Para reproducibilidad, guarda código, fuente y versión de datos; especifica la semilla de jitter si importa la posición.
 
 ## Nivel avanzado
 
 ### 7. Diagnóstico
 
-En alta dimensión, PCA de M05 resume variación; los ejes son scores y proporción de varianza depende de preprocesamiento. Separación de grupos por color no prueba causalidad, y una visualización construida con toda la muestra no es evidencia de desempeño fuera de muestra. Una figura de lote debe mostrar mismo conjunto de datos con marcadores o paneles de condición y lote.
+En alta dimensión, PCA (análisis de componentes principales) de M05 resume variación; los ejes son scores (coordenadas de las observaciones proyectadas en las componentes) y proporción de varianza depende de preprocesamiento. Separación de grupos por color no prueba causalidad, y una visualización construida con toda la muestra no es evidencia de desempeño fuera de muestra. Una figura de lote debe mostrar mismo conjunto de datos con marcadores o paneles de condición y lote.
 
 ### 8. Aplicación biológica
 
-Para datos sintéticos de respuesta inmune ex vivo, muestra valores de cada donante, no solo puntos de células mezclados. Si se dibujan células, identifica donantes con paneles o agregación; los límites biológicos se discutirán en B01–B04. Una comparación visual debe indicar si los valores fueron normalizados.
+Para datos sintéticos que simulan un experimento de respuesta inmunitaria *ex vivo* (en células extraídas de un organismo vivo y estudiadas fuera de él; véase [U02.L01](../U02/L01.qmd)), muestra valores de cada donante, no solo puntos de células mezclados. Por ejemplo, pueden simularse señales celulares en respuesta a un estímulo. Contar células del mismo donante como réplicas biológicas independientes puede introducir pseudorreplicación, es decir, aparentar más unidades independientes de las que realmente hay. Si se dibujan células, identifica donantes con paneles o agregación; los límites biológicos se discutirán en B01–B04. Una comparación visual debe indicar si los valores fueron normalizados.
 
 ### 9. Transferencia
 

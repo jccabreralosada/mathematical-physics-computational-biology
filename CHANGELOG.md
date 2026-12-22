@@ -89,3 +89,6 @@
 - Seis unidades, doce lecciones, 36 objetivos y 30 horas: entornos, tablas, cálculo, visualización, faltantes, Biopython, Bioconductor/AnnData, aprendizaje y Quarto.
 - Doce figuras originales, notebook, script Python, script R y reporte ejecutable; proyecto sintético con separación por donante, baseline y control de fuga.
 - Pruebas específicas Python/R y controles generales de renderizado. M06 en revisión, sin modificar currículo V3.1 ni progreso.
+
+## M06 — claridad terminológica (2026-12-21)
+- Define términos biológicos y técnicos, siglas y anglicismos en contexto en las doce lecciones, laboratorio y vocabulario del repaso; precisa que los ejemplos ex vivo son simulados. No cambia objetivos, horas, código ni estado de revisión.

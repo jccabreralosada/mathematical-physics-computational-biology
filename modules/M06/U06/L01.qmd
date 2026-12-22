@@ -36,13 +36,13 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: generalización
 
-Aprendizaje automático ajusta una regla predictiva usando ejemplos. Su objetivo no es automáticamente explicar mecanismo. En clasificación supervisada se dispone de rasgos y etiqueta; en regresión la respuesta es cuantitativa; en no supervisado no se usan etiquetas de respuesta para entrenar. M18 profundizará modelos y validación. Aquí se aprende a mantener separación experimental y establecer un baseline.
+Aprendizaje automático ajusta una regla predictiva usando ejemplos. Su objetivo no es automáticamente explicar mecanismo. En clasificación supervisada se dispone de rasgos y etiqueta; en regresión la respuesta es cuantitativa; en no supervisado no se usan etiquetas de respuesta para entrenar. M18 profundizará modelos y validación. Aquí se aprende a mantener separación experimental y establecer un baseline (método de referencia sencillo contra el que se compara el modelo).
 
-El entrenamiento estima parámetros; validación elige configuración; prueba final evalúa procedimiento ya fijado. Si se usa repetidamente test para elegir modelo, deja de ser prueba independiente. Una partición aleatoria por célula es inadecuada si células del mismo donante aparecen en entrenamiento y test: modelo puede memorizar señal de donante.
+El entrenamiento (train) estima parámetros; validación (validation) elige configuración; prueba final (test) evalúa procedimiento ya fijado. Si se usa repetidamente test para elegir modelo, deja de ser prueba independiente. Una partición aleatoria por célula es inadecuada si células del mismo donante aparecen en entrenamiento y test: modelo puede memorizar señal de donante.
 
 ### 2. Métricas y baseline
 
-Sea conjunto de prueba de $n$ unidades independientes con etiquetas binarias y predicciones. Exactitud es
+Sea conjunto de prueba de $n$ unidades independientes con etiquetas binarias y predicciones. TP son verdaderos positivos, TN verdaderos negativos, FP falsos positivos y FN falsos negativos. Exactitud (accuracy) es
 
 $$
 \mathrm{Acc}=\frac{TP+TN}{TP+TN+FP+FN}.
@@ -56,7 +56,7 @@ Sensibilidad es $\frac{TP}{TP+FN}$ y especificidad $\frac{TN}{TN+FP}$ con denomi
 
 ### 3. Pipeline
 
-Un Pipeline de scikit-learn encadena transformaciones que aprenden parámetros durante fit y un estimador final. Durante predict usa parámetros aprendidos, no reaprende del test.
+Un Pipeline (cadena de operaciones) de scikit-learn encadena transformaciones que aprenden parámetros durante fit (ajuste) y un estimador final. Durante predict (predicción) usa parámetros aprendidos, no reaprende del test.
 ```python
 from sklearn.pipeline import make_pipeline
 from sklearn.impute import SimpleImputer
@@ -71,7 +71,7 @@ model.fit(Xtr,ytr)
 pred = model.predict([[0.5,1],[3,4]])
 assert len(pred) == 2
 ```
-Los cuatro ejemplos solo ilustran API; no constituyen evaluación suficiente.
+Los cuatro ejemplos solo ilustran API (interfaz de programación, funciones y clases disponibles para usar la biblioteca); no constituyen evaluación suficiente.
 
 ### 4. Clasificación logística
 
@@ -81,7 +81,7 @@ $$
 p(x)=\frac{1}{1+\exp[-(\beta_0+x^T\beta)]}.
 $$
 
-El umbral convierte probabilidad en etiqueta y es decisión del problema, no necesariamente 0,5. El ajuste suele regularizar coeficientes; escalado cambia penalización efectiva. Para datos separables, regresión logística sin regularizar puede no tener óptimo finito; consultar M05 para verosimilitud. El score predictivo no es automáticamente una probabilidad calibrada ni causal.
+El umbral convierte probabilidad en etiqueta y es decisión del problema, no necesariamente 0,5. El ajuste suele regularizar coeficientes (penalizar su magnitud para limitar complejidad); escalado cambia penalización efectiva. Para datos separables, regresión logística sin regularizar puede no tener óptimo finito; consultar M05 para verosimilitud. El score predictivo no es automáticamente una probabilidad calibrada (cuyos valores coinciden aproximadamente con frecuencias observadas en casos comparables) ni causal.
 
 ### 5. Fuga de información
 
@@ -97,17 +97,17 @@ train,test = next(split.split([[0]]*8,groups=groups))
 assert set(groups[i] for i in train).isdisjoint(
     groups[i] for i in test)
 ```
-La clase GroupShuffleSplit separa grupos, no garantiza balance de clases; comprobar ambas clases y tamaños. Para ajuste repetido, GroupKFold o estrategia estratificada por grupos si compatible y hay suficientes grupos. Cada fold vuelve a ajustar preprocesamiento.
+La clase GroupShuffleSplit separa grupos, no garantiza balance de clases; comprobar ambas clases y tamaños. Para ajuste repetido, GroupKFold o estrategia estratificada por grupos si compatible y hay suficientes grupos. Cada fold (partición de validación en una ronda de validación cruzada) vuelve a ajustar preprocesamiento.
 
 ## Nivel avanzado
 
 ### 7. Evaluación
 
-Un baseline útil predice clase más frecuente del entrenamiento, nunca del test. Evaluar baseline y modelo sobre exactamente las mismas unidades. Variabilidad entre splits puede ser grande con pocos donantes. No usar ajuste por lote como garantía de generalización: si condición y lote coinciden, el modelo puede aprender protocolo. Una evaluación por lote separado puede ser más exigente cuando corresponde al uso futuro.
+Un baseline útil predice clase más frecuente del entrenamiento, nunca del test. Evaluar baseline y modelo sobre exactamente las mismas unidades. Variabilidad entre splits (divisiones de los datos) puede ser grande con pocos donantes. No usar ajuste por lote como garantía de generalización: si condición y lote coinciden, el modelo puede aprender protocolo. Una evaluación por lote separado puede ser más exigente cuando corresponde al uso futuro.
 
 ### 8. Aplicación biológica
 
-En simulación de marcadores de células inmunitarias normales, etiqueta es condición artificial y la verdad se conoce. Un resultado alto en simulación solo comprueba que procedimiento recupera señal bajo ese generador. No afirmar detección de enfermedad, biomarcadores validados o utilidad clínica.
+En simulación de marcadores de células inmunitarias normales, etiqueta es condición artificial y la verdad se conoce. Un resultado alto en simulación solo comprueba que procedimiento recupera señal bajo ese generador. No afirmar detección de enfermedad, biomarcadores validados (características biológicas medibles con evidencia de utilidad para un propósito definido) o utilidad clínica.
 
 ### 9. Transferencia
 

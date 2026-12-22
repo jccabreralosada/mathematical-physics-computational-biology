@@ -36,7 +36,7 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: arrays
 
-Un ndarray de NumPy contiene elementos de un tipo común y dimensiones (shape). En una matriz de observaciones por rasgos, filas son muestras y columnas genes. Forma $n\times p$ permite saber qué operación es válida; el tipo dtype determina precisión y memoria. Un array de enteros sin signo no representa negativos; sumar conteos en un tipo estrecho puede desbordar. Python int tiene semántica diferente de un entero fijo de NumPy.
+Un ndarray (n-dimensional array, arreglo multidimensional) de NumPy contiene elementos de un tipo común y dimensiones (shape). En una matriz de observaciones por rasgos, filas son muestras y columnas genes. Forma $n\times p$ permite saber qué operación es válida; el tipo dtype determina precisión y memoria. Un array de enteros sin signo no representa negativos; sumar conteos en un tipo estrecho puede desbordar. Python int tiene semántica diferente de un entero fijo de NumPy.
 
 ### 2. Productos y dimensiones
 
@@ -53,7 +53,7 @@ $$
 Xv=\begin{pmatrix}-2\\-2\end{pmatrix}.
 $$
 
-Cada entrada es producto interno de fila y vector; el costo del producto matriz-vector denso es proporcional a $np$. El producto elemento a elemento no es lo mismo. R usa %*% y NumPy @ para producto matricial; * en ambos representa producto por elemento.
+Cada entrada es producto interno de fila y vector; el costo del producto matriz-vector denso es proporcional a $np$. El producto elemento a elemento no es lo mismo. Una matriz densa almacena todas las entradas; una matriz dispersa puede almacenarse en formato CSR (compressed sparse row, formato disperso comprimido por filas), desarrollado más adelante. R usa %*% y NumPy @ para producto matricial; * en ambos representa producto por elemento.
 
 ![Costo de memoria estimado en MB decimales de matriz densa y CSR; curva calculada para 10000 por 20000.](../../../assets/m06/u03.png){fig-alt="Costo de memoria estimado en MB decimales de matriz densa y CSR; curva calculada para 10000 por 20000."}
 
@@ -71,11 +71,11 @@ z = X - X.mean(axis=0)
 assert np.allclose(z.mean(axis=0), 0)
 ```
 
-Broadcasting compara formas desde el último eje: dimensiones iguales o una de ellas igual a uno son compatibles. La media de columnas tiene forma (3,), se resta a cada fila. Para restar media de cada fila, usa `X.mean(axis=1, keepdims=True)` con forma (2,1). En matrices cuadradas, un eje equivocado puede producir resultado con forma correcta: prueba la invariante de centrado.
+Broadcasting (expansión implícita de dimensiones compatibles sin necesidad de copiar todos los valores) compara formas desde el último eje: dimensiones iguales o una de ellas igual a uno son compatibles. La media de columnas tiene forma (3,), se resta a cada fila. Para restar media de cada fila, usa `X.mean(axis=1, keepdims=True)` con forma (2,1). En matrices cuadradas, un eje equivocado puede producir resultado con forma correcta: prueba la invariante de centrado.
 
 ### 4. Copias y vistas
 
-NumPy con slicing básico suele devolver vista, mientras indexación avanzada produce copia. Una vista puede compartir almacenamiento, y editarla modifica el original. `np.shares_memory` comprueba solapamiento cuando es aplicable. R en base suele aplicar copia al modificar objetos, pero implementaciones externas pueden diferir. Evita depender de semántica de alias: conserva crudo y usa copia explícita si necesitas mutar.
+NumPy con slicing básico (selección de un intervalo de índices) suele devolver vista, mientras indexación avanzada produce copia. Una vista puede compartir almacenamiento, y editarla modifica el original. `np.shares_memory` comprueba solapamiento cuando es aplicable. R en base suele aplicar copia al modificar objetos, pero implementaciones externas pueden diferir. Evita depender de semántica de alias (dos nombres o vistas que comparten almacenamiento): conserva crudo y usa copia explícita si necesitas mutar.
 
 ### 5. Representación dispersa
 
@@ -96,7 +96,7 @@ assert S.nnz == 2
 assert np.allclose(np.asarray(S.sum(axis=1)).ravel(),[2,3])
 ```
 
-En R, el paquete Matrix permite `Matrix::Matrix(x, sparse=TRUE)`. En CSR el acceso por fila es directo usando los punteros; CSC favorece acceso por columna. Una resta de medias no nulas a las columnas puede transformar ceros en no ceros: centrar puede destruir esparsidad. Evitar toarray en grandes datos y verificar tipo de salida. Ausencia de medición no es un cero estructural.
+En R, el paquete Matrix permite `Matrix::Matrix(x, sparse=TRUE)`. En CSR el acceso por fila es directo usando los punteros; CSC (compressed sparse column, formato disperso comprimido por columnas) favorece acceso por columna. Una resta de medias no nulas a las columnas puede transformar ceros en no ceros: centrar puede destruir esparsidad. Evitar toarray en grandes datos y verificar tipo de salida. Ausencia de medición no es un cero estructural.
 
 ## Nivel avanzado
 
@@ -106,7 +106,7 @@ Compara costo estimado con medición de memoria. En NumPy `X.nbytes` mide almace
 
 ### 8. Aplicación biológica
 
-En matrices de conteo de moléculas de célula individual, muchos conteos cero pueden corresponder a expresión baja o no detección. No inferir ausencia biológica a partir de cero observado. Las herramientas deben conservar metadato y preservar los conteos antes de transformar.
+En matrices de conteo de moléculas de célula individual (single-cell, mediciones separadas por célula en vez de una mezcla), muchos conteos cero pueden corresponder a expresión baja o no detección. No inferir ausencia biológica a partir de cero observado. Las herramientas deben conservar metadato y preservar los conteos antes de transformar.
 
 ### 9. Transferencia
 

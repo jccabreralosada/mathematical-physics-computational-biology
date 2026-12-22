@@ -36,9 +36,9 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: lenguaje y entorno
 
-R es un lenguaje orientado a estadística; RStudio Desktop es un entorno de desarrollo (IDE), no el lenguaje. Instala primero R desde CRAN y luego RStudio Desktop gratuito si lo deseas. Una sesión consta de consola, entorno de objetos, archivos y gráficos. Un proyecto RStudio organiza archivos y directorio de trabajo, pero no fija dependencias automáticamente. Los scripts `.R` se ejecutan desde terminal con `Rscript script.R`.
+R es un lenguaje orientado a estadística; RStudio Desktop es un entorno de desarrollo (IDE), no el lenguaje. Instala primero R desde CRAN (Comprehensive R Archive Network, red de distribución de R y sus paquetes) y luego RStudio Desktop gratuito si lo deseas. Una sesión consta de consola, entorno de objetos, archivos y gráficos. Un proyecto RStudio organiza archivos y directorio de trabajo, pero no fija dependencias automáticamente. Los scripts `.R` se ejecutan desde terminal con `Rscript script.R`.
 
-Un vector atómico contiene valores de tipo común; una lista puede mezclar tipos; un data frame representa columnas de igual longitud. R usa posiciones empezando en uno y Python empezando en cero. Un factor codifica categorías mediante niveles: su código interno no es la magnitud medida. Una columna de concentración conserva unidades en documentación explícita, no en el tipo.
+Un vector atómico contiene valores de tipo común; una lista puede mezclar tipos; un data frame (tabla de datos) representa columnas de igual longitud. R usa posiciones empezando en uno y Python empezando en cero. Un factor codifica categorías mediante niveles: su código interno no es la magnitud medida. Una columna de concentración conserva unidades en documentación explícita, no en el tipo.
 
 ### 2. Vectores y funciones
 
@@ -60,7 +60,7 @@ stopifnot(x[1] == 2)
 
 ### 3. Control, tipos y ausencia
 
-R utiliza asignación `<-` frecuentemente; una función retorna la última expresión si no usa return explícito. Python usa indentación; R delimita bloques con llaves. R no trata un vector de condiciones como un único booleano de manera genérica: usa all/any para cuantificar. Las comparaciones con NA pueden retornar NA; usa is.na. El operador vectorial & evalúa por elemento; && es control escalar. El valor de NA no equivale a cero ni a una categoría ausente.
+R utiliza asignación `<-` frecuentemente; una función retorna la última expresión si no usa return explícito. Python usa indentación; R delimita bloques con llaves. R no trata un vector de condiciones como un único booleano de manera genérica: usa all/any para cuantificar. NA (not available) denota un valor faltante. Las comparaciones con NA pueden retornar NA; usa is.na. El operador vectorial & evalúa por elemento; && es control escalar. El valor de NA no equivale a cero ni a una categoría ausente.
 
 ### 4. Matrices y orientación
 
@@ -78,7 +78,7 @@ Un data frame puede crearse con `data.frame(sample=c("S1","S2"), signal=c(2,4))`
 
 ### 6. Instalación y entorno
 
-Instalación de paquetes mediante `install.packages("tidyverse")` en la consola R, no en cada análisis. `library(tidyverse)` carga el conjunto de paquetes; `sessionInfo()` registra R, sistema y paquetes adjuntos. `renv` puede crear un lockfile y restaurar versiones dentro de un proyecto; no confundir versión del IDE con versión del lenguaje. Ante conflictos de nombres, usa el prefijo `dplyr::filter`. Mantén código R y Python en archivos separados cuando los entornos no son compartidos.
+Instalación de paquetes mediante `install.packages("tidyverse")` en la consola R, no en cada análisis. `library(tidyverse)` carga el conjunto de paquetes; `sessionInfo()` registra R, sistema y paquetes adjuntos. `renv` puede crear un lockfile (archivo que fija versiones de dependencias) y restaurar versiones dentro de un proyecto; no confundir versión del IDE con versión del lenguaje. Ante conflictos de nombres, usa el prefijo `dplyr::filter`. Mantén código R y Python en archivos separados cuando los entornos no son compartidos.
 
 ## Nivel avanzado
 
@@ -88,11 +88,11 @@ Las funciones vectoriales pueden ser más legibles que ciclos, pero generar copi
 
 ### 8. Aplicación biológica
 
-En datos de citometría sintéticos, nombres de marcador como CD3 son cadenas y no implican diagnóstico. Los niveles de un factor pueden representar grupo normal de referencia y condición experimental. Documenta el orden de niveles al ajustar modelos: cambiar el nivel de referencia puede cambiar el significado de coeficientes sin cambiar valores predichos.
+En datos sintéticos que simulan citometría (medición de propiedades de células individuales, por ejemplo mediante fluorescencia), nombres de marcador como CD3 son cadenas y no implican diagnóstico. CD3 (cluster of differentiation 3) designa un complejo de proteínas asociado al receptor de los linfocitos T; su detección se usa para identificar dichas células, no para diagnosticar por sí sola una enfermedad. Los niveles de un factor pueden representar grupo normal de referencia y condición experimental. Documenta el orden de niveles al ajustar modelos: cambiar el nivel de referencia puede cambiar el significado de coeficientes sin cambiar valores predichos.
 
 ### 9. Transferencia
 
-Reproduce media y conteo de U01.L01 en R y Python. Comprueba que el dato ausente no se convierta en cero al importar. Las dos herramientas son complementarias: ecosistema Bioconductor para contenedores ómicos, NumPy y SciPy para cálculo y scikit-learn para aprendizaje, sin exclusividad por lenguaje.
+Reproduce media y conteo de U01.L01 en R y Python. Comprueba que el dato ausente no se convierta en cero al importar. Las dos herramientas son complementarias: ecosistema Bioconductor para contenedores ómicos (estructuras para mediciones simultáneas de muchas características biológicas, como genes o proteínas), NumPy y SciPy para cálculo y scikit-learn para aprendizaje, sin exclusividad por lenguaje.
 
 ### 10. Lecturas y evidencia
 

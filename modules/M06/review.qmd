@@ -34,14 +34,23 @@ title: "Repaso y formulario M06"
 
 ## Vocabulario
 
+Los términos se introducen en su contexto en las lecciones; este vocabulario sirve para consulta rápida.
+
+- **Ex vivo:** estudio fuera del organismo de material extraído de un organismo vivo; **in vivo:** dentro del organismo; **in vitro:** entorno artificial de laboratorio, que puede solaparse con ex vivo. Los ejemplos del módulo son simulados. [U02.L01](U02/L01.qmd) · [U04.L01](U04/L01.qmd).
+- **Citometría:** medición de propiedades de células individuales; **CD3:** complejo asociado al receptor de linfocitos T. [U01.L02](U01/L02.qmd).
+- **Réplica técnica:** medición repetida de una unidad biológica; **pseudorreplicación:** tratar mediciones dependientes como unidades independientes; **lote (batch):** grupo de procesamiento técnico.
+- **Ómica:** medición a gran escala de características moleculares; **single-cell:** medición por célula individual.
 - **Kernel:** proceso que ejecuta código del notebook. **IDE:** entorno de desarrollo.
 - **Tidy data:** representación con variables por columna y observaciones por fila.
 - **Join:** unión relacional por clave; **cardinalidad:** multiplicidad de correspondencias.
 - **Broadcasting:** compatibilidad de dimensiones para operaciones elemento a elemento.
-- **Sparse:** almacenamiento que evita representar todos los ceros; CSR y CSC distinguen orientación.
+- **Sparse:** almacenamiento que evita representar todos los ceros; CSR (compressed sparse row) comprime por filas y CSC (compressed sparse column) por columnas.
+- **MCAR/MAR/MNAR:** mecanismos de ausencia completamente al azar, al azar condicionada a observados y no al azar, respectivamente; **imputación:** sustitución de valores faltantes por estimaciones. [U04.L02](U04/L02.qmd).
+- **FASTA/FASTQ:** formatos de secuencias; FASTQ incluye calidad por base. **GC:** guanina y citosina.
 - **Assay:** matriz de medidas; **obs/var:** anotaciones de observaciones/variables.
 - **Leakage:** información indebidamente disponible en entrenamiento.
 - **Baseline:** método de referencia; **pipeline:** secuencia ajustable de transformaciones y estimador.
+- **TP/TN/FP/FN:** verdaderos positivos, verdaderos negativos, falsos positivos y falsos negativos; **fold:** partición de validación cruzada.
 - **Checksum:** huella de bytes; **lockfile:** registro de versiones de dependencias.
 
 ## Puerta de dominio
