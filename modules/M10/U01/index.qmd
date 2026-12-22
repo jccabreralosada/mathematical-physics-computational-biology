@@ -1,0 +1,41 @@
+---
+title: "Diseño, medición y datos públicos"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M10](../index.qmd) › U01
+:::
+
+<!-- study-location:end -->
+
+**M10.U01 · 5 horas orientativas.**
+
+- [RNA-seq bulk: medición, diseño y réplicas](L01.qmd) (150 min)
+- [GEO, SRA, metadatos y control de calidad](L02.qmd) (150 min)
+
+## Objetivos y síntesis
+
+- Distinguir transcriptoma agregado, muestra y unidad experimental.
+- Formular estimando y diseño con réplicas.
+- Identificar composición, confusión y límites de interpretación.
+- Distinguir acceso de estudio, muestra y corrida.
+- Auditar metadatos, conteos y denominadores de QC.
+- Detectar lote, exclusiones y limitaciones de datos públicos.
+
+## Transferencia
+
+Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u01) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: M10 · Bulk RNA-seq](../index.qmd)
+
+[Siguiente: L01 · RNA-seq bulk: medición, diseño y réplicas →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

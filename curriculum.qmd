@@ -16,8 +16,8 @@ title: "Plan de estudios V3.1"
 | M06 | [R y Python científico](modules/M06/index.qmd) | 30 | En revisión |
 | M07 | [Fundamentos bioinformáticos](modules/M07/index.qmd) | 35 | En revisión |
 | M08 | [Secuenciación y procesamiento](modules/M08/index.qmd) | 25 | En revisión |
-| M09 | Genómica y pangenómica | 40 | Planificado |
-| M10 | Bulk RNA-seq | 30 | Planificado |
+| M09 | [Genómica y pangenómica](modules/M09/index.qmd) | 40 | En revisión |
+| M10 | [Bulk RNA-seq](modules/M10/index.qmd) | 30 | En revisión |
 | M11 | scRNA-seq | 40 | Planificado |
 | M12 | Proteómica y biología estructural | 25 | Planificado |
 | M13 | Metabolómica | 35 | Planificado |

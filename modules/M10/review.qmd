@@ -1,0 +1,85 @@
+---
+title: "Repaso y formulario M10"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M10](index.qmd) › Repaso y formulario
+:::
+
+<!-- study-location:end -->
+
+## U01–U02: medición y asignación
+
+**Vocabulario:** bulk (agregado de células), réplica biológica (unidad independiente), lote (condiciones técnicas compartidas), GEO (archivo de genómica funcional), SRA (archivo de corridas de secuenciación), QC (control de calidad), splicing (empalme), stranded (orientación de hebra), CIGAR (operaciones de alineamiento), multi-mapping (ubicaciones múltiples), EM (esperanza-maximización), GTF (tabla de anotación), Salmon (cuantificación transcriptómica), featureCounts (asignación a características).
+
+- Expresión agregada con contribuciones iguales de ARN: $\bar e=\sum_c w_ce_c$. Pesos de células no siempre iguales a pesos de ARN.
+- Tasa de mapeo y asignación: numerador sobre fragmentos elegibles; declarar denominador.
+- N en CIGAR consume referencia, no bases observadas de lectura.
+
+## U03: escalas
+
+**Vocabulario:** CPM (conteos por millón), RPK (conteos por kilobase), FPKM (fragmentos por kilobase por millón), TPM (transcritos por millón), TMM (media recortada de log-cocientes), factor de tamaño, spike-in (referencia añadida).
+
+$$
+\begin{aligned}
+\mathrm{CPM}_i&=10^6 K_i/N,\\
+\mathrm{FPKM}_i&=10^6 R_i/N,\\
+\mathrm{TPM}_i&=10^6 R_i/\sum_jR_j,\qquad R_i=K_i/L_i.
+\end{aligned}
+$$
+
+Conjunto y unidades declarados, longitudes en kb. Mediana de cocientes: $s_j=\operatorname{mediana}_i(K_{ij}/g_i)$ con $g_i$ media geométrica positiva. Conservar conteos para respuesta de modelos.
+
+## U04: diseño y exploración
+
+**Vocabulario:** batch (lote), contraste (combinación de coeficientes), covariable, confusión, rango, PCA (componentes principales), loading (carga), VST (transformación estabilizadora de varianza). Rango de diseño completo necesario; no suficiente para estimar variabilidad.
+
+$$
+\operatorname{Var}(Z v)=v^T\frac{Z^TZ}{n-1}v
+$$
+
+para matriz centrada y dirección unitaria. No usar PCA como validación independiente si se seleccionaron genes por contraste.
+
+## U05: inferencia de conteos
+
+**Vocabulario:** GLM (modelo lineal generalizado), offset (término conocido), dispersión, binomial negativa, log2FC (log base 2 de cambio relativo), voom (pesos de precisión del modelo lineal), FDR (tasa de falsos descubrimientos), BH (Benjamini–Hochberg), shrinkage (reducción estabilizadora de estimaciones).
+
+$$
+\begin{aligned}
+\log \mu_{ij}&=\log s_j+\mathbf x_j^T\boldsymbol\beta_i,\\
+\operatorname{Var}(K)&=\mu+\alpha\mu^2,\\
+q_{(i)}&=\min\left(1,\min_{j\ge i}\frac{mp_{(j)}}{j}\right).
+\end{aligned}
+$$
+
+DESeq2/edgeR usan modelos de conteos; limma-voom usa log-CPM con pesos de precisión. Los supuestos y métodos de estimación difieren.
+
+## U06: visualización e interpretación
+
+**Vocabulario:** MA (cambio y abundancia), volcano (cambio y evidencia), heatmap (mapa de calor), universo de prueba. Ejes del volcano: log2FC y menos log10 de p o p ajustado declarado. No reportar cero como p por redondeo. Conservar valores NA y razón de filtrado.
+
+## Recuperación activa
+
+1. Distingue donante, muestra y biblioteca; dibuja diseño balanceado.
+2. Interpreta CIGAR con intrón y explica asignación ambigua.
+3. Calcula CPM, TPM, FPKM y normalización con cambio de composición.
+4. Demuestra rango del diseño y deriva varianza de puntuaciones PCA.
+5. Deriva momentos de binomial negativa; calcula intervalo de efecto y BH.
+6. Reproduce tres métodos R e interpreta discrepancias, signos y gráficos.
+7. Separa cambio agregado, composición, incertidumbre y mecanismo.
+
+La evaluación formal exige puertas M08, A11-g, A12-g y A13-g, objetivos críticos y rúbrica del programa. No se inicia estudio formal.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Laboratorio y proyecto](lab.qmd)
+
+[Siguiente: Bibliografía y recursos →](resources.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

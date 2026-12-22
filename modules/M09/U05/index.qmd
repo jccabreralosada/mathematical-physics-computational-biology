@@ -1,0 +1,41 @@
+---
+title: "Variantes y genética de poblaciones"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M09](../index.qmd) › U05
+:::
+
+<!-- study-location:end -->
+
+**M09.U05 · 6 horas orientativas.**
+
+- [Variantes, VCF y verosimilitud de genotipo](L01.qmd) (180 min)
+- [Frecuencias alélicas y genética de poblaciones](L02.qmd) (180 min)
+
+## Objetivos y síntesis
+
+- Distinguir alelos, variantes y genotipos.
+- Derivar verosimilitud binaria de genotipo.
+- Interpretar filtros y sesgo de llamada.
+- Distinguir frecuencia alélica y genotípica.
+- Derivar estimación y heterocigosidad esperada.
+- Interpretar estructura, faltantes y representatividad.
+
+## Transferencia
+
+Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u05) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Grafos pangenómicos y sesgo de referencia](../U04/L02.qmd)
+
+[Siguiente: L01 · Variantes, VCF y verosimilitud de genotipo →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

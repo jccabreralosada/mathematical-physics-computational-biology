@@ -1,0 +1,124 @@
+---
+id: "M09.U03.L02"
+title: "Ortología, paralogía y sintenia"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 180
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M09.U03.L01"]
+objectives: [{"id": "M09.U03.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir homología, ortología, paralogía y sintenia"}, {"id": "M09.U03.L02.O02", "level": "rigorous", "critical": true, "description": "Interpretar un árbol con duplicación y especiación"}, {"id": "M09.U03.L02.O03", "level": "advanced", "critical": false, "description": "Evaluar métodos de agrupación y anotación comparativa"}]
+sources: ["orthofinder_docs", "mafft_docs"]
+assets: ["assets/m09/l06.png"]
+labs: ["M09.LAB03"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M09](../index.qmd) › [U03](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M09.U03.L02 · 180 min orientativos.** Consulta la ruta y los prerrequisitos de [este módulo](../index.qmd).
+
+- Distinguir homología, ortología, paralogía y sintenia.
+- Interpretar un árbol con duplicación y especiación.
+- Evaluar métodos de agrupación y anotación comparativa.
+
+## Nivel fundamental
+
+### 1. Motivación
+Homología significa ascendencia común. Ortólogos divergen por especiación; parálogos por duplicación. No son porcentajes de identidad. Un ortólogo puede cambiar función y dos parálogos pueden tener función similar. Sintenia es conservación de contexto cromosómico o bloques de genes.
+
+### 2. Árbol de genes
+Una duplicación anterior a la separación de especies produce familias X y Y presentes en ambas especies; X de especie A y X de B son ortólogos, X e Y en A parálogos. Si duplicación ocurre después, hay relaciones uno-a-varios.
+
+![Árbol esquemático de especiación y duplicación.](../../../assets/m09/l06.png){fig-alt="Árbol esquemático de especiación y duplicación."}
+
+## Nivel riguroso
+
+### 3. Matriz de familias
+Para recuentos $C_{ij}$ de copias de familia i en especie j, define presencia $P_{ij}=\mathbf{1}_{\{C_{ij}>0\}}$. Por ejemplo:
+
+$$
+C=\begin{pmatrix}2&1&1\\0&1&2\end{pmatrix},
+\qquad
+P=\begin{pmatrix}1&1&1\\0&1&1\end{pmatrix}.
+$$
+
+La matriz binaria pierde número de copias. Con tres especies, la primera familia está presente en todas pero no es de copia única.
+
+### 4. Evidencia de sintenia
+Orden A-X-B en dos genomas respalda contexto conservado. Frente a dos candidatos de similitud semejante, contexto y árbol aportan evidencia adicional. Reordenamientos, pérdida de genes y duplicación pueden alterar el orden.
+
+### 5. Algoritmo
+OrthoFinder agrupa secuencias proteicas en ortogrupos, estima árboles de genes y relaciones con árbol de especies. Un ortogrupo incluye genes descendientes de un gen ancestral del conjunto considerado; no todos son ortólogos entre sí. Un mejor hit recíproco es heurística y falla por pérdidas, duplicaciones y tasas desiguales.
+
+### 6. Control
+Usar proteomas con identificación consistente, no combinar todas las isoformas sin criterio. Revisar cobertura de alineamiento además de identidad, genes fragmentados y duplicaciones. MSA (alineamiento múltiple de secuencias) permite examinar posiciones comparables.
+
+## Nivel avanzado
+
+### 7. Contraste
+La presencia conservada no demuestra función esencial. Un ortólogo perdido en un ensamblaje fragmentado aparenta evento biológico. Examina anotación, alineamiento y cobertura.
+
+### 8. Aplicación
+Comparar familias implicadas en señalización celular permite elegir sistemas comparativos, pero el modelo animal no reproduce necesariamente regulación humana.
+
+### 9. Transferencia
+Construye matrices de copias y presencia; explica con qué regla escogerías genes de copia única para filogenómica.
+
+### 10. Lecturas y evidencia
+
+[@orthofinder_docs] · [@mafft_docs]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+Familia con copias (1,2,1): prevalencia 3/3; no cumple copia única en todas.
+
+### 12. Práctica independiente
+Para copias (0,3,1,1), calcula prevalencia, copias totales y si es núcleo estricto de cuatro genomas.
+
+<details>
+<summary>Solución razonada</summary>
+
+Prevalencia $3/4=0{,}75$, cinco copias; no es núcleo estricto por ausencia en primer genoma.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [la práctica de U03](../lab.qmd#u03). Guarda entradas, parámetros, resultado y una comprobación con entrada distinta.
+
+### 14. Evaluación formal
+
+Los tres objetivos se evaluarán con ejemplos inéditos, cálculo razonado y defensa de interpretación y reproducibilidad. La evaluación y sus soluciones formales se reservan al seguimiento privado tras la autorización de estudio.
+
+### 15. Cierre y continuidad
+
+Reconstruye el argumento sin mirar la solución, explica la hipótesis principal y comprueba un caso límite. Revisa [formulario y vocabulario](../review.qmd) los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Anotación estructural y funcional](L01.qmd)
+
+[Siguiente: U04 · Pangenoma de genes y grafos de secuencias →](../U04/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

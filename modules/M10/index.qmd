@@ -1,0 +1,50 @@
+---
+title: "M10 · Bulk RNA-seq"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › M10
+:::
+
+<!-- study-location:end -->
+
+::: {.callout-important}
+## En revisión
+Material en desarrollo. No habilita inicio formal. Los objetivos de puertas avanzadas pendientes se vincularán al construir esos módulos; no se consideran superados con este material puente.
+:::
+
+**30 horas orientativas · 6 unidades · 12 lecciones · 36 objetivos.**
+
+Prerrequisitos curriculares: [M08](../M08/index.qmd) (M08-g); A11-g GLM/conteos (planificado; ver [programa](../../curriculum.qmd#bloque-a)); A12-g diseño (planificado; ver [programa](../../curriculum.qmd#bloque-a)); A13-g PCA (planificado; ver [programa](../../curriculum.qmd#bloque-a)). Conecta además con matemáticas y bioestadística de [M05](../M05/index.qmd), programación de [M06](../M06/index.qmd) y formatos de [M07](../M07/index.qmd).
+
+## Ruta
+
+- [Diseño, medición y datos públicos](U01/index.qmd) — 5 h
+- [Alineamiento y cuantificación](U02/index.qmd) — 5 h
+- [Abundancia y normalización](U03/index.qmd) — 5 h
+- [Diseño matricial, lote y exploración](U04/index.qmd) — 5 h
+- [Modelos de conteo y expresión diferencial](U05/index.qmd) — 5 h
+- [Visualización y proyecto integrador](U06/index.qmd) — 5 h
+
+## Material de estudio
+
+- [Laboratorio y proyecto](lab.qmd): Contraste control/enfermedad en RNA-seq bulk con donantes ficticios.
+- [Repaso y formulario](review.qmd): síntesis por unidad, notación y vocabulario.
+- [Bibliografía y recursos](resources.qmd).
+- Evaluación formal independiente: 25 % comprensión, 15 % teoría, 25 % práctica, 20 % interpretación, 15 % reproducibilidad; mínimo 90/100 y objetivos críticos acreditados.
+
+No se usan datos de pacientes, no se ofrecen recomendaciones clínicas y no se altera el currículo V3.1.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Bibliografía y recursos](../M09/resources.qmd)
+
+[Siguiente: U01 · Diseño, medición y datos públicos →](U01/index.qmd)
+
+[Programa completo](../../curriculum.qmd)
+:::
+
+<!-- study-navigation:end -->

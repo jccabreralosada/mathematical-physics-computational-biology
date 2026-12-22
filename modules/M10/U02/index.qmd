@@ -1,0 +1,41 @@
+---
+title: "Alineamiento y cuantificación"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M10](../index.qmd) › U02
+:::
+
+<!-- study-location:end -->
+
+**M10.U02 · 5 horas orientativas.**
+
+- [Alineamiento con splicing: STAR y HISAT2](L01.qmd) (150 min)
+- [Cuantificación por genes y transcritos: featureCounts y Salmon](L02.qmd) (150 min)
+
+## Objetivos y síntesis
+
+- Distinguir genoma, transcriptoma y uniones exónicas.
+- Calcular operaciones de alineamiento con intrones.
+- Evaluar orientación, versiones y ambigüedad.
+- Distinguir conteo de genes y estimación de transcritos.
+- Calcular asignación ambigua y expectativa.
+- Evaluar evidencia de isoformas y métodos alternativos.
+
+## Transferencia
+
+Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u02) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · GEO, SRA, metadatos y control de calidad](../U01/L02.qmd)
+
+[Siguiente: L01 · Alineamiento con splicing: STAR y HISAT2 →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

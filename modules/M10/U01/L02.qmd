@@ -1,0 +1,123 @@
+---
+id: "M10.U01.L02"
+title: "GEO, SRA, metadatos y control de calidad"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M10.U01.L01"]
+objectives: [{"id": "M10.U01.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir acceso de estudio, muestra y corrida"}, {"id": "M10.U01.L02.O02", "level": "rigorous", "critical": true, "description": "Auditar metadatos, conteos y denominadores de QC"}, {"id": "M10.U01.L02.O03", "level": "advanced", "critical": false, "description": "Detectar lote, exclusiones y limitaciones de datos públicos"}]
+sources: ["geo_seq", "sra_counts", "galaxy_rna", "fastqc_docs", "multiqc_docs"]
+assets: ["assets/m10/l02.png"]
+labs: ["M10.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M10](../index.qmd) › [U01](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M10.U01.L02 · 150 min orientativos.** Consulta la ruta y los prerrequisitos de [este módulo](../index.qmd).
+
+- Distinguir acceso de estudio, muestra y corrida.
+- Auditar metadatos, conteos y denominadores de QC.
+- Detectar lote, exclusiones y limitaciones de datos públicos.
+
+## Nivel fundamental
+
+### 1. Motivación
+GEO (Gene Expression Omnibus de NCBI) organiza estudios de genómica funcional y metadatos; SRA (Sequence Read Archive) conserva registros de secuenciación cruda. Un estudio puede tener varias muestras, experimentos y corridas. GSE/GSM son accesos GEO de serie/muestra; SRR es acceso de corrida SRA.
+
+### 2. Trazabilidad
+Preparar tabla con ID biológico, biblioteca, corrida, condición, lote, plataforma, referencia, anotación, formato, acceso y checksum disponible. Una muestra puede tener varias corridas; sumar lecturas de la misma biblioteca requiere comprobar compatibilidad, nunca contar cada corrida como nuevo donante.
+
+![Embudo de fragmentos de una biblioteca artificial.](../../../assets/m10/l02.png){fig-alt="Embudo de fragmentos de una biblioteca artificial."}
+
+## Nivel riguroso
+
+### 3. QC de lecturas
+Reutiliza Phred, adaptadores, calidad por posición, GC (guanina más citosina), longitud, contenido ambiguo y duplicación de M08. En RNA-seq es frecuente distribución no uniforme de cobertura porque genes expresan abundancias distintas. Duplicación alta no prueba por sí sola problema técnico.
+
+### 4. Métricas
+Con N fragmentos elegibles, M asignados a referencia y A asignados a genes:
+
+$$
+r_{\rm map}=\frac{M}{N},\qquad
+r_{\rm assign}=\frac{A}{N}.
+$$
+
+Si N=1000, M=900 y A=720, mapeo 90 %, asignación 72 %. Entre mapeados, asignación $720/900=0{,}8$. Informar denominador; no sumar registros secundarios como fragmentos nuevos.
+
+### 5. Control posterior
+Examinar fracción ribosomal, distribución de clases de biotipo, orientación, sesgo de cobertura 5′/3′, duplicados, genes detectados y muestra frente a lote. Métricas dependen del protocolo; no aplicar corte universal. FastQC resume lecturas y MultiQC consolida informes; no corrigen datos.
+
+### 6. Datos públicos
+Antes de descargar, revisar autorización, licencia, consentimiento y disponibilidad. GEO puede ofrecer matriz procesada; verificar si son conteos, intensidades o abundancias, versión de anotación y si se agregaron corridas. SRA puede ofrecer conteos armonizados en estudios elegibles, pero hay que examinar metadatos y flujo. No descargar datos controlados.
+
+## Nivel avanzado
+
+### 7. Sesgo de selección
+Excluir una muestra por expresión de un gen de interés después de ver resultados puede sesgar inferencia. Usar razones técnicas predefinidas, comparación de inclusión y exclusión, y documentar faltantes.
+
+### 8. Aplicación
+Una serie pública de enfermedad puede combinar tejido y sangre o protocolos distintos. El nombre de estudio no garantiza grupos directamente comparables.
+
+### 9. Transferencia
+Construye manifiesto de IDs artificiales con corrida repetida y detecta duplicidad de muestra. Consulta las guías GEO/SRA para identificar tipos de acceso sin traer datos privados.
+
+### 10. Lecturas y evidencia
+
+[@geo_seq] · [@sra_counts] · [@galaxy_rna] · [@fastqc_docs] · [@multiqc_docs]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+800 fragmentos de entrada, 640 mapeados, 480 asignados: 80 %, 60 % del total y 75 % de mapeados.
+
+### 12. Práctica independiente
+Dos corridas para el mismo donante, 500 y 700 fragmentos; 400 y 560 asignados. Calcula asignación total y número de unidades biológicas.
+
+<details>
+<summary>Solución razonada</summary>
+
+960/1200=80 %; un donante, no dos réplicas. Comprobar que ambas corridas pertenecen a la misma biblioteca y son compatibles.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [la práctica de U01](../lab.qmd#u01). Guarda entradas, parámetros, resultado y una comprobación con entrada distinta.
+
+### 14. Evaluación formal
+
+Los tres objetivos se evaluarán con ejemplos inéditos, cálculo razonado y defensa de interpretación y reproducibilidad. La evaluación y sus soluciones formales se reservan al seguimiento privado tras la autorización de estudio.
+
+### 15. Cierre y continuidad
+
+Reconstruye el argumento sin mirar la solución, explica la hipótesis principal y comprueba un caso límite. Revisa [formulario y vocabulario](../review.qmd) los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · RNA-seq bulk: medición, diseño y réplicas](L01.qmd)
+
+[Siguiente: U02 · Alineamiento y cuantificación →](../U02/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

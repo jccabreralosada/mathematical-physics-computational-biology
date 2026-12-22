@@ -1,0 +1,419 @@
+{
+  "id": "M09",
+  "title": "Genómica y pangenómica",
+  "axis": "Fundamentos",
+  "curriculum_version": "3.1",
+  "study_hours": 40,
+  "prerequisites": [
+    {
+      "id": "M04",
+      "gate": "M04-g",
+      "objective_ids": [
+        "M04.U01.L01.O01"
+      ]
+    },
+    {
+      "id": "M08",
+      "gate": "M08-g",
+      "objective_ids": [
+        "M08.U04.L01.O01",
+        "M08.U04.L02.O02"
+      ]
+    },
+    {
+      "id": "A08",
+      "gate": "A08-g grafos discretos",
+      "objective_ids": []
+    },
+    {
+      "id": "A11",
+      "gate": "A11-g asociación",
+      "objective_ids": []
+    }
+  ],
+  "units": [
+    {
+      "id": "M09.U01",
+      "title": "Genomas y estrategias de ensamblaje",
+      "hours": 6,
+      "lesson_ids": [
+        "M09.U01.L01",
+        "M09.U01.L02"
+      ]
+    },
+    {
+      "id": "M09.U02",
+      "title": "Grafos y calidad de ensamblaje",
+      "hours": 6,
+      "lesson_ids": [
+        "M09.U02.L01",
+        "M09.U02.L02"
+      ]
+    },
+    {
+      "id": "M09.U03",
+      "title": "Anotación y genómica comparativa",
+      "hours": 6,
+      "lesson_ids": [
+        "M09.U03.L01",
+        "M09.U03.L02"
+      ]
+    },
+    {
+      "id": "M09.U04",
+      "title": "Pangenoma de genes y grafos de secuencias",
+      "hours": 6,
+      "lesson_ids": [
+        "M09.U04.L01",
+        "M09.U04.L02"
+      ]
+    },
+    {
+      "id": "M09.U05",
+      "title": "Variantes y genética de poblaciones",
+      "hours": 6,
+      "lesson_ids": [
+        "M09.U05.L01",
+        "M09.U05.L02"
+      ]
+    },
+    {
+      "id": "M09.U06",
+      "title": "Desequilibrio de ligamiento y asociación",
+      "hours": 5,
+      "lesson_ids": [
+        "M09.U06.L01",
+        "M09.U06.L02"
+      ]
+    },
+    {
+      "id": "M09.U07",
+      "title": "Filogenómica y proyecto integrador",
+      "hours": 5,
+      "lesson_ids": [
+        "M09.U07.L01",
+        "M09.U07.L02"
+      ]
+    }
+  ],
+  "required_objectives": [
+    "M09.U01.L01.O01",
+    "M09.U01.L01.O02",
+    "M09.U01.L01.O03",
+    "M09.U01.L02.O01",
+    "M09.U01.L02.O02",
+    "M09.U01.L02.O03",
+    "M09.U02.L01.O01",
+    "M09.U02.L01.O02",
+    "M09.U02.L01.O03",
+    "M09.U02.L02.O01",
+    "M09.U02.L02.O02",
+    "M09.U02.L02.O03",
+    "M09.U03.L01.O01",
+    "M09.U03.L01.O02",
+    "M09.U03.L01.O03",
+    "M09.U03.L02.O01",
+    "M09.U03.L02.O02",
+    "M09.U03.L02.O03",
+    "M09.U04.L01.O01",
+    "M09.U04.L01.O02",
+    "M09.U04.L01.O03",
+    "M09.U04.L02.O01",
+    "M09.U04.L02.O02",
+    "M09.U04.L02.O03",
+    "M09.U05.L01.O01",
+    "M09.U05.L01.O02",
+    "M09.U05.L01.O03",
+    "M09.U05.L02.O01",
+    "M09.U05.L02.O02",
+    "M09.U05.L02.O03",
+    "M09.U06.L01.O01",
+    "M09.U06.L01.O02",
+    "M09.U06.L01.O03",
+    "M09.U06.L02.O01",
+    "M09.U06.L02.O02",
+    "M09.U06.L02.O03",
+    "M09.U07.L01.O01",
+    "M09.U07.L01.O02",
+    "M09.U07.L01.O03",
+    "M09.U07.L02.O01",
+    "M09.U07.L02.O02",
+    "M09.U07.L02.O03"
+  ],
+  "source_ids": [
+    "bcftools_call",
+    "busco_docs",
+    "hprc2022",
+    "hprc2023",
+    "hts_specs",
+    "iqtree_docs",
+    "mafft_docs",
+    "ncbi_gff",
+    "orthofinder_docs",
+    "panaroo_docs",
+    "pevzner_graph",
+    "plink_docs",
+    "plink_ld",
+    "quast_docs",
+    "spades_docs"
+  ],
+  "project_ids": [
+    "M09.P01"
+  ],
+  "coverage": [
+    {
+      "topic": "Distinguir genoma, cromosoma, haplotipo y ensamblaje",
+      "lesson_ids": [
+        "M09.U01.L01"
+      ]
+    },
+    {
+      "topic": "Calcular longitud y complementación de secuencias",
+      "lesson_ids": [
+        "M09.U01.L01"
+      ]
+    },
+    {
+      "topic": "Evaluar representación y sesgo de una referencia",
+      "lesson_ids": [
+        "M09.U01.L01"
+      ]
+    },
+    {
+      "topic": "Diferenciar estrategias de ensamblaje",
+      "lesson_ids": [
+        "M09.U01.L02"
+      ]
+    },
+    {
+      "topic": "Reconstruir una cadena por solapamientos",
+      "lesson_ids": [
+        "M09.U01.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar ambigüedad y referencia incompleta",
+      "lesson_ids": [
+        "M09.U01.L02"
+      ]
+    },
+    {
+      "topic": "Construir un grafo dirigido a partir de palabras",
+      "lesson_ids": [
+        "M09.U02.L01"
+      ]
+    },
+    {
+      "topic": "Demostrar la reconstrucción por un camino de aristas",
+      "lesson_ids": [
+        "M09.U02.L01"
+      ]
+    },
+    {
+      "topic": "Diferenciar multiplicidad genómica y cobertura de lecturas",
+      "lesson_ids": [
+        "M09.U02.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir continuidad, completitud y corrección",
+      "lesson_ids": [
+        "M09.U02.L02"
+      ]
+    },
+    {
+      "topic": "Calcular N50 y NG50",
+      "lesson_ids": [
+        "M09.U02.L02"
+      ]
+    },
+    {
+      "topic": "Diseñar comparación de ensamblajes con evidencia",
+      "lesson_ids": [
+        "M09.U02.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir características genómicas y función inferida",
+      "lesson_ids": [
+        "M09.U03.L01"
+      ]
+    },
+    {
+      "topic": "Convertir coordenadas y comprobar longitudes",
+      "lesson_ids": [
+        "M09.U03.L01"
+      ]
+    },
+    {
+      "topic": "Evaluar evidencia y límites de anotación",
+      "lesson_ids": [
+        "M09.U03.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir homología, ortología, paralogía y sintenia",
+      "lesson_ids": [
+        "M09.U03.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar un árbol con duplicación y especiación",
+      "lesson_ids": [
+        "M09.U03.L02"
+      ]
+    },
+    {
+      "topic": "Evaluar métodos de agrupación y anotación comparativa",
+      "lesson_ids": [
+        "M09.U03.L02"
+      ]
+    },
+    {
+      "topic": "Definir núcleo, accesorio y prevalencia",
+      "lesson_ids": [
+        "M09.U04.L01"
+      ]
+    },
+    {
+      "topic": "Derivar crecimiento y similitud entre conjuntos",
+      "lesson_ids": [
+        "M09.U04.L01"
+      ]
+    },
+    {
+      "topic": "Evaluar incertidumbre por muestreo y anotación",
+      "lesson_ids": [
+        "M09.U04.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir pangenoma de familias y de secuencias",
+      "lesson_ids": [
+        "M09.U04.L02"
+      ]
+    },
+    {
+      "topic": "Representar rutas alternativas y coordenadas",
+      "lesson_ids": [
+        "M09.U04.L02"
+      ]
+    },
+    {
+      "topic": "Examinar sesgo y límites de genotipado en grafos",
+      "lesson_ids": [
+        "M09.U04.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir alelos, variantes y genotipos",
+      "lesson_ids": [
+        "M09.U05.L01"
+      ]
+    },
+    {
+      "topic": "Derivar verosimilitud binaria de genotipo",
+      "lesson_ids": [
+        "M09.U05.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar filtros y sesgo de llamada",
+      "lesson_ids": [
+        "M09.U05.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir frecuencia alélica y genotípica",
+      "lesson_ids": [
+        "M09.U05.L02"
+      ]
+    },
+    {
+      "topic": "Derivar estimación y heterocigosidad esperada",
+      "lesson_ids": [
+        "M09.U05.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar estructura, faltantes y representatividad",
+      "lesson_ids": [
+        "M09.U05.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir haplotipo y desequilibrio de ligamiento",
+      "lesson_ids": [
+        "M09.U06.L01"
+      ]
+    },
+    {
+      "topic": "Derivar D y r cuadrado",
+      "lesson_ids": [
+        "M09.U06.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar estructura y marcadores correlacionados",
+      "lesson_ids": [
+        "M09.U06.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir asociación genómica y causalidad",
+      "lesson_ids": [
+        "M09.U06.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar un modelo aditivo de asociación",
+      "lesson_ids": [
+        "M09.U06.L02"
+      ]
+    },
+    {
+      "topic": "Diseñar controles de estructura y multiplicidad",
+      "lesson_ids": [
+        "M09.U06.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir árbol de genes y de especies",
+      "lesson_ids": [
+        "M09.U07.L01"
+      ]
+    },
+    {
+      "topic": "Calcular distancia y comparar topologías",
+      "lesson_ids": [
+        "M09.U07.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar verosimilitud, soporte y discordancia",
+      "lesson_ids": [
+        "M09.U07.L01"
+      ]
+    },
+    {
+      "topic": "Diseñar comparación reproducible de ensamblajes sintéticos",
+      "lesson_ids": [
+        "M09.U07.L02"
+      ]
+    },
+    {
+      "topic": "Integrar métricas, familias y genotipado",
+      "lesson_ids": [
+        "M09.U07.L02"
+      ]
+    },
+    {
+      "topic": "Defender límites y análisis de sensibilidad",
+      "lesson_ids": [
+        "M09.U07.L02"
+      ]
+    }
+  ],
+  "status": "in_review",
+  "content_version": "0.1.0"
+}

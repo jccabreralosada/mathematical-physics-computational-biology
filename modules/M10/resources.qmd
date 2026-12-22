@@ -1,0 +1,82 @@
+---
+title: "Bibliografía y recursos M10"
+bibliography: "../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M10](index.qmd) › Bibliografía y recursos
+:::
+
+<!-- study-location:end -->
+
+## Fuentes por unidad
+
+Se consultó documentación pública y registros científicos para fundamentar las explicaciones. Las referencias son complementarias; no se requiere adquirir libros ni software. No constituye cotejo completo de capítulos de la biblioteca privada.
+
+### U01 · Diseño, medición y datos públicos
+
+- [@fastqc_docs] (referencia reutilizada de M07/M08).
+- [RNA-Seq reads to counts](https://training.galaxyproject.org/topics/transcriptomics/tutorials/rna-seq-reads-to-counts/tutorial.html) [@galaxy_rna].
+- [Submitting high-throughput sequence data to GEO](https://www.ncbi.nlm.nih.gov/geo/info/seq.html) [@geo_seq].
+- [Introduction to Differential Gene Expression Analysis](https://hbctraining.github.io/Intro-to-DGE/) [@hbc_dge].
+- [@multiqc_docs] (referencia reutilizada de M07/M08).
+- [RNA-seq workflow: gene-level exploratory analysis and differential expression](https://www.bioconductor.org/packages/release/workflows/vignettes/rnaseqGene/inst/doc/rnaseqGene.html) [@rnaseq_workflow].
+- [SRA RNA-Seq Gene Feature Counts](https://www.ncbi.nlm.nih.gov/sra/docs/sra-rna-seq/) [@sra_counts].
+
+### U02 · Alineamiento y cuantificación
+
+- [featureCounts: count reads to genomic features](https://subread.sourceforge.net/featureCounts.html) [@featurecounts_docs].
+- [RNA-Seq reads to counts](https://training.galaxyproject.org/topics/transcriptomics/tutorials/rna-seq-reads-to-counts/tutorial.html) [@galaxy_rna].
+- [HISAT2 manual](https://daehwankimlab.github.io/hisat2/manual/) [@hisat_docs].
+- [RNA-seq workflow: gene-level exploratory analysis and differential expression](https://www.bioconductor.org/packages/release/workflows/vignettes/rnaseqGene/inst/doc/rnaseqGene.html) [@rnaseq_workflow].
+- [Salmon: transcript quantification](https://salmon.readthedocs.io/en/latest/salmon.html) [@salmon_docs].
+- [STAR: Spliced Transcripts Alignment to a Reference](https://github.com/alexdobin/STAR) [@star_docs].
+
+### U03 · Abundancia y normalización
+
+- [Analyzing RNA-seq data with DESeq2](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html) [@deseq_docs].
+- [edgeR User’s Guide](https://bioconductor.org/packages/release/bioc/vignettes/edgeR/inst/doc/edgeRUsersGuide.pdf) [@edger_docs].
+- [Introduction to Differential Gene Expression Analysis](https://hbctraining.github.io/Intro-to-DGE/) [@hbc_dge].
+- [RNA-seq workflow: gene-level exploratory analysis and differential expression](https://www.bioconductor.org/packages/release/workflows/vignettes/rnaseqGene/inst/doc/rnaseqGene.html) [@rnaseq_workflow].
+- [Salmon: transcript quantification](https://salmon.readthedocs.io/en/latest/salmon.html) [@salmon_docs].
+
+### U04 · Diseño matricial, lote y exploración
+
+- [Analyzing RNA-seq data with DESeq2](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html) [@deseq_docs].
+- [Introduction to Differential Gene Expression Analysis](https://hbctraining.github.io/Intro-to-DGE/) [@hbc_dge].
+- [RNA-seq workflow: gene-level exploratory analysis and differential expression](https://www.bioconductor.org/packages/release/workflows/vignettes/rnaseqGene/inst/doc/rnaseqGene.html) [@rnaseq_workflow].
+
+### U05 · Modelos de conteo y expresión diferencial
+
+- [Analyzing RNA-seq data with DESeq2](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html) [@deseq_docs].
+- [edgeR User’s Guide](https://bioconductor.org/packages/release/bioc/vignettes/edgeR/inst/doc/edgeRUsersGuide.pdf) [@edger_docs].
+- [limma User’s Guide: Linear Models for Microarray and RNA-Seq Data](https://www.bioconductor.org/packages/release/bioc/vignettes/limma/inst/doc/usersguide.pdf) [@limma_docs].
+- [RNA-seq workflow: gene-level exploratory analysis and differential expression](https://www.bioconductor.org/packages/release/workflows/vignettes/rnaseqGene/inst/doc/rnaseqGene.html) [@rnaseq_workflow].
+
+### U06 · Visualización y proyecto integrador
+
+- [Analyzing RNA-seq data with DESeq2](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html) [@deseq_docs].
+- [edgeR User’s Guide](https://bioconductor.org/packages/release/bioc/vignettes/edgeR/inst/doc/edgeRUsersGuide.pdf) [@edger_docs].
+- [Submitting high-throughput sequence data to GEO](https://www.ncbi.nlm.nih.gov/geo/info/seq.html) [@geo_seq].
+- [Introduction to Differential Gene Expression Analysis](https://hbctraining.github.io/Intro-to-DGE/) [@hbc_dge].
+- [limma User’s Guide: Linear Models for Microarray and RNA-Seq Data](https://www.bioconductor.org/packages/release/bioc/vignettes/limma/inst/doc/usersguide.pdf) [@limma_docs].
+- [RNA-seq workflow: gene-level exploratory analysis and differential expression](https://www.bioconductor.org/packages/release/workflows/vignettes/rnaseqGene/inst/doc/rnaseqGene.html) [@rnaseq_workflow].
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Repaso y formulario](review.qmd)
+
+[Consultar el programa completo →](../../curriculum.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

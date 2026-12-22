@@ -1,0 +1,89 @@
+---
+title: "Bibliografía y recursos M09"
+bibliography: "../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M09](index.qmd) › Bibliografía y recursos
+:::
+
+<!-- study-location:end -->
+
+## Fuentes por unidad
+
+Se consultó documentación pública y registros científicos para fundamentar las explicaciones. Las referencias son complementarias; no se requiere adquirir libros ni software. No constituye cotejo completo de capítulos de la biblioteca privada.
+
+### U01 · Genomas y estrategias de ensamblaje
+
+- [A draft human pangenome reference](https://doi.org/10.1038/s41586-023-05896-x) [@hprc2023].
+- [Annotating genomes with GFF3 or GTF files](https://www.ncbi.nlm.nih.gov/genbank/genomes_gff/) [@ncbi_gff].
+- [How to apply de Bruijn graphs to genome assembly](https://doi.org/10.1038/nbt.2023) [@pevzner_graph].
+- [QUAST 5.3.0 manual](https://quast.sourceforge.net/docs/manual.html) [@quast_docs].
+- [SPAdes Genome Assembler](https://github.com/ablab/spades) [@spades_docs].
+
+### U02 · Grafos y calidad de ensamblaje
+
+- [BUSCO user guide](https://busco.ezlab.org/busco_userguide) [@busco_docs].
+- [How to apply de Bruijn graphs to genome assembly](https://doi.org/10.1038/nbt.2023) [@pevzner_graph].
+- [QUAST 5.3.0 manual](https://quast.sourceforge.net/docs/manual.html) [@quast_docs].
+- [SPAdes Genome Assembler](https://github.com/ablab/spades) [@spades_docs].
+
+### U03 · Anotación y genómica comparativa
+
+- [BUSCO user guide](https://busco.ezlab.org/busco_userguide) [@busco_docs].
+- [MAFFT version 7: multiple sequence alignment](https://mafft.cbrc.jp/alignment/software/) [@mafft_docs].
+- [Annotating genomes with GFF3 or GTF files](https://www.ncbi.nlm.nih.gov/genbank/genomes_gff/) [@ncbi_gff].
+- [OrthoFinder documentation](https://github.com/OrthoFinderLab/OrthoFinder) [@orthofinder_docs].
+
+### U04 · Pangenoma de genes y grafos de secuencias
+
+- [The Human Pangenome Project: a global resource to map genomic diversity](https://doi.org/10.1038/s41586-022-04601-8) [@hprc2022].
+- [A draft human pangenome reference](https://doi.org/10.1038/s41586-023-05896-x) [@hprc2023].
+- [OrthoFinder documentation](https://github.com/OrthoFinderLab/OrthoFinder) [@orthofinder_docs].
+- [Panaroo: bacterial pangenome analysis](https://gthlab.au/panaroo/) [@panaroo_docs].
+- [How to apply de Bruijn graphs to genome assembly](https://doi.org/10.1038/nbt.2023) [@pevzner_graph].
+
+### U05 · Variantes y genética de poblaciones
+
+- [BCFtools variant calling how-to](https://samtools.github.io/bcftools/howtos/variant-calling.html) [@bcftools_call].
+- [A draft human pangenome reference](https://doi.org/10.1038/s41586-023-05896-x) [@hprc2023].
+- [@hts_specs] (referencia reutilizada de M07/M08).
+- [PLINK 2.0: linkage disequilibrium tutorial](https://www.cog-genomics.org/plink/2.0/tutorials/qc2a) [@plink_ld].
+
+### U06 · Desequilibrio de ligamiento y asociación
+
+- [A draft human pangenome reference](https://doi.org/10.1038/s41586-023-05896-x) [@hprc2023].
+- [PLINK 2.0: association analysis](https://www.cog-genomics.org/plink/2.0/assoc) [@plink_docs].
+- [PLINK 2.0: linkage disequilibrium tutorial](https://www.cog-genomics.org/plink/2.0/tutorials/qc2a) [@plink_ld].
+
+### U07 · Filogenómica y proyecto integrador
+
+- [BCFtools variant calling how-to](https://samtools.github.io/bcftools/howtos/variant-calling.html) [@bcftools_call].
+- [IQ-TREE beginner’s tutorial](https://iqtree.github.io/doc/Tutorial) [@iqtree_docs].
+- [MAFFT version 7: multiple sequence alignment](https://mafft.cbrc.jp/alignment/software/) [@mafft_docs].
+- [OrthoFinder documentation](https://github.com/OrthoFinderLab/OrthoFinder) [@orthofinder_docs].
+- [Panaroo: bacterial pangenome analysis](https://gthlab.au/panaroo/) [@panaroo_docs].
+- [QUAST 5.3.0 manual](https://quast.sourceforge.net/docs/manual.html) [@quast_docs].
+
+## Lecturas de profundización
+
+El currículo conserva las referencias de Lesk y Pevsner; cotejo de ediciones y capítulos en biblioteca privada pendiente. Galaxy puede ser extensión optativa; ver [secuenciación y procesamiento M08](../M08/resources.qmd).
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Repaso y formulario](review.qmd)
+
+[Siguiente: M10 · Bulk RNA-seq →](../M10/index.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

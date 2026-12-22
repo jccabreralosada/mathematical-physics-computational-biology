@@ -17,6 +17,8 @@ project:
     - modules/M06/**/*.qmd
     - modules/M07/**/*.qmd
     - modules/M08/**/*.qmd
+    - modules/M09/**/*.qmd
+    - modules/M10/**/*.qmd
   resources:
     - labs/M01/M01.ipynb
     - labs/M01/model.py
@@ -45,6 +47,13 @@ project:
     - labs/M08/M08.ipynb
     - labs/M08/model.py
     - labs/M08/README.md
+    - labs/M09/M09.ipynb
+    - labs/M09/model.py
+    - labs/M09/README.md
+    - labs/M10/M10.ipynb
+    - labs/M10/model.py
+    - labs/M10/README.md
+    - labs/M10/analysis.R
 website:
   title: "Física matemática y biología computacional"
   site-url: https://jccabreralosada.github.io/mathematical-physics-computational-biology/
@@ -515,6 +524,130 @@ website:
                     href: modules/M08/review.qmd
                   - text: "Bibliografía y recursos"
                     href: modules/M08/resources.qmd
+              - section: "M09 · Genómica y pangenómica"
+                contents:
+                  - text: "Índice del módulo"
+                    href: modules/M09/index.qmd
+                  - section: "U01 · Genomas y estrategias de ensamblaje"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M09/U01/index.qmd
+                      - text: "L01 · Genomas, haplotipos y referencias"
+                        href: modules/M09/U01/L01.qmd
+                      - text: "L02 · Ensamblaje de novo y guiado por referencia"
+                        href: modules/M09/U01/L02.qmd
+                  - section: "U02 · Grafos y calidad de ensamblaje"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M09/U02/index.qmd
+                      - text: "L01 · Grafos de De Bruijn y caminos eulerianos"
+                        href: modules/M09/U02/L01.qmd
+                      - text: "L02 · Calidad de ensamblaje: N50, QUAST y BUSCO"
+                        href: modules/M09/U02/L02.qmd
+                  - section: "U03 · Anotación y genómica comparativa"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M09/U03/index.qmd
+                      - text: "L01 · Anotación estructural y funcional"
+                        href: modules/M09/U03/L01.qmd
+                      - text: "L02 · Ortología, paralogía y sintenia"
+                        href: modules/M09/U03/L02.qmd
+                  - section: "U04 · Pangenoma de genes y grafos de secuencias"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M09/U04/index.qmd
+                      - text: "L01 · Pangenoma de familias: núcleo y accesorio"
+                        href: modules/M09/U04/L01.qmd
+                      - text: "L02 · Grafos pangenómicos y sesgo de referencia"
+                        href: modules/M09/U04/L02.qmd
+                  - section: "U05 · Variantes y genética de poblaciones"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M09/U05/index.qmd
+                      - text: "L01 · Variantes, VCF y verosimilitud de genotipo"
+                        href: modules/M09/U05/L01.qmd
+                      - text: "L02 · Frecuencias alélicas y genética de poblaciones"
+                        href: modules/M09/U05/L02.qmd
+                  - section: "U06 · Desequilibrio de ligamiento y asociación"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M09/U06/index.qmd
+                      - text: "L01 · Desequilibrio de ligamiento (LD)"
+                        href: modules/M09/U06/L01.qmd
+                      - text: "L02 · GWAS, asociación y confusión poblacional"
+                        href: modules/M09/U06/L02.qmd
+                  - section: "U07 · Filogenómica y proyecto integrador"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M09/U07/index.qmd
+                      - text: "L01 · Filogenómica: alineamiento, árbol y soporte"
+                        href: modules/M09/U07/L01.qmd
+                      - text: "L02 · Proyecto: genomas comparativos y genotipado"
+                        href: modules/M09/U07/L02.qmd
+                  - text: "Laboratorio y proyecto"
+                    href: modules/M09/lab.qmd
+                  - text: "Repaso y formulario"
+                    href: modules/M09/review.qmd
+                  - text: "Bibliografía y recursos"
+                    href: modules/M09/resources.qmd
+              - section: "M10 · Bulk RNA-seq"
+                contents:
+                  - text: "Índice del módulo"
+                    href: modules/M10/index.qmd
+                  - section: "U01 · Diseño, medición y datos públicos"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M10/U01/index.qmd
+                      - text: "L01 · RNA-seq bulk: medición, diseño y réplicas"
+                        href: modules/M10/U01/L01.qmd
+                      - text: "L02 · GEO, SRA, metadatos y control de calidad"
+                        href: modules/M10/U01/L02.qmd
+                  - section: "U02 · Alineamiento y cuantificación"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M10/U02/index.qmd
+                      - text: "L01 · Alineamiento con splicing: STAR y HISAT2"
+                        href: modules/M10/U02/L01.qmd
+                      - text: "L02 · Cuantificación por genes y transcritos: featureCounts y Salmon"
+                        href: modules/M10/U02/L02.qmd
+                  - section: "U03 · Abundancia y normalización"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M10/U03/index.qmd
+                      - text: "L01 · Conteos, CPM, FPKM y TPM"
+                        href: modules/M10/U03/L01.qmd
+                      - text: "L02 · Normalización por tamaño y composición"
+                        href: modules/M10/U03/L02.qmd
+                  - section: "U04 · Diseño matricial, lote y exploración"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M10/U04/index.qmd
+                      - text: "L01 · Lote, diseño matricial y contrastes"
+                        href: modules/M10/U04/L01.qmd
+                      - text: "L02 · PCA y exploración de expresión"
+                        href: modules/M10/U04/L02.qmd
+                  - section: "U05 · Modelos de conteo y expresión diferencial"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M10/U05/index.qmd
+                      - text: "L01 · Modelos de conteo: Poisson y binomial negativa"
+                        href: modules/M10/U05/L01.qmd
+                      - text: "L02 · DESeq2, edgeR, limma-voom y expresión diferencial"
+                        href: modules/M10/U05/L02.qmd
+                  - section: "U06 · Visualización y proyecto integrador"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M10/U06/index.qmd
+                      - text: "L01 · Visualización, efecto y evidencia biológica"
+                        href: modules/M10/U06/L01.qmd
+                      - text: "L02 · Proyecto: contraste bulk control/enfermedad sintético"
+                        href: modules/M10/U06/L02.qmd
+                  - text: "Laboratorio y proyecto"
+                    href: modules/M10/lab.qmd
+                  - text: "Repaso y formulario"
+                    href: modules/M10/review.qmd
+                  - text: "Bibliografía y recursos"
+                    href: modules/M10/resources.qmd
           - text: "Formación científica avanzada (A01–A15) · planificado"
             href: curriculum.qmd#bloque-a
           - text: "Formación biomédica e inmunología (B01–B05) · planificado"

@@ -1,0 +1,122 @@
+---
+id: "M09.U07.L02"
+title: "Proyecto: genomas comparativos y genotipado"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M09.U07.L01"]
+objectives: [{"id": "M09.U07.L02.O01", "level": "fundamental", "critical": true, "description": "Diseñar comparación reproducible de ensamblajes sintéticos"}, {"id": "M09.U07.L02.O02", "level": "rigorous", "critical": true, "description": "Integrar métricas, familias y genotipado"}, {"id": "M09.U07.L02.O03", "level": "advanced", "critical": false, "description": "Defender límites y análisis de sensibilidad"}]
+sources: ["quast_docs", "panaroo_docs", "bcftools_call", "iqtree_docs"]
+assets: ["assets/m09/l14.png"]
+labs: ["M09.LAB07"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M09](../index.qmd) › [U07](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M09.U07.L02 · 150 min orientativos.** Consulta la ruta y los prerrequisitos de [este módulo](../index.qmd).
+
+- Diseñar comparación reproducible de ensamblajes sintéticos.
+- Integrar métricas, familias y genotipado.
+- Defender límites y análisis de sensibilidad.
+
+## Nivel fundamental
+
+### 1. Motivación
+Integra preguntas de reconstrucción, diversidad y variantes. El proyecto usa cadenas artificiales y familias abstractas, no secuencias clínicas ni evaluación de organismos. Cada salida debe poder reconstruirse.
+
+### 2. Diseño
+Cuatro conjuntos de familias y una cadena de cinco bases conocida; referencia de longitud esperada 20 unidades para métricas de contigs. Mantener separados experimentos de calidad, familias y genotipado, pues no derivan de un único organismo real.
+
+![Curva de acumulación reproducible del proyecto.](../../../assets/m09/l14.png){fig-alt="Curva de acumulación reproducible del proyecto."}
+
+## Nivel riguroso
+
+### 3. Reconstrucción
+Con palabras ACG, CGT, GTA, el recorrido reconstruye ACGTA. Comprueba igualdad del multiconjunto. Para longitudes 8,5,3, N50=8 y NG50=5. No comparar ambos sin denominador.
+
+### 4. Diversidad
+Para ABCD, ABCE, ABEF, ABFG, prevalencia de familia g:
+
+$$
+\widehat\pi_g=\frac{1}{4}\sum_{i=1}^{4}\mathbf 1_{\{g\in G_i\}}.
+$$
+
+A y B están en todas; unión tiene siete familias. Curva 4,5,6,7. Jaccard de primeras dos 0,6. Comprueba monotonía con orden alternativo.
+
+### 5. Genotipado
+Cinco observaciones de cada alelo, error 0,01: log-verosimilitud máxima 0/1. Dosis 0,1,2, faltante da frecuencia 0,5. Tabla de haplotipos 40,10,10,40 da D=0,15 y r cuadrado 0,36. Estos últimos son ejercicios independientes de los conjuntos génicos.
+
+### 6. Reproducibilidad
+Ejecuta Python local, registra versión, entradas y salidas. Escribe tabla con métrica, denominador, unidad, supuesto y error posible. Usa fixture de grafo desconectado y tamaño genómico demasiado grande para NG50 como casos de fallo. No declarar que simulación equivale a SPAdes o BCFtools.
+
+## Nivel avanzado
+
+### 7. Sensibilidad
+Retira una familia de núcleo simulando fallo de anotación; nuevo núcleo de una familia. Reporta cambio y diferencia entre ausencia observada y ausencia biológica. Cambia error de lectura; revisa puntuación, no diagnóstico.
+
+### 8. Aplicación
+Una extensión futura compara datos públicos no clínicos con acceso, versión, checksum y permisos comprobados. No usar datos de pacientes; preguntas de asociación y enfermedad requieren puertas pertinentes.
+
+### 9. Transferencia
+Propón DAG (grafo dirigido acíclico de dependencias) para ensamblaje, QC, anotación y comparación. Separa rutas para variantes y filogenómica.
+
+### 10. Lecturas y evidencia
+
+[@quast_docs] · [@panaroo_docs] · [@bcftools_call] · [@iqtree_docs]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+Si se quita B de cuarto conjunto, núcleo A, unión ABCDEFG; accesorio seis familias. Se conserva evidencia previa, no se modifica silenciosamente.
+
+### 12. Práctica independiente
+Agrega un quinto genoma ABH. Calcula unión, núcleo, prevalencia de C y explica qué verificar antes de inferir nuevo gen.
+
+<details>
+<summary>Solución razonada</summary>
+
+Unión ABCDEFGH, núcleo AB, C aparece en dos de cinco (0,4). Verificar anotación, cobertura y comparabilidad de familias antes de concluir novedad.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [la práctica de U07](../lab.qmd#u07). Guarda entradas, parámetros, resultado y una comprobación con entrada distinta.
+
+### 14. Evaluación formal
+
+Los tres objetivos se evaluarán con ejemplos inéditos, cálculo razonado y defensa de interpretación y reproducibilidad. La evaluación y sus soluciones formales se reservan al seguimiento privado tras la autorización de estudio.
+
+### 15. Cierre y continuidad
+
+Reconstruye el argumento sin mirar la solución, explica la hipótesis principal y comprueba un caso límite. Revisa [formulario y vocabulario](../review.qmd) los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Filogenómica: alineamiento, árbol y soporte](L01.qmd)
+
+[Siguiente: Laboratorio y proyecto →](../lab.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -16,6 +16,7 @@ DEVELOPED = {m['id']:m for m in json.loads((ROOT/'modules/manifest.json').read_t
 PAGES += tuple(str(f.relative_to(ROOT).with_suffix('')) for mid in DEVELOPED for f in sorted((ROOT/'modules'/mid).rglob('*.qmd')))
 DOWNLOADS = {f'labs/{mid}/{name}' for mid in DEVELOPED for name in (mid+'.ipynb','model.py','README.md')}
 DOWNLOADS |= {f'labs/M06/{name}' for name in ('analysis.R','requirements.txt','report.qmd')}
+DOWNLOADS.add('labs/M10/analysis.R')
 GOV = ('project_instructions','technical_architecture','academic_standard','bibliography_protocol','assessment_protocol','development_workflow','curriculum','content_development_roadmap')
 BASE = '/mathematical-physics-computational-biology/'
 DENY = re.compile(r'(^|/)(\.env(?:\..*)?|events|assessments|evidence|snapshots|catalog|\.git|\.ssh)(/|$)|\.(pdf|zip|pem|key|docx|pptx)$',re.I)
