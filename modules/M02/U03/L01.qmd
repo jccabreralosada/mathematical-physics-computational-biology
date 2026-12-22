@@ -74,15 +74,15 @@ La flecha discontinua **Golgi → RE** representa recuperación selectiva de com
 
 ### 4. Modelo físico: difusión frente a transporte activo
 
-De la caminata aleatoria 1D, cada paso $X_j$ toma ±ℓ con probabilidad mitad; esperanza cero y varianza ℓ². La posición tras n pasos es suma. Por independencia, $\mathbb E[x_n^2]=n\ell^2$: al expandir cuadrado, los términos cruzados tienen esperanza $\mathbb E[X_i]\mathbb E[X_j]=0$. Con t=nτ y D=ℓ²/(2τ), resulta $\mathbb E[x^2]=2Dt$. En tres dimensiones isotrópicas, sumar las tres contribuciones da $\mathbb E[r^2]=6Dt$. Esta deducción define desplazamiento cuadrático medio, no tiempo exacto para encontrar un blanco. La raíz cuadrática media es $\sqrt{2Dt}$ en 1D; una escala para recorrer distancia L es $L^2/(2D)$. En entorno celular puede haber obstáculos, unión, difusión anómala y geometría finita.
+De la caminata aleatoria 1D, cada paso $X_j$ toma ±ℓ con probabilidad mitad; esperanza cero y varianza ℓ². La posición tras n pasos es suma. Por independencia, $\mathbb E[x_n^2]=n\ell^2$: al expandir cuadrado, los términos cruzados tienen esperanza $\mathbb E[X_i]\mathbb E[X_j]=0$. Con $t=n\tau $ y $D=\frac{ℓ^{2}}{2\tau }$, resulta $\mathbb E[x^2]=2Dt$. En tres dimensiones isotrópicas, sumar las tres contribuciones da $\mathbb E[r^2]=6Dt$. Esta deducción define desplazamiento cuadrático medio, no tiempo exacto para encontrar un blanco. La raíz cuadrática media es $\sqrt{2Dt}$ en 1D; una escala para recorrer distancia L es $\frac{L^2}{2D}$. En entorno celular puede haber obstáculos, unión, difusión anómala y geometría finita.
 
-Un motor que se desplaza a velocidad media v en carril aproximadamente recto tiene escala $t=L/v$, si no hay pausas, reversión ni desprendimiento. Comparar L²/(2D) con L/v: igualando para L>0, distancia de cruce $L=2D/v$. Para distancias grandes, el tiempo difusivo escala cuadráticamente mientras el dirigido escala linealmente. Eso no significa que todo transporte activo supere siempre a difusión; motores necesitan rutas, energía y carga apropiada. La comparación de escalas ayuda a entender neuronas y distribución de organelos.
+Un motor que se desplaza a velocidad media v en carril aproximadamente recto tiene escala $t=\frac{L}{v}$, si no hay pausas, reversión ni desprendimiento. Comparar L²/(2D) con L/v: igualando para $L>0$, distancia de cruce $L=\frac{2D}{v}$. Para distancias grandes, el tiempo difusivo escala cuadráticamente mientras el dirigido escala linealmente. Eso no significa que todo transporte activo supere siempre a difusión; motores necesitan rutas, energía y carga apropiada. La comparación de escalas ayuda a entender neuronas y distribución de organelos.
 
 ### 5. Ejemplo cuantitativo: tráfico y recambio
 
-Con D=0,1 µm²/s de una partícula modelo y v=1 µm/s, para L=10 µm, tiempo difusivo característico=100/0,2=500 s; dirigido=10 s. A L=0,1 µm, difusivo 0,01/0,2=0,05 s y dirigido 0,1 s. Cruce estimado L=0,2 µm. No se trata de tiempos exactos de primer paso: geometría y capturas cambian distribuciones.
+Con $D=0,1$ µm²/s de una partícula modelo y $v=1$ µm/s, para $L=10$ µm, tiempo difusivo característico=100/0,2=500 s; dirigido=10 s. A $L=0,1$ µm, difusivo $\frac{0,01}{0,2}=0,05$ s y dirigido 0,1 s. Cruce estimado $L=0,2$ µm. No se trata de tiempos exactos de primer paso: geometría y capturas cambian distribuciones.
 
-Considera cantidad de proteína en un compartimento N (moléculas o cantidad molar), entrada constante u, salida por degradación/transferencia con tasa proporcional kN. Como en M01, $dN/dt=u-kN$. El estacionario es $u/k$, y la diferencia decrece como exp(−kt). Si u=100 moléculas/min, k=0,2 min⁻¹, estacionario=500; semivida de una cohorte sin aporte es t½=ln2/k=3,47 min (de $N(t)/N(0)=1/2$ y despejar log). Dos condiciones con u=100,k=0,2 y u=200,k=0,4 dan igual N pero distinta tasa de reemplazo. Una imagen estática de intensidad idéntica no prueba dinámica igual.
+Considera cantidad de proteína en un compartimento N (moléculas o cantidad molar), entrada constante u, salida por degradación/transferencia con tasa proporcional kN. Como en M01, $\frac{dN}{dt}=u-kN$. El estacionario es $\frac{u}{k}$, y la diferencia decrece como exp(−kt). Si $u=100$ moléculas/min, $k=0,2$ min⁻¹, estacionario=500; semivida de una cohorte sin aporte es $t½=\frac{\ln 2}{k}=3,47$ min (de $\frac{N(t)}{N(0)}=\frac{1}{2}$ y despejar log). Dos condiciones con $u=100,k=0,2$ y $u=200,k=0,4$ dan igual N pero distinta tasa de reemplazo. Una imagen estática de intensidad idéntica no prueba dinámica igual.
 
 ### 6. Método numérico
 
@@ -115,16 +115,16 @@ Una proteína de membrana tiene dominio A luminal en RE y B citosólico. Tras tr
 ### 12. Práctica independiente
 
 1. Reconstruye la ruta de una hidrolasa lisosomal y distingue degradación de secreción.
-2. D=0,5 µm²/s, v=0,8 µm/s, L=20 µm: compara tiempos y cruce.
-3. Cohorte de 1000 proteínas, k=0,1 min⁻¹, sin síntesis: cantidad a 10 min y semivida.
+2. $D=0,5$ µm²/s, $v=0,8$ µm/s, $L=20$ µm: compara tiempos y cruce.
+3. Cohorte de 1000 proteínas, $k=0,1$ min⁻¹, sin síntesis: cantidad a 10 min y semivida.
 4. Explica por qué un aumento de señal en Golgi no prueba mayor tasa de secreción.
 
 <details>
 <summary>Solución razonada</summary>
 
 1. Síntesis de proteína con señales pertinentes en RE, plegamiento, clasificación en Golgi, tráfico endosomal y destino lisosomal. En mamíferos muchas hidrolasas reciben señales de manosa-6-fosfato para clasificación; no son todas. Secreción conduce a exterior; el lisosoma mantiene enzimas para degradar carga interna. Puede haber rutas alternativas.
-2. Difusión L²/(2D)=400/1=400 s; motor L/v=25 s. Cruce 2D/v=1,25 µm. No son tiempos de búsqueda exactos.
-3. N=1000e⁻¹=367,9 de media; t½=ln2/0,1=6,93 min. En células individuales los conteos son enteros.
+2. Difusión $\frac{L^{2}}{2D}=\frac{400}{1}=400$ s; motor $\frac{L}{v}=25$ s. Cruce $\frac{2D}{v}=1,25$ µm. No son tiempos de búsqueda exactos.
+3. $N=1000e^{-1}=367,9$ de media; $t½=\frac{\ln 2}{0,1}=6,93$ min. En células individuales los conteos son enteros.
 4. Podría aumentar entrada, disminuir salida o degradación, aumentar tamaño o cambiar epítopo. Medir dinámica de salida, entrada, síntesis, normalización y marcadores de compartimento antes de inferir flujo.
 
 </details>

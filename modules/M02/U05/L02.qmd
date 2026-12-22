@@ -60,12 +60,12 @@ Sea $N(t)$ el número de células viables de una población ideal, con tasa de d
 
 $$\frac{dN}{dt}=(b-d)N=rN.$$
 
-Integrando como en U04, $N(t)=N_0e^{(b-d)t}$. Si $b=d$, la media permanece constante pero hay recambio. Si $b>d$ aumenta; si $b<d$ disminuye. Para $b=0,4$ y $d=0,3$ día$^{-1}$, $r=0,1$ día$^{-1}$; tras 10 días $N/N_0=e^1=2,718$. Con $b=0,15$ y $d=0,05$ día$^{-1}$ la misma curva media no implica la misma cantidad de eventos.
+Integrando como en U04, $N(t)=N_0e^{(b-d)t}$. Si $b=d$, la media permanece constante pero hay recambio. Si $b>d$ aumenta; si $b<d$ disminuye. Para $b=0,4$ y $d=0,3$ día$^{-1}$, $r=0,1$ día$^{-1}$; tras 10 días $\frac{N}{N_0}=e^1=2,718$. Con $b=0,15$ y $d=0,05$ día$^{-1}$ la misma curva media no implica la misma cantidad de eventos.
 
 ![Crecimiento neto para distintas tasas ideales de división y pérdida.](../../../assets/m02/growth.png){fig-alt="Tres curvas de población relativa: positiva, constante y decreciente según b menos d; datos simulados."}
 
 ### 5. Estimación y ambigüedad
-Si $N(0)=1000$ y $N(4)=1500$, $r=\ln(1,5)/4=0,1014$ día$^{-1}$. Para todo $d\ge0$ y $b=d+r$ se produce idéntica observación bajo el modelo. Es un problema de identificabilidad estructural: incluso observaciones perfectas de $N(t)$ no separan ambos parámetros sin información extra. Las fracciones de células con marcador de muerte dependen de la duración de detectabilidad. Si se producen $dN$ eventos por día y el estado detectable dura $\tau$ días, una aproximación de flujo estacionario da número detectable $dN\tau$. Obtener una fracción $f\simeq d\tau$ requiere población casi constante durante $\tau$, detección perfecta y duración conocida. No usar esta fórmula como estimador universal.
+Si $N(0)=1000$ y $N(4)=1500$, $r=\frac{\ln(1,5)}{4}=0,1014$ día$^{-1}$. Para todo $d\ge0$ y $b=d+r$ se produce idéntica observación bajo el modelo. Es un problema de identificabilidad estructural: incluso observaciones perfectas de $N(t)$ no separan ambos parámetros sin información extra. Las fracciones de células con marcador de muerte dependen de la duración de detectabilidad. Si se producen $dN$ eventos por día y el estado detectable dura $\tau$ días, una aproximación de flujo estacionario da número detectable $dN\tau$. Obtener una fracción $f\simeq d\tau$ requiere población casi constante durante $\tau$, detección perfecta y duración conocida. No usar esta fórmula como estimador universal.
 
 ### 6. Regulación normal y proliferación
 Protooncogenes codifican componentes normales que pueden favorecer proliferación o supervivencia cuando hay estímulos adecuados; determinadas alteraciones pueden convertirlos en oncogenes con actividad inapropiada. Genes supresores tumorales codifican funciones que limitan proliferación, sostienen integridad o contribuyen a eliminar células dañadas. RB regula transición G1/S, y p53 puede coordinar arresto, reparación, senescencia o muerte según señales. La senescencia es un arresto relativamente persistente con cambios celulares; no es sinónimo de apoptosis. Una mutación en una proteína de control no determina por sí sola una trayectoria patológica homogénea: importan otros cambios, tejido, ambiente y selección.
@@ -94,7 +94,7 @@ Población de 500 con $b=0,25$, $d=0,1$ día$^{-1}$. Obtén número esperado a 6
 <details>
 <summary>Solución paso a paso</summary>
 
-$r=0,15$ día$^{-1}$. Exponente $rt=0,9$ adimensional. $N=500e^{0,9}=1229,8$. Para duplicación $e^{rT}=2$, luego $T=\ln2/0,15=4,62$ días. No redondear durante el cálculo; redondear número al reportarlo.
+$r=0,15$ día$^{-1}$. Exponente $rt=0,9$ adimensional. $N=500e^{0,9}=1229,8$. Para duplicación $e^{rT}=2$, luego $T=\frac{\ln2}{0,15}=4,62$ días. No redondear durante el cálculo; redondear número al reportarlo.
 </details>
 
 ### 11. Ejercicios independientes

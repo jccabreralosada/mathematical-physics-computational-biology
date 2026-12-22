@@ -87,11 +87,11 @@ Derivación electroquímica. Para mol de especie i de carga z, potencial electro
 
 $$\Delta\tilde\mu=RT\ln\left(\frac{a_{dest}}{a_{orig}}\right)+zF(\psi_{dest}-\psi_{orig}).$$
 
-Para H⁺ ($z=+1$), $\ln(a_{dest}/a_{orig})=-\ln10(pH_{dest}-pH_{orig})$. Sustituir:
+Para H⁺ ($z=+1$), $\ln(a_{dest}/a_{orig})=-\ln10(\mathrm{pH}_{dest}-\mathrm{pH}_{orig})$. Sustituir:
 
-$$\Delta\tilde\mu_H=-RT\ln10\,\Delta pH+F\Delta\psi.$$
+$$\Delta\tilde\mu_H=-RT\ln10\,\Delta \mathrm{pH}+F\Delta\psi.$$
 
-Entrada a matriz más alcalina y eléctricamente negativa tiene $ΔpH>0$, $Δ\psi<0$: ambos aportes favorecen entrada. ATP sintasa aprovecha esa entrada mediante rotación acoplada y cambios conformacionales para sintetizar ATP. No todos los protones bombeados producen ATP útil: transportes y fugas consumen potencial. Validar signos según convención destino-origen. Esta expresión no deriva de mecánica cuántica; es termodinámica electroquímica, profundizada en A06–A07.
+Entrada a matriz más alcalina y eléctricamente negativa tiene $Δ\mathrm{pH}>0$, $Δ\psi<0$: ambos aportes favorecen entrada. ATP sintasa aprovecha esa entrada mediante rotación acoplada y cambios conformacionales para sintetizar ATP. No todos los protones bombeados producen ATP útil: transportes y fugas consumen potencial. Validar signos según convención destino-origen. Esta expresión no deriva de mecánica cuántica; es termodinámica electroquímica, profundizada en A06–A07.
 
 ![Cadena respiratoria esquemática y ATP sintasa. Flechas rojas: desplazamiento de H⁺ al espacio intermembrana; oscuras: transferencia de electrones; verdes: retorno de H⁺ a la matriz. Q: ubiquinona; c: citocromo c.](../../../assets/m01/respiration.png){fig-alt="En membrana interna, flechas rojas indican traslado de H⁺ por I, III y IV hacia espacio intermembrana; flechas oscuras conectan I y II con ubiquinona, III, citocromo c y IV. II no bombea protones. Flechas verdes indican retorno de protones a matriz por ATP sintasa."}
 
@@ -107,9 +107,9 @@ Para una especie de carga z no nula, en equilibrio exclusivo de su transporte pa
 
 $$\Delta\psi=-\frac{RT}{zF}\ln(a_{dest}/a_{orig}).$$
 
-Para H⁺, $\Delta\psi=(RT\ln10/F)\Delta pH$. A 310 K, $RT\ln10/F\simeq0,0615$ V por unidad de pH. Si matriz es 0,5 unidades más alcalina, se necesitaría potencial de matriz **positivo** en 30,75 mV respecto del origen para contrarrestar químicamente la entrada; la situación fisiológica de potencial matricial negativo, en cambio, refuerza la fuerza favorable a entrada. No intercambiar la expresión con valores de potencial medidos usando referencia inversa. Esta deducción supone equilibrio de una especie, temperatura uniforme y actividades conocidas; una membrana real con múltiples iones, corrientes y bombas no está necesariamente en equilibrio para todos.
+Para H⁺, $\Delta\psi=(RT\ln10/F)\Delta \mathrm{pH}$. A 310 K, $\frac{RT\ln10}{F}\simeq0{,}0615$ V por unidad de pH. Si matriz es 0,5 unidades más alcalina, se necesitaría potencial de matriz **positivo** en 30,75 mV respecto del origen para contrarrestar químicamente la entrada; la situación fisiológica de potencial matricial negativo, en cambio, refuerza la fuerza favorable a entrada. No intercambiar la expresión con valores de potencial medidos usando referencia inversa. Esta deducción supone equilibrio de una especie, temperatura uniforme y actividades conocidas; una membrana real con múltiples iones, corrientes y bombas no está necesariamente en equilibrio para todos.
 
-La síntesis de ATP requiere un balance favorable de transporte y reacción. Si hipotéticamente $\Delta G$ de síntesis es +50 kJ/mol y cada mol de protones que vuelve aporta −17,44 kJ/mol, el mínimo energético ideal sería $50/17,44=2,87$ mol de protones por mol de ATP; tres aportarían aproximadamente −52,3 kJ/mol y margen de sólo −2,3 kJ/mol. No deducir de esta razón la estequiometría estructural ni el rendimiento real: transportes, fugas, fricción y condiciones influyen.
+La síntesis de ATP requiere un balance favorable de transporte y reacción. Si hipotéticamente $\Delta G$ de síntesis es +50 kJ/mol y cada mol de protones que vuelve aporta −17,44 kJ/mol, el mínimo energético ideal sería $\frac{50}{17,44}=2,87$ mol de protones por mol de ATP; tres aportarían aproximadamente −52,3 kJ/mol y margen de sólo −2,3 kJ/mol. No deducir de esta razón la estequiometría estructural ni el rendimiento real: transportes, fugas, fricción y condiciones influyen.
 
 ![Energía electroquímica calculada a 310 K. Tres líneas para ΔpH 0, 0,5 y 1; destino menos origen. La horizontal cero indica equilibrio ideal del protón.](../../../assets/m01/proton_energy.png){fig-alt="A potencial negativo y ΔpH positivo, la energía de entrada es negativa; cada incremento de ΔpH desplaza la recta hacia abajo."}
 
@@ -125,22 +125,22 @@ Por glucosa, suponiendo oxidación completa y contabilidad de dos piruvatos y do
 
 Con valores orientativos 2,5 ATP por NADH matricial y 1,5 por equivalente a nivel Q, los 8 NADH de matriz producen ~20 ATP, dos equivalentes FADH₂ ~3. Si los dos citosólicos transfieren equivalentes mediante lanzadera malato-aspartato ideal, ~5 más: ATP total $4+20+3+5=32$. Si mediante glicerol-3-fosfato, ~3: total 30. Son estimaciones de contabilidad, no constantes universales; importan lanzaderas, fuga, demanda, estequiometría de ATP sintasa y transporte. Sin O₂ como aceptor final respiración aerobia se limita; reoxidación de NADH puede ocurrir mediante otras rutas en ciertos organismos o fermentación en células. La ecuación global ideal de oxidación completa es $C_6H_{12}O_6+6O_2\rightarrow6CO_2+6H_2O$; verifica C 6, H 12 y O 18 en cada lado. No convierte toda energía química a ATP.
 
-Ejemplo gradiente: $T=310$ K, $\Delta pH=0.5$, $\Delta\psi=-0.15$ V. Con $R=8.314$ J mol⁻¹ K⁻¹ y $F=96485$ C/mol, término químico $-8.314\times310\times2.3026\times0.5\approx-2967$ J/mol; eléctrico $96485(-0.15)=-14473$ J/mol (V·C=J). Total ≈−17,44 kJ/mol por mol de protones. Multiplicar por número de protones acoplados por ATP sólo da energía disponible ideal; no mide directamente eficiencia ni establece una razón fija.
+Ejemplo gradiente: $T=310$ K, $\Delta \mathrm{pH}=0.5$, $\Delta\psi=-0.15$ V. Con $R=8.314$ J mol⁻¹ K⁻¹ y $F=96485$ C/mol, término químico $-8.314\times310\times2.3026\times0.5\approx-2967$ J/mol; eléctrico $96485(-0.15)=-14473$ J/mol $(V\cdot C=J)$. Total ≈−17,44 kJ/mol por mol de protones. Multiplicar por número de protones acoplados por ATP sólo da energía disponible ideal; no mide directamente eficiencia ni establece una razón fija.
 
 ### 6. Regulación y métodos numéricos
 En metabolismo, regulación puede ocurrir en expresión, modificaciones covalentes, sustratos, cofactores, transporte y retroalimentación. Hexoquinasa en muchos tejidos es inhibida por G6P, PFK-1 responde a carga energética y metabolitos (ATP alto puede inhibir alostéricamente, AMP y fructosa-2,6-bisfosfato pueden activar según contexto), piruvato quinasa responde a regulación específica de isoforma. Piruvato deshidrogenasa se modula por estado energético y fosforilación; isocitrato y α-KG deshidrogenasas responden a señales de energía/redox. Respiración depende de disponibilidad de ADP, NADH, O₂ y gradiente; desacoplamiento disipa gradiente, no equivale a bloquear todas las reacciones.
 
-Balance simplificado de metabolito intermedio $x$: $dx/dt=J_{entrada}-J_{salida}$; derivación a partir de conservación de cantidad en volumen constante. En estado estacionario, $dx/dt=0$, por lo que flujos iguales; no exige que ambos sean cero, a diferencia de equilibrio termodinámico sin flujo neto. Si $J_{out}=kx$ y entrada constante I, $x^*=I/k$; se puede duplicar $I$ y $k$ y conservar $x^*$ mientras se duplica flujo. Esto explica por qué concentración no identifica flujo.
+Balance simplificado de metabolito intermedio $x$: $\frac{dx}{dt}=J_{entrada}-J_{salida}$; derivación a partir de conservación de cantidad en volumen constante. En estado estacionario, $\frac{dx}{dt}=0$, por lo que flujos iguales; no exige que ambos sean cero, a diferencia de equilibrio termodinámico sin flujo neto. Si $J_{out}=kx$ y entrada constante I, $x^*=\frac{I}{k}$; se puede duplicar $I$ y $k$ y conservar $x^*$ mientras se duplica flujo. Esto explica por qué concentración no identifica flujo.
 
 #### Modelo dinámico de energía y retroalimentación
 
-Considere un reservorio de intermediario con cantidad x. Entrada constante u y salida proporcional $kx$ dan $dx/dt=u-kx$. Si u en μmol/min, x en μmol y k en min⁻¹, ambos términos tienen unidad μmol/min. El estado estacionario satisface $x_*=u/k$ (para k>0). Definiendo $y=x-x_*$ obtenemos $dy/dt=-ky$, cuya solución es
+Considere un reservorio de intermediario con cantidad x. Entrada constante u y salida proporcional $kx$ dan $\frac{dx}{dt}=u-kx$. Si u en μmol/min, x en μmol y k en min⁻¹, ambos términos tienen unidad μmol/min. El estado estacionario satisface $x_*=\frac{u}{k}$ (para k>0). Definiendo $y=x-x_*$ obtenemos $\frac{dy}{dt}=-ky$, cuya solución es
 
 $$
 x(t)=x_*+(x(0)-x_*)e^{-kt}.
 $$
 
- Si $x(0)>x_*$, disminuye; si menor, aumenta. La diferencia respecto del estacionario decrece exponencialmente. Esto es estabilidad del modelo lineal, no estabilidad universal de una red metabólica. Si k=0, con u>0 se acumula linealmente y no hay estado estacionario finito.
+ Si $x(0)>x_*$, disminuye; si menor, aumenta. La diferencia respecto del estacionario decrece exponencialmente. Esto es estabilidad del modelo lineal, no estabilidad universal de una red metabólica. Si $k=0$, con $u>0$ se acumula linealmente y no hay estado estacionario finito.
 
 Para mitocondria, imaginemos que $J_{\mathrm{bombeo}}$ es flujo de protones hacia espacio intermembrana y $J_{\mathrm{ATP}}$, $J_{\mathrm{fuga}}$ los flujos de retorno. En estado estacionario, si sólo existen esas rutas:
 
@@ -194,19 +194,19 @@ Para una glucosa, 2 piruvatos generan 2 acetilos y 2 CO₂; dos vueltas producen
 1. Por dos acetilos: multiplicar rendimientos individuales por 2: 4 CO₂, 6 NADH, 2 equivalentes FADH₂, 2 GTP/ATP. Dos glucosas dan cuatro acetilos; TCA produce 8 CO₂, 12 NADH, 4 equivalentes FADH₂ y 4 GTP/ATP; piruvato deshidrogenasa agrega 4 CO₂ y 4 NADH; glucólisis 4 ATP y 4 NADH. Total 12 CO₂, 20 NADH, 4 equivalentes y 8 ATP/GTP por sustrato.
 2. Estimación por glucosa $4+8(2.5)+4(1.5)=30$. Tres glucosas, 90 ATP aproximados. Cuatro equivalentes a nivel Q por glucosa incluyen dos provenientes de citosol y dos del ciclo.
 3. Término químico $-8.314(298)(2.3026)(0.3)=-1711$ J/mol; eléctrico $96485(-0.1)=-9648.5$ J/mol; total ≈−11.36 kJ/mol. El signo favorece entrada bajo convención elegida.
-4. $x_1^*=4/2=2$; $x_2^*=8/4=2$. Flujos de salida 2×2=4 y 4×2=8. Misma concentración, diferente flujo.
+4. $x_1^*=\frac{4}{2}=2$; $x_2^*=\frac{8}{4}=2$. Flujos de salida $2\times 2=4$ y $4\times 2=8$. Misma concentración, diferente flujo.
 5. Inhibición reduce el transporte electrónico por un bloqueo; desacoplamiento permite disipar gradiente independientemente de ATP sintasa, por lo que puede aumentar demanda respiratoria mientras se reduce rendimiento. El resultado concreto depende de condiciones y control.
 
 </details>
 
 #### Problema de integración y transferencia
 
-A 310 K, matriz 0,8 pH más alcalina y potencial −120 mV respecto al exterior. Calcula energía por protones y potencial que equilibraría H⁺ si se mantuviera ΔpH. En un modelo de flujo u=6 μmol/min y k=3 min⁻¹, con x(0)=0, calcula x a 1 min.
+A 310 K, matriz 0,8 pH más alcalina y potencial −120 mV respecto al exterior. Calcula energía por protones y potencial que equilibraría H⁺ si se mantuviera ΔpH. En un modelo de flujo $u=6$ μmol/min y $k=3$ min⁻¹, con $x(0)=0$, calcula x a 1 min.
 
 <details>
 <summary>Solución razonada del problema de integración</summary>
 
-Convertir −120 mV=−0,120 V. Término químico $-8,314(310)\ln10(0,8)/1000\simeq-4,75$ kJ/mol; término eléctrico $96485(-0,120)/1000=-11,58$ kJ/mol. Total −16,33 kJ/mol, favorable a entrada. Para equilibrio $\Delta\psi=RT\ln10\Delta pH/F\simeq+0,0492$ V; es positivo, no negativo. En el balance, $x_*=6/3=2$ μmol, $x(1)=2(1-e^{-3})\simeq1,9004$ μmol. Flujo de salida a 1 min=3(1,9004)=5,7012 μmol/min, todavía menor que entrada 6. El sistema se acerca al estacionario.
+Convertir −120 $mV=-0,120$ V. Término químico $\frac{-8,314(310)\ln10(0,8)}{1000}\simeq-4,75$ kJ/mol; término eléctrico $\frac{96485(-0,120)}{1000}=-11,58$ kJ/mol. Total −16,33 kJ/mol, favorable a entrada. Para equilibrio $\Delta\psi=\frac{RT\ln10\Delta \mathrm{pH}}{F}\simeq+0,0492$ V; es positivo, no negativo. En el balance, $x_*=\frac{6}{3}=2$ μmol, $x(1)=2(1-e^{-3})\simeq1,9004$ μmol. Flujo de salida a 1 min: $3(1{,}9004)=5{,}7012$ μmol/min, todavía menor que entrada 6. El sistema se acerca al estacionario.
 
 </details>
 

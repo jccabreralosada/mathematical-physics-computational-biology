@@ -47,15 +47,15 @@ En inicio eucariota típico se reúne subunidad pequeña, factores e ARNt inicia
 ## Nivel riguroso
 
 ### 3. Combinatoria del código y marco
-Para codones de longitud k y alfabeto cuatro, hay $4^k$. Con k=2, 16 posibilidades no bastarían para identificar 20 aminoácidos distintos mediante código de longitud fija; k=3 permite 64. Esto muestra capacidad combinatoria, no deriva históricamente evolución del código ni explica todas las asignaciones. En un ARN orientado, marco 0 empieza en índice 0, marco 1 en índice 1, marco 2 en índice 2. En ADN hay otros tres marcos en hebra complementaria. Identificar CDS exige evidencia de anotación, inicio, terminación y contexto; un ORF largo candidato no prueba que se traduzca. Para secuencia sintética AUG GAA UUU GGC UAA, traducir tabla estándar da M E F G y parada; cuatro residuos, cinco codones. Secuencia sin parada completa puede representar fragmento.
+Para codones de longitud k y alfabeto cuatro, hay $4^k$. Con $k=2$, 16 posibilidades no bastarían para identificar 20 aminoácidos distintos mediante código de longitud fija; $k=3$ permite 64. Esto muestra capacidad combinatoria, no deriva históricamente evolución del código ni explica todas las asignaciones. En un ARN orientado, marco 0 empieza en índice 0, marco 1 en índice 1, marco 2 en índice 2. En ADN hay otros tres marcos en hebra complementaria. Identificar CDS exige evidencia de anotación, inicio, terminación y contexto; un ORF largo candidato no prueba que se traduzca. Para secuencia sintética AUG GAA UUU GGC UAA, traducir tabla estándar da M E F G y parada; cuatro residuos, cinco codones. Secuencia sin parada completa puede representar fragmento.
 
 ### 4. Coste energético
-Cargar un ARNt usa ATP a AMP y pirofosfato, equivalente aproximado a dos enlaces de alta energía al regenerar ATP. El ciclo de elongación emplea típicamente dos GTP por incorporación después de iniciación (entrega y translocación), además de costes de inicio, terminación, reciclaje y control de calidad. Para n residuos, un modelo de contabilidad simplificado considera $2n+2(n-1)=4n-2$ equivalentes de enlaces de alta energía, sin costes accesorios. Para n=100, 398 equivalentes, no 398 moléculas de ATP ni valor de energía en julios; convertir requiere potencial químico efectivo del contexto. El coste depende del sistema y condiciones, no incluir energía de plegamiento, tráfico o degradación. En cadena lineal n residuos hay n−1 enlaces peptídicos.
+Cargar un ARNt usa ATP a AMP y pirofosfato, equivalente aproximado a dos enlaces de alta energía al regenerar ATP. El ciclo de elongación emplea típicamente dos GTP por incorporación después de iniciación (entrega y translocación), además de costes de inicio, terminación, reciclaje y control de calidad. Para n residuos, un modelo de contabilidad simplificado considera $2n+2(n-1)=4n-2$ equivalentes de enlaces de alta energía, sin costes accesorios. Para $n=100$, 398 equivalentes, no 398 moléculas de ATP ni valor de energía en julios; convertir requiere potencial químico efectivo del contexto. El coste depende del sistema y condiciones, no incluir energía de plegamiento, tráfico o degradación. En cadena lineal n residuos hay n−1 enlaces peptídicos.
 
 ### 5. Balance de proteína
 Sea m ARN constante y p cantidad de proteína. Si cada ARN produce en media k proteínas/min y pérdida es $\delta p$, 
 $$\frac{dp}{dt}=km-\delta p.$$
-Estacionario $p_*=km/\delta$. Solución por variable centrada $p(t)=p_*+(p_0-p_*)e^{-\delta t}$. Para m=20, k=0,5 min⁻¹ y delta=0,1 min⁻¹: producción 10/min, p*=100, desde cero p(10)=100(1-e⁻¹)=63,21. Si m varía, p responde con desfase: multiplicando ecuación por $e^{\delta t}$, $(e^{\delta t}p)'=ke^{\delta t}m(t)$, luego $p(t)=p_0e^{-\delta t}+k\int_0^t e^{-\delta(t-u)}m(u)du$. Esto es un promedio temporal ponderado de entrada, no relación instantánea. La derivación integra un modelo lineal sin saturación; se retomará con sistemas dinámicos.
+Estacionario $p_*=\frac{km}{\delta}$. Solución por variable centrada $p(t)=p_*+(p_0-p_*)e^{-\delta t}$. Para $m=20$, $k=0,5$ min⁻¹ y delta=0,1 min⁻¹: producción 10/min, p*=100, desde cero $p(10)=100(1-e^{-1})=63,21$. Si m varía, p responde con desfase: multiplicando ecuación por $e^{\delta t}$, $(e^{\delta t}p)'=ke^{\delta t}m(t)$, luego $p(t)=p_0e^{-\delta t}+k\int_0^t e^{-\delta(t-u)}m(u)du$. Esto es un promedio temporal ponderado de entrada, no relación instantánea. La derivación integra un modelo lineal sin saturación; se retomará con sistemas dinámicos.
 
 ### 6. Plegamiento, localización y modificaciones
 Secuencia determina interacciones posibles; plegamiento depende de entorno, chaperonas, condiciones redox, ligandos y ensamblaje. Una señal peptídica puede dirigir transporte (M02) y ser cortada, de modo que proteína madura difiere de cadena inicial. Fosforilación, glicosilación o proteólisis cambian propiedades sin alterar ADN. Proteostasis incluye síntesis, plegamiento, reparación de daños y degradación por rutas como proteasoma y lisosoma. Un aumento de p no equivale a aumento de actividad si fracción activa cambia. Niveles de ARN y proteína miden capas complementarias y no necesariamente proporcionales.
@@ -80,17 +80,17 @@ Codificante 5′-ATGAAGGCTTGA-3′. Obtén ARN, aminoácidos y enlaces.
 <details>
 <summary>Solución paso a paso</summary>
 
-ARN AUG AAG GCU UGA. Tabla estándar: M K A y terminación. Hay tres residuos, dos enlaces peptídicos, cuatro codones incluyendo stop. En contabilidad simplificada 4×3−2=10 equivalentes, omite otros costes.
+ARN AUG AAG GCU UGA. Tabla estándar: M K A y terminación. Hay tres residuos, dos enlaces peptídicos, cuatro codones incluyendo stop. En contabilidad simplificada $4\times 3-2=10$ equivalentes, omite otros costes.
 </details>
 
 ### 11. Ejercicios independientes
 1. Cambia GCU por GCA o UCU. Clasifica consecuencias en ese marco.
-2. m=30, k=0,2 y delta=0,05; calcula p* y p(0) si estado inicial 10, p(20).
+2. $m=30$, $k=0,2$ y delta=0,05; calcula p* y p(0) si estado inicial 10, p(20).
 <details>
 <summary>Soluciones</summary>
 
 1. GCA sigue alanina (sinónima); UCU serina (missense). No demuestra efecto funcional.
-2. p*=0,2×30/0,05=120; p(0)=10; p(20)=120−110e⁻¹≈79,53.
+2. p*=0,2×30/0,05=120; $p(0)=10$; $p(20)=120-110e^{-1}\approx 79,53$.
 </details>
 
 ### 12. Integración

@@ -49,18 +49,18 @@ Impronta genómica implica expresión dependiente de origen parental en ciertos 
 ## Nivel riguroso
 
 ### 3. Modelo de dilución pasiva
-Define $f_n$ como fracción de citosinas relevantes marcadas después de n rondas, contadas sobre ambas hebras. Si ADN duplica, cada citosina antigua persiste y nueva complementaria nace sin marca. Sin mantenimiento, nueva cantidad de sitios es doble y marcas se conservan: $f_{n+1}=f_n/2$. Por inducción $f_n=f_0/2^n$. Con f0=0,8 y n=3, f=0,10. Si cada nueva citosina frente a marcada recibe marca con probabilidad m (mantenimiento ideal) y no hay otros procesos, marcas esperadas se multiplican por 1+m; sitios por 2, luego $f_{n+1}=(1+m)f_n/2$. Para m=0,9, cada ronda conserva 0,95 de fracción; tras tres, 0,8×0,95³≈0,686. No representa patrón individual ni corrección de sitios no marcados. Este modelo exige división sincronizada y ausencia de establecimiento y pérdidas adicionales.
+Define $f_n$ como fracción de citosinas relevantes marcadas después de n rondas, contadas sobre ambas hebras. Si ADN duplica, cada citosina antigua persiste y nueva complementaria nace sin marca. Sin mantenimiento, nueva cantidad de sitios es doble y marcas se conservan: $f_{n+1}=\frac{f_n}{2}$. Por inducción $f_n=\frac{f_0}{2^n}$. Con $f0=0,8$ y $n=3$, $f=0,10$. Si cada nueva citosina frente a marcada recibe marca con probabilidad m (mantenimiento ideal) y no hay otros procesos, marcas esperadas se multiplican por 1+m; sitios por 2, luego $f_{n+1}=\frac{(1+m)f_n}{2}$. Para $m=0,9$, cada ronda conserva 0,95 de fracción; tras tres, $0,8\times 0,95^{3}\approx 0,686$. No representa patrón individual ni corrección de sitios no marcados. Este modelo exige división sincronizada y ausencia de establecimiento y pérdidas adicionales.
 
 ### 4. Modelo de transición continuo
-Sea f fracción marcada de sitios comparables, tasa de adquisición a por sitio no marcado y pérdida b por marcado. En dt, incremento esperado a(1−f)dt y decremento bfdt, entonces $\dot f=a-(a+b)f$. Para a+b>0, $f_*=a/(a+b)$. Definiendo u=f−f*, $\dot u=-(a+b)u$, solución $f(t)=f_*+(f_0-f_*)e^{-(a+b)t}$. Si a=0,03 y b=0,01 h⁻¹, f*=0,75 y tiempo característico 25 h. Desde 0,25 a 50 h, $0,75-0,5e^{-2}=0,6823$. Para 0≤f0≤1, solución convexa entre f0 y f*, por lo que se conserva intervalo físico. Si ambas tasas cero, f constante; no usar fórmula de equilibrio dividiendo por cero. No equivale al modelo discreto de división, pues resume transiciones sin distinguir ciclo.
+Sea f fracción marcada de sitios comparables, tasa de adquisición a por sitio no marcado y pérdida b por marcado. En dt, incremento esperado a(1−f)dt y decremento bfdt, entonces $\dot f=a-(a+b)f$. Para $a+b>0$, $f_*=\frac{a}{a+b}$. Definiendo u=f−f*, $\dot u=-(a+b)u$, solución $f(t)=f_*+(f_0-f_*)e^{-(a+b)t}$. Si $a=0,03$ y $b=0,01$ h⁻¹, f*=0,75 y tiempo característico 25 h. Desde 0,25 a 50 h, $0,75-0,5e^{-2}=0,6823$. Para $0\le f0\le 1$, solución convexa entre f0 y f*, por lo que se conserva intervalo físico. Si ambas tasas cero, f constante; no usar fórmula de equilibrio dividiendo por cero. No equivale al modelo discreto de división, pues resume transiciones sin distinguir ciclo.
 
 ### 5. Estimación de metilación
 Un ensayo de bisulfito clásico convierte muchas citosinas no metiladas en una forma leída como T, mientras 5mC permanece como C; otros estados como 5hmC pueden no distinguirse sin variantes del método. Con 80 lecturas C y 20 T en un sitio, estimación ideal beta=80/(80+20)=0,8 tras calidad y conversión adecuadas. Si n lecturas son independientes, desviación estándar binomial aproximada $\sqrt{0,8(0,2)/100}=0,04$. Cobertura baja, conversión incompleta, sesgos y heterogeneidad entre moléculas afectan. Esta proporción no identifica qué células portan marcas. Una variante genética que elimina CpG puede alterar lectura y comparabilidad; se requiere contexto.
 
 ### 6. Mezclas y heterogeneidad
-Para dos poblaciones con proporción q y metilaciones f1,f2 y contribución molecular igual, medida agregada $\bar f=q f_1+(1-q)f_2$. Si f1=0,9,f2=0,1; q de 0,2 a 0,6, media pasa de 0,26 a 0,58 sin cambio de estado dentro de población. En datos de tejidos, cambios de composición, estado y dosis pueden coexistir. La misma ecuación de mezcla conecta M02 y futuro M15; deconvolución requiere información adicional. No se debe etiquetar toda diferencia epigenética como efecto causal.
+Para dos poblaciones con proporción q y metilaciones f1,f2 y contribución molecular igual, medida agregada $\bar f=q f_1+(1-q)f_2$. Si $f1=0,9,f2=0,1$; q de 0,2 a 0,6, media pasa de 0,26 a 0,58 sin cambio de estado dentro de población. En datos de tejidos, cambios de composición, estado y dosis pueden coexistir. La misma ecuación de mezcla conecta M02 y futuro M15; deconvolución requiere información adicional. No se debe etiquetar toda diferencia epigenética como efecto causal.
 
-**Mantenimiento frente a nueva adquisición.** En el modelo discreto, supongamos una ronda de duplicación y f0=0,4 de marcas. Sin mantenimiento se observa 0,2. Si se recupera 0,32, el modelo sin otros procesos daría 0,32=0,4(1+m)/2, luego m=0,6. Sin embargo, una fracción de nuevas marcas de novo también podría elevar 0,2 a 0,32. El parámetro de mantenimiento inferido no es identificable si ambos procesos actúan. Una observación por molécula o por estado de pares CpG, curso temporal y medidas independientes de actividad de enzimas ayudarían a distinguir mecanismos. En estudios epigenómicos, accesibilidad y metilación se generan con resoluciones diferentes: región amplia enriquecida para marca de histona no corresponde directamente a proporción de citosinas marcadas. Para comparar, definir unidad genómica, método y denominador. Una ventana con más CpG puede contribuir más observaciones aunque su longitud sea idéntica a otra.
+**Mantenimiento frente a nueva adquisición.** En el modelo discreto, supongamos una ronda de duplicación y $f0=0,4$ de marcas. Sin mantenimiento se observa 0,2. Si se recupera 0,32, el modelo sin otros procesos daría $0,32=\frac{0,4(1+m)}{2}$, luego $m=0,6$. Sin embargo, una fracción de nuevas marcas de novo también podría elevar 0,2 a 0,32. El parámetro de mantenimiento inferido no es identificable si ambos procesos actúan. Una observación por molécula o por estado de pares CpG, curso temporal y medidas independientes de actividad de enzimas ayudarían a distinguir mecanismos. En estudios epigenómicos, accesibilidad y metilación se generan con resoluciones diferentes: región amplia enriquecida para marca de histona no corresponde directamente a proporción de citosinas marcadas. Para comparar, definir unidad genómica, método y denominador. Una ventana con más CpG puede contribuir más observaciones aunque su longitud sea idéntica a otra.
 
 ## Nivel avanzado
 
@@ -76,21 +76,21 @@ No se deduce herencia de marcas a través de generaciones por observar estabilid
 ## Práctica y cierre
 
 ### 10. Ejercicio guiado
-Inicial f0=0,6, m=0,8 y tres divisiones. Calcula fracción esperada y compara con ausencia de mantenimiento.
+Inicial $f0=0,6$, $m=0,8$ y tres divisiones. Calcula fracción esperada y compara con ausencia de mantenimiento.
 <details>
 <summary>Solución paso a paso</summary>
 
-Factor=(1+0,8)/2=0,9. f3=0,6×0,9³=0,4374. Sin mantenimiento f3=0,6/8=0,075. No se añadió metilación de novo ni pérdida activa.
+Factor=(1+0,8)/2=0,9. $f3=0,6\times 0,9^{3}=0,4374$. Sin mantenimiento $f3=\frac{0,6}{8}=0,075$. No se añadió metilación de novo ni pérdida activa.
 </details>
 
 ### 11. Ejercicios independientes
-1. Para a=0,08,b=0,02 por día, calcula f* y tiempo característico.
+1. Para $a=0,08,b=0,02$ por día, calcula f* y tiempo característico.
 2. En 40 C y 60 T, estima fracción y explica dos fuentes de error.
 <details>
 <summary>Soluciones</summary>
 
 1. f*=0,08/0,10=0,8, tiempo 10 días.
-2. 40/100=0,4; conversión incompleta, cobertura sesgada, variantes CpG o mezcla pueden distorsionar. No se infiere actividad génica por esta medida.
+2. $\frac{40}{100}=0,4$; conversión incompleta, cobertura sesgada, variantes CpG o mezcla pueden distorsionar. No se infiere actividad génica por esta medida.
 </details>
 
 ### 12. Integración
@@ -98,7 +98,7 @@ Una población pasa de metilación 0,3 a 0,6. ¿Prueba cambio de estado intracel
 <details>
 <summary>Solución razonada</summary>
 
-No. Si f1=0,8,f2=0,2, q inicial=(0,3−0,2)/0,6=1/6 y final=(0,6−0,2)/0,6=2/3, la composición explica el cambio con estados constantes. Comparar poblaciones aisladas y medidas de composición, controlando método y réplicas.
+No. Si $f1=0,8,f2=0,2$, q inicial=(0,3−0,2)/0,6=1/6 y final=(0,6−0,2)/0,6=2/3, la composición explica el cambio con estados constantes. Comparar poblaciones aisladas y medidas de composición, controlando método y réplicas.
 </details>
 
 ### 13. Laboratorio

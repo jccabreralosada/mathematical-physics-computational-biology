@@ -62,21 +62,21 @@ Definimos $V_m=\psi_i-\psi_o$. En equilibrio de esa única especie (sin flujo ne
 
 $$E_z=\frac{RT}{zF}\ln(a_o/a_i).$$
 
-E es el potencial de equilibrio de esa especie, no necesariamente el potencial medido de toda la membrana. A 310 K, RT/F≈0,0267 V; para log base diez se multiplica por ln10≈2,303 y resulta 61,5 mV/z por década de actividad. Para un catión con más concentración interna E es negativo; para un anión se invierte el signo por z. La actividad adimensional puede aproximarse por concentración normalizada en soluciones ideales.
+E es el potencial de equilibrio de esa especie, no necesariamente el potencial medido de toda la membrana. A 310 K, $\frac{RT}{F}\approx 0,0267$ V; para log base diez se multiplica por $\ln 10\approx 2,303$ y resulta 61,5 mV/z por década de actividad. Para un catión con más concentración interna E es negativo; para un anión se invierte el signo por z. La actividad adimensional puede aproximarse por concentración normalizada en soluciones ideales.
 
-Sustituyendo E, $\Delta\tilde\mu=zF(V_m-E_z)$. Para z positivo, $V_m$ menor que E favorece entrada (Δμ negativo); $V_m$ mayor favorece salida. Para z negativo se invierte. No confundir energía por mol con voltaje. Una corriente iónica convencional de salida puede definirse $I_z=g_z(V_m-E_z)$ (S·V=A) en un modelo óhmico de conductancia g; su signo se refiere a carga positiva neta hacia fuera. Para aniones el signo de flujo de partículas puede ser opuesto al de corriente. Esta relación es aproximación lineal de conductancia, no ley para todo canal.
+Sustituyendo E, $\Delta\tilde\mu=zF(V_m-E_z)$. Para z positivo, $V_m$ menor que E favorece entrada (Δμ negativo); $V_m$ mayor favorece salida. Para z negativo se invierte. No confundir energía por mol con voltaje. Una corriente iónica convencional de salida puede definirse $I_z=g_z(V_m-E_z)$ $(S\cdot V=A)$ en un modelo óhmico de conductancia g; su signo se refiere a carga positiva neta hacia fuera. Para aniones el signo de flujo de partículas puede ser opuesto al de corriente. Esta relación es aproximación lineal de conductancia, no ley para todo canal.
 
 #### Membrana como capacitor y corriente
 
-Una bicapa separa cargas como dieléctrico. En aproximación de placas paralelas de área A y separación d, densidad de carga σ=Q/A produce campo ideal $E=\sigma/\varepsilon$ entre placas (Gauss, sin bordes); diferencia de potencial de magnitud Ed; entonces $Q/V=\varepsilon A/d=C$. Así capacidad por área $C/A=\varepsilon/d$. Con carga interior Q, $Q=CV_m$ tomando referencia apropiada; con capacitancia constante, $dQ/dt=C\,dV_m/dt$. Si corriente positiva hacia fuera reduce carga interior, balance:
+Una bicapa separa cargas como dieléctrico. En aproximación de placas paralelas de área A y separación d, densidad de carga $\sigma =\frac{Q}{A}$ produce campo ideal $E=\frac{\sigma}{\varepsilon}$ entre placas (Gauss, sin bordes); diferencia de potencial de magnitud Ed; entonces $\frac{Q}{V}=\frac{\varepsilon A}{d}=C$. Así capacidad por área $\frac{C}{A}=\frac{\varepsilon}{d}$. Con carga interior Q, $Q=CV_m$ tomando referencia apropiada; con capacitancia constante, $\frac{dQ}{dt}=C\,dV_m/dt$. Si corriente positiva hacia fuera reduce carga interior, balance:
 
 $$C\frac{dV_m}{dt}=-\sum_z I_z+I_{in}.$$
 
 Iin representa corriente impuesta hacia dentro. Para un canal de fuga único con E constante, Iin=0, modelo lineal: $C\,d(V_m-E)/dt=-g(V_m-E)$. Integrando,
 
-$$V_m(t)=E+[V_m(0)-E]e^{-t/\tau},\quad \tau=C/g.$$
+$$V_m(t)=E+[V_m(0)-E]e^{-t/\tau},\quad \tau=\frac{C}{g.}$$
 
-Unidades F/S=s. Es un modelo RC de célula isopotencial sin cambios de concentraciones, regulación ni conductancias dependientes de tiempo; no predice potenciales de acción. En una célula real, cargas superficiales muy pequeñas respecto de iones totales bastan para modificar el potencial. Electronegatividad global de soluciones a granel y separación de carga cerca de membrana son compatibles.
+Unidades $\frac{F}{S}=s$. Es un modelo RC de célula isopotencial sin cambios de concentraciones, regulación ni conductancias dependientes de tiempo; no predice potenciales de acción. En una célula real, cargas superficiales muy pequeñas respecto de iones totales bastan para modificar el potencial. Electronegatividad global de soluciones a granel y separación de carga cerca de membrana son compatibles.
 
 ![Potenciales de equilibrio calculados a 310 K como función de actividad exterior/interior. Signos opuestos para z=+1 y z=−1.](../../../assets/m02/nernst.png){fig-alt="Dos rectas opuestas en eje horizontal logaritmo base diez de razón exterior/interior y eje vertical mV; ambas pasan por cero en razón uno."}
 
@@ -84,19 +84,19 @@ Unidades F/S=s. Es un modelo RC de célula isopotencial sin cambios de concentra
 
 Para simporte ideal con estequiometría m iones Na por glucosa neutra, ambos exterior→interior, energía molar de un ciclo es $m\Delta\tilde\mu_{Na}+\Delta\mu_G$. Si glucosa se acumula dentro, $\Delta\mu_G=RT\ln(a_{G,i}/a_{G,o})$ es positiva. En equilibrio reversible de ciclo acoplado, suma cero; despejar:
 
-$$\ln(a_{G,i}/a_{G,o})=-m\Delta\tilde\mu_{Na}/RT.$$
+$$\ln(a_{G,i}/a_{G,o})=\frac{-m\Delta\tilde\mu_{Na}}{RT.}$$
 
 Representa una cota termodinámica ideal si acoplamiento estricto y gradientes externos sostenidos. Fugas, reacciones metabólicas, transportadores alternativos y cinética cambian el valor real. Para bomba Na/K, sumar tres transferencias Na interior→exterior y dos K exterior→interior y $\Delta G$ de hidrólisis de ATP en las mismas condiciones y estequiometría. El ciclo es favorable si suma negativa, no porque "ATP siempre empuja" cualquier gradiente.
 
 ### 5. Ejemplos analíticos
 
-Con K exterior 5 mM, interior 140 mM, a 310 K: $E_K=26,7\ln(5/140)$ mV ≈−89,0 mV. Si $V_m=-60$ mV, $V_m-E=+29$ mV, favorece salida de K⁺; a −100 mV, entrada. Para Na exterior 145, interior 15, E≈+60,6 mV; $V_m=-60$ hace Δμ negativa: $96485(-0,1206)/1000=-11,64$ kJ/mol. Dos Na que entran aportarían −23,3 kJ/mol en este ejemplo ideal. Si una glucosa neutra entra contra gradiente de diez veces, coste $RT\ln10\simeq5,94$ kJ/mol a 310 K. La suma es favorable, pero no afirma que cualquier transportador use dos Na ni que las concentraciones sean las de una célula específica.
+Con K exterior 5 mM, interior 140 mM, a 310 K: $E_K=26,7\ln(5/140)$ mV ≈−89,0 mV. Si $V_m=-60$ mV, $V_m-E=+29$ mV, favorece salida de K⁺; a −100 mV, entrada. Para Na exterior 145, interior 15, $E\approx +60,6$ mV; $V_m=-60$ hace Δμ negativa: $\frac{96485(-0,1206)}{1000}=-11,64$ kJ/mol. Dos Na que entran aportarían −23,3 kJ/mol en este ejemplo ideal. Si una glucosa neutra entra contra gradiente de diez veces, coste $RT\ln10\simeq5,94$ kJ/mol a 310 K. La suma es favorable, pero no afirma que cualquier transportador use dos Na ni que las concentraciones sean las de una célula específica.
 
-Para C=20 pF y g=2 nS, τ=20×10⁻¹²/(2×10⁻⁹)=0,010 s. Si E=−80 mV y V0=−40, a 10 ms V=−80+40e⁻¹≈−65,3 mV. A t=0 se recupera −40 y a infinito −80.
+Para $C=20$ pF y $g=2$ nS, $\tau =\frac{20\times 10^{-12}}{2\times 10^{-9}}=0,010$ s. Si $E=-80$ mV y $V0=-40$, a 10 ms $V=-80+40e^{-1}\approx -65,3$ mV. A $t=0$ se recupera −40 y a infinito −80.
 
 ### 6. Método numérico
 
-Euler para fuga: $V_{n+1}=V_n-(\Delta t/\tau)(V_n-E)$. La desviación se multiplica por $(1-\Delta t/\tau)$. Para convergencia requiere módulo menor a uno, es decir 0<dt<2τ. Para acercamiento monótono sin cambio de signo, dt≤τ; para precisión normalmente dt mucho menor. Contrasta con solución exacta en notebook. Un dt=3τ produce factor −2 y divergencia, una falla numérica no inestabilidad física del modelo.
+Euler para fuga: $V_{n+1}=V_n-(\Delta t/\tau)(V_n-E)$. La desviación se multiplica por $(1-\Delta t/\tau)$. Para convergencia requiere módulo menor a uno, es decir $0<dt<2\tau $. Para acercamiento monótono sin cambio de signo, $dt\le \tau $; para precisión normalmente dt mucho menor. Contrasta con solución exacta en notebook. Un $dt=3\tau $ produce factor −2 y divergencia, una falla numérica no inestabilidad física del modelo.
 
 ## Nivel avanzado
 
@@ -120,21 +120,21 @@ OpenStax [5.3](https://openstax.org/books/biology-2e/pages/5-3-active-transport)
 
 ### 11. Práctica guiada
 
-Cl⁻ con $\frac{a_o}{a_i}=10$, z=−1, a 310 K: E=−61,5 mV. A V=−80, Δμ=zF(V−E) es positivo (−1×−18,5 mV×F), por tanto entrada de Cl⁻ desfavorable bajo dichos gradientes. Corriente de salida convencional negativa correspondería a salida de carga negativa o entrada de carga positiva según definición; en este caso modelo óhmico I=g(V−E)<0 y flujo de Cl⁻ hacia fuera es consistente. Comprueba signos por energía, no por memoria.
+Cl⁻ con $\frac{a_o}{a_i}=10$, $z=-1$, a 310 K: $E=-61,5$ mV. A $V=-80$, $\Delta \mu =zF(V-E)$ es positivo (−1×−18,5 mV×F), por tanto entrada de Cl⁻ desfavorable bajo dichos gradientes. Corriente de salida convencional negativa correspondería a salida de carga negativa o entrada de carga positiva según definición; en este caso modelo óhmico $I=g(V-E)<0$ y flujo de Cl⁻ hacia fuera es consistente. Comprueba signos por energía, no por memoria.
 
 ### 12. Práctica independiente
 
 1. Na con $\frac{a_o}{a_i}=5$ a 310 K, calcula E y energía de entrada a −70 mV.
 2. Calcula carga neta trasladada hacia fuera por 1000 ciclos de Na/K.
-3. C=10 pF, g=1 nS, E=−70 mV, V0=−30 mV: V a 20 ms. Comprueba con límite.
+3. $C=10$ pF, $g=1$ nS, $E=-70$ mV, $V0=-30$ mV: V a 20 ms. Comprueba con límite.
 4. Explica por qué bloquear ATPasa no implica desaparición instantánea de gradientes.
 
 <details>
 <summary>Soluciones paso a paso</summary>
 
-1. E=26,7 ln5=42,98 mV. Δμ=F(−0,070−0,04298)≈−10,90 kJ/mol, entrada favorable.
-2. Por ciclo salen 3 cargas positivas y entran 2, neto +e hacia fuera. 1000e≈1,602×10⁻¹⁶ C. No es un cálculo de potencial sin C y otras corrientes.
-3. τ=10 pF/1 nS=10 ms. t/τ=2; V=−70+40e⁻²≈−64,59 mV. Entre V0 y E, decrece hacia E.
+1. $E=26,7$ $\ln 5=42,98$ mV. $\Delta \mu =F(-0,070-0,04298)\approx -10,90$ kJ/mol, entrada favorable.
+2. Por ciclo salen 3 cargas positivas y entran 2, neto +e hacia fuera. $1000e\approx 1,602\times 10^{-16}$ C. No es un cálculo de potencial sin C y otras corrientes.
+3. $\tau =10$ pF/1 $nS=10$ ms. $\frac{t}{\tau}=2$; $V=-70+40e^{-2}\approx -64,59$ mV. Entre V0 y E, decrece hacia E.
 4. Las concentraciones son reservorios con cantidades finitas. Al bloquear una contribución activa, otros flujos cambian gradientes en el tiempo; no hay salto instantáneo de todos los moles. El potencial puede cambiar en escala distinta.
 
 </details>

@@ -48,7 +48,7 @@ Z_{ij}&=x_{ij}-\hat\mu_j.
 \end{aligned}
 $$
 
-La covarianza $C=Z^TZ/(n-1)$ es simétrica semidefinida positiva (U02). Si se estandariza, dividir cada entrada centrada por $s_j>0$, obteniendo $Z_s$ y la correlación
+La covarianza $C=\frac{Z^TZ}{n-1}$ es simétrica semidefinida positiva (U02). Si se estandariza, dividir cada entrada centrada por $s_j>0$, obteniendo $Z_s$ y la correlación
 
 $$
 C_s=\frac{Z_s^TZ_s}{n-1}.
@@ -61,7 +61,7 @@ Centrar evita que nivel absoluto determine dirección. Escalar equipara varianza
 ## Nivel riguroso
 
 ### 3. Máxima varianza: demostración
-Para una dirección unitaria v, scores t=Zv; su media cero porque columnas centradas. Varianza muestral de los scores:
+Para una dirección unitaria v, scores $t=Zv$; su media cero porque columnas centradas. Varianza muestral de los scores:
 
 $$
 s_t^2=\frac{t^Tt}{n-1}=v^TCv.
@@ -153,7 +153,7 @@ $$
 Ahora el autovalor principal es 2, y la dirección principal es proporcional a $(1,1)^T$. El cambio de escala modifica la métrica; no equivale a una simple rotación.
 
 ### 6. Cómputo y control
-SVD de $Z=U\Sigma V^T$ da direcciones $V$ y scores $U\Sigma$; $\lambda_i=s_i^2/(n-1)$. Para p≫n conviene SVD delgada sin construir p×p. Rango ≤min(n−1,p) porque columnas centradas. Comprobar centrado, norma, covarianza de scores diagonal y reconstrucción. Si uso predictivo, ajustar medias, escalas y PCA solo en entrenamiento, aplicar al test sin recalcular (evitar fuga). Número componentes mediante gráfico scree, error de reconstrucción y validación; porcentaje fijo no garantiza señal de interés.
+SVD de $Z=U\Sigma V^T$ da direcciones $V$ y scores $U\Sigma$; $\lambda_i=\frac{s_i^2}{n-1}$. Para p≫n conviene SVD delgada sin construir p×p. Rango ≤min(n−1,p) porque columnas centradas. Comprobar centrado, norma, covarianza de scores diagonal y reconstrucción. Si uso predictivo, ajustar medias, escalas y PCA solo en entrenamiento, aplicar al test sin recalcular (evitar fuga). Número componentes mediante gráfico scree, error de reconstrucción y validación; porcentaje fijo no garantiza señal de interés.
 
 ## Nivel avanzado
 
@@ -183,19 +183,19 @@ q_1=\frac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},
 \quad q_2=\frac{1}{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}.
 $$
 
-La fracción explicada por PC1 es $\frac{4}{4+2}=\frac23$. Para x=(2,0) centrada, score1=√2, reconstrucción=(1,1), residuo=(1,−1), error²=2; score2=√2, su cuadrado 2.
+La fracción explicada por PC1 es $\frac{4}{4+2}=\frac23$. Para $x=(2,0)$ centrada, score1=√2, reconstrucción=(1,1), residuo=(1,−1), error²=2; score2=√2, su cuadrado 2.
 
 ### 11. Ejercicios independientes
 1. C diagonal (9,4,1), proporciones PC1 y PC1+PC2.
-2. n=6,p=1000 centrado: máximo rango.
-3. C=I₂: ¿PC1 única? Justifica.
+2. $n=6,p=1000$ centrado: máximo rango.
+3. $C=I_{2}$: ¿PC1 única? Justifica.
 
 <details>
 <summary>Soluciones paso a paso</summary>
 
-1. Suma 14, 9/14≈0,6429; (9+4)/14≈0,9286.
-2. min(n−1,p)=5 porque filas suman cero; a lo sumo 5 λ positivos.
-3. Para cualquier v unitario, vᵀIv=1. Todos maximizan; no dirección única, cualquier base ortonormal válida.
+1. Suma 14, $\frac{9}{14}\approx 0,6429$; $\frac{9+4}{14}\approx 0,9286$.
+2. $\min (n-1,p)=5$ porque filas suman cero; a lo sumo 5 λ positivos.
+3. Para cualquier v unitario, $v^{T}Iv=1$. Todos maximizan; no dirección única, cualquier base ortonormal válida.
 
 </details>
 

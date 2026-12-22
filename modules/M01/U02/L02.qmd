@@ -38,7 +38,7 @@ El carbono permite cadenas, anillos y ramificaciones porque puede establecer cua
 | Grupo | Patrón simplificado | Propiedad/reactividad |
 |---|---|---|
 | Hidroxilo | R–OH | Polar, puentes de H |
-| Carbonilo | C=O | Aldehído terminal, cetona interna |
+| Carbonilo | $C=O$ | Aldehído terminal, cetona interna |
 | Carboxilo | R–COOH | Puede donar protón; carboxilato |
 | Amino | R–NH₂ | Puede aceptar protón |
 | Fosfato | éster de ácido fosfórico | A menudo carga negativa en medios biológicos |
@@ -50,7 +50,7 @@ R representa el resto molecular, no elemento ni dato perdido. Una fórmula molec
 
 Los carbohidratos contienen grupos hidroxilo y carbonilo en la forma abierta de muchos monosacáridos; glucosa (aldosa) y fructosa (cetosa) tienen fórmula $C_6H_{12}O_6$. En agua, muchas moléculas forman anillos: ataque de hidroxilo a carbonilo crea hemiacetal/hemicetal; el carbono anomérico adquiere configuración α o β. Glucosa se une a otras unidades mediante enlaces glucosídicos. Sacarosa, lactosa y maltosa son disacáridos; almidón y glucógeno almacenan glucosa, celulosa cumple función estructural.
 
-Lípidos: familia química definida en buena parte por comportamiento de solubilidad, no por ser un polímero único. Ácidos grasos tienen cadena hidrocarbonada y carboxilo; saturados sin dobles C=C, insaturados con uno o más. Cis introduce un codo típico, trans puede permitir empaquetamiento más recto. Triacilglicerol: glicerol + tres acilos, reserva de energía. Fosfolípidos: cabeza polar y colas apolares (el esquema representa un fosfolípido típico de dos colas); colesterol: estructura esteroidea con hidroxilo y anillos, modula propiedades de bicapas. Esfingolípidos incorporan esqueleto de esfingosina.
+Lípidos: familia química definida en buena parte por comportamiento de solubilidad, no por ser un polímero único. Ácidos grasos tienen cadena hidrocarbonada y carboxilo; saturados sin dobles $C=C$, insaturados con uno o más. Cis introduce un codo típico, trans puede permitir empaquetamiento más recto. Triacilglicerol: glicerol + tres acilos, reserva de energía. Fosfolípidos: cabeza polar y colas apolares (el esquema representa un fosfolípido típico de dos colas); colesterol: estructura esteroidea con hidroxilo y anillos, modula propiedades de bicapas. Esfingolípidos incorporan esqueleto de esfingosina.
 
 ![Organización de fosfolípidos en agua: círculos verdes, cabezas polares; líneas doradas, colas apolares. Esquema no a escala.](../../../assets/m01/bilayer.png){fig-alt="Bicapa con cabezas polares hacia medios acuosos y dos colas apolares hacia el interior; esquema no a escala."}
 
@@ -88,7 +88,7 @@ Glucógeno contiene cadenas α(1→4) y puntos de ramificación α(1→6). Las m
 
 El almidón vegetal contiene amilosa (principalmente α1→4 lineal) y amilopectina (ramas α1→6); el glucógeno animal presenta ramificación más frecuente. Las ramas ofrecen numerosos extremos donde enzimas pueden actuar simultáneamente. Por su parte, la celulosa posee enlaces β1→4 que favorecen cadenas extendidas capaces de asociarse en fibras. Así unidades químicas similares dan estructuras y funciones diferentes. Una persona no posee enzimas digestivas propias capaces de hidrolizar de modo eficiente esos enlaces de celulosa; ciertos microorganismos sí. Este caso muestra que la composición sola no permite deducir digestibilidad o papel estructural.
 
-En un ácido graso saturado no hay dobles enlaces C=C en la cadena; en uno insaturado existe al menos uno. Un doble enlace restringe rotación. La configuración cis tiende a introducir una desviación de la cadena, dificultando empaquetamiento regular; la configuración trans puede permitir un empaquetamiento más parecido al de cadenas saturadas. Temperatura, longitud, composición y colesterol influyen en el estado físico de las membranas. Los lípidos anfipáticos poseen una zona hidrocompatible y otra apolar; en agua pueden organizarse en bicapas o micelas según geometría y condiciones. Una bicapa separa dos medios acuosos, no una pared rígida ni una estructura impermeable a todo.
+En un ácido graso saturado no hay dobles enlaces $C=C$ en la cadena; en uno insaturado existe al menos uno. Un doble enlace restringe rotación. La configuración cis tiende a introducir una desviación de la cadena, dificultando empaquetamiento regular; la configuración trans puede permitir un empaquetamiento más parecido al de cadenas saturadas. Temperatura, longitud, composición y colesterol influyen en el estado físico de las membranas. Los lípidos anfipáticos poseen una zona hidrocompatible y otra apolar; en agua pueden organizarse en bicapas o micelas según geometría y condiciones. Una bicapa separa dos medios acuosos, no una pared rígida ni una estructura impermeable a todo.
 
 El efecto hidrofóbico contribuye a disminuir área apolar expuesta al agua, en competencia con entropía de mezcla, interacciones de cabezas y empaquetamiento de cadenas. En un modelo de membrana, un parámetro superficial $\gamma$ representa coste libre por unidad de área expuesta: $\Delta G\simeq\gamma\Delta A$. Es una simplificación fenomenológica: la misma molécula puede tener distintos estados según composición y temperatura. Si se postula $\gamma>0$ y el área expuesta disminuye, el signo del cambio es negativo; esto no demuestra por sí solo que se forme una bicapa, porque otros términos de energía libre e interacciones también importan. En células existe asimetría entre capas, proteínas incorporadas y transporte activo de lípidos. Se retomará en M02.
 
@@ -133,7 +133,7 @@ En ácido láctico, $CH_3CH(OH)COOH$, reconocer metilo, hidroxilo y carboxilo. E
 <details>
 <summary>Solución paso a paso</summary>
 
-1. Cinco glucosas: C30 H60 O30. Enlaces=4; restar 4 H2O: H=60−8=52, O=30−4=26. Fórmula C30H52O26.
+1. Cinco glucosas: C30 H60 O30. Enlaces=4; restar 4 H2O: $H=60-8=52$, $O=30-4=26$. Fórmula C30H52O26.
 2. 16:0 = 16 carbonos saturado; 18:2 = 18 carbonos con dos dobles. Posición y configuración no se determinan con ese código.
 3. La configuración cambia orientación del enlace glucosídico y disposición espacial, no los recuentos de átomos. Las cadenas y enzimas reconocen geometría 3D; por eso función y degradabilidad difieren.
 4. Cabezas polares expuestas al agua, colas al interior. Un ion hidratado debe perder parte de hidratación para entrar al núcleo apolar, con costo energético; canales/transportadores pueden cambiar la trayectoria energética. No afirmar impermeabilidad absoluta.

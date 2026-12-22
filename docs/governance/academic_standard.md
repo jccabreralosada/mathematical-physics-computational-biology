@@ -209,3 +209,20 @@ La revisión comprueba el contenido fuente y el HTML con MathJax en Chromium a
 desplazamiento; solo se permite desplazamiento local cuando una fórmula
 realmente supera su contenedor. La detección de notación sin delimitadores es
 obligatoria para M01–M05 y los módulos siguientes.
+
+#### Cobertura de la validación transversal
+
+El control editorial se aplica a todos los módulos desarrollados del manifiesto,
+incluidos índices, unidades, lecciones, laboratorios, formularios y bibliografías.
+El análisis fuente incluye encabezados, etiquetas de enlace y pies de figura;
+excluye código, metadatos e identificadores explícitamente marcados como código.
+Se prefieren fracciones apiladas en cocientes matemáticos inequívocos; las barras
+en unidades, código y razones compactas donde aclaren la lectura no son errores
+por sí mismas. Debe conservarse la precedencia algebraica al reformatear.
+
+Las pruebas de Chromium recorren todas las páginas de cada módulo desarrollado
+en 360, 390, 768 y 1280 px, incluidas las soluciones de ejercicios desplegadas.
+Comprueban que las expresiones se rendericen, que no haya errores MathJax,
+desbordamiento del documento ni barras innecesarias en las fórmulas breves.
+La comprobación automática no sustituye la revisión científica y visual de
+cada argumento, ecuación o figura.

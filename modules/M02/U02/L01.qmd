@@ -54,7 +54,7 @@ La ósmosis es flujo de solvente a través de una barrera selectiva debido a dif
 
 ### 3. Derivación de difusión, flujo y balance
 
-Modelo unidimensional: moléculas hacen pasos independientes de longitud $\ell$ hacia izquierda/derecha con probabilidad 1/2 cada tiempo $\tau$. En una malla con concentración $c_i$, flujo neto de partículas (en unidades consistentes por área y tiempo) entre celdas i e i+1 es proporcional al exceso de partículas que cruzan hacia la derecha, $\ell(c_i-c_{i+1})/(2\tau)$. Escribir $c_{i+1}-c_i\simeq\ell\,dc/dx$ da
+Modelo unidimensional: moléculas hacen pasos independientes de longitud $\ell$ hacia izquierda/derecha con probabilidad 1/2 cada tiempo $\tau$. En una malla con concentración $c_i$, flujo neto de partículas (en unidades consistentes por área y tiempo) entre celdas i e i+1 es proporcional al exceso de partículas que cruzan hacia la derecha, $\frac{\ell(c_i-c_{i+1})}{2\tau}$. Escribir $c_{i+1}-c_i\simeq\ell\,dc/dx$ da
 
 $$J=-D\frac{dc}{dx},\quad D=\frac{\ell^2}{2\tau}.$$
 
@@ -63,32 +63,32 @@ El signo negativo indica flujo hacia menor concentración. Es una deducción de 
 $$\frac{\partial c}{\partial t}=-\frac{\partial J}{\partial x}
 =D\frac{\partial^2c}{\partial x^2}.$$
 
-La última igualdad supone D constante. Si hay producción o consumo, añade términos con dimensión concentración/tiempo. Para estado estacionario entre paredes a x=0 y x=L con concentración fijada, $\partial c/\partial t=0$, luego $c''=0$. Integrar dos veces da $c(x)=c_0+(c_L-c_0)x/L$. Sustituyendo se obtiene $J=D(c_0-c_L)/L$. Para membrana plana ideal con coeficiente de partición K entre membrana y agua, si el soluto está en equilibrio local en ambas interfaces y D constante dentro de membrana, se define permeabilidad $P=KD/L$ (m/s), y $J=P(c_{ext}-c_{int})$ para flujo positivo hacia dentro. K incorpora afinidad por el medio; no puede inferirse D separadamente con sólo P.
+La última igualdad supone D constante. Si hay producción o consumo, añade términos con dimensión concentración/tiempo. Para estado estacionario entre paredes a $x=0$ y $x=L$ con concentración fijada, $\frac{\partial c}{\partial t}=0$, luego $c''=0$. Integrar dos veces da $c(x)=c_0+(c_L-c_0)x/L$. Sustituyendo se obtiene $J=\frac{D(c_0-c_L)}{L}$. Para membrana plana ideal con coeficiente de partición K entre membrana y agua, si el soluto está en equilibrio local en ambas interfaces y D constante dentro de membrana, se define permeabilidad $P=\frac{KD}{L}$ (m/s), y $J=P(c_{ext}-c_{int})$ para flujo positivo hacia dentro. K incorpora afinidad por el medio; no puede inferirse D separadamente con sólo P.
 
-Para una esfera bien mezclada con volumen V fijo y área A constante, exterior mantenido en $c_e$, balance $V dc_i/dt=AP(c_e-c_i)$. Sea $u=c_i-c_e$; entonces $du/dt=-(AP/V)u$. Separar variables e integrar, incluyendo solución constante si u=0:
+Para una esfera bien mezclada con volumen V fijo y área A constante, exterior mantenido en $c_e$, balance $\frac{V dc_i}{dt}=AP(c_e-c_i)$. Sea $u=c_i-c_e$; entonces $\frac{du}{dt}=-(AP/V)u$. Separar variables e integrar, incluyendo solución constante si $u=0$:
 
 $$c_i(t)=c_e+(c_i(0)-c_e)e^{-t/\tau_m},$$
 $$\tau_m=\frac{V}{AP}=\frac{r}{3P}.$$
 
-La escala de relajación aumenta con tamaño. Como P≥0, la diferencia decrece. Si P=0, no hay flujo y la concentración se mantiene; la fórmula con tiempo infinito se interpreta mediante límite. No es válida si cambia volumen, existen transportadores saturables, reacción, transporte activo o mezcla interna no rápida.
+La escala de relajación aumenta con tamaño. Como $P\ge 0$, la diferencia decrece. Si $P=0$, no hay flujo y la concentración se mantiene; la fórmula con tiempo infinito se interpreta mediante límite. No es válida si cambia volumen, existen transportadores saturables, reacción, transporte activo o mezcla interna no rápida.
 
 ![Relajación de concentración interior calculada para dos radios a igual permeabilidad y exterior constante. Las líneas distinguen radios, no poblaciones observadas.](../../../assets/m02/diffusion.png){fig-alt="Dos curvas exponenciales hacia concentración exterior 1; la célula de radio menor se acerca más rápido al mismo valor."}
 
 ### 4. Fundamento osmótico y casos normales
 
-Considere dos soluciones separadas por membrana permeable únicamente a agua, a temperatura T. Para agua, variación molar de potencial por presión se aproxima como $\bar V_w\Delta P$, y por actividad como $RT\ln(a_{w,2}/a_{w,1})$. Al equilibrio el total es cero. Para solución ideal muy diluida, actividad de agua ≈ fracción molar de agua $1-x_s$. Usando $\ln(1-x_s)\simeq-x_s$ y $x_s/\bar V_w\simeq c_s$ en el límite diluido, se obtiene diferencia de presión osmótica ideal $\Delta\pi\simeq RT(c_{s,2}-c_{s,1})$. Para un lado solvente puro es $\pi\simeq RTC_s$ (van 't Hoff). Se contabilizan partículas efectivas. En SI c en mol/m³ y RT en J/mol, π en J/m³=Pa. La aproximación no es exacta para soluciones concentradas, no ideales o membranas parcialmente permeables.
+Considere dos soluciones separadas por membrana permeable únicamente a agua, a temperatura T. Para agua, variación molar de potencial por presión se aproxima como $\bar V_w\Delta P$, y por actividad como $RT\ln(a_{w,2}/a_{w,1})$. Al equilibrio el total es cero. Para solución ideal muy diluida, actividad de agua ≈ fracción molar de agua $1-x_s$. Usando $\ln(1-x_s)\simeq-x_s$ y $\frac{x_s}{\bar V_w}\simeq c_s$ en el límite diluido, se obtiene diferencia de presión osmótica ideal $\Delta\pi\simeq RT(c_{s,2}-c_{s,1})$. Para un lado solvente puro es $\pi\simeq RTC_s$ (van 't Hoff). Se contabilizan partículas efectivas. En SI c en mol/m³ y RT en J/mol, π en $\frac{J}{m^{3}}=Pa$. La aproximación no es exacta para soluciones concentradas, no ideales o membranas parcialmente permeables.
 
-Una célula animal en medio con mayor concentración de soluto no penetrante pierde agua, reduce volumen; con menor concentración gana agua. Una pared vegetal restringe expansión y permite presión de turgencia. En una célula animal con cantidad fija de soluto impermeante n y exterior osmolaridad constante Cext, despreciando presión mecánica y otros solutos, equilibrio ideal exige $n/V_f=Cext$, por lo que $V_f/V_0=C_{int,0}/Cext$. No implica que sobreviva a cambios arbitrarios ni describe respuestas reguladoras de volumen. El modelo permite calcular tendencias, no recomendaciones médicas.
+Una célula animal en medio con mayor concentración de soluto no penetrante pierde agua, reduce volumen; con menor concentración gana agua. Una pared vegetal restringe expansión y permite presión de turgencia. En una célula animal con cantidad fija de soluto impermeante n y exterior osmolaridad constante Cext, despreciando presión mecánica y otros solutos, equilibrio ideal exige $\frac{n}{V_f}=Cext$, por lo que $\frac{V_f}{V_0}=\frac{C_{int,0}}{Cext}$. No implica que sobreviva a cambios arbitrarios ni describe respuestas reguladoras de volumen. El modelo permite calcular tendencias, no recomendaciones médicas.
 
 ### 5. Ejemplos y aproximaciones
 
-Si D=10⁻⁹ m²/s, L=10 µm=10⁻⁵ m, c0=2 y cL=1 mol/m³, entonces J=10⁻⁹(1)/10⁻⁵=10⁻⁴ mol/m²/s. Con área 100 µm²=10⁻¹⁰ m², tasa J A=10⁻¹⁴ mol/s. Revisa signo si se intercambian condiciones. Una diferencia de concentración nula da flujo neto cero, no partículas inmóviles.
+Si $D=10^{-9}$ m²/s, $L=10$ $µm=10^{-5}$ m, $c0=2$ y $cL=1$ mol/m³, entonces $J=\frac{10^{-9}(1)}{10^{-5}}=10^{-4}$ mol/m²/s. Con área 100 $µm^{2}=10^{-10}$ m², tasa J $A=10^{-14}$ mol/s. Revisa signo si se intercambian condiciones. Una diferencia de concentración nula da flujo neto cero, no partículas inmóviles.
 
-Para radio 6 µm y P=0,2 µm/s, $\tau_m=6/(3\cdot0,2)=10$ s. Si exterior 1 mM e interior 0, a 10 s $c_i=1-e^{-1}=0,632$ mM, a 30 s ≈0,950. A igualdad de P, radio 3 µm da τ=5 s. En la práctica, P puede variar si cambia número de canales o estado de membrana. Para osmosis, interior inicial 300 mOsm/L impermeantes y exterior 400 mOsm/L, Vfinal/Vinicial=0,75 en modelo ideal de volumen osmóticamente activo. Si hay volumen celular no osmótico o regulación, cambia.
+Para radio 6 µm y $P=0,2$ µm/s, $\tau_m=\frac{6}{3\cdot0,2}=10$ s. Si exterior 1 mM e interior 0, a 10 s $c_i=1-e^{-1}=0,632$ mM, a 30 s ≈0,950. A igualdad de P, radio 3 µm da $\tau =5$ s. En la práctica, P puede variar si cambia número de canales o estado de membrana. Para osmosis, interior inicial 300 mOsm/L impermeantes y exterior 400 mOsm/L, Vfinal/Vinicial=0,75 en modelo ideal de volumen osmóticamente activo. Si hay volumen celular no osmótico o regulación, cambia.
 
 ### 6. Método numérico
 
-Discretiza ecuación de difusión con diferencias centrales $c''_i\simeq(c_{i+1}-2c_i+c_{i-1})/\Delta x^2$. Euler explícito da $c_i^{n+1}=c_i^n+\alpha(c_{i+1}^n-2c_i^n+c_{i-1}^n)$ con $\alpha=D\Delta t/\Delta x^2$. Para $\alpha\in[0,1/2]$, cada nuevo valor es combinación convexa de tres anteriores; no crea nuevos máximos ni valores negativos si los previos son no negativos. Esto es una condición suficiente de estabilidad máxima en 1D para este esquema simple. Si α>1/2 el peso central es negativo; puede generar oscilaciones. En el laboratorio se calcula la solución exponencial exacta y un esquema conservativo de difusión para contrastar. No usar un paso de tiempo sólo por conveniencia computacional.
+Discretiza ecuación de difusión con diferencias centrales $c''_i\simeq\frac{c_{i+1}-2c_i+c_{i-1}}{\Delta x^2}$. Euler explícito da $c_i^{n+1}=c_i^n+\alpha(c_{i+1}^n-2c_i^n+c_{i-1}^n)$ con $\alpha=\frac{D\Delta t}{\Delta x^2}$. Para $\alpha\in[0,1/2]$, cada nuevo valor es combinación convexa de tres anteriores; no crea nuevos máximos ni valores negativos si los previos son no negativos. Esto es una condición suficiente de estabilidad máxima en 1D para este esquema simple. Si $\alpha >\frac{1}{2}$ el peso central es negativo; puede generar oscilaciones. En el laboratorio se calcula la solución exponencial exacta y un esquema conservativo de difusión para contrastar. No usar un paso de tiempo sólo por conveniencia computacional.
 
 ## Nivel avanzado
 
@@ -112,21 +112,21 @@ OpenStax Biology 2e [5.1](https://openstax.org/books/biology-2e/pages/5-1-compon
 
 ### 11. Práctica guiada
 
-Con r=9 µm y P=0,3 µm/s, V/AP=r/(3P)=10 s. Exterior 2 mM, interior 1 mM: a 10 s interior =2+(1−2)e⁻¹=1,632 mM. La diferencia se reduce a 36,8%. Si c externa fuera menor, la misma solución se aproximaría desde arriba. La tasa inicial $AP(c_e-c_i)$ cambia signo, no la constante temporal.
+Con $r=9$ µm y $P=0,3$ µm/s, $\frac{V}{AP}=\frac{r}{3P}=10$ s. Exterior 2 mM, interior 1 mM: a 10 s interior $=2+(1-2)e^{-1}=1,632$ mM. La diferencia se reduce a 36,8%. Si c externa fuera menor, la misma solución se aproximaría desde arriba. La tasa inicial $AP(c_e-c_i)$ cambia signo, no la constante temporal.
 
 ### 12. Práctica independiente
 
-1. Con r=12 µm, P=0,1 µm/s, c externa 5 mM e interna 1, calcula τ y c a t=τ.
+1. Con $r=12$ µm, $P=0,1$ µm/s, c externa 5 mM e interna 1, calcula τ y c a $t=\tau $.
 2. Exterior 240 mOsm/L, interior 300 mOsm/L impermeantes. Predice volumen relativo. ¿Por qué depende de permeabilidad?
-3. Para D=2 µm²/s, dx=1 µm, dt=0,4 s, evalúa α y propón paso admisible.
+3. Para $D=2$ µm²/s, $dx=1$ µm, $dt=0,4$ s, evalúa α y propón paso admisible.
 4. Explica por qué un canal abierto no hace falta que hidrolice ATP para permitir flujo favorable.
 
 <details>
 <summary>Solución razonada</summary>
 
-1. τ=12/(0,3)=40 s. $c=5+(1-5)e^{-1}=3,5285$ mM. Está entre 1 y 5; a tiempo infinito se aproxima a 5.
+1. $\tau =\frac{12}{0,3}=40$ s. $c=5+(1-5)e^{-1}=3,5285$ mM. Está entre 1 y 5; a tiempo infinito se aproxima a 5.
 2. Vfinal/V0=300/240=1,25. Aumenta volumen un 25% según el modelo. Si el soluto externo puede cruzar, su contribución sostenida a tonicidad cambia; no se puede usar osmolaridad total indiscriminadamente.
-3. α=2(0,4)/1²=0,8, mayor a 0,5. Elegir dt≤0,25 s; p. ej. 0,2 s da α=0,4; valor central tiene peso 0,2 y vecinos 0,4 cada uno.
+3. $\alpha =\frac{2(0,4)}{1^{2}}=0,8$, mayor a 0,5. Elegir $dt\le 0,25$ s; p. ej. 0,2 s da $\alpha =0,4$; valor central tiene peso 0,2 y vecinos 0,4 cada uno.
 4. La apertura reduce la barrera cinética. El gradiente electroquímico aporta dirección energética; apertura y regulación pueden requerir otras señales, pero flujo por canal es pasivo en ese sentido.
 
 </details>

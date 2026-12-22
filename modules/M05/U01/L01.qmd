@@ -71,7 +71,7 @@ $$
 \end{aligned}
 $$
 
-Estas identidades se siguen, respectivamente, de $b^ub^v=b^{u+v}$, $b^u/b^v=b^{u-v}$ y $(b^u)^r=b^{ru}$. No existe en general una regla análoga para $\log_b(x+y)$.
+Estas identidades se siguen, respectivamente, de $b^ub^v=b^{u+v}$, $\frac{b^u}{b^v}=b^{u-v}$ y $(b^u)^r=b^{ru}$. No existe en general una regla análoga para $\log_b(x+y)$.
 
 ![Calibración saturante y límite; todos los valores son sintéticos.](../../../assets/m05/functions.png){fig-alt="Calibración saturante y límite; todos los valores son sintéticos."}
 
@@ -236,16 +236,16 @@ En cambio, para $y=11$, $c=33$ y la derivada inversa vale 36; el mismo error imp
 
 ### 11. Ejercicios independientes
 
-1. Para f(x)=3x−2, calcula inversa y verifica composición.
+1. Para $f(x)=3x-2$, calcula inversa y verifica composición.
 2. Obtén log₂(40/160) y explica por qué sumar 1 altera la razón.
-3. Si N₀=20, r=0,25 h⁻¹, calcula tiempo de duplicación y N a 4 h.
+3. Si $N_{0}=20$, $r=0,25$ h⁻¹, calcula tiempo de duplicación y N a 4 h.
 
 <details>
 <summary>Soluciones paso a paso</summary>
 
-1. y+2=3x ⇒ x=(y+2)/3. f⁻¹(f(x))=(3x−2+2)/3=x.
-2. 40/160=1/4=2⁻² ⇒ −2. (40+1)/(160+1)=41/161≈0,2547, no 1/4; cambia especialmente cuando las cuentas son pequeñas.
-3. ln2/0,25=2,7726 h; $N(4)=20e^1\approx54{,}3656$; es predicción continua, no conteo observado.
+1. $y+2=3x$ ⇒ $x=\frac{y+2}{3}$. $f^{-1}(f(x))=\frac{3x-2+2}{3}=x$.
+2. $\frac{40}{160}=\frac{1}{4}=2^{-2}$ ⇒ −2. $\frac{40+1}{160+1}=\frac{41}{161}\approx 0,2547$, no 1/4; cambia especialmente cuando las cuentas son pequeñas.
+3. $\frac{\ln 2}{0,25}=2,7726$ h; $N(4)=20e^1\approx54{,}3656$; es predicción continua, no conteo observado.
 
 </details>
 

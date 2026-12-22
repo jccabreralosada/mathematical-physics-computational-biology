@@ -42,16 +42,16 @@ La actividad $a$ es adimensional; en solución diluida se aproxima por concentra
 
 #### Equilibrio como proceso dinámico
 
-Una reacción reversible se representa con dos flechas porque ambas direcciones pueden ocurrir. Si para una reacción elemental ideal $A\rightleftharpoons B$ las velocidades son $v_+=k_+[A]$ y $v_-=k_-[B]$, al equilibrio se igualan; por tanto $[B]/[A]=k_+/k_-$ a temperatura fija. No se pretende que toda reacción siga una ley elemental, sino mostrar por qué igualdad de velocidades no implica igualdad de concentraciones. Si hay 100 moléculas A y 20 B, muchas pueden cambiar de identidad con el tiempo aunque el promedio se mantenga.
+Una reacción reversible se representa con dos flechas porque ambas direcciones pueden ocurrir. Si para una reacción elemental ideal $A\rightleftharpoons B$ las velocidades son $v_+=k_+[A]$ y $v_-=k_-[B]$, al equilibrio se igualan; por tanto $\frac{[B]}{[A]}=k_+/k_-$ a temperatura fija. No se pretende que toda reacción siga una ley elemental, sino mostrar por qué igualdad de velocidades no implica igualdad de concentraciones. Si hay 100 moléculas A y 20 B, muchas pueden cambiar de identidad con el tiempo aunque el promedio se mantenga.
 
 Un ácido de Brønsted cede protones a una base. En agua, $HA$ puede transferir H a una molécula de agua; el par conjugado $HA/A^-$ tiene la misma conectividad restante. El agua es anfiprótica: acepta protones de ácidos más fuertes y cede a bases más fuertes. La fuerza se refiere al equilibrio de transferencia, no a la cantidad: una solución concentrada de ácido débil puede tener más actividad de protones que una solución muy diluida de ácido fuerte. Un ácido poliprótico presenta varios equilibrios sucesivos. Por ejemplo, fosfato puede estar distribuido entre formas con distinta carga; cerca de cada pKa cambiará la composición de manera diferente. En células, esta distribución afecta unión a proteínas y balances de carga.
 
-En idealidad se toma actividad $a_i=[i]/c^\circ$ con $c^\circ=1$ mol/L. En general $a_i=\gamma_i[i]/c^\circ$, donde $\gamma_i$ es un coeficiente adimensional que recoge desviaciones respecto al comportamiento ideal. Si la solución es salina, las moléculas y los iones no son independientes. El pH obtenido a partir de un instrumento es una magnitud operacional calibrada con patrones; no consiste en contar protones individuales ni determina por sí solo la cantidad total de ácido titulable [@chem2, §§14.2–14.3].
+En idealidad se toma actividad $a_i=\frac{[i]}{c^\circ}$ con $c^\circ=1$ mol/L. En general $a_i=\frac{\gamma_i[i]}{c^\circ}$, donde $\gamma_i$ es un coeficiente adimensional que recoge desviaciones respecto al comportamiento ideal. Si la solución es salina, las moléculas y los iones no son independientes. El pH obtenido a partir de un instrumento es una magnitud operacional calibrada con patrones; no consiste en contar protones individuales ni determina por sí solo la cantidad total de ácido titulable [@chem2, §§14.2–14.3].
 
 ## Nivel riguroso
 
 ### 3. Derivaciones
-Para $HA+H_2O\rightleftharpoons H_3O^++A^-$, en solución diluida $K_a\approx a_{H^+}a_{A^-}/a_{HA}$ (actividad de agua aproximadamente constante). Despejar $a_{H^+}=K_a\,a_{HA}/a_{A^-}$. Tomar $-\log_{10}$:
+Para $HA+H_2O\rightleftharpoons H_3O^++A^-$, en solución diluida $K_a\approx\frac{a_{H^+}a_{A^-}}{a_{HA}}$ (actividad de agua aproximadamente constante). Despejar $a_{H^+}=K_a\,a_{HA}/a_{A^-}$. Tomar $-\log_{10}$:
 
 $$
 \begin{aligned}
@@ -60,15 +60,15 @@ $$
 \end{aligned}
 $$
 
-Al aproximar razón de actividades por razón de concentraciones, se llega a Henderson–Hasselbalch [@chem2, §14.6]. Es una relación de especies en equilibrio, no justifica sustituir indiscriminadamente concentraciones iniciales por finales. Si $r=10^{\mathrm{pH}-\mathrm{p}K_a}$, la fracción desprotonada es $f=[A^-]/([HA]+[A^-])=r/(1+r)$. Derivación: dividir numerador y denominador entre $[HA]$. En pH=pKa ambas fracciones son 1/2 bajo esa aproximación. Las cantidades que se introducen en los logaritmos son razones adimensionales; en el cálculo de ácido débil que sigue se usan valores numéricos de concentraciones respecto de $c^\circ=1$ mol/L.
+Al aproximar razón de actividades por razón de concentraciones, se llega a Henderson–Hasselbalch [@chem2, §14.6]. Es una relación de especies en equilibrio, no justifica sustituir indiscriminadamente concentraciones iniciales por finales. Si $r=10^{\mathrm{pH}-\mathrm{p}K_a}$, la fracción desprotonada es $f=\frac{[A^-]}{[HA]+[A^-]}=\frac{r}{1+r}$. Derivación: dividir numerador y denominador entre $[HA]$. En $\mathrm{pH}=\mathrm{p}K_{a}$ ambas fracciones son 1/2 bajo esa aproximación. Las cantidades que se introducen en los logaritmos son razones adimensionales; en el cálculo de ácido débil que sigue se usan valores numéricos de concentraciones respecto de $c^\circ=1$ mol/L.
 
-Autoionización $2H_2O\rightleftharpoons H_3O^++OH^-$: $K_w=a_{H^+}a_{OH^-}$. Aplicar $-\log$ a producto da pH+pOH=pKw, aproximadamente 14 a 25 °C. En el modelo acuoso diluido, neutralidad corresponde a cantidades equivalentes de hidronio e hidróxido; al aproximar sus actividades por concentraciones, resulta pH=pKw/2, no universalmente pH 7.
+Autoionización $2H_2O\rightleftharpoons H_3O^++OH^-$: $K_w=a_{H^+}a_{OH^-}$. Aplicar $-\log$ a producto da $\mathrm{pH}+\mathrm{pOH}=\mathrm{p}K_w$, aproximadamente 14 a 25 °C. En el modelo acuoso diluido, neutralidad corresponde a cantidades equivalentes de hidronio e hidróxido; al aproximar sus actividades por concentraciones, resulta $\mathrm{pH}=\frac{\mathrm{p}K_w}{2}$, no universalmente pH 7.
 
 ![Fracción desprotonada calculada en función de pH menos pKa. Las líneas discontinuas señalan pH = pKa y fracción 0,5; el punto marca su intersección.](../../../assets/m01/buffer.png){fig-alt="Curva sigmoidal entre cero y uno, con fracción 0,5 cuando pH es igual a pKa."}
 
 #### Balance de masa y carga: la raíz cuadrática no es una receta
 
-En una solución de ácido monoprótico sin sal agregada, la cantidad formal de ácido es $C=[HA]+[A^-]$ (concentraciones en mol/L). La electroneutralidad exige $[H^+]=[A^-]+[OH^-]$ si no hay otras especies cargadas. La autoionización impone $[OH^-]=K_w/[H^+]$, usando valores numéricos respecto a 1 M. Sea $h=[H^+]$. De carga, $[A^-]=h-K_w/h$; de masa, $[HA]=C-h+K_w/h$. Sustituir ambas en el equilibrio produce
+En una solución de ácido monoprótico sin sal agregada, la cantidad formal de ácido es $C=[HA]+[A^-]$ (concentraciones en mol/L). La electroneutralidad exige $[H^+]=[A^-]+[OH^-]$ si no hay otras especies cargadas. La autoionización impone $[OH^-]=\frac{K_w}{[H^+]}$, usando valores numéricos respecto a 1 M. Sea $h=[H^+]$. De carga, $[A^-]=h-K_w/h$; de masa, $[HA]=C-h+K_w/h$. Sustituir ambas en el equilibrio produce
 
 $$K_a=\frac{h^2-K_w}{C-h+K_w/h}.$$
 
@@ -76,28 +76,28 @@ Multiplicar por el denominador y por $h$, reunir términos y obtener el polinomi
 
 $$h^3+K_a h^2-(K_a C+K_w)h-K_a K_w=0.$$
 
-Se requiere una raíz positiva que haga todas las concentraciones no negativas. Si $h^2\gg K_w$ podemos ignorar la contribución de hidróxido y recuperar $K_a\simeq h^2/(C-h)$. Este argumento explica por qué la aproximación falla en soluciones extremadamente diluidas. Si $C=0$, el equilibrio correcto es $h=\sqrt{K_w}$; el modelo sin agua predice cero y un logaritmo indefinido. No necesitamos resolver el cúbico a mano; la conservación y el criterio físico son más importantes que una fórmula cerrada.
+Se requiere una raíz positiva que haga todas las concentraciones no negativas. Si $h^2\gg K_w$ podemos ignorar la contribución de hidróxido y recuperar $K_a\simeq\frac{h^2}{C-h}$. Este argumento explica por qué la aproximación falla en soluciones extremadamente diluidas. Si $C=0$, el equilibrio correcto es $h=\sqrt{K_w}$; el modelo sin agua predice cero y un logaritmo indefinido. No necesitamos resolver el cúbico a mano; la conservación y el criterio físico son más importantes que una fórmula cerrada.
 
 #### Capacidad amortiguadora diferencial
 
-Para un tampón ideal de concentración total $C_T=[HA]+[A^-]$, la cantidad desprotonada por litro es $C_T f$, con $f=r/(1+r)$ y $r=10^{pH-pKa}$. Al añadir pequeñas cantidades de base y mantener volumen y total constantes, el incremento de base consumida por el par es $C_T df$. Por regla de la cadena, $dr/dpH=(\ln10)r$ y $df/dr=1/(1+r)^2$; por tanto la contribución del par ideal a capacidad tampón es
+Para un tampón ideal de concentración total $C_T=[HA]+[A^-]$, la cantidad desprotonada por litro es $C_T f$, con $f=\frac{r}{1+r}$ y $r=10^{\mathrm{pH}-\mathrm{p}K_{a}}$. Al añadir pequeñas cantidades de base y mantener volumen y total constantes, el incremento de base consumida por el par es $C_T df$. Por regla de la cadena, $\frac{dr}{dpH}=(\ln10)r$ y $\frac{df}{dr}=\frac{1}{(1+r)^2}$; por tanto la contribución del par ideal a capacidad tampón es
 
 $$\beta=C_T\ln(10)\frac{r}{(1+r)^2}
 =C_T\ln(10)f(1-f).$$
 
-Tiene unidades de mol/L por unidad de pH. Como $f(1-f)=1/4-(f-1/2)^2$, el máximo ocurre en $f=1/2$, es decir pH=pKa, y vale $C_T\ln10/4$. Esto omite el agua, otros pares, cambio de volumen y actividad. Explica dos observaciones: el pH inicial depende de la relación, pero la resistencia a una perturbación depende también de la cantidad total. Un tampón “perfecto” no existe.
+Tiene unidades de mol/L por unidad de pH. Como $f(1-f)=1/4-(f-1/2)^2$, el máximo ocurre en $f=\frac{1}{2}$, es decir $\mathrm{pH}=\mathrm{p}K_{a}$, y vale $\frac{C_T\ln10}{4}$. Esto omite el agua, otros pares, cambio de volumen y actividad. Explica dos observaciones: el pH inicial depende de la relación, pero la resistencia a una perturbación depende también de la cantidad total. Un tampón “perfecto” no existe.
 
 ### 4. Interpretación
 Un tampón contiene ácido débil y su conjugado en cantidades apreciables. Si entra una pequeña cantidad de ácido fuerte, $A^-+H^+\rightarrow HA$ consume protones; si entra base fuerte, $HA+OH^-\rightarrow A^-+H_2O$. Su capacidad es finita; a igual relación de especies, mayor cantidad total suele permitir mayor amortiguación. No significa que el pH sea fijo. A concentración elevada o en medios complejos aparecen coeficientes de actividad, equilibrios adicionales y cambios de temperatura.
 
 ### 5. Ejemplo analítico
-Tampón hipotético de pKa 4,76 con 5 mmol de $HA$ y 5 mmol de $A^-$ en 100 mL: pH=4,76. Añadir 1 mmol de ácido fuerte: antes de reequilibrar, $A^-$ disminuye a 4, $HA$ aumenta a 6. La razón es 4/6; suponiendo aproximadamente válidos esos moles y volumen común, pH=4,76+log(2/3)=4,584. Si se agregan 5 mmol o más se agota la reserva base y debe resolver otro equilibrio. No usar esta aproximación allí.
+Tampón hipotético de pKa 4,76 con 5 mmol de $HA$ y 5 mmol de $A^-$ en 100 mL: $\mathrm{pH}=4,76$. Añadir 1 mmol de ácido fuerte: antes de reequilibrar, $A^-$ disminuye a 4, $HA$ aumenta a 6. La razón es 4/6; suponiendo aproximadamente válidos esos moles y volumen común, $\mathrm{pH}=4,76+\log (2/3)=4,584$. Si se agregan 5 mmol o más se agota la reserva base y debe resolver otro equilibrio. No usar esta aproximación allí.
 
-Ácido débil solo, concentración formal $C$ y disociación $x$ en solución diluida sin autoionización significativa: $K_a=x^2/(C-x)$; multiplicar: $x^2+K_ax-K_a C=0$. La raíz física es $(-K_a+\sqrt{K_a^2+4K_a C})/2$; la otra es negativa. Aproximación $x\approx\sqrt{K_a C}$ si $x\ll C$; verificar después la fracción $x/C$.
+Ácido débil solo, concentración formal $C$ y disociación $x$ en solución diluida sin autoionización significativa: $K_a=\frac{x^2}{C-x}$; multiplicar: $x^2+K_ax-K_a C=0$. La raíz física es $\frac{-K_a+\sqrt{K_a^2+4K_a C}}{2}$; la otra es negativa. Aproximación $x\approx\sqrt{K_a C}$ si $x\ll C$; verificar después la fracción $\frac{x}{C}$.
 
-**Comparación exacta/aproximada.** Para $C=0,0100$ M y $K_a=10^{-4}$, ignorando autoionización, la aproximación produce $x=\sqrt{10^{-6}}=0,001$ M; representa 10% del ácido inicial, por lo que no es muy pequeña. Resolver la cuadrática da $x=(-0,0001+\sqrt{0,00000001+0,000004})/2\simeq0,00095125$ M. Entonces pH ≈3,022 y no exactamente 3. Comprobación $x^2/(C-x)\approx10^{-4}$. En concentraciones muy diluidas, incluso esa raíz deja de ser válida por el agua. En cómputo, la expresión racionalizada $2K_a C/(K_a+\sqrt{K_a^2+4K_a C})$ evita restar dos números casi iguales cuando la diferencia es pequeña.
+**Comparación exacta/aproximada.** Para $C=0,0100$ M y $K_a=10^{-4}$, ignorando autoionización, la aproximación produce $x=\sqrt{10^{-6}}=0,001$ M; representa 10% del ácido inicial, por lo que no es muy pequeña. Resolver la cuadrática da $x=\frac{-0{,}0001+\sqrt{0{,}00000001+0{,}000004}}{2}\simeq0{,}00095125$ M. Entonces pH ≈3,022 y no exactamente 3. Comprobación $\frac{x^2}{C-x}\approx10^{-4}$. En concentraciones muy diluidas, incluso esa raíz deja de ser válida por el agua. En cómputo, la expresión racionalizada $\frac{2K_a C}{K_a+\sqrt{K_a^2+4K_a C}}$ evita restar dos números casi iguales cuando la diferencia es pequeña.
 
-**Tampón y capacidad:** a pH=pKa, $C_T=0,040$ M da $\beta=0,040(2,3026)/4=0,0230$ M por unidad de pH. Para $C_T=0,004$ M se obtiene 0,00230, diez veces menor. Una adición de $10^{-4}$ mol/L de base, suficientemente pequeña, cambia aproximadamente 0,0043 y 0,043 unidades, respectivamente. No extrapolar una derivada local hasta agotar el tampón.
+**Tampón y capacidad:** a $\mathrm{pH}=\mathrm{p}K_{a}$, $C_T=0,040$ M da $\beta=\frac{0,040(2,3026)}{4}=0,0230$ M por unidad de pH. Para $C_T=0,004$ M se obtiene 0,00230, diez veces menor. Una adición de $10^{-4}$ mol/L de base, suficientemente pequeña, cambia aproximadamente 0,0043 y 0,043 unidades, respectivamente. No extrapolar una derivada local hasta agotar el tampón.
 
 ### 6. Método numérico
 Calcular curva con pH-pKa en una malla de −3 a 3. En los extremos $f\to0$ o $1$; en cero $f=0.5$. Se muestra la curva en el gráfico; los datos proceden de la ecuación, no del laboratorio físico. En el [notebook](../lab.qmd) se comparan aproximación y solución exacta de ácido débil.
@@ -105,7 +105,7 @@ Calcular curva con pH-pKa en una malla de −3 a 3. En los extremos $f\to0$ o $1
 ## Nivel avanzado
 
 ### 7. Implementación
-En pseudocódigo: recibir pKa y pH; calcular r=10**(pH-pKa); calcular f=r/(1+r); verificar 0≤f≤1; graficar. Para valores extremos se puede usar la forma equivalente $1/(1+10^{pKa-pH})$ con cuidado de overflow. La medida de pH usa calibración, temperatura y condiciones de muestra; no se sustituye por intensidad de espectrometría.
+En pseudocódigo: recibir pKa y pH; calcular r=10**(pH-pKa); calcular $f=\frac{r}{1+r}$; verificar $0\le f\le 1$; graficar. Para valores extremos se puede usar la forma equivalente $\frac{1}{1+10^{\mathrm{p}K_{a}-\mathrm{pH}}}$ con cuidado de overflow. La medida de pH usa calibración, temperatura y condiciones de muestra; no se sustituye por intensidad de espectrometría.
 
 ### 8. Aplicación médica y biológica
 El equilibrio bicarbonato/CO2 es parte de la homeostasis ácido-base normal; un sistema abierto con ventilación y regulación renal no se describe completamente por un tampón cerrado. La respiración y el riñón se estudian en B01 y B03. Otro ejemplo: el pH de compartimentos celulares afecta la protonación de residuos; el cambio de carga puede alterar estructura y actividad. No usar este módulo para interpretar pruebas clínicas individuales.
@@ -125,7 +125,7 @@ OpenStax *Chemistry 2e*, [14.2 pH](https://openstax.org/books/chemistry-2e/pages
 ## Práctica y cierre
 
 ### 11. Guiada
-Si $a_{H^+}=10^{-5}$, pH=5. Para $a_{H^+}=10^{-7}$, pH=7; la primera actividad es $10^{-5}/10^{-7}=10^2=100$ veces mayor. No 2 veces.
+Si $a_{H^+}=10^{-5}$, $\mathrm{pH}=5$. Para $a_{H^+}=10^{-7}$, $\mathrm{pH}=7$; la primera actividad es $\frac{10^{-5}}{10^{-7}}=10^2=100$ veces mayor. No 2 veces.
 
 ### 12. Independiente
 1. Con pKa 6, calcula fracción desprotonada a pH 5, 6 y 7.
@@ -135,9 +135,9 @@ Si $a_{H^+}=10^{-5}$, pH=5. Para $a_{H^+}=10^{-7}$, pH=7; la primera actividad e
 <details>
 <summary>Solución detallada</summary>
 
-1. A pH 5, r=0,1: f=0,1/1,1=0,0909. A pH6, r=1: f=0,5. A pH7, r=10: f=10/11=0,9091. El pKa no es el pH universal de neutralidad.
+1. A pH 5, $r=0,1$: $f=\frac{0,1}{1,1}=0,0909$. A pH6, $r=1$: $f=0,5$. A pH7, $r=10$: $f=\frac{10}{11}=0,9091$. El pKa no es el pH universal de neutralidad.
 2. Inicial $5+\log(8/2)=5.6021$. Después se consume 1 mmol de base y se forma 1 de ácido: 7 y 3; $5+\log(7/3)=5.3680$. Baja el pH; la especie base aún existe.
-3. $x\approx\sqrt{10^{-5}0.1}=\sqrt{10^{-6}}=10^{-3}$ M. $x/C=0,01$, aproximadamente 1%, pequeño. pH≈3. La expresión exacta da cerca de $0.000995$ M; la diferencia es pequeña.
+3. $x\approx\sqrt{10^{-5}0.1}=\sqrt{10^{-6}}=10^{-3}$ M. $\frac{x}{C}=0,01$, aproximadamente 1%, pequeño. $\mathrm{pH}\approx 3$. La expresión exacta da cerca de $0.000995$ M; la diferencia es pequeña.
 
 </details>
 
@@ -148,7 +148,7 @@ Dos tampones tienen pKa 7 y proporción conjugado/ácido 1; sus totales son 0,02
 <details>
 <summary>Solución razonada del problema de integración</summary>
 
-En ambos pH=7+log(1)=7. Como f=1/2, $\beta=C_T\ln10/4$. Los valores son 0,01151 y 0,05756 M/unidad pH. El cambio diferencial aproximado es adición/β: +0,01737 y +0,00347. El segundo amortigua cinco veces más. La adición es pequeña respecto de ambas reservas; si agotara ácido, este cálculo ya no sería válido. La autoionización y otros pares fueron omitidos.
+En ambos $\mathrm{pH}=7+\log (1)=7$. Como $f=\frac{1}{2}$, $\beta=\frac{C_T\ln10}{4}$. Los valores son 0,01151 y 0,05756 M/unidad pH. El cambio diferencial aproximado es adición/β: +0,01737 y +0,00347. El segundo amortigua cinco veces más. La adición es pequeña respecto de ambas reservas; si agotara ácido, este cálculo ya no sería válido. La autoionización y otros pares fueron omitidos.
 
 </details>
 

@@ -54,37 +54,37 @@ La fosforilación es modificación covalente de un sustrato por quinasa con tran
 
 ### 3. Unión receptor-ligando: afinidad y ocupación
 
-Modelo de un receptor R y ligando libre L, unión reversible $R+L\rightleftharpoons RL$. Acción de masas: $d[RL]/dt=k_{on}[R][L]-k_{off}[RL]$. En equilibrio dígase $K_D=\frac{k_{\mathrm{off}}}{k_{\mathrm{on}}}$, con unidad concentración si kon en M⁻¹s⁻¹ y koff s⁻¹. De igualdad de tasas se obtiene $[RL]=[R][L]/K_D$. Conservación $R_T=[R]+[RL]$. Sustituir $[R]=R_T-[RL]$ y despejar:
+Modelo de un receptor R y ligando libre L, unión reversible $R+L\rightleftharpoons RL$. Acción de masas: $\frac{d[RL]}{dt}=k_{on}[R][L]-k_{off}[RL]$. En equilibrio dígase $K_D=\frac{k_{\mathrm{off}}}{k_{\mathrm{on}}}$, con unidad concentración si kon en M⁻¹s⁻¹ y koff s⁻¹. De igualdad de tasas se obtiene $[RL]=\frac{[R][L]}{K_D}$. Conservación $R_T=[R]+[RL]$. Sustituir $[R]=R_T-[RL]$ y despejar:
 
 $$K_D[RL]=(R_T-[RL])[L],$$
 $$[RL](K_D+[L])=R_T[L],$$
-$$\theta=[RL]/R_T=[L]/(K_D+[L]).$$
+$$\theta=\frac{[RL]}{R_T}=\frac{[L]}{(K_D+[L]).}$$
 
-θ es fracción de receptores ocupada, no probabilidad de expresar un gen. Si L=KD, θ=1/2, si L→0, θ→0 y si L→∞, θ→1. Un KD menor implica ocupación mayor a igual L libre bajo este modelo. Si conocemos ligando total pero unión consume fracción considerable, no debe confundirse L libre con total. Con $L_T=L+[RL]$ y $x=[RL]$, el equilibrio da $K_D x=(R_T-x)(L_T-x)$. Expandir:
+θ es fracción de receptores ocupada, no probabilidad de expresar un gen. Si $L=KD$, $\theta =\frac{1}{2}$, si L→0, θ→0 y si L→∞, θ→1. Un KD menor implica ocupación mayor a igual L libre bajo este modelo. Si conocemos ligando total pero unión consume fracción considerable, no debe confundirse L libre con total. Con $L_T=L+[RL]$ y $x=[RL]$, el equilibrio da $K_D x=(R_T-x)(L_T-x)$. Expandir:
 $$x^2-(R_T+L_T+K_D)x+R_TL_T=0.$$
-La raíz físicamente admisible está entre cero y min(RT,LT); la menor de las raíces positivas es la que cumple el balance para KD>0. En exceso de ligando, L libre se aproxima a LT y se recupera hipérbola. M05 y A11 introducirán estimación de parámetros; no ajustar con una sola concentración.
+La raíz físicamente admisible está entre cero y min(RT,LT); la menor de las raíces positivas es la que cumple el balance para $KD>0$. En exceso de ligando, L libre se aproxima a LT y se recupera hipérbola. M05 y A11 introducirán estimación de parámetros; no ajustar con una sola concentración.
 
-Con cooperatividad, la ecuación empírica de Hill $\theta=L^h/(K_{1/2}^h+L^h)$ describe curvas sigmoides si h>1. No es una derivación general de número de sitios ni h equivale necesariamente al número real de ligandos. Si L=K1/2, θ=1/2; para h=1 recupera hipérbola. Si una respuesta tiene amplificación, su EC50 (concentración para mitad del efecto en una definición dada) no tiene que ser igual a KD. Medición de unión y respuesta son observables distintos.
+Con cooperatividad, la ecuación empírica de Hill $\theta=\frac{L^h}{K_{1/2}^h+L^h}$ describe curvas sigmoides si $h>1$. No es una derivación general de número de sitios ni h equivale necesariamente al número real de ligandos. Si $L=\frac{K1}{2}$, $\theta =\frac{1}{2}$; para $h=1$ recupera hipérbola. Si una respuesta tiene amplificación, su EC50 (concentración para mitad del efecto en una definición dada) no tiene que ser igual a KD. Medición de unión y respuesta son observables distintos.
 
 ![Ocupación modelo para receptor con KD=1 y 10 nM. La línea vertical en cada mitad corresponde a su KD; curvas calculadas, no ensayos reales.](../../../assets/m02/occupancy.png){fig-alt="Dos curvas de ocupación que saturan cerca de uno, una alcanza mitad a 1 nM y otra a 10 nM."}
 
 ### 4. Dinámica de transducción, respuesta y apagado
 
-Si la concentración de mensajero M se produce a tasa u(t) activada por receptor y se degrada proporcionalmente a M, $dM/dt=u(t)-kM$. Para señal sostenida u=u0, solución con M0 conocida es $M(t)=u_0/k+(M_0-u_0/k)e^{-kt}$ (derivación: restar estacionario y separar variables). Si señal termina a t0, u=0 y $M(t)=M(t_0)e^{-k(t-t_0)}$. La señal intracelular no cambia instantáneamente a su estacionario, y su descenso tiene memoria temporal. k es tasa efectiva, no necesariamente constante universal de una fosfodiesterasa.
+Si la concentración de mensajero M se produce a tasa u(t) activada por receptor y se degrada proporcionalmente a M, $\frac{dM}{dt}=u(t)-kM$. Para señal sostenida $u=u0$, solución con M0 conocida es $M(t)=u_0/k+(M_0-u_0/k)e^{-kt}$ (derivación: restar estacionario y separar variables). Si señal termina a t0, $u=0$ y $M(t)=M(t_0)e^{-k(t-t_0)}$. La señal intracelular no cambia instantáneamente a su estacionario, y su descenso tiene memoria temporal. k es tasa efectiva, no necesariamente constante universal de una fosfodiesterasa.
 
-Para estados de proteína no fosforilada P y fosforilada P*, si total $P_T$ fijo, tasa de activación $k_a(P_T-P^*)$ y desactivación $k_dP^*$, entonces $dP^*/dt=k_aP_T-(k_a+k_d)P^*$. En estacionario la fracción es $k_a/(k_a+k_d)$ y tiempo de relajación $1/(k_a+k_d)$. Deducir integrando la desviación de modo análogo. Aumentar simultáneamente ambas tasas por factor a>1 conserva fracción y acelera respuesta a cambios. Por tanto imagen de fosfoproteína estacionaria no prueba idénticas tasas de recambio. Saturación y retroalimentación pueden generar conductas distintas; el modelo lineal no describe biestabilidad ni adaptación perfecta por sí solo.
+Para estados de proteína no fosforilada P y fosforilada P*, si total $P_T$ fijo, tasa de activación $k_a(P_T-P^*)$ y desactivación $k_dP^*$, entonces $\frac{dP^*}{dt}=k_aP_T-(k_a+k_d)P^*$. En estacionario la fracción es $\frac{k_a}{k_a+k_d}$ y tiempo de relajación $\frac{1}{k_a+k_d}$. Deducir integrando la desviación de modo análogo. Aumentar simultáneamente ambas tasas por factor $a>1$ conserva fracción y acelera respuesta a cambios. Por tanto imagen de fosfoproteína estacionaria no prueba idénticas tasas de recambio. Saturación y retroalimentación pueden generar conductas distintas; el modelo lineal no describe biestabilidad ni adaptación perfecta por sí solo.
 
 Una retroalimentación negativa consiste en que respuesta inhibe una etapa que contribuye a generarla; puede limitar amplitud, ruido o duración, según escalas, y con retardos puede incluso generar oscilaciones. Retroalimentación positiva puede reforzar estado y, combinada con no linealidad, permitir umbrales o múltiples estados estables. Estas son posibilidades, no consecuencias automáticas de dibujar una flecha. A07 y A08 desarrollarán sistemas dinámicos y redes con hipótesis explícitas.
 
 ### 5. Ejemplos analíticos
 
-$R_T=2$ nM, KD=5 nM, L libre=20 nM en exceso: θ=20/25=0,8; RL≈1,6 nM. Si $L_T=2$ nM, utilizar L libre=2 sin balance sobreestima ocupación. Con RT=LT=2 y KD=5: coeficiente de x es −9, constante 4; raíz menor $(9-\sqrt{81-16})/2=(9-\sqrt{65})/2≈0,469$ nM. θ=0,2345. Comprobación: quedan 1,531 nM libres de cada especie y su producto dividido por 0,469≈5 nM. La aproximación LT=2 daría 0,286.
+$R_T=2$ nM, $KD=5$ nM, L libre=20 nM en exceso: $\theta =\frac{20}{25}=0,8$; $RL\approx 1,6$ nM. Si $L_T=2$ nM, utilizar L libre=2 sin balance sobreestima ocupación. Con $RT=LT=2$ y $KD=5$: coeficiente de x es −9, constante 4; raíz menor $\frac{9-\sqrt{81-16}}{2}=\frac{9-\sqrt{65}}{2≈0,469}$ nM. $\theta =0,2345$. Comprobación: quedan 1,531 nM libres de cada especie y su producto dividido por $0,469\approx 5$ nM. La aproximación $LT=2$ daría 0,286.
 
-Para señal u0=3 µM/min y k=0,5 min⁻¹, M*=6 µM. Partiendo de cero, M(2)=6(1−e⁻¹)=3,79 µM. Si se apaga en t=2, a t=4 M=3,79e⁻¹=1,39 µM. El tiempo característico 2 min permite predecir duración. Una medición a 2 y otra a 4 podrían diferir por tiempo, no por dosis.
+Para señal $u0=3$ µM/min y $k=0,5$ min⁻¹, M*=6 µM. Partiendo de cero, $M(2)=6(1-e^{-1})=3,79$ µM. Si se apaga en $t=2$, a $t=4$ $M=3,79e^{-1}=1,39$ µM. El tiempo característico 2 min permite predecir duración. Una medición a 2 y otra a 4 podrían diferir por tiempo, no por dosis.
 
 ### 6. Método numérico y diseño
 
-Realiza un barrido de concentraciones en escala logarítmica que cubra por debajo y encima del KD. Para la cuadrática con ligando total, utilizar raíz racionalizada para reducir cancelación cuando una raíz es muy pequeña: $x=2R_TL_T/(b+\sqrt{b^2-4R_TL_T})$ con b=RT+LT+KD. Comprueba balance, límites y θ en [0,1]. En el notebook se simula pulso de señal y respuesta exacta por tramos; no se necesita paquete estadístico. Una curva de dosis-respuesta empírica requiere réplicas, fondo, rango dinámico y tiempos controlados.
+Realiza un barrido de concentraciones en escala logarítmica que cubra por debajo y encima del KD. Para la cuadrática con ligando total, utilizar raíz racionalizada para reducir cancelación cuando una raíz es muy pequeña: $x=\frac{2R_TL_T}{b+\sqrt{b^2-4R_TL_T}}$ con $b=RT+LT+KD$. Comprueba balance, límites y θ en [0,1]. En el notebook se simula pulso de señal y respuesta exacta por tramos; no se necesita paquete estadístico. Una curva de dosis-respuesta empírica requiere réplicas, fondo, rango dinámico y tiempos controlados.
 
 ## Nivel avanzado
 
@@ -108,21 +108,21 @@ OpenStax Biology 2e [9.1](https://openstax.org/books/biology-2e/pages/9-1-signal
 
 ### 11. Práctica guiada
 
-Ligando libre 3 nM, KD 1 nM: θ=3/(1+3)=0,75. Si RT=8 nM, RL=6 nM requeriría que hubiera suficiente ligando total; si LT=3 nM no se cumple. Con ka=0,3 s⁻¹, kd=0,1 s⁻¹, fracción fosforilada estacionaria=0,75 y τ=2,5 s. Coincidencia numérica de fracciones no prueba relación entre mecanismos.
+Ligando libre 3 nM, KD 1 nM: $\theta =\frac{3}{1+3}=0,75$. Si $RT=8$ nM, $RL=6$ nM requeriría que hubiera suficiente ligando total; si $LT=3$ nM no se cumple. Con $ka=0,3$ s⁻¹, $kd=0,1$ s⁻¹, fracción fosforilada estacionaria=0,75 y $\tau =2,5$ s. Coincidencia numérica de fracciones no prueba relación entre mecanismos.
 
 ### 12. Práctica independiente
 
-1. RT=0,1 µM, KD=2 µM y ligando libre 2 y 8 µM, calcula ocupación y complejo.
-2. Si RT=LT=1 nM y KD=1 nM, calcula x con balance exacto.
-3. Mensajero inicialmente 4 µM, sin producción y k=0,25 min⁻¹: tiempo para mitad y valor a 8 min.
+1. $RT=0,1$ µM, $KD=2$ µM y ligando libre 2 y 8 µM, calcula ocupación y complejo.
+2. Si $RT=LT=1$ nM y $KD=1$ nM, calcula x con balance exacto.
+3. Mensajero inicialmente 4 µM, sin producción y $k=0,25$ min⁻¹: tiempo para mitad y valor a 8 min.
 4. Una señal de fosfoproteína aumenta con dosis, pero ARNm no cambia. Propón interpretaciones y controles.
 
 <details>
 <summary>Soluciones razonadas</summary>
 
-1. A 2, θ=2/(2+2)=0,5; RL=0,05 µM. A 8 θ=8/10=0,8, RL=0,08 µM. Se supone libre, no total.
-2. b=3, producto RT LT=1. x=(3−√5)/2=0,382 nM; libres 0,618, cociente (0,618²)/0,382≈1 nM. Menor que ambos totales.
-3. t½=ln2/0,25=2,77 min. A 8, M=4e⁻²=0,541 µM. No ha caído a cero en tiempo finito.
+1. A 2, $\theta =\frac{2}{2+2}=0,5$; $RL=0,05$ µM. A 8 $\theta =\frac{8}{10}=0,8$, $RL=0,08$ µM. Se supone libre, no total.
+2. $b=3$, producto RT $LT=1$. x=(3−√5)/2=0,382 nM; libres 0,618, cociente $\frac{0,618^{2}}{0,382}\approx 1$ nM. Menor que ambos totales.
+3. $t½=\frac{\ln 2}{0,25}=2,77$ min. A 8, $M=4e^{-2}=0,541$ µM. No ha caído a cero en tiempo finito.
 4. Modificación postraduccional puede cambiar sin transcripción; proteína total, accesibilidad o tiempo también influyen. Medir proteína no modificada, fosfosito, controles y tiempos; no concluir mecanismo único.
 
 </details>

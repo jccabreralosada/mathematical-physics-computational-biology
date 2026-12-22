@@ -15,14 +15,14 @@ Este formulario no sustituye las demostraciones. Para cada resultado, reconstruy
 | Unidad | Resultado | Condición crítica |
 |---|---|---|
 | U01 | log₂(B/A); proyección $P_v x=v\frac{v^Tx}{v^Tv}$ | A,B positivos, mismas unidades; v no nulo |
-| U02 | $A=Q\Lambda Q^T$; $C=\frac{Z^TZ}{n-1}$ | A real simétrica; Z centrada, n>1 |
+| U02 | $A=Q\Lambda Q^T$; $C=\frac{Z^TZ}{n-1}$ | A real simétrica; Z centrada, $n>1$ |
 | U03 | $P(A\mid B)=\frac{P(A\cap B)}{P(B)}$; $P(B\mid A)=\frac{P(A\mid B)P(B)}{P(A)}$ | denominadores positivos |
 | U03 | $\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y)$ | segundos momentos finitos |
-| U04 | Binomial: μ=np, var=np(1−p); Poisson: μ=var=λ; NB: var=μ+αμ² | ensayos independientes o modelo de conteos especificado |
-| U04 | $Z=\frac{X-\mu}{\sigma}$ | σ>0; normal estándar solo si X normal |
+| U04 | Binomial: $\mu =np$, $\operatorname{Var}(X)=np(1-p)$; Poisson: $\mu=\operatorname{Var}(X)=\lambda$; NB: $\operatorname{Var}(X)=\mu+\alpha\mu^2$ | ensayos independientes o modelo de conteos especificado |
+| U04 | $Z=\frac{X-\mu}{\sigma}$ | $\sigma >0$; normal estándar solo si X normal |
 | U05 | $\operatorname{SE}(\bar X)=\frac{\sigma}{\sqrt n}$ | unidades i.i.d., var finita |
-| U05 | IC z: $\bar x\pm z_{1-\alpha/2}\frac{\sigma}{\sqrt n}$ | normal con σ conocida o aproximación justificada |
-| U06 | $\hat\beta_1=\frac{S_{xy}}{S_{xx} }$ | Sxx>0; inferencia requiere supuestos adicionales |
+| U05 | IC z: $\bar x\pm z_{1-\frac{\alpha}{2}}\frac{\sigma}{\sqrt n}$ | normal con σ conocida o aproximación justificada |
+| U06 | $\hat\beta_1=\frac{S_{xy}}{S_{xx} }$ | $S_{xx}>0$; inferencia requiere supuestos adicionales |
 | U06 | BH: mayor k con $p_{(k)}\le \frac{qk}{m}$ | p válidos e independencia en prueba desarrollada |
 | U07 | $V(\bar Y_i)=\sigma_u^2+\frac{\sigma_e^2}{m}$ | efecto aleatorio de donante y error independiente |
 | U07 | $\operatorname{SE}_{MC}=\sqrt{\frac{\hat\pi(1-\hat\pi)}{B}}$ | B repeticiones independientes, indicador |

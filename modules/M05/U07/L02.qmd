@@ -52,7 +52,7 @@ con $\varepsilon_{ig}\sim\mathcal N(0,\sigma^2)$ independientes en escenario bas
 ## Nivel riguroso
 
 ### 3. Distribución de diferencia y potencia
-Medias independientes de errores de grupos de $n$ unidades tienen varianza $\sigma^2/n$ cada una; restar da $2\sigma^2/n$. Como normales,
+Medias independientes de errores de grupos de $n$ unidades tienen varianza $\frac{\sigma^2}{n}$ cada una; restar da $\frac{2\sigma^2}{n}$. Como normales,
 
 $$
 D_g\sim\mathcal N\left(\delta_g,\frac{2\sigma^2}{n}\right)
@@ -90,10 +90,10 @@ $$
 =\sqrt{\frac{\hat\pi(1-\hat\pi)}{B}}.
 $$
 
-Para FDP acotado en $[0,1]$, estima FDR por media de FDP y SE por $s_{\mathrm{FDP}}/\sqrt B$. Potencia por repetición es $S/m_1$ si $m_1>0$, promediar entre réplicas y SE de esas fracciones. Si $m_1=0$, potencia no definida, no cero. En nulos globales FDR=FWER. Estimación cero no implica probabilidad cero: intervalo Wilson (U05). No confundir incertidumbre Monte Carlo con incertidumbre estadística del estudio.
+Para FDP acotado en $[0,1]$, estima FDR por media de FDP y SE por $\frac{s_{\mathrm{FDP}}}{\sqrt B}$. Potencia por repetición es $\frac{S}{m_1}$ si $m_1>0$, promediar entre réplicas y SE de esas fracciones. Si $m_1=0$, potencia no definida, no cero. En nulos globales FDR=FWER. Estimación cero no implica probabilidad cero: intervalo Wilson (U05). No confundir incertidumbre Monte Carlo con incertidumbre estadística del estudio.
 
 ### 5. Comparación metodológica
-Aplicar a mismas simulaciones: sin ajustar α por gen; Bonferroni α/G; BH q. Comparación pareada entre métodos reduce ruido Monte Carlo; si se quiere SE de diferencia, usar SD de diferencias por repetición. En nulo global independiente, FWER sin ajuste=1−(1−α)^G, Bonferroni ≤α, BH ≤q. En mezclas, FDR BH≤m₀q/G. En diseño confundido, p bajo nulo biológico de δ no válido: el contraste mide δ+γ. No reportar como violación de teorema BH sino fallo de hipótesis del análisis.
+Aplicar a mismas simulaciones: sin ajustar α por gen; Bonferroni α/G; BH q. Comparación pareada entre métodos reduce ruido Monte Carlo; si se quiere SE de diferencia, usar SD de diferencias por repetición. En nulo global independiente, FWER sin ajuste=1−(1−α)^G, Bonferroni ≤α, BH ≤q. En mezclas, FDR $BH\le\frac{m_{0}q}{G}$. En diseño confundido, p bajo nulo biológico de δ no válido: el contraste mide δ+γ. No reportar como violación de teorema BH sino fallo de hipótesis del análisis.
 
 ### 6. Reproducibilidad
 Código debe conservar semilla, parámetros, generador y versiones. Una semilla permite repetir secuencia pseudoaleatoria dentro de implementación; no garantiza independencia real en hardware ni resultados idénticos entre algoritmos. No elegir semilla por resultados llamativos. Variar n, δ, γ, correlaciones, proporción nula, modelo de varianza; justificar escenarios antes de ejecutar. Separar validación contra cálculos exactos de calibración empírica. Documentar escenarios descartados y razones.
@@ -101,7 +101,7 @@ Código debe conservar semilla, parámetros, generador y versiones. Una semilla 
 ## Nivel avanzado
 
 ### 7. Correlación y desviación de supuestos
-Para simular dependencia entre genes, usa $\varepsilon_{ig}=\sigma(\sqrt\rho\,U_i+\sqrt{1-\rho}\,V_{ig})$ con U,V independientes estándar, 0≤ρ≤1: Var=σ², Cov entre genes=ρσ². La diferencia estandarizada puede generarse con la misma construcción a nivel Z. Mide FDR empírico; no generaliza como prueba para toda dependencia. Para datos de conteos, sustituir por binomial negativa y glm, ajustar exposición; esto será un proyecto posterior M10. 
+Para simular dependencia entre genes, usa $\varepsilon_{ig}=\sigma(\sqrt\rho\,U_i+\sqrt{1-\rho}\,V_{ig})$ con U,V independientes estándar, $0\le \rho \le 1$: $\operatorname{Var}=\sigma ^{2}$, Cov entre genes=ρσ². La diferencia estandarizada puede generarse con la misma construcción a nivel Z. Mide FDR empírico; no generaliza como prueba para toda dependencia. Para datos de conteos, sustituir por binomial negativa y glm, ajustar exposición; esto será un proyecto posterior M10. 
 
 ### 8. Aplicación
 La simulación permite preguntar cuántos donantes, cuánto error y efectos de lote comprometen conclusiones. Para cáncer, infección y autoinmunidad, parámetros se justificarán con fisiología, estudios reales y mecanismos; aquí no se pretende cuantificar ninguna enfermedad. Síntesis de datos no sustituye evidencia externa.
@@ -112,19 +112,19 @@ Simular sensibilidad de detectores físicos y políticas económicas exige defin
 ## Práctica y cierre
 
 ### 10. Ejemplo guiado
-n=16 por grupo, σ=1, δ=1. SE=√(2/16)=0,35355, δ/SE=2,828. c=1,96, potencia≈Φ(−4,788)+1−Φ(−0,868)≈0,807. Si B=1000 y 810 rechazos en prueba individual, π̂=0,81, $\mathrm{SE}_{\mathrm{MC}}=\sqrt{\frac{0{,}81\cdot0{,}19}{1000}}\approx0{,}0124$; desviación de 0,003 respecto a exacta compatible con ruido.
+$n=16$ por grupo, $\sigma =1$, $\delta =1$. SE=√(2/16)=0,35355, δ/SE=2,828. $c=1,96$, potencia≈Φ(−4,788)+1−Φ(−0,868)≈0,807. Si $B=1000$ y 810 rechazos en prueba individual, $\pi ̂=0,81$, $\mathrm{SE}_{\mathrm{MC}}=\sqrt{\frac{0{,}81\cdot0{,}19}{1000}}\approx0{,}0124$; desviación de 0,003 respecto a exacta compatible con ruido.
 
 ### 11. Ejercicios independientes
-1. Para G=100 nulos independientes, α=0,05: FWER sin ajuste.
-2. B=400, 20 repeticiones con al menos un falso rechazo: estima FWER y SE.
-3. Bajo δ=0, T=B y γ=1, ¿por qué p no uniforme bajo nulo biológico?
+1. Para $G=100$ nulos independientes, $\alpha =0,05$: FWER sin ajuste.
+2. $B=400$, 20 repeticiones con al menos un falso rechazo: estima FWER y SE.
+3. Bajo $\delta =0$, $T=B$ y $\gamma =1$, ¿por qué p no uniforme bajo nulo biológico?
 
 <details>
 <summary>Soluciones paso a paso</summary>
 
-1. 1−0,95¹⁰⁰≈0,99408; casi seguro al menos uno, no que 99% de genes sean falsos.
-2. π̂=20/400=0,05; SE=√(0,05·0,95/400)=0,01090. Es error Monte Carlo de proporción.
-3. D tiene media γ=1; Z tiene media 1/SE no cero. Referencia estándar prueba nulo de diferencia total, no del efecto biológico. El diseño no identifica δ.
+1. $1-0,95^{100}\approx 0,99408$; casi seguro al menos uno, no que 99% de genes sean falsos.
+2. $\pi ̂=\frac{20}{400}=0,05$; SE=√(0,05·0,95/400)=0,01090. Es error Monte Carlo de proporción.
+3. D tiene media $\gamma =1$; Z tiene media 1/SE no cero. Referencia estándar prueba nulo de diferencia total, no del efecto biológico. El diseño no identifica δ.
 
 </details>
 

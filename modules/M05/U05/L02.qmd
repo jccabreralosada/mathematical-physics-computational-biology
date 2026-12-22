@@ -51,7 +51,7 @@ $$
 [\bar X-z\,\sigma/\sqrt n,\ \bar X+z\,\sigma/\sqrt n].
 $$
 
-Al contrastar H₀:μ=μ₀, $p=2[1-\Phi(|z_{\mathrm{obs}}|)]$. Rechazar si p≤α equivale a μ₀ fuera del IC bilateral correspondiente (salvo frontera). p es probabilidad bajo nulo de estadístico al menos tan extremo según regla, no probabilidad de nulo dado datos.
+Al contrastar H₀:$\mu =\mu _{0}$, $p=2[1-\Phi(|z_{\mathrm{obs}}|)]$. Rechazar si $p\le \alpha $ equivale a μ₀ fuera del IC bilateral correspondiente (salvo frontera). p es probabilidad bajo nulo de estadístico al menos tan extremo según regla, no probabilidad de nulo dado datos.
 
 ![Distribución nula normal, dos regiones de rechazo.](../../../assets/m05/testing.png){fig-alt="Distribución nula normal, dos regiones de rechazo."}
 
@@ -70,22 +70,22 @@ $$
 \operatorname{SE}=\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}.
 $$
 
-Definiendo $v_i=s_i^2/n_i$, Welch aproxima los grados de libertad:
+Definiendo $v_i=\frac{s_i^2}{n_i}$, Welch aproxima los grados de libertad:
 
 $$
 \nu=\frac{(v_1+v_2)^2}{\frac{v_1^2}{n_1-1}+\frac{v_2^2}{n_2-1}}.
 $$
 
-Se iguala media y varianza de la suma de estimadores de varianza a una chi-cuadrado escalada, usando $\widehat{\operatorname{Var}}(v_i)=2v_i^2/(n_i-1)$. Para pares del mismo donante, aplicar t de una muestra a diferencias, no tratar como grupos independientes.
+Se iguala media y varianza de la suma de estimadores de varianza a una chi-cuadrado escalada, usando $\widehat{\operatorname{Var}}(v_i)=\frac{2v_i^2}{n_i-1}$. Para pares del mismo donante, aplicar t de una muestra a diferencias, no tratar como grupos independientes.
 
 ### 4. Proporciones y aproximaciones
-El Wald p̂±z√(p̂(1−p̂)/n) puede generar extremos fuera [0,1] o ancho cero en p̂=0. Wilson se obtiene invirtiendo contraste score:
+El Wald p̂±z√(p̂(1−p̂)/n) puede generar extremos fuera [0,1] o ancho cero en $p̂=0$. Wilson se obtiene invirtiendo contraste score:
 
 $$
 n(\hat p-p)^2\le z^2p(1-p).
 $$
 
-Mover términos: (n+z²)p²−(2n p̂+z²)p+n p̂²≤0. Raíces mediante fórmula cuadrática; dividir por n:
+Mover términos: (n+z²)p²−(2n p̂+z²)p+n $p̂^{2}\le 0$. Raíces mediante fórmula cuadrática; dividir por n:
 
 $$
 \frac{\hat p+z^2/(2n)\pm z\sqrt{\hat p(1-\hat p)/n+z^2/(4n^2)}}{1+z^2/n}.
@@ -94,7 +94,7 @@ $$
 Cobertura aproximada, no exacta. Intervalos exactos binomiales por inversión de colas dan al menos cobertura nominal (discreción puede ser conservadora). Verificar modelo Bernoulli y muestreo antes.
 
 ### 5. Pruebas exactas y permutación
-Bajo nulo de no efecto en experimento asignado al azar, etiquetas de grupos son intercambiables según mecanismo. Enumerar asignaciones posibles, calcular T cada una; p=fracción con $|T|\ge|T_{\mathrm{obs}}|$ para regla bilateral. Para valores 1,2,5,6, grupos 1,2 vs 5,6; diferencias medias absolutas entre pares posibles 4,1,0,0,1,4 ⇒ p=2/6=1/3. Este contraste exacto requiere asignación válida; dependencia o bloque exigen permutar dentro del bloque. Monte Carlo con B permutaciones usa (b+1)/(B+1) cuando incluye observado como intercambio válido, evita p=0.
+Bajo nulo de no efecto en experimento asignado al azar, etiquetas de grupos son intercambiables según mecanismo. Enumerar asignaciones posibles, calcular T cada una; p=fracción con $|T|\ge|T_{\mathrm{obs}}|$ para regla bilateral. Para valores 1,2,5,6, grupos 1,2 vs 5,6; diferencias medias absolutas entre pares posibles 4,1,0,0,1,4 ⇒ $p=\frac{2}{6}=\frac{1}{3}$. Este contraste exacto requiere asignación válida; dependencia o bloque exigen permutar dentro del bloque. Monte Carlo con B permutaciones usa (b+1)/(B+1) cuando incluye observado como intercambio válido, evita $p=0$.
 
 ### 6. Potencia y tamaño de muestra
 Para un contraste unilateral superior normal con $\sigma$ conocida, rechazamos cuando
@@ -137,19 +137,19 @@ Potencia en física de medición o economía evalúa detectabilidad bajo efectos
 ## Práctica y cierre
 
 ### 10. Ejemplo guiado
-X̄=12, σ=4,n=16; SE=1. IC95 [10,04,13,96]. H₀ μ=10, z=2, p≈0,0455; rechazo al 5%, efecto estimado 2 y margen 1,96. Si s=4 desconocida y n=16, t15 crítico≈2,131; IC [9,869,14,131], no rechazo correspondiente. Diferencia se debe a incertidumbre en σ.
+$X̄=12$, $\sigma =4,n=16$; SE=1. IC95 [10,04,13,96]. H₀ $\mu =10$, $z=2$, $p\approx 0,0455$; rechazo al 5%, efecto estimado 2 y margen 1,96. Si $s=4$ desconocida y $n=16$, t15 crítico≈2,131; IC [9,869,14,131], no rechazo correspondiente. Diferencia se debe a incertidumbre en σ.
 
 ### 11. Ejercicios independientes
-1. Media 5, s=2,n=9, t8 crítico 2,306: IC.
-2. En prueba unilateral α=0,05, δ=σ/2, potencia 0,8, z=1,645 y 0,842: n.
-3. k=0 de 10, ¿por qué Wald falla? calcula extremo superior Wilson con z²≈3,842.
+1. Media 5, $s=2,n=9$, t8 crítico 2,306: IC.
+2. En prueba unilateral $\alpha =0,05$, $\delta =\frac{\sigma}{2}$, potencia 0,8, $z=1,645$ y 0,842: n.
+3. $k=0$ de 10, ¿por qué Wald falla? calcula extremo superior Wilson con $z^{2}\approx 3,842$.
 
 <details>
 <summary>Soluciones paso a paso</summary>
 
-1. SE=2/3; margen 2,306·2/3≈1,5373; [3,4627,6,5373].
-2. √n≥(1,645+0,842)/0,5=4,974; n≥24,7407 ⇒ 25.
-3. p̂=0, SE Wald=0; intervalo [0,0] irreal. Wilson extremo superior z²/(n+z²)=3,842/13,842≈0,2776, inferior 0.
+1. SE=2/3; margen $\frac{2,306\cdot 2}{3}\approx 1,5373$; [3,4627,6,5373].
+2. √n≥(1,645+0,842)/0,5=4,974; $n\ge 24,7407$ ⇒ 25.
+3. $p̂=0$, SE Wald=0; intervalo [0,0] irreal. Wilson extremo superior $\frac{z^{2}}{n+z^{2}}=\frac{3,842}{13,842}\approx 0,2776$, inferior 0.
 
 </details>
 

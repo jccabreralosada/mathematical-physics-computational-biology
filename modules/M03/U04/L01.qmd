@@ -47,18 +47,18 @@ En eucariotas, factores generales e específicos, remodeladores de cromatina, co
 ## Nivel riguroso
 
 ### 3. Ocupación de un sitio
-Para unión reversible $R+D\rightleftharpoons RD$, R factor libre, D sitio libre. En aproximación de concentraciones ideales, $K_D=[R][D]/[RD]$. Total de sitios $D_T=[D]+[RD]$. Reescribir $[D]=K_D[RD]/[R]$ para R>0, sustituir,
+Para unión reversible $R+D\rightleftharpoons RD$, R factor libre, D sitio libre. En aproximación de concentraciones ideales, $K_D=\frac{[R][D]}{[RD]}$. Total de sitios $D_T=[D]+[RD]$. Reescribir $[D]=\frac{K_D[RD]}{[R]}$ para $R>0$, sustituir,
 $$\theta=\frac{[RD]}{D_T}=\frac{[R]}{K_D+[R]}.$$
-Para R=0 la ocupación es cero por continuidad. KD tiene unidades concentración, no tiempo, ni tasa de transcripción. Con R=10 nM, KD=5 nM, theta=2/3. Para activador con producción basal a0 y aporte a1 cuando unido, $\alpha=a_0+a_1\theta$. Con a0=2, a1=9 moléculas/min, alfa=8. Para represor excluyendo actividad inducible, $\alpha=a_0+a_1(1-\theta)$; a igual ocupación alfa=5. Modelos requieren equilibrio rápido de unión, sitio único, concentración libre conocida y promedio sobre estados.
+Para $R=0$ la ocupación es cero por continuidad. KD tiene unidades concentración, no tiempo, ni tasa de transcripción. Con $R=10$ nM, $KD=5$ nM, theta=2/3. Para activador con producción basal a0 y aporte a1 cuando unido, $\alpha=a_0+a_1\theta$. Con $a0=2$, $a1=9$ moléculas/min, alfa=8. Para represor excluyendo actividad inducible, $\alpha=a_0+a_1(1-\theta)$; a igual ocupación alfa=5. Modelos requieren equilibrio rápido de unión, sitio único, concentración libre conocida y promedio sobre estados.
 
 ### 4. Cooperatividad efectiva
-Si se aproxima la transición entre sitio libre y complejo de h ligandos unidos simultáneamente, equilibrio efectivo $K^h=[R]^h[D]/[DR_h]$; fracción $\theta=[R]^h/(K^h+[R]^h)$. También se usa como curva empírica de Hill con h real positivo. Para h=1 y K=10 nM, R=5 theta=1/3; h=2 theta=25/(100+25)=0,2. En R=20, h=1 theta=2/3; h=2 theta=0,8. A R=K ambas 0,5. La pendiente aumenta alrededor de transición; h empírico no demuestra número exacto de sitios ni unión cooperativa molecular. Especificar si el observable es ocupación, actividad o expresión.
+Si se aproxima la transición entre sitio libre y complejo de h ligandos unidos simultáneamente, equilibrio efectivo $K^h=\frac{[R]^h[D]}{[DR_h]}$; fracción $\theta=\frac{[R]^h}{K^h+[R]^h}$. También se usa como curva empírica de Hill con h real positivo. Para $h=1$ y $K=10$ nM, $R=5$ theta=1/3; $h=2$ theta=25/(100+25)=0,2. En $R=20$, $h=1$ theta=2/3; $h=2$ theta=0,8. A $R=K$ ambas 0,5. La pendiente aumenta alrededor de transición; h empírico no demuestra número exacto de sitios ni unión cooperativa molecular. Especificar si el observable es ocupación, actividad o expresión.
 
 ### 5. Regulación por dos señales
-En un modelo ideal independiente, probabilidad de activador unido y represor ausente es $\theta_A(1-\theta_R)$, producto por independencia de estados. Para 0,8 y 0,25, condición favorable 0,8×0,75=0,60. Si ambos compiten por sitio o se cooperan, producto deja de ser válido. Producción $\alpha=a_0+a_1\theta_A(1-\theta_R)$; con a0=1,a1=9, alfa=6,4. El operón lac no se reduce a dos sitios independientes universales; este cálculo es puente hacia redes regulatorias. Para m estacionario del modelo U03, $m_*=\alpha/\gamma$, si gamma constante. Si señal cambia gamma también, puede obtenerse la misma respuesta con otro mecanismo.
+En un modelo ideal independiente, probabilidad de activador unido y represor ausente es $\theta_A(1-\theta_R)$, producto por independencia de estados. Para 0,8 y 0,25, condición favorable $0,8\times 0,75=0,60$. Si ambos compiten por sitio o se cooperan, producto deja de ser válido. Producción $\alpha=a_0+a_1\theta_A(1-\theta_R)$; con $a0=1,a1=9$, alfa=6,4. El operón lac no se reduce a dos sitios independientes universales; este cálculo es puente hacia redes regulatorias. Para m estacionario del modelo U03, $m_*=\frac{\alpha}{\gamma}$, si gamma constante. Si señal cambia gamma también, puede obtenerse la misma respuesta con otro mecanismo.
 
 ### 6. Retroalimentación y respuesta no lineal
-Un producto que reprime su propia producción genera retroalimentación negativa. Modelo $\dot x=a/(1+(x/K)^h)-\gamma x$ para x≥0, a, K, gamma positivos. Equilibrio donde producción=degradación. Para h=1, $\gamma x(1+x/K)=a$; multiplicar por K y dividir por gamma: $x^2+Kx-aK/\gamma=0$. Raíz positiva $x_*=[-K+\sqrt{K^2+4aK/\gamma}]/2$. Con K=10, a=4/min y gamma=0,2/min en unidades de cantidad coherentes, $aK/\gamma=200$, raíz $(-10+\sqrt{900})/2=10$. La otra raíz negativa no física. Si x sube, producción cae y pérdida crece: tendencia local restauradora. Retardos y ruido pueden cambiar comportamiento; no demuestra estabilidad universal para redes reales.
+Un producto que reprime su propia producción genera retroalimentación negativa. Modelo $\dot x=a/(1+(x/K)^h)-\gamma x$ para $x\ge 0$, a, K, gamma positivos. Equilibrio donde producción=degradación. Para $h=1$, $\gamma x(1+x/K)=a$; multiplicar por K y dividir por gamma: $x^2+Kx-aK/\gamma=0$. Raíz positiva $x_*=\frac{[-K+\sqrt{K^2+4aK/\gamma}]}{2}$. Con $K=10$, $a=4\,\mathrm{min}^{-1}$ y gamma=0,2/min en unidades de cantidad coherentes, $\frac{aK}{\gamma}=200$, raíz $\frac{-10+\sqrt{900}}{2}=10$. La otra raíz negativa no física. Si x sube, producción cae y pérdida crece: tendencia local restauradora. Retardos y ruido pueden cambiar comportamiento; no demuestra estabilidad universal para redes reales.
 
 **Ejemplo de interpretación de una tabla de estados lac.** Para una simplificación cualitativa, considera lactosa ausente/presente y glucosa abundante/escasa. Con lactosa ausente la represión suele predominar aunque exista señal de activación; con lactosa presente y glucosa abundante, el represor se reduce pero activación puede ser baja; con lactosa presente y glucosa escasa se favorece expresión alta por ambas señales. No es una tabla de ceros y unos exacta: expresión basal, dinámica de transporte y metabolismo impiden una equivalencia digital perfecta. El estado del complejo CAP-cAMP depende de metabolismo y no de que glucosa se una directamente al operador. En eucariotas se combinan señales por mecanismos más diversos, incluyendo reguladores que interactúan a distancia. La notación de una puerta AND es útil como abstracción, pero su verdad lógica no demuestra mecanismo físico: se necesita evidencia de unión, interacción y perturbación y cuantificar respuesta.
 
@@ -76,7 +76,7 @@ Concentración total no siempre aproxima concentración libre; el número de sit
 ## Práctica y cierre
 
 ### 10. Ejercicio guiado
-Activador R=3 nM, KD=6 nM, producción basal 2 y máxima inducible adicional 12, gamma=0,25 min⁻¹.
+Activador $R=3$ nM, $KD=6$ nM, producción basal 2 y máxima inducible adicional 12, gamma=0,25 min⁻¹.
 <details>
 <summary>Solución paso a paso</summary>
 
@@ -84,13 +84,13 @@ Theta=3/(6+3)=1/3; producción=2+12/3=6 moléculas/min, m*=6/0,25=24. Si se dupl
 </details>
 
 ### 11. Ejercicios independientes
-1. Calcula ocupación Hill h=2,K=4,R=2 y R=8.
+1. Calcula ocupación Hill $h=2,K=4,R=2$ y $R=8$.
 2. Activador 0,7, represor 0,4, independientes: fracción de estado favorable.
 <details>
 <summary>Soluciones</summary>
 
-1. 4/(16+4)=0,2; 64/(16+64)=0,8.
-2. 0,7×0,6=0,42. Si interactúan, se requiere probabilidad conjunta.
+1. $\frac{4}{16+4}=0,2$; $\frac{64}{16+64}=0,8$.
+2. $0,7\times 0,6=0,42$. Si interactúan, se requiere probabilidad conjunta.
 </details>
 
 ### 12. Integración

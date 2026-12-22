@@ -39,7 +39,7 @@ bibliography: "../../../references/references.bib"
 Clustering organiza observaciones sin etiquetas según semejanza o modelo. No existe «agrupación verdadera» universal sin definir representación, distancia, resolución y objetivo. Una muestra puede pertenecer a mezcla de estados celulares o a gradiente continuo; imponer grupos discretos puede ocultarlo. Clustering de genes (columnas) y de muestras (filas) responde preguntas distintas. Una etiqueta algorítmica no es identidad celular ni subtipo patológico sin validación.
 
 ### 2. Distancias y escalas
-Distancia métrica d cumple no negatividad, d(x,y)=0 iff x=y, simetría y desigualdad triangular. Euclidiana por norma; triangular se obtiene expandiendo ||x+y||² y aplicar Cauchy–Schwarz ≤(||x||+||y||)². Manhattan $d(x,y)=\sum_i|x_i-y_i|$, triangular componente a componente. Para vectores no cero, similitud coseno=uᵀv/(||u||||v||) mide orientación, 1−cos no siempre métrica (ángulos 0°,60°,120°: disimilitudes 0,5+0,5<1,5). Datos con unidades distintas requieren escala justificada. Distancias en alta dimensión pueden concentrarse, afectando vecindad. Para composiciones usar geometría específica (M14/A13), no aplicar euclidiana sin considerar cierre.
+Distancia métrica d cumple no negatividad, $d(x,y)=0$ iff $x=y$, simetría y desigualdad triangular. Euclidiana por norma; triangular se obtiene expandiendo ||x+y||² y aplicar Cauchy–Schwarz ≤(||x||+||y||)². Manhattan $d(x,y)=\sum_i|x_i-y_i|$, triangular componente a componente. Para vectores no cero, similitud coseno=uᵀv/(||u||||v||) mide orientación, 1−cos no siempre métrica (ángulos 0°,60°,120°: disimilitudes 0,5+0,5<1,5). Datos con unidades distintas requieren escala justificada. Distancias en alta dimensión pueden concentrarse, afectando vecindad. Para composiciones usar geometría específica (M14/A13), no aplicar euclidiana sin considerar cierre.
 
 ![Dos clusters unidimensionales: verde azulado (0,1), ocre (5,6), cruces rojas para centroides y línea discontinua para frontera.](../../../assets/m05/cluster.png){fig-alt="Dos clusters unidimensionales: verde azulado (0,1), ocre (5,6), cruces rojas para centroides y línea discontinua para frontera."}
 
@@ -85,10 +85,10 @@ $$
 s_i=\frac{b_i-a_i}{\max(a_i,b_i)}.
 $$
 
- Entre −1 y1; singleton se define s=0 usualmente; si ambas cero, usar convención cero. Alto valor indica separación bajo distancia elegida, no verdad biológica. Estabilidad: repetir remuestreo, inicialización, escalas, k y comparar coasignación (evitar dependencia de nombre del grupo). Validación externa con etiquetas independientes, marcadores definidos antes y nuevas muestras. Elegir k por objetivo, estabilidad, error y evidencia; no solo máximo silhouette ni codo visual.
+ Entre −1 y1; singleton se define $s=0$ usualmente; si ambas cero, usar convención cero. Alto valor indica separación bajo distancia elegida, no verdad biológica. Estabilidad: repetir remuestreo, inicialización, escalas, k y comparar coasignación (evitar dependencia de nombre del grupo). Validación externa con etiquetas independientes, marcadores definidos antes y nuevas muestras. Elegir k por objetivo, estabilidad, error y evidencia; no solo máximo silhouette ni codo visual.
 
 ### 6. Ejemplo computacional
-1D puntos (0,1,5,6), k=2 inicial 0,6. Asignar 0,1→grupo 1 y 5,6→grupo 2. Centroides 0,5 y 5,5; SSE=4·0,25=1. Siguiente asignación no cambia. Para punto 1, a=1, b=(4+5)/2=4,5; s=(4,5−1)/4,5=0,7778. Para jerárquico, fusionar (0,1) y (5,6) a altura 1 (empates); distancia single entre grupos 4, complete 6, average 5. Verify manual y código. 
+1D puntos (0,1,5,6), $k=2$ inicial 0,6. Asignar 0,1→grupo 1 y 5,6→grupo 2. Centroides 0,5 y 5,5; SSE=4·0,25=1. Siguiente asignación no cambia. Para punto 1, $a=1$, $b=\frac{4+5}{2}=4,5$; $s=\frac{4,5-1}{4,5}=0,7778$. Para jerárquico, fusionar (0,1) y (5,6) a altura 1 (empates); distancia single entre grupos 4, complete 6, average 5. Verify manual y código. 
 
 ## Nivel avanzado
 
@@ -104,19 +104,19 @@ En física, clusters pueden representar estados o dominios; en estudios sociales
 ## Práctica y cierre
 
 ### 10. Ejemplo guiado
-Puntos 0,2,3,8 con centroides iniciales 0,8. Grupo A 0,2,3 (distancias a 0 menores) y B 8. Medias 5/3 y 8; $J_A=\frac{25+1+16}{9}=\frac{14}{3}$ y $J_B=0$. En nueva asignación, 3 dista 4/3 vs 5, sigue A. Objetivo inicial 0+4+9=13, final 4,6667. No prueba óptimo global.
+Puntos 0,2,3,8 con centroides iniciales 0,8. Grupo A 0,2,3 (distancias a 0 menores) y B 8. Medias 5/3 y 8; $J_A=\frac{25+1+16}{9}=\frac{14}{3}$ y $J_B=0$. En nueva asignación, 3 dista 4/3 vs 5, sigue A. Objetivo inicial $0+4+9=13$, final 4,6667. No prueba óptimo global.
 
 ### 11. Ejercicios independientes
-1. Puntos (1,2,9,10), k=2 inicial 1,10: un paso y J.
+1. Puntos (1,2,9,10), $k=2$ inicial 1,10: un paso y J.
 2. A={0,2}, B={6}; calcula single, complete, average y Ward.
-3. Para a=2,b=1: silhouette e interpretación.
+3. Para $a=2,b=1$: silhouette e interpretación.
 
 <details>
 <summary>Soluciones paso a paso</summary>
 
-1. A 1,2 y B 9,10. Centroides 1,5 y 9,5; J=4·0,5²=1.
+1. A 1,2 y B 9,10. Centroides 1,5 y 9,5; $J=4\cdot 0,5^{2}=1$.
 2. Distancias 6 y4: single 4, complete 6, average 5. $\mu_A=1$, $\mu_B=6$, $n_A=2$, $n_B=1$. Ward=2/3·25=50/3.
-3. s=(1−2)/2=−0,5, más próximo en promedio al otro grupo; investigar, no reclasificar sin criterio.
+3. $s=\frac{1-2}{2}=-0,5$, más próximo en promedio al otro grupo; investigar, no reclasificar sin criterio.
 
 </details>
 

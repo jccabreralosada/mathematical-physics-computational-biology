@@ -16,56 +16,56 @@ title: "Laboratorio y proyecto M04"
 
 ## Práctica 1. Genética de poblaciones
 
-Pregunta: ¿qué diferencia hay entre cambio de proporciones por unión aleatoria y por selección? Usa 36 AA, 48 Aa, 16 aa. Calcula p, esperados, después aplica aptitudes 1,2; 1,1; 1 a p=0,4. Comprueba conservación del total e igualdad de aptitudes. La función hardy devuelve probabilidades ordenadas AA,Aa,aa; selection normaliza contribuciones antes de contar alelos.
+Pregunta: ¿qué diferencia hay entre cambio de proporciones por unión aleatoria y por selección? Usa 36 AA, 48 Aa, 16 aa. Calcula p, esperados, después aplica aptitudes 1,2; 1,1; 1 a $p=0,4$. Comprueba conservación del total e igualdad de aptitudes. La función hardy devuelve probabilidades ordenadas AA,Aa,aa; selection normaliza contribuciones antes de contar alelos.
 
 <details>
 <summary>Comprobación paso a paso</summary>
 
-p=(72+48)/200=0,6. Esperados 36,48,16. Para selección q=0,6: contribuciones 0,192, 0,528 y 0,36, suma 1,08; p'=(0,192+0,264)/1,08≈0,422222. Con w=1 para todos p'=p. Cambiar aptitudes relativas modifica frecuencia, no prueba mecanismo en datos.
+$p=\frac{72+48}{200}=0,6$. Esperados 36,48,16. Para selección $q=0,6$: contribuciones 0,192, 0,528 y 0,36, suma 1,08; $p'=\frac{0,192+0,264}{1,08}\approx 0,422222$. Con $w=1$ para todos p'=p. Cambiar aptitudes relativas modifica frecuencia, no prueba mecanismo en datos.
 
 </details>
 
 ## Práctica 2. Deriva y flujo
 
-Simula 200 trayectorias con p0=0,5, N=20, 20 generaciones, semillas 0–199. La semilla es la entrada inicial del generador pseudoaleatorio. Calcula media p y H en generación 20 y contrasta con 0,5 y 0,5·(1−1/40)²⁰. Cada trayectoria es réplica computacional independiente por semilla; no paciente ni población observada. Repite N=200. Para p=0,2, fuente 0,8, m=0,1, calcula p1.
+Simula 200 trayectorias con $p0=0,5$, $N=20$, 20 generaciones, semillas 0–199. La semilla es la entrada inicial del generador pseudoaleatorio. Calcula media p y H en generación 20 y contrasta con 0,5 y 0,5·(1−1/40)²⁰. Cada trayectoria es réplica computacional independiente por semilla; no paciente ni población observada. Repite $N=200$. Para $p=0,2$, fuente 0,8, $m=0,1$, calcula p1.
 
 <details>
 <summary>Comprobación</summary>
 
-p1=(1−0,1)·0,2+0,1·0,8=0,26. Al simular, la media de p se aproxima a 0,5 pero no es exactamente 0,5. H esperado es 0,3013 para N=20 y 0,4756 para N=200; diferencia estocástica esperable. Semillas distintas cambian realizaciones. En extremos p=0 o 1 no hay fluctuación.
+$p1=(1-0,1)\cdot 0,2+0,1\cdot 0,8=0,26$. Al simular, la media de p se aproxima a 0,5 pero no es exactamente 0,5. H esperado es 0,3013 para $N=20$ y 0,4756 para $N=200$; diferencia estocástica esperable. Semillas distintas cambian realizaciones. En extremos $p=0$ o 1 no hay fluctuación.
 
 </details>
 
 ## Práctica 3. Matriz y árbol
 
-Con datos ficticios AB=2, CD=4 y distancias cruzadas 8, construye matriz, verifica simetría, ejecuta UPGMA y reconstruye longitudes. Aplica el algoritmo a la matriz no ultramétrica AB=2, AC=4, BC=5. Compara residuos y sentido de ramas.
+Con datos ficticios $AB=2$, $CD=4$ y distancias cruzadas 8, construye matriz, verifica simetría, ejecuta UPGMA y reconstruye longitudes. Aplica el algoritmo a la matriz no ultramétrica $AB=2$, $AC=4$, $BC=5$. Compara residuos y sentido de ramas.
 
 <details>
 <summary>Comprobación</summary>
 
-AB altura 1, CD altura 2, raíz altura 4; Newick ((A:1,B:1):3,(C:2,D:2):2);. En segunda matriz, AB altura 1, distancia media a C=4,5; raíz 2,25. Las distancias AC y BC ajustadas son 4,5 y no coinciden con entradas. No afirmar que árbol verdadero es ultramétrico: el algoritmo impone esa forma.
+AB altura 1, CD altura 2, raíz altura 4; Newick ((A:1,B:1):3,(C:2,D:2):2);. En segunda matriz, AB altura 1, distancia media a $C=4,5$; raíz 2,25. Las distancias AC y BC ajustadas son 4,5 y no coinciden con entradas. No afirmar que árbol verdadero es ultramétrico: el algoritmo impone esa forma.
 
 </details>
 
 ## Práctica 4. Modelos de microbiología y medida
 
-Usa cantidades abstractas, no procedimientos de cultivo ni virus reales. Evalúa logística N0=100, K=500, r=0,2 y t=0; calcula derivada a N=250. Para un detector ficticio r=0,42, u=0,9 y v=0,1, encuentra fracción verdadera del modelo.
+Usa cantidades abstractas, no procedimientos de cultivo ni virus reales. Evalúa logística $N0=100$, $K=500$, $r=0,2$ y $t=0$; calcula derivada a $N=250$. Para un detector ficticio $r=0,42$, $u=0,9$ y $v=0,1$, encuentra fracción verdadera del modelo.
 
 <details>
 <summary>Comprobación</summary>
 
-N(0)=500/(1+4)=100; derivada=0,2·250·0,5=25 unidades/tiempo. f=(0,42−0,1)/(0,9−0,1)=0,4. Con u=v, no se identifica f. No es estimador clínico.
+$N(0)=\frac{500}{1+4}=100$; derivada=0,2·250·0,5=25 unidades/tiempo. $f=\frac{0,42-0,1}{0,9-0,1}=0,4$. Con $u=v$, no se identifica f. No es estimador clínico.
 
 </details>
 
 ## Práctica 5. Diversidad y estabilidad
 
-Compara vectores sintéticos (100,100) y (100,300): calcula composición, Shannon, Simpson y Bray–Curtis. Después resuelve e0=1, λ=0,5, t=4 con Euler y solución exacta, pasos h=1 y h=0,1, y prueba h=5 en un horizonte de 20 unidades temporales.
+Compara vectores sintéticos (100,100) y (100,300): calcula composición, Shannon, Simpson y Bray–Curtis. Después resuelve $e0=1$, $\lambda =0,5$, $t=4$ con Euler y solución exacta, pasos $h=1$ y $h=0,1$, y prueba $h=5$ en un horizonte de 20 unidades temporales.
 
 <details>
 <summary>Comprobación</summary>
 
-Proporciones (0,5,0,5), (0,25,0,75). Shannon=0,6931 y 0,5623; Simpson concentración=0,5 y 0,625. Bray–Curtis absoluto=200/600=1/3, relativo=0,25. Exacta e(4)=exp(−2)=0,135335. Euler h=1: 0,5⁴=0,0625; h=0,1: 0,95⁴⁰≈0,128512. h=5: factor 1−2,5=−1,5; en cuatro pasos e=5,0625, frente a exacta exp(−10)≈0,0000454. Detecta error numérico, no inestabilidad física.
+Proporciones (0,5,0,5), (0,25,0,75). Shannon=0,6931 y 0,5623; Simpson concentración=0,5 y 0,625. Bray–Curtis absoluto=200/600=1/3, relativo=0,25. Exacta $e(4)=\exp (-2)=0,135335$. Euler $h=1$: $0,5^{4}=0,0625$; $h=0,1$: $0,95^{40}\approx 0,128512$. $h=5$: factor $1-2,5=-1,5$; en cuatro pasos $e=5,0625$, frente a exacta $\exp (-10)\approx 0,0000454$. Detecta error numérico, no inestabilidad física.
 
 </details>
 
@@ -83,9 +83,9 @@ Proporciones (0,5,0,5), (0,25,0,75). Shannon=0,6931 y 0,5623; Simpson concentrac
 | Conteo de exones anotado por Gene | 10 | 8 |
 | UniProt proteína canónica | P04406, 335 aa | P16858, 333 aa |
 
-Datos de referencia, no individuos. Fuente de secuencias: [P04406](https://www.uniprot.org/uniprotkb/P04406) y [UniRef100_P16858](https://www.uniprot.org/uniref/UniRef100_P16858) (identidad completa con la entrada murina, consulta 21-12-2026). Los checksums MD5 corroboran transcripción. Atribución: UniProt Consortium; datos bajo CC BY 4.0 en las partes protegibles, según [registro NCBI PubChem](https://pubchem.ncbi.nlm.nih.gov/source/UniProt). La alineación es cálculo original, no una anotación de UniProt. El acceso, procedencia y reglas de uso están en [recursos](resources.qmd).
+Datos de referencia, no individuos. Fuente de secuencias: [P04406](https://www.uniprot.org/uniprotkb/P04406) y [`UniRef100_P16858`](https://www.uniprot.org/uniref/UniRef100_P16858) (identidad completa con la entrada murina, consulta 21-12-2026). Los checksums MD5 corroboran transcripción. Atribución: UniProt Consortium; datos bajo CC BY 4.0 en las partes protegibles, según [registro NCBI PubChem](https://pubchem.ncbi.nlm.nih.gov/source/UniProt). La alineación es cálculo original, no una anotación de UniProt. El acceso, procedencia y reglas de uso están en [recursos](resources.qmd).
 
-1. Verifica longitud del intervalo humano: 6538371−6534517+1=3855. Repite para ratón. No son longitudes de proteína ni CDS.
+1. Verifica longitud del intervalo humano: $6538371-6534517+1=3855$. Repite para ratón. No son longitudes de proteína ni CDS.
 2. Ejecuta alineación global didáctica con coincidencia +1, diferencia −1 y hueco −2, regla de empates diagonal/arriba/izquierda. No usa una matriz proteica calibrada; es una primera comparación.
 3. Calcula identidad contando coincidencias y todas las columnas, incluidas las de hueco. Describe qué cambiaría si se excluyen huecos.
 4. Relaciona conservación con una hipótesis funcional, proponiendo evidencia independiente de estructura y actividad; no asumir que expresión sea igual entre tejidos o que GAPDH sea control estable en toda situación.
@@ -94,7 +94,7 @@ Datos de referencia, no individuos. Fuente de secuencias: [P04406](https://www.u
 <details>
 <summary>Resultados de referencia</summary>
 
-La longitud murina es 125143450−125138812+1=4639 bases. En alineación de 335 columnas hay 314 coincidencias, 19 diferencias de aminoácidos y 2 columnas con hueco. Puntuación 314−19−2·2=291. Identidad sobre todas las columnas=314/335≈93,73 %; excluyendo huecos=314/333≈94,29 %. No confundir puntuación con p-valor ni aplicar Jukes–Cantor de cuatro estados a proteínas. La conservación sustenta hipótesis de función común, no equivalencia de regulación o respuesta clínica.
+La longitud murina es $125143450-125138812+1=4639$ bases. En alineación de 335 columnas hay 314 coincidencias, 19 diferencias de aminoácidos y 2 columnas con hueco. Puntuación $314-19-2\cdot 2=291$. Identidad sobre todas las columnas=314/335≈93,73 %; excluyendo huecos=314/333≈94,29 %. No confundir puntuación con p-valor ni aplicar Jukes–Cantor de cuatro estados a proteínas. La conservación sustenta hipótesis de función común, no equivalencia de regulación o respuesta clínica.
 
 </details>
 

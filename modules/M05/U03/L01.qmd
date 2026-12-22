@@ -36,11 +36,11 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: incertidumbre con estructura
 
-Probabilidad no significa ignorancia total. Un experimento aleatorio tiene espacio muestral Ω de resultados posibles; un evento es subconjunto medible de Ω. En dos mediciones binarias, Ω={(0,0),(0,1),(1,0),(1,1)}. Una colección de eventos F (σ-álgebra) contiene Ω, está cerrada bajo complemento y unión numerable; así también bajo intersección numerable por De Morgan. Una probabilidad P:F→[0,1] cumple P(Ω)=1 y aditividad numerable para eventos disjuntos. Estos axiomas no proponen cómo elegir P: hace falta modelo, simetría o evidencia. En muestras finitas equiprobables, P(A)=|A|/|Ω|, pero contar posibilidades no prueba equiprobabilidad.
+Probabilidad no significa ignorancia total. Un experimento aleatorio tiene espacio muestral Ω de resultados posibles; un evento es subconjunto medible de Ω. En dos mediciones binarias, Ω={(0,0),(0,1),(1,0),(1,1)}. Una colección de eventos F (σ-álgebra) contiene Ω, está cerrada bajo complemento y unión numerable; así también bajo intersección numerable por De Morgan. Una probabilidad P:F→[0,1] cumple $P(\Omega )=1$ y aditividad numerable para eventos disjuntos. Estos axiomas no proponen cómo elegir P: hace falta modelo, simetría o evidencia. En muestras finitas equiprobables, P(A)=|A|/|Ω|, pero contar posibilidades no prueba equiprobabilidad.
 
 ### 2. Reglas de eventos y conteo
 
-P(∅)=0 por aditividad de Ω y ∅; P(Aᶜ)=1−P(A), pues unión disjunta Ω. Descomponer A∪B en A y B\A da P(A∪B)=P(A)+P(B)−P(A∩B). Si A⊆B, P(B)−P(A)=P(B\A)≥0. Para seleccionar k unidades distintas ordenadas de n hay n(n−1)…(n−k+1)=n!/(n−k)!, pues cada elección reduce disponibles; si orden no importa, cada subconjunto aparece k! veces, así $\binom nk=n!/[k!(n-k)!]$. Ejemplo, seleccionar 2 de 5: 5·4/2=10. Si hay 2 positivas, 3 negativas, probabilidad de una de cada tipo al elegir uniformemente sin reemplazo: 2·3/10=0,6. Con reemplazo sería 2·(2/5)(3/5)=0,48.
+$P(∅)=0$ por aditividad de Ω y ∅; $P(A^{c})=1-P(A)$, pues unión disjunta Ω. Descomponer A∪B en A y B\A da P(A∪B)=P(A)+P(B)−P(A∩B). Si A⊆B, P(B)−P(A)=P(B\A)≥0. Para seleccionar k unidades distintas ordenadas de n hay $n(n-1)\cdots(n-k+1)=\frac{n!}{(n-k)!}$, pues cada elección reduce disponibles; si orden no importa, cada subconjunto aparece k! veces, así $\binom nk=\frac{n!}{[k!(n-k)!]}$. Ejemplo, seleccionar 2 de 5: $\frac{5\cdot 4}{2}=10$. Si hay 2 positivas, 3 negativas, probabilidad de una de cada tipo al elegir uniformemente sin reemplazo: $\frac{2\cdot 3}{10}=0,6$. Con reemplazo sería $2\cdot (2/5)(3/5)=0,48$.
 
 ![Intersección de eventos A y B; áreas conceptuales, no probabilidades a escala.](../../../assets/m05/events.png){fig-alt="Intersección de eventos A y B; áreas conceptuales, no probabilidades a escala."}
 
@@ -48,7 +48,7 @@ P(∅)=0 por aditividad de Ω y ∅; P(Aᶜ)=1−P(A), pues unión disjunta Ω. 
 
 ### 3. Condicionamiento e independencia
 
-Para P(B)>0, $P(A|B)=P(A\cap B)/P(B)$: restringir espacio a B y renormalizar. Multiplicar da regla de producto. A,B independientes si P(A∩B)=P(A)P(B); para P(B)>0 equivale P(A|B)=P(A). Disjuntos con probabilidades positivas no son independientes. Independencia mutua de varios eventos exige factorización para todo subconjunto, no solo pares. Contraejemplo: X,Y bits justos independientes y Z=X XOR Y; cada pareja independiente, pero P(X=0,Y=0,Z=0)=1/4≠1/8. Modelar independencia por sujeto, tiempo, gen o instrumento requiere justificarla.
+Para $P(B)>0$, $P(A|B)=\frac{P(A\cap B)}{P(B)}$: restringir espacio a B y renormalizar. Multiplicar da regla de producto. A,B independientes si P(A∩B)=P(A)P(B); para $P(B)>0$ equivale P(A|B)=P(A). Disjuntos con probabilidades positivas no son independientes. Independencia mutua de varios eventos exige factorización para todo subconjunto, no solo pares. Contraejemplo: X,Y bits justos independientes y $Z=X$ XOR Y; cada pareja independiente, pero $P(X=0,Y=0,Z=0)=\frac{1}{4}\ne\frac{1}{8}$. Modelar independencia por sujeto, tiempo, gen o instrumento requiere justificarla.
 
 ### 4. Ley total y Bayes
 
@@ -58,21 +58,21 @@ $$
 P(A)=\sum_i P(A|B_i)P(B_i).
 $$
 
-Por definición, $P(B_j|A)=P(A|B_j)P(B_j)/P(A)$ para P(A)>0. Sustituir ley total da Bayes. $P(B_j)$ es previa; $P(A\mid B_j)$ verosimilitud del resultado condicionado a hipótesis; $P(B_j\mid A)$ posterior. No invertir condicional sin tasas base. En clasificador ficticio de estados A (proporción 1%), sensibilidad 0,9 y tasa falso positivo 0,05, P(positivo)=0,9·0,01+0,05·0,99=0,0585; P(A|positivo)=0,009/0,0585≈0,15385. No es prueba real de diagnóstico.
+Por definición, $P(B_j|A)=\frac{P(A|B_j)P(B_j)}{P(A)}$ para $P(A)>0$. Sustituir ley total da Bayes. $P(B_j)$ es previa; $P(A\mid B_j)$ verosimilitud del resultado condicionado a hipótesis; $P(B_j\mid A)$ posterior. No invertir condicional sin tasas base. En clasificador ficticio de estados A (proporción 1%), sensibilidad 0,9 y tasa falso positivo 0,05, P(positivo)=0,9·0,01+0,05·0,99=0,0585; P(A|positivo)=0,009/0,0585≈0,15385. No es prueba real de diagnóstico.
 
 ### 5. Odds y actualizaciones
 
-Odds O=P/(1−P) para P<1. Para dos hipótesis exhaustivas con probabilidades positivas y evidencia con verosimilitudes positivas, Bayes en razón da odds posterior=odds previa × P(A|B)/P(A|Bᶜ). Con observaciones condicionalmente independientes, verosimilitud conjunta es producto de verosimilitudes; multiplicar factores. Dos pruebas correlacionadas por instrumento no permiten multiplicar sin modelo conjunto. En log-odds, productos se convierten en suma. 
+Odds $O=\frac{P}{1-P}$ para $P<1$. Para dos hipótesis exhaustivas con probabilidades positivas y evidencia con verosimilitudes positivas, Bayes en razón da odds posterior=odds previa × P(A|B)/P(A|Bᶜ). Con observaciones condicionalmente independientes, verosimilitud conjunta es producto de verosimilitudes; multiplicar factores. Dos pruebas correlacionadas por instrumento no permiten multiplicar sin modelo conjunto. En log-odds, productos se convierten en suma. 
 
 ### 6. Implementación
 
-Usa tabla 10.000 unidades sintéticas: 100 estado A, 9.900 no A; 90 positivos verdaderos y 495 falsos, total 585. La fracción 90/585 verifica cálculo. Si P(A)=0, posterior condicionado al positivo es cero cuando P(positivo)>0; si ambos verosimilitudes cero, evento imposible y posterior no definido. Simular miles de unidades aproxima proporciones con error Monte Carlo, no demuestra teorema.
+Usa tabla 10.000 unidades sintéticas: 100 estado A, 9.900 no A; 90 positivos verdaderos y 495 falsos, total 585. La fracción 90/585 verifica cálculo. Si $P(A)=0$, posterior condicionado al positivo es cero cuando P(positivo)>0; si ambos verosimilitudes cero, evento imposible y posterior no definido. Simular miles de unidades aproxima proporciones con error Monte Carlo, no demuestra teorema.
 
 ## Nivel avanzado
 
 ### 7. Selección y paradojas
 
-Condicionar puede crear dependencia: X,Y bits independientes, seleccionar al menos uno igual a 1. Bajo selección, P(X=1)=2/3, P(Y=1)=2/3, P(ambos)=1/3≠4/9. Selección sobre consecuencia compartida induce asociación. En datos médicos, hospitalización o inclusión en biobanco puede depender de varias causas; correlación dentro de seleccionados no es correlación poblacional.
+Condicionar puede crear dependencia: X,Y bits independientes, seleccionar al menos uno igual a 1. Bajo selección, $P(X=1)=\frac{2}{3}$, $P(Y=1)=\frac{2}{3}$, P(ambos)=1/3≠4/9. Selección sobre consecuencia compartida induce asociación. En datos médicos, hospitalización o inclusión en biobanco puede depender de varias causas; correlación dentro de seleccionados no es correlación poblacional.
 
 ### 8. Aplicación biológica
 El objetivo de un ensayo molecular es observar estado o señal bajo mecanismo de medición. Prevalencia depende de población; sensibilidad y especificidad también pueden cambiar por composición y procedimiento. Los ejemplos solo ilustran matemática. B01–B03 establecerán fisiología y fisiopatología antes de inferencia de enfermedad.
@@ -86,16 +86,16 @@ Condicionales aparecen en ensambles restringidos de física estadística y selec
 Dos lotes: A 30% con 2% fallas, B 70% con 5%. Total=0,3·0,02+0,7·0,05=0,041. Dada falla, P(A|falla)=0,006/0,041=0,14634; es menor que 30%.
 
 ### 11. Ejercicios independientes
-1. Si P(A)=0,4, P(B)=0,5, P(A∩B)=0,2, halla unión y condicional.
+1. Si $P(A)=0,4$, $P(B)=0,5$, $P(A\cap B)=0,2$, halla unión y condicional.
 2. De 6 unidades, 2 positivas, selecciona 3 sin reemplazo. Probabilidad de ninguna positiva.
 3. Previa 0,2, P(+|A)=0,8, P(+|no A)=0,1: posterior.
 
 <details>
 <summary>Soluciones paso a paso</summary>
 
-1. Unión 0,4+0,5−0,2=0,7; P(A|B)=0,2/0,5=0,4 ⇒ independientes.
-2. Total C(6,3)=20; ninguna positiva C(4,3)=4 ⇒ 4/20=0,2.
-3. Positivos 0,16+0,08=0,24; posterior 0,16/0,24=2/3.
+1. Unión $0,4+0,5-0,2=0,7$; P(A|B)=0,2/0,5=0,4 ⇒ independientes.
+2. Total $C(6,3)=20$; ninguna positiva $C(4,3)=4$ ⇒ $\frac{4}{20}=0,2$.
+3. Positivos $0,16+0,08=0,24$; posterior $\frac{0,16}{0,24}=\frac{2}{3}$.
 
 </details>
 

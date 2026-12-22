@@ -20,18 +20,18 @@ title: "Repaso y formulario M02"
 
 ## Formulario con convenciones
 
-- Esfera: $A/V=3/r$.
-- Difusión unidimensional: $J=-D\partial c/\partial x$; $\langle x^2\rangle=2Dt$ para desplazamiento desde origen.
-- Relajación esférica: $c_i=c_o+(c_{i,0}-c_o)e^{-3Pt/r}$ para exterior fijo.
+- Esfera: $\frac{A}{V}=\frac{3}{r}$.
+- Difusión unidimensional: $J=\frac{-D\partial c}{\partial x}$; $\langle x^2\rangle=2Dt$ para desplazamiento desde origen.
+- Relajación esférica: $c_i=c_o+(c_{i,0}-c_o)e^{-\frac{3Pt}{r}}$ para exterior fijo.
 - Ósmosis ideal: $\Delta\Pi=RT\Delta c$ con concentración osmóticamente activa.
-- Nernst: $E_z=(RT/zF)\ln(a_o/a_i)$; voltaje interior menos exterior.
-- Energía de entrada: $RT\ln(a_i/a_o)+zFV$.
+- Nernst: $E_z=\frac{RT}{zF}\ln\left(\frac{a_o}{a_i}\right)$; voltaje interior menos exterior.
+- Energía de entrada: $RT\ln\left(\frac{a_i}{a_o}\right)+zFV$.
 - Capacitancia: $Q=C_mV$ si $C_m$ total.
-- Unión de ligando libre: $\theta=L/(K_D+L)$.
+- Unión de ligando libre: $\theta=\frac{L}{K_D+L}$.
 - Recambio de primer orden: $x(t)=x_*+(x_0-x_*)e^{-kt}$.
-- Crecimiento: $N=N_0e^{(b-d)t}$, duplicación $\ln 2/(b-d)$ si tasa positiva.
+- Crecimiento: $N=N_0e^{(b-d)t}$, duplicación $\frac{\ln 2}{b-d}$ si tasa positiva.
 - Meiosis ideal: $2^n$ combinaciones de origen sin recombinación.
-- Homeostasis diferenciadas: $D_*=q/\mu_D$ con entrada constante.
+- Homeostasis diferenciadas: $D_*=\frac{q}{\mu_D}$ con entrada constante.
 
 ## Repaso activo
 

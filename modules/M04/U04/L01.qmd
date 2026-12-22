@@ -50,21 +50,21 @@ Arqueas poseen membranas con lípidos unidos por enlaces éter a glicerol de est
 Recuerda de M01: ATP y gradientes acoplan procesos. Fuente de energía puede ser luz (fototrofía) o transformaciones químicas (quimiotrofía); fuente de electrones puede ser compuestos orgánicos o inorgánicos; fuente de carbono orgánica (heterotrofía) o CO2 (autotrofía). Son ejes distintos. Respiración utiliza cadena de transporte electrónico y aceptor final, que no necesariamente es oxígeno. Fermentación regenera cofactores mediante reacciones internas y obtiene ATP por fosforilación a nivel de sustrato en casos típicos. Respiración anaerobia y fermentación no son sinónimos. Nicho incluye recursos, condiciones, interacciones y espacio donde el organismo mantiene su población. La diversidad metabólica explica complementariedad en comunidades y ciclos biogeoquímicos.
 
 ### 4. Reproducción y crecimiento: modelo matemático ideal
-Fisión binaria divide una célula en dos hijas; duplicación de ADN y segregación son procesos coordinados, no mitosis eucariótica. Consideremos población abstracta N(t) con tasa específica neta constante r (tiempo⁻¹). Durante intervalo pequeño dt se esperan incrementos rN dt. Límite determinista $\dot N=rN$. Para N>0 se separan variables: $dN/N=r\,dt$, integramos desde N0 hasta N(t), $\ln N(t)-\ln N_0=rt$, exponenciamos $N=N_0 e^{rt}$. Si r>0, al imponer N=2N0 resulta tiempo de duplicación ln2/r. Si r=0 permanece; r<0 decrece. N=0 es solución cero. N es una esperanza o aproximación continua; no implica fracciones físicas de células. Este modelo es abstracto, no una receta de cultivo.
+Fisión binaria divide una célula en dos hijas; duplicación de ADN y segregación son procesos coordinados, no mitosis eucariótica. Consideremos población abstracta N(t) con tasa específica neta constante r (tiempo⁻¹). Durante intervalo pequeño dt se esperan incrementos rN dt. Límite determinista $\dot N=rN$. Para $N>0$ se separan variables: $\frac{dN}{N}=r\,dt$, integramos desde N0 hasta N(t), $\ln N(t)-\ln N_0=rt$, exponenciamos $N=N_0 e^{rt}$. Si $r>0$, al imponer $N=2N0$ resulta tiempo de duplicación ln2/r. Si $r=0$ permanece; $r<0$ decrece. $N=0$ es solución cero. N es una esperanza o aproximación continua; no implica fracciones físicas de células. Este modelo es abstracto, no una receta de cultivo.
 
 ### 5. Capacidad de carga y modelo logístico
-Suponemos tasa per cápita disminuye linealmente con N por limitación agregada: $\dot N=rN(1-N/K)$, r>0, K>0. K tiene unidades de N. No es ley universal: recursos, flujos y otros organismos pueden cambiar K. Para 0<N<K, separar
+Suponemos tasa per cápita disminuye linealmente con N por limitación agregada: $\dot N=rN(1-N/K)$, $r>0$, $K>0$. K tiene unidades de N. No es ley universal: recursos, flujos y otros organismos pueden cambiar K. Para $0<N<K$, separar
 
 $$\frac{dN}{N(1-N/K)}=\left(\frac1N+\frac1{K-N}\right)dN=r\,dt.$$
 
-Integrar $\ln N-\ln(K-N)=rt+C$, despejar razón $N/(K-N)=N_0 e^{rt}/(K-N_0)$ y resolver:
+Integrar $\ln N-\ln(K-N)=rt+C$, despejar razón $\frac{N}{K-N}=\frac{N_0 e^{rt}}{K-N_0}$ y resolver:
 
 $$N(t)=\frac{K}{1+(K/N_0-1)e^{-rt}}.$$
 
-La expresión también es válida para N0>K y t≥0. N0=K es equilibrio; N0=0 solución cero aparte. Para 0<N<K, derivada positiva; para N>K negativa. Así K atrae estados positivos, cero es inestable frente a incremento. Máxima tasa absoluta: derivar $f(N)=rN-rN^2/K$; $f'=r-2rN/K$, cero N=K/2, $f''=-2r/K<0$. No confundir tasa absoluta y per cápita.
+La expresión también es válida para $N0>K$ y $t\ge 0$. $N0=K$ es equilibrio; $N0=0$ solución cero aparte. Para 0<N<K, derivada positiva; para N>K negativa. Así K atrae estados positivos, cero es inestable frente a incremento. Máxima tasa absoluta: derivar $f(N)=rN-rN^2/K$; $f'=r-2rN/K$, cero $N=\frac{K}{2}$, $f''=\frac{-2r}{K}<0$. No confundir tasa absoluta y per cápita.
 
 ### 6. Observación y medida
-Microscopía cuenta objetos distinguibles; una colonia no equivale necesariamente a una célula (agrupaciones, viabilidad y condiciones de observación); señal óptica puede responder a turbidez, no solo número; ADN puede persistir cuando células ya no son viables. Si concentración C=250 objetos/mL y volumen V=2 mL, estimación N=CV=500 objetos bajo homogeneidad. Diferenciar unidades y muestreo. Modelos de crecimiento no estiman un r intrínseco si hay cambios de flujo, dispersión o medición. En el laboratorio usamos cantidades abstractas y fórmulas, no microorganismos reales.
+Microscopía cuenta objetos distinguibles; una colonia no equivale necesariamente a una célula (agrupaciones, viabilidad y condiciones de observación); señal óptica puede responder a turbidez, no solo número; ADN puede persistir cuando células ya no son viables. Si concentración $C=250$ objetos/mL y volumen $V=2$ mL, estimación $N=CV=500$ objetos bajo homogeneidad. Diferenciar unidades y muestreo. Modelos de crecimiento no estiman un r intrínseco si hay cambios de flujo, dispersión o medición. En el laboratorio usamos cantidades abstractas y fórmulas, no microorganismos reales.
 
 ## Nivel avanzado
 
@@ -80,18 +80,18 @@ La logística aparece en difusión de productos o crecimiento de población soci
 ## Práctica y cierre
 
 ### 10. Ejemplo guiado
-Población abstracta N0=100 unidades, K=500 y r=0,2 por unidad temporal. En t=0, denominador 1+4=5, N=100. Si N=250, tasa 0,2·250·(1−0,5)=25 unidades/tiempo. A t muy grande N→500. En modelo exponencial, N no se satura.
+Población abstracta $N0=100$ unidades, $K=500$ y $r=0,2$ por unidad temporal. En $t=0$, denominador $1+4=5$, $N=100$. Si $N=250$, tasa $0,2\cdot 250\cdot (1-0,5)=25$ unidades/tiempo. A t muy grande N→500. En modelo exponencial, N no se satura.
 
 ### 11. Ejercicios independientes
-1. Modelo abstracto N0=25, r=0,1, t=10: N exponencial.
-2. K=80, N=100, r=0,5: signo y valor de derivada logística.
+1. Modelo abstracto $N0=25$, $r=0,1$, $t=10$: N exponencial.
+2. $K=80$, $N=100$, $r=0,5$: signo y valor de derivada logística.
 3. Distingue marcador de ADN y viabilidad.
 
 <details>
 <summary>Soluciones paso a paso</summary>
 
-1. rt=1, N=25e≈67,96 unidades.
-2. Factor 1−100/80=−0,25; tasa=0,5·100·(−0,25)=−12,5 unidades/tiempo. Sistema retorna hacia K bajo modelo.
+1. $rt=1$, $N=25e\approx 67,96$ unidades.
+2. Factor $1-100/80=-0,25$; tasa=0,5·100·(−0,25)=−12,5 unidades/tiempo. Sistema retorna hacia K bajo modelo.
 3. ADN detectado es evidencia de molécula; viabilidad requiere capacidad funcional o reproductiva medida con método apropiado. No hay equivalencia lógica.
 
 </details>

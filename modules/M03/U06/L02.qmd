@@ -48,10 +48,10 @@ CRISPR designa arreglos repetitivos y espaciadores presentes en sistemas de defe
 Si un producto proteico participa en proceso normal, una perturbación puede modificar abundancia o actividad; medir fenotipo antes/después y comparar con controles ayuda a evaluar su papel. Perturbar secuencia en una CDS puede alterar marco, pero también quedar sin cambio o afectar procesamiento. Una perturbación de regulación puede cambiar expresión sin cortar ADN. La identidad de secuencia objetivo y el estado real de los productos deben verificarse independientemente. La inferencia se complica por cambios no previstos, respuestas a daño, compensación, población mixta y selección de células. Los controles conceptuales incluyen comparación apropiada sin perturbación objetivo y evidencia independiente del mecanismo; un solo ensayo no demuestra causalidad. Rescate de función en investigación, cuando es posible y seguro, aporta evidencia adicional, pero puede alterar dosis o introducir artefactos. No se dan procedimientos experimentales.
 
 ### 4. Fracción de resultados e incertidumbre
-Se considera un ejemplo ficticio de clasificación de lecturas donde 60 son clase A conservada, 25 B alterada y 15 C no clasificada. Proporción B sobre todas 0,25; entre clasificadas $25/(60+25)=0,2941$. Estas son cantidades diferentes; excluir C cambia denominador y puede sesgar si C no es aleatoria. Para n lecturas independientes con probabilidad p de resultado B, K suma indicadores, E[K]=np, Var[K]=np(1−p); Var[K/n]=p(1−p)/n. Con p=0,25,n=100, desviación ≈0,0433. Las lecturas de una molécula no son independientes y clases pueden confundirse. El cálculo no evalúa eficacia real, seguridad, tipo de cambio, ni permite diseñar intervenciones.
+Se considera un ejemplo ficticio de clasificación de lecturas donde 60 son clase A conservada, 25 B alterada y 15 C no clasificada. Proporción B sobre todas 0,25; entre clasificadas $\frac{25}{60+25}=0,2941$. Estas son cantidades diferentes; excluir C cambia denominador y puede sesgar si C no es aleatoria. Para n lecturas independientes con probabilidad p de resultado B, K suma indicadores, E[K]=np, $\operatorname{Var}[K]=np(1-p)$; $\operatorname{Var}[K/n]=\frac{p(1-p)}{n}$. Con $p=0,25,n=100$, desviación ≈0,0433. Las lecturas de una molécula no son independientes y clases pueden confundirse. El cálculo no evalúa eficacia real, seguridad, tipo de cambio, ni permite diseñar intervenciones.
 
 ### 5. De genotipo a función: un modelo de mezcla
-Supón población ficticia formada por dos estados, con fracción f del estado alterado y actividad media A1 por célula, resto A0. Promedio $\bar A=fA_1+(1-f)A_0$ si pesos por célula iguales. Para f=0,4, A1=2, A0=10, media 6,8. Un cambio medio no determina f o A1 separadamente. Si observamos 6,8 y conocemos A0=10, ecuación $f(A_1-10)=-3,2$. Con f=0,8, A1=6 también da 6,8. Identificabilidad requiere medir composición y actividad específica. Si f se estima por lecturas alélicas no se equivale automáticamente a fracción de células portadoras; número de copias y distribución influyen (U02.L02).
+Supón población ficticia formada por dos estados, con fracción f del estado alterado y actividad media A1 por célula, resto A0. Promedio $\bar A=fA_1+(1-f)A_0$ si pesos por célula iguales. Para $f=0,4$, $A1=2$, $A0=10$, media 6,8. Un cambio medio no determina f o A1 separadamente. Si observamos 6,8 y conocemos $A0=10$, ecuación $f(A_1-10)=-3,2$. Con $f=0,8$, $A1=6$ también da 6,8. Identificabilidad requiere medir composición y actividad específica. Si f se estima por lecturas alélicas no se equivale automáticamente a fracción de células portadoras; número de copias y distribución influyen (U02.L02).
 
 ### 6. Reproducibilidad y anotación
 Una relación gen-proteína requiere identificadores inequívocos: organismo, ensamblaje, cromosoma, hebra, gen, transcrito, CDS, versión y proteína. Para HBB consulta NCBI Gene ID 3043; revisa ubicación, tres exones, transcritos RefSeq y producto anotado. Anota fecha de consulta y versión de cada registro; no copies libros ni datos personales. Una secuencia FASTA comienza con cabecera y líneas de bases; para esta práctica las secuencias del notebook son inventadas (no guías ni objetivo de edición). Traducción de una CDS requiere orientación, marco y tabla genética; no concatenar gen completo. Si comparas variantes inventadas, declara referencia y convención, calcula únicamente cambio de codón bajo modelo. No se realiza edición ni se proponen dianas.
@@ -76,16 +76,16 @@ Un conjunto sintético incluye 120 lecturas, 84 clasificadas como referencia, 24
 <details>
 <summary>Solución paso a paso</summary>
 
-Sobre total, 24/120=0,20. Sobre clasificadas, total 84+24=108, 24/108=0,2222. No sabemos qué contienen las 12 inciertas; diferencia refleja denominador, no mejora de resultado.
+Sobre total, $\frac{24}{120}=0,20$. Sobre clasificadas, total $84+24=108$, $\frac{24}{108}=0,2222$. No sabemos qué contienen las 12 inciertas; diferencia refleja denominador, no mejora de resultado.
 </details>
 
 ### 11. Ejercicios independientes
-1. Si f=0,25, A0=12,A1=4, calcula actividad media.
+1. Si $f=0,25$, $A0=12,A1=4$, calcula actividad media.
 2. Un fragmento sintético CDS 5′-ATGGAATAA-3′. Compara con 5′-ATGGAGTAA-3′.
 <details>
 <summary>Soluciones</summary>
 
-1. 0,25×4+0,75×12=10. No se deduce unívocamente f de media sin A0 y A1.
+1. $0,25\times 4+0,75\times 12=10$. No se deduce unívocamente f de media sin A0 y A1.
 2. AUG GAA UAA y AUG GAG UAA: M E stop en ambos con código estándar; sustitución sinónima. No prueba igualdad de ARN, estabilidad o función.
 </details>
 

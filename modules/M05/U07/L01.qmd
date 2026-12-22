@@ -58,7 +58,7 @@ $$
 Y_i=T_iY_i(1)+(1-T_i)Y_i(0).
 $$
 
-Supuestos: tratamiento bien definido, consistencia, ausencia de interferencia entre unidades (versión simple SUTVA); si células comparten entorno, analizar unidad de asignación. Con asignación completa al azar de $n_1$ tratadas y $n_0=N-n_1$ controles, $\mathbb E[T_i]=n_1/N$. Estimador diferencia de medias observado:
+Supuestos: tratamiento bien definido, consistencia, ausencia de interferencia entre unidades (versión simple SUTVA); si células comparten entorno, analizar unidad de asignación. Con asignación completa al azar de $n_1$ tratadas y $n_0=N-n_1$ controles, $\mathbb E[T_i]=\frac{n_1}{N}$. Estimador diferencia de medias observado:
 
 $$
 \hat\tau=\frac1{n_1}\sum_i T_iY_i(1)-\frac1{n_0}\sum_i(1-T_i)Y_i(0).
@@ -77,7 +77,7 @@ $$
 Así insesgadez respecto a randomización no requiere normalidad de $Y$. Generalización a otras poblaciones requiere muestreo o supuestos adicionales. Observacionales no tienen esta garantía de asignación.
 
 ### 4. Lote y diseño factorial
-Supongamos Y=μ+τT+γB+ε con T,B indicadores 0/1. Si todas muestras control B=0 y todas tratadas B=1, entonces T=B y modelo μ+(τ+γ)T. Cualquier par (τ+c,γ−c) predice lo mismo; diseño no identificable. Balance: en cada lote incluir ambas condiciones; diferencia dentro de cada lote elimina γ aditivo. Si interacción τ depende de B, introducir $\beta_{TB}TB$ y estimar efectos por lote; requiere réplicas y ambas condiciones. Modelo factorial 2×2 tiene medias μ, μ+τ, μ+γ, μ+τ+γ+ι. Interacción (diferencia de diferencias):
+Supongamos $Y=\mu +\tau T+\gamma B+\epsilon $ con T,B indicadores 0/1. Si todas muestras control $B=0$ y todas tratadas $B=1$, entonces $T=B$ y modelo μ+(τ+γ)T. Cualquier par (τ+c,γ−c) predice lo mismo; diseño no identificable. Balance: en cada lote incluir ambas condiciones; diferencia dentro de cada lote elimina γ aditivo. Si interacción τ depende de B, introducir $\beta_{TB}TB$ y estimar efectos por lote; requiere réplicas y ambas condiciones. Modelo factorial 2×2 tiene medias μ, μ+τ, μ+γ, μ+τ+γ+ι. Interacción (diferencia de diferencias):
 
 $$
 \iota=\bar Y_{11}-\bar Y_{10}-\bar Y_{01}+\bar Y_{00}.
@@ -113,13 +113,13 @@ $$
 \operatorname{Var}(\bar Y_i\mid T)=\sigma_u^2+\frac{\sigma_e^2}{m},
 $$
 
-no $(\sigma_u^2+\sigma_e^2)/m$. Para $n$ donantes de $m$ células,
+no $\frac{\sigma_u^2+\sigma_e^2}{m}$. Para $n$ donantes de $m$ células,
 
 $$
 \operatorname{Var}(\bar Y\mid T)=\frac{\sigma_u^2}{n}+\frac{\sigma_e^2}{nm}.
 $$
 
-Si $m\to\infty$, queda $\sigma_u^2/n$. Efecto de diseño $1+(m-1)\mathrm{ICC}$ respecto a independencia falsa. Base de modelos mixtos (A03), no sustituye ajuste de donante.
+Si $m\to\infty$, queda $\frac{\sigma_u^2}{n}$. Efecto de diseño $1+(m-1)\mathrm{ICC}$ respecto a independencia falsa. Base de modelos mixtos (A03), no sustituye ajuste de donante.
 
 ### 6. Plan de análisis y trazabilidad
 Preespecificar estimando, tamaño de muestra y efecto relevante, exclusiones, calidad, lotes, aleatorización, faltantes, familia de pruebas, análisis primario y sensibilidad. Identificar diccionario: `sample_id` único, `donor_id`, condition, batch, time, measurement, unit. Registrar semilla y versión de código, no nombres personales. Dividir validación por unidad independiente. Un análisis exploratorio puede generar hipótesis, etiquetarlo como tal. 
@@ -138,18 +138,18 @@ En física se bloquea por instrumento/día; en economía se aleatoriza por congl
 ## Práctica y cierre
 
 ### 10. Ejemplo guiado
-Lote A control 10, condición 12; lote B control 15, condición 17 (medias ilustrativas). Diferencias dentro lotes 2 y 2, promedio 2. Si solo observamos control A=10 y condición B=17, diferencia 7=2 de efecto +5 de lote. No podemos separar sin datos cruzados o supuestos externos.
+Lote A control 10, condición 12; lote B control 15, condición 17 (medias ilustrativas). Diferencias dentro lotes 2 y 2, promedio 2. Si solo observamos control $A=10$ y condición $B=17$, diferencia $7=2$ de efecto +5 de lote. No podemos separar sin datos cruzados o supuestos externos.
 
 ### 11. Ejercicios independientes
-1. Medias de tabla 00=4,10=5,01=7,11=10: efectos principales en B=0/T=0 e interacción.
-2. $\sigma_u^2=3$, $\sigma_e^2=1$, m=20: ICC y varianza media donante.
+1. Medias de tabla $00=4,10=5,01=7,11=10$: efectos principales en $B=\frac{0}{T}=0$ e interacción.
+2. $\sigma_u^2=3$, $\sigma_e^2=1$, $m=20$: ICC y varianza media donante.
 3. 2 donantes por grupo con 500 células cada uno; identifica n experimental y riesgo de dividir células al azar para validación.
 
 <details>
 <summary>Soluciones paso a paso</summary>
 
-1. τ=5−4=1; γ=7−4=3; ι=10−5−7+4=2; efecto de T en B=1=3.
-2. ICC=3/(3+1)=0,75; Var media=3+1/20=3,05; independencia falsa daría 4/20=0,2.
+1. $\tau =5-4=1$; $\gamma =7-4=3$; $\iota =10-5-7+4=2$; efecto de T en $B=1=3$.
+2. ICC=3/(3+1)=0,75; Var media=3+1/20=3,05; independencia falsa daría $\frac{4}{20}=0,2$.
 3. Hay 2 donantes por grupo y 4 independientes, 2.000 células anidadas. Partición aleatoria por célula filtra características de donante entre conjuntos; separar donantes.
 
 </details>

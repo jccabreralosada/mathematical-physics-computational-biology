@@ -57,17 +57,17 @@ $$\frac{dS}{dt}=[b(p_2-p_0)-\mu_S]S,$$
 
 $$\frac{dD}{dt}=b(2p_0+p_1)S-\mu_D D.$$
 
-Los términos tienen unidades células/tiempo; $p_i$ es adimensional. No se incluye división de las diferenciadas ni transición inversa. Se supone tasa constante, independencia de eventos y ausencia de saturación. El modelo no asigna destinos de forma determinista a una sola célula; describe medias. Sumar ambos balances permite comprobar conservación contable: $d(S+D)/dt=b S-\mu_S S-\mu_D D$, pues $p_2-p_0+2p_0+p_1=1$.
+Los términos tienen unidades células/tiempo; $p_i$ es adimensional. No se incluye división de las diferenciadas ni transición inversa. Se supone tasa constante, independencia de eventos y ausencia de saturación. El modelo no asigna destinos de forma determinista a una sola célula; describe medias. Sumar ambos balances permite comprobar conservación contable: $\frac{d(S+D)}{dt}=b S-\mu_S S-\mu_D D$, pues $p_2-p_0+2p_0+p_1=1$.
 
 ### 4. Estado estacionario
-Para mantener $S=S_0>0$ se necesita $b(p_2-p_0)=\mu_S$. Si no hay pérdida de madres, $p_2=p_0$, y cualquier $S_0$ permanece constante en este modelo; no hay un mecanismo que restaure $S$ tras perturbación. Para $D$, sea $q=b(2p_0+p_1)S_0$ constante. Con $\mu_D>0$, el estado estacionario satisface $D_*=q/\mu_D$. Restar la ecuación estacionaria de la dinámica produce $d(D-D_*)/dt=-\mu_D(D-D_*)$. Integración:
+Para mantener $S=S_0>0$ se necesita $b(p_2-p_0)=\mu_S$. Si no hay pérdida de madres, $p_2=p_0$, y cualquier $S_0$ permanece constante en este modelo; no hay un mecanismo que restaure $S$ tras perturbación. Para $D$, sea $q=b(2p_0+p_1)S_0$ constante. Con $\mu_D>0$, el estado estacionario satisface $D_*=\frac{q}{\mu_D}$. Restar la ecuación estacionaria de la dinámica produce $\frac{d(D-D_*)}{dt}=-\mu_D(D-D_*)$. Integración:
 
 $$D(t)=D_*+[D(0)-D_*]e^{-\mu_Dt}.$$
 
-El estado $D_*$ es estable para perturbaciones de $D$ manteniendo $S_0$, porque el exponencial decrece. El tiempo característico $1/\mu_D$ tiene unidades de tiempo. No confundir condición estacionaria con ausencia de flujo: sigue entrando $q$ y saliendo $\mu_DD_*$.
+El estado $D_*$ es estable para perturbaciones de $D$ manteniendo $S_0$, porque el exponencial decrece. El tiempo característico $\frac{1}{\mu_D}$ tiene unidades de tiempo. No confundir condición estacionaria con ausencia de flujo: sigue entrando $q$ y saliendo $\mu_DD_*$.
 
 ### 5. Ejemplo cuantitativo
-Supongamos $S_0=100$ células, $b=0,5$ día$^{-1}$, $p_2=p_0=0,25$, $p_1=0,5$, $\mu_S=0$ y $\mu_D=0,1$ día$^{-1}$. Cada división aporta en media $2(0,25)+0,5=1$ diferenciada; $q=0,5(100)=50$ células/día. $D_*=50/0,1=500$ células. Si una perturbación deja $D(0)=300$, después de 5 días $D(5)=500-200e^{-0,5}=378,7$. El déficit es aún 121,3. La mitad del déficit desaparece cuando $e^{-0,1t}=1/2$, esto es $t=6,93$ días. Esta recuperación es una propiedad del modelo, no del conjunto de tejidos humanos.
+Supongamos $S_0=100$ células, $b=0,5$ día$^{-1}$, $p_2=p_0=0,25$, $p_1=0,5$, $\mu_S=0$ y $\mu_D=0,1$ día$^{-1}$. Cada división aporta en media $2(0,25)+0,5=1$ diferenciada; $q=0,5(100)=50$ células/día. $D_*=\frac{50}{0,1}=500$ células. Si una perturbación deja $D(0)=300$, después de 5 días $D(5)=500-200e^{-0,5}=378,7$. El déficit es aún 121,3. La mitad del déficit desaparece cuando $e^{-0,1t}=\frac{1}{2}$, esto es $t=6,93$ días. Esta recuperación es una propiedad del modelo, no del conjunto de tejidos humanos.
 
 ### 6. Medición del destino
 El seguimiento de linaje por marcas heredables o microscopía temporal relaciona progenitores y descendientes. La detección de un marcador aislado describe estado observado, no necesariamente ascendencia. Combinaciones de marcadores, morfología, posición y función ayudan a clasificar. La transcriptómica de célula única mide una muestra incompleta y ruidosa de ARN por célula; los perfiles reflejan estado en el momento de captura. La disociación puede afectar expresión y seleccionar supervivientes, por ejemplo perdiendo tipos frágiles; los porcentajes recuperados pueden no representar la muestra original. Comparar con histología o imagen y utilizar réplicas biológicas ayuda a interpretar.
@@ -81,7 +81,7 @@ Se puede representar una célula por vector de abundancias $(x_1,\ldots,x_G)$ de
 En una muestra agregada, si un gen tiene expresión media $x_S$ en madres y $x_D$ en diferenciadas y se supone igual contribución total de ARN por célula, el promedio es $\bar x=f x_S+(1-f)x_D$. Si $x_S=10$, $x_D=2$ y $f$ pasa de 0,1 a 0,3, la media pasa de $1+1,8=2,8$ a $3+1,4=4,4$ sin cambiar expresión dentro de tipo. El supuesto de igual ARN total importa: bibliotecas reales se ponderan de otra manera. Cambios de composición y cambios intracelulares pueden coexistir. En estudios inmunológicos se aplica el mismo cuidado a estados de células inmunes, que se estudiarán después de sus funciones normales; aquí no se interpretan datos de lupus o tumores.
 
 ### 9. Límites
-La respuesta de tejido puede involucrar retroalimentación del tamaño, señales inflamatorias, metabolismo y múltiples etapas de progenitores. El balance lineal no identifica cada tasa a partir de $D_*$; medir 500 solo restringe $q/\mu_D$. Si se conoce el tiempo de relajación puede estimarse $\mu_D$ en el modelo, pero esta identificación falla si la entrada cambia. Un modelo de estados continuos tampoco captura necesariamente los eventos aleatorios importantes cuando hay pocas células.
+La respuesta de tejido puede involucrar retroalimentación del tamaño, señales inflamatorias, metabolismo y múltiples etapas de progenitores. El balance lineal no identifica cada tasa a partir de $D_*$; medir 500 solo restringe $\frac{q}{\mu_D}$. Si se conoce el tiempo de relajación puede estimarse $\mu_D$ en el modelo, pero esta identificación falla si la entrada cambia. Un modelo de estados continuos tampoco captura necesariamente los eventos aleatorios importantes cuando hay pocas células.
 
 ## Práctica y cierre
 
@@ -100,7 +100,7 @@ $p_1=1-0,4-0,3=0,3$. Tasa neta $0,8(0,4-0,3)-0,08=0$. Por tanto $S$ permanece co
 <details>
 <summary>Soluciones</summary>
 
-1. $D_*=72/0,2=360$, $\tau=1/0,2=5$ días.
+1. $D_*=\frac{72}{0,2}=360$, $\tau=\frac{1}{0,2}=5$ días.
 2. Inicial $0,2(12)+0,8(4)=5,6$. Final $0,5(12)+0,5(4)=8$. Cambió composición, no necesariamente expresión individual.
 </details>
 

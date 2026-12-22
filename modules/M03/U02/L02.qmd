@@ -50,15 +50,15 @@ En una CDS, sustitución puede ser sinónima, missense (otro aminoácido), nonse
 Cambios espontáneos incluyen desaminación, pérdida de bases y errores de replicación. Agentes físicos o químicos pueden generar otras lesiones. BER (reparación por escisión de base) reconoce ciertas bases anómalas mediante glucosilasas, remueve la base, procesa el sitio abásico, repone nucleótido y sella. NER (escisión de nucleótidos) reconoce lesiones que distorsionan hélice u obstaculizan transcripción, retira un tramo y resintetiza usando la otra cadena. MMR reconoce apareamientos incorrectos o pequeños lazos tras replicación y dirige eliminación de tramo de cadena recién sintetizada mediante señales dependientes del organismo. Reparación directa puede revertir ciertas modificaciones sin cortar tramo. DSB, rotura de doble cadena, puede repararse por unión de extremos (NHEJ, que puede ser precisa o presentar indels) o recombinación homóloga (HR) usando molde homólogo, típicamente cromátida hermana en S/G2. Estas rutas no son equivalentes; disponibilidad de molde, fase, cromatina y tipo de lesión influyen. Una ruta no garantiza resultado exacto.
 
 ### 4. Marco de lectura y longitud
-Sea una secuencia codificante organizada en tripletes desde un origen fijo. Después de insertar k bases antes de una posición, el índice de las bases subsiguientes aumenta k. Los límites de codón se mantienen relativos a las bases originales si $k\equiv0\pmod3$; por división euclídea $k=3q+r$ con r=0,1,2, solo r=0 preserva fase. Deleción tiene efecto de desplazamiento −k. Esto no significa que una inserción múltiplo de tres sea inofensiva: puede cambiar aminoácidos en unión, introducir parada o alterar motivos. En región no codificante se evalúan otros mecanismos. Un indel en mitad de codón puede cambiar codones cercanos incluso si preserva fase global. 
+Sea una secuencia codificante organizada en tripletes desde un origen fijo. Después de insertar k bases antes de una posición, el índice de las bases subsiguientes aumenta k. Los límites de codón se mantienen relativos a las bases originales si $k\equiv0\pmod3$; por división euclídea $k=3q+r$ con $r=0,1,2$, solo $r=0$ preserva fase. Deleción tiene efecto de desplazamiento −k. Esto no significa que una inserción múltiplo de tres sea inofensiva: puede cambiar aminoácidos en unión, introducir parada o alterar motivos. En región no codificante se evalúan otros mecanismos. Un indel en mitad de codón puede cambiar codones cercanos incluso si preserva fase global. 
 
 ### 5. Fracción alélica y dosis ideal
-En un locus diploide heterocigoto puro AB, si todas las moléculas son muestreadas con igual probabilidad, fracción de lecturas B esperada 1/2. Si una mezcla de células ha fracción f heterocigota y resto AA, con dos copias por célula, copias B esperadas por N células $fN$ sobre $2N$: $VAF=f/2$. Si f=0,30, VAF=0,15. Para mezcla de poblaciones con número de copias total $C_i$ y copias alternativas $A_i$,
+En un locus diploide heterocigoto puro AB, si todas las moléculas son muestreadas con igual probabilidad, fracción de lecturas B esperada 1/2. Si una mezcla de células ha fracción f heterocigota y resto AA, con dos copias por célula, copias B esperadas por N células $fN$ sobre $2N$: $VAF=\frac{f}{2}$. Si $f=0,30$, VAF=0,15. Para mezcla de poblaciones con número de copias total $C_i$ y copias alternativas $A_i$,
 $$v=\frac{\sum_i f_i A_i}{\sum_i f_i C_i}.$$
-Se deriva contando copias por N y cancelando N. Ejemplo: 50 % AA (C=2,A=0), 50 % AAB (C=3,A=1): 0,5/(1+1,5)=0,20. No es 0,25. Sesgo de mapeo, pérdida alélica, amplificación y ploidía modifican el modelo. Los ejemplos son sintéticos, no análisis de ningún paciente.
+Se deriva contando copias por N y cancelando N. Ejemplo: 50 % AA $(C=2,A=0)$, 50 % AAB $(C=3,A=1)$: $\frac{0,5}{1+1,5}=0,20$. No es 0,25. Sesgo de mapeo, pérdida alélica, amplificación y ploidía modifican el modelo. Los ejemplos son sintéticos, no análisis de ningún paciente.
 
 ### 6. Señal de número de copias
-En un escenario ideal con cobertura proporcional al número de copias y referencia diploide, razón R=C/2; log₂ R=0 para dos copias, −1 para una, log₂(3/2)=0,585 para tres. Para mezcla 25 % con tres copias y resto diploide, media 2,25 y R=1,125, log₂ R≈0,170. Desviación reducida no significa cambio pequeño en todas las células. Cobertura real depende de composición GC, repetición, longitud y normalización. Debe verificarse profundidad y otras medidas.
+En un escenario ideal con cobertura proporcional al número de copias y referencia diploide, razón $R=\frac{C}{2}$; log₂ $R=0$ para dos copias, −1 para una, $\log_{2}(3/2)=0,585$ para tres. Para mezcla 25 % con tres copias y resto diploide, media 2,25 y $R=1,125$, log₂ $R\approx 0,170$. Desviación reducida no significa cambio pequeño en todas las células. Cobertura real depende de composición GC, repetición, longitud y normalización. Debe verificarse profundidad y otras medidas.
 
 **Posición, alelo y evento.** Una sustitución puede escribirse, en un referente de hebra positiva, como posición 12 A→G. Si se informa en hebra complementaria el cambio físico se lee T→C, con la posición referida a esa representación; no son dos eventos distintos. En repeticiones cortas, dos representaciones equivalentes de un indel pueden desplazar la coordenada manteniendo idéntica secuencia final. Por ejemplo, AAAA con pérdida de una A produce AAA cualquiera que sea la A eliminada. Por eso se normalizan variantes a una referencia y convención, y los módulos M07–M09 introducen formatos y normalización formal. Dos indels que producen misma longitud no son necesariamente la misma secuencia. Una comparación por dosis tampoco revela orientación. Examinar evidencia de lecturas que atraviesan límites y controles de cobertura facilita contrastar las hipótesis; no se atribuye una lesión o reparación concreta solo a la notación de la variante.
 
@@ -68,7 +68,7 @@ En un escenario ideal con cobertura proporcional al número de copias y referenc
 Una prueba de reparación puede medir disminución temporal de lesiones, frecuencia de productos de reparación o recuperación de función. Son observables distintos: desaparición de marcador de daño puede deberse a eliminación de células o cambios de accesibilidad. Un patrón de sustituciones en muchos loci puede sugerir procesos mutacionales; se necesitan contexto de secuencia, oportunidades y alternativas antes de inferir mecanismos. La muestra final contiene eventos que sobrevivieron y fueron detectados, no todos los que ocurrieron. 
 
 ### 8. Incertidumbre de muestreo
-Si n lecturas idealmente independientes cubren un sitio con fracción verdadera v, número K de alternativas tiene expectativa nv y varianza nv(1−v), porque K suma n indicadores de Bernoulli. Proporción K/n tiene varianza $v(1-v)/n$. Para v=0,2 y n=100, desviación estándar 0,04. No es un intervalo clínico ni contempla errores y duplicados; dos lecturas derivadas de la misma molécula no son observaciones independientes. Los módulos de secuenciación y estadística desarrollarán modelos de error, calidad e inferencia. 
+Si n lecturas idealmente independientes cubren un sitio con fracción verdadera v, número K de alternativas tiene expectativa nv y varianza nv(1−v), porque K suma n indicadores de Bernoulli. Proporción K/n tiene varianza $\frac{v(1-v)}{n}$. Para $v=0,2$ y $n=100$, desviación estándar 0,04. No es un intervalo clínico ni contempla errores y duplicados; dos lecturas derivadas de la misma molécula no son observaciones independientes. Los módulos de secuenciación y estadística desarrollarán modelos de error, calidad e inferencia. 
 
 ### 9. Límites y errores
 No asumas que una diferencia respecto a referencia es patogénica. Un CNV no implica cambio proporcional en expresión. Los reordenamientos pueden tener efectos sin variar cantidad. Las lesiones pueden afectar medición sin generar variante; mutación fija no informa por sí sola ruta fallida. Los modelos de fracción alélica no sustituyen revisión de calidad, contexto biológico y validación.
@@ -80,7 +80,7 @@ Para una mezcla 60 % AA y 40 % ABB, calcula VAF ideal B y log₂ dosis respecto 
 <details>
 <summary>Solución paso a paso</summary>
 
-Copias B medias 0,6×0+0,4×2=0,8. Copias totales 0,6×2+0,4×3=2,4. VAF=0,8/2,4=1/3. Dosis 2,4/2=1,2, log₂(1,2)≈0,263. VAF y dosis responden preguntas diferentes.
+Copias B medias $0,6\times 0+0,4\times 2=0,8$. Copias totales $0,6\times 2+0,4\times 3=2,4$. VAF=0,8/2,4=1/3. Dosis $\frac{2,4}{2}=1,2$, $\log_{2}(1,2)\approx 0,263$. VAF y dosis responden preguntas diferentes.
 </details>
 
 ### 11. Ejercicios independientes
@@ -89,8 +89,8 @@ Copias B medias 0,6×0+0,4×2=0,8. Copias totales 0,6×2+0,4×3=2,4. VAF=0,8/2,4
 <details>
 <summary>Soluciones</summary>
 
-1. 7=3×2+1, altera fase de bases posteriores; 9=3×3 preserva fase, no garantiza función.
-2. v=0,2/2=0,10; esperanza=20. Variabilidad de muestreo y sesgo pueden cambiar lo observado.
+1. $7=3\times 2+1$, altera fase de bases posteriores; $9=3\times 3$ preserva fase, no garantiza función.
+2. $v=\frac{0,2}{2}=0,10$; esperanza=20. Variabilidad de muestreo y sesgo pueden cambiar lo observado.
 </details>
 
 ### 12. Integración
