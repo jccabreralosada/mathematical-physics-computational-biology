@@ -52,7 +52,7 @@ La accesión (accession) identifica un registro dentro de un sistema; puede tene
 
 ### 4. Relaciones y cardinalidad
 
-En una tabla, un gen G puede enlazar transcritos T1 y T2, y ambos producir proteínas distintas o compartir producto. La relación gen-transcrito es uno a muchos. La correspondencia entre bases no siempre es biyectiva (uno a uno e invertible). Si el objetivo es contar genes, agrupar primero por gen; si el objetivo es isoformas, conservar el transcrito.
+En una tabla, un gen G puede enlazar transcritos T1 y T2, y ambos producir proteínas distintas o compartir producto. La relación gen-transcrito es uno a muchos. La correspondencia entre bases no siempre es biyectiva (uno a uno e invertible). Si el objetivo es contar genes, agrupar primero por gen; si el objetivo es isoformas, conservar el transcrito. En la relación ficticia $R=\{(G_1,T_1),(G_1,T_2)\}$, el número de filas es $|R|=2$, pero las cardinalidades (números de elementos distintos) de sus proyecciones son $|\pi_G(R)|=1$ y $|\pi_T(R)|=2$. Agrupar por gen evita contabilizar dos veces la misma entidad.
 
 ### 5. Anotación y evidencia
 

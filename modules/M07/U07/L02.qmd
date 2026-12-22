@@ -52,7 +52,13 @@ Consulta ACGTAC; candidatos: ACGTAC (identidad), ACGAC (hueco), TTACGTGG (segmen
 
 ### 4. Resultados matemáticos
 
-En consulta idéntica, ambas puntuaciones son 12. Para la cadena con una deleción, cinco coincidencias y un hueco dan 8 global; el óptimo se verifica en código. Un segmento local puede puntuar más que el global cuando extremos penalizan. La identidad exacta no debe ser menor que la puntuación de ningún otro candidato de longitud igual bajo esos parámetros.
+En consulta idéntica, ambas puntuaciones son 12. Para la cadena con una deleción, cinco coincidencias y un hueco dan puntuación global 8; el óptimo se verifica en código. Con $m$ coincidencias, $d$ discrepancias y $h$ columnas con hueco, la puntuación lineal del alineamiento reconstruido es
+
+$$
+S=2m-d-2h.
+$$
+
+En la deleción, $S=2(5)-0-2(1)=8$. Un segmento local puede puntuar más que el global cuando extremos penalizan. La identidad exacta no debe ser menor que la puntuación de ningún otro candidato de longitud igual bajo esos parámetros.
 
 ### 5. Control de invariantes
 
