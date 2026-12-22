@@ -1,0 +1,133 @@
+---
+id: "M08.U04.L01"
+title: "Mapeo: índices, semillas y ambigüedad"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M08.U03.L02"]
+objectives: [{"id": "M08.U04.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir alineamiento exacto, heurística e índice"}, {"id": "M08.U04.L01.O02", "level": "rigorous", "critical": true, "description": "Derivar costo de búsqueda y candidatos en ambas hebras"}, {"id": "M08.U04.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar MAPQ, repetición y referencias"}]
+sources: ["bwa_mem2_docs", "bowtie2_docs", "minimap2_docs", "hts_specs"]
+assets: ["assets/m08/l07.png"]
+labs: ["M08.LAB04"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M08](../index.qmd) › [U04](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M08.U04.L01 · 150 min orientativos.** Conecta con M07 (formatos, probabilidad y alineamientos).
+
+- Distinguir alineamiento exacto, heurística e índice.
+- Derivar costo de búsqueda y candidatos en ambas hebras.
+- Interpretar MAPQ, repetición y referencias.
+
+## Nivel fundamental
+
+### 1. Motivación: localizar una lectura
+
+Mapeo busca posiciones de origen plausibles respecto a referencia, usando alineamiento y puntuación. Programación dinámica exacta de M07 no siempre es eficiente frente a referencias extensas. Un índice organiza referencia para reducir candidatos; no es un índice de muestra.
+
+### 2. Semillas e índices
+
+Semilla (seed) es fragmento corto utilizado para hallar candidatos; k-mer es palabra de k letras. Índice invertido relaciona palabras con posiciones. FM-index es índice comprimido de texto; minimizadores seleccionan palabras según ventanas y orden. Son ideas de reducción de búsqueda, no equivalentes.
+
+![Esquema de una palabra repetida en dos posiciones de referencia.](../../../assets/m08/l07.png){fig-alt="Esquema de una palabra repetida en dos posiciones de referencia."}
+
+## Nivel riguroso
+
+### 3. Búsqueda exhaustiva
+
+Referencia de longitud $G$ y lectura $L\le G$: hay $G-L+1$ inicios por hebra. Comparar todas las letras requiere a lo sumo $(G-L+1)L$ comparaciones simples por hebra. Indexar palabras de longitud k examina $G-k+1$ ventanas y reutiliza trabajo. No afirmar complejidad del alineador real a partir de esta cota: memoria, repeticiones y extensión cambian costo.
+
+### 4. Cadenas de semillas y extensión
+
+Una heurística puede reunir coincidencias compatibles, encadenarlas y extender por modelos de sustitución/huecos. Si una lectura carece de la semilla elegida en su origen real, se puede perder alineamiento válido. La reducción de búsqueda puede sacrificar garantía de óptimo. Los alineadores adaptan criterios a perfil de error.
+
+### 5. Orientación y empate
+
+Buscar lectura directa y reverso complementario. Distinguir posición, hebra y puntuación. Una secuencia palindrómica puede coincidir en ambos sentidos en una posición; posición única, orientación ambigua. El modelo enumera coincidencias exactas; no implementa tolerancia a error.
+
+### 6. Calidad de mapeo
+
+Si $p_{\rm map}$ es probabilidad estimada de asignación incorrecta, escala idealizada
+
+$$
+\operatorname{MAPQ}=-10\log_{10}p_{\rm map}.
+$$
+
+Empate en repeticiones pone en duda unicidad. Los valores dependen del alineador y modelo. MAPQ 255 indica no disponible en SAM, no confianza perfecta. No convertir diferencias de score en probabilidades sin modelo calibrado.
+
+## Nivel avanzado
+
+### 7. Elegir alineador
+
+BWA-MEM2 y Bowtie2 son opciones habituales para lecturas cortas contra referencia; Minimap2 ofrece modos para datos distintos, incluidas lecturas largas y alineamientos empalmados. Elegir por tarea, tipo de lectura, referencia y empalme; no intercambiables sin validar. En M10 los saltos de intrones exigen mapeo apropiado.
+
+### 8. Aplicación biológica
+
+Repetición en contig artificial produce varias posiciones compatibles con lectura corta. Flancos observados pueden distinguirla, pero no si se pierden por recorte. No confundir mapeo múltiple y moléculas duplicadas.
+
+### 9. Transferencia
+
+Ejecuta búsqueda exacta, compara hits de ambas hebras y prueba una discrepancia. Fracaso de coincidencia exacta no demuestra inexistencia de alineamiento aproximado. Registra referencias e índices.
+
+### 10. Lecturas y evidencia
+
+[@bwa_mem2_docs] · [@bowtie2_docs] · [@minimap2_docs] · [@hts_specs]. Figuras y ejemplos originales; consulta las referencias según el tema.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+G=100 y L=10: 91 inicios, hasta 910 comparaciones por hebra.
+
+### 12. Práctica independiente
+
+Una lectura exacta tiene dos posiciones válidas de igual score; otra no tiene coincidencia exacta. ¿Qué se concluye?
+
+<details>
+<summary>Solución razonada</summary>
+
+El empate indica ambigüedad; falta de coincidencia exacta no excluye alineamiento aproximado. Requiere evaluación adicional.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [U04 del laboratorio](../lab.qmd#u04). Ejecuta desde un kernel limpio y prueba otra entrada; entrega la salida y explica límites.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas nuevos y defensa reproducible de supuestos. Evaluación en chat tras autorización formal del estudio; no se publica su solucionario.
+
+### 15. Cierre y continuidad
+
+Reformula el concepto, reconstruye el ejemplo sin código y explica una limitación. Usa [repaso y formulario](../review.qmd) para recuperación activa los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U04 · Mapeo a referencia y archivos de alineamiento](index.qmd)
+
+[Siguiente: L02 · SAMtools, banderas, profundidad y estadísticas →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -1,0 +1,133 @@
+---
+id: "M08.U01.L02"
+title: "Sanger, NGS, Illumina, PacBio y Nanopore"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M08.U01.L01"]
+objectives: [{"id": "M08.U01.L02.O01", "level": "fundamental", "critical": true, "description": "Comparar principios físicos de tecnologías de secuenciación"}, {"id": "M08.U01.L02.O02", "level": "rigorous", "critical": true, "description": "Derivar un modelo idealizado de consenso"}, {"id": "M08.U01.L02.O03", "level": "advanced", "critical": false, "description": "Elegir criterios de comparación según pregunta y límites"}]
+sources: ["sanger1977", "illumina_sbs", "pacbio_hifi", "nanopore_tech"]
+assets: ["assets/m08/l02.png"]
+labs: ["M08.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M08](../index.qmd) › [U01](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M08.U01.L02 · 150 min orientativos.** Conecta con M07 (formatos, probabilidad y alineamientos).
+
+- Comparar principios físicos de tecnologías de secuenciación.
+- Derivar un modelo idealizado de consenso.
+- Elegir criterios de comparación según pregunta y límites.
+
+## Nivel fundamental
+
+### 1. Motivación: inferir una señal
+
+Sanger y las tecnologías masivamente paralelas difieren en señal, longitud y estructura de errores. NGS (next-generation sequencing, secuenciación de nueva generación) suele designar secuenciación paralela a gran escala; es una categoría histórica, no mecanismo físico único.
+
+### 2. Principios de lectura
+
+Sanger infiere orden a partir de fragmentos terminados en diferentes posiciones separados por longitud, con señal de color en un electroferograma (intensidad frente a migración). Illumina usa SBS (sequencing by synthesis, secuenciación por síntesis) con detección óptica de incorporaciones en ciclos paralelos. PacBio usa SMRT (single-molecule real-time, tiempo real de molécula única) y HiFi obtiene consenso de múltiples observaciones de una molécula. Oxford Nanopore interpreta cambios de corriente iónica asociados al paso de una molécula por un poro. Comparación conceptual, no preparación de muestras.
+
+![Modelo de consenso binario ideal frente a error perfectamente correlacionado.](../../../assets/m08/l02.png){fig-alt="Modelo de consenso binario ideal frente a error perfectamente correlacionado."}
+
+## Nivel riguroso
+
+### 3. Modelo de observación
+
+Esquematizamos señal $Y$ condicionada por secuencia $X$ mediante $P(Y\mid X)$. El basecaller estima secuencia compatible con señal y puede proporcionar calidad. El ruido y errores sistemáticos dependen de tecnología y modelo; FASTQ no contiene necesariamente señales instrumentales. En Nanopore interviene el contexto de bases en la corriente; no es una correspondencia de un pico con una letra.
+
+### 4. Consenso idealizado
+
+Para tres observaciones binarias independientes, cada una con error $p$, una mayoría equivocada requiere dos o tres errores. Por binomial:
+
+$$
+P_{\rm err}=3p^2(1-p)+p^3.
+$$
+
+Con $p=0{,}1$, resulta $0{,}028$. Modelo binario ilustrativo, no estimación comercial ni modelo completo de ADN de cuatro bases. Para alfabeto real importan los tipos de sustitución, calidad, alineación y dependencia. Con error perfectamente correlacionado, repetir no reduce ese error.
+
+### 5. Longitud y precisión
+
+Lecturas cortas permiten grandes colecciones de fragmentos; las largas pueden atravesar repeticiones y conectar variantes. Perfiles de sustitución e indels (inserciones y deleciones) dependen de métodos y versiones. HiFi y modelos modernos de Nanopore cambian con instrumento, software, biblioteca y muestra: no asignar una tasa fija por marca.
+
+### 6. Comparar mediciones
+
+Sanger puede ser adecuado para una secuencia localizada; NGS facilita escala. Lecturas largas pueden proporcionar contexto de regiones repetidas. Comparar distribución de longitud, bases útiles, calidad calibrada, cobertura y recursos computacionales, no solo número de lecturas. Longitud nominal no garantiza longitud efectiva.
+
+## Nivel avanzado
+
+### 7. Homopolímeros y repeticiones
+
+Homopolímero es serie de una misma base, por ejemplo AAAA; error de longitud puede aparecer como indel. Repetición genómica es una región que aparece varias veces en referencia aunque no sea homopolímero. El sesgo de medición y ambigüedad de mapeo son mecanismos diferentes que pueden coexistir.
+
+### 8. Aplicación biológica
+
+Un segmento artificial con dos regiones repetidas y flancos distintos ilustra por qué leer más allá de la repetición puede aportar contexto. No es recomendación universal ni valida variantes. M09 desarrollará ensamblaje.
+
+### 9. Transferencia
+
+Construye matriz tecnología × señal × longitud × estructura del error × tarea. Explica qué observación se repite en consenso y qué sesgo seguiría presente.
+
+### 10. Lecturas y evidencia
+
+[@sanger1977] · [@illumina_sbs] · [@pacbio_hifi] · [@nanopore_tech]. Figuras y ejemplos originales; consulta las referencias según el tema.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Con error independiente 0,2, tres observaciones binarias dan error por mayoría 0,104.
+
+### 12. Práctica independiente
+
+Si los tres errores están perfectamente correlacionados y su probabilidad marginal es 0,2, ¿cuál es el error por mayoría?
+
+<details>
+<summary>Solución razonada</summary>
+
+0,2. El supuesto de independencia de la binomial falla; repetir el mismo error no aporta información independiente.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [U01 del laboratorio](../lab.qmd#u01). Ejecuta desde un kernel limpio y prueba otra entrada; entrega la salida y explica límites.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas nuevos y defensa reproducible de supuestos. Evaluación en chat tras autorización formal del estudio; no se publica su solucionario.
+
+### 15. Cierre y continuidad
+
+Reformula el concepto, reconstruye el ejemplo sin código y explica una limitación. Usa [repaso y formulario](../review.qmd) para recuperación activa los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Extracción, bibliotecas y procedencia](L01.qmd)
+
+[Siguiente: U02 · Lecturas, calidad probabilística y cobertura →](../U02/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -1,0 +1,32 @@
+---
+title: "De la muestra a las tecnologías de secuenciación"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M08](../index.qmd) › U01
+:::
+
+<!-- study-location:end -->
+
+**M08.U01 · 5 horas orientativas.**
+
+- [Extracción, bibliotecas y procedencia](L01.qmd) (150 min)
+- [Sanger, NGS, Illumina, PacBio y Nanopore](L02.qmd) (150 min)
+
+## Síntesis y transferencia
+
+Distinguir muestra, molécula, biblioteca y lectura; Relacionar rendimiento, representatividad y sesgo de selección; Diseñar trazabilidad con réplicas y controles; Comparar principios físicos de tecnologías de secuenciación; Derivar un modelo idealizado de consenso; Elegir criterios de comparación según pregunta y límites. Verifica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: M08 · Secuenciación y procesamiento](../index.qmd)
+
+[Siguiente: L01 · Extracción, bibliotecas y procedencia →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -1,0 +1,133 @@
+---
+id: "M08.U01.L01"
+title: "Extracción, bibliotecas y procedencia"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M07.U02.L01", "M07.U03.L01", "M07.U04.L01"]
+objectives: [{"id": "M08.U01.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir muestra, molécula, biblioteca y lectura"}, {"id": "M08.U01.L01.O02", "level": "rigorous", "critical": true, "description": "Relacionar rendimiento, representatividad y sesgo de selección"}, {"id": "M08.U01.L01.O03", "level": "advanced", "critical": false, "description": "Diseñar trazabilidad con réplicas y controles"}]
+sources: ["illumina_sbs", "galaxy_qc", "fastq_paper"]
+assets: ["assets/m08/l01.png"]
+labs: ["M08.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M08](../index.qmd) › [U01](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M08.U01.L01 · 150 min orientativos.** Conecta con M07 (formatos, probabilidad y alineamientos).
+
+- Distinguir muestra, molécula, biblioteca y lectura.
+- Relacionar rendimiento, representatividad y sesgo de selección.
+- Diseñar trazabilidad con réplicas y controles.
+
+## Nivel fundamental
+
+### 1. Motivación: cadena de medición
+
+Secuenciar significa inferir orden de nucleótidos a partir de señales. La extracción separa ácidos nucleicos del material biológico; una biblioteca es el conjunto de moléculas preparadas para que el instrumento pueda reconocerlas. Ni una molécula extraída ni una lectura equivalen necesariamente a una célula. Estudiamos principios y consecuencias computacionales, no protocolos operativos de laboratorio.
+
+### 2. Biblioteca y señal
+
+Muestra → extracción → biblioteca → instrumento → señal → inferencia de bases (basecalling) → FASTQ → control y mapeo. Un adaptador es una secuencia técnica vinculada a la lectura de bibliotecas. Un índice o barcode (código de barras) permite asociar señales a bibliotecas. Una UMI (unique molecular identifier, identificador molecular único) puede ayudar a distinguir moléculas originales de copias técnicas cuando el diseño lo permite. No confundir índice de muestra con UMI.
+
+![Cadena de medición y posibles sesgos antes de obtener lecturas.](../../../assets/m08/l01.png){fig-alt="Cadena de medición y posibles sesgos antes de obtener lecturas."}
+
+## Nivel riguroso
+
+### 3. Rendimiento y selección
+
+Si hay $N$ moléculas y la molécula $i$ entra en la biblioteca con probabilidad $r_i$, el número seleccionado $K$ cumple $\mathbb E[K]=\sum_{i=1}^N r_i$, por linealidad de esperanza. No exige independencia. Un rendimiento alto no implica representatividad: si la recuperación depende de longitud, composición o estado molecular, las frecuencias relativas pueden cambiar. El estimando (cantidad objetivo de inferencia) depende del diseño.
+
+### 4. Sesgo de composición
+
+Sean categorías artificiales A y B con proporciones originales $(p,1-p)$ y probabilidades de inclusión $r_A,r_B$. Por Bayes, la probabilidad de A entre seleccionadas es
+
+$$
+p_{\rm sel}=\frac{p r_A}{p r_A+(1-p)r_B}.
+$$
+
+Con $p=0{,}5$, $r_A=0{,}8$ y $r_B=0{,}2$, resulta $0{,}8$. No es cambio en abundancia original. Si ambos rendimientos son iguales se conserva la proporción de la población seleccionada. Sin conocer rendimientos no se identifica la composición inicial.
+
+### 5. Multiplicidad
+
+En bibliotecas que incluyen amplificación, varias lecturas pueden provenir de la misma molécula. Un duplicado puede reflejar copia técnica o coincidencia genuina de fragmentos; coordenadas idénticas no prueban origen común. Marcarlos o excluirlos depende del ensayo, particularmente cuando se esperan muchas moléculas iguales. No reemplazar diversidad molecular por conteo bruto de lecturas.
+
+### 6. Procedencia
+
+Demultiplexar significa separar registros por índice de biblioteca usando señal y reglas documentadas. Error de asignación, intercambio de índice o metadatos equivocados pueden mezclar muestras. Conserva ID estable, réplica, biblioteca, lote, plataforma, modo de lectura, referencia cuando proceda, versión y huella de archivos. No inventar metadatos faltantes.
+
+## Nivel avanzado
+
+### 7. Unidades e independencia
+
+Réplica biológica es una unidad biológica independiente según diseño; réplica técnica repite medición de la misma unidad. Para variación entre donantes no se cuentan millones de lecturas como millones de donantes. Efectos de lote (batch effects) son diferencias técnicas sistemáticas entre grupos de procesamiento.
+
+### 8. Aplicación biológica
+
+Una biblioteca simulada de ADN o ARN de células puede presentar distinta recuperación por categoría. Los datos no representan experimentos reales ni permiten recomendar condiciones de extracción. Se conserva el contexto de unidad de análisis para M10 y M11.
+
+### 9. Transferencia
+
+Diseña una tabla de dos muestras y dos bibliotecas por muestra; comprueba claves y cardinalidad. Distingue rendimiento, calidad, representatividad y número de moléculas. Conserva originales y una relación de productos derivados.
+
+### 10. Lecturas y evidencia
+
+[@illumina_sbs] · [@galaxy_qc] · [@fastq_paper]. Figuras y ejemplos originales; consulta las referencias según el tema.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Con 500 moléculas A y 500 B, probabilidades de inclusión 0,8 y 0,2, conteos esperados 400 y 100: composición esperada 0,8 frente a 0,5 original.
+
+### 12. Práctica independiente
+
+Dos bibliotecas del mismo donante generan 500 y 800 lecturas. ¿Cuántas réplicas biológicas representan? ¿Qué ocurre si ambos rendimientos son 0,2?
+
+<details>
+<summary>Solución razonada</summary>
+
+Un donante, no 1300 réplicas. Si las probabilidades de inclusión son iguales, la proporción de la población seleccionada conserva la inicial, aunque disminuya el rendimiento.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [U01 del laboratorio](../lab.qmd#u01). Ejecuta desde un kernel limpio y prueba otra entrada; entrega la salida y explica límites.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas nuevos y defensa reproducible de supuestos. Evaluación en chat tras autorización formal del estudio; no se publica su solucionario.
+
+### 15. Cierre y continuidad
+
+Reformula el concepto, reconstruye el ejemplo sin código y explica una limitación. Usa [repaso y formulario](../review.qmd) para recuperación activa los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U01 · De la muestra a las tecnologías de secuenciación](index.qmd)
+
+[Siguiente: L02 · Sanger, NGS, Illumina, PacBio y Nanopore →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

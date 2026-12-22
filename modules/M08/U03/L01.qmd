@@ -1,0 +1,133 @@
+---
+id: "M08.U03.L01"
+title: "FastQC y MultiQC: diagnóstico de calidad"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M08.U02.L02"]
+objectives: [{"id": "M08.U03.L01.O01", "level": "fundamental", "critical": true, "description": "Interpretar perfiles de calidad, GC, N y adaptadores"}, {"id": "M08.U03.L01.O02", "level": "rigorous", "critical": true, "description": "Calcular métricas con denominadores explícitos"}, {"id": "M08.U03.L01.O03", "level": "advanced", "critical": false, "description": "Comparar informes sin exclusiones automáticas"}]
+sources: ["fastqc_docs", "fastqc_adapter", "multiqc_docs", "galaxy_qc"]
+assets: ["assets/m08/l05.png"]
+labs: ["M08.LAB03"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M08](../index.qmd) › [U03](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M08.U03.L01 · 150 min orientativos.** Conecta con M07 (formatos, probabilidad y alineamientos).
+
+- Interpretar perfiles de calidad, GC, N y adaptadores.
+- Calcular métricas con denominadores explícitos.
+- Comparar informes sin exclusiones automáticas.
+
+## Nivel fundamental
+
+### 1. Motivación: inspeccionar sin alterar
+
+QC (quality control, control de calidad) reúne comprobaciones de entradas y medición. FastQC produce diagnósticos por archivo; MultiQC agrega resultados de herramientas y muestras, sin recalcular automáticamente todas las métricas de señal. Un informe no corrige por sí mismo archivos.
+
+### 2. Leer el informe
+
+FastQC muestra calidad por posición y secuencia, contenido de bases, GC (guanina/citosina), N (indeterminada), longitud, duplicación, secuencias sobrerrepresentadas y adaptadores. Las métricas dependen del tipo de biblioteca; composición desigual puede ser esperada. Las alertas no son pruebas estadísticas universales.
+
+![Perfil por posición de lecturas artificiales y número de observaciones.](../../../assets/m08/l05.png){fig-alt="Perfil por posición de lecturas artificiales y número de observaciones."}
+
+## Nivel riguroso
+
+### 3. Denominadores
+
+Para longitudes variables, sea $n_j$ número de lecturas que alcanzan posición $j$. Fracción de bases con Q al menos 30:
+
+$$
+f_{30,j}=\frac{\sum_{i:L_i\ge j}\mathbf 1_{\{Q_{ij}\ge30\}}}{n_j}.
+$$
+
+Solo definida si $n_j>0$. Reportar soporte $n_j$: calidad alta en cola basada en dos lecturas puede ser poco representativa. Fracción global pondera bases, no posiciones por igual.
+
+### 4. Calibración y transformación
+
+Dos bases Q10 y Q30: media Q es 20, pero probabilidad media de error $(0{,}1+0{,}001)/2=0{,}0505$. Calidad equivalente $-10\log_{10}(0{,}0505)\approx12{,}97$. Promediar escala logarítmica y escalar promedio de probabilidades responden preguntas distintas.
+
+### 5. Contenido y contaminación
+
+Secuencia sobrerrepresentada puede provenir de adaptador, secuencia esperada, duplicación o material ajeno. Contaminación significa material no pretendido en entrada; no toda secuencia atípica es contaminación. N se calcula entre bases observadas; GC sobre A,C,G,T conocidas. Declarar denominadores.
+
+### 6. Usar herramientas
+
+FastQC abre informe individual y MultiQC consolida resultados. En práctica opcional se muestran comandos de lectura e informes en archivos sintéticos. Registrar versión, nombre y etapa, evitar sobrescribir originales e identificar archivos que MultiQC no reconoce.
+
+## Nivel avanzado
+
+### 7. Interpretación de advertencias
+
+Un sesgo de posición puede ser diseño, tecnología o problema técnico. No eliminar un grupo por métrica coincidente con condición sin revisar diseño. Lecturas largas requieren distribución de longitud, calidad por lectura y métricas específicas. Reglas de un contexto no son universales.
+
+### 8. Aplicación biológica
+
+Dos bibliotecas artificiales pueden diferir en calidad de cola y Ns. Evalúa si cambió evidencia posterior, no concluyas calidad biológica o condición de las muestras originales.
+
+### 9. Transferencia
+
+Entrega perfiles de posición, Q30, error esperado, longitud y alertas justificadas. Compara antes/después con denominadores y unidades. No persigas mejora visual del informe a expensas de cobertura.
+
+### 10. Lecturas y evidencia
+
+[@fastqc_docs] · [@fastqc_adapter] · [@multiqc_docs] · [@galaxy_qc]. Figuras y ejemplos originales; consulta las referencias según el tema.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Dos lecturas de longitudes 2 y 1, Q (30,10) y (30): Q30 global 2/3; por posición 1 y 0, media simple de posiciones 1/2.
+
+### 12. Práctica independiente
+
+Si hay cinco N de 100 bases y 40 G/C entre 95 conocidas, calcula fracciones N y GC.
+
+<details>
+<summary>Solución razonada</summary>
+
+N=0,05; GC=40/95≈0,4211 sobre bases conocidas. Declarar si se usa longitud total.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [U03 del laboratorio](../lab.qmd#u03). Ejecuta desde un kernel limpio y prueba otra entrada; entrega la salida y explica límites.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas nuevos y defensa reproducible de supuestos. Evaluación en chat tras autorización formal del estudio; no se publica su solucionario.
+
+### 15. Cierre y continuidad
+
+Reformula el concepto, reconstruye el ejemplo sin código y explica una limitación. Usa [repaso y formulario](../review.qmd) para recuperación activa los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U03 · Control de calidad y procesamiento de lecturas](index.qmd)
+
+[Siguiente: L02 · Adaptadores, recorte, filtrado y contaminación →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

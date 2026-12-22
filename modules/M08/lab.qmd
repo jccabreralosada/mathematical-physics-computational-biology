@@ -1,0 +1,108 @@
+---
+title: "Laboratorio y proyecto M08"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M08](index.qmd) › Laboratorio y proyecto
+:::
+
+<!-- study-location:end -->
+
+## Preparación
+
+Descarga [M08.ipynb](../../labs/M08/M08.ipynb), [model.py](../../labs/M08/model.py) y [README.md](../../labs/M08/README.md) en una carpeta nueva. Requiere Python 3.10+; ejecuta el script y abre el notebook con Jupyter de M06, kernel reiniciado. La práctica base usa biblioteca estándar, sin red, cuentas, datos privados, preparación de muestras ni servicios de pago. Los registros son cadenas artificiales, no representan organismos.
+
+## U01: selección y consenso {#u01}
+
+Ejecuta las funciones `selected_fraction` y `majority_error`. Con proporción inicial 0,5 y retenciones 0,8 y 0,2, la proporción de A seleccionada es 0,8. Consenso binario de tres observaciones independientes con error 0,2: 0,104. Comprueba caso de selección igual y compara el error correlacionado 0,2. Diseña tabla de dos muestras y dos bibliotecas por muestra, con IDs y lotes ficticios; identifica número de réplicas biológicas. No extrapolar a tasas de plataformas.
+
+## U02: geometría y profundidad {#u02}
+
+Con fragmento 250 y lecturas 150/150, verifica 50 bases solapadas y 250 observadas distintas. Calcula N50 de 12,7,5,4 (7). Simula inicios independientes en referencia circular artificial de longitud 1000, 300 lecturas de 10 bases, semilla 42 fija. Comprueba suma de profundidades 3000 y media 3. Compara amplitud observada con $1-e^{-3}$ y amplitud a dos con $1-e^{-3}(1+3)$; revisa discrepancias de muestreo. No modela errores ni sesgos reales.
+
+## U03: QC y recorte {#u03}
+
+Para una lectura ficticia de cuatro bases con Q30,Q30,Q10,Q10, error esperado inicial 0,202. Recorta cola con umbral docente 20: conserva dos bases y error esperado 0,002. Repite con otro umbral y longitud mínima. Prueba entrada FASTQ de longitud de calidad incorrecta, verifica que falla y no genera datos derivados. Comprueba par artificial con mate descartado: conserva el huérfano separado. Documenta soporte por posición, GC sobre bases conocidas, fracción N, Q30 y retención.
+
+## U04: mapeo y CIGAR {#u04}
+
+La palabra artificial AGGCT está en dos posiciones; verifica que no se cuenta para profundidad única. Prueba reverso complementario de una lectura y caso palindrómico. Para POS 3, CIGAR 2M1D2M, confirma intervalo BED [2,7), cuatro bases de lectura y observaciones en índices 2,3,5,6 (no 4). Compara el cálculo con profundidad de intervalo completo.
+
+## U05: proyecto integrador {#u05}
+
+### Pregunta y diseño
+
+Compara política sin procesamiento y otra ilustrativa que retira un sufijo artificial exacto CCC, recorta cola de calidad menor de 20 y retiene longitud mínima 4. No es configuración recomendada para una biblioteca real. Cinco lecturas, referencia ficticia de 31 bases y calidades originales. La coincidencia exacta no permite sustituciones ni huecos; no es un alineador profesional.
+
+### Resultados de referencia
+
+| Métrica | Original | Recortado |
+|---|---:|---:|
+| Lecturas retenidas | 5 | 5 |
+| Bases retenidas | 32 | 27 |
+| Fracción Q30 | 0,9375 | 1 |
+| Coincidencia única posición-hebra | 1 | 3 |
+| Coincidencias múltiples | 1 | 1 |
+| Sin coincidencia | 3 | 1 |
+| Bases asignadas únicas | 5 | 16 |
+| Profundidad media | 5/31 | 16/31 |
+| Amplitud a una lectura | 5/31 | 15/31 |
+| Amplitud a dos lecturas | 0 | 1/31 |
+
+Se retiene 27/32 de bases, con mayor amplitud en este ejemplo. La suma de profundidades es igual a las bases de lecturas asignadas de forma única. No convertir resultados de este juguete en benchmark o criterio general. Repite con longitud mínima 6 y reporta salidas descartadas, tasas y conteos absolutos.
+
+### Herramientas alternativas (optativas)
+
+La documentación enlazada en [recursos](resources.qmd) explica herramientas reales. En un entorno local ya instalado, exporta únicamente las cadenas del ejercicio con el comando de Python siguiente, a una carpeta que no exista. Estos comandos son ejemplos de interfaces de herramientas; no se ejecutan automáticamente en CI ni se ha validado su instalación local. Consulta las versiones y manuales de las herramientas antes de usarlas. La referencia minúscula puede no ser mapeable con configuraciones predeterminadas: no interpretar resultados negativos como fallo sin revisar los supuestos. Para QC real, fastqc y multiqc inspeccionan resultados, fastp y Trimmomatic modifican archivos de salida sin tocar originales.
+
+~~~bash
+python model.py --export toy_input
+mkdir -p toy_qc
+fastqc -o toy_qc toy_input/reads.fq
+multiqc toy_qc -o toy_qc
+~~~
+
+Para practicar las interfaces de herramientas con lecturas de tamaño más habitual, la exportación incluye además una referencia aleatoria artificial de 600 bases y cuatro lecturas exactas de 100 bases (semilla fija). Estos archivos son independientes del proyecto de 31 bases. Ejecuta opcionalmente solo las herramientas disponibles y registra versiones. Cada salida tiene un nombre separado. La política de calidad y adaptación de cada preprocesador no equivale al recorte docente; compara salidas e informes, no presupongas equivalencia.
+
+~~~bash
+fastp -i toy_input/tool_reads.fq -o toy_qc/fastp_reads.fq -h toy_qc/fastp.html -j toy_qc/fastp.json
+# Si Trimmomatic está instalado como comando:
+trimmomatic SE -phred33 toy_input/tool_reads.fq toy_qc/trimmomatic_reads.fq MINLEN:50
+~~~
+
+MINLEN:50 es un umbral de ejemplo para cadenas artificiales de 100 bases; no un criterio de exclusión biológica. Los flujos de mapeo incluyen índice de referencia, alineamiento, orden, índice de BAM y métricas; BWA-MEM2, Bowtie2 y Minimap2 tienen criterios distintos. En instalaciones con los comandos disponibles se puede contrastar la interfaz sobre la segunda referencia artificial:
+
+~~~bash
+bwa-mem2 index toy_input/tool_ref.fa
+bwa-mem2 mem toy_input/tool_ref.fa toy_input/tool_reads.fq > toy_qc/bwa.sam
+bowtie2-build toy_input/tool_ref.fa toy_qc/btindex
+bowtie2 -x toy_qc/btindex -U toy_input/tool_reads.fq -S toy_qc/bowtie.sam
+minimap2 -ax sr toy_input/tool_ref.fa toy_input/tool_reads.fq > toy_qc/minimap.sam
+samtools sort -o toy_qc/bwa.bam toy_qc/bwa.sam
+samtools index toy_qc/bwa.bam
+samtools flagstat toy_qc/bwa.bam
+samtools depth -aa toy_qc/bwa.bam
+samtools coverage toy_qc/bwa.bam
+~~~
+
+Revisa en manuales qué banderas y calidades son filtradas. Compara registros, coordenadas, CIGAR y denominadores; no exijas resultados idénticos entre algoritmos. El modelo local no genera BAM ni llama a estos programas. Los comandos son ejemplos de uso documentado, no pruebas ejecutadas de cada versión.
+
+En Galaxy, crea opcionalmente un historial de práctica, carga solo los archivos artificiales exportados, ejecuta QC, registra configuración de las herramientas, y construye un workflow que conecte dataset de entrada, control, procesamiento, mapeo y resumen. No subas datos privados; usa un historial privado y no publiques entradas ni resultados sin autorización. Si no existe herramienta o cuenta, entrega el DAG y la práctica local equivalente; no requiere servicios externos.
+
+### Entregable de estudio
+
+Entrada y hashes, versión, políticas, resultados antes y después, tabla de estados por ID, perfil de profundidad, verificación del balance y reflexión sobre pérdida de contexto. No es evaluación formal. Explica qué evidencia adicional se necesitaría para datos reales.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Proyecto: de FASTQ a cobertura y evidencia](U05/L02.qmd)
+
+[Siguiente: Repaso y formulario →](review.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

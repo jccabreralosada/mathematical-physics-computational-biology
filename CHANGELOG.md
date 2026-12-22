@@ -96,3 +96,7 @@
 ## M07 v0.1.0 — Fundamentos bioinformáticos (2026-12-21)
 - 35 horas, 7 unidades, 14 lecciones y 42 objetivos. Bash, recursos, formatos, algoritmos exactos, búsqueda, MSA, perfiles, HMM y estructura.
 - Figuras originales, prácticas, proyecto y notebook con datos artificiales; ampliación de vocabulario contextual. Estado in_review; no cambia el currículo ni autoriza inicio formal.
+
+## M08 v0.1.0 — Secuenciación y procesamiento (2026-12-21)
+- 25 horas, 5 unidades, 10 lecciones y 30 objetivos: tecnologías, calidad, cobertura, procesamiento, mapeo, SAMtools y Galaxy.
+- Figuras originales, laboratorio local y proyecto sintético con controles; sin cambio de currículo ni inicio formal.

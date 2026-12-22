@@ -1,0 +1,32 @@
+---
+title: "Mapeo a referencia y archivos de alineamiento"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M08](../index.qmd) › U04
+:::
+
+<!-- study-location:end -->
+
+**M08.U04 · 5 horas orientativas.**
+
+- [Mapeo: índices, semillas y ambigüedad](L01.qmd) (150 min)
+- [SAMtools, banderas, profundidad y estadísticas](L02.qmd) (150 min)
+
+## Síntesis y transferencia
+
+Distinguir alineamiento exacto, heurística e índice; Derivar costo de búsqueda y candidatos en ambas hebras; Interpretar MAPQ, repetición y referencias; Interpretar banderas y CIGAR; Derivar profundidad de posiciones observadas; Distinguir orden, índice y métricas de alineamiento. Verifica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Adaptadores, recorte, filtrado y contaminación](../U03/L02.qmd)
+
+[Siguiente: L01 · Mapeo: índices, semillas y ambigüedad →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -1,0 +1,32 @@
+---
+title: "Lecturas, calidad probabilística y cobertura"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M08](../index.qmd) › U02
+:::
+
+<!-- study-location:end -->
+
+**M08.U02 · 5 horas orientativas.**
+
+- [Geometría de lecturas y pares](L01.qmd) (150 min)
+- [Phred, profundidad y amplitud de cobertura](L02.qmd) (150 min)
+
+## Síntesis y transferencia
+
+Distinguir lectura simple, par, fragmento y orientación; Calcular bases, solapamiento y N50; Interpretar distribuciones de longitud y dependencia; Distinguir calidad, volumen, profundidad y amplitud; Derivar cobertura esperada bajo muestreo uniforme; Interpretar sesgo y regiones sin información. Verifica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Sanger, NGS, Illumina, PacBio y Nanopore](../U01/L02.qmd)
+
+[Siguiente: L01 · Geometría de lecturas y pares →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

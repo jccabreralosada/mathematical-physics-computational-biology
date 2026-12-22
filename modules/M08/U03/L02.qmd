@@ -1,0 +1,133 @@
+---
+id: "M08.U03.L02"
+title: "Adaptadores, recorte, filtrado y contaminación"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M08.U03.L01"]
+objectives: [{"id": "M08.U03.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir recorte y exclusión de registros"}, {"id": "M08.U03.L02.O02", "level": "rigorous", "critical": true, "description": "Calcular retención y cambio de error esperado"}, {"id": "M08.U03.L02.O03", "level": "advanced", "critical": false, "description": "Evaluar decisiones y sesgo de selección"}]
+sources: ["fastp_docs", "trimmomatic_docs", "fastqc_adapter"]
+assets: ["assets/m08/l06.png"]
+labs: ["M08.LAB03"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M08](../index.qmd) › [U03](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M08.U03.L02 · 150 min orientativos.** Conecta con M07 (formatos, probabilidad y alineamientos).
+
+- Distinguir recorte y exclusión de registros.
+- Calcular retención y cambio de error esperado.
+- Evaluar decisiones y sesgo de selección.
+
+## Nivel fundamental
+
+### 1. Motivación: transformar con trazabilidad
+
+Procesamiento puede retirar secuencias técnicas o bases de baja calidad, descartar registros, separar huérfanos y registrar productos. Trimming (recorte) cambia secuencia; filtering (filtrado) decide conservar o excluir. Mayor Q30 no garantiza mejor resultado científico.
+
+### 2. Adaptadores y coincidencias
+
+Cuando un fragmento es más corto que longitud leída puede aparecer parte de una secuencia técnica. Adaptadores se detectan mediante modelos, solapamientos o información de biblioteca; una coincidencia terminal fortuita no es prueba de adaptador. El laboratorio usa sufijo ficticio exacto, no secuencias de kits.
+
+![Balance de registros y bases antes y después del recorte.](../../../assets/m08/l06.png){fig-alt="Balance de registros y bases antes y después del recorte."}
+
+## Nivel riguroso
+
+### 3. Balance de bases y registros
+
+Dados $N_0,N_1$ registros y $B_0,B_1$ bases antes/después,
+
+$$
+r_N=\frac{N_1}{N_0},\qquad r_B=\frac{B_1}{B_0}.
+$$
+
+No son iguales si recortamos lecturas sin eliminarlas. El error esperado de lo retenido utiliza solo calidades retenidas.
+
+### 4. Política y ejemplo
+
+Una lectura con calidades $(30,30,10,10)$ pierde la cola de dos bases: error esperado inicial $2\cdot10^{-3}+2\cdot10^{-1}=0{,}202$; final $0{,}002$. Retención de bases 1/2 y de registros 1 si cumple longitud mínima. Mejor calidad tiene costo en contexto y mapeabilidad. Umbral docente no es recomendación universal.
+
+### 5. Fastp y Trimmomatic
+
+fastp integra informes y tratamiento FASTQ; Trimmomatic permite configurar operaciones y gestionar datos SE/PE con posibles salidas no pareadas. Detección y políticas varían por versión. No asumir que valores por defecto se transfieren entre tecnologías. Verificar informes e IDs.
+
+### 6. Contaminación y controles
+
+Control en blanco es entrada sin muestra objetivo bajo un diseño; puede detectar parte de fuentes de señal imprevistas. Comparar señales con controles y metadatos, evitando asignar origen por coincidencia corta. Se mide un control sintético conocido, no identificación de agentes biológicos.
+
+## Nivel avanzado
+
+### 7. Sesgo por filtrado
+
+Si las categorías tienen retenciones $r_A,r_B$, la composición posterior obedece fórmula de selección de U01. Proporciones 1/2 y retenciones 0,8, 0,4 dan $2/3$ de A en salida. Datos faltantes no necesariamente aleatorios. Reportar retención por muestra y comparar mapeo, sin escoger política que maximiza diferencia.
+
+### 8. Aplicación biológica
+
+Si los fragmentos de una biblioteca artificial son más cortos, descartar cortos puede cambiar composición entre grupos. Revisar significado, controles y trazabilidad. No concluir expresión a partir de recorte.
+
+### 9. Transferencia
+
+Ejecuta dos políticas ficticias, registra umbral de cola, longitud mínima, número de huérfanos y métricas antes/después. Conserva explicación de criterio.
+
+### 10. Lecturas y evidencia
+
+[@fastp_docs] · [@trimmomatic_docs] · [@fastqc_adapter]. Figuras y ejemplos originales; consulta las referencias según el tema.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Se retienen 8 de 10 lecturas y 700 de 1000 bases: retención 80% y 70% respectivamente.
+
+### 12. Práctica independiente
+
+Si eliminas dos bases Q10 de una lectura Q30,Q30,Q10,Q10, ¿error esperado antes y después?
+
+<details>
+<summary>Solución razonada</summary>
+
+0,202 antes y 0,002 después. No significa medición perfecta: queda error residual y menos posiciones observadas.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [U03 del laboratorio](../lab.qmd#u03). Ejecuta desde un kernel limpio y prueba otra entrada; entrega la salida y explica límites.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas nuevos y defensa reproducible de supuestos. Evaluación en chat tras autorización formal del estudio; no se publica su solucionario.
+
+### 15. Cierre y continuidad
+
+Reformula el concepto, reconstruye el ejemplo sin código y explica una limitación. Usa [repaso y formulario](../review.qmd) para recuperación activa los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · FastQC y MultiQC: diagnóstico de calidad](L01.qmd)
+
+[Siguiente: U04 · Mapeo a referencia y archivos de alineamiento →](../U04/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -1,0 +1,47 @@
+---
+title: "M08 · Secuenciación y procesamiento"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › M08
+:::
+
+<!-- study-location:end -->
+
+::: {.callout-important}
+## En revisión
+Material en desarrollo. No habilita el inicio formal del programa ni sustituye la revisión académica.
+:::
+
+**25 horas orientativas · 5 unidades · 10 lecciones · 30 objetivos.** Prerrequisito: M07 (formatos, calidad y alineamientos). Los casos son sintéticos; los principios de laboratorio son conceptuales. Prácticas gratuitas y locales, herramientas externas optativas.
+
+## Ruta
+
+- [De la muestra a las tecnologías de secuenciación](U01/index.qmd) — 5 h
+- [Lecturas, calidad probabilística y cobertura](U02/index.qmd) — 5 h
+- [Control de calidad y procesamiento de lecturas](U03/index.qmd) — 5 h
+- [Mapeo a referencia y archivos de alineamiento](U04/index.qmd) — 5 h
+- [Flujos reproducibles y proyecto integrador](U05/index.qmd) — 5 h
+
+## Material de estudio
+
+- [Laboratorio y proyecto](lab.qmd): comparación de políticas de procesamiento.
+- [Repaso y formulario](review.qmd), con vocabulario y siglas.
+- [Bibliografía y recursos](resources.qmd).
+- Evaluación formal independiente: rúbrica 25/15/25/20/15, mínimo 90 y objetivos críticos acreditados.
+
+No se generan datos clínicos. M09 y M10 profundizarán variantes, ensamblaje y expresión.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Bibliografía y recursos](../M07/resources.qmd)
+
+[Siguiente: U01 · De la muestra a las tecnologías de secuenciación →](U01/index.qmd)
+
+[Programa completo](../../curriculum.qmd)
+:::
+
+<!-- study-navigation:end -->

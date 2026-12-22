@@ -16,6 +16,7 @@ project:
     - modules/M05/**/*.qmd
     - modules/M06/**/*.qmd
     - modules/M07/**/*.qmd
+    - modules/M08/**/*.qmd
   resources:
     - labs/M01/M01.ipynb
     - labs/M01/model.py
@@ -41,6 +42,9 @@ project:
     - labs/M07/M07.ipynb
     - labs/M07/model.py
     - labs/M07/README.md
+    - labs/M08/M08.ipynb
+    - labs/M08/model.py
+    - labs/M08/README.md
 website:
   title: "Física matemática y biología computacional"
   site-url: https://jccabreralosada.github.io/mathematical-physics-computational-biology/
@@ -461,6 +465,56 @@ website:
                     href: modules/M07/review.qmd
                   - text: "Bibliografía y recursos"
                     href: modules/M07/resources.qmd
+              - section: "M08 · Secuenciación y procesamiento"
+                contents:
+                  - text: "Índice del módulo"
+                    href: modules/M08/index.qmd
+                  - section: "U01 · De la muestra a las tecnologías de secuenciación"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M08/U01/index.qmd
+                      - text: "L01 · Extracción, bibliotecas y procedencia"
+                        href: modules/M08/U01/L01.qmd
+                      - text: "L02 · Sanger, NGS, Illumina, PacBio y Nanopore"
+                        href: modules/M08/U01/L02.qmd
+                  - section: "U02 · Lecturas, calidad probabilística y cobertura"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M08/U02/index.qmd
+                      - text: "L01 · Geometría de lecturas y pares"
+                        href: modules/M08/U02/L01.qmd
+                      - text: "L02 · Phred, profundidad y amplitud de cobertura"
+                        href: modules/M08/U02/L02.qmd
+                  - section: "U03 · Control de calidad y procesamiento de lecturas"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M08/U03/index.qmd
+                      - text: "L01 · FastQC y MultiQC: diagnóstico de calidad"
+                        href: modules/M08/U03/L01.qmd
+                      - text: "L02 · Adaptadores, recorte, filtrado y contaminación"
+                        href: modules/M08/U03/L02.qmd
+                  - section: "U04 · Mapeo a referencia y archivos de alineamiento"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M08/U04/index.qmd
+                      - text: "L01 · Mapeo: índices, semillas y ambigüedad"
+                        href: modules/M08/U04/L01.qmd
+                      - text: "L02 · SAMtools, banderas, profundidad y estadísticas"
+                        href: modules/M08/U04/L02.qmd
+                  - section: "U05 · Flujos reproducibles y proyecto integrador"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M08/U05/index.qmd
+                      - text: "L01 · Galaxy y flujos reproducibles"
+                        href: modules/M08/U05/L01.qmd
+                      - text: "L02 · Proyecto: de FASTQ a cobertura y evidencia"
+                        href: modules/M08/U05/L02.qmd
+                  - text: "Laboratorio y proyecto"
+                    href: modules/M08/lab.qmd
+                  - text: "Repaso y formulario"
+                    href: modules/M08/review.qmd
+                  - text: "Bibliografía y recursos"
+                    href: modules/M08/resources.qmd
           - text: "Formación científica avanzada (A01–A15) · planificado"
             href: curriculum.qmd#bloque-a
           - text: "Formación biomédica e inmunología (B01–B05) · planificado"
