@@ -1,0 +1,121 @@
+---
+id: "M11.U06.L02"
+title: "Trayectorias, pseudotiempo y dirección"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M11.U06.L01"]
+objectives: [{"id": "M11.U06.L02.O01", "level": "fundamental", "critical": true, "description": "Explicar pseudotiempo frente a tiempo real"}, {"id": "M11.U06.L02.O02", "level": "rigorous", "critical": true, "description": "Calcular distancias de camino desde una raíz"}, {"id": "M11.U06.L02.O03", "level": "advanced", "critical": false, "description": "Identificar ambigüedad de dirección y bifurcaciones"}]
+sources: ["sc_best", "osca_basic"]
+assets: ["assets/m11/l12.png"]
+labs: ["M11.LAB06"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M11](../index.qmd) › [U06](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M11.U06.L02 · 150 min orientativos.** Consulta la ruta y los prerrequisitos de [este módulo](../index.qmd).
+
+- Explicar pseudotiempo frente a tiempo real.
+- Calcular distancias de camino desde una raíz.
+- Identificar ambigüedad de dirección y bifurcaciones.
+
+## Nivel fundamental
+
+### 1. Motivación
+Pseudotiempo ordena perfiles en una trayectoria inferida. Las células se destruyen en la medición clásica; no observamos su destino individual.
+
+### 2. Representación
+Un camino o árbol entre estados se estima con vecinos, difusión o curvas. Una raíz define inicio; bifurcaciones son hipótesis de programas distintos. Una raíz incorrecta invierte interpretación.
+![Grafo de trayectoria con bifurcación y raíz explícita.](../../../assets/m11/l12.png){fig-alt="Grafo de trayectoria con bifurcación y raíz explícita."}
+
+## Nivel riguroso
+
+
+### 3. Distancia
+Sea grafo de aristas con costos no negativos. Para raíz r:
+$$
+t_i=\min_{\pi:r\to i}\sum_{e\in\pi}w_e.
+$$
+Es distancia por camino más corto; puede normalizarse por máximo finito. No tiene unidades temporales sin calibración.
+
+### 4. Ejemplo
+Aristas A-B=1, B-C=2, A-C=5, B-D=1. Desde A: A=0, B=1, C=3, D=2. C no es necesariamente estado ocurrido después de D; ramas distintas.
+
+### 5. Dirección
+Cambiar raíz a C produce orden distinto. Datos temporales independientes, marcadores, lineage tracing (rastreo de linajes) o modelos de RNA velocity (velocidad inferida de ARN) aportan evidencia, con sus propios supuestos.
+
+### 6. Incertidumbre
+Vecinos, genes, dimensión y densidad cambian trayectoria. Evaluar estabilidad al submuestrear y cambiar raíz plausible; componentes desconectados requieren tratamiento explícito.
+## Nivel avanzado
+
+
+### 7. Límites
+No deducir transición causal de proximidad en UMAP. RNA velocity usa relación de ARN procesado/no procesado y dinámica de transcripción; no es cronómetro universal.
+
+### 8. Aplicación
+Un continuo de activación inmune no prueba diferenciación. Distinguir programa transitorio de cambio de identidad.
+
+### 9. Transferencia
+Usar grafo manual del laboratorio y distancias verificables, no ejecutar un método de trayectoria de producción.
+
+### 10. Lecturas y evidencia
+
+[@sc_best] · [@osca_basic]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+## Práctica y cierre
+
+
+### 11. Práctica guiada
+Camino de aristas 1, 3 y atajo directo 2: distancia de raíz a destino es 2, no 4.
+
+### 12. Práctica independiente
+Añade nodo E desconectado al ejemplo. ¿Qué pseudotiempo corresponde?
+
+<details>
+<summary>Solución razonada</summary>
+
+no alcanzable (infinito en distancias); no asignar cero ni máximo finito arbitrariamente.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [la práctica de U06](../lab.qmd#u06). Guarda entradas, parámetros, resultado y una comprobación con entrada distinta.
+
+### 14. Evaluación formal
+
+Los tres objetivos se evaluarán con ejemplos inéditos, cálculo razonado y defensa de interpretación y reproducibilidad. La evaluación y sus soluciones formales se reservan al seguimiento privado tras la autorización de estudio.
+
+### 15. Cierre y continuidad
+
+Reconstruye el argumento sin mirar la solución, explica la hipótesis principal y comprueba un caso límite. Revisa [formulario y vocabulario](../review.qmd) los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Integración entre lotes, Harmony y scVI](L01.qmd)
+
+[Siguiente: U07 · Comunicación y proyecto PBMC →](../U07/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

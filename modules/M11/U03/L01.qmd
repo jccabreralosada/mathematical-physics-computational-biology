@@ -1,0 +1,121 @@
+---
+id: "M11.U03.L01"
+title: "Normalización, HVG y escala"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 180
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M11.U02.L02"]
+objectives: [{"id": "M11.U03.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir conteo y expresión transformada"}, {"id": "M11.U03.L01.O02", "level": "rigorous", "critical": true, "description": "Derivar normalización por total y varianza"}, {"id": "M11.U03.L01.O03", "level": "advanced", "critical": false, "description": "Identificar sesgos de composición y selección"}]
+sources: ["osca_basic", "scanpy_pbmc", "sc_best"]
+assets: ["assets/m11/l05.png"]
+labs: ["M11.LAB03"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M11](../index.qmd) › [U03](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M11.U03.L01 · 180 min orientativos.** Consulta la ruta y los prerrequisitos de [este módulo](../index.qmd).
+
+- Distinguir conteo y expresión transformada.
+- Derivar normalización por total y varianza.
+- Identificar sesgos de composición y selección.
+
+## Nivel fundamental
+
+### 1. Motivación
+HVG (highly variable genes, genes altamente variables) reduce dimensiones a genes con variación superior a una tendencia media-varianza. Normalizar no elimina toda variación técnica ni hace absoluto el conteo.
+
+### 2. Escalas
+CP10K expresa conteos por diez mil, log1p es logaritmo natural de uno más un valor. Los ceros permanecen cero. Los conteos crudos son entrada de modelos de conteo y pseudobulk.
+![Conteos y fracciones antes y después de cambio composicional.](../../../assets/m11/l05.png){fig-alt="Conteos y fracciones antes y después de cambio composicional."}
+
+## Nivel riguroso
+
+
+### 3. Transformación
+Para total positivo $s_i$ y escala $a$:
+$$
+y_{ig}=\log\left(1+a\frac{x_{ig}}{s_i}\right).
+$$
+Multiplicar todos los conteos por un factor positivo no cambia proporciones. Para (1,3) y escala 100, valores $\log(26)$ y $\log(76)$.
+
+### 4. Selección
+En datos Poisson, varianza igual media; dispersión aparente crece con expresión. Una estrategia ilustrativa usa residuos de varianza respecto de tendencia ajustada por media; métodos reales tienen variantes. Seleccionar genes en datos normalizados o crudos según algoritmo.
+
+### 5. Composición
+Conteos (10,10) y (10,90): primero cambia de fracción 0,5 a 0,1 sin variar su conteo. Un programa global de expresión no es identificable sólo por proporciones.
+
+### 6. Escalado
+Con media $\bar y_g$ y desviación $s_g>0$, $z_{ig}=(y_{ig}-\bar y_g)/s_g$. Genes constantes no admiten este escalado; decidir excluir o marcar. Escalar amplifica ruido de genes de varianza baja.
+## Nivel avanzado
+
+
+### 7. Reproducibilidad
+SCTransform ajusta modelos de conteo y genera residuos; no equivale a log1p. Elegir método según objetivo, conservar transformación y parámetros. Selección de HVG puede ocultar marcadores poco variables globalmente.
+
+### 8. Aplicación
+Un estado inmunitario puede tener programa dominante que desplaza otras fracciones. Comprobar comportamiento de genes de referencia de manera empírica.
+
+### 9. Transferencia
+Compara normalización por total con cocientes de medianas de M10; ambas hacen supuestos de escala.
+
+### 10. Lecturas y evidencia
+
+[@osca_basic] · [@scanpy_pbmc] · [@sc_best]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+## Práctica y cierre
+
+
+### 11. Práctica guiada
+(2,6) con escala 100 tiene mismas fracciones que (1,3). Los conteos no son iguales.
+
+### 12. Práctica independiente
+(0,4,6) con escala 10. Calcula transformación y decide qué hacer si todos son cero.
+
+<details>
+<summary>Solución razonada</summary>
+
+$(0,\log 5,\log 7)$. Total nulo: no normalizar; marcar para QC.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [la práctica de U03](../lab.qmd#u03). Guarda entradas, parámetros, resultado y una comprobación con entrada distinta.
+
+### 14. Evaluación formal
+
+Los tres objetivos se evaluarán con ejemplos inéditos, cálculo razonado y defensa de interpretación y reproducibilidad. La evaluación y sus soluciones formales se reservan al seguimiento privado tras la autorización de estudio.
+
+### 15. Cierre y continuidad
+
+Reconstruye el argumento sin mirar la solución, explica la hipótesis principal y comprueba un caso límite. Revisa [formulario y vocabulario](../review.qmd) los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U03 · Normalización y reducción](index.qmd)
+
+[Siguiente: L02 · PCA, t-SNE y UMAP →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

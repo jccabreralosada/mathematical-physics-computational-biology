@@ -1,0 +1,41 @@
+---
+title: "Inferencia con réplicas"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M11](../index.qmd) › U05
+:::
+
+<!-- study-location:end -->
+
+**M11.U05 · 6 horas orientativas.**
+
+- [Pseudobulk y unidad de inferencia](L01.qmd) (180 min)
+- [Abundancia diferencial y diseño de comparación](L02.qmd) (180 min)
+
+## Objetivos y síntesis
+
+- Distinguir inferencia celular y por donante.
+- Derivar varianza con correlación intradonante.
+- Construir pseudobulk con conteos originales.
+- Separar proporción capturada y expresión diferencial.
+- Calcular proporciones por donante y contrastes.
+- Reconocer composición, faltantes y multiplicidad.
+
+## Transferencia
+
+Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u05) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Marcadores y anotación de tipos celulares](../U04/L02.qmd)
+
+[Siguiente: L01 · Pseudobulk y unidad de inferencia →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

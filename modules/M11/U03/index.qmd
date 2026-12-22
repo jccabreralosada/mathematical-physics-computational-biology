@@ -1,0 +1,41 @@
+---
+title: "Normalización y reducción"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M11](../index.qmd) › U03
+:::
+
+<!-- study-location:end -->
+
+**M11.U03 · 6 horas orientativas.**
+
+- [Normalización, HVG y escala](L01.qmd) (180 min)
+- [PCA, t-SNE y UMAP](L02.qmd) (180 min)
+
+## Objetivos y síntesis
+
+- Distinguir conteo y expresión transformada.
+- Derivar normalización por total y varianza.
+- Identificar sesgos de composición y selección.
+- Comparar proyección lineal y mapas no lineales.
+- Derivar varianza proyectada y afinidades.
+- Interpretar mapas sin inferir distancias globales.
+
+## Transferencia
+
+Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u03) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Control de calidad, multipletes y ARN ambiental](../U02/L02.qmd)
+
+[Siguiente: L01 · Normalización, HVG y escala →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

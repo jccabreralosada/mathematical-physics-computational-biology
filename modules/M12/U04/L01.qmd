@@ -1,0 +1,121 @@
+---
+id: "M12.U04.L01"
+title: "Cuantificación proteica, normalización y faltantes"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M12.U03.L02"]
+objectives: [{"id": "M12.U04.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir cuantificación relativa y absoluta"}, {"id": "M12.U04.L01.O02", "level": "rigorous", "critical": true, "description": "Calcular log-ratios y ajuste multiplicativo"}, {"id": "M12.U04.L01.O03", "level": "advanced", "critical": false, "description": "Auditar faltantes y resumen de péptidos"}]
+sources: ["ebi_prot", "pride_db", "diann_docs"]
+assets: ["assets/m12/l07.png"]
+labs: ["M12.LAB04"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M12](../index.qmd) › [U04](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M12.U04.L01 · 150 min orientativos.** Consulta la ruta y los prerrequisitos de [este módulo](../index.qmd).
+
+- Distinguir cuantificación relativa y absoluta.
+- Calcular log-ratios y ajuste multiplicativo.
+- Auditar faltantes y resumen de péptidos.
+
+## Nivel fundamental
+
+### 1. Motivación
+LFQ (label-free quantification, cuantificación sin marcaje) compara intensidades entre corridas. Marcaje isotópico o isobárico usa etiquetas y medidas relativas; estándares calibrados permiten estimaciones absolutas con supuestos adicionales.
+
+### 2. Señal
+Intensidad depende de abundancia, ionización, péptido, lote e interferencia. Resumen por proteína puede usar péptidos únicos, medianas o modelos; no imputar todos los faltantes como cero.
+![Distribución de intensidades logarítmicas con desplazamiento de lote.](../../../assets/m12/l07.png){fig-alt="Distribución de intensidades logarítmicas con desplazamiento de lote."}
+
+## Nivel riguroso
+
+
+### 3. Escala
+Un modelo simple $I_{gp}=a_p A_g\epsilon_{gp}$ para corrida p y analito g. En log base 2:
+$$
+\log_2 I_{gp}=\log_2 a_p+\log_2 A_g+\log_2\epsilon_{gp}.
+$$
+Un desplazamiento común en log puede estimarse por mediana bajo hipótesis de referencia estable. Si la biología cambia globalmente, ajuste puede borrar señal.
+
+### 4. Ejemplo
+Intensidades 100 y 200 de mismo péptido, log-ratio 1. Si segunda corrida tiene factor técnico 2, ratio ajustado 1 y log-ratio 0.
+
+### 5. Faltantes
+MCAR (faltante completamente aleatorio), MAR (dependiente de datos observados) y MNAR (dependiente de valor no observado) son mecanismos de M06. Detección limitada puede favorecer MNAR. No están identificados sólo por patrón.
+
+### 6. Control
+Mostrar porcentaje faltante por péptido y muestra, distribución log, controles, correlaciones y concordancia de péptidos. Comparar análisis sin imputación y alternativas justificadas.
+## Nivel avanzado
+
+
+### 7. Resumen
+Péptidos con PTM o interferencia pueden discordar. Reportar si resumen estima proteína total, proteoforma o péptido; compartir secuencias introduce ambigüedad.
+
+### 8. Aplicación
+Cambio de transcrito no implica cambio igual de proteína por traducción y degradación. Integración multiómica requiere correspondencia de muestras.
+
+### 9. Transferencia
+Estudia normalización M10 y faltantes M06. No aplicar un modelo de conteo entero a intensidades continuas sin justificación.
+
+### 10. Lecturas y evidencia
+
+[@ebi_prot] · [@pride_db] · [@diann_docs]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+## Práctica y cierre
+
+
+### 11. Práctica guiada
+Ratio 0,25: log base 2 = −2 (cuatro veces menor).
+
+### 12. Práctica independiente
+Intensidad 80 frente a faltante. ¿Calcular log-ratio con cero?
+
+<details>
+<summary>Solución razonada</summary>
+
+no, log cero indefinido y faltante no es cero. Describir mecanismo, sensibilidad y evidencia.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [la práctica de U04](../lab.qmd#u04). Guarda entradas, parámetros, resultado y una comprobación con entrada distinta.
+
+### 14. Evaluación formal
+
+Los tres objetivos se evaluarán con ejemplos inéditos, cálculo razonado y defensa de interpretación y reproducibilidad. La evaluación y sus soluciones formales se reservan al seguimiento privado tras la autorización de estudio.
+
+### 15. Cierre y continuidad
+
+Reconstruye el argumento sin mirar la solución, explica la hipótesis principal y comprueba un caso límite. Revisa [formulario y vocabulario](../review.qmd) los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U04 · Cuantificación y análisis diferencial](index.qmd)
+
+[Siguiente: L02 · Abundancia diferencial y replicación biológica →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

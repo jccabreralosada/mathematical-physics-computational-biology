@@ -1,0 +1,41 @@
+---
+title: "Calidad y artefactos"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M11](../index.qmd) › U02
+:::
+
+<!-- study-location:end -->
+
+**M11.U02 · 6 horas orientativas.**
+
+- [Matrices dispersas, AnnData y metadatos](L01.qmd) (180 min)
+- [Control de calidad, multipletes y ARN ambiental](L02.qmd) (180 min)
+
+## Objetivos y síntesis
+
+- Reconocer matriz de células por genes y metadatos.
+- Calcular densidad y memoria dispersa.
+- Auditar capas y conservación de conteos.
+- Interpretar métricas QC sin umbrales universales.
+- Calcular fracciones y modelo de mezcla.
+- Distinguir filtros y correcciones probabilísticas.
+
+## Transferencia
+
+Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u02) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Captura 10x, Smart-seq, códigos de barras y UMI](../U01/L02.qmd)
+
+[Siguiente: L01 · Matrices dispersas, AnnData y metadatos →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

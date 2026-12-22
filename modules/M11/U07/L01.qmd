@@ -1,0 +1,121 @@
+---
+id: "M11.U07.L01"
+title: "Comunicación celular: ligandos, receptores y evidencia"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M11.U06.L02"]
+objectives: [{"id": "M11.U07.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir expresión compatible e interacción demostrada"}, {"id": "M11.U07.L01.O02", "level": "rigorous", "critical": true, "description": "Calcular puntuación ligando-receptor ilustrativa"}, {"id": "M11.U07.L01.O03", "level": "advanced", "critical": false, "description": "Diseñar controles y reconocer restricciones espaciales"}]
+sources: ["sc_best", "osca_multi"]
+assets: ["assets/m11/l13.png"]
+labs: ["M11.LAB07"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M11](../index.qmd) › [U07](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M11.U07.L01 · 150 min orientativos.** Consulta la ruta y los prerrequisitos de [este módulo](../index.qmd).
+
+- Distinguir expresión compatible e interacción demostrada.
+- Calcular puntuación ligando-receptor ilustrativa.
+- Diseñar controles y reconocer restricciones espaciales.
+
+## Nivel fundamental
+
+### 1. Motivación
+Algoritmos de comunicación celular buscan pares ligando-receptor expresados en tipos candidatos. Ligando es molécula potencialmente señalizadora; receptor puede reconocerla. Expresión de ARN no mide unión, proteína secretada ni activación.
+
+### 2. Flujo
+Definir tipos, base curada de interacciones, expresión por grupo y regla de puntuación. CellPhoneDB y CellChat son ejemplos de herramientas; complejos multiméricos y cofactores requieren modelos más ricos.
+![Esquema emisor-ligando-receptor con evidencia faltante.](../../../assets/m11/l13.png){fig-alt="Esquema emisor-ligando-receptor con evidencia faltante."}
+
+## Nivel riguroso
+
+
+### 3. Puntuación
+Ejemplo docente no probabilístico, para ligando L en emisor a y receptor R en receptor b:
+$$
+S_{ab}=\bar x_{aL}\bar x_{bR}.
+$$
+Si medias 2 y 3, puntuación 6. Escala y composición afectan producto. Si receptor requiere dos subunidades, mínimo de expresiones puede ser aproximación ilustrativa.
+
+### 4. Controles
+Comparar contra combinaciones no compatibles, expresión de fondo y disponibilidad por donante. Permutar etiquetas celulares indiscriminadamente no respeta diseño; nulidad debe corresponder a hipótesis.
+
+### 5. Multiplicidad
+Número de pares y tipos multiplica pruebas. Ajuste FDR, efectos y disponibilidad. Un resultado de base de datos no es validación funcional.
+
+### 6. Espacio
+Dos tipos presentes en tejido no necesariamente contactan. Comunicación paracrina implica señal a células cercanas; endocrina puede ser distante. Evidencia espacial/proteómica ayuda.
+## Nivel avanzado
+
+
+### 7. Causalidad
+Perturbación controlada y resultados funcionales apoyan mecanismo; ni correlación ni score dirigen causalidad por sí mismos.
+
+### 8. Aplicación
+Analiza ejemplo ficticio de ligando de monocitos y receptor de T, sin afirmar interacción clínica. Distingue expresión de disponibilidad proteica.
+
+### 9. Transferencia
+Conecta redes biológicas futuras M17 y transcriptómica espacial M15.
+
+### 10. Lecturas y evidencia
+
+[@sc_best] · [@osca_multi]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+## Práctica y cierre
+
+
+### 11. Práctica guiada
+Emisor media 4 y receptor 0: producto 0; no demuestra ausencia de proteína.
+
+### 12. Práctica independiente
+Par A: (5,2), par B: (2,4). Ordena scores y comenta limitación.
+
+<details>
+<summary>Solución razonada</summary>
+
+10 frente a 8. No son probabilidades ni evidencias comparables sin calibración.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [la práctica de U07](../lab.qmd#u07). Guarda entradas, parámetros, resultado y una comprobación con entrada distinta.
+
+### 14. Evaluación formal
+
+Los tres objetivos se evaluarán con ejemplos inéditos, cálculo razonado y defensa de interpretación y reproducibilidad. La evaluación y sus soluciones formales se reservan al seguimiento privado tras la autorización de estudio.
+
+### 15. Cierre y continuidad
+
+Reconstruye el argumento sin mirar la solución, explica la hipótesis principal y comprueba un caso límite. Revisa [formulario y vocabulario](../review.qmd) los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U07 · Comunicación y proyecto PBMC](index.qmd)
+
+[Siguiente: L02 · Proyecto PBMC sintético y reporte reproducible →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

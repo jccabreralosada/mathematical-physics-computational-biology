@@ -1,0 +1,121 @@
+---
+id: "M11.U06.L01"
+title: "Integración entre lotes, Harmony y scVI"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M11.U05.L02"]
+objectives: [{"id": "M11.U06.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir integración de corrección de conteo"}, {"id": "M11.U06.L01.O02", "level": "rigorous", "critical": true, "description": "Formular modelo de lote y confusión"}, {"id": "M11.U06.L01.O03", "level": "advanced", "critical": false, "description": "Evaluar conservación biológica y mezcla técnica"}]
+sources: ["osca_multi", "scvi_guide", "harmony2019", "sc_best"]
+assets: ["assets/m11/l11.png"]
+labs: ["M11.LAB06"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M11](../index.qmd) › [U06](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M11.U06.L01 · 150 min orientativos.** Consulta la ruta y los prerrequisitos de [este módulo](../index.qmd).
+
+- Distinguir integración de corrección de conteo.
+- Formular modelo de lote y confusión.
+- Evaluar conservación biológica y mezcla técnica.
+
+## Nivel fundamental
+
+### 1. Motivación
+Integración busca representación común para datos de distintos lotes. Batch (lote) es conjunto procesado bajo condiciones técnicas compartidas. Mezclar lotes perfectamente no es objetivo si también separan biología real.
+
+### 2. Métodos
+Harmony ajusta embeddings mediante agrupamientos suaves y corrección por lote. scVI (single-cell variational inference) aprende representación latente con modelo probabilístico de conteos y covariables técnicas. Resultados no son intercambiables con conteos.
+![Diseño balanceado frente a confusión completa de lote y condición.](../../../assets/m11/l11.png){fig-alt="Diseño balanceado frente a confusión completa de lote y condición."}
+
+## Nivel riguroso
+
+
+### 3. Identificabilidad
+Modelo ilustrativo $z_i=\mu+\delta T_i+\gamma B_i+\epsilon_i$. Si $T_i=B_i$, predicción depende de $\delta+\gamma$ solamente.
+$$
+(\delta,\gamma)\mapsto(\delta+a,\gamma-a)
+$$
+no cambia predicción. Ninguna integración crea evidencia para separar efectos sin información adicional.
+
+### 4. Latente probabilístico
+scVI modela conteos con distribución de conteo (por ejemplo binomial negativa) y variables latentes, usando un codificador aproximado. Idea de objetivo variacional: maximizar esperanza de log-verosimilitud menos divergencia KL del posterior aproximado al prior. No derivamos implementación completa; conecta con A11/A13.
+
+### 5. Controles
+Mostrar embedding antes/después por tipo, donante, lote y condición. Medir proporción de vecinos de otros lotes dentro de tipos conocidos y conservación de estructura biológica. Si lote incluye tipos exclusivos, mezcla total es criterio incorrecto.
+
+### 6. Ejemplo
+Dos lotes balanceados dentro de ambos grupos permiten distinguir técnicamente con replicación. Confusión perfecta bloquea el contraste aunque UMAP sea atractivo.
+## Nivel avanzado
+
+
+### 7. Inferencia
+Usar embedding integrado para vecindad/anotación; pseudobulk de conteos originales con diseño apropiado. No usar matriz corregida arbitraria en modelo NB como si fueran conteos enteros.
+
+### 8. Aplicación
+Si una población inmune rara sólo aparece en un lote, podría ser verdadera o artefacto. Reportar incertidumbre y revisar diseños.
+
+### 9. Transferencia
+Simula desplazamiento aditivo de lote, después caso confundido; no presentar centrado como Harmony ni scVI.
+
+### 10. Lecturas y evidencia
+
+[@osca_multi] · [@scvi_guide] · [@harmony2019] · [@sc_best]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+## Práctica y cierre
+
+
+### 11. Práctica guiada
+Si efecto observado total es 3, tanto (1,2) como (2,1) ajustan caso confundido.
+
+### 12. Práctica independiente
+¿Mezcla de lotes perfecta con pérdida de marcadores es éxito? ¿qué comparar?
+
+<details>
+<summary>Solución razonada</summary>
+
+no. Verificar conservación de tipos y estados, vecinos en lotes balanceados y evidencia externa; no elegir sólo por mezcla.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [la práctica de U06](../lab.qmd#u06). Guarda entradas, parámetros, resultado y una comprobación con entrada distinta.
+
+### 14. Evaluación formal
+
+Los tres objetivos se evaluarán con ejemplos inéditos, cálculo razonado y defensa de interpretación y reproducibilidad. La evaluación y sus soluciones formales se reservan al seguimiento privado tras la autorización de estudio.
+
+### 15. Cierre y continuidad
+
+Reconstruye el argumento sin mirar la solución, explica la hipótesis principal y comprueba un caso límite. Revisa [formulario y vocabulario](../review.qmd) los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U06 · Integración y trayectorias](index.qmd)
+
+[Siguiente: L02 · Trayectorias, pseudotiempo y dirección →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

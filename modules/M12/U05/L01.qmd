@@ -1,0 +1,121 @@
+---
+id: "M12.U05.L01"
+title: "Predicción estructural AlphaFold y confianza"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M12.U04.L02"]
+objectives: [{"id": "M12.U05.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir estructuras experimentales y predicciones"}, {"id": "M12.U05.L01.O02", "level": "rigorous", "critical": true, "description": "Interpretar pLDDT, PAE y alineación"}, {"id": "M12.U05.L01.O03", "level": "advanced", "critical": false, "description": "Examinar limitaciones de dominios y complejos"}]
+sources: ["alpha_faq", "pdb101", "chimerax_docs"]
+assets: ["assets/m12/l09.png"]
+labs: ["M12.LAB05"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M12](../index.qmd) › [U05](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M12.U05.L01 · 150 min orientativos.** Consulta la ruta y los prerrequisitos de [este módulo](../index.qmd).
+
+- Distinguir estructuras experimentales y predicciones.
+- Interpretar pLDDT, PAE y alineación.
+- Examinar limitaciones de dominios y complejos.
+
+## Nivel fundamental
+
+### 1. Motivación
+AlphaFold predice coordenadas estructurales a partir de información de secuencia y modelos aprendidos. PDB y AlphaFold DB tienen procedencia distinta. Confianza del modelo no es prueba experimental ni probabilidad de función.
+
+### 2. pLDDT
+pLDDT (predicted local distance difference test, confianza local predicha) escala 0–100 por residuo. Valores elevados indican confianza local según modelo, bajos pueden reflejar flexibilidad, desorden o error. No es una probabilidad de estar plegado.
+![Matriz PAE sintética con confianza local en dos dominios.](../../../assets/m12/l09.png){fig-alt="Matriz PAE sintética con confianza local en dos dominios."}
+
+## Nivel riguroso
+
+
+### 3. PAE
+PAE (predicted aligned error, error alineado predicho), en Å, estima error de posición de un residuo cuando se alinea usando otro. Puede ser asimétrica. Dos dominios localmente confiables con PAE alta entre ellos tienen orientación relativa incierta.
+$$
+\mathrm{RMSD}=\sqrt{\frac{1}{n}\sum_i\|\mathbf r_i-\mathbf r'_i\|^2}.
+$$
+RMSD mide discrepancia observada tras alineación y correspondencia; no es PAE, que es predicción de incertidumbre.
+
+### 4. Ejemplo
+Tres pares alineados con distancias 1,2,2 Å: RMSD $\sqrt{(1+4+4)/3}=\sqrt3$ Å. Media pLDDT 90 no predice ese RMSD global.
+
+### 5. Interpretación
+Inspeccionar segmentos de pLDDT, matriz PAE, dominios, oligomería, ligandos, PTM, secuencia y método. ChimeraX permite visualizar estructuras y colorear confianza; distinguir campo B-factor con pLDDT en archivo predictivo frente a factor de desplazamiento experimental.
+
+### 6. Evidencia
+Buscar estructuras experimentales con cobertura y condiciones relevantes. Ausencia de modelo fiable no demuestra ausencia de estructura en contexto específico.
+## Nivel avanzado
+
+
+### 7. Límites
+Predicciones pueden no representar cambios conformacionales, unión, variantes, cofactores o estados de plegamiento múltiples. No inferir afinidades ni efectos patogénicos de pLDDT.
+
+### 8. Aplicación
+Dos dominios de receptor artificial se predicen localmente; PAE entre bloques alta. Concluir incertidumbre de orientación, no pérdida de función.
+
+### 9. Transferencia
+Conecta estructura M07 y energía M01; futuras dinámicas físicas requerirán nuevos prerrequisitos.
+
+### 10. Lecturas y evidencia
+
+[@alpha_faq] · [@pdb101] · [@chimerax_docs]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+## Práctica y cierre
+
+
+### 11. Práctica guiada
+pLDDT 95 en ambos dominios, PAE interdominio 22 Å: confianza local alta y orientación incierta.
+
+### 12. Práctica independiente
+Distancias tras alineación 0,0,3 Å. Calcula RMSD; ¿es pLDDT?
+
+<details>
+<summary>Solución razonada</summary>
+
+$\sqrt3$ Å. No: pLDDT es estimación local predicha en otra escala.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [la práctica de U05](../lab.qmd#u05). Guarda entradas, parámetros, resultado y una comprobación con entrada distinta.
+
+### 14. Evaluación formal
+
+Los tres objetivos se evaluarán con ejemplos inéditos, cálculo razonado y defensa de interpretación y reproducibilidad. La evaluación y sus soluciones formales se reservan al seguimiento privado tras la autorización de estudio.
+
+### 15. Cierre y continuidad
+
+Reconstruye el argumento sin mirar la solución, explica la hipótesis principal y comprueba un caso límite. Revisa [formulario y vocabulario](../review.qmd) los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U05 · Modelos estructurales y proyecto](index.qmd)
+
+[Siguiente: L02 · Proyecto proteómico y evidencia estructural reproducible →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

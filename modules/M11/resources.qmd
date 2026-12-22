@@ -1,0 +1,80 @@
+---
+title: "Bibliografía y recursos M11"
+bibliography: "../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M11](index.qmd) › Bibliografía y recursos
+:::
+
+<!-- study-location:end -->
+
+## Fuentes por unidad
+
+Fuentes bibliográficas y documentación pública para fundamentar las explicaciones. Las referencias son complementarias; no se requiere adquirir libros ni software. No constituye cotejo completo de capítulos de la biblioteca privada.
+
+### U01 · Medición celular y representación
+
+- [Basics of Single-Cell Analysis with Bioconductor](https://bioconductor.org/books/3.23/OSCA.basic/) [@osca_basic].
+- [Single-cell best practices](https://www.sc-best-practices.org/) [@sc_best].
+- [Seurat guided clustering tutorial](https://satijalab.org/seurat/articles/pbmc3k_tutorial.html) [@seurat_pbmc].
+
+### U02 · Calidad y artefactos
+
+- [Basics of Single-Cell Analysis with Bioconductor](https://bioconductor.org/books/3.23/OSCA.basic/) [@osca_basic].
+- [Single-cell best practices](https://www.sc-best-practices.org/) [@sc_best].
+- [Preprocessing and clustering PBMCs](https://scanpy.readthedocs.io/en/latest/tutorials/basics/clustering-2017.html) [@scanpy_pbmc].
+- [Seurat guided clustering tutorial](https://satijalab.org/seurat/articles/pbmc3k_tutorial.html) [@seurat_pbmc].
+
+### U03 · Normalización y reducción
+
+- [Basics of Single-Cell Analysis with Bioconductor](https://bioconductor.org/books/3.23/OSCA.basic/) [@osca_basic].
+- [Single-cell best practices](https://www.sc-best-practices.org/) [@sc_best].
+- [Preprocessing and clustering PBMCs](https://scanpy.readthedocs.io/en/latest/tutorials/basics/clustering-2017.html) [@scanpy_pbmc].
+
+### U04 · Grafos, clustering y anotación
+
+- [Basics of Single-Cell Analysis with Bioconductor](https://bioconductor.org/books/3.23/OSCA.basic/) [@osca_basic].
+- [Single-cell best practices](https://www.sc-best-practices.org/) [@sc_best].
+- [Preprocessing and clustering PBMCs](https://scanpy.readthedocs.io/en/latest/tutorials/basics/clustering-2017.html) [@scanpy_pbmc].
+- [Seurat guided clustering tutorial](https://satijalab.org/seurat/articles/pbmc3k_tutorial.html) [@seurat_pbmc].
+
+### U05 · Inferencia con réplicas
+
+- [Multi-Sample Single-Cell Analyses with Bioconductor](https://bioconductor.org/books/3.18/OSCA.multisample/) [@osca_multi].
+- [Single-cell best practices](https://www.sc-best-practices.org/) [@sc_best].
+
+### U06 · Integración y trayectorias
+
+- [Fast, sensitive and accurate integration of single-cell data with Harmony](https://doi.org/10.1038/s41592-019-0619-0) [@harmony2019].
+- [Basics of Single-Cell Analysis with Bioconductor](https://bioconductor.org/books/3.23/OSCA.basic/) [@osca_basic].
+- [Multi-Sample Single-Cell Analyses with Bioconductor](https://bioconductor.org/books/3.18/OSCA.multisample/) [@osca_multi].
+- [Single-cell best practices](https://www.sc-best-practices.org/) [@sc_best].
+- [scvi-tools user guide](https://docs.scvi-tools.org/en/latest/user_guide/) [@scvi_guide].
+
+### U07 · Comunicación y proyecto PBMC
+
+- [Basics of Single-Cell Analysis with Bioconductor](https://bioconductor.org/books/3.23/OSCA.basic/) [@osca_basic].
+- [Multi-Sample Single-Cell Analyses with Bioconductor](https://bioconductor.org/books/3.18/OSCA.multisample/) [@osca_multi].
+- [Single-cell best practices](https://www.sc-best-practices.org/) [@sc_best].
+- [Preprocessing and clustering PBMCs](https://scanpy.readthedocs.io/en/latest/tutorials/basics/clustering-2017.html) [@scanpy_pbmc].
+- [Seurat guided clustering tutorial](https://satijalab.org/seurat/articles/pbmc3k_tutorial.html) [@seurat_pbmc].
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Repaso y formulario](review.qmd)
+
+[Siguiente: M12 · Proteómica y biología estructural →](../M12/index.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

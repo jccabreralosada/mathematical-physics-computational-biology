@@ -18,8 +18,8 @@ title: "Plan de estudios V3.1"
 | M08 | [Secuenciación y procesamiento](modules/M08/index.qmd) | 25 | En revisión |
 | M09 | [Genómica y pangenómica](modules/M09/index.qmd) | 40 | En revisión |
 | M10 | [Bulk RNA-seq](modules/M10/index.qmd) | 30 | En revisión |
-| M11 | scRNA-seq | 40 | Planificado |
-| M12 | Proteómica y biología estructural | 25 | Planificado |
+| M11 | [scRNA-seq](modules/M11/index.qmd) | 40 | En revisión |
+| M12 | [Proteómica y biología estructural](modules/M12/index.qmd) | 25 | En revisión |
 | M13 | Metabolómica | 35 | Planificado |
 | M14 | Metagenómica y microbioma | 40 | Planificado |
 | M15 | Epigenómica y transcriptómica espacial | 20 | Planificado |

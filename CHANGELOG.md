@@ -109,3 +109,13 @@
 - 30 horas, 6 unidades, 12 lecciones, 36 objetivos: diseño, GEO/SRA, QC, alineamiento, cuantificación, normalización, lote, PCA, modelos de conteo, expresión diferencial y visualización.
 - Fixture gamma-Poisson de 12 donantes y 60 genes, Python descriptivo y R con DESeq2, edgeR y limma-voom integrado en CI. Puertas A11/A12/A13 conservadas.
 - Ambos módulos en revisión académica; sin cambio curricular ni inicio de estudio. Navegación M08→M09→M10 y validaciones ampliadas.
+
+## M11 v0.1.0 — scRNA-seq (2026-12-22)
+- 40 horas, siete unidades, 14 lecciones, 42 objetivos: captura/UMI, QC, matrices dispersas, HVG, PCA/t-SNE/UMAP, grafos, anotación, pseudobulk, abundancia, integración, trayectorias y comunicación.
+- Proyecto PBMC artificial de 12 donantes, 756 perfiles, 24 dañados, anotación con margen y agregación conservativa. Notebook con AnnData, Scanpy, Leiden y UMAP en CI, sin inferencia clínica.
+- Mantiene puertas M10, A13-g clustering y A12-g replicación.
+
+## M12 v0.1.0 — Proteómica y biología estructural (2026-12-22)
+- 25 horas, cinco unidades, diez lecciones, 30 objetivos: estructura, plegamiento/PTM, LC-MS/MS y DDA/DIA, identificación, FDR, cuantificación y contraste, AlphaFold y confianza.
+- Proyecto con PSM ficticios, intensidades log2 de 12 donantes/24 proteínas simuladas y coordenadas/PAE ilustrativas. Notebook con SciPy y ajuste BH.
+- Ambos módulos en revisión; bibliografía, 24 figuras originales, prácticas y controles de renderizado. Currículo y progreso sin cambios.

@@ -1,0 +1,52 @@
+---
+title: "Repaso y formulario M12"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M12](index.qmd) › Repaso y formulario
+:::
+
+<!-- study-location:end -->
+
+## Por unidad
+
+- U01: distancia $d_{ij}=\|\mathbf r_i-\mathbf r_j\|$; equilibrio plegado $p_F=1/(1+e^{\Delta G/(RT)})$ bajo modelo de dos estados.
+- U02: masa-carga $m/z=M/z+m_p$; péptido neutro suma residuos y agua. DDA selecciona precursores; DIA fragmenta ventanas.
+- U03: error $10^6(o-m)/m$ ppm; FDR docente $(D+1)/\max(T,1)$, q-value mínimo sobre umbrales que incluyen hit. Distinto de BH diferencial.
+- U04: contraste log2 $\bar y_1-\bar y_0$, razón $2^{\widehat\delta}$; SE Welch $\sqrt{s_1^2/n_1+s_0^2/n_0}$. Faltante no equivale a cero.
+- U05: RMSD tras alineación; PAE incertidumbre de posición relativa; pLDDT confianza local predicha. No equivalen a probabilidad de función.
+
+## Vocabulario contextual
+
+| Término | Significado |
+|---|---|
+| Dominio | Región estructural o funcional |
+| PTM / proteoforma | Modificación postraduccional / forma molecular |
+| Da / Å | Dalton / ångström, masa y longitud |
+| LC-MS/MS | Cromatografía líquida y espectrometría de masas tándem |
+| MS1/MS2 | Precursores/fragmentos |
+| DDA/DIA | Adquisición dependiente/independiente de datos |
+| PSM | Asociación péptido-espectro |
+| Target-decoy | Objetivo y señuelo para controlar identificaciones falsas |
+| LFQ | Cuantificación sin marcaje |
+| FDR | Tasa esperada de falsos descubrimientos |
+| PAE / pLDDT | Error relativo predicho / confianza local |
+| RMSD | Desviación cuadrática media de coordenadas |
+
+## Autoevaluación
+
+Reconstruye masa neutra desde m/z y carga. Explica la ambigüedad de péptidos compartidos. Distingue FDR de PSM y de abundancia diferencial. Interpreta una PAE alta entre dominios con pLDDT alta local. Repite cálculos con nuevas entradas. Repaso días 1, 7, 21 y 60.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Laboratorio y proyecto](lab.qmd)
+
+[Siguiente: Bibliografía y recursos →](resources.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

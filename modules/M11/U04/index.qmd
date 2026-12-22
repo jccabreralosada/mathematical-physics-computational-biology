@@ -1,0 +1,41 @@
+---
+title: "Grafos, clustering y anotación"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M11](../index.qmd) › U04
+:::
+
+<!-- study-location:end -->
+
+**M11.U04 · 6 horas orientativas.**
+
+- [Grafo de vecinos y comunidades Leiden/Louvain](L01.qmd) (180 min)
+- [Marcadores y anotación de tipos celulares](L02.qmd) (180 min)
+
+## Objetivos y síntesis
+
+- Construir grafo kNN y distinguir clusters de tipos.
+- Evaluar modularidad con grados y aristas.
+- Analizar resolución y estabilidad de comunidades.
+- Distinguir marcadores, tipos, estados y anotación.
+- Calcular puntuación y margen de clasificación.
+- Auditar incertidumbre y referencias.
+
+## Transferencia
+
+Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u04) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · PCA, t-SNE y UMAP](../U03/L02.qmd)
+
+[Siguiente: L01 · Grafo de vecinos y comunidades Leiden/Louvain →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

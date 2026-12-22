@@ -1,0 +1,56 @@
+---
+title: "Repaso y formulario M11"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M11](index.qmd) › Repaso y formulario
+:::
+
+<!-- study-location:end -->
+
+## Por unidad
+
+- U01: captura y mezcla; $\mu=\sum_c p_c\mu_c$, multiplete condicional $1-\lambda/(e^\lambda-1)$; códigos UMI esperados $B[1-(1-1/B)^m]$.
+- U02: densidad $z/(ng)$; QC $s_i=\sum_gx_{ig}$, fracción mitocondrial $\sum_{g\in M}x_{ig}/s_i$ si total positivo.
+- U03: log-normalización $\log(1+ax_{ig}/s_i)$; PCA maximiza $v^TCv$ con norma 1; t-SNE/UMAP preservan relaciones locales aproximadamente.
+- U04: modularidad compara aristas internas con expectativa por grado; margen de marcador separa etiqueta segura y desconocida; no prueba tipo.
+- U05: pseudobulk $K_{dcg}=\sum_{i\in(d,c)}x_{ig}$; varianza intradonante $\tau^2+\sigma^2/m$; proporción por donante frente a pool.
+- U06: condición y lote colineales no son separables; distancia de grafo desde raíz no es reloj.
+- U07: score de ligando-receptor es compatible con hipótesis, no mecanismo; conservar conteos y unidad de análisis.
+
+## Vocabulario contextual
+
+| Término | Significado |
+|---|---|
+| scRNA-seq | Secuenciación de ARN de células individuales |
+| PBMC | Células mononucleares de sangre periférica |
+| Barcode / UMI | Identificador celular / de molécula |
+| CSR | Matriz dispersa comprimida por filas |
+| Doublet | Gota con dos células |
+| ARN ambiental | ARN libre contaminante |
+| HVG | Genes altamente variables |
+| kNN | Vecinos más próximos |
+| PCA / t-SNE / UMAP | Reducción lineal / mapas no lineales |
+| Clustering | Agrupamiento de observaciones |
+| Pseudobulk | Suma por muestra y tipo de célula |
+| Batch | Lote de procesamiento |
+| Pseudotiempo | Orden inferido, no tiempo medido |
+| RNA velocity | Modelo de dirección inferida desde ARN |
+
+## Autoevaluación
+
+Explica por qué más células no equivale a más donantes. Deriva probabilidad condicional de multiplete. Contrasta normalización logarítmica con conteos crudos. Explica por qué no inferir abundancia absoluta, linaje ni causalidad desde UMAP. Repite grafo y suma pseudobulk sin mirar solución. Días 1, 7, 21 y 60.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Laboratorio y proyecto](lab.qmd)
+
+[Siguiente: Bibliografía y recursos →](resources.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

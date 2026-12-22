@@ -1,0 +1,121 @@
+---
+id: "M12.U03.L02"
+title: "FDR de identificación y estrategia target-decoy"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M12.U03.L01"]
+objectives: [{"id": "M12.U03.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir FDR de PSM, péptido y proteína"}, {"id": "M12.U03.L02.O02", "level": "rigorous", "critical": true, "description": "Calcular estimador target-decoy y q-value"}, {"id": "M12.U03.L02.O03", "level": "advanced", "critical": false, "description": "Identificar supuestos y separación de FDR diferencial"}]
+sources: ["ebi_prot", "fragpipe_docs", "diann_docs"]
+assets: ["assets/m12/l06.png"]
+labs: ["M12.LAB03"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M12](../index.qmd) › [U03](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M12.U03.L02 · 150 min orientativos.** Consulta la ruta y los prerrequisitos de [este módulo](../index.qmd).
+
+- Distinguir FDR de PSM, péptido y proteína.
+- Calcular estimador target-decoy y q-value.
+- Identificar supuestos y separación de FDR diferencial.
+
+## Nivel fundamental
+
+### 1. Motivación
+Controlar falsos descubrimientos de identificación requiere estimar cuántos hits objetivo son espurios. Target-decoy (objetivo-señuelo) usa secuencias sin correspondencia biológica prevista para modelar coincidencias erróneas.
+
+### 2. Competencia
+Una estrategia típica compara mejor coincidencia objetivo y señuelo por espectro. Se espera que falsos objetivos y señuelos sean comparables bajo nulidad, considerando tamaños de espacios.
+![Curvas de FDR estimada y q-value por umbral de identificación.](../../../assets/m12/l06.png){fig-alt="Curvas de FDR estimada y q-value por umbral de identificación."}
+
+## Nivel riguroso
+
+
+### 3. Estimador docente
+Con objetivos T y señuelos D sobre umbral, bases de igual oportunidad y competencia válida:
+$$
+\widehat{\mathrm{FDR}}(s)=\frac{D(s)+1}{\max(T(s),1)}.
+$$
+El +1 es corrección conservadora frecuente; no fórmula universal de todos los motores. Si T=100, D=2, estimación 3 %. No significa que cada objetivo tenga 3 % de error.
+
+### 4. q-value
+Para score mayor mejor, q-value de hit es mínimo FDR estimado entre umbrales que lo incluyen. Orden descendente y mínimo acumulado desde el final produce valores monótonos. Resolver empates juntos para evitar arbitrariedad.
+
+### 5. Niveles
+FDR al nivel PSM no garantiza 1 % al nivel proteína o PTM. Consolidación de múltiples PSM y proteínas compartidas cambia unidad de inferencia.
+
+### 6. Ejemplo
+Umbrales con (T,D)=(20,0),(100,0),(200,5): FDR 5 %, 1 %, 3 %. Smoothing de q-value hace primeros hits q=1 % según estimador. Con muestras pequeñas estimación inestable.
+## Nivel avanzado
+
+
+### 7. Diferencial
+FDR de identificación responde a existencia/identidad de péptido; BH en abundancia diferencial responde a contraste de grupos. Dos etapas no son intercambiables.
+
+### 8. Aplicación
+Un péptido de interés encontrado con FDR global bajo aún necesita evidencia espectral y calidad; no evaluar hipótesis clínicas con un score.
+
+### 9. Transferencia
+Contrasta FDR target-decoy con BH de M05 y DE de M10. Verifica cálculo agrupando empates.
+
+### 10. Lecturas y evidencia
+
+[@ebi_prot] · [@fragpipe_docs] · [@diann_docs]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+## Práctica y cierre
+
+
+### 11. Práctica guiada
+200 objetivos y un señuelo: $(1+1)/200=0,01$.
+
+### 12. Práctica independiente
+T=50, D=0; ¿FDR estimada 0? ¿por qué?
+
+<details>
+<summary>Solución razonada</summary>
+
+corrección da 1/50=2 %. Cero señuelos observados no prueba error cero.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [la práctica de U03](../lab.qmd#u03). Guarda entradas, parámetros, resultado y una comprobación con entrada distinta.
+
+### 14. Evaluación formal
+
+Los tres objetivos se evaluarán con ejemplos inéditos, cálculo razonado y defensa de interpretación y reproducibilidad. La evaluación y sus soluciones formales se reservan al seguimiento privado tras la autorización de estudio.
+
+### 15. Cierre y continuidad
+
+Reconstruye el argumento sin mirar la solución, explica la hipótesis principal y comprueba un caso límite. Revisa [formulario y vocabulario](../review.qmd) los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Coincidencia de péptidos, puntuación y grupos de proteínas](L01.qmd)
+
+[Siguiente: U04 · Cuantificación y análisis diferencial →](../U04/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

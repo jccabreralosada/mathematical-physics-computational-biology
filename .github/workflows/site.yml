@@ -37,7 +37,7 @@ jobs:
       - run: python3 scripts/validate.py safety
   m06-python-lab:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v6
         with:
@@ -65,6 +65,14 @@ jobs:
       - name: Execute M10 notebook from clean kernel
         working-directory: labs/M10
         run: jupyter nbconvert --to notebook --execute M10.ipynb --output-dir /tmp --ExecutePreprocessor.timeout=120
+      - name: Install Scanpy and igraph for M11
+        run: python -m pip install 'scanpy==1.11.5' 'igraph==0.11.9'
+      - name: Execute M11 notebook (Scanpy, Leiden, UMAP, AnnData)
+        working-directory: labs/M11
+        run: jupyter nbconvert --to notebook --execute M11.ipynb --output-dir /tmp --ExecutePreprocessor.timeout=300
+      - name: Execute M12 notebook (mass, FDR, differential abundance)
+        working-directory: labs/M12
+        run: jupyter nbconvert --to notebook --execute M12.ipynb --output-dir /tmp --ExecutePreprocessor.timeout=120
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: '1.8.27'
