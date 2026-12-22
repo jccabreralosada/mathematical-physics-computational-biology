@@ -36,7 +36,7 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: reproducibilidad
 
-Un análisis reproducible tiene entradas identificadas, código, configuración, entorno, resultados y explicación. Reproducibilidad computacional significa que un procedimiento especificado puede ejecutarse con mismos datos y condiciones para recuperar resultados equivalentes; replicabilidad científica implica evidencia nueva y no se garantiza por código correcto. Un informe Quarto combina Markdown y bloques ejecutables, pudiendo usar Jupyter para Python y knitr para R.
+Un análisis reproducible tiene entradas identificadas, código, configuración, entorno, resultados y explicación. Reproducibilidad computacional significa que un procedimiento especificado puede ejecutarse con mismos datos y condiciones para recuperar resultados equivalentes; replicabilidad científica implica evidencia nueva y no se garantiza por código correcto. Un informe Quarto combina Markdown y bloques ejecutables, pudiendo usar Jupyter para Python y knitr para R. Un motor de ejecución conecta el documento con el lenguaje y ejecuta sus bloques; un artefacto es una salida generada, como una tabla, figura o informe.
 
 ### 2. Grafo de dependencias
 
@@ -54,7 +54,7 @@ Dos ejecuciones con mismas entradas y configuración deberían coincidir bajo to
 
 ### 3. Quarto y motores
 
-En terminal: `quarto check` inspecciona instalación y motores. `quarto render report.qmd` genera informe. Un bloque ejecutable tiene cabecera de lenguaje entre llaves, por ejemplo `{python}` o `{r}`, a diferencia de un bloque ilustrativo sin llaves. No mezclar motores en documento arbitrariamente: elige motor por documento, o configura integración explícita. Una política de caché o freeze puede reutilizar resultados; para validación final limpia, desactiva caché o recomputa y verifica entradas.
+En terminal: `quarto check` inspecciona instalación y motores. `quarto render report.qmd` genera informe. Un bloque ejecutable tiene cabecera de lenguaje entre llaves, por ejemplo `{python}` o `{r}`, a diferencia de un bloque ilustrativo sin llaves. No mezclar motores en documento arbitrariamente: elige motor por documento, o configura integración explícita. Una política de caché (reutilización de cálculos almacenados) o freeze (conservación de resultados ejecutados para la compilación) puede reutilizar resultados; para validación final limpia, desactiva caché o recomputa y verifica entradas.
 
 ### 4. Informe
 
@@ -71,17 +71,17 @@ Después ubica texto con pregunta y estimando, tabla de entradas, código para e
 
 ### 5. Hashes y tolerancias
 
-Un checksum SHA-256 identifica bytes y detecta cambios accidentales, no certifica identidad del creador ni seguridad. En Python `hashlib.sha256(path.read_bytes()).hexdigest()` para archivos pequeños; grandes por bloques. Un manifiesto de resultados incluirá versión de código, entrada, hash, configuración y versiones. Comparar números dentro de tolerancia y metadatos exactos; la figura raster puede variar por fuentes/plataforma.
+Un checksum (huella digital) SHA-256, algoritmo de hash seguro de 256 bits, identifica bytes y detecta cambios accidentales, no certifica identidad del creador ni seguridad. En Python `hashlib.sha256(path.read_bytes()).hexdigest()` para archivos pequeños; grandes por bloques. Un manifiesto de resultados incluirá versión de código, entrada, hash, configuración y versiones. Comparar números dentro de tolerancia y metadatos exactos; la figura raster (imagen de píxeles) puede variar por fuentes/plataforma.
 
 ### 6. Pruebas automatizadas
 
-Los tests cubren invariantes: tabla de metadatos única por muestra, conteos no negativos, matriz con ejes coherentes, suma de proporciones, no fuga, resultado del baseline. Prueba fallos deliberados (duplicado, fila cero, falta completa, grupo solapado) y asegura error antes de continuar. Control de calidad debe bloquear resultado inválido, no ocultarlo con warning ignorado. En CI ejecutar scripts desde entorno limpio, sin credenciales ni archivos personales.
+Los tests cubren invariantes: tabla de metadatos única por muestra, conteos no negativos, matriz con ejes coherentes, suma de proporciones, no fuga, resultado del baseline. Prueba fallos deliberados (duplicado, fila cero, falta completa, grupo solapado) y asegura error antes de continuar. Control de calidad debe bloquear resultado inválido, no ocultarlo con warning ignorado. En CI (integración continua, ejecución automatizada de controles ante cambios de código) ejecutar scripts desde entorno limpio, sin credenciales ni archivos personales.
 
 ## Nivel avanzado
 
 ### 7. Versiones
 
-Dependencias Python: `python -m pip freeze` registra versiones instaladas, pero incluye paquetes ajenos si entorno no aislado. Un archivo de requisitos mínimo identifica dependencias directas; lock completo aporta reproducibilidad más estricta y puede ser específico de plataforma. R: sessionInfo y renv, más versión de repositorio Bioconductor. Quarto versiona fuente, salida se genera. No versionar entornos completos, datos controlados ni temporales.
+Dependencias Python: `python -m pip freeze` registra versiones instaladas, pero incluye paquetes ajenos si entorno no aislado. Un archivo de requisitos mínimo identifica dependencias directas; un registro completo de versiones (lockfile) aporta reproducibilidad más estricta y puede ser específico de plataforma. R: sessionInfo y renv, más versión de repositorio Bioconductor. Quarto versiona fuente, salida se genera. No versionar entornos completos, datos controlados ni temporales.
 
 ### 8. Proyecto integrador
 
