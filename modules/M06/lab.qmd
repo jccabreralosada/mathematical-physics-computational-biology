@@ -1,0 +1,87 @@
+---
+title: "Laboratorio y proyecto M06"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M06](index.qmd) › Laboratorio y proyecto
+:::
+
+<!-- study-location:end -->
+
+## Preparación
+
+Descarga los archivos **en una misma carpeta**:
+
+- [M06.ipynb](../../labs/M06/M06.ipynb) · [model.py](../../labs/M06/model.py)
+- [analysis.R](../../labs/M06/analysis.R) · <a href="../../labs/M06/report.qmd" download>report.qmd</a>
+- [requirements.txt](../../labs/M06/requirements.txt) · [README](../../labs/M06/README.md)
+
+Python y R son gratuitos. Python: crea un entorno virtual, instala requisitos y abre Jupyter. Para R instala R y opcionalmente RStudio, dplyr, tidyr, ggplot2 y Bioconductor SummarizedExperiment. Usa el README. El notebook importa model.py. Los bloques de la página son ilustrativos, los archivos descargables se ejecutan aparte; sin datos clínicos, cuentas de pago ni acceso externo a datos.
+
+## U01: entornos y funciones {#u01}
+
+Ejecuta las primeras celdas, comprueba versión, media de 2,4,6 y función que falla con entrada vacía. En R, ejecuta las primeras líneas de analysis.R. Cambia un valor y calcula el resultado esperado antes de correr. Reinicia kernel y ejecuta todo. Registra comandos, entorno, versiones y salida.
+
+## U02: uniones y agregación {#u02}
+
+Genera 40 donantes, 3 réplicas técnicas cada uno; 120 filas de medición. Metadatos tienen una fila por donante. Comprueba cardinalidad y duplicados. Agrega por donante conservando condición y lote; deben quedar 40 filas. Introduce un duplicado en metadatos y comprueba que se rechaza en vez de replicar. Muestra tabla cruzada de lote y condición; debe estar balanceada en el caso base. R reproduce un join pequeño, pivote y controles.
+
+## U03: cálculo y dispersión {#u03}
+
+Repite solución del sistema, cuadratura y producto matriz-vector.
+
+$$
+A=\begin{pmatrix}2&1\\1&3\end{pmatrix},\quad
+b=\begin{pmatrix}5\\5\end{pmatrix}.
+$$
+
+Solución exacta $x=(2,1)^T$, residuo numérico cercano a cero, integral de cuadrado entre cero y uno igual a $1/3$. Comprueba tolerancia y estima memoria de CSR con tipos reales. Cambia el término independiente y verifica sustitución; usa una matriz singular para probar fallo.
+
+## U04: visualización y preprocesamiento {#u04}
+
+Grafica los dos marcadores de donante por condición y lote; etiqueta unidades arbitrarias. Dos donantes tienen el segundo marcador completamente ausente; no se dibujan en una dispersión con ambos ejes. La normalización por total de (10,30) frente a (20,60) produce la misma proporción. Prueba fila de total cero: se debe rechazar. No imputes antes del split.
+
+## U05: contenedores y secuencias {#u05}
+
+Lee los dos registros artificiales. Compara GC conocida y límites para GGNN. Construye AnnData de dos muestras por tres genes; conserva conteos en una capa y selecciona S2, G3 y G1. El resultado es 5,4. En R, el assay de SummarizedExperiment tiene tres filas y dos columnas; selección equivalente, verificar etiquetas y resultado. Guarda y vuelve a leer H5AD temporalmente para comprobar invariantes.
+
+## U06: proyecto integrador {#u06}
+
+**Pregunta:** ¿un modelo sencillo distingue dos condiciones sintéticas en donantes no usados durante entrenamiento? No se trata de una enfermedad. El generador combina señal de condición, lote balanceado, efecto aleatorio de donante y ruido técnico; dos marcadores y ausencias intencionales. Se agrega réplicas a donante antes de separar 28 de entrenamiento y 12 de prueba, estratificados por condición. La mediana y escala son estimadas solo en entrenamiento. Regresión logística regularizada y baseline de clase más frecuente se evalúan sobre mismos 12 donantes.
+
+### Algoritmo
+
+1. Generar datos y metadatos con semilla fija; verificar claves y cobertura.
+2. Agregar señales observadas por donante; conservar faltantes de donante completo.
+3. Separar donantes; comprobar disjunción y clases.
+4. Ajustar imputación por mediana, StandardScaler y logística con entrenamiento únicamente.
+5. Calcular matriz de confusión, exactitud y baseline en test. Registrar versiones, semilla y hash derivado.
+6. Repetir con semilla distinta y lote confundido; no interpretar mejora o deterioro como resultado clínico.
+
+### Resultados de referencia
+
+Ejecución local con semilla 42, NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0. 40 donantes, 28 train, 12 test, 2 faltantes de marcador B. Exactitud 1,0; baseline 0,5. Matriz de confusión (filas reales, columnas predichas: clases 0 y 1):
+
+$$
+\begin{pmatrix}6&0\\0&6\end{pmatrix}.
+$$
+
+Es un resultado pequeño y dependiente del generador, no garantiza exactitud en nuevos estudios. No seleccionar modelo usando este test. El informe ejecutable Quarto constituye una plantilla de entrega reproducible, no valida inferencia clínica.
+
+### Entregables y criterios
+
+Código reproducible, tabla de calidad, gráfico con leyenda y unidades, matriz de confusión y baseline, pruebas de duplicados y separación, versiones, hash, interpretación y límites. Defiende ausencia de fuga; un resultado aparentemente perfecto no exime controles. R reproduce operaciones de tabla, cálculo, gráfico y contenedor, además de un proyecto paralelo con generador propio y logística regularizada mediante optim. No se exigen números idénticos porque cambian el generador y la implementación. Evaluación formal separada con rúbrica general.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Quarto, reproducibilidad y entrega de investigación](U06/L02.qmd)
+
+[Siguiente: Repaso y formulario →](review.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

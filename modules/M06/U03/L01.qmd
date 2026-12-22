@@ -1,0 +1,171 @@
+---
+id: "M06.U03.L01"
+title: "NumPy, matrices y representación dispersa"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M06.U02.L02"]
+objectives: [{"id": "M06.U03.L01.O01", "level": "fundamental", "critical": true, "description": "Interpretar forma, eje, dtype y broadcasting"}, {"id": "M06.U03.L01.O02", "level": "rigorous", "critical": true, "description": "Derivar productos y costos de almacenamiento"}, {"id": "M06.U03.L01.O03", "level": "advanced", "critical": false, "description": "Usar matrices dispersas sin densificar accidentalmente"}]
+sources: ["numpy_docs", "scipy_sparse", "pyds", "r_intro"]
+assets: ["assets/m06/u03.png"]
+labs: ["M06.LAB03"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M06](../index.qmd) › [U03](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M06.U03.L01 · 150 min orientativos.** Consulta M05 para álgebra y estadística descriptiva.
+
+- Interpretar forma, eje, dtype y broadcasting.
+- Derivar productos y costos de almacenamiento.
+- Usar matrices dispersas sin densificar accidentalmente.
+
+## Nivel fundamental
+
+### 1. Motivación: arrays
+
+Un ndarray de NumPy contiene elementos de un tipo común y dimensiones (shape). En una matriz de observaciones por rasgos, filas son muestras y columnas genes. Forma $n\times p$ permite saber qué operación es válida; el tipo dtype determina precisión y memoria. Un array de enteros sin signo no representa negativos; sumar conteos en un tipo estrecho puede desbordar. Python int tiene semántica diferente de un entero fijo de NumPy.
+
+### 2. Productos y dimensiones
+
+Para
+
+$$
+X=\begin{pmatrix}1&2&3\\4&5&6\end{pmatrix},\qquad
+v=\begin{pmatrix}1\\0\\-1\end{pmatrix},
+$$
+
+el producto matricial es
+
+$$
+Xv=\begin{pmatrix}-2\\-2\end{pmatrix}.
+$$
+
+Cada entrada es producto interno de fila y vector; el costo del producto matriz-vector denso es proporcional a $np$. El producto elemento a elemento no es lo mismo. R usa %*% y NumPy @ para producto matricial; * en ambos representa producto por elemento.
+
+![Costo de memoria estimado en MB decimales de matriz densa y CSR; curva calculada para 10000 por 20000.](../../../assets/m06/u03.png){fig-alt="Costo de memoria estimado en MB decimales de matriz densa y CSR; curva calculada para 10000 por 20000."}
+
+## Nivel riguroso
+
+### 3. Broadcasting y ejes
+
+```python
+import numpy as np
+X = np.array([[1,2,3],[4,5,6]], dtype=float)
+v = np.array([1,0,-1])
+assert X.shape == (2,3)
+assert np.allclose(X @ v, [-2,-2])
+z = X - X.mean(axis=0)
+assert np.allclose(z.mean(axis=0), 0)
+```
+
+Broadcasting compara formas desde el último eje: dimensiones iguales o una de ellas igual a uno son compatibles. La media de columnas tiene forma (3,), se resta a cada fila. Para restar media de cada fila, usa `X.mean(axis=1, keepdims=True)` con forma (2,1). En matrices cuadradas, un eje equivocado puede producir resultado con forma correcta: prueba la invariante de centrado.
+
+### 4. Copias y vistas
+
+NumPy con slicing básico suele devolver vista, mientras indexación avanzada produce copia. Una vista puede compartir almacenamiento, y editarla modifica el original. `np.shares_memory` comprueba solapamiento cuando es aplicable. R en base suele aplicar copia al modificar objetos, pero implementaciones externas pueden diferir. Evita depender de semántica de alias: conserva crudo y usa copia explícita si necesitas mutar.
+
+### 5. Representación dispersa
+
+Si muchos elementos son cero estructural, una matriz dispersa (sparse) almacena sólo entradas no nulas y coordenadas. CSR guarda valores, índices de columna y punteros de fila. Si hay $s$ entradas almacenadas, con 8 bytes por valor, 4 por índice y 4 por puntero, una estimación es
+
+$$
+B_{\mathrm{CSR}}=12s+4(n+1).
+$$
+
+Densa float64 requiere $8np$ bytes. Para diez mil muestras y veinte mil rasgos, son 1,6 GB decimales; con un millón de no ceros, CSR idealizado ocupa alrededor de 12,04 MB. Tipos de índices y sobrecargas reales varían.
+
+### 6. Operaciones y memoria
+
+```python
+from scipy.sparse import csr_matrix
+S = csr_matrix([[0,2,0],[3,0,0]])
+assert S.nnz == 2
+assert np.allclose(np.asarray(S.sum(axis=1)).ravel(),[2,3])
+```
+
+En R, el paquete Matrix permite `Matrix::Matrix(x, sparse=TRUE)`. En CSR el acceso por fila es directo usando los punteros; CSC favorece acceso por columna. Una resta de medias no nulas a las columnas puede transformar ceros en no ceros: centrar puede destruir esparsidad. Evitar toarray en grandes datos y verificar tipo de salida. Ausencia de medición no es un cero estructural.
+
+## Nivel avanzado
+
+### 7. Complejidad
+
+Compara costo estimado con medición de memoria. En NumPy `X.nbytes` mide almacenamiento del array, no toda memoria del proceso; en CSR sumar nbytes de data, indices e indptr. Para multiplicación dispersa matriz-vector, solo se recorren entradas almacenadas y filas; el costo es proporcional a $s+n$. La dispersión debe elegirse por estructura y operaciones, no solo por tamaño.
+
+### 8. Aplicación biológica
+
+En matrices de conteo de moléculas de célula individual, muchos conteos cero pueden corresponder a expresión baja o no detección. No inferir ausencia biológica a partir de cero observado. Las herramientas deben conservar metadato y preservar los conteos antes de transformar.
+
+### 9. Transferencia
+
+Practica con matriz transpuesta: los resultados de sumas por eje cambian aunque los valores sean los mismos. En U05 veremos que SummarizedExperiment y AnnData usan convenciones transpuestas. Usa etiquetas y pruebas de invariantes para detectar errores silenciosos.
+
+### 10. Lecturas y evidencia
+
+[@numpy_docs]: Formas, ejes, broadcasting; [@scipy_sparse]: CSR, CSC, operaciones; [@pyds]: Jupyter, NumPy, pandas, visualización y aprendizaje; [@r_intro]: Vectores, matrices, funciones y data frames. Las figuras, ejemplos y ejercicios son originales.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Calcula la media de cada columna de X y la primera fila centrada.
+
+**Solución razonada.** Medias 2,5; 3,5; 4,5. Primera fila centrada: tres valores −1,5.
+
+### 12. Práctica independiente
+
+Para una matriz 1000 por 1000 con 10000 entradas no nulas, estima bytes densos y CSR en el modelo indicado.
+
+
+**Ejercicio de transferencia.** Para una matriz cuadrada, explica por qué restar una media de filas sin mantener dimensiones puede pasar el chequeo de forma.
+
+<details>
+<summary>Solución razonada</summary>
+
+Densa: 8000000 bytes. CSR: 120000 más 4004, total 124004 bytes idealizados. No incluye sobrecarga e índices de distinto ancho.
+
+
+**Transferencia:** El vector coincide con último eje, por lo que se resta por columna. Comprueba medias de filas después de operar.
+
+</details>
+
+### 13. Laboratorio
+
+Realiza la práctica [U03 del laboratorio](../lab.qmd#u03). Ejecuta las celdas correspondientes desde un entorno limpio, cambia una entrada y conserva el resultado con la prueba que verifica el contrato.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas nuevos, defensa del algoritmo, interpretación y evidencia reproducible; la evaluación formal se realizará en chat tras autorización del estudio. No se publica aquí su solucionario.
+
+### 15. Cierre y continuidad
+
+Reconstruye el cálculo o procedimiento de esta lección sin consultar código, explica cuándo falla su supuesto principal y verifica el resultado con la práctica. Consulta [repaso y formulario](../review.qmd) antes de avanzar.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U03 · Álgebra computacional y cálculo numérico](index.qmd)
+
+[Siguiente: L02 · SciPy, sistemas lineales y estabilidad numérica →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

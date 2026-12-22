@@ -1,0 +1,174 @@
+---
+id: "M06.U05.L02"
+title: "Bioconductor, SummarizedExperiment y AnnData"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M06.U05.L01"]
+objectives: [{"id": "M06.U05.L02.O01", "level": "fundamental", "critical": true, "description": "Identificar assays, observaciones y variables de contenedores"}, {"id": "M06.U05.L02.O02", "level": "rigorous", "critical": true, "description": "Construir y alinear contenedores con IDs y capas"}, {"id": "M06.U05.L02.O03", "level": "advanced", "critical": false, "description": "Demostrar correspondencia por transposición y conservar esparsidad"}]
+sources: ["bioc_docs", "anndata_docs", "scipy_sparse"]
+assets: ["assets/m06/u05.png"]
+labs: ["M06.LAB05"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M06](../index.qmd) › [U05](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M06.U05.L02 · 150 min orientativos.** Consulta M05 para álgebra y estadística descriptiva.
+
+- Identificar assays, observaciones y variables de contenedores.
+- Construir y alinear contenedores con IDs y capas.
+- Demostrar correspondencia por transposición y conservar esparsidad.
+
+## Nivel fundamental
+
+### 1. Motivación: coordinación
+
+Un experimento ómico combina una matriz cuantitativa con metadatos por muestra y anotaciones por característica, además de procedencia global. Archivos separados pueden desalinearse al ordenar una tabla. Los contenedores especializados restringen dimensiones y permiten subconjuntar datos y anotaciones coordinadamente. Bioconductor es un ecosistema de paquetes R con versiones ligadas a R; SummarizedExperiment representa assays con características en filas y muestras en columnas. AnnData, del ecosistema Python, usa observaciones en filas y variables en columnas.
+
+En SummarizedExperiment: assays contiene matrices del mismo tamaño; rowData o rowRanges describen características, colData describe muestras, metadata contiene información global. En AnnData: X principal, obs por observación, var por variable, layers matrices alineadas, obsm y varm representaciones de ejes y uns metadatos no estructurados. No todos los assays de cualquier objeto son conteos.
+
+### 2. Orientación de assays
+
+Sea matriz de observaciones por genes
+
+$$
+X=\begin{pmatrix}1&2&0\\4&0&5\end{pmatrix},
+$$
+
+con S1,S2 como filas y G1,G2,G3 como columnas. Para SummarizedExperiment se requiere
+
+$$
+A=X^T=\begin{pmatrix}1&4\\2&0\\0&5\end{pmatrix}.
+$$
+
+La entrada $A_{ji}=X_{ij}$ conserva la correspondencia de muestra y gen. Transponer dos veces recupera la matriz inicial; sin trasladar etiquetas correspondientes se rompe el significado.
+
+![Matrices de ejemplo transpuestas: AnnData muestra por gen y SummarizedExperiment gen por muestra.](../../../assets/m06/u05.png){fig-alt="Matrices de ejemplo transpuestas: AnnData muestra por gen y SummarizedExperiment gen por muestra."}
+
+## Nivel riguroso
+
+### 3. AnnData
+
+```python
+import anndata as ad
+import pandas as pd
+from scipy.sparse import csr_matrix
+X = csr_matrix([[1,2,0],[4,0,5]])
+obs = pd.DataFrame({"batch":["B1","B2"]},index=["S1","S2"])
+var = pd.DataFrame(index=["G1","G2","G3"])
+a = ad.AnnData(X=X,obs=obs,var=var)
+a.layers["counts"] = a.X.copy()
+assert a.shape == (2,3)
+b = a[["S2"],["G3","G1"]].copy()
+assert b.shape == (1,2)
+```
+La selección preserva los nuevos órdenes. `copy()` materializa un objeto independiente en lugar de modificar vistas. Para persistir, `write_h5ad`; reabrir y revisar IDs, forma, valores, capas y versiones.
+
+### 4. SummarizedExperiment
+
+```r
+library(SummarizedExperiment)
+A <- matrix(c(1,2,0,4,0,5),nrow=3,
+            dimnames=list(c("G1","G2","G3"),c("S1","S2")))
+se <- SummarizedExperiment(
+  assays=list(counts=A),
+  colData=S4Vectors::DataFrame(batch=c("B1","B2"),
+                               row.names=c("S1","S2")))
+stopifnot(identical(dim(se),c(3L,2L)))
+b <- se[c("G3","G1"),"S2"]
+stopifnot(assay(b,"counts")[1,1] == 5)
+```
+Instalación en R: `install.packages("BiocManager")` y `BiocManager::install("SummarizedExperiment")`; verificar compatibilidad con versión de R y repositorios mediante BiocManager. En Python usar pip en entorno aislado. No instalar paquetes en cada ejecución.
+
+### 5. Alineamiento
+
+Alinear no es solo comparar dimensión. Si metadatos S2,S1 se pasan posicionalmente a una matriz S1,S2, ambas dimensiones coinciden pero los lotes se intercambian. Reordena por identificador, comprueba unicidad y conjuntos exactos, después verifica secuencia ordenada. Si se subsetean muestras, las columnas de assay y filas de colData se seleccionan juntas. En AnnData selección de obs altera filas de X y obs. Las capas deben tener las mismas dimensiones que X.
+
+### 6. Capas y serialización
+
+Los conteos originales deben conservarse. Crea capa transformada o un nuevo objeto, no reemplaces counts sin documentación. En AnnData raw tiene semántica propia y no significa automáticamente conteos; configura explícitamente. En R, matrices dispersas Matrix o almacenamiento diferido pueden conservar memoria. Serialización RDS local y H5AD son distintos formatos; convertir no garantiza preservación de tipos, nombres, categorías, metadatos o capas.
+
+## Nivel avanzado
+
+### 7. Validación y memoria
+
+Valida antes y después de serializar: forma, IDs, orden, nombre de capas, sumas y celdas conocidas. Para datos dispersos, compara diferencia dispersa o cantidades seleccionadas sin densificar todo. Un cambio de tipo integer a float puede preservar números pequeños pero no todos los enteros grandes. Verifica licencias y permisos antes de mover objetos entre servicios. No subir datos controlados a herramientas gratuitas.
+
+### 8. Aplicación biológica
+
+En análisis inmunogenómico sintético, muestra y célula no son sinónimos. obs puede representar células y colData también puede representar células; en ambos debe existir columna donante si el diseño lo requiere. Un objeto bien alineado no garantiza independencia, ausencia de confusión ni relevancia clínica.
+
+### 9. Transferencia
+
+Transfiere la matriz entre R y Python mediante CSV minúsculo de demostración con etiquetas explícitas. En escala real usa formato eficiente y valida eje, tipos y metadato. La transformación de orientación es una operación matemática sencilla; la preservación de identidad es un requisito científico.
+
+### 10. Lecturas y evidencia
+
+[@bioc_docs]: Secciones 2–3, assays, rowData, colData; [@anndata_docs]: X, obs, var, layers, slicing; [@scipy_sparse]: CSR, CSC, operaciones. Las figuras, ejemplos y ejercicios son originales.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Para S2 y genes G3,G1, ¿qué valores obtienes y qué forma tienen ambos objetos?
+
+**Solución razonada.** Valores 5,4. AnnData tiene forma 1 por 2; SummarizedExperiment 2 por 1, con mismos IDs.
+
+### 12. Práctica independiente
+
+Si colData aparece en orden S2,S1 mientras assay tiene S1,S2, describe prueba y arreglo.
+
+
+**Ejercicio de transferencia.** Una capa de AnnData no tiene la misma forma que X. ¿Puedes usarla como representación de menor dimensión?
+
+<details>
+<summary>Solución razonada</summary>
+
+Comprobar unicidad, conjuntos iguales y orden idéntico; reordenar metadatos por IDs del assay antes de construir. No corregir renombrando posiciones a ciegas.
+
+
+**Transferencia:** No como layer. Una representación por observación con otra dimensión corresponde a obsm; preservar alineación de filas.
+
+</details>
+
+### 13. Laboratorio
+
+Realiza la práctica [U05 del laboratorio](../lab.qmd#u05). Ejecuta las celdas correspondientes desde un entorno limpio, cambia una entrada y conserva el resultado con la prueba que verifica el contrato.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas nuevos, defensa del algoritmo, interpretación y evidencia reproducible; la evaluación formal se realizará en chat tras autorización del estudio. No se publica aquí su solucionario.
+
+### 15. Cierre y continuidad
+
+Reconstruye el cálculo o procedimiento de esta lección sin consultar código, explica cuándo falla su supuesto principal y verifica el resultado con la práctica. Consulta [repaso y formulario](../review.qmd) antes de avanzar.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Biopython, formatos y control de secuencias](L01.qmd)
+
+[Siguiente: U06 · Aprendizaje automático y proyecto reproducible →](../U06/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

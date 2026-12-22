@@ -4,3 +4,12 @@ title: "Bibliografía"
 Cada lección contará con referencias verificadas, localizadores de capítulos o páginas cuando proceda y recursos complementarios. Los libros y materiales de máster privados no se distribuirán en este sitio. Las imágenes y datos requerirán licencia compatible y atribución.
 
 La bibliografía temática se incorporará durante el desarrollo académico. Este piloto no constituye una bibliografía completa.
+
+## Bibliografía por módulo
+
+- [M01 · Bibliografía y recursos](modules/M01/resources.qmd)
+- [M02 · Bibliografía y recursos](modules/M02/resources.qmd)
+- [M03 · Bibliografía y recursos](modules/M03/resources.qmd)
+- [M04 · Bibliografía y recursos](modules/M04/resources.qmd)
+- [M05 · Bibliografía y recursos](modules/M05/resources.qmd)
+- [M06 · Bibliografía y recursos](modules/M06/resources.qmd)

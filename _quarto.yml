@@ -14,6 +14,7 @@ project:
     - modules/M03/**/*.qmd
     - modules/M04/**/*.qmd
     - modules/M05/**/*.qmd
+    - modules/M06/**/*.qmd
   resources:
     - labs/M01/M01.ipynb
     - labs/M01/model.py
@@ -30,6 +31,12 @@ project:
     - labs/M05/M05.ipynb
     - labs/M05/model.py
     - labs/M05/README.md
+    - labs/M06/M06.ipynb
+    - labs/M06/model.py
+    - labs/M06/README.md
+    - labs/M06/analysis.R
+    - labs/M06/requirements.txt
+    - labs/M06/report.qmd
 website:
   title: "Física matemática y biología computacional"
   site-url: https://jccabreralosada.github.io/mathematical-physics-computational-biology/
@@ -326,6 +333,64 @@ website:
                     href: modules/M05/review.qmd
                   - text: "Bibliografía y recursos"
                     href: modules/M05/resources.qmd
+              - section: "M06 · R y Python científico"
+                contents:
+                  - text: "Índice del módulo"
+                    href: modules/M06/index.qmd
+                  - section: "U01 · Entornos y fundamentos de programación"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M06/U01/index.qmd
+                      - text: "L01 · Python, Jupyter y contratos de funciones"
+                        href: modules/M06/U01/L01.qmd
+                      - text: "L02 · R, RStudio y semántica vectorial"
+                        href: modules/M06/U01/L02.qmd
+                  - section: "U02 · Tablas, claves y transformación de datos"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M06/U02/index.qmd
+                      - text: "L01 · Datos ordenados, pandas y tidyverse"
+                        href: modules/M06/U02/L01.qmd
+                      - text: "L02 · Uniones, cardinalidad y control de calidad"
+                        href: modules/M06/U02/L02.qmd
+                  - section: "U03 · Álgebra computacional y cálculo numérico"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M06/U03/index.qmd
+                      - text: "L01 · NumPy, matrices y representación dispersa"
+                        href: modules/M06/U03/L01.qmd
+                      - text: "L02 · SciPy, sistemas lineales y estabilidad numérica"
+                        href: modules/M06/U03/L02.qmd
+                  - section: "U04 · Visualización, normalización y faltantes"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M06/U04/index.qmd
+                      - text: "L01 · Visualización científica con Matplotlib y ggplot2"
+                        href: modules/M06/U04/L01.qmd
+                      - text: "L02 · Normalización, escalado y datos faltantes"
+                        href: modules/M06/U04/L02.qmd
+                  - section: "U05 · Secuencias y contenedores de datos ómicos"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M06/U05/index.qmd
+                      - text: "L01 · Biopython, formatos y control de secuencias"
+                        href: modules/M06/U05/L01.qmd
+                      - text: "L02 · Bioconductor, SummarizedExperiment y AnnData"
+                        href: modules/M06/U05/L02.qmd
+                  - section: "U06 · Aprendizaje automático y proyecto reproducible"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M06/U06/index.qmd
+                      - text: "L01 · scikit-learn, particiones y fuga de información"
+                        href: modules/M06/U06/L01.qmd
+                      - text: "L02 · Quarto, reproducibilidad y entrega de investigación"
+                        href: modules/M06/U06/L02.qmd
+                  - text: "Laboratorio y proyecto"
+                    href: modules/M06/lab.qmd
+                  - text: "Repaso y formulario"
+                    href: modules/M06/review.qmd
+                  - text: "Bibliografía y recursos"
+                    href: modules/M06/resources.qmd
           - text: "Formación científica avanzada (A01–A15) · planificado"
             href: curriculum.qmd#bloque-a
           - text: "Formación biomédica e inmunología (B01–B05) · planificado"

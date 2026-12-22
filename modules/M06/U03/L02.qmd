@@ -1,0 +1,170 @@
+---
+id: "M06.U03.L02"
+title: "SciPy, sistemas lineales y estabilidad numérica"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M06.U03.L01"]
+objectives: [{"id": "M06.U03.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir solución analítica y aproximación numérica"}, {"id": "M06.U03.L02.O02", "level": "rigorous", "critical": true, "description": "Resolver sistemas y verificar residuo y condicionamiento"}, {"id": "M06.U03.L02.O03", "level": "advanced", "critical": false, "description": "Comparar métodos numéricos con tolerancias"}]
+sources: ["numpy_docs", "scipy_docs", "r_intro"]
+assets: ["assets/m06/u09.png"]
+labs: ["M06.LAB03"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M06](../index.qmd) › [U03](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M06.U03.L02 · 150 min orientativos.** Consulta M05 para álgebra y estadística descriptiva.
+
+- Distinguir solución analítica y aproximación numérica.
+- Resolver sistemas y verificar residuo y condicionamiento.
+- Comparar métodos numéricos con tolerancias.
+
+## Nivel fundamental
+
+### 1. Motivación: aproximación
+
+La computación científica convierte modelos matemáticos en procedimientos verificables. Resolver un sistema lineal, integrar una tasa o encontrar una raíz necesita entrada, método, criterio de convergencia y comprobación. SciPy complementa NumPy con álgebra, optimización, integración y estadística; R base ofrece solve, optim e integrate, entre otras funciones. Una biblioteca no valida las hipótesis físicas por nosotros.
+
+### 2. Solución analítica
+
+Considera
+
+$$
+A=\begin{pmatrix}2&1\\1&3\end{pmatrix},\quad
+b=\begin{pmatrix}5\\5\end{pmatrix}.
+$$
+
+De $2x+y=5$ se despeja $y=5-2x$. Sustituyendo en $x+3y=5$ se obtiene $-5x=-10$, luego $x=2$ y $y=1$. El determinante de A es 5, no cero, por lo que existe solución única. Resolver mediante factorización evita formar la inversa explícita. Para matriz densa general, una factorización LU típica tiene costo cúbico en dimensión.
+
+![Cuadratura de la función cuadrática: un trapecio y dos trapecios frente a la curva exacta.](../../../assets/m06/u09.png){fig-alt="Cuadratura de la función cuadrática: un trapecio y dos trapecios frente a la curva exacta."}
+
+## Nivel riguroso
+
+### 3. Bibliotecas y residuo
+
+```python
+import numpy as np
+from scipy.linalg import solve
+A = np.array([[2.,1.],[1.,3.]])
+b = np.array([5.,5.])
+x = solve(A,b)
+assert np.allclose(x,[2,1])
+r = b-A@x
+assert np.linalg.norm(r) < 1e-10
+```
+En R, `solve(A,b)` obtiene solución; `crossprod` y `qr.solve` tienen usos específicos. M05 explicó MCO; resolver directamente por mínimos cuadrados con QR o SVD suele ser preferible a invertir la matriz normal, cuyo condicionamiento se agrava.
+
+### 4. Condicionamiento
+
+Para solución aproximada $\hat x$, residuo $r=b-A\hat x$. La diferencia $x-\hat x=A^{-1}r$ puede ser grande si $A^{-1}$ amplifica perturbaciones. Con norma compatible y $b\ne0$,
+
+$$
+\begin{aligned}
+\|x-\hat x\|&\le\|A^{-1}\|\|r\|,\\
+\|b\|&\le\|A\|\|x\|,\\
+\frac{\|x-\hat x\|}{\|x\|}
+&\le\kappa(A)\frac{\|r\|}{\|b\|}.
+\end{aligned}
+$$
+
+Se definió $\kappa(A)=\|A\|\|A^{-1}\|$. Un residuo pequeño no implica error pequeño para problema mal condicionado. Una perturbación de entrada es distinta de un error del algoritmo.
+
+### 5. Cuadratura
+
+La cuadratura aproxima integrales mediante evaluaciones de función. Para $f(t)=t^2$ en [0,1], primitiva $t^3/3$ da exactamente 1/3. Regla del trapecio con un intervalo da 1/2 y con dos 3/8; error disminuye aquí con refinamiento. En SciPy:
+
+```python
+from scipy.integrate import quad
+value, error = quad(lambda t:t*t,0,1)
+assert abs(value-1/3) < 1e-10
+```
+En R, `integrate(function(t)t^2,0,1)`. Una estimación de error interna no es un intervalo estadístico y puede fallar con discontinuidades, oscilaciones o singularidades no identificadas.
+
+### 6. Búsqueda de raíces
+
+Raíz de función continua con signos opuestos en extremos: teorema del valor intermedio garantiza existencia. Bisección conserva intervalo con cambio de signo y reduce longitud por dos en cada paso; tras $k$ pasos, longitud inicial dividida por $2^k$. SciPy `brentq` usa un método híbrido; R `uniroot` resuelve el mismo tipo de problema. Para raíz de $t^2-2$ en [1,2], comprobar residuo y distancia al valor de referencia. No buscar raíz fuera de dominio físico.
+
+## Nivel avanzado
+
+### 7. Tolerancias
+
+Un test numérico debe combinar tolerancia absoluta y relativa. Cerca de cero la relativa sola puede ser inadecuada. No escalar tolerancia hasta que cualquier salida pase; vincúlala a precisión del método y unidades. Comparar con casos analíticos simples, refinamiento y perturbación de entradas.
+
+### 8. Aplicación biológica
+
+En balances de concentraciones del M01/M02, matrices casi singulares pueden indicar información insuficiente para separar parámetros. Un solver que devuelve números no convierte un problema no identificable en identificable. Compara residuo, condición, sensibilidad y restricciones físicas, por ejemplo no negatividad en concentración.
+
+### 9. Transferencia
+
+En simulaciones futuras A04–A05 se estudiará estabilidad temporal y convergencia. Por ahora, especifica método, versión, tolerancia y caso límite. Repite ejemplos en R y Python; diferencias pequeñas dentro de tolerancia no requieren redondear prematuramente los cálculos.
+
+### 10. Lecturas y evidencia
+
+[@numpy_docs]: Formas, ejes, broadcasting; [@scipy_docs]: linalg, integrate, optimize; [@r_intro]: Vectores, matrices, funciones y data frames. Las figuras, ejemplos y ejercicios son originales.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Resuelve el sistema A,b y calcula residuo exacto.
+
+**Solución razonada.** La solución es (2,1); multiplicar produce (5,5), residuo (0,0).
+
+### 12. Práctica independiente
+
+Compara trapecios con uno y dos intervalos para t cuadrado de 0 a 1; calcula errores absolutos.
+
+
+**Ejercicio de transferencia.** Con condición 1000 y residuo relativo 0,0001, ¿qué cota da la desigualdad?
+
+<details>
+<summary>Solución razonada</summary>
+
+Resultados 1/2 y 3/8; exacto 1/3. Errores 1/6 y 1/24, el segundo es cuatro veces menor en este caso.
+
+
+**Transferencia:** Cota de error relativo 0,1. No es error exacto ni garantía de que se alcance.
+
+</details>
+
+### 13. Laboratorio
+
+Realiza la práctica [U03 del laboratorio](../lab.qmd#u03). Ejecuta las celdas correspondientes desde un entorno limpio, cambia una entrada y conserva el resultado con la prueba que verifica el contrato.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas nuevos, defensa del algoritmo, interpretación y evidencia reproducible; la evaluación formal se realizará en chat tras autorización del estudio. No se publica aquí su solucionario.
+
+### 15. Cierre y continuidad
+
+Reconstruye el cálculo o procedimiento de esta lección sin consultar código, explica cuándo falla su supuesto principal y verifica el resultado con la práctica. Consulta [repaso y formulario](../review.qmd) antes de avanzar.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · NumPy, matrices y representación dispersa](L01.qmd)
+
+[Siguiente: U04 · Visualización, normalización y faltantes →](../U04/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

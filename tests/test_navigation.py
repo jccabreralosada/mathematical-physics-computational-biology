@@ -7,17 +7,18 @@ class NavigationTests(unittest.TestCase):
     def test_route(self):
         groups,seq=catalog()
         paths=[x[0] for x in seq]
-        self.assertEqual(len(paths),104)
+        self.assertEqual(len(paths),126)
         self.assertEqual(len(paths),len(set(paths)))
         self.assertEqual(paths[0],'modules/M01/index.qmd')
-        self.assertEqual(paths[-3:],['modules/M05/lab.qmd','modules/M05/review.qmd','modules/M05/resources.qmd'])
+        self.assertEqual(paths[-3:],['modules/M06/lab.qmd','modules/M06/review.qmd','modules/M06/resources.qmd'])
         self.assertIn('../U02/index.qmd',footer(seq,3))
         self.assertIn('../lab.qmd',footer(seq,12))
         self.assertIn('../M02/index.qmd',footer(seq,15))
         self.assertIn('../M03/index.qmd',footer(seq,34))
         self.assertIn('../M04/index.qmd',footer(seq,56))
         self.assertIn('../M05/index.qmd',footer(seq,75))
-        self.assertIn('curriculum.qmd',footer(seq,103))
+        self.assertIn('../M06/index.qmd',footer(seq,103))
+        self.assertIn('curriculum.qmd',footer(seq,125))
         self.assertTrue(all((ROOT/p).exists() for p in paths))
         self.assertFalse(groups['A'] or groups['B'])
     def test_module_heading(self):

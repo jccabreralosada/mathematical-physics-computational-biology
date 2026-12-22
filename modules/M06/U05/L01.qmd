@@ -1,0 +1,150 @@
+---
+id: "M06.U05.L01"
+title: "Biopython, formatos y control de secuencias"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M06.U04.L02"]
+objectives: [{"id": "M06.U05.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir secuencia, registro y metadatos"}, {"id": "M06.U05.L01.O02", "level": "rigorous", "critical": true, "description": "Implementar lectura FASTA y resumen de composición"}, {"id": "M06.U05.L01.O03", "level": "advanced", "critical": false, "description": "Verificar alfabetos, IDs y límites de interpretación"}]
+sources: ["biopython_docs", "python_docs"]
+assets: ["assets/m06/u11.png"]
+labs: ["M06.LAB05"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M06](../index.qmd) › [U05](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M06.U05.L01 · 150 min orientativos.** Consulta M05 para álgebra y estadística descriptiva.
+
+- Distinguir secuencia, registro y metadatos.
+- Implementar lectura FASTA y resumen de composición.
+- Verificar alfabetos, IDs y límites de interpretación.
+
+## Nivel fundamental
+
+### 1. Motivación: registro y secuencia
+
+Una secuencia de ADN es una cadena ordenada sobre un alfabeto; el registro contiene identificador, descripción y, según formato, anotaciones. FASTA representa encabezado precedido por mayor que y líneas de secuencia; FASTQ añade calidad por base con codificación definida. FASTA no conserva calidad de lectura por posición. Biopython integra Seq, SeqRecord y SeqIO, herramientas reutilizables para manipular datos. M07 desarrollará algoritmos de alineamiento y formatos detalladamente; aquí el objetivo es lectura, validación y uso de abstracciones.
+
+### 2. Composición
+
+Para secuencia ACGTAC, longitud 6 y conteos A=2, C=2, G=1, T=1. Fracción GC definida sobre bases canónicas es
+
+$$
+f_{GC}=\frac{n_G+n_C}{n_A+n_C+n_G+n_T}.
+$$
+
+En este caso vale 3/6=0,5. Si hay N ambigua no debe asumirse que no es GC: excluir N del denominador produce una fracción condicional a bases conocidas. Otra política devuelve intervalo de fracción posible sobre longitud completa; documenta cuál.
+
+![Bases complementarias de ADN y orientación del reverso complementario de ACGTAC.](../../../assets/m06/u11.png){fig-alt="Bases complementarias de ADN y orientación del reverso complementario de ACGTAC."}
+
+## Nivel riguroso
+
+### 3. Lectura con SeqIO
+
+```python
+from Bio import SeqIO
+from io import StringIO
+fasta = ">synthetic_a\nACGTAC\n>synthetic_b\nGGNN\n"
+records = list(SeqIO.parse(StringIO(fasta),"fasta"))
+assert len(records) == 2
+assert str(records[0].seq) == "ACGTAC"
+assert str(records[0].seq.reverse_complement()) == "GTACGT"
+```
+SeqIO.parse devuelve iterador; para grandes archivos recorre registro a registro. `SeqIO.read` exige un único registro. Usar list en el ejemplo pequeño facilita comprobar pero puede cargar todo a memoria.
+
+### 4. Complemento y orientación
+
+Complementar transforma A por T, C por G y viceversa; invertir cambia orden. Para cadena escrita de 5' a 3', el reverso complementario representa la hebra complementaria escrita también de 5' a 3'. Aplicarlo dos veces retorna original en alfabeto compatible: complementar dos veces es identidad, invertir dos veces es identidad y ambas operaciones conmutan. Esto permite un test metamórfico que no requiere resultado preescrito por cada cadena.
+
+### 5. Validación
+
+Una secuencia puede tener minúsculas y símbolos IUPAC de ambigüedad. Para contrato simple de ADN canónico más N, convertir a mayúsculas y rechazar otro alfabeto; no corregir silenciosamente caracteres. IDs deben ser únicos si el programa los usa como clave. En encabezados FASTA, el identificador usado por SeqIO suele ser el primer token; descripción completa puede contener espacios. Comprueba duplicados tras parsear, no solo cadenas de encabezado completas.
+
+### 6. Ambigüedad
+
+Para un cálculo de composición sobre longitud total $L$, si $g$ bases conocidas son G o C y $u$ ambiguas N, la fracción de GC está entre $g/L$ y $(g+u)/L$ para $L>0$. Se logra extremo inferior si todas ambiguas son A/T, superior si todas son G/C. Para GGNN, intervalo [0,5;1]; sobre conocidas, fracción 1. No son la misma cantidad. Si todas ambiguas, fracción conocida indefinida.
+
+## Nivel avanzado
+
+### 7. Procedencia
+
+Formatos y versiones forman parte de la procedencia. Registra nombre de fuente, accesión/versionado, fecha, licencia y checksum si descargas secuencias. En este laboratorio todos los registros son artificiales cortos, no secuencias clínicas. Para un archivo FASTA, un hash de bytes prueba identidad de archivo, no validez de alfabeto, ni identidad biológica si cambia formato sin cambiar secuencia.
+
+### 8. Aplicación biológica
+
+Un rasgo de composición no identifica gen, organismo ni función. Dos secuencias con GC igual pueden diferir por orden y longitud; buscar correspondencia requiere modelo de alineamiento y anotación M07. No infieras antígeno o enfermedad a partir del ejemplo.
+
+### 9. Transferencia
+
+En R, Biostrings es una alternativa del ecosistema Bioconductor para secuencias. Esta unidad prepara ambos ecosistemas; los contenedores de experimento de la lección siguiente conservan medidas cuantitativas y sus anotaciones, no sustituyen representación de secuencias.
+
+### 10. Lecturas y evidencia
+
+[@biopython_docs]: SeqIO parse y read; [@python_docs]: Funciones, estructuras, módulos, errores y entornos. Las figuras, ejemplos y ejercicios son originales.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Calcula GC de ACGTAC y su reverso complementario.
+
+**Solución razonada.** Tres bases GC entre seis: 0,5. Reverso complementario GTACGT; composición GC no cambia.
+
+### 12. Práctica independiente
+
+Para GGNN, calcula intervalo sobre longitud total y fracción entre bases conocidas.
+
+
+**Ejercicio de transferencia.** En FASTA dos encabezados difieren en descripción pero tienen primer token idéntico. ¿Qué comprobar?
+
+<details>
+<summary>Solución razonada</summary>
+
+Intervalo de 2/4 a 4/4; fracción entre bases conocidas 2/2=1. No reportar 1 como fracción total cierta.
+
+
+**Transferencia:** Unicidad del ID parseado; resolver identidad o cambiar contrato sin perder encabezados originales.
+
+</details>
+
+### 13. Laboratorio
+
+Realiza la práctica [U05 del laboratorio](../lab.qmd#u05). Ejecuta las celdas correspondientes desde un entorno limpio, cambia una entrada y conserva el resultado con la prueba que verifica el contrato.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas nuevos, defensa del algoritmo, interpretación y evidencia reproducible; la evaluación formal se realizará en chat tras autorización del estudio. No se publica aquí su solucionario.
+
+### 15. Cierre y continuidad
+
+Reconstruye el cálculo o procedimiento de esta lección sin consultar código, explica cuándo falla su supuesto principal y verifica el resultado con la práctica. Consulta [repaso y formulario](../review.qmd) antes de avanzar.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U05 · Secuencias y contenedores de datos ómicos](index.qmd)
+
+[Siguiente: L02 · Bioconductor, SummarizedExperiment y AnnData →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

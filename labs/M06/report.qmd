@@ -1,0 +1,41 @@
+---
+title: "M06 - Synthetic marker analysis"
+format: html
+jupyter: python3
+execute:
+  cache: false
+  echo: true
+---
+
+## Question
+
+Can a simple classifier distinguish artificial conditions in new synthetic donors? This is a software demonstration, not clinical evidence.
+
+```{python}
+from model import project, frame_hash
+import platform
+import importlib.metadata as md
+donor, train, test, model, metrics = project(42)
+print(metrics)
+print("Derived donor table SHA-256:", frame_hash(donor))
+print("Python", platform.python_version())
+for name in ["numpy","pandas","scipy","scikit-learn"]:
+    print(name, md.version(name))
+assert set(train.donor).isdisjoint(test.donor)
+```
+
+## Visualization
+
+```{python}
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots()
+for label, sub in donor.groupby("condition"):
+    ax.scatter(sub.marker_a,sub.marker_b,label=f"Condition {label}")
+ax.set(xlabel="Marker A (a.u.)",ylabel="Marker B (a.u.)")
+ax.legend()
+plt.show()
+```
+
+## Limitations
+
+Donors and conditions are artificial. Two donors lack marker B; points with missing B cannot appear in the scatter. The training-only pipeline imputes and scales. Do not interpret the score as diagnostic validity. Compare other seeds and a confounded design after documenting the baseline.

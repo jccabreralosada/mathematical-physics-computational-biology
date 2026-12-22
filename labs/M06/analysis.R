@@ -1,0 +1,92 @@
+# Original small synthetic examples. From labs/M06: Rscript analysis.R
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(SummarizedExperiment)
+mean_signal <- function(x) {
+  stopifnot(is.numeric(x), length(x)>0, all(is.finite(x)))
+  sum(x)/length(x)
+}
+stopifnot(mean_signal(c(2,4,6))==4)
+d <- tibble(sample=rep(c("S1","S2"),each=2),
+            gene=rep(c("G1","G2"),2),value=c(10,20,30,40))
+summary <- d |> group_by(gene) |> summarise(avg=mean(value))
+stopifnot(all(summary$avg == c(20,30)))
+wide <- d |> pivot_wider(names_from=gene,values_from=value)
+stopifnot(nrow(wide)==2L)
+meta <- tibble(sample=c("S1","S2"),batch=c("B1","B2"))
+stopifnot(!anyDuplicated(meta$sample),nrow(anti_join(d,meta,by="sample"))==0)
+joined <- left_join(d,meta,by="sample",relationship="many-to-one")
+stopifnot(nrow(joined)==4L)
+A <- matrix(c(2,1,1,3),nrow=2)
+stopifnot(isTRUE(all.equal(as.vector(solve(A,c(5,5))),c(2,1))))
+stopifnot(abs(integrate(function(t)t^2,0,1)$value-1/3)<1e-10)
+counts <- matrix(c(10,20,30,60),nrow=2)
+q <- sweep(counts,1,rowSums(counts),"/")*1e6
+stopifnot(all(abs(rowSums(q)-1e6)<1e-8))
+stopifnot(mean(c(2,4,NA),na.rm=TRUE)==3)
+S <- Matrix::Matrix(matrix(c(0,3,2,0,0,0),nrow=2),sparse=TRUE)
+stopifnot(all(Matrix::rowSums(S)==c(2,3)))
+A <- matrix(c(1,2,0,4,0,5),nrow=3,
+            dimnames=list(c("G1","G2","G3"),c("S1","S2")))
+se <- SummarizedExperiment(assays=list(counts=A),
+      colData=S4Vectors::DataFrame(batch=c("B1","B2"),row.names=c("S1","S2")))
+stopifnot(identical(dim(se),c(3L,2L)))
+stopifnot(assay(se[c("G3","G1"),"S2"],"counts")[1,1]==5)
+p <- ggplot(d,aes(sample,value,shape=gene)) + geom_point() +
+  labs(x="Sample",y="Synthetic signal (a.u.)") + theme_minimal()
+ggsave("r_synthetic.png",p,width=5,height=3,dpi=120)
+print(summary)
+print(sessionInfo())
+cat("R and Bioconductor checks passed\n")
+# Parallel donor-level synthetic project: R RNG differs from Python.
+set.seed(42)
+donors <- data.frame(donor=sprintf("D%02d",0:39),
+                     condition=rep(0:1,20),batch=rep(c(0,0,1,1),10))
+measurements <- do.call(rbind,lapply(seq_len(nrow(donors)),function(i) {
+  shift <- rnorm(1,0,.7)
+  condition <- donors$condition[i]
+  batch <- donors$batch[i]
+  data.frame(donor=donors$donor[i],replicate=1:3,
+             marker_a=2+1.5*condition+.25*batch+shift+rnorm(3,0,.25),
+             marker_b=5-.5*condition+.4*batch+shift+rnorm(3,0,.3))
+}))
+measurements$marker_b[measurements$donor %in% c("D03","D12")] <- NA
+stopifnot(!anyDuplicated(donors$donor),
+          !anyDuplicated(measurements[c("donor","replicate")]))
+joined <- left_join(measurements,donors,by="donor",relationship="many-to-one")
+stopifnot(nrow(joined)==120L,!anyNA(joined$condition))
+avg <- function(x) if(all(is.na(x))) NA_real_ else mean(x,na.rm=TRUE)
+d <- joined |> group_by(donor,condition,batch) |>
+  summarise(across(c(marker_a,marker_b),avg),.groups="drop")
+stopifnot(nrow(d)==40, sum(is.na(d$marker_b))==2)
+idx <- unlist(lapply(split(seq_len(nrow(d)),d$condition),sample,size=14))
+tr <- d[idx,]; te <- d[-idx,]
+stopifnot(length(intersect(tr$donor,te$donor))==0)
+features <- c("marker_a","marker_b")
+for(n in features) {
+  med <- median(tr[[n]],na.rm=TRUE)
+  stopifnot(is.finite(med))
+  tr[[n]][is.na(tr[[n]])] <- med
+  te[[n]][is.na(te[[n]])] <- med
+  mu <- mean(tr[[n]]); scale <- sqrt(mean((tr[[n]]-mu)^2))
+  stopifnot(scale>0)
+  tr[[n]] <- (tr[[n]]-mu)/scale
+  te[[n]] <- (te[[n]]-mu)/scale
+}
+# Quasi-separation could make unregularized GLM unstable.
+# Explicit ridge logistic objective; exclude intercept from penalty.
+X <- model.matrix(~marker_a+marker_b,data=tr)
+Z <- model.matrix(~marker_a+marker_b,data=te)
+objective <- function(beta) {
+  a <- as.vector(X %*% beta)
+  # stable log(1+exp(a))
+  sum(pmax(a,0)+log1p(exp(-abs(a)))-tr$condition*a) + sum(beta[-1]^2)/2
+}
+fit <- optim(rep(0,ncol(X)),objective,method="BFGS")
+stopifnot(fit$convergence==0)
+pred <- as.integer(plogis(Z %*% fit$par)>=.5)
+baseline <- as.integer(names(which.max(table(tr$condition))))
+print(table(actual=factor(te$condition,levels=0:1),pred=factor(pred,levels=0:1)))
+print(c(accuracy=mean(pred==te$condition),baseline=mean(te$condition==baseline)))
+cat("R donor-level project checks passed\n")

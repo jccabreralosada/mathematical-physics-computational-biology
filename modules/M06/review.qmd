@@ -1,0 +1,61 @@
+---
+title: "Repaso y formulario M06"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M06](index.qmd) › Repaso y formulario
+:::
+
+<!-- study-location:end -->
+
+## Ideas y fórmulas
+
+| Unidad | Resultado | Condición |
+|---|---|---|
+| U01 | $\bar x=\frac{1}{n}\sum_i x_i$ | Entrada no vacía, finita; kernel limpio |
+| U02 | $N_{\mathrm{inner}}=\sum_k a_kb_k$ | Claves explícitas, revisar huérfanos |
+| U03 | $Xv$; $B_{\mathrm{CSR}}=12s+4(n+1)$ | Ejes compatibles; anchos 8/4 bytes |
+| U03 | $\frac{\|x-\hat x\|}{\|x\|}\le\kappa(A)\frac{\|r\|}{\|b\|}$ | Matriz invertible, normas compatibles |
+| U04 | $h_j=\frac{n_j}{nw_j}$; $q_{ij}=10^6c_{ij}/L_i$ | Ancho y total positivos |
+| U04 | $z_{ij}=\frac{x_{ij}-\mu_j}{s_j}$ | Estadísticos de entrenamiento, dispersión positiva |
+| U05 | $f_{GC}=\frac{n_G+n_C}{n_A+n_C+n_G+n_T}$; $A=X^T$ | Bases conocidas; ejes etiquetados |
+| U06 | Exactitud = fracción de predicciones correctas | Test separado, comparar baseline |
+
+## Recuperación activa
+
+- U01: distingue entorno, intérprete, kernel e IDE. ¿Qué prueba descubre estado oculto?
+- U02: demuestra cardinalidad de join y reversibilidad del pivote. Distingue unidad de réplica.
+- U03: explica broadcasting, sparse, residuo y condicionamiento; estima memoria y verifica un sistema.
+- U04: deriva área de histograma, compara normalización, escalado y mecanismo de ausencia.
+- U05: contrasta FASTA con FASTQ y AnnData con SummarizedExperiment; demuestra transposición.
+- U06: detecta fuga, construye baseline y defiende pipeline reproducible.
+
+## Vocabulario
+
+- **Kernel:** proceso que ejecuta código del notebook. **IDE:** entorno de desarrollo.
+- **Tidy data:** representación con variables por columna y observaciones por fila.
+- **Join:** unión relacional por clave; **cardinalidad:** multiplicidad de correspondencias.
+- **Broadcasting:** compatibilidad de dimensiones para operaciones elemento a elemento.
+- **Sparse:** almacenamiento que evita representar todos los ceros; CSR y CSC distinguen orientación.
+- **Assay:** matriz de medidas; **obs/var:** anotaciones de observaciones/variables.
+- **Leakage:** información indebidamente disponible en entrenamiento.
+- **Baseline:** método de referencia; **pipeline:** secuencia ajustable de transformaciones y estimador.
+- **Checksum:** huella de bytes; **lockfile:** registro de versiones de dependencias.
+
+## Puerta de dominio
+
+Repite laboratorio con semilla distinta, identifica tres fallos deliberados y explica sus consecuencias. El informe debe incluir datos, entorno, código, pruebas, resultados y limitaciones. No equivale a evaluación formal.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Laboratorio y proyecto](lab.qmd)
+
+[Siguiente: Bibliografía y recursos →](resources.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

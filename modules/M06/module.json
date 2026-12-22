@@ -1,0 +1,354 @@
+{
+  "id": "M06",
+  "title": "R y Python científico",
+  "axis": "Fundamentos",
+  "curriculum_version": "3.1",
+  "study_hours": 30,
+  "prerequisites": [
+    {
+      "id": "M05",
+      "gate": "M05-g",
+      "objective_ids": [
+        "M05.U01.L02.O01",
+        "M05.U02.L02.O01"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "M06.U01",
+      "title": "Entornos y fundamentos de programación",
+      "hours": 5,
+      "lesson_ids": [
+        "M06.U01.L01",
+        "M06.U01.L02"
+      ]
+    },
+    {
+      "id": "M06.U02",
+      "title": "Tablas, claves y transformación de datos",
+      "hours": 5,
+      "lesson_ids": [
+        "M06.U02.L01",
+        "M06.U02.L02"
+      ]
+    },
+    {
+      "id": "M06.U03",
+      "title": "Álgebra computacional y cálculo numérico",
+      "hours": 5,
+      "lesson_ids": [
+        "M06.U03.L01",
+        "M06.U03.L02"
+      ]
+    },
+    {
+      "id": "M06.U04",
+      "title": "Visualización, normalización y faltantes",
+      "hours": 5,
+      "lesson_ids": [
+        "M06.U04.L01",
+        "M06.U04.L02"
+      ]
+    },
+    {
+      "id": "M06.U05",
+      "title": "Secuencias y contenedores de datos ómicos",
+      "hours": 5,
+      "lesson_ids": [
+        "M06.U05.L01",
+        "M06.U05.L02"
+      ]
+    },
+    {
+      "id": "M06.U06",
+      "title": "Aprendizaje automático y proyecto reproducible",
+      "hours": 5,
+      "lesson_ids": [
+        "M06.U06.L01",
+        "M06.U06.L02"
+      ]
+    }
+  ],
+  "required_objectives": [
+    "M06.U01.L01.O01",
+    "M06.U01.L01.O02",
+    "M06.U01.L01.O03",
+    "M06.U01.L02.O01",
+    "M06.U01.L02.O02",
+    "M06.U01.L02.O03",
+    "M06.U02.L01.O01",
+    "M06.U02.L01.O02",
+    "M06.U02.L01.O03",
+    "M06.U02.L02.O01",
+    "M06.U02.L02.O02",
+    "M06.U02.L02.O03",
+    "M06.U03.L01.O01",
+    "M06.U03.L01.O02",
+    "M06.U03.L01.O03",
+    "M06.U03.L02.O01",
+    "M06.U03.L02.O02",
+    "M06.U03.L02.O03",
+    "M06.U04.L01.O01",
+    "M06.U04.L01.O02",
+    "M06.U04.L01.O03",
+    "M06.U04.L02.O01",
+    "M06.U04.L02.O02",
+    "M06.U04.L02.O03",
+    "M06.U05.L01.O01",
+    "M06.U05.L01.O02",
+    "M06.U05.L01.O03",
+    "M06.U05.L02.O01",
+    "M06.U05.L02.O02",
+    "M06.U05.L02.O03",
+    "M06.U06.L01.O01",
+    "M06.U06.L01.O02",
+    "M06.U06.L01.O03",
+    "M06.U06.L02.O01",
+    "M06.U06.L02.O02",
+    "M06.U06.L02.O03"
+  ],
+  "source_ids": [
+    "python_docs",
+    "pyds",
+    "jupyter_docs",
+    "r_intro",
+    "r4ds",
+    "rstudio_docs",
+    "pandas_merge",
+    "pandas_missing",
+    "numpy_docs",
+    "scipy_sparse",
+    "scipy_docs",
+    "matplotlib_docs",
+    "ggplot_docs",
+    "biopython_docs",
+    "bioc_docs",
+    "anndata_docs",
+    "sklearn_docs",
+    "quarto_docs"
+  ],
+  "project_ids": [
+    "M06.P01"
+  ],
+  "coverage": [
+    {
+      "topic": "Distinguir script, intérprete, kernel y entorno",
+      "lesson_ids": [
+        "M06.U01.L01"
+      ]
+    },
+    {
+      "topic": "Implementar funciones validadas con tipos y pruebas",
+      "lesson_ids": [
+        "M06.U01.L01"
+      ]
+    },
+    {
+      "topic": "Diagnosticar estado oculto y reproducibilidad",
+      "lesson_ids": [
+        "M06.U01.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir lenguaje R, IDE y sesión",
+      "lesson_ids": [
+        "M06.U01.L02"
+      ]
+    },
+    {
+      "topic": "Construir vectores, funciones y data frames de R",
+      "lesson_ids": [
+        "M06.U01.L02"
+      ]
+    },
+    {
+      "topic": "Comparar indexación, coerción y valores ausentes",
+      "lesson_ids": [
+        "M06.U01.L02"
+      ]
+    },
+    {
+      "topic": "Definir filas, columnas, variables y unidades",
+      "lesson_ids": [
+        "M06.U02.L01"
+      ]
+    },
+    {
+      "topic": "Transformar tablas con filtros, agrupaciones y pivotes",
+      "lesson_ids": [
+        "M06.U02.L01"
+      ]
+    },
+    {
+      "topic": "Verificar cardinalidad y trazabilidad de una tabla tidy",
+      "lesson_ids": [
+        "M06.U02.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir unión interna, izquierda y completa",
+      "lesson_ids": [
+        "M06.U02.L02"
+      ]
+    },
+    {
+      "topic": "Derivar cardinalidad de una unión por clave",
+      "lesson_ids": [
+        "M06.U02.L02"
+      ]
+    },
+    {
+      "topic": "Detectar duplicados, huérfanos y confusión por lote",
+      "lesson_ids": [
+        "M06.U02.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar forma, eje, dtype y broadcasting",
+      "lesson_ids": [
+        "M06.U03.L01"
+      ]
+    },
+    {
+      "topic": "Derivar productos y costos de almacenamiento",
+      "lesson_ids": [
+        "M06.U03.L01"
+      ]
+    },
+    {
+      "topic": "Usar matrices dispersas sin densificar accidentalmente",
+      "lesson_ids": [
+        "M06.U03.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir solución analítica y aproximación numérica",
+      "lesson_ids": [
+        "M06.U03.L02"
+      ]
+    },
+    {
+      "topic": "Resolver sistemas y verificar residuo y condicionamiento",
+      "lesson_ids": [
+        "M06.U03.L02"
+      ]
+    },
+    {
+      "topic": "Comparar métodos numéricos con tolerancias",
+      "lesson_ids": [
+        "M06.U03.L02"
+      ]
+    },
+    {
+      "topic": "Elegir representación según variable y estimando",
+      "lesson_ids": [
+        "M06.U04.L01"
+      ]
+    },
+    {
+      "topic": "Construir gráficos con ejes, escalas y unidades",
+      "lesson_ids": [
+        "M06.U04.L01"
+      ]
+    },
+    {
+      "topic": "Diagnosticar sesgo visual y pseudorreplicación",
+      "lesson_ids": [
+        "M06.U04.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir normalización, transformación y estandarización",
+      "lesson_ids": [
+        "M06.U04.L02"
+      ]
+    },
+    {
+      "topic": "Derivar efectos de escala y ausencia sobre resúmenes",
+      "lesson_ids": [
+        "M06.U04.L02"
+      ]
+    },
+    {
+      "topic": "Elegir tratamiento sin fuga ni suposiciones ocultas",
+      "lesson_ids": [
+        "M06.U04.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir secuencia, registro y metadatos",
+      "lesson_ids": [
+        "M06.U05.L01"
+      ]
+    },
+    {
+      "topic": "Implementar lectura FASTA y resumen de composición",
+      "lesson_ids": [
+        "M06.U05.L01"
+      ]
+    },
+    {
+      "topic": "Verificar alfabetos, IDs y límites de interpretación",
+      "lesson_ids": [
+        "M06.U05.L01"
+      ]
+    },
+    {
+      "topic": "Identificar assays, observaciones y variables de contenedores",
+      "lesson_ids": [
+        "M06.U05.L02"
+      ]
+    },
+    {
+      "topic": "Construir y alinear contenedores con IDs y capas",
+      "lesson_ids": [
+        "M06.U05.L02"
+      ]
+    },
+    {
+      "topic": "Demostrar correspondencia por transposición y conservar esparsidad",
+      "lesson_ids": [
+        "M06.U05.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir entrenamiento, validación y prueba",
+      "lesson_ids": [
+        "M06.U06.L01"
+      ]
+    },
+    {
+      "topic": "Construir pipeline de imputación, escalado y modelo",
+      "lesson_ids": [
+        "M06.U06.L01"
+      ]
+    },
+    {
+      "topic": "Evaluar por donante con baseline y métricas",
+      "lesson_ids": [
+        "M06.U06.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir código, dependencias y artefactos",
+      "lesson_ids": [
+        "M06.U06.L02"
+      ]
+    },
+    {
+      "topic": "Construir pipeline verificable con pruebas e informe",
+      "lesson_ids": [
+        "M06.U06.L02"
+      ]
+    },
+    {
+      "topic": "Defender decisiones, limitaciones y procedencia",
+      "lesson_ids": [
+        "M06.U06.L02"
+      ]
+    }
+  ],
+  "status": "in_review",
+  "content_version": "0.1.0"
+}

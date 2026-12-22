@@ -1,0 +1,161 @@
+---
+id: "M06.U04.L01"
+title: "Visualización científica con Matplotlib y ggplot2"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M06.U03.L02"]
+objectives: [{"id": "M06.U04.L01.O01", "level": "fundamental", "critical": true, "description": "Elegir representación según variable y estimando"}, {"id": "M06.U04.L01.O02", "level": "rigorous", "critical": true, "description": "Construir gráficos con ejes, escalas y unidades"}, {"id": "M06.U04.L01.O03", "level": "advanced", "critical": false, "description": "Diagnosticar sesgo visual y pseudorreplicación"}]
+sources: ["matplotlib_docs", "ggplot_docs", "r4ds"]
+assets: ["assets/m06/u10.png"]
+labs: ["M06.LAB04"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M06](../index.qmd) › [U04](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M06.U04.L01 · 150 min orientativos.** Consulta M05 para álgebra y estadística descriptiva.
+
+- Elegir representación según variable y estimando.
+- Construir gráficos con ejes, escalas y unidades.
+- Diagnosticar sesgo visual y pseudorreplicación.
+
+## Nivel fundamental
+
+### 1. Motivación: representar datos
+
+Un gráfico científico es una transformación de datos en marcas visuales: posición, color, tamaño o forma. La pregunta guía la elección. Para dos variables cuantitativas, dispersión; para distribución de una variable, histograma o puntos; para comparar grupos, puntos y resumen que muestre denominador. Una línea conecta orden establecido, como tiempo; no debe introducir orden artificial entre donantes. Un gráfico no demuestra por sí mismo un mecanismo.
+
+Matplotlib ofrece objetos Figure y Axes; ggplot2 organiza capas con gramática de gráficos: datos, mapeo estético, geometría, escala y sistema de coordenadas. En ambos, documenta unidades, tamaño de muestra, procesamiento y leyenda. Distingue colores de grupos y colores de magnitudes; no depender de rojo/verde únicamente.
+
+### 2. Histograma y densidad
+
+Si un histograma tiene intervalos de ancho $w_j$ y conteo $n_j$, densidad de barra
+
+$$
+h_j=\frac{n_j}{n w_j}.
+$$
+
+Su área es $h_jw_j=n_j/n$. Sumando sobre intervalos disjuntos que cubren los datos se obtiene uno. Para anchuras distintas, comparar alturas de conteo sin dividir por ancho distorsiona densidad. El ancho altera apariencia: compara sensibilidades, no selecciones uno que favorezca hipótesis.
+
+![Histograma calculado: alturas 0,125 y 0,25, anchuras 2 y 3; las áreas suman uno.](../../../assets/m06/u10.png){fig-alt="Histograma calculado: alturas 0,125 y 0,25, anchuras 2 y 3; las áreas suman uno."}
+
+## Nivel riguroso
+
+### 3. Implementación de gráficos
+
+```python
+import matplotlib.pyplot as plt
+x = [1,2,3,4]
+y = [2,4,3,7]
+fig, ax = plt.subplots()
+ax.scatter(x,y,marker="o",label="Synthetic")
+ax.set(xlabel="Time (h)", ylabel="Signal (a.u.)")
+ax.legend()
+fig.tight_layout()
+plt.show()
+```
+En R:
+```r
+library(ggplot2)
+d <- data.frame(time=c(1,2,3,4), signal=c(2,4,3,7))
+ggplot(d,aes(time,signal)) + geom_point() +
+  labs(x="Time (h)", y="Signal (a.u.)") + theme_minimal()
+```
+Un título debe decir qué se mira, no lo que se quiere concluir.
+
+### 4. Escalas
+
+Una escala logarítmica transforma posición y distancias: para valores positivos, $\log_2(8)-\log_2(2)=2$ significa razón cuatro. Los ceros no tienen logaritmo finito; sumar pseudoconteo cambia significado y afecta valores bajos, documentar decisión. Una escala de eje logarítmica no es lo mismo que sustituir variables para ajustar un modelo. Evita ejes partidos sin indicación; para barras de magnitud, origen usualmente cero.
+
+### 5. Resumen e incertidumbre
+
+Un boxplot resume mediana y cuartiles; los bigotes dependen de definición de software y no siempre son máximos/mínimos. Puntos fuera de bigotes no son automáticamente errores. Al añadir barra de error, indica si es SD, SE o intervalo de confianza. En M05, $\operatorname{SE}(\bar X)=s/\sqrt n$ para unidades independientes y estimación de desviación estándar; replicación técnica no aumenta $n$ biológico.
+
+### 6. Accesibilidad y exportación
+
+Un gráfico accesible mantiene texto legible, contraste, unidades y formas alternativas para distinguir grupos. Un diagrama de dispersión con superposición puede necesitar transparencia o jitter de visualización; no alterar medición guardada. En exportación elige resolución apropiada (PNG para raster, PDF/SVG para vector cuando permitido), no recortes etiquetas. Para reproducibilidad, guarda código, fuente y versión de datos; especifica la semilla de jitter si importa la posición.
+
+## Nivel avanzado
+
+### 7. Diagnóstico
+
+En alta dimensión, PCA de M05 resume variación; los ejes son scores y proporción de varianza depende de preprocesamiento. Separación de grupos por color no prueba causalidad, y una visualización construida con toda la muestra no es evidencia de desempeño fuera de muestra. Una figura de lote debe mostrar mismo conjunto de datos con marcadores o paneles de condición y lote.
+
+### 8. Aplicación biológica
+
+Para datos sintéticos de respuesta inmune ex vivo, muestra valores de cada donante, no solo puntos de células mezclados. Si se dibujan células, identifica donantes con paneles o agregación; los límites biológicos se discutirán en B01–B04. Una comparación visual debe indicar si los valores fueron normalizados.
+
+### 9. Transferencia
+
+Transfiere el gráfico entre lenguajes usando la misma tabla. Comprueba ejes, límites, denominadores y mapeo. La estética puede diferir sin cambiar información. El proyecto integrador entregará código y gráfico, no capturas como única evidencia.
+
+### 10. Lecturas y evidencia
+
+[@matplotlib_docs]: Pyplot, Figure y Axes; [@ggplot_docs]: Capas, escalas, geometrías; [@r4ds]: Capítulos 1–7, datos ordenados, joins, faltantes. Las figuras, ejemplos y ejercicios son originales.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Un histograma con 20 observaciones tiene 5 en intervalo de ancho 2 y 15 en ancho 3. Calcula densidades.
+
+**Solución razonada.** Primera altura 5/(20 por 2)=0,125; segunda 15/(20 por 3)=0,25. Las áreas suman 0,25 más 0,75=1.
+
+### 12. Práctica independiente
+
+Explica por qué una gráfica con 1000 células de dos donantes no justifica SE con n=1000.
+
+
+**Ejercicio de transferencia.** Un plot tiene ejes sin unidades y barras de error sin leyenda. ¿Qué información mínima añadirías?
+
+<details>
+<summary>Solución razonada</summary>
+
+Células de un mismo donante están relacionadas. El tamaño biológico es dos donantes; variación entre células y entre donantes no es intercambiable.
+
+
+**Transferencia:** Unidades y escala de ejes, definición de SD/SE/IC, número y naturaleza de unidades, fuente y transformación.
+
+</details>
+
+### 13. Laboratorio
+
+Realiza la práctica [U04 del laboratorio](../lab.qmd#u04). Ejecuta las celdas correspondientes desde un entorno limpio, cambia una entrada y conserva el resultado con la prueba que verifica el contrato.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas nuevos, defensa del algoritmo, interpretación y evidencia reproducible; la evaluación formal se realizará en chat tras autorización del estudio. No se publica aquí su solucionario.
+
+### 15. Cierre y continuidad
+
+Reconstruye el cálculo o procedimiento de esta lección sin consultar código, explica cuándo falla su supuesto principal y verifica el resultado con la práctica. Consulta [repaso y formulario](../review.qmd) antes de avanzar.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U04 · Visualización, normalización y faltantes](index.qmd)
+
+[Siguiente: L02 · Normalización, escalado y datos faltantes →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

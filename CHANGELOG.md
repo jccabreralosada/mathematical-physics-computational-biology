@@ -84,3 +84,8 @@
 - Formato matricial y fracciones verticales, derivaciones escalonadas; norma editorial permanente.
 - Derivación de la CDF normal mediante erf y erfc, regresión condicional gaussiana, MCO/MV, varianza residual, heterocedasticidad y contraste con GLM de conteos y binarios.
 - Referencias, pruebas y registro de revisión; sin cambiar currículo ni habilitar estudio formal.
+
+## M06 v0.1.0 — R y Python científico (2026-12-21)
+- Seis unidades, doce lecciones, 36 objetivos y 30 horas: entornos, tablas, cálculo, visualización, faltantes, Biopython, Bioconductor/AnnData, aprendizaje y Quarto.
+- Doce figuras originales, notebook, script Python, script R y reporte ejecutable; proyecto sintético con separación por donante, baseline y control de fuga.
+- Pruebas específicas Python/R y controles generales de renderizado. M06 en revisión, sin modificar currículo V3.1 ni progreso.

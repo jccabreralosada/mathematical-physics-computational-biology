@@ -1,0 +1,150 @@
+---
+id: "M06.U06.L02"
+title: "Quarto, reproducibilidad y entrega de investigación"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M06.U06.L01"]
+objectives: [{"id": "M06.U06.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir código, dependencias y artefactos"}, {"id": "M06.U06.L02.O02", "level": "rigorous", "critical": true, "description": "Construir pipeline verificable con pruebas e informe"}, {"id": "M06.U06.L02.O03", "level": "advanced", "critical": false, "description": "Defender decisiones, limitaciones y procedencia"}]
+sources: ["quarto_docs", "jupyter_docs", "r4ds", "python_docs"]
+assets: ["assets/m06/u12.png"]
+labs: ["M06.LAB06"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M06](../index.qmd) › [U06](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M06.U06.L02 · 150 min orientativos.** Consulta M05 para álgebra y estadística descriptiva.
+
+- Distinguir código, dependencias y artefactos.
+- Construir pipeline verificable con pruebas e informe.
+- Defender decisiones, limitaciones y procedencia.
+
+## Nivel fundamental
+
+### 1. Motivación: reproducibilidad
+
+Un análisis reproducible tiene entradas identificadas, código, configuración, entorno, resultados y explicación. Reproducibilidad computacional significa que un procedimiento especificado puede ejecutarse con mismos datos y condiciones para recuperar resultados equivalentes; replicabilidad científica implica evidencia nueva y no se garantiza por código correcto. Un informe Quarto combina Markdown y bloques ejecutables, pudiendo usar Jupyter para Python y knitr para R.
+
+### 2. Grafo de dependencias
+
+Organiza un proyecto en carpetas de datos originales (solo sintéticos o autorizados), código, pruebas, resultados e informe. El flujo dirigido desde datos a validación, transformación, modelo y figuras tiene dependencias. Si una entrada cambia, recomputa derivados que dependen de ella. Evita circularidad: un gráfico editado manualmente no debe convertirse en fuente de tabla. Una transformación determinista $F$ con configuración $\theta$ produce
+
+$$
+y=F(x;\theta).
+$$
+
+Dos ejecuciones con mismas entradas y configuración deberían coincidir bajo tolerancia declarada; para aleatoriedad, incluye generador, semilla y versión. Reproducibilidad no significa que cualquier configuración produzca el mismo resultado.
+
+![Dependencias del informe: entradas con hash, código versionado, pruebas y documento Quarto.](../../../assets/m06/u12.png){fig-alt="Dependencias del informe: entradas con hash, código versionado, pruebas y documento Quarto."}
+
+## Nivel riguroso
+
+### 3. Quarto y motores
+
+En terminal: `quarto check` inspecciona instalación y motores. `quarto render report.qmd` genera informe. Un bloque ejecutable tiene cabecera de lenguaje entre llaves, por ejemplo `{python}` o `{r}`, a diferencia de un bloque ilustrativo sin llaves. No mezclar motores en documento arbitrariamente: elige motor por documento, o configura integración explícita. Una política de caché o freeze puede reutilizar resultados; para validación final limpia, desactiva caché o recomputa y verifica entradas.
+
+### 4. Informe
+
+```yaml
+---
+title: "Synthetic marker analysis"
+format: html
+execute:
+  cache: false
+  echo: true
+---
+```
+Después ubica texto con pregunta y estimando, tabla de entradas, código para ejecutar análisis, resultados, gráficos, interpretación y limitaciones. Para Python activa Jupyter con entorno que contenga dependencias; para R usa knitr y rmarkdown. Este sitio usa code blocks ilustrativos sin ejecutar dependencias pesadas al construir las páginas. El laboratorio descargable se prueba independientemente.
+
+### 5. Hashes y tolerancias
+
+Un checksum SHA-256 identifica bytes y detecta cambios accidentales, no certifica identidad del creador ni seguridad. En Python `hashlib.sha256(path.read_bytes()).hexdigest()` para archivos pequeños; grandes por bloques. Un manifiesto de resultados incluirá versión de código, entrada, hash, configuración y versiones. Comparar números dentro de tolerancia y metadatos exactos; la figura raster puede variar por fuentes/plataforma.
+
+### 6. Pruebas automatizadas
+
+Los tests cubren invariantes: tabla de metadatos única por muestra, conteos no negativos, matriz con ejes coherentes, suma de proporciones, no fuga, resultado del baseline. Prueba fallos deliberados (duplicado, fila cero, falta completa, grupo solapado) y asegura error antes de continuar. Control de calidad debe bloquear resultado inválido, no ocultarlo con warning ignorado. En CI ejecutar scripts desde entorno limpio, sin credenciales ni archivos personales.
+
+## Nivel avanzado
+
+### 7. Versiones
+
+Dependencias Python: `python -m pip freeze` registra versiones instaladas, pero incluye paquetes ajenos si entorno no aislado. Un archivo de requisitos mínimo identifica dependencias directas; lock completo aporta reproducibilidad más estricta y puede ser específico de plataforma. R: sessionInfo y renv, más versión de repositorio Bioconductor. Quarto versiona fuente, salida se genera. No versionar entornos completos, datos controlados ni temporales.
+
+### 8. Proyecto integrador
+
+El proyecto integra muestras sintéticas con réplica técnica, metadatos lote/condición, dos señales y ausencia. Valida claves y faltantes, agrega a donante, divide por donante, ajusta pipeline y compara baseline. Genera resumen por condición y lote, gráfico de señales, objeto ómico de demostración y reporte con hashes. Es una simulación de ingeniería; no valida una prueba biológica.
+
+### 9. Transferencia
+
+Defensa: explicar por qué cada fila es unidad, política de imputación, control de cardinalidad y selección de métricas. Cambia semilla o introduce lote confundido y repite sin tocar reglas de test. Si el desempeño cambia, reporta fragilidad. Transferir a M07 implica mantener procedencia de secuencias, y a M10/M18 requiere modelos estadísticos apropiados y validación adicional.
+
+### 10. Lecturas y evidencia
+
+[@quarto_docs]: Bloques ejecutables, Jupyter, render; [@jupyter_docs]: JupyterLab y notebooks; [@r4ds]: Capítulos 1–7, datos ordenados, joins, faltantes; [@python_docs]: Funciones, estructuras, módulos, errores y entornos. Las figuras, ejemplos y ejercicios son originales.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Explica qué ocurre si el notebook solo funciona con una variable creada en una celda luego borrada.
+
+**Solución razonada.** Estado oculto del kernel. Reiniciar y ejecutar todas las celdas descubre dependencia; incorporar definición en orden o script reproducible.
+
+### 12. Práctica independiente
+
+Diseña tres invariantes para bloquear publicación de un informe con fuga o lectura incorrecta.
+
+
+**Ejercicio de transferencia.** Cambiaste datos pero el reporte conserva resultados congelados. ¿Qué controles aplicar?
+
+<details>
+<summary>Solución razonada</summary>
+
+Clave única y cobertura completa de metadatos; disjunción de donantes de entrenamiento/test; comprobación de que medianas/escalas provienen solo de entrenamiento. Registrar versiones y hashes.
+
+
+**Transferencia:** Comparar hashes, invalidar caché y regenerar con entorno identificado; comprobar salidas y pruebas.
+
+</details>
+
+### 13. Laboratorio
+
+Realiza la práctica [U06 del laboratorio](../lab.qmd#u06). Ejecuta las celdas correspondientes desde un entorno limpio, cambia una entrada y conserva el resultado con la prueba que verifica el contrato.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas nuevos, defensa del algoritmo, interpretación y evidencia reproducible; la evaluación formal se realizará en chat tras autorización del estudio. No se publica aquí su solucionario.
+
+### 15. Cierre y continuidad
+
+Reconstruye el cálculo o procedimiento de esta lección sin consultar código, explica cuándo falla su supuesto principal y verifica el resultado con la práctica. Consulta [repaso y formulario](../review.qmd) antes de avanzar.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · scikit-learn, particiones y fuga de información](L01.qmd)
+
+[Siguiente: Laboratorio y proyecto →](../lab.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->
