@@ -81,6 +81,32 @@ class Links(HTMLParser):
     def handle_starttag(self, tag, attrs):
         for k,v in attrs:
             if k in ('href','src') and v: self.links.append(v)
+class RenderedMath(HTMLParser):
+    """Detect literal math delimiters in compiled prose, not code or MathJax inputs."""
+    VOID = frozenset("area base br col embed hr img input link meta param source track wbr".split())
+    SKIP = frozenset(("pre", "code", "script", "style", "textarea", "math", "svg"))
+    def __init__(self):
+        super().__init__()
+        self.stack = []
+        self.issues = []
+    def handle_starttag(self, tag, attrs):
+        if tag in self.VOID:
+            return
+        attrs = dict(attrs)
+        ignore = tag in self.SKIP or "math" in attrs.get("class", "").split()
+        self.stack.append((tag, ignore))
+    def handle_startendtag(self, tag, attrs):
+        pass
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i][0] == tag:
+                del self.stack[i:]
+                break
+    def handle_data(self, data):
+        if any(tag == "main" for tag, _ in self.stack) and not any(skip for _, skip in self.stack):
+            if "$" in data:
+                self.issues.append((self.getpos()[0], data.strip()[:200]))
+
 def output():
     site=ROOT/'_site'
     require(site.is_dir(),'missing render')
@@ -94,7 +120,11 @@ def output():
         require(not DENY.search(rel) and not p.is_symlink(),'forbidden output: '+rel)
         require(rel.split('/')[0] in ('site_libs','assets') or rel in {f'{n}.html' for n in PAGES}|{'search.json','sitemap.xml','robots.txt','.nojekyll'}|DOWNLOADS,'unexpected output: '+rel)
         if p.suffix=='.html':
-            parser=Links(); parser.feed(p.read_text())
+            html=p.read_text()
+            parser=Links(); parser.feed(html)
+            if rel in {f'{n}.html' for n in PAGES}:
+                math=RenderedMath(); math.feed(html)
+                require(not math.issues, f'Literal math delimiters in compiled prose {rel}: {math.issues}')
             for link in parser.links:
                 u=urlsplit(link)
                 if u.scheme or u.netloc or not u.path: continue

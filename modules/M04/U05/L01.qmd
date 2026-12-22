@@ -48,7 +48,7 @@ Sea $x_i\ge0$ cantidad absoluta de taxón i y total $T=\sum_i x_i>0$. Definimos 
 ![Barras calculadas: taxón 1 verde y taxón 2 naranja; cantidades absolutas frente a proporciones.](../../../assets/m04/composition.png){fig-alt="Barras calculadas: taxón 1 verde y taxón 2 naranja; cantidades absolutas frente a proporciones."}
 
 ### 4. Diversidad alfa, beta y entropía
-Diversidad alfa describe diversidad dentro de muestra; riqueza S es número de categorías observadas con $p>0$. No mide equidad: dos muestras con 2 taxones 99/1 y 50/50 tienen $S=2$. Entropía de Shannon $H=-\sum_{i:p_i>0}p_i\ln p_i$ en nats si log natural; término de $p=0$ se define por límite p ln p→0. Motivación: sorpresa de evento de probabilidad p es $-\ln p$; independencia multiplica probabilidad y suma sorpresa; esperanza ponderada da H. Si solo un taxón, $H=0$. Para distribución uniforme en S taxones, $H=-S(1/S)\ln (1/S)=\ln $ S.
+Diversidad alfa describe diversidad dentro de muestra; riqueza S es número de categorías observadas con $p>0$. No mide equidad: dos muestras con 2 taxones 99/1 y 50/50 tienen $S=2$. Entropía de Shannon $H=-\sum_{i:p_i>0}p_i\ln p_i$ en nats si log natural; término de $p=0$ se define por límite p ln p→0. Motivación: sorpresa de evento de probabilidad p es $-\ln p$; independencia multiplica probabilidad y suma sorpresa; esperanza ponderada da H. Si solo un taxón, $H=0$. Para distribución uniforme en S taxones, $H=-S\frac{1}{S}\ln\left(\frac{1}{S}\right)=\ln S$.
 
 Prueba de cota superior para p positivas sobre S taxones: para $x>0$, $\ln x\le x-1$ porque función x−1−ln x tiene derivada 1−1/x, mínimo global en $x=1$, valor cero. Aplicar $x=\frac{1}{Sp_i}$, multiplicar por $p_i$ y sumar:
 

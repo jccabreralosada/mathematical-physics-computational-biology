@@ -36,7 +36,7 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: miles de hipótesis
 
-En genómica miles de genes se contrastan. Un valor p válido bajo nulo satisface $P(p\le u)\le u$ para u∈[0,1] (superuniformidad; uniformidad bajo nulo continuo exacto). En m nulos independientes, P(al menos uno p≤α)=1−(1−α)^m: con $m=20$ y 0,05 ≈0,6415. Esperanza de falsos positivos mα para p uniformes por linealidad, incluso sin independencia. No basta reportar $p<0,05$ por gen.
+En genómica miles de genes se contrastan. Un valor p válido bajo nulo satisface $P(p\le u)\le u$ para u∈[0,1] (superuniformidad; uniformidad bajo nulo continuo exacto). En m nulos independientes, $P(\text{al menos un }p\le\alpha)=1-(1-\alpha)^m$: con $m=20$ y 0,05 ≈0,6415. Esperanza de falsos positivos mα para p uniformes por linealidad, incluso sin independencia. No basta reportar $p<0,05$ por gen.
 
 ### 2. Definiciones de error
 $m=m_{0}+m_{1}$ nulos verdaderos y falsos (desconocidos en datos reales). V=falsos rechazos, R=rechazos totales, $S=R-V$ verdaderos descubrimientos. FWER=P(V≥1). FDP=V/max(R,1), convenir cero si $R=0$. FDR=E[FDP], no es E[V]/E[R] en general ni probabilidad de que un gen específico sea falso. Cuando todos nulos ciertos, $V=R$ y FDP=1 si $R>0$, así FDR=FWER.

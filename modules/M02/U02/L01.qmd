@@ -116,7 +116,7 @@ Con $r=9$ µm y $P=0,3$ µm/s, $\frac{V}{AP}=\frac{r}{3P}=10$ s. Exterior 2 mM, 
 
 ### 12. Práctica independiente
 
-1. Con $r=12$ µm, $P=0,1$ µm/s, c externa 5 mM e interna 1, calcula τ y c a $t=\tau $.
+1. Con $r=12$ µm, $P=0,1$ µm/s, c externa 5 mM e interna 1, calcula τ y c a $t=\tau$.
 2. Exterior 240 mOsm/L, interior 300 mOsm/L impermeantes. Predice volumen relativo. ¿Por qué depende de permeabilidad?
 3. Para $D=2$ µm²/s, $dx=1$ µm, $dt=0,4$ s, evalúa α y propón paso admisible.
 4. Explica por qué un canal abierto no hace falta que hidrolice ATP para permitir flujo favorable.

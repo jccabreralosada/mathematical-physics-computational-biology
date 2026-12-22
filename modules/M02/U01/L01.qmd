@@ -87,7 +87,7 @@ Un sistema de replicadores sin frontera puede perder productos por difusión. En
 
 ### 5. Solución analítica y casos límite
 
-Ejemplo: comparar radios 2 y 10 µm. Para 2, $A=16\pi $ ≈50,27 µm² y $V=\frac{32\pi}{3}\approx 33,51$ µm³. $\frac{A}{V}=1,5$ µm⁻¹. Para 10, $A=400\pi \approx 1256,64$ y $V=\frac{4000\pi}{3}\approx 4188,79$; $\frac{A}{V}=0,3$ µm⁻¹. El segundo radio es cinco veces mayor, la superficie 25 veces y el volumen 125 veces. No concluyas que la célula grande tiene menos área absoluta: tiene más, pero relativamente menos por volumen. La relación diverge si r tiende a cero; ese límite matemático no describe una célula por debajo de escalas moleculares. Microvellosidades, forma extendida y sistemas de transporte alteran la comparación.
+Ejemplo: comparar radios 2 y 10 µm. Para 2, $A=16\pi$ ≈50,27 µm² y $V=\frac{32\pi}{3}\approx 33,51$ µm³. $\frac{A}{V}=1,5$ µm⁻¹. Para 10, $A=400\pi \approx 1256,64$ y $V=\frac{4000\pi}{3}\approx 4188,79$; $\frac{A}{V}=0,3$ µm⁻¹. El segundo radio es cinco veces mayor, la superficie 25 veces y el volumen 125 veces. No concluyas que la célula grande tiene menos área absoluta: tiene más, pero relativamente menos por volumen. La relación diverge si r tiende a cero; ese límite matemático no describe una célula por debajo de escalas moleculares. Microvellosidades, forma extendida y sistemas de transporte alteran la comparación.
 
 El volumen de una vesícula de 1 µm de radio es unos 4,19 µm³. Un micrómetro cúbico equivale a $10^{-15}$ L. A 1 µM de moléculas y mezcla ideal, el número promedio es $10^{-6}(4,19\times10^{-15})(6,022\times10^{23})\approx2523$. A 1 nM serían unas 2,52 moléculas en promedio. No existen 0,52 moléculas de una especie individual: las concentraciones a número bajo son descripciones de promedios. Esto anticipa por qué modelos estocásticos de reacciones pueden ser necesarios.
 
@@ -119,7 +119,7 @@ Una empresa que crece en volumen de operaciones puede requerir mayor capacidad d
 
 ### 11. Práctica guiada
 
-Una esfera de $r=3$ µm tiene $A=36\pi $ µm² y $V=36\pi $ µm³. Dividiendo $\frac{A}{V}=1$ µm⁻¹. Si $r=6$, $A=144\pi $ y $V=288\pi $; cociente 0,5 µm⁻¹. Para $j=2$ mol/(m²·s) hipotéticos y $q=1$ mol/(m³·s), no insertes radios en µm: primero convertir r a m. La comparación evita mezclar escalas entre j y q.
+Una esfera de $r=3$ µm tiene $A=36\pi$ µm² y $V=36\pi$ µm³. Dividiendo $\frac{A}{V}=1$ µm⁻¹. Si $r=6$, $A=144\pi$ y $V=288\pi$; cociente 0,5 µm⁻¹. Para $j=2$ mol/(m²·s) hipotéticos y $q=1$ mol/(m³·s), no insertes radios en µm: primero convertir r a m. La comparación evita mezclar escalas entre j y q.
 
 ### 12. Práctica independiente
 

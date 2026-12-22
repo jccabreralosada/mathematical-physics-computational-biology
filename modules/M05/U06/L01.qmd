@@ -227,7 +227,14 @@ $$
 Para nueva fila $x_0^T$, la varianza de estimar la media es $\sigma^2x_0^T(X^TX)^{-1}x_0$; predecir una observación futura independiente añade $\sigma^2$.
 
 ### 5. Regresión múltiple y confusión
-$Y=\beta _{0}+\beta _{1}X+\beta _{2}Z+\epsilon $. Coeficiente β₁ es cambio medio asociado a X manteniendo Z fija. Si se omite Z, pendiente poblacional simple Cov(X,Y)/Var $X=\beta _{1}+\beta _{2}\operatorname{Cov}(X,Z)/\operatorname{Var}$ X bajo E[ε|X,Z]=0. Derivación: linealidad de covarianza y $\operatorname{Cov}(X,\epsilon )=0$ por esperanza condicional. Si Z asociado a X y Y, aparece sesgo de variable omitida respecto al coeficiente ajustado. Ajustar por mediadores o variables de selección puede también distorsionar estimandos causales; no ajustar todo automáticamente. Si X y Z colineales, imposible separar efectos sin restricciones.
+$Y=\beta_0+\beta_1X+\beta_2Z+\epsilon$. Coeficiente β₁ es cambio medio asociado a X manteniendo Z fija. Si se omite Z, pendiente poblacional simple con $\operatorname{Var}(X)>0$ y $\mathbb E[\epsilon\mid X,Z]=0$ es
+
+$$
+\frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)}
+=\beta_1+\beta_2\frac{\operatorname{Cov}(X,Z)}{\operatorname{Var}(X)}.
+$$
+
+ Derivación: linealidad de covarianza y $\operatorname{Cov}(X,\epsilon )=0$ por esperanza condicional. Si Z asociado a X y Y, aparece sesgo de variable omitida respecto al coeficiente ajustado. Ajustar por mediadores o variables de selección puede también distorsionar estimandos causales; no ajustar todo automáticamente. Si X y Z colineales, imposible separar efectos sin restricciones.
 
 ### 6. Diagnóstico
 Graficar residuos frente a ajustados permite buscar curvatura o dispersión no constante; Q–Q permite revisar colas. Investigar observaciones influyentes y documentar su origen, no descartarlas por inconveniencia.

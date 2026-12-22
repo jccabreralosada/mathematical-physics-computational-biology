@@ -51,7 +51,7 @@ $$
 [\bar X-z\,\sigma/\sqrt n,\ \bar X+z\,\sigma/\sqrt n].
 $$
 
-Al contrastar H₀:$\mu =\mu _{0}$, $p=2[1-\Phi(|z_{\mathrm{obs}}|)]$. Rechazar si $p\le \alpha $ equivale a μ₀ fuera del IC bilateral correspondiente (salvo frontera). p es probabilidad bajo nulo de estadístico al menos tan extremo según regla, no probabilidad de nulo dado datos.
+Al contrastar H₀:$\mu =\mu _{0}$, $p=2[1-\Phi(|z_{\mathrm{obs}}|)]$. Rechazar si $p\le \alpha$ equivale a μ₀ fuera del IC bilateral correspondiente (salvo frontera). p es probabilidad bajo nulo de estadístico al menos tan extremo según regla, no probabilidad de nulo dado datos.
 
 ![Distribución nula normal, dos regiones de rechazo.](../../../assets/m05/testing.png){fig-alt="Distribución nula normal, dos regiones de rechazo."}
 

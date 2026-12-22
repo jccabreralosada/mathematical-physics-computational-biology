@@ -74,7 +74,7 @@ $$
 \end{aligned}
 $$
 
- $E[K(K-1)]=\lambda ^{2}$ de análogo corrimiento; $E[K^{2}]=\lambda ^{2}+\lambda $, $\operatorname{Var}=\lambda $. En ventana de exposición t con eventos homogéneos independientes, $\lambda =rt$ (r tasa por tiempo); intensidad no es probabilidad. En secuenciación la exposición puede ser profundidad de biblioteca, no tiempo.
+ $E[K(K-1)]=\lambda ^{2}$ de análogo corrimiento; $\mathbb E[K^2]=\lambda^2+\lambda$, $\operatorname{Var}(K)=\lambda$. En ventana de exposición t con eventos homogéneos independientes, $\lambda =rt$ (r tasa por tiempo); intensidad no es probabilidad. En secuenciación la exposición puede ser profundidad de biblioteca, no tiempo.
 
 ### 4. Binomial negativa: dos construcciones
 
@@ -100,13 +100,13 @@ $$
 \Gamma(r)=\int_0^\infty u^{r-1}e^{-u}\,du.
 $$
 
- sustitución $u=\beta l$ normaliza. Integración por partes da $\Gamma (r+1)=r\Gamma (r)$, luego $E[\Lambda ]=\frac{r}{\beta}=\mu $ y $\operatorname{Var}=\frac{r}{\beta ^{2}}=\frac{\mu ^{2}}{r}$. Condicional K|Λ=l~Poisson(l). Multiplicar masa y densidad e integrar:
+ sustitución $u=\beta l$ normaliza. Integración por partes da $\Gamma (r+1)=r\Gamma (r)$, luego $\mathbb E[\Lambda]=\frac{r}{\beta}=\mu$ y $\operatorname{Var}(\Lambda)=\frac{r}{\beta^2}=\frac{\mu^2}{r}$. Condicional $K\mid\Lambda=l\sim\operatorname{Poisson}(l)$. Multiplicar masa y densidad e integrar:
 
 $$
 P(K=k)=\frac{\beta^r\Gamma(k+r)}{k!\Gamma(r)(1+\beta)^{k+r}}.
 $$
 
-Con $p=\frac{\beta}{1+\beta }$ coincide con binomial negativa extendida. Ley total $E[K]=\mu $ y $\operatorname{Var}=E[\Lambda ]+\operatorname{Var}(\Lambda )=\mu +\alpha \mu ^{2}$. La mezcla explica una construcción posible, no demuestra que la distribución de tasas de un gen sea gamma real. Las leyes de esperanza y varianza total permiten separar la variación:
+Con $p=\frac{\beta}{1+\beta }$ coincide con binomial negativa extendida. Ley total $\mathbb E[K]=\mu$ y $\operatorname{Var}(K)=\mathbb E[\Lambda]+\operatorname{Var}(\Lambda)=\mu+\alpha\mu^2$. La mezcla explica una construcción posible, no demuestra que la distribución de tasas de un gen sea gamma real. Las leyes de esperanza y varianza total permiten separar la variación:
 
 $$
 \begin{aligned}
