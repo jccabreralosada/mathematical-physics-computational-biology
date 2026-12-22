@@ -36,7 +36,7 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: coordinación
 
-Un experimento ómico combina una matriz cuantitativa con metadatos por muestra y anotaciones por característica, además de procedencia global. Archivos separados pueden desalinearse al ordenar una tabla. Los contenedores especializados restringen dimensiones y permiten subconjuntar datos y anotaciones coordinadamente. Bioconductor es un ecosistema de paquetes R con versiones ligadas a R; SummarizedExperiment representa assays con características en filas y muestras en columnas. AnnData, del ecosistema Python, usa observaciones en filas y variables en columnas.
+Un experimento ómico (medición a gran escala de características moleculares, como genes o proteínas) combina una matriz cuantitativa con metadatos por muestra y anotaciones por característica, además de procedencia global. Archivos separados pueden desalinearse al ordenar una tabla. Los contenedores especializados restringen dimensiones y permiten subconjuntar datos y anotaciones coordinadamente. Bioconductor es un ecosistema de paquetes R con versiones ligadas a R; SummarizedExperiment representa assays (matrices de medidas obtenidas de un ensayo o derivadas de él) con características en filas y muestras en columnas. AnnData, del ecosistema Python, usa observaciones en filas y variables en columnas.
 
 En SummarizedExperiment: assays contiene matrices del mismo tamaño; rowData o rowRanges describen características, colData describe muestras, metadata contiene información global. En AnnData: X principal, obs por observación, var por variable, layers matrices alineadas, obsm y varm representaciones de ejes y uns metadatos no estructurados. No todos los assays de cualquier objeto son conteos.
 
@@ -75,7 +75,7 @@ assert a.shape == (2,3)
 b = a[["S2"],["G3","G1"]].copy()
 assert b.shape == (1,2)
 ```
-La selección preserva los nuevos órdenes. `copy()` materializa un objeto independiente en lugar de modificar vistas. Para persistir, `write_h5ad`; reabrir y revisar IDs, forma, valores, capas y versiones.
+La selección preserva los nuevos órdenes. `copy()` materializa un objeto independiente en lugar de modificar vistas. Para persistir (guardar en un formato que sobrevive al cierre de la sesión), `write_h5ad`; reabrir y revisar IDs, forma, valores, capas y versiones.
 
 ### 4. SummarizedExperiment
 
@@ -99,7 +99,7 @@ Alinear no es solo comparar dimensión. Si metadatos S2,S1 se pasan posicionalme
 
 ### 6. Capas y serialización
 
-Los conteos originales deben conservarse. Crea capa transformada o un nuevo objeto, no reemplaces counts sin documentación. En AnnData raw tiene semántica propia y no significa automáticamente conteos; configura explícitamente. En R, matrices dispersas Matrix o almacenamiento diferido pueden conservar memoria. Serialización RDS local y H5AD son distintos formatos; convertir no garantiza preservación de tipos, nombres, categorías, metadatos o capas.
+Los conteos originales deben conservarse. Crea capa transformada o un nuevo objeto, no reemplaces counts sin documentación. En AnnData raw tiene semántica propia y no significa automáticamente conteos; configura explícitamente. En R, matrices dispersas Matrix o almacenamiento diferido pueden conservar memoria. Serialización (conversión de un objeto a una representación almacenable): RDS local y H5AD son distintos formatos; convertir no garantiza preservación de tipos, nombres, categorías, metadatos o capas.
 
 ## Nivel avanzado
 
@@ -109,7 +109,7 @@ Valida antes y después de serializar: forma, IDs, orden, nombre de capas, sumas
 
 ### 8. Aplicación biológica
 
-En análisis inmunogenómico sintético, muestra y célula no son sinónimos. obs puede representar células y colData también puede representar células; en ambos debe existir columna donante si el diseño lo requiere. Un objeto bien alineado no garantiza independencia, ausencia de confusión ni relevancia clínica.
+En análisis inmunogenómico sintético (simulación de datos que relacionan características genómicas o de expresión génica con el sistema inmunitario), muestra y célula no son sinónimos. obs puede representar células y colData también puede representar células; en ambos debe existir columna donante si el diseño lo requiere. Un objeto bien alineado no garantiza independencia, ausencia de confusión ni relevancia clínica.
 
 ### 9. Transferencia
 
