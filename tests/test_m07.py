@@ -1,0 +1,62 @@
+import unittest
+from itertools import product
+from math import prod
+from pathlib import Path
+import json
+from labs.M07 import model as m
+
+class M07Tests(unittest.TestCase):
+    def test_formats(self):
+        self.assertEqual(m.parse_fasta('>r\nAC\nGT\n'),{'r':'ACGT'})
+        for bad in ('AC','>r\n','>r\nAC\n>r\nGT','>r\nZZ'):
+            with self.assertRaises(ValueError): m.parse_fasta(bad)
+        self.assertEqual(m.parse_fastq('@r\nAC\n+\nII'),{'r':('AC',[40,40])})
+        with self.assertRaises(ValueError):m.parse_fastq('@r\nAC\n+\nI')
+        self.assertAlmostEqual(m.expected_errors([20,30]),.011)
+        self.assertEqual(m.gc_summary('GGNN'),{'known':1,'bounds':(.5,1)})
+        self.assertEqual(m.gff_to_bed(3,5),(2,5))
+        self.assertEqual(m.bed_to_gff(2,5),(3,5))
+        self.assertEqual(m.overlap((2,5),(5,8)),0)
+        self.assertEqual(m.cigar_consumption('3M1I2M1D2M'),(8,8))
+        self.assertEqual(m.sam_interval(10,'3M1I2M1D2M'),(9,17))
+        with self.assertRaises(ValueError):m.cigar_consumption('2Mxx')
+        self.assertAlmostEqual(m.ppm(500.001,500),2)
+        self.assertTrue(m.validate_axes([[1,2],[3,4]],['s1','s2'],['g1','g2']))
+        self.assertFalse(m.validate_axes([[1,2],[3,4]],['s1','s1'],['g1','g2']))
+    def test_matrices(self):
+        self.assertEqual(m.align('AC','AG').matrix,[[0,-2,-4],[-2,2,0],[-4,0,1]])
+        self.assertEqual(m.align('TAC','ACG',True).matrix,[[0,0,0,0],[0,0,0,0],[0,2,0,0],[0,0,4,2]])
+        self.assertEqual(m.align('AG','G').score,0)
+    def test_exhaustive_small(self):
+        def brute(x,y):
+            if not x:return -2*len(y)
+            if not y:return -2*len(x)
+            return max((2 if x[0]==y[0] else -1)+brute(x[1:],y[1:]),-2+brute(x[1:],y),-2+brute(x,y[1:]))
+        seqs=[''.join(s) for n in range(1,4) for s in product('AC',repeat=n)]
+        for x,y in product(seqs,repeat=2):
+            self.assertEqual(m.align(x,y).score,brute(x,y))
+            oracle=max([0]+[brute(x[i:j],y[k:l]) for i in range(len(x)) for j in range(i+1,len(x)+1) for k in range(len(y)) for l in range(k+1,len(y)+1)])
+            a=m.align(x,y,True)
+            self.assertEqual(a.score,oracle)
+            self.assertEqual(m.alignment_score(a.x,a.y),oracle)
+    def test_msa_and_hmm(self):
+        self.assertEqual(m.sum_pairs(['ACGT','AC-T','ATGT']),10)
+        self.assertAlmostEqual(m.column_stats(tuple('CCT'))['entropy'],.6365141683)
+        p=m.pssm(['A','A','C'])[0]
+        self.assertGreater(p['A'],p['C'])
+        self.assertAlmostEqual(sum(2**v/4 for v in p.values()),1)
+        for n in range(1,4):
+            for obs in map(''.join,product('AG',repeat=n)):
+                paths=[(m.PI[z[0]]*prod(m.TRANS[z[i-1]][z[i]] for i in range(1,n))*prod(m.EMIT[j][c] for j,c in zip(z,obs)),z) for z in product(range(2),repeat=n)]
+                f,v,z=m.hmm(obs)
+                self.assertAlmostEqual(f,sum(p for p,_ in paths))
+                self.assertAlmostEqual(v,max(p for p,_ in paths))
+                self.assertAlmostEqual(v,next(p for p,w in paths if w==z))
+        self.assertAlmostEqual(m.hmm('AG')[0],.20625)
+        self.assertAlmostEqual(m.rmsd([(0,0,0),(2,0,0)],[(0,0,0),(3,0,0)]),2**-.5)
+    def test_project(self):
+        r=m.project()['results'];self.assertEqual(r[0]['global_score'],12);self.assertEqual(r[1]['global_score'],8)
+        self.assertEqual(m.align('AAAA','CCCC',True).score,0)
+        self.assertEqual(m.align('AAAA','CCCC').score,-4)
+        self.assertEqual(len(r),4)
+if __name__=='__main__':unittest.main()

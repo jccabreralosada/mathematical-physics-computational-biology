@@ -259,3 +259,73 @@ assets:
     lesson: M05.U08.L02
     source: original, generado mediante scripts/figures_m05.py
     license: pendiente de definición
+
+  - path: assets/m07/l01.png
+    lesson: M07.U01.L01
+    source: original, generado mediante scripts/figures_m07.py
+    license: pendiente de definición
+
+  - path: assets/m07/l02.png
+    lesson: M07.U01.L02
+    source: original, generado mediante scripts/figures_m07.py
+    license: pendiente de definición
+
+  - path: assets/m07/l03.png
+    lesson: M07.U02.L01
+    source: original, generado mediante scripts/figures_m07.py
+    license: pendiente de definición
+
+  - path: assets/m07/l04.png
+    lesson: M07.U02.L02
+    source: original, generado mediante scripts/figures_m07.py
+    license: pendiente de definición
+
+  - path: assets/m07/l05.png
+    lesson: M07.U03.L01
+    source: original, generado mediante scripts/figures_m07.py
+    license: pendiente de definición
+
+  - path: assets/m07/l06.png
+    lesson: M07.U03.L02
+    source: original, generado mediante scripts/figures_m07.py
+    license: pendiente de definición
+
+  - path: assets/m07/l07.png
+    lesson: M07.U04.L01
+    source: original, generado mediante scripts/figures_m07.py
+    license: pendiente de definición
+
+  - path: assets/m07/l08.png
+    lesson: M07.U04.L02
+    source: original, generado mediante scripts/figures_m07.py
+    license: pendiente de definición
+
+  - path: assets/m07/l09.png
+    lesson: M07.U05.L01
+    source: original, generado mediante scripts/figures_m07.py
+    license: pendiente de definición
+
+  - path: assets/m07/l10.png
+    lesson: M07.U05.L02
+    source: original, generado mediante scripts/figures_m07.py
+    license: pendiente de definición
+
+  - path: assets/m07/l11.png
+    lesson: M07.U06.L01
+    source: original, generado mediante scripts/figures_m07.py
+    license: pendiente de definición
+
+  - path: assets/m07/l12.png
+    lesson: M07.U06.L02
+    source: original, generado mediante scripts/figures_m07.py
+    license: pendiente de definición
+
+  - path: assets/m07/l13.png
+    lesson: M07.U07.L01
+    source: original, generado mediante scripts/figures_m07.py
+    license: pendiente de definición
+
+  - path: assets/m07/l14.png
+    lesson: M07.U07.L02
+    source: original, generado mediante scripts/figures_m07.py
+    license: pendiente de definición

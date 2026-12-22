@@ -1,0 +1,49 @@
+---
+title: "M07 · Fundamentos bioinformáticos"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › M07
+:::
+
+<!-- study-location:end -->
+
+::: {.callout-important}
+## En revisión
+Material en desarrollo. No habilita el inicio formal del programa ni sustituye la revisión académica.
+:::
+
+**35 horas orientativas · 7 unidades · 14 lecciones · 42 objetivos.** Prerrequisitos: M03 (secuencias y genética), M06 (programación, lectura de secuencias y reproducibilidad). La ejecución básica es gratuita, local y con datos artificiales; las consultas externas son optativas.
+
+## Ruta
+
+- [Terminal, archivos y bases biológicas](U01/index.qmd) — 5 h
+- [Secuencias y coordenadas genómicas](U02/index.qmd) — 5 h
+- [Alineamientos, variantes y formatos especializados](U03/index.qmd) — 5 h
+- [Alineamiento exacto por programación dinámica](U04/index.qmd) — 5 h
+- [Búsqueda de similitud y alineamiento múltiple](U05/index.qmd) — 5 h
+- [Perfiles, motivos y modelos ocultos de Markov](U06/index.qmd) — 5 h
+- [Estructura molecular y comparación reproducible](U07/index.qmd) — 5 h
+
+## Material de estudio
+
+- [Laboratorio y proyecto](lab.qmd): comparación de secuencias artificiales.
+- [Repaso y formulario](review.qmd), con vocabulario y siglas.
+- [Bibliografía y recursos](resources.qmd).
+- Evaluación formal independiente: rúbrica 25/15/25/20/15, mínimo 90 y objetivos críticos acreditados.
+
+No interpretar similitud como función o diagnóstico. M08 y M09 amplían secuenciación, mapeo y genómica; B04 requiere fundamentos biomédicos.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Bibliografía y recursos](../M06/resources.qmd)
+
+[Siguiente: U01 · Terminal, archivos y bases biológicas →](U01/index.qmd)
+
+[Programa completo](../../curriculum.qmd)
+:::
+
+<!-- study-navigation:end -->

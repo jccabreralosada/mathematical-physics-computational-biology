@@ -1,0 +1,140 @@
+---
+id: "M07.U05.L02"
+title: "Alineamiento múltiple, conservación y árboles"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M07.U05.L01"]
+objectives: [{"id": "M07.U05.L02.O01", "level": "fundamental", "critical": true, "description": "Interpretar columnas de MSA y conservación"}, {"id": "M07.U05.L02.O02", "level": "rigorous", "critical": true, "description": "Calcular score por pares y explicar complejidad"}, {"id": "M07.U05.L02.O03", "level": "advanced", "critical": false, "description": "Distinguir árbol guía de hipótesis filogenética"}]
+sources: ["xiong2006", "ebi_msa", "newick_specs"]
+assets: ["assets/m07/l10.png"]
+labs: ["M07.LAB05"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M07](../index.qmd) › [U05](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M07.U05.L02 · 150 min orientativos.** Conecta con M03 (secuencias y genética) y M06 (programación científica).
+
+- Interpretar columnas de MSA y conservación.
+- Calcular score por pares y explicar complejidad.
+- Distinguir árbol guía de hipótesis filogenética.
+
+## Nivel fundamental
+
+### 1. Motivación: familias de secuencias
+
+MSA (multiple sequence alignment, alineamiento múltiple) establece correspondencias de residuos entre tres o más secuencias. Permite explorar sitios conservados y variables. La conservación puede deberse a función, estructura, historia compartida o sesgo de muestreo. No toda columna de un alineamiento automático es fiable.
+
+### 2. Ejemplo original
+
+
+```text
+S1  A C G T
+S2  A C - T
+S3  A T G T
+```
+
+Columnas 1 y 4 tienen identidad total; en columna 2 dos C y un T; columna 3 dos G y un hueco. El hueco no equivale a base desconocida. Un consenso puede informar símbolo mayoritario o ambigüedad; especifica política para empates y huecos.
+
+![MSA sintético y conservación por columna, incluyendo huecos.](../../../assets/m07/l10.png){fig-alt="MSA sintético y conservación por columna, incluyendo huecos."}
+
+## Nivel riguroso
+
+### 3. Puntuación por pares
+
+Un objetivo simple es suma de pares (sum of pairs, SP). Si hay $k$ secuencias y $L$ columnas,
+
+$$
+\operatorname{SP}=\sum_{c=1}^{L}\sum_{i<j}s(a_{ic},a_{jc}).
+$$
+
+El hueco con hueco puede puntuar cero. Para la columna A,A,A con match +2, hay tres pares y score 6. Para C,C,T, score 2−1−1=0. Para G,–,G, score 2−2−2=−2. Para T,T,T, score 6. Total 10. No asumir que SP mide adecuación evolutiva sin hipótesis.
+
+### 4. Complejidad y algoritmos
+
+Una programación dinámica exacta para k secuencias tendría estado con k índices de prefijo; el número de estados es producto de (longitud+1). Cada celda puede extender cualquier subconjunto no vacío de las k secuencias. El costo crece exponencialmente con k para longitudes similares. Métodos progresivos construyen alineamientos a partir de comparaciones y árbol guía; refinamiento iterativo revisa soluciones. Herramientas como MAFFT o Clustal Omega implementan estrategias especializadas, no un único algoritmo universal.
+
+### 5. Conservación
+
+Sea $p_b$ frecuencia de letra b en una columna, excluyendo huecos bajo política explícita; entropía de Shannon $H=-\sum_b p_b\ln p_b$, con $0\ln 0=0$. Columna A,A,A da cero; C,C,T da aproximadamente 0,637 nats (logaritmo natural). Si se excluyen huecos, G,–,G da cero pero cobertura de columna 2/3. Reporta ambas medidas y no confundas alta conservación con evidencia funcional.
+
+### 6. Implementación
+
+El laboratorio recibe un MSA artificial ya alineado y comprueba longitudes iguales, SP y frecuencias. No pretende producir un MSA de gran escala. Opcionalmente compara el ejemplo en un servicio público de alineamiento de EMBL-EBI con datos artificiales; registra parámetros y diferencias. No adjudicar por anticipado un resultado no ejecutado.
+
+## Nivel avanzado
+
+### 7. Árbol y distancia
+
+Distancia p es proporción de diferencias entre sitios comparables de dos secuencias. Puede subestimar sustituciones múltiples y variar al excluir huecos. Un árbol guía organiza el proceso de alineamiento; no constituye por sí mismo inferencia filogenética robusta. Un árbol evolutivo requiere modelo, evidencia de soporte y comprobación de adecuación.
+
+### 8. Aplicación biológica
+
+En proteínas de familias relacionadas con el sistema inmune, un sitio conservado puede motivar estudio funcional, pero no demuestra que todas las proteínas compartan ligando. Alineación de regiones no homólogas genera perfiles engañosos.
+
+### 9. Transferencia
+
+En U06 se usarán frecuencias por columna para construir perfiles y motivos. Documenta selección de secuencias, huecos, columnas excluidas y posibles relaciones redundantes.
+
+### 10. Lecturas y evidencia
+
+[@xiong2006] · [@ebi_msa] · [@newick_specs]. Ejemplos y figuras originales; las referencias fundamentan y permiten ampliar el tema.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Para la matriz de tres secuencias de la sección 2, comprueba SP=10 con el script y cobertura por columna (1,1,2/3,1).
+
+### 12. Práctica independiente
+
+¿Qué diferencia hay entre una columna A,A,A y A,–,– si se excluyen huecos? ¿Qué reportar?
+
+<details>
+<summary>Solución razonada</summary>
+
+Ambas tienen entropía cero para residuos observados, pero coberturas 1 y 1/3. Reporta frecuencias, número de residuos y cobertura; no interpretes igual confianza.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [U05 del laboratorio](../lab.qmd#u05). Ejecuta desde un kernel limpio y prueba una entrada alterada; entrega la salida y explica el caso límite.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas originales, razonamiento, evidencia reproducible y defensa de los supuestos. Evaluación formal en chat después de autorización del estudio; no se publica su solucionario.
+
+### 15. Cierre y continuidad
+
+Reformula la definición central, reconstruye el ejemplo sin código y explica una limitación. Usa [repaso y formulario](../review.qmd) para recuperación activa los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · BLAST, puntuaciones y significación estadística](L01.qmd)
+
+[Siguiente: U06 · Perfiles, motivos y modelos ocultos de Markov →](../U06/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

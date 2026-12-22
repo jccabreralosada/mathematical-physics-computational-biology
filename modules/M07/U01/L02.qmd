@@ -1,0 +1,127 @@
+---
+id: "M07.U01.L02"
+title: "Bases de datos, accesiones y evidencia"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M07.U01.L01"]
+objectives: [{"id": "M07.U01.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir gen, transcrito, proteína y registro"}, {"id": "M07.U01.L02.O02", "level": "rigorous", "critical": true, "description": "Comparar bases primarias, referencias y anotaciones"}, {"id": "M07.U01.L02.O03", "level": "advanced", "critical": false, "description": "Documentar procedencia y evitar inferencias por identificador"}]
+sources: ["refseq_docs", "uniprot_docs", "ensembl_docs", "xiong2006"]
+assets: ["assets/m07/l02.png"]
+labs: ["M07.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M07](../index.qmd) › [U01](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M07.U01.L02 · 150 min orientativos.** Conecta con M03 (secuencias y genética) y M06 (programación científica).
+
+- Distinguir gen, transcrito, proteína y registro.
+- Comparar bases primarias, referencias y anotaciones.
+- Documentar procedencia y evitar inferencias por identificador.
+
+## Nivel fundamental
+
+### 1. Motivación: una secuencia no es una conclusión
+
+Una base biológica es una colección organizada de registros con identificadores, secuencias y anotaciones. Un gen es una región genómica vinculada a un producto funcional; un transcrito es ARN producido y procesado; una proteína es un producto traducido cuando corresponde. Una misma región puede tener varias isoformas (formas alternativas de ARN o proteína). Un identificador de gen no equivale a una secuencia de proteína.
+
+### 2. Mapa de recursos
+
+GenBank/ENA/DDBJ son archivos de secuencias aportadas; colaboran mediante INSDC (International Nucleotide Sequence Database Collaboration). RefSeq ofrece conjuntos de referencia derivados de datos y anotación, con registros conocidos y modelos predichos. Ensembl integra ensamblajes, genes, transcritos y anotaciones. UniProtKB distingue registros revisados (Swiss-Prot) y no revisados (TrEMBL). PDB (Protein Data Bank) archiva estructuras macromoleculares; no es una base de secuencias equivalente a GenBank.
+
+![Relaciones entre gen, transcritos, proteína, referencia y evidencia.](../../../assets/m07/l02.png){fig-alt="Relaciones entre gen, transcritos, proteína, referencia y evidencia."}
+
+## Nivel riguroso
+
+### 3. Identidad y versiones
+
+La accesión (accession) identifica un registro dentro de un sistema; puede tener un sufijo de versión para cambios de secuencia. Un identificador estable de Ensembl también se asocia a un contexto de versión. Registra nombre de base, versión o fecha de recuperación, taxón (unidad de clasificación biológica), ensamblaje y tipo molecular. No supongas que todas las bases aplican idéntica política de versiones.
+
+### 4. Relaciones y cardinalidad
+
+En una tabla, un gen G puede enlazar transcritos T1 y T2, y ambos producir proteínas distintas o compartir producto. La relación gen-transcrito es uno a muchos. La correspondencia entre bases no siempre es biyectiva (uno a uno e invertible). Si el objetivo es contar genes, agrupar primero por gen; si el objetivo es isoformas, conservar el transcrito. En la relación ficticia $R=\{(G_1,T_1),(G_1,T_2)\}$, el número de filas es $|R|=2$, pero las cardinalidades (números de elementos distintos) de sus proyecciones son $|\pi_G(R)|=1$ y $|\pi_T(R)|=2$. Agrupar por gen evita contabilizar dos veces la misma entidad.
+
+### 5. Anotación y evidencia
+
+Una anotación relaciona un registro con una característica, función o coordenada. Distingue evidencia experimental, inferencia por similitud y predicción automática. Homología (ascendencia evolutiva común) no es identidad porcentual ni función necesariamente idéntica. Ortólogos se separaron por especiación; parálogos por duplicación. Un hit (resultado de búsqueda) sugiere hipótesis, no sustituye evidencia.
+
+### 6. Consulta reproducible
+
+En el sitio de cada recurso, buscar un identificador público conocido permite comprobar organismo, tipo molecular, versión y evidencia. Exporta solo registros con licencia compatible y conserva accesión y fecha; no enviar entradas sensibles. Ejemplo local ficticio: G1–T1–P1 y G1–T2–P2. Una unión por símbolo común en organismos distintos puede ser errónea; usar identificador y taxón.
+
+## Nivel avanzado
+
+### 7. Control de resultados
+
+Para una tabla de correspondencia, prueba unicidad de la clave esperada, cobertura y duplicados. Si dos filas de un identificador corresponden a dos isoformas, no elimines la segunda automáticamente. Si una base actualiza un registro, no reemplaces entradas de un estudio antiguo sin documentar cambio.
+
+### 8. Aplicación biológica
+
+HLA (antígeno leucocitario humano) es un sistema de genes muy polimórficos, con múltiples variantes alélicas. La similitud entre regiones no identifica de manera automática un alelo ni predice presentación de antígeno. En M07 se usan ejemplos ficticios y referencias públicas de propósito docente; la interpretación inmunogenética queda para B04.
+
+### 9. Transferencia
+
+Diseña una ficha de procedencia: consulta, tipo molecular, taxón, accesión, versión, ensamblaje, evidencia, fecha y método. En M09 importará decidir qué referencia se usa. Una comparación de secuencias sin contexto no constituye estudio de evolución.
+
+### 10. Lecturas y evidencia
+
+[@refseq_docs] · [@uniprot_docs] · [@ensembl_docs] · [@xiong2006]. Ejemplos y figuras originales; las referencias fundamentan y permiten ampliar el tema.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Dos transcritos T1 y T2 de G1 comparten una proteína P1. Hay un gen, dos transcritos y una proteína en la tabla; cuenta cada entidad por su clave.
+
+### 12. Práctica independiente
+
+¿Qué pierde un informe que solo registra el símbolo de gen y el nombre de una base, sin versión?
+
+<details>
+<summary>Solución razonada</summary>
+
+Puede perder organismo, tipo de molécula, isoforma, versión de secuencia, ensamblaje y evidencia; no se puede reconstruir la consulta ni asegurar que una actualización conserve el mismo registro.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [U01 del laboratorio](../lab.qmd#u01). Ejecuta desde un kernel limpio y prueba una entrada alterada; entrega la salida y explica el caso límite.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas originales, razonamiento, evidencia reproducible y defensa de los supuestos. Evaluación formal en chat después de autorización del estudio; no se publica su solucionario.
+
+### 15. Cierre y continuidad
+
+Reformula la definición central, reconstruye el ejemplo sin código y explica una limitación. Usa [repaso y formulario](../review.qmd) para recuperación activa los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Bash, archivos y flujos verificables](L01.qmd)
+
+[Siguiente: U02 · Secuencias y coordenadas genómicas →](../U02/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

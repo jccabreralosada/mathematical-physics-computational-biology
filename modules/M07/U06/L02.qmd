@@ -1,0 +1,145 @@
+---
+id: "M07.U06.L02"
+title: "HMM: modelos ocultos de Markov"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M07.U06.L01"]
+objectives: [{"id": "M07.U06.L02.O01", "level": "fundamental", "critical": true, "description": "Formular estados, transiciones y emisiones"}, {"id": "M07.U06.L02.O02", "level": "rigorous", "critical": true, "description": "Derivar algoritmos forward y Viterbi"}, {"id": "M07.U06.L02.O03", "level": "advanced", "critical": false, "description": "Interpretar un HMM de perfil y distinguir inferencia"}]
+sources: ["xiong2006", "ebi_hmm"]
+assets: ["assets/m07/l12.png"]
+labs: ["M07.LAB06"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M07](../index.qmd) › [U06](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M07.U06.L02 · 150 min orientativos.** Conecta con M03 (secuencias y genética) y M06 (programación científica).
+
+- Formular estados, transiciones y emisiones.
+- Derivar algoritmos forward y Viterbi.
+- Interpretar un HMM de perfil y distinguir inferencia.
+
+## Nivel fundamental
+
+### 1. Motivación: estados que no se observan
+
+HMM (hidden Markov model, modelo oculto de Markov) describe observaciones generadas por una secuencia de estados latentes (no observados directamente). En una secuencia podríamos hipotetizar regiones de distinta composición; las letras son observadas, el estado no. No confundir estado estadístico con estado físico demostrado.
+
+### 2. Parámetros y distribución
+
+Con estados $z_t\in\{1,\ldots,K\}$, distribución inicial $\pi_i$, transiciones $a_{ij}=P(z_t=j\mid z_{t-1}=i)$ y emisiones $b_j(x)=P(X_t=x\mid z_t=j)$, la independencia condicional del modelo implica
+
+$$
+P(z_{1:T},x_{1:T})=\pi_{z_1} b_{z_1}(x_1)\prod_{t=2}^T a_{z_{t-1},z_t} b_{z_t}(x_t).
+$$
+
+El estado depende del inmediatamente anterior (propiedad de Markov) y la emisión del estado actual; las filas de transiciones y emisiones suman uno. No imponer esta estructura sin evaluar adecuación.
+
+![Grafo HMM de dos estados con probabilidades de transición y emisión.](../../../assets/m07/l12.png){fig-alt="Grafo HMM de dos estados con probabilidades de transición y emisión."}
+
+## Nivel riguroso
+
+### 3. Forward
+
+Sea $\alpha_t(j)=P(x_{1:t},z_t=j)$. Inicializar $\alpha_1(j)=\pi_j b_j(x_1)$. Particionar por estado previo, usar transición y emisión condicionales:
+
+$$
+\alpha_t(j)=b_j(x_t)\sum_{i=1}^K\alpha_{t-1}(i)a_{ij},\qquad P(x)=\sum_j\alpha_T(j).
+$$
+
+La suma marginaliza todos los caminos. Inducción en t muestra que cada camino aparece una sola vez. Tiempo del algoritmo proporcional a $TK^2$ en modelo denso, frente a enumerar $K^T$ caminos.
+
+### 4. Viterbi
+
+Para camino de máxima probabilidad conjunta se reemplaza la suma por máximo: $v_1(j)=\pi_j b_j(x_1)$ y
+
+$$
+v_t(j)=b_j(x_t)\max_i[v_{t-1}(i)a_{ij}].
+$$
+
+Se guardan argumentos del máximo para reconstruir estados. El mejor camino no es el vector de estados marginalmente más probables. Viterbi calcula máximo, forward suma; las dos cantidades no son intercambiables.
+
+### 5. Ejemplo
+
+Estados R y P, observaciones A y G. Inicial $(0{,}5,0{,}5)$, transiciones $\begin{pmatrix}0{,}8&0{,}2\\0{,}3&0{,}7\end{pmatrix}$, emisiones de A $(0{,}75,0{,}25)$ y de G sus complementos. Para AG, forward primer paso $(0{,}375,0{,}125)$; segundo $(0{,}084375,0{,}121875)$, total 0,20625. Enumerar los cuatro caminos confirma: RR 0,075; RP 0,05625; PR 0,009375; PP 0,065625. Mejor camino RR, aunque al final P tiene mayor masa marginal.
+
+### 6. Cómputo estable
+
+Multiplicar muchas probabilidades pequeñas produce subdesbordamiento (underflow). En forward se pueden escalar vectores y acumular logaritmos de factores de escala; en log-espacio usar log-sum-exp. Viterbi puede usar logaritmos con suma y máximo; probabilidad cero corresponde a menos infinito. El laboratorio calcula ejemplos cortos con números ordinarios y verifica contra enumeración. No usar ese método sin estabilizar para cadenas largas.
+
+## Nivel avanzado
+
+### 7. HMM de perfil
+
+Un perfil con estados M (match, emisión de una posición conservada), I (insert, emisión adicional) y D (delete, estado silencioso que omite posición) representa longitud variable. Transiciones describen probabilidad de continuar, insertar o saltar; D no emite. En un perfil real, las recurrencias incluyen dependencias de posición y estados silenciosos; el HMM pequeño anterior no implementa el perfil completo. El ajuste por Baum–Welch (variante EM) estima transiciones y emisiones con expectativas sobre caminos, sujeto a máximos locales y datos suficientes.
+
+### 8. Aplicación biológica
+
+Los HMM de perfil se utilizan para detectar dominios proteicos y relaciones lejanas. Detectar un dominio estadísticamente compatible no prueba estructura plegada, ligando o función clínica. En particular, un perfil no es un modelo mecanicista de activación inmune.
+
+### 9. Transferencia
+
+Vuelve a la comparación exacta, al perfil PSSM y al HMM: distinguir score por alineamiento, log-odds por ventana y verosimilitud marginal. Reportar modelo, hipótesis, datos de ajuste y validación.
+
+### 10. Lecturas y evidencia
+
+[@xiong2006] · [@ebi_hmm]. Ejemplos y figuras originales; las referencias fundamentan y permiten ampliar el tema.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Calcula las cuatro probabilidades conjuntas para AG; su suma coincide con forward y el máximo corresponde a Viterbi. El laboratorio lo comprueba.
+
+### 12. Práctica independiente
+
+¿Puede la probabilidad del mejor camino superar la probabilidad marginal de las observaciones? ¿Por qué no?
+
+<details>
+<summary>Solución razonada</summary>
+
+No: la marginal suma probabilidades no negativas de todos los caminos e incluye la del camino máximo. Igualdad solo si todos los otros caminos tienen probabilidad cero.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [U06 del laboratorio](../lab.qmd#u06). Ejecuta desde un kernel limpio y prueba una entrada alterada; entrega la salida y explica el caso límite.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas originales, razonamiento, evidencia reproducible y defensa de los supuestos. Evaluación formal en chat después de autorización del estudio; no se publica su solucionario.
+
+### 15. Cierre y continuidad
+
+Reformula la definición central, reconstruye el ejemplo sin código y explica una limitación. Usa [repaso y formulario](../review.qmd) para recuperación activa los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Motivos, PSSM y perfiles estadísticos](L01.qmd)
+
+[Siguiente: U07 · Estructura molecular y comparación reproducible →](../U07/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

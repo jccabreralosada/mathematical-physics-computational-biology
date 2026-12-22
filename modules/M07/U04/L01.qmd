@@ -1,0 +1,143 @@
+---
+id: "M07.U04.L01"
+title: "Needleman–Wunsch: alineamiento global"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M07.U03.L02"]
+objectives: [{"id": "M07.U04.L01.O01", "level": "fundamental", "critical": true, "description": "Definir un alineamiento y su puntuación"}, {"id": "M07.U04.L01.O02", "level": "rigorous", "critical": true, "description": "Demostrar y calcular la recurrencia global"}, {"id": "M07.U04.L01.O03", "level": "advanced", "critical": false, "description": "Reconstruir una solución y reconocer empates"}]
+sources: ["xiong2006", "ebi_pairwise", "nw1970"]
+assets: ["assets/m07/l07.png"]
+labs: ["M07.LAB04"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M07](../index.qmd) › [U04](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M07.U04.L01 · 150 min orientativos.** Conecta con M03 (secuencias y genética) y M06 (programación científica).
+
+- Definir un alineamiento y su puntuación.
+- Demostrar y calcular la recurrencia global.
+- Reconstruir una solución y reconocer empates.
+
+## Nivel fundamental
+
+### 1. Motivación: comparar secuencias completas
+
+Alinear es establecer correspondencias entre posiciones de dos secuencias permitiendo huecos (gaps) que representan inserciones o deleciones hipotéticas. Los caracteres no se reordenan. Needleman–Wunsch calcula un alineamiento global óptimo respecto a un sistema de puntuación dado; no establece por sí mismo qué eventos evolutivos ocurrieron. Global es adecuado cuando se comparan regiones completas comparables.
+
+### 2. Puntuación
+
+Sean $x=x_1\ldots x_m$, $y=y_1\ldots y_n$. Cada columna recibe $s(a,b)$ para dos residuos o penalización $g<0$ para un hueco. No se admite hueco con hueco. Ejemplo con coincidencia +2, discrepancia −1 y hueco −2: AC frente a A– suma cero. La identidad es fracción de coincidencias exactas; similitud puede incluir sustituciones favorables. Definir denominador (columnas alineadas o posiciones comparables).
+
+![Matriz de Needleman–Wunsch para AC frente a AG, con trayectoria óptima.](../../../assets/m07/l07.png){fig-alt="Matriz de Needleman–Wunsch para AC frente a AG, con trayectoria óptima."}
+
+## Nivel riguroso
+
+### 3. Recurrencia
+
+Definimos $F_{ij}$ como mejor puntuación de alineamiento de prefijos de longitudes $i,j$. La inicialización asigna $F_{00}=0$, $F_{i0}=ig$, $F_{0j}=jg$.
+
+$$
+F_{ij}=\max\begin{cases}
+F_{i-1,j-1}+s(x_i,y_j),\\
+F_{i-1,j}+g,\\
+F_{i,j-1}+g.
+\end{cases}
+$$
+
+Los tres casos corresponden a última columna con dos letras, letra y hueco, hueco y letra.
+
+### 4. Demostración de optimalidad
+
+Todo alineamiento no vacío termina con exactamente una de las tres columnas anteriores. Eliminarla deja alineamiento válido de prefijos menores. Si ese prefijo no fuese óptimo, sustituirlo por uno mejor incrementaría el total sin cambiar última columna, contradicción. Recíprocamente, añadir cada columna a su prefijo óptimo construye una opción válida. Por inducción en suma de longitudes, inicialización y máximo producen óptimo. El principio se denomina subestructura óptima.
+
+### 5. Cálculo manual
+
+Para x=AC, y=AG, con +2, −1, −2, la matriz es
+
+$$
+F=\begin{pmatrix}0&-2&-4\\-2&2&0\\-4&0&1\end{pmatrix}.
+$$
+
+El resultado es 1. Retroceder desde esquina inferior derecha por la opción que produjo el máximo (traceback, reconstrucción de trayectoria). Diagonal hasta 0 produce AC/AG, una coincidencia y una discrepancia. Si varias opciones tienen mismo máximo hay varios alineamientos óptimos, no necesariamente uno único.
+
+### 6. Implementación
+
+En el laboratorio, `align('AC','AG')` devuelve score, alineamientos y matriz. Recalcula la puntuación a partir de las columnas y prueba que al quitar huecos se recuperan secuencias originales. El algoritmo llena cada celda una vez; tiempo proporcional a producto de longitudes y memoria del mismo orden si se conserva traceback.
+
+## Nivel avanzado
+
+### 7. Penalización afín
+
+Huecos largos pueden representar un evento de inserción/deleción, no varios independientes. Una penalización afín distingue apertura y extensión: para longitud k, costo negativo de apertura más (k−1) extensiones. Se necesitan estados separados para terminar en par de letras, hueco en x o en y y transiciones coherentes. El modelo lineal de esta práctica no implementa afín; la elección de costo cambia el óptimo. Para obtener solo el score, bastan dos filas; reconstruir la trayectoria requiere estrategia adicional.
+
+### 8. Aplicación biológica
+
+Dos fragmentos sintéticos de una región codificante pueden compararse globalmente. Un hueco de longitud no múltiplo de tres puede ser incompatible con una traducción alineada sin desplazamiento de marco; un alineamiento de nucleótidos no prueba que ese hueco exista biológicamente.
+
+### 9. Transferencia
+
+En siguiente lección se abandonará obligación de alinear extremos para buscar regiones locales. Distingue algoritmo exacto (optimiza objetivo) de interpretación científica (depende de modelo y evidencia).
+
+### 10. Lecturas y evidencia
+
+[@xiong2006] · [@ebi_pairwise] · [@nw1970]. Ejemplos y figuras originales; las referencias fundamentan y permiten ampliar el tema.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Para A frente a G, máximo entre discrepancia −1 y dos huecos −4 es −1. Para AC frente a A, AC/A– da 0 y es óptimo.
+
+### 12. Práctica independiente
+
+Calcula la matriz para AG frente a G con +2, −1, −2 y reconstruye un alineamiento.
+
+<details>
+<summary>Solución razonada</summary>
+
+Primera fila 0,−2; segunda −2,−1; tercera −4,0. Alineamiento AG/–G puntúa 0. Quitar huecos recupera AG y G.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [U04 del laboratorio](../lab.qmd#u04). Ejecuta desde un kernel limpio y prueba una entrada alterada; entrega la salida y explica el caso límite.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas originales, razonamiento, evidencia reproducible y defensa de los supuestos. Evaluación formal en chat después de autorización del estudio; no se publica su solucionario.
+
+### 15. Cierre y continuidad
+
+Reformula la definición central, reconstruye el ejemplo sin código y explica una limitación. Usa [repaso y formulario](../review.qmd) para recuperación activa los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U04 · Alineamiento exacto por programación dinámica](index.qmd)
+
+[Siguiente: L02 · Smith–Waterman: alineamiento local y medidas →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

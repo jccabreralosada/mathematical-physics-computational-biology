@@ -1,0 +1,32 @@
+---
+title: "Perfiles, motivos y modelos ocultos de Markov"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M07](../index.qmd) › U06
+:::
+
+<!-- study-location:end -->
+
+**M07.U06 · 5 horas orientativas.**
+
+- [Motivos, PSSM y perfiles estadísticos](L01.qmd) (150 min)
+- [HMM: modelos ocultos de Markov](L02.qmd) (150 min)
+
+## Síntesis y transferencia
+
+Distinguir motivo, dominio y familia; Derivar puntuación log-odds con pseudoconteos; Evaluar un motivo frente a fondo e interpretar límites; Formular estados, transiciones y emisiones; Derivar algoritmos forward y Viterbi; Interpretar un HMM de perfil y distinguir inferencia. Verifica los ejercicios y realiza la práctica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Alineamiento múltiple, conservación y árboles](../U05/L02.qmd)
+
+[Siguiente: L01 · Motivos, PSSM y perfiles estadísticos →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

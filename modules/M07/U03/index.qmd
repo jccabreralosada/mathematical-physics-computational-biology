@@ -1,0 +1,32 @@
+---
+title: "Alineamientos, variantes y formatos especializados"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M07](../index.qmd) › U03
+:::
+
+<!-- study-location:end -->
+
+**M07.U03 · 5 horas orientativas.**
+
+- [SAM, BAM, CRAM y VCF](L01.qmd) (150 min)
+- [mzML, H5AD y Newick: datos más allá de secuencias](L02.qmd) (150 min)
+
+## Síntesis y transferencia
+
+Interpretar CIGAR, FLAG, MAPQ y posición; Distinguir BAM/CRAM de SAM y VCF de BCF; Derivar consumo en referencia y validar un ejemplo; Distinguir espectro, matriz anotada y árbol; Interpretar metadatos y unidades de cada formato; Verificar correspondencia de ejes y topología. Verifica los ejercicios y realiza la práctica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · BED, GFF y GTF: coordenadas y anotaciones](../U02/L02.qmd)
+
+[Siguiente: L01 · SAM, BAM, CRAM y VCF →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

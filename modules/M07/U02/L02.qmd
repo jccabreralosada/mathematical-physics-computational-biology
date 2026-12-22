@@ -1,0 +1,148 @@
+---
+id: "M07.U02.L02"
+title: "BED, GFF y GTF: coordenadas y anotaciones"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M07.U02.L01"]
+objectives: [{"id": "M07.U02.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir intervalos cerrados y semiabiertos"}, {"id": "M07.U02.L02.O02", "level": "rigorous", "critical": true, "description": "Transformar coordenadas sin error de una base"}, {"id": "M07.U02.L02.O03", "level": "advanced", "critical": false, "description": "Interpretar anotaciones y comprobar intersecciones"}]
+sources: ["hts_specs", "gff_specs", "ensembl_format"]
+assets: ["assets/m07/l04.png"]
+labs: ["M07.LAB02"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M07](../index.qmd) › [U02](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M07.U02.L02 · 150 min orientativos.** Conecta con M03 (secuencias y genética) y M06 (programación científica).
+
+- Distinguir intervalos cerrados y semiabiertos.
+- Transformar coordenadas sin error de una base.
+- Interpretar anotaciones y comprobar intersecciones.
+
+## Nivel fundamental
+
+### 1. Motivación: dónde ocurre una característica
+
+Una anotación genómica asocia un elemento (gen, exón, transcrito) a una región de una referencia. Cromosoma, ensamblaje y hebra son parte de la identidad. Un exón es una región retenida en un ARN maduro según la isoforma; no todo exón codifica proteína.
+
+### 2. Dos convenciones
+
+BED (Browser Extensible Data) usa inicio basado en cero e intervalo semiabierto: extremo final excluido. GFF3 (Generic Feature Format) y GTF (Gene Transfer Format) representan posiciones basadas en uno, ambos extremos incluidos. Ejemplo: bases 3, 4, 5 en referencia de diez bases corresponden a BED [2,5) y GFF 3–5. La hebra negativa cambia orientación biológica, no la regla de ordenar inicio y fin.
+
+![Coordenadas de una misma región en BED y GFF, con límites explícitos.](../../../assets/m07/l04.png){fig-alt="Coordenadas de una misma región en BED y GFF, con límites explícitos."}
+
+## Nivel riguroso
+
+### 3. Transformación
+
+Para intervalo GFF inclusivo $[a,b]$ con $1\le a\le b$, el BED equivalente es $[a-1,b)$. Longitud:
+
+$$
+\ell=b-a+1=b-(a-1).
+$$
+
+La transformación inversa para un BED no vacío $[s,e)$ es $[s+1,e]$. Un intervalo BED vacío no tiene equivalencia como región GFF inclusiva no vacía.
+
+### 4. Intersección
+
+Para dos intervalos BED en el mismo contig (secuencia de referencia continua), la cantidad de bases compartidas es
+
+$$
+L=\max(0,\min(e_1,e_2)-\max(s_1,s_2)).
+$$
+
+Derivación: el inicio común debe estar después de ambos inicios y el fin antes de ambos fines. Si el fin no supera al inicio no hay solapamiento. [2,5) y [5,8) se tocan sin compartir bases.
+
+### 5. Campos y jerarquía
+
+BED mínimo: contig, chromStart y chromEnd. GFF3 incluye nueve columnas, entre ellas origen, tipo, inicio, fin, puntuación, hebra, fase y atributos. ID y Parent conectan entidades. GTF usa atributos como `gene_id` y `transcript_id`; no tratar sintaxis GTF y GFF3 como intercambiable. La fase de CDS (coding sequence, secuencia codificante) describe dónde comienza el siguiente codón completo según la hebra.
+
+### 6. Ejemplo con código
+
+
+```python
+def gff_to_bed(a,b):
+    if not 1 <= a <= b:
+        raise ValueError('invalid interval')
+    return a-1,b
+assert gff_to_bed(3,5) == (2,5)
+```
+
+Al cruzar intervals, exige referencia y contig iguales; declara si se exige hebra concordante. Para extraer en Python, secuencia[s:e] usa justamente índice de inicio cero, fin excluido.
+
+## Nivel avanzado
+
+### 7. Validación
+
+Controlar longitudes, contig existente, final dentro de la referencia, orientación y duplicados. Una región con igual coordenada en ensamblajes distintos no necesariamente representa la misma región; conversiones de ensamblaje requieren mapeo con evidencia, no sumar un desplazamiento fijo.
+
+### 8. Aplicación biológica
+
+Una anotación ficticia de exones alternativos puede superponerse parcialmente. Contar solapamientos de lecturas con ambos exones no demuestra dos genes. M10 explicará cuantificación de expresión con anotación y ambigüedad.
+
+### 9. Transferencia
+
+En el siguiente tema SAM usa POS basado en uno y CIGAR determina intervalo consumido en referencia. No comparar POS directamente con el inicio BED sin convertir.
+
+### 10. Lecturas y evidencia
+
+[@hts_specs] · [@gff_specs] · [@ensembl_format]. Ejemplos y figuras originales; las referencias fundamentan y permiten ampliar el tema.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Convierte GFF 10–14 a BED [9,14); longitud 5. Solapa BED [12,17) en dos bases (posiciones 13 y 14 de GFF).
+
+### 12. Práctica independiente
+
+¿Cuántas bases comparten BED [0,4) y [4,9)? ¿Cómo convertir el primer intervalo a GFF?
+
+<details>
+<summary>Solución razonada</summary>
+
+Cero, porque 4 está excluido del primero. Intervalo GFF 1–4. Verifica que ambos intervalos estén en el mismo contig y ensamblaje.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [U02 del laboratorio](../lab.qmd#u02). Ejecuta desde un kernel limpio y prueba una entrada alterada; entrega la salida y explica el caso límite.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas originales, razonamiento, evidencia reproducible y defensa de los supuestos. Evaluación formal en chat después de autorización del estudio; no se publica su solucionario.
+
+### 15. Cierre y continuidad
+
+Reformula la definición central, reconstruye el ejemplo sin código y explica una limitación. Usa [repaso y formulario](../review.qmd) para recuperación activa los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · FASTA, FASTQ y calidad de bases](L01.qmd)
+
+[Siguiente: U03 · Alineamientos, variantes y formatos especializados →](../U03/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

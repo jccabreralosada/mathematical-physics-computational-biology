@@ -1,0 +1,133 @@
+---
+id: "M07.U03.L02"
+title: "mzML, H5AD y Newick: datos más allá de secuencias"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M07.U03.L01"]
+objectives: [{"id": "M07.U03.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir espectro, matriz anotada y árbol"}, {"id": "M07.U03.L02.O02", "level": "rigorous", "critical": true, "description": "Interpretar metadatos y unidades de cada formato"}, {"id": "M07.U03.L02.O03", "level": "advanced", "critical": false, "description": "Verificar correspondencia de ejes y topología"}]
+sources: ["mzml_specs", "anndata_docs", "newick_specs"]
+assets: ["assets/m07/l06.png"]
+labs: ["M07.LAB03"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M07](../index.qmd) › [U03](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M07.U03.L02 · 150 min orientativos.** Conecta con M03 (secuencias y genética) y M06 (programación científica).
+
+- Distinguir espectro, matriz anotada y árbol.
+- Interpretar metadatos y unidades de cada formato.
+- Verificar correspondencia de ejes y topología.
+
+## Nivel fundamental
+
+### 1. Motivación: representación según medición
+
+No todo problema bioinformático es una cadena de ADN. Espectrometría de masas mide señales de iones según razón masa/carga, ómicas celulares usan matrices etiquetadas y filogenética representa relaciones hipotéticas como árboles. Cada formato conserva información distinta; convertir a CSV puede perder estructura.
+
+### 2. mzML
+
+mzML (mass spectrometry markup language, formato XML de espectrometría de masas) puede representar espectros, cromatogramas, metadatos e instrumentos mediante vocabulario controlado. Un espectro contiene pares m/z (razón masa/carga) e intensidad; cromatograma relaciona señal con tiempo. MS1 registra iones precursores; MS2 fragmentos seleccionados según método. Un pico no implica automáticamente identificación molecular.
+
+![Ejemplos de espectro, matriz anotada y árbol con ramas.](../../../assets/m07/l06.png){fig-alt="Ejemplos de espectro, matriz anotada y árbol con ramas."}
+
+## Nivel riguroso
+
+### 3. Lectura de espectros
+
+Considérese espectro artificial con m/z 100, 150, 200 e intensidades 10, 30, 20. Intensidad total de esos tres picos $T=60$; intensidades relativas $1/6,1/2,1/3$. El pico base es el de intensidad máxima; normalizar respecto a él es distinto de dividir por el total. La precisión de masa se expresa a menudo en ppm (partes por millón):
+
+$$
+\operatorname{ppm}=10^6\frac{m_{\rm obs}-m_{\rm ref}}{m_{\rm ref}}.
+$$
+
+Una diferencia de 0,001 respecto a 500 es 2 ppm. No deducir identidad solo por ese error.
+
+### 4. H5AD
+
+H5AD almacena AnnData mediante HDF5 (Hierarchical Data Format 5, estructura jerárquica binaria). X tiene observaciones por variables; obs y var contienen anotaciones, layers matrices del mismo tamaño, obsm representaciones por observación. Preservar conteos, tipos, categorías y etiquetas. Una matriz con forma correcta puede tener metadatos desordenados.
+
+### 5. Newick
+
+Newick expresa topología de árbol mediante paréntesis anidados, comas, etiquetas y punto y coma final. Ejemplo `((A:0.1,B:0.2):0.3,C:0.4);` describe A y B como vecinos en ese agrupamiento; números tras dos puntos son longitudes de ramas. La unidad depende del método (p. ej., sustituciones por sitio), no necesariamente años. El orden de hermanos no cambia topología. El texto por sí solo no siempre especifica la interpretación enraizada.
+
+### 6. Cálculos
+
+En el árbol anterior, distancia de A a B por camino es 0,3; A a C es 0,8. Sumar ramas no equivale a identidad de secuencia. Un árbol sin longitudes permite discutir agrupación, pero no esa distancia. En AnnData, la matriz de 2 por 3 requiere dos filas obs y tres filas var en el mismo orden.
+
+## Nivel avanzado
+
+### 7. Validación
+
+Para mzML, controlar unidades, nivel MS, metadatos y correspondencia m/z-intensidad, usando lector compatible y vocabulario controlado. Para H5AD, cargar con AnnData, validar forma e IDs. Para Newick, comprobar paréntesis, etiquetas y semántica de longitudes; el parser docente no pretende validar gramáticas completas. Los ejemplos son esquemáticos, M12/M13/M11 profundizarán sus tecnologías.
+
+### 8. Aplicación biológica
+
+Un espectro de ejemplo puede representar señales de proteínas, una matriz expresión por célula y un árbol comparación de secuencias. No son tres mediciones de las mismas unidades salvo que diseño y trazabilidad lo demuestren. No integrar muestras por posición de fila.
+
+### 9. Transferencia
+
+Documenta tipo molecular, unidad, software y criterio de validación. Un archivo sintácticamente válido no basta para inferir mecanismo o relación evolutiva.
+
+### 10. Lecturas y evidencia
+
+[@mzml_specs] · [@anndata_docs] · [@newick_specs]. Ejemplos y figuras originales; las referencias fundamentan y permiten ampliar el tema.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Con la matriz de 2 muestras y 3 variables, intercambiar las etiquetas de filas conservaría forma pero cambiaría significado; reordenar por identificador antes de crear AnnData.
+
+### 12. Práctica independiente
+
+En `((A:1,B:2):3,C:4);`, calcula distancia A–C. ¿Qué diferencia hay entre MS2 y una matriz H5AD?
+
+<details>
+<summary>Solución razonada</summary>
+
+Distancia 1+3+4=8 en unidades de rama. MS2 describe señales de fragmentos de iones; H5AD organiza observaciones, variables y anotaciones. No son formatos intercambiables.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [U03 del laboratorio](../lab.qmd#u03). Ejecuta desde un kernel limpio y prueba una entrada alterada; entrega la salida y explica el caso límite.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas originales, razonamiento, evidencia reproducible y defensa de los supuestos. Evaluación formal en chat después de autorización del estudio; no se publica su solucionario.
+
+### 15. Cierre y continuidad
+
+Reformula la definición central, reconstruye el ejemplo sin código y explica una limitación. Usa [repaso y formulario](../review.qmd) para recuperación activa los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · SAM, BAM, CRAM y VCF](L01.qmd)
+
+[Siguiente: U04 · Alineamiento exacto por programación dinámica →](../U04/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

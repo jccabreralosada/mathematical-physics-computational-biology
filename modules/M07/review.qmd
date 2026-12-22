@@ -1,0 +1,76 @@
+---
+title: "Repaso y formulario M07"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M07](index.qmd) › Repaso y formulario
+:::
+
+<!-- study-location:end -->
+
+## Formulario
+
+| Concepto | Expresión | Condición |
+|---|---|---|
+| Phred | $Q=-10\log_{10}p$ | Probabilidad calibrada, positiva |
+| Error esperado | $\sum_i10^{-Q_i/10}$ | No requiere independencia |
+| GFF → BED | $[a-1,b)$ | GFF inclusivo, referencia común |
+| Solapamiento | $\max(0,\min(e_1,e_2)-\max(s_1,s_2))$ | Mismo contig y ensamblaje |
+| E-value | $E\approx mn\,2^{-S'}$ | Longitudes efectivas, aproximación |
+| PSSM | $w_{jb}=\log_2(p_{jb}/q_b)$ | Fondo y estimación explícitos |
+| RMSD | $\sqrt{\frac1N\sum_i\|r_i-s_i\|^2}$ | Correspondencia y superposición declaradas |
+
+Alineamiento global, con match/mismatch $s$ y hueco lineal $g$:
+
+$$
+F_{ij}=\max\{F_{i-1,j-1}+s(x_i,y_j),F_{i-1,j}+g,F_{i,j-1}+g\}.
+$$
+
+Local: la misma recurrencia con cero incluido, bordes cero y máximo en toda la matriz. Global: bordes acumulados y extremo final. Para HMM:
+
+$$
+\begin{aligned}
+\alpha_t(j)&=b_j(x_t)\sum_i\alpha_{t-1}(i)a_{ij},\\
+v_t(j)&=b_j(x_t)\max_i[v_{t-1}(i)a_{ij}].
+\end{aligned}
+$$
+
+Forward suma caminos; Viterbi reconstruye máximo. No olvidar la distribución inicial ni estados silenciosos en perfiles reales.
+
+## Vocabulario por unidad
+
+- U01: **Bash** intérprete; **pipe** conecta salida y entrada; **accesión** identificador del registro; **isoforma** forma alternativa de producto génico; **ortólogo** separado por especiación, **parálogo** por duplicación.
+- U02: **FASTA/FASTQ** secuencias sin/con calidad; **Phred** escala de error por base; **BED** intervalo de inicio cero y fin excluido; **GFF/GTF** anotación en coordenadas de inicio uno e inclusivas; **CDS** secuencia codificante.
+- U03: **SAM/BAM/CRAM** representación de alineamientos de lecturas; **FLAG** banderas binarias; **CIGAR** operaciones de alineamiento; **MAPQ** calidad de mapeo; **VCF/BCF** variantes; **mzML** espectros/cromatogramas; **H5AD** AnnData; **Newick** árbol.
+- U04: **Gap** hueco; **traceback** reconstrucción; **score** puntuación; **identidad** coincidencia exacta; **cobertura** fracción de una secuencia alineada; **homología** ascendencia común.
+- U05: **BLAST** búsqueda heurística de similitud local; **seed** semilla o palabra; **hit** candidato; **E-value** número esperado de coincidencias fortuitas con score igual o superior; **MSA** alineamiento múltiple; **SP** suma de pares.
+- U06: **Motivo** patrón corto; **dominio** región estructural/funcional; **PSSM** matriz posicional log-odds; **pseudoconteo** suavizado; **HMM** modelo oculto de Markov; **forward** marginalización; **Viterbi** mejor camino.
+- U07: **PDB** Protein Data Bank; **PDBx/mmCIF** representación estructural; **RMSD** desviación cuadrática media; **pLDDT** confianza local predicha; **PAE** error de alineamiento predicho.
+
+## Recuperación activa
+
+1. ¿Por qué número de líneas FASTA no equivale a registros? ¿Qué exige trazabilidad de una accesión?
+2. Convierte GFF a BED, calcula calidad/error esperado y distingue calidad de base de mapeo.
+3. Reconstruye CIGAR y distingue formato de lectura, variante, matriz y espectro.
+4. Demuestra la recurrencia global y local y explica cómo reconstruir.
+5. Interpreta E-value y calcula SP y conservación sin ocultar huecos.
+6. Calcula un perfil y compara forward con Viterbi por enumeración.
+7. Defiende una comparación de secuencia con cobertura, score, controles y límites estructurales.
+
+## Puerta de dominio
+
+Repite el proyecto con entrada diferente y documenta errores, parámetros, entorno y limitaciones. No equivale a evaluación formal ni habilita inferencia clínica.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Laboratorio y proyecto](lab.qmd)
+
+[Siguiente: Bibliografía y recursos →](resources.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

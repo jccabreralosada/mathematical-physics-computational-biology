@@ -1,0 +1,32 @@
+---
+title: "Estructura molecular y comparación reproducible"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M07](../index.qmd) › U07
+:::
+
+<!-- study-location:end -->
+
+**M07.U07 · 5 horas orientativas.**
+
+- [Estructura de proteínas y evidencia estructural](L01.qmd) (150 min)
+- [Proyecto integrador: comparación de secuencias](L02.qmd) (150 min)
+
+## Síntesis y transferencia
+
+Distinguir niveles de estructura y tipos de datos; Calcular distancia y RMSD bajo correspondencia; Interpretar predicción y evidencia sin atribuir función automáticamente; Diseñar una comparación reproducible con controles; Integrar formatos, búsqueda y alineamientos exactos; Interpretar evidencia, límites y resultados comparativos. Verifica los ejercicios y realiza la práctica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · HMM: modelos ocultos de Markov](../U06/L02.qmd)
+
+[Siguiente: L01 · Estructura de proteínas y evidencia estructural →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

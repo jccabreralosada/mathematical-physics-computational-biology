@@ -1,0 +1,417 @@
+{
+  "id": "M07",
+  "title": "Fundamentos bioinformáticos",
+  "axis": "Fundamentos",
+  "curriculum_version": "3.1",
+  "study_hours": 35,
+  "prerequisites": [
+    {
+      "id": "M03",
+      "gate": "M03-g",
+      "objective_ids": [
+        "M03.U01.L02.O01"
+      ]
+    },
+    {
+      "id": "M06",
+      "gate": "M06-g",
+      "objective_ids": [
+        "M06.U05.L01.O01",
+        "M06.U06.L02.O02"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "M07.U01",
+      "title": "Terminal, archivos y bases biológicas",
+      "hours": 5,
+      "lesson_ids": [
+        "M07.U01.L01",
+        "M07.U01.L02"
+      ]
+    },
+    {
+      "id": "M07.U02",
+      "title": "Secuencias y coordenadas genómicas",
+      "hours": 5,
+      "lesson_ids": [
+        "M07.U02.L01",
+        "M07.U02.L02"
+      ]
+    },
+    {
+      "id": "M07.U03",
+      "title": "Alineamientos, variantes y formatos especializados",
+      "hours": 5,
+      "lesson_ids": [
+        "M07.U03.L01",
+        "M07.U03.L02"
+      ]
+    },
+    {
+      "id": "M07.U04",
+      "title": "Alineamiento exacto por programación dinámica",
+      "hours": 5,
+      "lesson_ids": [
+        "M07.U04.L01",
+        "M07.U04.L02"
+      ]
+    },
+    {
+      "id": "M07.U05",
+      "title": "Búsqueda de similitud y alineamiento múltiple",
+      "hours": 5,
+      "lesson_ids": [
+        "M07.U05.L01",
+        "M07.U05.L02"
+      ]
+    },
+    {
+      "id": "M07.U06",
+      "title": "Perfiles, motivos y modelos ocultos de Markov",
+      "hours": 5,
+      "lesson_ids": [
+        "M07.U06.L01",
+        "M07.U06.L02"
+      ]
+    },
+    {
+      "id": "M07.U07",
+      "title": "Estructura molecular y comparación reproducible",
+      "hours": 5,
+      "lesson_ids": [
+        "M07.U07.L01",
+        "M07.U07.L02"
+      ]
+    }
+  ],
+  "required_objectives": [
+    "M07.U01.L01.O01",
+    "M07.U01.L01.O02",
+    "M07.U01.L01.O03",
+    "M07.U01.L02.O01",
+    "M07.U01.L02.O02",
+    "M07.U01.L02.O03",
+    "M07.U02.L01.O01",
+    "M07.U02.L01.O02",
+    "M07.U02.L01.O03",
+    "M07.U02.L02.O01",
+    "M07.U02.L02.O02",
+    "M07.U02.L02.O03",
+    "M07.U03.L01.O01",
+    "M07.U03.L01.O02",
+    "M07.U03.L01.O03",
+    "M07.U03.L02.O01",
+    "M07.U03.L02.O02",
+    "M07.U03.L02.O03",
+    "M07.U04.L01.O01",
+    "M07.U04.L01.O02",
+    "M07.U04.L01.O03",
+    "M07.U04.L02.O01",
+    "M07.U04.L02.O02",
+    "M07.U04.L02.O03",
+    "M07.U05.L01.O01",
+    "M07.U05.L01.O02",
+    "M07.U05.L01.O03",
+    "M07.U05.L02.O01",
+    "M07.U05.L02.O02",
+    "M07.U05.L02.O03",
+    "M07.U06.L01.O01",
+    "M07.U06.L01.O02",
+    "M07.U06.L01.O03",
+    "M07.U06.L02.O01",
+    "M07.U06.L02.O02",
+    "M07.U06.L02.O03",
+    "M07.U07.L01.O01",
+    "M07.U07.L01.O02",
+    "M07.U07.L01.O03",
+    "M07.U07.L02.O01",
+    "M07.U07.L02.O02",
+    "M07.U07.L02.O03"
+  ],
+  "source_ids": [
+    "alphafold_docs",
+    "anndata_docs",
+    "bash_manual",
+    "biopython_docs",
+    "blast_faq",
+    "blast_glossary",
+    "ebi_hmm",
+    "ebi_msa",
+    "ebi_pairwise",
+    "ensembl_docs",
+    "ensembl_format",
+    "fastq_paper",
+    "gff_specs",
+    "hts_specs",
+    "mzml_specs",
+    "newick_specs",
+    "nw1970",
+    "pdb101",
+    "python_docs",
+    "refseq_docs",
+    "sw1981",
+    "uniprot_docs",
+    "xiong2006"
+  ],
+  "project_ids": [
+    "M07.P01"
+  ],
+  "coverage": [
+    {
+      "topic": "Distinguir terminal, shell, archivos y permisos",
+      "lesson_ids": [
+        "M07.U01.L01"
+      ]
+    },
+    {
+      "topic": "Construir flujos con filtros y estados de salida",
+      "lesson_ids": [
+        "M07.U01.L01"
+      ]
+    },
+    {
+      "topic": "Validar entradas y reproducibilidad sin perder originales",
+      "lesson_ids": [
+        "M07.U01.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir gen, transcrito, proteína y registro",
+      "lesson_ids": [
+        "M07.U01.L02"
+      ]
+    },
+    {
+      "topic": "Comparar bases primarias, referencias y anotaciones",
+      "lesson_ids": [
+        "M07.U01.L02"
+      ]
+    },
+    {
+      "topic": "Documentar procedencia y evitar inferencias por identificador",
+      "lesson_ids": [
+        "M07.U01.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar registros y alfabetos de secuencias",
+      "lesson_ids": [
+        "M07.U02.L01"
+      ]
+    },
+    {
+      "topic": "Calcular composición y probabilidad de error Phred",
+      "lesson_ids": [
+        "M07.U02.L01"
+      ]
+    },
+    {
+      "topic": "Validar longitudes, calidad y procedencia de registros",
+      "lesson_ids": [
+        "M07.U02.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir intervalos cerrados y semiabiertos",
+      "lesson_ids": [
+        "M07.U02.L02"
+      ]
+    },
+    {
+      "topic": "Transformar coordenadas sin error de una base",
+      "lesson_ids": [
+        "M07.U02.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar anotaciones y comprobar intersecciones",
+      "lesson_ids": [
+        "M07.U02.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar CIGAR, FLAG, MAPQ y posición",
+      "lesson_ids": [
+        "M07.U03.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir BAM/CRAM de SAM y VCF de BCF",
+      "lesson_ids": [
+        "M07.U03.L01"
+      ]
+    },
+    {
+      "topic": "Derivar consumo en referencia y validar un ejemplo",
+      "lesson_ids": [
+        "M07.U03.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir espectro, matriz anotada y árbol",
+      "lesson_ids": [
+        "M07.U03.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar metadatos y unidades de cada formato",
+      "lesson_ids": [
+        "M07.U03.L02"
+      ]
+    },
+    {
+      "topic": "Verificar correspondencia de ejes y topología",
+      "lesson_ids": [
+        "M07.U03.L02"
+      ]
+    },
+    {
+      "topic": "Definir un alineamiento y su puntuación",
+      "lesson_ids": [
+        "M07.U04.L01"
+      ]
+    },
+    {
+      "topic": "Demostrar y calcular la recurrencia global",
+      "lesson_ids": [
+        "M07.U04.L01"
+      ]
+    },
+    {
+      "topic": "Reconstruir una solución y reconocer empates",
+      "lesson_ids": [
+        "M07.U04.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir puntuación local y global",
+      "lesson_ids": [
+        "M07.U04.L02"
+      ]
+    },
+    {
+      "topic": "Derivar reinicio a cero y traceback",
+      "lesson_ids": [
+        "M07.U04.L02"
+      ]
+    },
+    {
+      "topic": "Comparar cobertura, identidad y similitud",
+      "lesson_ids": [
+        "M07.U04.L02"
+      ]
+    },
+    {
+      "topic": "Explicar búsqueda semilla-extensión y programas BLAST",
+      "lesson_ids": [
+        "M07.U05.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar E-value, bit score, identidad y cobertura",
+      "lesson_ids": [
+        "M07.U05.L01"
+      ]
+    },
+    {
+      "topic": "Comparar búsqueda exacta y heurística sin inferir función",
+      "lesson_ids": [
+        "M07.U05.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar columnas de MSA y conservación",
+      "lesson_ids": [
+        "M07.U05.L02"
+      ]
+    },
+    {
+      "topic": "Calcular score por pares y explicar complejidad",
+      "lesson_ids": [
+        "M07.U05.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir árbol guía de hipótesis filogenética",
+      "lesson_ids": [
+        "M07.U05.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir motivo, dominio y familia",
+      "lesson_ids": [
+        "M07.U06.L01"
+      ]
+    },
+    {
+      "topic": "Derivar puntuación log-odds con pseudoconteos",
+      "lesson_ids": [
+        "M07.U06.L01"
+      ]
+    },
+    {
+      "topic": "Evaluar un motivo frente a fondo e interpretar límites",
+      "lesson_ids": [
+        "M07.U06.L01"
+      ]
+    },
+    {
+      "topic": "Formular estados, transiciones y emisiones",
+      "lesson_ids": [
+        "M07.U06.L02"
+      ]
+    },
+    {
+      "topic": "Derivar algoritmos forward y Viterbi",
+      "lesson_ids": [
+        "M07.U06.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar un HMM de perfil y distinguir inferencia",
+      "lesson_ids": [
+        "M07.U06.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir niveles de estructura y tipos de datos",
+      "lesson_ids": [
+        "M07.U07.L01"
+      ]
+    },
+    {
+      "topic": "Calcular distancia y RMSD bajo correspondencia",
+      "lesson_ids": [
+        "M07.U07.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar predicción y evidencia sin atribuir función automáticamente",
+      "lesson_ids": [
+        "M07.U07.L01"
+      ]
+    },
+    {
+      "topic": "Diseñar una comparación reproducible con controles",
+      "lesson_ids": [
+        "M07.U07.L02"
+      ]
+    },
+    {
+      "topic": "Integrar formatos, búsqueda y alineamientos exactos",
+      "lesson_ids": [
+        "M07.U07.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar evidencia, límites y resultados comparativos",
+      "lesson_ids": [
+        "M07.U07.L02"
+      ]
+    }
+  ],
+  "status": "in_review",
+  "content_version": "0.1.0"
+}

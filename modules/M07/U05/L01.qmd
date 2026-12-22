@@ -1,0 +1,139 @@
+---
+id: "M07.U05.L01"
+title: "BLAST, puntuaciones y significación estadística"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M07.U04.L02"]
+objectives: [{"id": "M07.U05.L01.O01", "level": "fundamental", "critical": true, "description": "Explicar búsqueda semilla-extensión y programas BLAST"}, {"id": "M07.U05.L01.O02", "level": "rigorous", "critical": true, "description": "Interpretar E-value, bit score, identidad y cobertura"}, {"id": "M07.U05.L01.O03", "level": "advanced", "critical": false, "description": "Comparar búsqueda exacta y heurística sin inferir función"}]
+sources: ["blast_glossary", "blast_faq", "xiong2006"]
+assets: ["assets/m07/l09.png"]
+labs: ["M07.LAB05"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M07](../index.qmd) › [U05](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M07.U05.L01 · 150 min orientativos.** Conecta con M03 (secuencias y genética) y M06 (programación científica).
+
+- Explicar búsqueda semilla-extensión y programas BLAST.
+- Interpretar E-value, bit score, identidad y cobertura.
+- Comparar búsqueda exacta y heurística sin inferir función.
+
+## Nivel fundamental
+
+### 1. Motivación: búsqueda en escala
+
+BLAST (Basic Local Alignment Search Tool) compara una consulta con una base de secuencias mediante búsqueda heurística local. Una heurística prioriza rapidez y puede omitir óptimos; no es garantía de recuperar toda homología. El resultado depende del contenido/versión de base y de los parámetros.
+
+### 2. Programas y estrategia
+
+blastn compara nucleótidos con nucleótidos, blastp proteína con proteína; blastx traduce consulta nucleotídica para buscar proteínas, tblastn compara proteína con traducciones de base nucleotídica, tblastx traduce ambas. Se buscan palabras cortas de coincidencia o puntuación suficiente (semillas), se extienden candidatas y se informa segmentos con score alto. Los algoritmos concretos y filtros dependen del programa.
+
+![Curvas de E-value según bit score y tamaño efectivo de base.](../../../assets/m07/l09.png){fig-alt="Curvas de E-value según bit score y tamaño efectivo de base."}
+
+## Nivel riguroso
+
+### 3. Estadística de alineamientos
+
+En el modelo clásico de puntuaciones locales bajo fondo aleatorio, la cantidad esperada de segmentos con puntuación al menos $S$ se aproxima por
+
+$$
+E\approx Kmn\exp(-\lambda S),
+$$
+
+con longitudes efectivas $m,n$ y constantes $K,\lambda>0$ dependientes de sistema de puntuación y modelo. La fórmula es aproximación asintótica, con correcciones en herramientas reales. No usar constantes ficticias como calibración de BLAST.
+
+### 4. Bit score
+
+El bit score normaliza el score respecto a parámetros:
+
+$$
+S'=\frac{\lambda S-\ln K}{\ln 2},\qquad E\approx mn\,2^{-S'}.
+$$
+
+La segunda expresión se obtiene sustituyendo la primera en la anterior. Si aumenta un bit y longitudes no cambian, E se reduce a la mitad. Duplicar tamaño efectivo de base conserva score pero aproximadamente duplica E. E no es probabilidad posterior de que el resultado sea falso.
+
+### 5. Probabilidad y límites
+
+Si el número de coincidencias fortuitas se aproxima por Poisson de media E, entonces $P(N\ge1)=1-e^{-E}$. Para E pequeño, su valor es aproximadamente E por expansión de la exponencial. La aproximación no convierte E en probabilidad de homología. Secuencias cortas, baja complejidad, composición sesgada y múltiples consultas requieren cautela.
+
+### 6. Práctica sin internet
+
+El laboratorio compara un query artificial con una base de tres cadenas mediante Smith–Waterman y una búsqueda de palabras exactas de longitud k. El filtro docente no es implementación BLAST ni genera E-values calibrados. Un candidato sin semilla puede tener score positivo; comprueba sensibilidad frente a búsqueda exhaustiva. Para una consulta pública opcional, usar NCBI BLAST, registrar programa, base, fecha, parámetros y salida. No enviar material privado.
+
+## Nivel avanzado
+
+### 7. Lectura de resultados
+
+Una tabla de hits debe distinguir acceso, score crudo, bit score, E, identidad, longitud alineada y cobertura. Una coincidencia en una región repetitiva puede no ser específica. Ordenar solo por identidad ignora longitud, y elegir por E no demuestra función. Verificar alineamiento y anotación del sujeto; no confundir percent identity con porcentaje de homología.
+
+### 8. Aplicación biológica
+
+Una secuencia sintética similar a un motivo no identifica antígeno, enfermedad ni mecanismo. Los datos artificiales permiten evaluar algoritmo sin autorización de uso de datos clínicos.
+
+### 9. Transferencia
+
+Buscar múltiples secuencias relacionadas es un paso previo posible a MSA; la selección de hits condiciona perfiles, filogenia y anotación. Registra criterios de inclusión y evita muestreo excesivo de una familia.
+
+### 10. Lecturas y evidencia
+
+[@blast_glossary] · [@blast_faq] · [@xiong2006]. Ejemplos y figuras originales; las referencias fundamentan y permiten ampliar el tema.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Si las longitudes efectivas son 100 y 10000 y bit score 20, E aproximado es 1000000/1048576≈0,954. Al subir a 30 bits, E≈0,000931.
+
+### 12. Práctica independiente
+
+Con mismo score y base diez veces mayor, ¿qué cambia en E? ¿Por qué una coincidencia corta de 100 % puede ser poco informativa?
+
+<details>
+<summary>Solución razonada</summary>
+
+E aumenta aproximadamente diez veces. Una coincidencia corta puede ocurrir por azar más a menudo; considerar longitud, cobertura, composición y estadística.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [U05 del laboratorio](../lab.qmd#u05). Ejecuta desde un kernel limpio y prueba una entrada alterada; entrega la salida y explica el caso límite.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas originales, razonamiento, evidencia reproducible y defensa de los supuestos. Evaluación formal en chat después de autorización del estudio; no se publica su solucionario.
+
+### 15. Cierre y continuidad
+
+Reformula la definición central, reconstruye el ejemplo sin código y explica una limitación. Usa [repaso y formulario](../review.qmd) para recuperación activa los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U05 · Búsqueda de similitud y alineamiento múltiple](index.qmd)
+
+[Siguiente: L02 · Alineamiento múltiple, conservación y árboles →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->
