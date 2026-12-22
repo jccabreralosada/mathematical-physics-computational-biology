@@ -74,7 +74,7 @@ Se consultó documentación pública y registros científicos para fundamentar l
 ::: {.study-navigation}
 [← Anterior: Repaso y formulario](review.qmd)
 
-[Consultar el programa completo →](../../curriculum.qmd)
+[Siguiente: M11 · scRNA-seq →](../M11/index.qmd)
 
 [Volver al índice del módulo](index.qmd)
 :::

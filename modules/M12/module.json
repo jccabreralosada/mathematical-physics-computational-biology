@@ -1,0 +1,313 @@
+{
+  "id": "M12",
+  "title": "Proteómica y biología estructural",
+  "axis": "Fundamentos",
+  "curriculum_version": "3.1",
+  "study_hours": 25,
+  "prerequisites": [
+    {
+      "id": "M01",
+      "gate": "M01-g",
+      "objective_ids": [
+        "M01.U03.L01.O01"
+      ]
+    },
+    {
+      "id": "M03",
+      "gate": "M03-g",
+      "objective_ids": [
+        "M03.U03.L02.O01"
+      ]
+    },
+    {
+      "id": "M07",
+      "gate": "M07-g",
+      "objective_ids": [
+        "M07.U07.L01.O01"
+      ]
+    },
+    {
+      "id": "A12",
+      "gate": "A12-g diseño",
+      "objective_ids": []
+    }
+  ],
+  "units": [
+    {
+      "id": "M12.U01",
+      "title": "Estructura, plegamiento y proteoformas",
+      "hours": 5,
+      "lesson_ids": [
+        "M12.U01.L01",
+        "M12.U01.L02"
+      ]
+    },
+    {
+      "id": "M12.U02",
+      "title": "Espectrometría de masas y adquisición",
+      "hours": 5,
+      "lesson_ids": [
+        "M12.U02.L01",
+        "M12.U02.L02"
+      ]
+    },
+    {
+      "id": "M12.U03",
+      "title": "Identificación, inferencia y FDR",
+      "hours": 5,
+      "lesson_ids": [
+        "M12.U03.L01",
+        "M12.U03.L02"
+      ]
+    },
+    {
+      "id": "M12.U04",
+      "title": "Cuantificación y análisis diferencial",
+      "hours": 5,
+      "lesson_ids": [
+        "M12.U04.L01",
+        "M12.U04.L02"
+      ]
+    },
+    {
+      "id": "M12.U05",
+      "title": "Modelos estructurales y proyecto",
+      "hours": 5,
+      "lesson_ids": [
+        "M12.U05.L01",
+        "M12.U05.L02"
+      ]
+    }
+  ],
+  "required_objectives": [
+    "M12.U01.L01.O01",
+    "M12.U01.L01.O02",
+    "M12.U01.L01.O03",
+    "M12.U01.L02.O01",
+    "M12.U01.L02.O02",
+    "M12.U01.L02.O03",
+    "M12.U02.L01.O01",
+    "M12.U02.L01.O02",
+    "M12.U02.L01.O03",
+    "M12.U02.L02.O01",
+    "M12.U02.L02.O02",
+    "M12.U02.L02.O03",
+    "M12.U03.L01.O01",
+    "M12.U03.L01.O02",
+    "M12.U03.L01.O03",
+    "M12.U03.L02.O01",
+    "M12.U03.L02.O02",
+    "M12.U03.L02.O03",
+    "M12.U04.L01.O01",
+    "M12.U04.L01.O02",
+    "M12.U04.L01.O03",
+    "M12.U04.L02.O01",
+    "M12.U04.L02.O02",
+    "M12.U04.L02.O03",
+    "M12.U05.L01.O01",
+    "M12.U05.L01.O02",
+    "M12.U05.L01.O03",
+    "M12.U05.L02.O01",
+    "M12.U05.L02.O02",
+    "M12.U05.L02.O03"
+  ],
+  "source_ids": [
+    "alpha_faq",
+    "chimerax_docs",
+    "diann_docs",
+    "ebi_prot",
+    "fragpipe_docs",
+    "limma_docs",
+    "maxquant_site",
+    "pdb101",
+    "pride_db",
+    "uniprot_kb"
+  ],
+  "project_ids": [
+    "M12.P01"
+  ],
+  "coverage": [
+    {
+      "topic": "Distinguir niveles estructurales y dominio",
+      "lesson_ids": [
+        "M12.U01.L01"
+      ]
+    },
+    {
+      "topic": "Calcular distancias en coordenadas tridimensionales",
+      "lesson_ids": [
+        "M12.U01.L01"
+      ]
+    },
+    {
+      "topic": "Relacionar estructura, función y resolución experimental",
+      "lesson_ids": [
+        "M12.U01.L01"
+      ]
+    },
+    {
+      "topic": "Explicar plegamiento, estabilidad y proteoforma",
+      "lesson_ids": [
+        "M12.U01.L02"
+      ]
+    },
+    {
+      "topic": "Calcular equilibrio de dos estados y cambio de masa",
+      "lesson_ids": [
+        "M12.U01.L02"
+      ]
+    },
+    {
+      "topic": "Reconocer límites de modelos y PTM",
+      "lesson_ids": [
+        "M12.U01.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir separación cromatográfica y espectrometría tandem",
+      "lesson_ids": [
+        "M12.U02.L01"
+      ]
+    },
+    {
+      "topic": "Calcular m/z y fragmentos ideales",
+      "lesson_ids": [
+        "M12.U02.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar intensidad, carga y ambigüedad",
+      "lesson_ids": [
+        "M12.U02.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir selección dependiente e independiente de datos",
+      "lesson_ids": [
+        "M12.U02.L02"
+      ]
+    },
+    {
+      "topic": "Cuantificar ventanas y costo de ciclo ideal",
+      "lesson_ids": [
+        "M12.U02.L02"
+      ]
+    },
+    {
+      "topic": "Evaluar cobertura, interferencia y reproducibilidad",
+      "lesson_ids": [
+        "M12.U02.L02"
+      ]
+    },
+    {
+      "topic": "Explicar PSM y búsqueda en base de secuencias",
+      "lesson_ids": [
+        "M12.U03.L01"
+      ]
+    },
+    {
+      "topic": "Calcular error de masa ppm y coincidencia ideal",
+      "lesson_ids": [
+        "M12.U03.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir péptidos únicos y compartidos",
+      "lesson_ids": [
+        "M12.U03.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir FDR de PSM, péptido y proteína",
+      "lesson_ids": [
+        "M12.U03.L02"
+      ]
+    },
+    {
+      "topic": "Calcular estimador target-decoy y q-value",
+      "lesson_ids": [
+        "M12.U03.L02"
+      ]
+    },
+    {
+      "topic": "Identificar supuestos y separación de FDR diferencial",
+      "lesson_ids": [
+        "M12.U03.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir cuantificación relativa y absoluta",
+      "lesson_ids": [
+        "M12.U04.L01"
+      ]
+    },
+    {
+      "topic": "Calcular log-ratios y ajuste multiplicativo",
+      "lesson_ids": [
+        "M12.U04.L01"
+      ]
+    },
+    {
+      "topic": "Auditar faltantes y resumen de péptidos",
+      "lesson_ids": [
+        "M12.U04.L01"
+      ]
+    },
+    {
+      "topic": "Definir contraste de intensidades por donante",
+      "lesson_ids": [
+        "M12.U04.L02"
+      ]
+    },
+    {
+      "topic": "Derivar diferencia, error estándar y ajuste BH",
+      "lesson_ids": [
+        "M12.U04.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir efecto, incertidumbre y confusión",
+      "lesson_ids": [
+        "M12.U04.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir estructuras experimentales y predicciones",
+      "lesson_ids": [
+        "M12.U05.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar pLDDT, PAE y alineación",
+      "lesson_ids": [
+        "M12.U05.L01"
+      ]
+    },
+    {
+      "topic": "Examinar limitaciones de dominios y complejos",
+      "lesson_ids": [
+        "M12.U05.L01"
+      ]
+    },
+    {
+      "topic": "Construir un flujo de identificación y abundancia artificial",
+      "lesson_ids": [
+        "M12.U05.L02"
+      ]
+    },
+    {
+      "topic": "Comprobar FDR, diseño, efectos y coordenadas",
+      "lesson_ids": [
+        "M12.U05.L02"
+      ]
+    },
+    {
+      "topic": "Elaborar informe con procedencia y límites",
+      "lesson_ids": [
+        "M12.U05.L02"
+      ]
+    }
+  ],
+  "status": "in_review",
+  "content_version": "0.1.0"
+}

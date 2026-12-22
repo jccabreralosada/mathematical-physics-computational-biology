@@ -1,0 +1,41 @@
+---
+title: "Cuantificación y análisis diferencial"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M12](../index.qmd) › U04
+:::
+
+<!-- study-location:end -->
+
+**M12.U04 · 5 horas orientativas.**
+
+- [Cuantificación proteica, normalización y faltantes](L01.qmd) (150 min)
+- [Abundancia diferencial y replicación biológica](L02.qmd) (150 min)
+
+## Objetivos y síntesis
+
+- Distinguir cuantificación relativa y absoluta.
+- Calcular log-ratios y ajuste multiplicativo.
+- Auditar faltantes y resumen de péptidos.
+- Definir contraste de intensidades por donante.
+- Derivar diferencia, error estándar y ajuste BH.
+- Distinguir efecto, incertidumbre y confusión.
+
+## Transferencia
+
+Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u04) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · FDR de identificación y estrategia target-decoy](../U03/L02.qmd)
+
+[Siguiente: L01 · Cuantificación proteica, normalización y faltantes →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

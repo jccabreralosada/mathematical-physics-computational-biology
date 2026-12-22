@@ -1,0 +1,73 @@
+---
+title: "Bibliografía y recursos M12"
+bibliography: "../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M12](index.qmd) › Bibliografía y recursos
+:::
+
+<!-- study-location:end -->
+
+## Fuentes por unidad
+
+Fuentes bibliográficas y documentación pública para fundamentar las explicaciones. Las referencias son complementarias; no se requiere adquirir libros ni software. No constituye cotejo completo de capítulos de la biblioteca privada.
+
+### U01 · Estructura, plegamiento y proteoformas
+
+- [Proteomics: an introduction](https://www.ebi.ac.uk/training/online/courses/proteomics-an-introduction/) [@ebi_prot].
+- [PDB-101: Guide to Understanding PDB Data](https://pdb101.rcsb.org/learn/guide-to-understanding-pdb-data/) [@pdb101].
+- [UniProt knowledgebase](https://www.uniprot.org/) [@uniprot_kb].
+
+### U02 · Espectrometría de masas y adquisición
+
+- [DIA-NN documentation](https://github.com/vdemichev/diann) [@diann_docs].
+- [Proteomics: an introduction](https://www.ebi.ac.uk/training/online/courses/proteomics-an-introduction/) [@ebi_prot].
+- [FragPipe documentation](https://fragpipe.nesvilab.org/docs/tutorial_setup_fragpipe.html) [@fragpipe_docs].
+- [PRIDE Archive](https://www.ebi.ac.uk/pride/archive) [@pride_db].
+
+### U03 · Identificación, inferencia y FDR
+
+- [DIA-NN documentation](https://github.com/vdemichev/diann) [@diann_docs].
+- [Proteomics: an introduction](https://www.ebi.ac.uk/training/online/courses/proteomics-an-introduction/) [@ebi_prot].
+- [FragPipe documentation](https://fragpipe.nesvilab.org/docs/tutorial_setup_fragpipe.html) [@fragpipe_docs].
+- [MaxQuant](https://www.maxquant.org/) [@maxquant_site].
+
+### U04 · Cuantificación y análisis diferencial
+
+- [DIA-NN documentation](https://github.com/vdemichev/diann) [@diann_docs].
+- [Proteomics: an introduction](https://www.ebi.ac.uk/training/online/courses/proteomics-an-introduction/) [@ebi_prot].
+- [@limma_docs] (referencia reutilizada de módulos anteriores).
+- [PRIDE Archive](https://www.ebi.ac.uk/pride/archive) [@pride_db].
+
+### U05 · Modelos estructurales y proyecto
+
+- [AlphaFold Protein Structure Database FAQ](https://alphafold.ebi.ac.uk/faq) [@alpha_faq].
+- [ChimeraX user guide](https://www.cgl.ucsf.edu/chimerax/docs/user/) [@chimerax_docs].
+- [Proteomics: an introduction](https://www.ebi.ac.uk/training/online/courses/proteomics-an-introduction/) [@ebi_prot].
+- [PDB-101: Guide to Understanding PDB Data](https://pdb101.rcsb.org/learn/guide-to-understanding-pdb-data/) [@pdb101].
+- [PRIDE Archive](https://www.ebi.ac.uk/pride/archive) [@pride_db].
+- [UniProt knowledgebase](https://www.uniprot.org/) [@uniprot_kb].
+
+## Lectura complementaria
+
+[@vega2020], capítulo de estructura primaria, pp. 23–29 (lectura temática cotejada previamente); el cotejo integral de otras secciones permanece pendiente.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Repaso y formulario](review.qmd)
+
+[Consultar el programa completo →](../../curriculum.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

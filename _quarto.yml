@@ -19,6 +19,8 @@ project:
     - modules/M08/**/*.qmd
     - modules/M09/**/*.qmd
     - modules/M10/**/*.qmd
+    - modules/M11/**/*.qmd
+    - modules/M12/**/*.qmd
   resources:
     - labs/M01/M01.ipynb
     - labs/M01/model.py
@@ -54,6 +56,12 @@ project:
     - labs/M10/model.py
     - labs/M10/README.md
     - labs/M10/analysis.R
+    - labs/M11/M11.ipynb
+    - labs/M11/model.py
+    - labs/M11/README.md
+    - labs/M12/M12.ipynb
+    - labs/M12/model.py
+    - labs/M12/README.md
 website:
   title: "Física matemática y biología computacional"
   site-url: https://jccabreralosada.github.io/mathematical-physics-computational-biology/
@@ -648,6 +656,122 @@ website:
                     href: modules/M10/review.qmd
                   - text: "Bibliografía y recursos"
                     href: modules/M10/resources.qmd
+              - section: "M11 · scRNA-seq"
+                contents:
+                  - text: "Índice del módulo"
+                    href: modules/M11/index.qmd
+                  - section: "U01 · Medición celular y representación"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M11/U01/index.qmd
+                      - text: "L01 · Transcriptómica de célula única y heterogeneidad"
+                        href: modules/M11/U01/L01.qmd
+                      - text: "L02 · Captura 10x, Smart-seq, códigos de barras y UMI"
+                        href: modules/M11/U01/L02.qmd
+                  - section: "U02 · Calidad y artefactos"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M11/U02/index.qmd
+                      - text: "L01 · Matrices dispersas, AnnData y metadatos"
+                        href: modules/M11/U02/L01.qmd
+                      - text: "L02 · Control de calidad, multipletes y ARN ambiental"
+                        href: modules/M11/U02/L02.qmd
+                  - section: "U03 · Normalización y reducción"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M11/U03/index.qmd
+                      - text: "L01 · Normalización, HVG y escala"
+                        href: modules/M11/U03/L01.qmd
+                      - text: "L02 · PCA, t-SNE y UMAP"
+                        href: modules/M11/U03/L02.qmd
+                  - section: "U04 · Grafos, clustering y anotación"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M11/U04/index.qmd
+                      - text: "L01 · Grafo de vecinos y comunidades Leiden/Louvain"
+                        href: modules/M11/U04/L01.qmd
+                      - text: "L02 · Marcadores y anotación de tipos celulares"
+                        href: modules/M11/U04/L02.qmd
+                  - section: "U05 · Inferencia con réplicas"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M11/U05/index.qmd
+                      - text: "L01 · Pseudobulk y unidad de inferencia"
+                        href: modules/M11/U05/L01.qmd
+                      - text: "L02 · Abundancia diferencial y diseño de comparación"
+                        href: modules/M11/U05/L02.qmd
+                  - section: "U06 · Integración y trayectorias"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M11/U06/index.qmd
+                      - text: "L01 · Integración entre lotes, Harmony y scVI"
+                        href: modules/M11/U06/L01.qmd
+                      - text: "L02 · Trayectorias, pseudotiempo y dirección"
+                        href: modules/M11/U06/L02.qmd
+                  - section: "U07 · Comunicación y proyecto PBMC"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M11/U07/index.qmd
+                      - text: "L01 · Comunicación celular: ligandos, receptores y evidencia"
+                        href: modules/M11/U07/L01.qmd
+                      - text: "L02 · Proyecto PBMC sintético y reporte reproducible"
+                        href: modules/M11/U07/L02.qmd
+                  - text: "Laboratorio y proyecto"
+                    href: modules/M11/lab.qmd
+                  - text: "Repaso y formulario"
+                    href: modules/M11/review.qmd
+                  - text: "Bibliografía y recursos"
+                    href: modules/M11/resources.qmd
+              - section: "M12 · Proteómica y biología estructural"
+                contents:
+                  - text: "Índice del módulo"
+                    href: modules/M12/index.qmd
+                  - section: "U01 · Estructura, plegamiento y proteoformas"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M12/U01/index.qmd
+                      - text: "L01 · Estructura de proteínas, dominios y representación"
+                        href: modules/M12/U01/L01.qmd
+                      - text: "L02 · Plegamiento, energía libre y modificaciones postraduccionales"
+                        href: modules/M12/U01/L02.qmd
+                  - section: "U02 · Espectrometría de masas y adquisición"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M12/U02/index.qmd
+                      - text: "L01 · LC-MS/MS, péptidos, masa y fragmentación"
+                        href: modules/M12/U02/L01.qmd
+                      - text: "L02 · DDA, DIA y estrategias de adquisición"
+                        href: modules/M12/U02/L02.qmd
+                  - section: "U03 · Identificación, inferencia y FDR"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M12/U03/index.qmd
+                      - text: "L01 · Coincidencia de péptidos, puntuación y grupos de proteínas"
+                        href: modules/M12/U03/L01.qmd
+                      - text: "L02 · FDR de identificación y estrategia target-decoy"
+                        href: modules/M12/U03/L02.qmd
+                  - section: "U04 · Cuantificación y análisis diferencial"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M12/U04/index.qmd
+                      - text: "L01 · Cuantificación proteica, normalización y faltantes"
+                        href: modules/M12/U04/L01.qmd
+                      - text: "L02 · Abundancia diferencial y replicación biológica"
+                        href: modules/M12/U04/L02.qmd
+                  - section: "U05 · Modelos estructurales y proyecto"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M12/U05/index.qmd
+                      - text: "L01 · Predicción estructural AlphaFold y confianza"
+                        href: modules/M12/U05/L01.qmd
+                      - text: "L02 · Proyecto proteómico y evidencia estructural reproducible"
+                        href: modules/M12/U05/L02.qmd
+                  - text: "Laboratorio y proyecto"
+                    href: modules/M12/lab.qmd
+                  - text: "Repaso y formulario"
+                    href: modules/M12/review.qmd
+                  - text: "Bibliografía y recursos"
+                    href: modules/M12/resources.qmd
           - text: "Formación científica avanzada (A01–A15) · planificado"
             href: curriculum.qmd#bloque-a
           - text: "Formación biomédica e inmunología (B01–B05) · planificado"

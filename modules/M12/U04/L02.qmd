@@ -1,0 +1,122 @@
+---
+id: "M12.U04.L02"
+title: "Abundancia diferencial y replicación biológica"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M12.U04.L01"]
+objectives: [{"id": "M12.U04.L02.O01", "level": "fundamental", "critical": true, "description": "Definir contraste de intensidades por donante"}, {"id": "M12.U04.L02.O02", "level": "rigorous", "critical": true, "description": "Derivar diferencia, error estándar y ajuste BH"}, {"id": "M12.U04.L02.O03", "level": "advanced", "critical": false, "description": "Distinguir efecto, incertidumbre y confusión"}]
+sources: ["ebi_prot", "pride_db", "limma_docs"]
+assets: ["assets/m12/l08.png"]
+labs: ["M12.LAB04"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M12](../index.qmd) › [U04](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M12.U04.L02 · 150 min orientativos.** Consulta la ruta y los prerrequisitos de [este módulo](../index.qmd).
+
+- Definir contraste de intensidades por donante.
+- Derivar diferencia, error estándar y ajuste BH.
+- Distinguir efecto, incertidumbre y confusión.
+
+## Nivel fundamental
+
+### 1. Motivación
+Proteómica diferencial compara abundancia relativa estimada de proteínas o péptidos entre condiciones. Una señal estadística debe acompañarse de magnitud, calidad de identificación y diseño.
+
+### 2. Diseño
+Asignar lote balanceado, replicación biológica, metadatos de preparación y controles. Inyecciones repetidas no son donantes adicionales. Contraste observado puede depender de composición del tejido.
+![Efectos estimados e intervalos en proteómica artificial.](../../../assets/m12/l08.png){fig-alt="Efectos estimados e intervalos en proteómica artificial."}
+
+## Nivel riguroso
+
+
+### 3. Diferencia
+Para log-intensidades de dos grupos independientes y varianzas finitas:
+$$
+\widehat\delta=\bar y_1-\bar y_0,\quad
+\mathrm{SE}(\widehat\delta)=\sqrt{\frac{s_1^2}{n_1}+\frac{s_0^2}{n_0}}.
+$$
+Derivación por independencia de medias; estimación de varianzas muestrales. En escala log2, $2^{\widehat\delta}$ es razón de medias geométricas.
+
+### 4. Ejemplo
+Medias 10 y 11, varianzas 0,25 y 1, cuatro sujetos por grupo: efecto 1, SE $\sqrt{0,3125}\approx0,559$. Grados de libertad Welch y prueba dependen de supuestos; no fijar 1,96 automáticamente.
+
+### 5. Modelo
+Con lote balanceado usar matriz diseño y OLS de M05 sobre log-intensidades si adecuado; limma modera varianzas entre proteínas bajo supuestos. No aplicar voom de conteos indiscriminadamente a intensidades.
+
+### 6. Multiplicidad
+BH ordena p-valores y compara con $iq/m$. Reportar ajuste por familia predefinida, faltantes, efectos e intervalos. Un volcano muestra log-ratio y evidencia estadística; no confundir eje con relevancia biológica.
+## Nivel avanzado
+
+
+### 7. Robustez
+Comparar filtros, normalización y tratamiento de faltantes; no seleccionar método por número de hits. Si lote y condición son colineales, no hay efecto separable.
+
+### 8. Aplicación
+Proteínas asociadas a condición no son diagnóstico ni mecanismos demostrados. Requieren replicación independiente, evidencia y alcance correcto.
+
+### 9. Transferencia
+Reutiliza diseño y multiplicidad M05/M10; diferencia intensidad continua de conteos.
+
+### 10. Lecturas y evidencia
+
+[@ebi_prot] · [@pride_db] · [@limma_docs]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+## Práctica y cierre
+
+
+### 11. Práctica guiada
+Log2 efecto −1: razón 0,5, no reducción absoluta de 1 unidad de concentración.
+
+### 12. Práctica independiente
+Si grupos tienen medias 8 y 10, varianzas 1 cada uno, n=8 por grupo, calcula diferencia y SE.
+
+<details>
+<summary>Solución razonada</summary>
+
+efecto 2, razón 4, SE 0,5. No basta para significancia ajustada a toda familia.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [la práctica de U04](../lab.qmd#u04). Guarda entradas, parámetros, resultado y una comprobación con entrada distinta.
+
+### 14. Evaluación formal
+
+Los tres objetivos se evaluarán con ejemplos inéditos, cálculo razonado y defensa de interpretación y reproducibilidad. La evaluación y sus soluciones formales se reservan al seguimiento privado tras la autorización de estudio.
+
+### 15. Cierre y continuidad
+
+Reconstruye el argumento sin mirar la solución, explica la hipótesis principal y comprueba un caso límite. Revisa [formulario y vocabulario](../review.qmd) los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Cuantificación proteica, normalización y faltantes](L01.qmd)
+
+[Siguiente: U05 · Modelos estructurales y proyecto →](../U05/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

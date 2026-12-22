@@ -1,0 +1,76 @@
+---
+title: "Laboratorio y proyecto M11"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M11](index.qmd) › Laboratorio y proyecto
+:::
+
+<!-- study-location:end -->
+
+## Preparación
+
+Descarga [notebook M11](../../labs/M11/M11.ipynb), [modelo Python](../../labs/M11/model.py) y [README](../../labs/M11/README.md). Usa el entorno [M06](../M06/lab.qmd) gratuito y las dependencias Scanpy/igraph indicadas en README. No se descargan matrices reales ni se requieren cuentas. El generador crea células ficticias; los nombres de seis genes sirven de ejemplos didácticos, no se afirma que reflejen distribuciones reales.
+
+## U01: medida y diseño {#u01}
+
+Ejecuta `multiplet(.1)` y `umi_distinct(2,4)`. Comprueba los resultados 0,0492 y 1,75. Repite con tasa 0,5 y con 20 moléculas, 8 códigos. Explica por qué el modelo de Poisson supone ocupación independiente y por qué colisiones no son duplicación PCR. Construye tabla de 12 donantes con dos condiciones y dos lotes, tres por combinación. Cuenta muestras biológicas frente a células.
+
+## U02: representación y QC {#u02}
+
+Genera `fixture()` y construye CSR con `scientific` sobre perfiles retenidos. Calcula densidad, inspecciona dimensiones y verifica que la suma por fila coincide con conteos. En AnnData asigna identificadores, donante, condición y lote; conserva capa cruda. Calcula total, genes detectados y fracción mitocondrial con `qc`. Intenta vector nulo y verifica que proporción queda ausente. Filtra antes de normalizar; guarda motivos. Repite umbral de 0,15 y 0,35, sin seleccionar el más favorable.
+
+## U03: normalización y reducción {#u03}
+
+Compara normalización de dos vectores proporcionales y verifica invariancia. Examina varianza de genes y compara PCA con y sin el gen ficticio de efecto. El procedimiento PCA de referencia usa todos los diez genes, no un selector HVG. Explora selección por varianza como ejemplo limitado, documenta tendencia de media-varianza. Visualiza coordenadas por lote, condición y tipo artificial; al retirar un gen, compara vecinos. El notebook ejecuta UMAP en Scanpy; t-SNE queda como extensión. No compares distancias globales.
+
+## U04: grafo y anotación {#u04}
+
+Construye grafo de vecinos con `scientific`, comprueba que aristas son no dirigidas, sin bucles y no duplicadas. Calcula modularidad de dos triángulos con y sin puente. Razona sobre componentes conexos de los dos triángulos, que no equivalen a Leiden. Anota con `annotate` usando sólo conteos y paneles de marcadores. Contrasta margen y etiqueta desconocida. Usa verdad sintética sólo después de asignar; genera matriz de confusión y revisa candidatos mezclados. El notebook ejecuta Leiden con igraph sobre vecinos de Scanpy; compara ARI sólo frente a verdad sintética. Louvain es extensión opcional.
+
+## U05: comparación por donante {#u05}
+
+Ejecuta `project()`; verifica suma gen por gen de conteos originales antes y después de pseudobulk. No excluir etiqueta desconocida sin explicar; aquí conserva sus propias filas. Cuenta donantes por tipo y revisa las proporciones por donante. Compara efecto descriptivo de fracción del gen ficticio en T, B y monocitos. La estimación no es prueba DE: para inferencia, exportar agregados de un tipo y diseño balanceado a métodos de M10; comprobar requisitos de normalización y filtro (extensión, no ejecutada en este laboratorio). Simula efecto de diseño con 100 células por donante y correlación 0,1.
+
+## U06: integración y trayectorias {#u06}
+
+Construye dos diseños: balanceado y completamente confundido. Explica rango de matriz antes de corregir lote. Simula desplazamiento en una dimensión y centra por lote; demuestra cómo centrado puede eliminar diferencia biológica confundida. No es implementación de Harmony/scVI. Ejecuta `distances` en grafo A-B-C y B-D; cambia raíz y añade componente no conectado. No interpreta caminos como tiempo real. Lee guía scVI y Harmony para comparar tipos de entrada/salida.
+
+## U07: comunicación y síntesis {#u07}
+
+Calcula puntuación de ligando-receptor ilustrativa para dos pares y explica por qué el producto no es evidencia funcional. Repite proyecto con semilla 43 y margen 0,8. Comprueba conservación, retención y número de etiquetas desconocidas. Guarda resultados sin cambiar parámetros para mejorar concordancia con verdad sintética.
+
+## Proyecto integrador: PBMC artificiales
+
+Pregunta: ¿puede distinguirse composición, calidad y efecto dentro de tipo sin confundir célula con donante? Fixture de 12 donantes independientes, tres por combinación de condición y lote. Cada donante tiene 20 células de cada tipo (T, B, monocito), dos perfiles dañados y uno mixto. Conteos Poisson simulados con semilla 42 y diferentes medias; el gen `SIM_EFFECT` se eleva en T de condición 1, HOUSE2 depende de lote. Verdad de simulación no entra a regla de anotación. QC mínimo 12 conteos y máximo 0,25 mitocondrial; margen mínimo 0,6.
+
+### Resultados reproducibles de referencia
+
+| Métrica | Resultado |
+|---|---:|
+| Perfiles de entrada | 756 |
+| Perfiles retenidos | 732 |
+| Donantes independientes | 12 |
+| Etiquetas desconocidas | 12 |
+| Grupos donante/etiqueta conservados | 48 |
+| Conteos conservados al agregar | Sí |
+
+La regla acierta 720/720 perfiles no dañados ni mezclados retenidos, porque el generador impone marcadores muy intensos; no representa rendimiento real. Diferencia descriptiva de fracción `SIM_EFFECT` entre condiciones: T +0,1186, B −0,0059, monocitos −0,0050. Son fracciones relativas, no efectos absolutos ni p-valores. Con una simulación no se evalúa calibración ni potencia.
+
+### Entregable
+
+Informe con tabla QC por donante, PCA, panel de marcadores, proporciones por donante, validación de pseudobulk y análisis de sensibilidad. Registrar versiones, semilla, diseño y limitaciones. Criterios críticos: unidad experimental correcta, conteos crudos conservados, comparación por donante y etiquetas inciertas explícitas. PBMC 3k de Seurat/Scanpy es extensión pública orientativa; un único donante no permite inferencia entre condiciones.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Proyecto PBMC sintético y reporte reproducible](U07/L02.qmd)
+
+[Siguiente: Repaso y formulario →](review.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

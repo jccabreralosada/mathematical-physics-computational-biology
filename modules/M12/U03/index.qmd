@@ -1,0 +1,41 @@
+---
+title: "Identificación, inferencia y FDR"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M12](../index.qmd) › U03
+:::
+
+<!-- study-location:end -->
+
+**M12.U03 · 5 horas orientativas.**
+
+- [Coincidencia de péptidos, puntuación y grupos de proteínas](L01.qmd) (150 min)
+- [FDR de identificación y estrategia target-decoy](L02.qmd) (150 min)
+
+## Objetivos y síntesis
+
+- Explicar PSM y búsqueda en base de secuencias.
+- Calcular error de masa ppm y coincidencia ideal.
+- Distinguir péptidos únicos y compartidos.
+- Distinguir FDR de PSM, péptido y proteína.
+- Calcular estimador target-decoy y q-value.
+- Identificar supuestos y separación de FDR diferencial.
+
+## Transferencia
+
+Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u03) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · DDA, DIA y estrategias de adquisición](../U02/L02.qmd)
+
+[Siguiente: L01 · Coincidencia de péptidos, puntuación y grupos de proteínas →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

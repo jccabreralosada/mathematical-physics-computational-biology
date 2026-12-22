@@ -483,3 +483,99 @@ assets:
     lesson: M10.U06.L02
     source: original, generado mediante scripts/figures_m09_m10.py
     license: pendiente de definición, ilustración original del proyecto
+  - path: assets/m11/l01.png
+    lesson: M11.U01.L01
+    source: original, generado mediante scripts/figures_m11_m12.py
+    license: pendiente de definición, ilustración original del proyecto
+  - path: assets/m11/l02.png
+    lesson: M11.U01.L02
+    source: original, generado mediante scripts/figures_m11_m12.py
+    license: pendiente de definición, ilustración original del proyecto
+  - path: assets/m11/l03.png
+    lesson: M11.U02.L01
+    source: original, generado mediante scripts/figures_m11_m12.py
+    license: pendiente de definición, ilustración original del proyecto
+  - path: assets/m11/l04.png
+    lesson: M11.U02.L02
+    source: original, generado mediante scripts/figures_m11_m12.py
+    license: pendiente de definición, ilustración original del proyecto
+  - path: assets/m11/l05.png
+    lesson: M11.U03.L01
+    source: original, generado mediante scripts/figures_m11_m12.py
+    license: pendiente de definición, ilustración original del proyecto
+  - path: assets/m11/l06.png
+    lesson: M11.U03.L02
+    source: original, generado mediante scripts/figures_m11_m12.py
+    license: pendiente de definición, ilustración original del proyecto
+  - path: assets/m11/l07.png
+    lesson: M11.U04.L01
+    source: original, generado mediante scripts/figures_m11_m12.py
+    license: pendiente de definición, ilustración original del proyecto
+  - path: assets/m11/l08.png
+    lesson: M11.U04.L02
+    source: original, generado mediante scripts/figures_m11_m12.py
+    license: pendiente de definición, ilustración original del proyecto
+  - path: assets/m11/l09.png
+    lesson: M11.U05.L01
+    source: original, generado mediante scripts/figures_m11_m12.py
+    license: pendiente de definición, ilustración original del proyecto
+  - path: assets/m11/l10.png
+    lesson: M11.U05.L02
+    source: original, generado mediante scripts/figures_m11_m12.py
+    license: pendiente de definición, ilustración original del proyecto
+  - path: assets/m11/l11.png
+    lesson: M11.U06.L01
+    source: original, generado mediante scripts/figures_m11_m12.py
+    license: pendiente de definición, ilustración original del proyecto
+  - path: assets/m11/l12.png
+    lesson: M11.U06.L02
+    source: original, generado mediante scripts/figures_m11_m12.py
+    license: pendiente de definición, ilustración original del proyecto
+  - path: assets/m11/l13.png
+    lesson: M11.U07.L01
+    source: original, generado mediante scripts/figures_m11_m12.py
+    license: pendiente de definición, ilustración original del proyecto
+  - path: assets/m11/l14.png
+    lesson: M11.U07.L02
+    source: original, generado mediante scripts/figures_m11_m12.py
+    license: pendiente de definición, ilustración original del proyecto
+  - path: assets/m12/l01.png
+    lesson: M12.U01.L01
+    source: original, generado mediante scripts/figures_m11_m12.py
+    license: pendiente de definición, ilustración original del proyecto
+  - path: assets/m12/l02.png
+    lesson: M12.U01.L02
+    source: original, generado mediante scripts/figures_m11_m12.py
+    license: pendiente de definición, ilustración original del proyecto
+  - path: assets/m12/l03.png
+    lesson: M12.U02.L01
+    source: original, generado mediante scripts/figures_m11_m12.py
+    license: pendiente de definición, ilustración original del proyecto
+  - path: assets/m12/l04.png
+    lesson: M12.U02.L02
+    source: original, generado mediante scripts/figures_m11_m12.py
+    license: pendiente de definición, ilustración original del proyecto
+  - path: assets/m12/l05.png
+    lesson: M12.U03.L01
+    source: original, generado mediante scripts/figures_m11_m12.py
+    license: pendiente de definición, ilustración original del proyecto
+  - path: assets/m12/l06.png
+    lesson: M12.U03.L02
+    source: original, generado mediante scripts/figures_m11_m12.py
+    license: pendiente de definición, ilustración original del proyecto
+  - path: assets/m12/l07.png
+    lesson: M12.U04.L01
+    source: original, generado mediante scripts/figures_m11_m12.py
+    license: pendiente de definición, ilustración original del proyecto
+  - path: assets/m12/l08.png
+    lesson: M12.U04.L02
+    source: original, generado mediante scripts/figures_m11_m12.py
+    license: pendiente de definición, ilustración original del proyecto
+  - path: assets/m12/l09.png
+    lesson: M12.U05.L01
+    source: original, generado mediante scripts/figures_m11_m12.py
+    license: pendiente de definición, ilustración original del proyecto
+  - path: assets/m12/l10.png
+    lesson: M12.U05.L02
+    source: original, generado mediante scripts/figures_m11_m12.py
+    license: pendiente de definición, ilustración original del proyecto

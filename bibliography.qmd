@@ -17,3 +17,5 @@ La bibliografía temática se incorporará durante el desarrollo académico. Est
 - [M08 · Bibliografía y recursos](modules/M08/resources.qmd)
 - [M09 · Bibliografía y recursos](modules/M09/resources.qmd)
 - [M10 · Bibliografía y recursos](modules/M10/resources.qmd)
+- [M11 · Bibliografía y recursos](modules/M11/resources.qmd)
+- [M12 · Bibliografía y recursos](modules/M12/resources.qmd)

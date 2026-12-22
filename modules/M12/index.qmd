@@ -1,0 +1,49 @@
+---
+title: "M12 · Proteómica y biología estructural"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › M12
+:::
+
+<!-- study-location:end -->
+
+::: {.callout-important}
+## En revisión
+Material en desarrollo. No habilita inicio formal. Los objetivos de puertas avanzadas pendientes se vincularán al construir esos módulos; no se consideran superados con este material puente.
+:::
+
+**25 horas orientativas · 5 unidades · 10 lecciones · 30 objetivos.**
+
+Prerrequisitos curriculares: [M01](../M01/index.qmd) (M01-g); [M03](../M03/index.qmd) (M03-g); [M07](../M07/index.qmd) (M07-g); A12-g diseño (planificado; ver [programa](../../curriculum.qmd#bloque-a)). Conecta además con matemáticas y bioestadística de [M05](../M05/index.qmd), programación de [M06](../M06/index.qmd) y formatos de [M07](../M07/index.qmd).
+
+## Ruta
+
+- [Estructura, plegamiento y proteoformas](U01/index.qmd) — 5 h
+- [Espectrometría de masas y adquisición](U02/index.qmd) — 5 h
+- [Identificación, inferencia y FDR](U03/index.qmd) — 5 h
+- [Cuantificación y análisis diferencial](U04/index.qmd) — 5 h
+- [Modelos estructurales y proyecto](U05/index.qmd) — 5 h
+
+## Material de estudio
+
+- [Laboratorio y proyecto](lab.qmd): Proteómica sintética: identificación, FDR, cuantificación y confianza estructural.
+- [Repaso y formulario](review.qmd): síntesis por unidad, notación y vocabulario.
+- [Bibliografía y recursos](resources.qmd).
+- Evaluación formal independiente: 25 % comprensión, 15 % teoría, 25 % práctica, 20 % interpretación, 15 % reproducibilidad; mínimo 90/100 y objetivos críticos acreditados.
+
+No se usan datos de pacientes, no se ofrecen recomendaciones clínicas y no se altera el currículo V3.1.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Bibliografía y recursos](../M11/resources.qmd)
+
+[Siguiente: U01 · Estructura, plegamiento y proteoformas →](U01/index.qmd)
+
+[Programa completo](../../curriculum.qmd)
+:::
+
+<!-- study-navigation:end -->

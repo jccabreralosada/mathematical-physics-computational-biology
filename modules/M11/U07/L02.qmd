@@ -1,0 +1,121 @@
+---
+id: "M11.U07.L02"
+title: "Proyecto PBMC sintético y reporte reproducible"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M11.U07.L01"]
+objectives: [{"id": "M11.U07.L02.O01", "level": "fundamental", "critical": true, "description": "Organizar flujo de análisis de PBMC artificiales"}, {"id": "M11.U07.L02.O02", "level": "rigorous", "critical": true, "description": "Verificar conservación de conteos y réplicas"}, {"id": "M11.U07.L02.O03", "level": "advanced", "critical": false, "description": "Defender límites, reproducibilidad y comparación de herramientas"}]
+sources: ["osca_basic", "osca_multi", "seurat_pbmc", "scanpy_pbmc"]
+assets: ["assets/m11/l14.png"]
+labs: ["M11.LAB07"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M11](../index.qmd) › [U07](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M11.U07.L02 · 150 min orientativos.** Consulta la ruta y los prerrequisitos de [este módulo](../index.qmd).
+
+- Organizar flujo de análisis de PBMC artificiales.
+- Verificar conservación de conteos y réplicas.
+- Defender límites, reproducibilidad y comparación de herramientas.
+
+## Nivel fundamental
+
+### 1. Motivación
+Se integran los procedimientos de M11 en un proyecto de células T, B y monocitos ficticias. PBMC reales públicas pueden explorarse como extensión, sin confundir datos sintéticos con estudio clínico.
+
+### 2. Diseño
+Doce donantes, dos condiciones, dos lotes balanceados, tres sujetos por combinación. Marcadores artificialmente intensificados para facilitar control; gen ficticio de efecto dentro de T. Verdad sintética sirve sólo para comprobar resultados, no para entrenar anotación.
+![Flujo sintético desde conteos hasta pseudobulk por donante.](../../../assets/m11/l14.png){fig-alt="Flujo sintético desde conteos hasta pseudobulk por donante."}
+
+## Nivel riguroso
+
+
+### 3. Conservación
+Después de QC y asignación, pseudobulk suma los conteos originales por donante y etiqueta:
+$$
+\sum_{d,c}K_{dcg}=\sum_{i\in\mathrm{retenidas}}x_{ig}.
+$$
+Comprobación gene por gene detecta pérdida o duplicación de filas. No implica normalización correcta.
+
+### 4. Etapas
+Generar matriz, QC, normalización, PCA, kNN, marcadores sin consultar etiquetas verdaderas, pseudobulk, tabla por donante. Revisar células ambiguas y distribución por condición/lote. Guardar parámetros y semilla.
+
+### 5. Herramientas
+Scanpy y Seurat ofrecen flujos de QC, reducción, vecindad, clustering y anotación; OSCA usa ecosistema Bioconductor. El notebook implementa controles docentes con NumPy/SciPy y scikit-learn, y crea objeto AnnData y ejecuta PCA, vecinos, Leiden y UMAP con Scanpy. Seurat, Harmony, scVI y PBMC públicas son extensiones.
+
+### 6. Reporte
+Mostrar retención, mapa PCA, matriz de confusión sólo contra verdad artificial, abundancias por donante y diferencia descriptiva de expresión agregada. No usar accuracy de simulación como rendimiento real.
+## Nivel avanzado
+
+
+### 7. Robustez
+Cambiar semilla, umbral QC y margen de anotación; medir células retenidas, cambios de etiqueta y conservación. No ajustar criterios hasta maximizar coincidencia con verdad.
+
+### 8. Aplicación
+En sistemas inmunes, composición e intensidad pueden variar simultáneamente. Reportar cada estimando con sus límites.
+
+### 9. Transferencia
+Plantear uso en M15 y B04, sujeto a puertas de matemática, diseño y mecanismos biológicos.
+
+### 10. Lecturas y evidencia
+
+[@osca_basic] · [@osca_multi] · [@seurat_pbmc] · [@scanpy_pbmc]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+## Práctica y cierre
+
+
+### 11. Práctica guiada
+Si tres células asignadas tienen conteos de gen 2, 4 y 1, total pseudobulk 7. Si suma global difiere, revisar joins.
+
+### 12. Práctica independiente
+¿Se pueden comparar 300 células de un donante contra 500 de otro para inferir condición poblacional?
+
+<details>
+<summary>Solución razonada</summary>
+
+no; son dos unidades biológicas, condición confundida con donante. Agregar no crea replicación; se necesita diseño adecuado.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [la práctica de U07](../lab.qmd#u07). Guarda entradas, parámetros, resultado y una comprobación con entrada distinta.
+
+### 14. Evaluación formal
+
+Los tres objetivos se evaluarán con ejemplos inéditos, cálculo razonado y defensa de interpretación y reproducibilidad. La evaluación y sus soluciones formales se reservan al seguimiento privado tras la autorización de estudio.
+
+### 15. Cierre y continuidad
+
+Reconstruye el argumento sin mirar la solución, explica la hipótesis principal y comprueba un caso límite. Revisa [formulario y vocabulario](../review.qmd) los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Comunicación celular: ligandos, receptores y evidencia](L01.qmd)
+
+[Siguiente: Laboratorio y proyecto →](../lab.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

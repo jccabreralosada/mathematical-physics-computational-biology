@@ -1,0 +1,67 @@
+---
+title: "Laboratorio y proyecto M12"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M12](index.qmd) › Laboratorio y proyecto
+:::
+
+<!-- study-location:end -->
+
+## Preparación
+
+Descarga [notebook M12](../../labs/M12/M12.ipynb), [modelo Python](../../labs/M12/model.py) y [README](../../labs/M12/README.md), usa NumPy y SciPy del entorno M06. Sin ficheros de pacientes, motores de búsqueda, modelos AlphaFold ni descarga de espectros. Las coordenadas, puntuaciones e intensidades son artificiales.
+
+## U01: estructura y proteoformas {#u01}
+
+Usa `distance`, `contacts` y `rmsd_aligned` para coordenadas de tres residuos. Comprueba invariancia de distancias por traslación, y que RMSD exige correspondencias alineadas previamente. Calcula fracción plegada para energía libre de cero y de menos RT por logaritmo de 3. Calcula cambio de masa por fosforilación; dos sitios con igual masa son ambiguos. Consulta UniProt/PDB-101 para revisar las diferencias entre secuencia, dominio y modelo.
+
+## U02: LC-MS/MS y adquisición {#u02}
+
+Calcula `neutral_mass('AG')`, `mz(1000,2)` y `fragments('AGK')`. Verifica agua terminal y masa de protón. Compara I y L como isóbaros; una masa no identifica secuencia. Dibuja barras de fragmentos ideales con carga 1. Calcula ventanas y ciclo en el modelo DDA/DIA de la lección; no configurar instrumento. Revisa en documentación qué entradas usan FragPipe, MaxQuant y DIA-NN y restricciones de licencia.
+
+## U03: identificación y FDR {#u03}
+
+Calcula `ppm(500.002,500)`, tolerancia y errores de signo. Construye tabla de péptidos compartidos. Ejecuta `qvalues` sobre puntuaciones ficticias, comprueba empates, monotonicidad y caso sin señuelos. No asumir que FDR a nivel PSM se transfiere a proteínas. Añade señuelos altos y recalcula umbrales. Compara FDR con ajuste BH de p-valores: diferentes objetos y supuestos.
+
+## U04: cuantificación y contraste {#u04}
+
+Genera intensidades log2 de 24 proteínas, 12 donantes (dos condiciones, dos lotes, tres por combinación). Ajusta modelo lineal con intercepto, condición y lote mediante `analyze`. Verifica rango 3 y grados de libertad 9. Cambia semilla, calcula log-ratios, SE, intervalos marginales y ajuste BH. Quita un valor de un grupo y explica requisito para modelo con faltantes; no usar cero. Compara diseño sin lote y con lote; verifica que con condición confundida con lote el rango pierde una dimensión. El ajuste es un modelo normal simple, no limma empírico Bayes.
+
+## U05: estructura y síntesis {#u05}
+
+Construye matriz de contactos de coordenadas artificiales y PAE ilustrativa de dos dominios, no generada por AlphaFold. Compara confianza local y relativa. Consulta guía AlphaFold DB y PDB; ChimeraX permite visualizar estructuras reales como opción, no es requerido ni probado. Documenta origen de cada tipo de evidencia.
+
+## Proyecto integrador: identificación, contraste y confianza
+
+Pregunta: ¿cómo distinguir evidencia de identidad, cantidad y estructura? En identificación, fixture de 120 objetivos de score alto y cinco PSM adicionales ficticios (tres señuelos y dos objetivos); estimador target-decoy con corrección +1, oportunidades iguales como supuesto. En cuantificación, seis proteínas con efecto de condición de +1,4 o −1,4 log2 y 18 nulas, lote +0,7, error normal con desviación 0,20, semilla 42. No hay conexión empírica entre PSM y proteínas simuladas: son etapas de demostración separadas.
+
+### Resultados reproducibles de referencia
+
+| Métrica | Resultado |
+|---|---:|
+| Objetivos aceptados con q ≤ 0,01 | 120 |
+| Donantes independientes | 12 |
+| Proteínas contrastadas | 24 |
+| Grados de libertad residuales | 9 |
+| Proteínas con BH ≤ 0,05 | 6 |
+
+Las seis proteínas seleccionadas coinciden con efectos artificiales P00–P05 en este fixture. No es estimación de FDR real ni potencia. El modelo lineal usa intensidades log2 completas simuladas; en práctica deben examinarse faltantes, residuos, heterocedasticidad y resumen proteico. No se ejecuta MaxQuant, FragPipe, DIA-NN, ChimeraX ni AlphaFold; se consultan como extensiones sujetas a condiciones de uso.
+
+### Entregable
+
+Informe con cálculo de masa, tabla FDR/q-value, distinción de péptidos compartidos, efectos e intervalos por proteína, análisis de lote, control de supuestos y mapa de contactos/PAE. Registra semilla, versiones, fuentes y limitaciones. Criterios críticos: niveles de FDR separados, unidad biológica correcta, evidencia estructural no confundida con predicción y conclusiones limitadas al fixture.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Proyecto proteómico y evidencia estructural reproducible](U05/L02.qmd)
+
+[Siguiente: Repaso y formulario →](review.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

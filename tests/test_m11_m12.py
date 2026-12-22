@@ -1,0 +1,67 @@
+import unittest
+from math import sqrt
+from labs.M11 import model as s
+from labs.M12 import model as p
+
+class M11Tests(unittest.TestCase):
+    def test_capture_and_qc(self):
+        self.assertAlmostEqual(s.multiplet(.1),.0491668055)
+        self.assertEqual(s.umi_distinct(2,4),1.75)
+        self.assertEqual(s.qc([8,2,0,10],(3,)),(20,3,.5))
+        self.assertEqual(s.qc([0,0],()),(0,0,None))
+        with self.assertRaises(ValueError):s.multiplet(0)
+        with self.assertRaises(ValueError):s.qc([-1],())
+        with self.assertRaises(ValueError):s.normalize([0,0])
+        self.assertEqual(s.normalize([1,3]),s.normalize([2,6]))
+    def test_graph(self):
+        edges=[(0,1),(1,2),(2,0),(3,4),(4,5),(5,3)]
+        self.assertEqual(s.modularity(edges,{i:i//3 for i in range(6)}),.5)
+        self.assertEqual(s.modularity(edges,{i:0 for i in range(6)}),0)
+        self.assertEqual(s.distances([('A','B',1),('B','C',2),('A','C',5),('D','E',1)],'A')['C'],3)
+        self.assertEqual(s.distances([('A','B',1),('D','E',1)],'A')['E'],float('inf'))
+        with self.assertRaises(ValueError):s.distances([('A','B',-1)],'A')
+    def test_project(self):
+        summary,rows,pb,proportions,effects=s.project()
+        self.assertEqual((summary['raw'],summary['retained'],summary['donors'],summary['unknown'],summary['pseudobulk_groups']),(756,732,12,12,48))
+        self.assertTrue(summary['conserved'])
+        self.assertEqual(summary['normal_accuracy'],1)
+        self.assertGreater(effects['T'],.1)
+        self.assertLess(abs(effects['B']),.02)
+        self.assertLess(abs(effects['Mono']),.02)
+        for d,p in proportions.items(): self.assertAlmostEqual(sum(p.values()),1)
+        with self.assertRaises(ValueError): s.pseudobulk([rows[0],rows[0]])
+        self.assertTrue(s.project(seed=43)[0]['conserved'])
+        self.assertEqual(s.project(),s.project())
+
+class M12Tests(unittest.TestCase):
+    def test_mass(self):
+        self.assertAlmostEqual(p.neutral_mass('AG'),146.069143)
+        self.assertAlmostEqual(p.mz(1000,2),501.007276)
+        self.assertAlmostEqual(p.fragments('AG')[0][1],72.044390)
+        self.assertAlmostEqual(p.fragments('AG')[0][2],76.039305)
+        self.assertEqual(p.neutral_mass('I'),p.neutral_mass('L'))
+        self.assertAlmostEqual(p.ppm(500.002,500),4)
+        with self.assertRaises(ValueError):p.mz(1000,0)
+        with self.assertRaises(ValueError):p.neutral_mass('X')
+    def test_fdr(self):
+        q,table=p.qvalues(p.fixture()[0])
+        self.assertEqual(sum(not decoy and v<=.01 for (_,decoy),v in zip(p.fixture()[0],q)),120)
+        self.assertTrue(all(a[4]<=b[4] for a,b in zip(table,table[1:])))
+        q,_=p.qvalues([(1.,False),(1.,True)])
+        self.assertEqual(q,[1.,1.])
+        self.assertEqual(p.qvalues([(1.,False)])[0],[1.])
+        self.assertEqual(p.qvalues([]),([],[]))
+        self.assertEqual(p.bh([.01,.04,.03]),[.03,.04,.04])
+        with self.assertRaises(ValueError):p.bh([1.1])
+    def test_structure(self):
+        a=[(0,0,0),(1,0,0),(1,2,0)]
+        self.assertEqual(p.contacts(a,2),{(0,1),(1,2)})
+        self.assertAlmostEqual(p.rmsd_aligned(a,[(0,0,0),(1,0,0),(1,5,0)]),sqrt(3))
+        self.assertEqual(p.distance((1,2,3),(4,6,3)),5.)
+        with self.assertRaises(ValueError):p.rmsd_aligned(a,[])
+    def test_fixture(self):
+        psms,samples,mat=p.fixture()
+        self.assertEqual(len(samples),12)
+        self.assertEqual(len(set(x[0] for x in samples)),12)
+        self.assertEqual(len(mat),24)
+        self.assertEqual(p.fixture(),p.fixture())

@@ -1,0 +1,41 @@
+---
+title: "Medición celular y representación"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M11](../index.qmd) › U01
+:::
+
+<!-- study-location:end -->
+
+**M11.U01 · 6 horas orientativas.**
+
+- [Transcriptómica de célula única y heterogeneidad](L01.qmd) (180 min)
+- [Captura 10x, Smart-seq, códigos de barras y UMI](L02.qmd) (180 min)
+
+## Objetivos y síntesis
+
+- Distinguir muestra, célula y perfil de expresión.
+- Derivar una mezcla de poblaciones.
+- Formular un diseño con donantes independientes.
+- Explicar captura por gotas y por pocillos.
+- Calcular moléculas distintas y colisiones.
+- Comparar limitaciones tecnológicas.
+
+## Transferencia
+
+Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u01) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: M11 · scRNA-seq](../index.qmd)
+
+[Siguiente: L01 · Transcriptómica de célula única y heterogeneidad →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

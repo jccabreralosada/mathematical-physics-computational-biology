@@ -1,0 +1,404 @@
+{
+  "id": "M11",
+  "title": "scRNA-seq",
+  "axis": "Fundamentos",
+  "curriculum_version": "3.1",
+  "study_hours": 40,
+  "prerequisites": [
+    {
+      "id": "M10",
+      "gate": "M10-g",
+      "objective_ids": [
+        "M10.U01.L01.O01",
+        "M10.U05.L01.O01"
+      ]
+    },
+    {
+      "id": "A13",
+      "gate": "A13-g clustering",
+      "objective_ids": []
+    },
+    {
+      "id": "A12",
+      "gate": "A12-g replicación",
+      "objective_ids": []
+    }
+  ],
+  "units": [
+    {
+      "id": "M11.U01",
+      "title": "Medición celular y representación",
+      "hours": 6,
+      "lesson_ids": [
+        "M11.U01.L01",
+        "M11.U01.L02"
+      ]
+    },
+    {
+      "id": "M11.U02",
+      "title": "Calidad y artefactos",
+      "hours": 6,
+      "lesson_ids": [
+        "M11.U02.L01",
+        "M11.U02.L02"
+      ]
+    },
+    {
+      "id": "M11.U03",
+      "title": "Normalización y reducción",
+      "hours": 6,
+      "lesson_ids": [
+        "M11.U03.L01",
+        "M11.U03.L02"
+      ]
+    },
+    {
+      "id": "M11.U04",
+      "title": "Grafos, clustering y anotación",
+      "hours": 6,
+      "lesson_ids": [
+        "M11.U04.L01",
+        "M11.U04.L02"
+      ]
+    },
+    {
+      "id": "M11.U05",
+      "title": "Inferencia con réplicas",
+      "hours": 6,
+      "lesson_ids": [
+        "M11.U05.L01",
+        "M11.U05.L02"
+      ]
+    },
+    {
+      "id": "M11.U06",
+      "title": "Integración y trayectorias",
+      "hours": 5,
+      "lesson_ids": [
+        "M11.U06.L01",
+        "M11.U06.L02"
+      ]
+    },
+    {
+      "id": "M11.U07",
+      "title": "Comunicación y proyecto PBMC",
+      "hours": 5,
+      "lesson_ids": [
+        "M11.U07.L01",
+        "M11.U07.L02"
+      ]
+    }
+  ],
+  "required_objectives": [
+    "M11.U01.L01.O01",
+    "M11.U01.L01.O02",
+    "M11.U01.L01.O03",
+    "M11.U01.L02.O01",
+    "M11.U01.L02.O02",
+    "M11.U01.L02.O03",
+    "M11.U02.L01.O01",
+    "M11.U02.L01.O02",
+    "M11.U02.L01.O03",
+    "M11.U02.L02.O01",
+    "M11.U02.L02.O02",
+    "M11.U02.L02.O03",
+    "M11.U03.L01.O01",
+    "M11.U03.L01.O02",
+    "M11.U03.L01.O03",
+    "M11.U03.L02.O01",
+    "M11.U03.L02.O02",
+    "M11.U03.L02.O03",
+    "M11.U04.L01.O01",
+    "M11.U04.L01.O02",
+    "M11.U04.L01.O03",
+    "M11.U04.L02.O01",
+    "M11.U04.L02.O02",
+    "M11.U04.L02.O03",
+    "M11.U05.L01.O01",
+    "M11.U05.L01.O02",
+    "M11.U05.L01.O03",
+    "M11.U05.L02.O01",
+    "M11.U05.L02.O02",
+    "M11.U05.L02.O03",
+    "M11.U06.L01.O01",
+    "M11.U06.L01.O02",
+    "M11.U06.L01.O03",
+    "M11.U06.L02.O01",
+    "M11.U06.L02.O02",
+    "M11.U06.L02.O03",
+    "M11.U07.L01.O01",
+    "M11.U07.L01.O02",
+    "M11.U07.L01.O03",
+    "M11.U07.L02.O01",
+    "M11.U07.L02.O02",
+    "M11.U07.L02.O03"
+  ],
+  "source_ids": [
+    "harmony2019",
+    "osca_basic",
+    "osca_multi",
+    "sc_best",
+    "scanpy_pbmc",
+    "scvi_guide",
+    "seurat_pbmc"
+  ],
+  "project_ids": [
+    "M11.P01"
+  ],
+  "coverage": [
+    {
+      "topic": "Distinguir muestra, célula y perfil de expresión",
+      "lesson_ids": [
+        "M11.U01.L01"
+      ]
+    },
+    {
+      "topic": "Derivar una mezcla de poblaciones",
+      "lesson_ids": [
+        "M11.U01.L01"
+      ]
+    },
+    {
+      "topic": "Formular un diseño con donantes independientes",
+      "lesson_ids": [
+        "M11.U01.L01"
+      ]
+    },
+    {
+      "topic": "Explicar captura por gotas y por pocillos",
+      "lesson_ids": [
+        "M11.U01.L02"
+      ]
+    },
+    {
+      "topic": "Calcular moléculas distintas y colisiones",
+      "lesson_ids": [
+        "M11.U01.L02"
+      ]
+    },
+    {
+      "topic": "Comparar limitaciones tecnológicas",
+      "lesson_ids": [
+        "M11.U01.L02"
+      ]
+    },
+    {
+      "topic": "Reconocer matriz de células por genes y metadatos",
+      "lesson_ids": [
+        "M11.U02.L01"
+      ]
+    },
+    {
+      "topic": "Calcular densidad y memoria dispersa",
+      "lesson_ids": [
+        "M11.U02.L01"
+      ]
+    },
+    {
+      "topic": "Auditar capas y conservación de conteos",
+      "lesson_ids": [
+        "M11.U02.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar métricas QC sin umbrales universales",
+      "lesson_ids": [
+        "M11.U02.L02"
+      ]
+    },
+    {
+      "topic": "Calcular fracciones y modelo de mezcla",
+      "lesson_ids": [
+        "M11.U02.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir filtros y correcciones probabilísticas",
+      "lesson_ids": [
+        "M11.U02.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir conteo y expresión transformada",
+      "lesson_ids": [
+        "M11.U03.L01"
+      ]
+    },
+    {
+      "topic": "Derivar normalización por total y varianza",
+      "lesson_ids": [
+        "M11.U03.L01"
+      ]
+    },
+    {
+      "topic": "Identificar sesgos de composición y selección",
+      "lesson_ids": [
+        "M11.U03.L01"
+      ]
+    },
+    {
+      "topic": "Comparar proyección lineal y mapas no lineales",
+      "lesson_ids": [
+        "M11.U03.L02"
+      ]
+    },
+    {
+      "topic": "Derivar varianza proyectada y afinidades",
+      "lesson_ids": [
+        "M11.U03.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar mapas sin inferir distancias globales",
+      "lesson_ids": [
+        "M11.U03.L02"
+      ]
+    },
+    {
+      "topic": "Construir grafo kNN y distinguir clusters de tipos",
+      "lesson_ids": [
+        "M11.U04.L01"
+      ]
+    },
+    {
+      "topic": "Evaluar modularidad con grados y aristas",
+      "lesson_ids": [
+        "M11.U04.L01"
+      ]
+    },
+    {
+      "topic": "Analizar resolución y estabilidad de comunidades",
+      "lesson_ids": [
+        "M11.U04.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir marcadores, tipos, estados y anotación",
+      "lesson_ids": [
+        "M11.U04.L02"
+      ]
+    },
+    {
+      "topic": "Calcular puntuación y margen de clasificación",
+      "lesson_ids": [
+        "M11.U04.L02"
+      ]
+    },
+    {
+      "topic": "Auditar incertidumbre y referencias",
+      "lesson_ids": [
+        "M11.U04.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir inferencia celular y por donante",
+      "lesson_ids": [
+        "M11.U05.L01"
+      ]
+    },
+    {
+      "topic": "Derivar varianza con correlación intradonante",
+      "lesson_ids": [
+        "M11.U05.L01"
+      ]
+    },
+    {
+      "topic": "Construir pseudobulk con conteos originales",
+      "lesson_ids": [
+        "M11.U05.L01"
+      ]
+    },
+    {
+      "topic": "Separar proporción capturada y expresión diferencial",
+      "lesson_ids": [
+        "M11.U05.L02"
+      ]
+    },
+    {
+      "topic": "Calcular proporciones por donante y contrastes",
+      "lesson_ids": [
+        "M11.U05.L02"
+      ]
+    },
+    {
+      "topic": "Reconocer composición, faltantes y multiplicidad",
+      "lesson_ids": [
+        "M11.U05.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir integración de corrección de conteo",
+      "lesson_ids": [
+        "M11.U06.L01"
+      ]
+    },
+    {
+      "topic": "Formular modelo de lote y confusión",
+      "lesson_ids": [
+        "M11.U06.L01"
+      ]
+    },
+    {
+      "topic": "Evaluar conservación biológica y mezcla técnica",
+      "lesson_ids": [
+        "M11.U06.L01"
+      ]
+    },
+    {
+      "topic": "Explicar pseudotiempo frente a tiempo real",
+      "lesson_ids": [
+        "M11.U06.L02"
+      ]
+    },
+    {
+      "topic": "Calcular distancias de camino desde una raíz",
+      "lesson_ids": [
+        "M11.U06.L02"
+      ]
+    },
+    {
+      "topic": "Identificar ambigüedad de dirección y bifurcaciones",
+      "lesson_ids": [
+        "M11.U06.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir expresión compatible e interacción demostrada",
+      "lesson_ids": [
+        "M11.U07.L01"
+      ]
+    },
+    {
+      "topic": "Calcular puntuación ligando-receptor ilustrativa",
+      "lesson_ids": [
+        "M11.U07.L01"
+      ]
+    },
+    {
+      "topic": "Diseñar controles y reconocer restricciones espaciales",
+      "lesson_ids": [
+        "M11.U07.L01"
+      ]
+    },
+    {
+      "topic": "Organizar flujo de análisis de PBMC artificiales",
+      "lesson_ids": [
+        "M11.U07.L02"
+      ]
+    },
+    {
+      "topic": "Verificar conservación de conteos y réplicas",
+      "lesson_ids": [
+        "M11.U07.L02"
+      ]
+    },
+    {
+      "topic": "Defender límites, reproducibilidad y comparación de herramientas",
+      "lesson_ids": [
+        "M11.U07.L02"
+      ]
+    }
+  ],
+  "status": "in_review",
+  "content_version": "0.1.0"
+}

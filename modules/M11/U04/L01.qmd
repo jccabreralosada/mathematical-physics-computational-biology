@@ -1,0 +1,121 @@
+---
+id: "M11.U04.L01"
+title: "Grafo de vecinos y comunidades Leiden/Louvain"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 180
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M11.U03.L02"]
+objectives: [{"id": "M11.U04.L01.O01", "level": "fundamental", "critical": true, "description": "Construir grafo kNN y distinguir clusters de tipos"}, {"id": "M11.U04.L01.O02", "level": "rigorous", "critical": true, "description": "Evaluar modularidad con grados y aristas"}, {"id": "M11.U04.L01.O03", "level": "advanced", "critical": false, "description": "Analizar resolución y estabilidad de comunidades"}]
+sources: ["osca_basic", "scanpy_pbmc", "sc_best"]
+assets: ["assets/m11/l07.png"]
+labs: ["M11.LAB04"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M11](../index.qmd) › [U04](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M11.U04.L01 · 180 min orientativos.** Consulta la ruta y los prerrequisitos de [este módulo](../index.qmd).
+
+- Construir grafo kNN y distinguir clusters de tipos.
+- Evaluar modularidad con grados y aristas.
+- Analizar resolución y estabilidad de comunidades.
+
+## Nivel fundamental
+
+### 1. Motivación
+kNN (k nearest neighbors, k vecinos más próximos) conecta perfiles similares. Un cluster es agrupamiento algorítmico, no necesariamente un tipo biológico.
+
+### 2. Construcción
+Calcular distancia en PCs o espacio latente, seleccionar k vecinos distintos de sí mismo y definir simetrización por unión, intersección o peso compartido. Cada elección cambia el grafo.
+![Dos comunidades de tres nodos y una arista puente.](../../../assets/m11/l07.png){fig-alt="Dos comunidades de tres nodos y una arista puente."}
+
+## Nivel riguroso
+
+
+### 3. Modularidad
+En grafo no dirigido con matriz $A$, grado $d_i=\sum_jA_{ij}$ y $2m=\sum_id_i$:
+$$
+Q=\frac{1}{2m}\sum_{ij}\left(A_{ij}-\gamma\frac{d_id_j}{2m}\right)\mathbf 1(c_i=c_j).
+$$
+El término nulo compara con conexión esperada por grado; resolución $\gamma$ regula penalización de comunidades grandes.
+
+### 4. Ejemplo
+Dos triángulos separados, seis aristas, cada comunidad tres internas y grado total 6. Con resolución 1, contribución por grupo $3/6-(6/12)^2=0,25$, total 0,5. Un solo grupo da 0.
+
+### 5. Algoritmos
+Louvain alterna movimientos locales y agregación; Leiden añade refinamiento para mejorar conectividad de comunidades. Pueden optimizar objetivos distintos, no garantizan óptimo global. Usar herramienta real para análisis real.
+
+### 6. Controles
+Varia k, resolución, genes y semilla; compara particiones con índice Rand ajustado (ARI, acuerdo corregido por azar). No maximizar separación visual a costa de reproducibilidad.
+## Nivel avanzado
+
+
+### 7. Limitaciones
+Un continuo puede dividirse artificialmente. Grafos pequeños o puentes raros son sensibles a selección. Verifica conectividad, tamaño por donante y marcadores.
+
+### 8. Aplicación
+En PBMC, subclusters pueden separar estado, calidad o ciclo celular, no linajes nuevos. Exige evidencia independiente.
+
+### 9. Transferencia
+El laboratorio construye un grafo docente y ejecuta Leiden de Scanpy como comparación profesional. Louvain queda como extensión.
+
+### 10. Lecturas y evidencia
+
+[@osca_basic] · [@scanpy_pbmc] · [@sc_best]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+## Práctica y cierre
+
+
+### 11. Práctica guiada
+Una arista dirigida A→B, sin B→A: unión la conserva como no dirigida; intersección la descarta.
+
+### 12. Práctica independiente
+Dos grupos sin aristas cruzadas, con 2 y 6 aristas internas. Calcula modularidad a resolución 1.
+
+<details>
+<summary>Solución razonada</summary>
+
+$2/8-(2/8)^2+6/8-(6/8)^2=0,375$. No demuestra que grupos sean tipos celulares.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [la práctica de U04](../lab.qmd#u04). Guarda entradas, parámetros, resultado y una comprobación con entrada distinta.
+
+### 14. Evaluación formal
+
+Los tres objetivos se evaluarán con ejemplos inéditos, cálculo razonado y defensa de interpretación y reproducibilidad. La evaluación y sus soluciones formales se reservan al seguimiento privado tras la autorización de estudio.
+
+### 15. Cierre y continuidad
+
+Reconstruye el argumento sin mirar la solución, explica la hipótesis principal y comprueba un caso límite. Revisa [formulario y vocabulario](../review.qmd) los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U04 · Grafos, clustering y anotación](index.qmd)
+
+[Siguiente: L02 · Marcadores y anotación de tipos celulares →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

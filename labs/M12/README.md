@@ -1,0 +1,2 @@
+# M12 — synthetic proteomics
+Use Python 3.12 and M06 requirements; run `python model.py` or execute M12.ipynb from this directory in a clean kernel. NumPy, SciPy and Matplotlib for actual least squares, t tests and figures. Artificial PSM, independent simulated log-intensities (seed 42), artificial coordinates and PAE. No spectrum searches or structural prediction; no real data, no clinical inference. See module lab for steps and limitations.

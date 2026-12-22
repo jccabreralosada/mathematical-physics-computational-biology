@@ -1,0 +1,41 @@
+---
+title: "Integración y trayectorias"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M11](../index.qmd) › U06
+:::
+
+<!-- study-location:end -->
+
+**M11.U06 · 5 horas orientativas.**
+
+- [Integración entre lotes, Harmony y scVI](L01.qmd) (150 min)
+- [Trayectorias, pseudotiempo y dirección](L02.qmd) (150 min)
+
+## Objetivos y síntesis
+
+- Distinguir integración de corrección de conteo.
+- Formular modelo de lote y confusión.
+- Evaluar conservación biológica y mezcla técnica.
+- Explicar pseudotiempo frente a tiempo real.
+- Calcular distancias de camino desde una raíz.
+- Identificar ambigüedad de dirección y bifurcaciones.
+
+## Transferencia
+
+Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u06) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Abundancia diferencial y diseño de comparación](../U05/L02.qmd)
+
+[Siguiente: L01 · Integración entre lotes, Harmony y scVI →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

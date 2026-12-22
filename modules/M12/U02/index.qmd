@@ -1,0 +1,41 @@
+---
+title: "Espectrometría de masas y adquisición"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M12](../index.qmd) › U02
+:::
+
+<!-- study-location:end -->
+
+**M12.U02 · 5 horas orientativas.**
+
+- [LC-MS/MS, péptidos, masa y fragmentación](L01.qmd) (150 min)
+- [DDA, DIA y estrategias de adquisición](L02.qmd) (150 min)
+
+## Objetivos y síntesis
+
+- Distinguir separación cromatográfica y espectrometría tandem.
+- Calcular m/z y fragmentos ideales.
+- Interpretar intensidad, carga y ambigüedad.
+- Distinguir selección dependiente e independiente de datos.
+- Cuantificar ventanas y costo de ciclo ideal.
+- Evaluar cobertura, interferencia y reproducibilidad.
+
+## Transferencia
+
+Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u02) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Plegamiento, energía libre y modificaciones postraduccionales](../U01/L02.qmd)
+
+[Siguiente: L01 · LC-MS/MS, péptidos, masa y fragmentación →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

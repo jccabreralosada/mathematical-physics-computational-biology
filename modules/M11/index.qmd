@@ -1,0 +1,51 @@
+---
+title: "M11 · scRNA-seq"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › M11
+:::
+
+<!-- study-location:end -->
+
+::: {.callout-important}
+## En revisión
+Material en desarrollo. No habilita inicio formal. Los objetivos de puertas avanzadas pendientes se vincularán al construir esos módulos; no se consideran superados con este material puente.
+:::
+
+**40 horas orientativas · 7 unidades · 14 lecciones · 42 objetivos.**
+
+Prerrequisitos curriculares: [M10](../M10/index.qmd) (M10-g); A13-g clustering (planificado; ver [programa](../../curriculum.qmd#bloque-a)); A12-g replicación (planificado; ver [programa](../../curriculum.qmd#bloque-a)). Conecta además con matemáticas y bioestadística de [M05](../M05/index.qmd), programación de [M06](../M06/index.qmd) y formatos de [M07](../M07/index.qmd).
+
+## Ruta
+
+- [Medición celular y representación](U01/index.qmd) — 6 h
+- [Calidad y artefactos](U02/index.qmd) — 6 h
+- [Normalización y reducción](U03/index.qmd) — 6 h
+- [Grafos, clustering y anotación](U04/index.qmd) — 6 h
+- [Inferencia con réplicas](U05/index.qmd) — 6 h
+- [Integración y trayectorias](U06/index.qmd) — 5 h
+- [Comunicación y proyecto PBMC](U07/index.qmd) — 5 h
+
+## Material de estudio
+
+- [Laboratorio y proyecto](lab.qmd): PBMC sintéticas: QC, vecindad, anotación, pseudobulk por donante.
+- [Repaso y formulario](review.qmd): síntesis por unidad, notación y vocabulario.
+- [Bibliografía y recursos](resources.qmd).
+- Evaluación formal independiente: 25 % comprensión, 15 % teoría, 25 % práctica, 20 % interpretación, 15 % reproducibilidad; mínimo 90/100 y objetivos críticos acreditados.
+
+No se usan datos de pacientes, no se ofrecen recomendaciones clínicas y no se altera el currículo V3.1.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Bibliografía y recursos](../M10/resources.qmd)
+
+[Siguiente: U01 · Medición celular y representación →](U01/index.qmd)
+
+[Programa completo](../../curriculum.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -65,13 +65,13 @@
       "id": "M11",
       "title": "scRNA-seq",
       "hours": 40,
-      "status": "planned"
+      "status": "in_review"
     },
     {
       "id": "M12",
       "title": "Proteómica y biología estructural",
       "hours": 25,
-      "status": "planned"
+      "status": "in_review"
     },
     {
       "id": "M13",
