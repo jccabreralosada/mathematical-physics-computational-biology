@@ -60,7 +60,7 @@ $$
 
 ### 2. Media, varianza y error estándar
 
-Para i.i.d. con media μ y varianza σ² finita, $E[X̄]=\mu $ y $\operatorname{Var}(X̄)=\frac{\sigma ^{2}}{n}$ por independencia y linealidad. El error estándar (SE) es la desviación estándar de la distribución muestral del estimador:
+Para i.i.d. con media μ y varianza σ² finita, $\mathbb E[\bar X]=\mu$ y $\operatorname{Var}(\bar X)=\frac{\sigma ^{2}}{n}$ por independencia y linealidad. El error estándar (SE) es la desviación estándar de la distribución muestral del estimador:
 
 $$
 \operatorname{SE}(\bar X)=\frac{\sigma}{\sqrt n},
@@ -93,7 +93,7 @@ $$
 &=\sum_{i=1}^n(X_i-\mu)^2\\
 &\quad-n(\bar X-\mu)^2.
 \end{aligned}
-$$ Esperanza primer término nσ², segundo n $\operatorname{Var}(X̄)=\sigma ^{2}$, diferencia (n−1)σ². Así el estimador
+$$ Esperanza primer término nσ², segundo n $\operatorname{Var}(\bar X)=\sigma ^{2}$, diferencia (n−1)σ². Así el estimador
 
 $$
 s^2=\frac{1}{n-1}\sum_{i=1}^n(X_i-\bar X)^2
@@ -140,7 +140,7 @@ $$
 Esto supone que los datos no son todos iguales. No todos los estimadores de máxima verosimilitud son insesgados.
 
 ### 6. Método de momentos y remuestreo
-Igualar momento empírico a teórico: en Poisson $E[X]=\lambda $ ⇒ estimador media, también MLE ($\ell(\lambda)=-n\lambda+\sum_i x_i\ln\lambda-\sum_i\ln(x_i!)$). Bootstrap no paramétrico: remuestrear n observaciones con reemplazo de muestra, recalcular estadístico B veces; SD de réplicas aproxima error estándar bajo condiciones. Si observaciones anidadas, remuestrear unidades independientes (donantes) no células como si independientes. Bootstrap no corrige sesgo de selección ni inventa variación ausente.
+Igualar momento empírico a teórico: en Poisson $E[X]=\lambda$ ⇒ estimador media, también MLE ($\ell(\lambda)=-n\lambda+\sum_i x_i\ln\lambda-\sum_i\ln(x_i!)$). Bootstrap no paramétrico: remuestrear n observaciones con reemplazo de muestra, recalcular estadístico B veces; SD de réplicas aproxima error estándar bajo condiciones. Si observaciones anidadas, remuestrear unidades independientes (donantes) no células como si independientes. Bootstrap no corrige sesgo de selección ni inventa variación ausente.
 
 ## Nivel avanzado
 

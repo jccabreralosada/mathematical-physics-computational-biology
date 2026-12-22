@@ -60,7 +60,7 @@ La normalización se obtiene de $(p+q)^2=1$. En la siguiente generación, contar
 ![Curvas calculadas: AA sólida, Aa discontinua, aa punteada; eje p de frecuencia A.](../../../assets/m04/hardy.png){fig-alt="Curvas calculadas: AA sólida, Aa discontinua, aa punteada; eje p de frecuencia A."}
 
 ### 4. Conteos esperados y estructura poblacional
-Con $N=100$, $p=0,6$, esperados 36,48,16. En una muestra de 45 AA,30 Aa,25 aa, $p=\frac{90+30}{200}=0,6$, pero H observada 0,30. Una mezcla de dos poblaciones que se aparean internamente puede explicar la diferencia sin selección: si mitad tiene $p=0,9$ y mitad 0,3, media 0,6 y H promedio $\frac{2·0,9·0,1+2·0,3·0,7}{2}=0,30$. En general con pesos $w_i$, $ \bar p=\sum_i w_ip_i$, $\sum_i w_i=1$,
+Con $N=100$, $p=0,6$, esperados 36,48,16. En una muestra de 45 AA,30 Aa,25 aa, $p=\frac{90+30}{200}=0,6$, pero H observada 0,30. Una mezcla de dos poblaciones que se aparean internamente puede explicar la diferencia sin selección: si mitad tiene $p=0,9$ y mitad 0,3, media 0,6 y H promedio $\frac{2·0,9·0,1+2·0,3·0,7}{2}=0,30$. En general con pesos $w_i$, $\bar p=\sum_i w_ip_i$, $\sum_i w_i=1$,
 
 $$2\bar p(1-\bar p)-\sum_i 2w_ip_i(1-p_i)$$
 $$=2(\sum_i w_ip_i^2-\bar p^2).$$

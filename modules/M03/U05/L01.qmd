@@ -48,7 +48,22 @@ Durante meiosis I se separan homólogos y en II cromátidas. Para Aa, sin no dis
 ## Nivel riguroso
 
 ### 4. Reglas de probabilidad y cruce dihíbrido
-Si eventos mutuamente excluyentes ocurren con probabilidades p1,p2, la probabilidad de unión es suma. Para eventos independientes P(A∩B)=P(A)P(B). En AaBb×AaBb con dos loci que segregan independientemente, $P(A\_)$=3/4, $P(B\_)$=3/4; $P(A\_B\_)$=9/16. $A\_bb$: $3/4\times 1/4=\frac{3}{16}$. $aaB\_$: 3/16; aabb: 1/16. Suman 1. Este 9:3:3:1 requiere dominancia completa en ambos loci y ausencia de epistasis y selección. Para cruzamiento triple independiente, $P(aabbcc)=\left(\frac14\right)^3=\frac1{64}$ bajo heterocigotos en ambos padres. La independencia se justifica por orientación independiente de cromosomas distintos y transmisión sin sesgo (o aproximación de loci muy separados), no por mera presencia de genes diferentes.
+Si dos eventos mutuamente excluyentes tienen probabilidades $p_1,p_2$, la probabilidad de su unión es $p_1+p_2$. Para eventos independientes $C,D$, se cumple $P(C\cap D)=P(C)P(D)$.
+
+En el cruce $AaBb\times AaBb$, la notación genética $A\_$ significa que hay al menos un alelo dominante $A$: incluye $AA$ y $Aa$. El guion bajo ocupa la posición del segundo alelo, que puede ser $A$ o $a$; **no es un subíndice**. Análogamente, $B\_$ incluye $BB$ y $Bb$. Así, $A\_B\_$ abarca $AABB$, $AABb$, $AaBB$ y $AaBb$; $A\_bb$ incluye $AAbb$ y $Aabb$; $aaB\_$ incluye $aaBB$ y $aaBb$.
+
+Con segregación mendeliana, $P(A\_)=P(B\_)=\frac34$. Si ambos loci segregan independientemente:
+
+$$
+\begin{aligned}
+P(A\_B\_)&=\frac34\cdot\frac34=\frac9{16},\\
+P(A\_bb)&=\frac34\cdot\frac14=\frac3{16},\\
+P(aaB\_)&=\frac14\cdot\frac34=\frac3{16},\\
+P(aabb)&=\frac14\cdot\frac14=\frac1{16}.
+\end{aligned}
+$$
+
+Suman 1. Este 9:3:3:1 requiere dominancia completa en ambos loci y ausencia de epistasis y selección. Para cruzamiento triple independiente, $P(aabbcc)=\left(\frac14\right)^3=\frac1{64}$ bajo heterocigotos en ambos padres. La independencia se justifica por orientación independiente de cromosomas distintos y transmisión sin sesgo (o aproximación de loci muy separados), no por mera presencia de genes diferentes.
 
 ### 5. Número de descendientes de cierto fenotipo
 Con probabilidad p constante e independencia de n descendientes, la probabilidad de exactamente k es $\binom nk p^k(1-p)^{n-k}$. La derivación cuenta secuencias de k éxitos: elegir k posiciones entre n, cada patrón tiene probabilidad producto. $\binom nk=\frac{n!}{[k!(n-k)!]}$ porque permutaciones de k éxitos y n−k fracasos no distinguen patrón. Para $n=4$, $p=\frac{1}{4}$, exactamente uno: $4(1/4)(3/4)^3=\frac{27}{64}\approx 0,422$. Al menos uno: complemento de ninguno $1-(3/4)^4=\frac{175}{256≈0,684}$. La expectativa $np=1$ no implica que el valor más probable sea cierto. En casos humanos reales, se requieren datos genéticos, supuestos y contexto; no se usan ejemplos para asesoramiento.
@@ -76,7 +91,7 @@ En AaBb×Aabb con independencia, calcula P(aaBb) y P(fenotipo doble dominante) s
 <details>
 <summary>Solución paso a paso</summary>
 
-Locus A Aa×Aa: $P(aa)=\frac{1}{4}$, $P(A\_)$=3/4. Locus B Bb×bb: $P(Bb)=\frac{1}{2}$, $P(B\_)$=1/2. P(aaBb)=1/4×1/2=1/8. $P(A\_B\_)$$=3/4\times 1/2=\frac{3}{8}$. Verificar que producto requiere independencia.
+Locus A Aa×Aa: $P(aa)=\frac{1}{4}$, $P(A\_)=\frac34$. Locus B Bb×bb: $P(Bb)=\frac{1}{2}$, $P(B\_)=\frac12$. $P(aaBb)=\frac14\times\frac12=\frac18$. $P(A\_B\_)=\frac34\times\frac12=\frac38$. Verificar que producto requiere independencia.
 </details>
 
 ### 11. Ejercicios independientes

@@ -2,7 +2,7 @@
 import re
 
 RAW = re.compile(
-    r"[\w)\]]_[\w{(]|\^\{|[∫Σ∑∏]|\w\^\w|"
+    r"[\w)\]]_[\w{(]|\^\{|[∫Σ∑∏]|[\w)\]}]\^[\w(+-]|"
     r"\\(?:frac|dfrac|tfrac|sqrt|sum|prod|int|lim|begin|end|alpha|beta|gamma|"
     r"theta|lambda|sigma|mu|partial|mathbb|mathbf|mathrm|operatorname|bar|hat)\b"
 )
@@ -18,6 +18,13 @@ PROTECTED = re.compile(
 )
 
 def unwrapped_math(source):
-    masked = PROTECTED.sub(lambda m: re.sub(r"[^\n]", " ", m.group()), source)
-    return [(i, m.group()) for i, line in enumerate(masked.splitlines(), 1)
-            for m in RAW.finditer(line)]
+    issues = []
+    def mask(m):
+        token = m.group()
+        if token.startswith("$") and not token.startswith("$$") and token[1:-1] != token[1:-1].strip():
+            issues.append((source.count("\n", 0, m.start()) + 1, token))
+        return re.sub(r"[^\n]", " ", token)
+    masked = PROTECTED.sub(mask, source)
+    issues.extend((i, m.group()) for i, line in enumerate(masked.splitlines(), 1)
+                  for m in RAW.finditer(line))
+    return sorted(issues)

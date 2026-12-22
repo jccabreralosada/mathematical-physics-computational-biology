@@ -24,3 +24,17 @@ class TestPublishedNotation(unittest.TestCase):
         s="---\nfile_id: abc_def\n---\n\n~~~python\nx_i=2\n~~~\n$\\frac{x_i}{2}$\n[`ABC_12`](ref_file.qmd)\n"
         self.assertEqual(unwrapped_math(s), [])
         self.assertEqual(unwrapped_math(s+"x_i\n"),[(10,"x_i")])
+
+    def test_invalid_math_delimiters_and_group_exponent(self):
+        self.assertEqual(unwrapped_math(r"Área $A=16\pi $"), [(1, r"$A=16\pi $")])
+        self.assertEqual(unwrapped_math(r"$ \bar p=1$"), [(1, r"$ \bar p=1$")])
+        self.assertTrue(unwrapped_math("razón (1+E)^d"))
+        self.assertEqual(unwrapped_math("razón $(1+E)^d$"), [])
+    def test_rendered_prose_dollar_detection(self):
+        from scripts.validate import RenderedMath
+        parser=RenderedMath()
+        parser.feed(r'<main><p>Área $A=16$</p><span class="math inline">\(A=16\pi\)</span><pre>$x</pre><p><code>$code</code></p><details><p>$p$</p></details></main>')
+        self.assertEqual([x[1] for x in parser.issues], ["Área $A=16$", "$p$"])
+        parser=RenderedMath()
+        parser.feed(r'<main><p><span class="math inline">$x$</span></p></main>')
+        self.assertEqual(parser.issues, [])

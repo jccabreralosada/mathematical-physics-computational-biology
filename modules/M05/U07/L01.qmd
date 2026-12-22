@@ -77,7 +77,7 @@ $$
 Así insesgadez respecto a randomización no requiere normalidad de $Y$. Generalización a otras poblaciones requiere muestreo o supuestos adicionales. Observacionales no tienen esta garantía de asignación.
 
 ### 4. Lote y diseño factorial
-Supongamos $Y=\mu +\tau T+\gamma B+\epsilon $ con T,B indicadores 0/1. Si todas muestras control $B=0$ y todas tratadas $B=1$, entonces $T=B$ y modelo μ+(τ+γ)T. Cualquier par (τ+c,γ−c) predice lo mismo; diseño no identificable. Balance: en cada lote incluir ambas condiciones; diferencia dentro de cada lote elimina γ aditivo. Si interacción τ depende de B, introducir $\beta_{TB}TB$ y estimar efectos por lote; requiere réplicas y ambas condiciones. Modelo factorial 2×2 tiene medias μ, μ+τ, μ+γ, μ+τ+γ+ι. Interacción (diferencia de diferencias):
+Supongamos $Y=\mu +\tau T+\gamma B+\epsilon$ con T,B indicadores 0/1. Si todas muestras control $B=0$ y todas tratadas $B=1$, entonces $T=B$ y modelo μ+(τ+γ)T. Cualquier par (τ+c,γ−c) predice lo mismo; diseño no identificable. Balance: en cada lote incluir ambas condiciones; diferencia dentro de cada lote elimina γ aditivo. Si interacción τ depende de B, introducir $\beta_{TB}TB$ y estimar efectos por lote; requiere réplicas y ambas condiciones. Modelo factorial 2×2 tiene medias μ, μ+τ, μ+γ, μ+τ+γ+ι. Interacción (diferencia de diferencias):
 
 $$
 \iota=\bar Y_{11}-\bar Y_{10}-\bar Y_{01}+\bar Y_{00}.

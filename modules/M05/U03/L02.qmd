@@ -67,7 +67,7 @@ $$
 
 ### 4. Varianza y covarianza
 
-Con $\mu =E[X]$, $\operatorname{Var}(X)=E[(X-\mu )^{2}]=E[X^{2}]-\mu ^{2}$ al expandir y usar $E[X]=\mu $. $\operatorname{Var}(aX+b)=a^{2}\operatorname{Var}(X)$. 
+Con $\mu =E[X]$, $\operatorname{Var}(X)=E[(X-\mu )^{2}]=E[X^{2}]-\mu ^{2}$ al expandir y usar $\mathbb E[X]=\mu$. $\operatorname{Var}(aX+b)=a^{2}\operatorname{Var}(X)$. 
 
 $$
 \begin{aligned}

@@ -96,7 +96,7 @@ Para $C=20$ pF y $g=2$ nS, $\tau =\frac{20\times 10^{-12}}{2\times 10^{-9}}=0,01
 
 ### 6. Método numérico
 
-Euler para fuga: $V_{n+1}=V_n-(\Delta t/\tau)(V_n-E)$. La desviación se multiplica por $(1-\Delta t/\tau)$. Para convergencia requiere módulo menor a uno, es decir $0<dt<2\tau $. Para acercamiento monótono sin cambio de signo, $dt\le \tau $; para precisión normalmente dt mucho menor. Contrasta con solución exacta en notebook. Un $dt=3\tau $ produce factor −2 y divergencia, una falla numérica no inestabilidad física del modelo.
+Euler para fuga: $V_{n+1}=V_n-(\Delta t/\tau)(V_n-E)$. La desviación se multiplica por $(1-\Delta t/\tau)$. Para convergencia requiere módulo menor a uno, es decir $0<dt<2\tau$. Para acercamiento monótono sin cambio de signo, $dt\le \tau$; para precisión normalmente dt mucho menor. Contrasta con solución exacta en notebook. Un $dt=3\tau$ produce factor −2 y divergencia, una falla numérica no inestabilidad física del modelo.
 
 ## Nivel avanzado
 

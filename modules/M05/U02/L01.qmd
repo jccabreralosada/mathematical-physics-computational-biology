@@ -87,7 +87,7 @@ Verificamos que $v_1^Tv_2=\frac{1-1}{2}=0$. Multiplicar por $A$ estira tres vece
 
 ### 3. Simetría y ortogonalidad
 
-Para $A=A^{T}$, si $Av=\lambda v$, $Aw=\mu w$ con reales, entonces $v^{T}Aw=\mu v^{T}w$ y también $(Av)^{T}w=\lambda v^{T}w$. Restar: $(\lambda -\mu )v^{T}w=0$, por tanto $\lambda \ne \mu $ implica ortogonalidad. Para demostrar existencia de autovector real, maximizar q(x)=xᵀAx en esfera ||x||=1 (compacta, q continua). Sea v maximizador. Para w ortogonal a v, curva x(t)=(v+tw)/||v+tw|| tiene derivada w en $t=0$. Derivada de q es $2w^{T}Av=0$. Entonces Av no tiene componente perpendicular a v, es λv con $\lambda =v^{T}Av$. Complemento ortogonal invariante: si w⊥v, $v^{T}Aw=(Av)^{T}w=0$. Restringir A a este subespacio sigue siendo simétrica; repetir por inducción hasta dimensión uno. Así existe base ortonormal de autovectores, incluso cuando $\lambda$ se repite (teorema espectral simétrico).
+Para $A=A^{T}$, si $Av=\lambda v$, $Aw=\mu w$ con reales, entonces $v^{T}Aw=\mu v^{T}w$ y también $(Av)^{T}w=\lambda v^{T}w$. Restar: $(\lambda -\mu )v^{T}w=0$, por tanto $\lambda \ne \mu$ implica ortogonalidad. Para demostrar existencia de autovector real, maximizar q(x)=xᵀAx en esfera ||x||=1 (compacta, q continua). Sea v maximizador. Para w ortogonal a v, curva x(t)=(v+tw)/||v+tw|| tiene derivada w en $t=0$. Derivada de q es $2w^{T}Av=0$. Entonces Av no tiene componente perpendicular a v, es λv con $\lambda =v^{T}Av$. Complemento ortogonal invariante: si w⊥v, $v^{T}Aw=(Av)^{T}w=0$. Restringir A a este subespacio sigue siendo simétrica; repetir por inducción hasta dimensión uno. Así existe base ortonormal de autovectores, incluso cuando $\lambda$ se repite (teorema espectral simétrico).
 
 $$
 A=Q\Lambda Q^T,\qquad Q^TQ=I.
@@ -95,7 +95,7 @@ $$
 
 ### 4. Descomposición espectral y cociente de Rayleigh
 
-Apilar autovectores en Q, $AQ=Q\Lambda $ ⇒ $A=Q\Lambda Q^{T}$. Para $x=Qz$, $\|x\|^2=\sum_i z_i^2$ y $x^TAx=\sum_i\lambda_i z_i^2$. El cociente de Rayleigh es
+Apilar autovectores en Q, $AQ=Q\Lambda$ ⇒ $A=Q\Lambda Q^{T}$. Para $x=Qz$, $\|x\|^2=\sum_i z_i^2$ y $x^TAx=\sum_i\lambda_i z_i^2$. El cociente de Rayleigh es
 
 $$
 R_A(x)=\frac{x^TAx}{x^Tx}

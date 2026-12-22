@@ -232,7 +232,7 @@ X~N(50,5²). $P(45<X<60)=\Phi (2)-\Phi (-1)\approx 0,97725-0,15866=0,81859$. Par
 ### 11. Ejercicios independientes
 1. Para N(8,4), $P(X>10)$ y $P(X<6)$.
 2. Media de 16 variables i.i.d. $\mu =12$, $\sigma =4$: media y desviación estándar.
-3. Lognormal $x_{0}=1$, $\mu =0$, $\sigma ^{2}=\ln $ 2: media y mediana.
+3. Lognormal $x_{0}=1$, $\mu =0$, $\sigma^2=\ln 2$: media y mediana.
 4. Deduce la CDF normal desde erf y calcula la cola superior para una normal de media 10 y desviación 2 en $x=14$.
 
 <details>
