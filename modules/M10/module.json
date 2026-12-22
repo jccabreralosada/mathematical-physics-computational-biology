@@ -1,0 +1,365 @@
+{
+  "id": "M10",
+  "title": "Bulk RNA-seq",
+  "axis": "Fundamentos",
+  "curriculum_version": "3.1",
+  "study_hours": 30,
+  "prerequisites": [
+    {
+      "id": "M08",
+      "gate": "M08-g",
+      "objective_ids": [
+        "M08.U03.L01.O01",
+        "M08.U04.L01.O01"
+      ]
+    },
+    {
+      "id": "A11",
+      "gate": "A11-g GLM/conteos",
+      "objective_ids": []
+    },
+    {
+      "id": "A12",
+      "gate": "A12-g diseño",
+      "objective_ids": []
+    },
+    {
+      "id": "A13",
+      "gate": "A13-g PCA",
+      "objective_ids": []
+    }
+  ],
+  "units": [
+    {
+      "id": "M10.U01",
+      "title": "Diseño, medición y datos públicos",
+      "hours": 5,
+      "lesson_ids": [
+        "M10.U01.L01",
+        "M10.U01.L02"
+      ]
+    },
+    {
+      "id": "M10.U02",
+      "title": "Alineamiento y cuantificación",
+      "hours": 5,
+      "lesson_ids": [
+        "M10.U02.L01",
+        "M10.U02.L02"
+      ]
+    },
+    {
+      "id": "M10.U03",
+      "title": "Abundancia y normalización",
+      "hours": 5,
+      "lesson_ids": [
+        "M10.U03.L01",
+        "M10.U03.L02"
+      ]
+    },
+    {
+      "id": "M10.U04",
+      "title": "Diseño matricial, lote y exploración",
+      "hours": 5,
+      "lesson_ids": [
+        "M10.U04.L01",
+        "M10.U04.L02"
+      ]
+    },
+    {
+      "id": "M10.U05",
+      "title": "Modelos de conteo y expresión diferencial",
+      "hours": 5,
+      "lesson_ids": [
+        "M10.U05.L01",
+        "M10.U05.L02"
+      ]
+    },
+    {
+      "id": "M10.U06",
+      "title": "Visualización y proyecto integrador",
+      "hours": 5,
+      "lesson_ids": [
+        "M10.U06.L01",
+        "M10.U06.L02"
+      ]
+    }
+  ],
+  "required_objectives": [
+    "M10.U01.L01.O01",
+    "M10.U01.L01.O02",
+    "M10.U01.L01.O03",
+    "M10.U01.L02.O01",
+    "M10.U01.L02.O02",
+    "M10.U01.L02.O03",
+    "M10.U02.L01.O01",
+    "M10.U02.L01.O02",
+    "M10.U02.L01.O03",
+    "M10.U02.L02.O01",
+    "M10.U02.L02.O02",
+    "M10.U02.L02.O03",
+    "M10.U03.L01.O01",
+    "M10.U03.L01.O02",
+    "M10.U03.L01.O03",
+    "M10.U03.L02.O01",
+    "M10.U03.L02.O02",
+    "M10.U03.L02.O03",
+    "M10.U04.L01.O01",
+    "M10.U04.L01.O02",
+    "M10.U04.L01.O03",
+    "M10.U04.L02.O01",
+    "M10.U04.L02.O02",
+    "M10.U04.L02.O03",
+    "M10.U05.L01.O01",
+    "M10.U05.L01.O02",
+    "M10.U05.L01.O03",
+    "M10.U05.L02.O01",
+    "M10.U05.L02.O02",
+    "M10.U05.L02.O03",
+    "M10.U06.L01.O01",
+    "M10.U06.L01.O02",
+    "M10.U06.L01.O03",
+    "M10.U06.L02.O01",
+    "M10.U06.L02.O02",
+    "M10.U06.L02.O03"
+  ],
+  "source_ids": [
+    "deseq_docs",
+    "edger_docs",
+    "fastqc_docs",
+    "featurecounts_docs",
+    "galaxy_rna",
+    "geo_seq",
+    "hbc_dge",
+    "hisat_docs",
+    "limma_docs",
+    "multiqc_docs",
+    "rnaseq_workflow",
+    "salmon_docs",
+    "sra_counts",
+    "star_docs"
+  ],
+  "project_ids": [
+    "M10.P01"
+  ],
+  "coverage": [
+    {
+      "topic": "Distinguir transcriptoma agregado, muestra y unidad experimental",
+      "lesson_ids": [
+        "M10.U01.L01"
+      ]
+    },
+    {
+      "topic": "Formular estimando y diseño con réplicas",
+      "lesson_ids": [
+        "M10.U01.L01"
+      ]
+    },
+    {
+      "topic": "Identificar composición, confusión y límites de interpretación",
+      "lesson_ids": [
+        "M10.U01.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir acceso de estudio, muestra y corrida",
+      "lesson_ids": [
+        "M10.U01.L02"
+      ]
+    },
+    {
+      "topic": "Auditar metadatos, conteos y denominadores de QC",
+      "lesson_ids": [
+        "M10.U01.L02"
+      ]
+    },
+    {
+      "topic": "Detectar lote, exclusiones y limitaciones de datos públicos",
+      "lesson_ids": [
+        "M10.U01.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir genoma, transcriptoma y uniones exónicas",
+      "lesson_ids": [
+        "M10.U02.L01"
+      ]
+    },
+    {
+      "topic": "Calcular operaciones de alineamiento con intrones",
+      "lesson_ids": [
+        "M10.U02.L01"
+      ]
+    },
+    {
+      "topic": "Evaluar orientación, versiones y ambigüedad",
+      "lesson_ids": [
+        "M10.U02.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir conteo de genes y estimación de transcritos",
+      "lesson_ids": [
+        "M10.U02.L02"
+      ]
+    },
+    {
+      "topic": "Calcular asignación ambigua y expectativa",
+      "lesson_ids": [
+        "M10.U02.L02"
+      ]
+    },
+    {
+      "topic": "Evaluar evidencia de isoformas y métodos alternativos",
+      "lesson_ids": [
+        "M10.U02.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir abundancias y conteos",
+      "lesson_ids": [
+        "M10.U03.L01"
+      ]
+    },
+    {
+      "topic": "Derivar CPM, FPKM y TPM",
+      "lesson_ids": [
+        "M10.U03.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar composición y comparaciones válidas",
+      "lesson_ids": [
+        "M10.U03.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir ajuste de biblioteca y transformación",
+      "lesson_ids": [
+        "M10.U03.L02"
+      ]
+    },
+    {
+      "topic": "Calcular factores mediana de cocientes",
+      "lesson_ids": [
+        "M10.U03.L02"
+      ]
+    },
+    {
+      "topic": "Examinar TMM y fallos por composición",
+      "lesson_ids": [
+        "M10.U03.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir lote, covariable, confusor e interacción",
+      "lesson_ids": [
+        "M10.U04.L01"
+      ]
+    },
+    {
+      "topic": "Demostrar identificabilidad de un diseño balanceado",
+      "lesson_ids": [
+        "M10.U04.L01"
+      ]
+    },
+    {
+      "topic": "Evaluar modelos con dependencia y contrastes",
+      "lesson_ids": [
+        "M10.U04.L01"
+      ]
+    },
+    {
+      "topic": "Distinguir exploración de prueba inferencial",
+      "lesson_ids": [
+        "M10.U04.L02"
+      ]
+    },
+    {
+      "topic": "Derivar puntuaciones PCA de una matriz centrada",
+      "lesson_ids": [
+        "M10.U04.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar patrones de calidad y lote sin selección circular",
+      "lesson_ids": [
+        "M10.U04.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir conteos, media, dispersión y vínculo",
+      "lesson_ids": [
+        "M10.U05.L01"
+      ]
+    },
+    {
+      "topic": "Derivar varianza de mezcla gamma–Poisson",
+      "lesson_ids": [
+        "M10.U05.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar offset, fold change y limitaciones",
+      "lesson_ids": [
+        "M10.U05.L01"
+      ]
+    },
+    {
+      "topic": "Comparar inferencia diferencial de los tres métodos",
+      "lesson_ids": [
+        "M10.U05.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar coeficiente, contraste, intervalos y ajuste BH",
+      "lesson_ids": [
+        "M10.U05.L02"
+      ]
+    },
+    {
+      "topic": "Reproducir análisis y evaluar concordancia sin circularidad",
+      "lesson_ids": [
+        "M10.U05.L02"
+      ]
+    },
+    {
+      "topic": "Distinguir MA, volcano, heatmap y gráfico de muestras",
+      "lesson_ids": [
+        "M10.U06.L01"
+      ]
+    },
+    {
+      "topic": "Calcular coordenadas y escalas de visualización",
+      "lesson_ids": [
+        "M10.U06.L01"
+      ]
+    },
+    {
+      "topic": "Interpretar resultados sin circularidad ni inferencias clínicas indebidas",
+      "lesson_ids": [
+        "M10.U06.L01"
+      ]
+    },
+    {
+      "topic": "Diseñar un contraste de expresión relativo con lote balanceado",
+      "lesson_ids": [
+        "M10.U06.L02"
+      ]
+    },
+    {
+      "topic": "Ejecutar normalización, diseño e inferencia reproducibles",
+      "lesson_ids": [
+        "M10.U06.L02"
+      ]
+    },
+    {
+      "topic": "Interpretar controles, sensibilidad y límites biomédicos",
+      "lesson_ids": [
+        "M10.U06.L02"
+      ]
+    }
+  ],
+  "status": "in_review",
+  "content_version": "0.1.0"
+}

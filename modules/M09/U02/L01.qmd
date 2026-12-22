@@ -1,0 +1,122 @@
+---
+id: "M09.U02.L01"
+title: "Grafos de De Bruijn y caminos eulerianos"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 180
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M09.U01.L02"]
+objectives: [{"id": "M09.U02.L01.O01", "level": "fundamental", "critical": true, "description": "Construir un grafo dirigido a partir de palabras"}, {"id": "M09.U02.L01.O02", "level": "rigorous", "critical": true, "description": "Demostrar la reconstrucción por un camino de aristas"}, {"id": "M09.U02.L01.O03", "level": "advanced", "critical": false, "description": "Diferenciar multiplicidad genómica y cobertura de lecturas"}]
+sources: ["pevzner_graph", "spades_docs"]
+assets: ["assets/m09/l03.png"]
+labs: ["M09.LAB02"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M09](../index.qmd) › [U02](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M09.U02.L01 · 180 min orientativos.** Consulta la ruta y los prerrequisitos de [este módulo](../index.qmd).
+
+- Construir un grafo dirigido a partir de palabras.
+- Demostrar la reconstrucción por un camino de aristas.
+- Diferenciar multiplicidad genómica y cobertura de lecturas.
+
+## Nivel fundamental
+
+### 1. Motivación
+Una palabra de longitud k (k-mer) codifica contexto local. En un grafo dirigido, vértices son palabras de longitud $k-1$ y cada palabra de longitud k conecta su prefijo con su sufijo. Esta convención usa aristas como k-mers, no como lecturas completas.
+
+### 2. Ejemplo
+ACGTA con k=3 produce ACG, CGT, GTA. Vértices AC, CG, GT, TA; aristas AC→CG→GT→TA. Un camino que utiliza cada arista una sola vez se llama recorrido euleriano (Eulerian trail); admite aristas paralelas según multiplicidad.
+
+![Grafo dirigido de palabras de longitud tres.](../../../assets/m09/l03.png){fig-alt="Grafo dirigido de palabras de longitud tres."}
+
+## Nivel riguroso
+
+### 3. Demostración constructiva
+Sea un camino de $m$ aristas con vértices $v_0,\ldots,v_m$. Inicia con el primer vértice de longitud $k-1$ y agrega la última letra del siguiente vértice por cada arista. Por definición, prefijo y sufijo de cada k-mer coinciden con los dos vértices; por inducción, el k-mer que termina en cada paso es precisamente la arista original.
+
+$$
+L=(k-1)+m.
+$$
+
+Si las multiplicidades son las de una única cadena y se recorren todas, se obtiene una cadena compatible con ese multiconjunto. Compatibilidad no implica unicidad.
+
+### 4. Balance
+En cada vértice intermedio, cada entrada tiene salida correspondiente. En un recorrido abierto, el inicio tiene grado de salida menos entrada igual a 1; final igual a −1; resto 0. Además debe haber conectividad no dirigida entre vértices con aristas. Con balance y conectividad, se puede cerrar con una arista artificial de final a inicio; un ciclo euleriano se construye consumiendo caminos cerrados y empalmándolos hasta agotar aristas. Retirar la arista artificial da recorrido abierto. A08 desarrolla los teoremas generales.
+
+### 5. Multiplicidades
+Si la misma lectura se observa diez veces, sus aristas aparecen diez veces. La multiplicidad de una arista observada no es necesariamente número de apariciones en genoma. Un ensamblador estima contexto y cobertura, simplifica grafo y conserva incertidumbre.
+
+### 6. Algoritmo verificable
+Hierholzer: mantener pila del camino, consumir una arista saliente; cuando no hay salida, desapilar a la lista inversa. Al invertir, comprobar multiconjunto exacto de aristas. Si falla, no aceptar reconstrucción. La implementación docente escanea aristas, no es lineal optimizada.
+
+## Nivel avanzado
+
+### 7. Elección de k
+k pequeño conecta contextos comunes y puede colapsar repeticiones; k grande exige cobertura de palabras largas y es más sensible a errores. Una sustitución puede afectar hasta k palabras consecutivas.
+
+### 8. Aplicación
+En un grafo artificial, burbujas (caminos alternativos entre dos nodos) pueden provenir de variantes o errores; la observación sola no decide entre ambos.
+
+### 9. Transferencia
+Usa `edges` y `euler_spell` con ACGTA, k=3. Verifica aristas y reconstrucción; contrasta caso desconectado.
+
+### 10. Lecturas y evidencia
+
+[@pevzner_graph] · [@spades_docs]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+ACG y CGA con k=3 forman AC→CG→GA; la reconstrucción ACGA tiene $2+2=4$ letras.
+
+### 12. Práctica independiente
+Reconstruye los k-mers AAC, ACC, CCT, CTG. Identifica vértices inicial y final y longitud.
+
+<details>
+<summary>Solución razonada</summary>
+
+AA→AC→CC→CT→TG; inicio AA, final TG, cadena AACCTG, longitud $2+4=6$. La solución solo asegura compatibilidad.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [la práctica de U02](../lab.qmd#u02). Guarda entradas, parámetros, resultado y una comprobación con entrada distinta.
+
+### 14. Evaluación formal
+
+Los tres objetivos se evaluarán con ejemplos inéditos, cálculo razonado y defensa de interpretación y reproducibilidad. La evaluación y sus soluciones formales se reservan al seguimiento privado tras la autorización de estudio.
+
+### 15. Cierre y continuidad
+
+Reconstruye el argumento sin mirar la solución, explica la hipótesis principal y comprueba un caso límite. Revisa [formulario y vocabulario](../review.qmd) los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U02 · Grafos y calidad de ensamblaje](index.qmd)
+
+[Siguiente: L02 · Calidad de ensamblaje: N50, QUAST y BUSCO →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -1,0 +1,126 @@
+---
+id: "M10.U03.L01"
+title: "Conteos, CPM, FPKM y TPM"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M10.U02.L02"]
+objectives: [{"id": "M10.U03.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir abundancias y conteos"}, {"id": "M10.U03.L01.O02", "level": "rigorous", "critical": true, "description": "Derivar CPM, FPKM y TPM"}, {"id": "M10.U03.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar composición y comparaciones válidas"}]
+sources: ["salmon_docs", "rnaseq_workflow", "hbc_dge"]
+assets: ["assets/m10/l05.png"]
+labs: ["M10.LAB03"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M10](../index.qmd) › [U03](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M10.U03.L01 · 150 min orientativos.** Consulta la ruta y los prerrequisitos de [este módulo](../index.qmd).
+
+- Distinguir abundancias y conteos.
+- Derivar CPM, FPKM y TPM.
+- Interpretar composición y comparaciones válidas.
+
+## Nivel fundamental
+
+### 1. Motivación
+Un conteo de fragmentos depende de abundancia, longitud y profundidad. CPM (counts per million) divide por volumen de biblioteca; FPKM (fragments per kilobase per million) corrige longitud y volumen; TPM (transcripts per million) normaliza tasas por longitud para suma fija. Son cantidades relativas, no moléculas absolutas por célula.
+
+### 2. Denominadores
+Para n genes, conteos $K_i$, longitud positiva en kb $L_i$ y $N=\sum_i K_i>0$ en conjunto elegible, RPK es $R_i=K_i/L_i$.
+
+$$
+\begin{aligned}
+\mathrm{CPM}_i&=10^6\frac{K_i}{N},\\
+\mathrm{FPKM}_i&=10^6\frac{R_i}{N},\\
+\mathrm{TPM}_i&=10^6\frac{R_i}{\sum_j R_j}.
+\end{aligned}
+$$
+
+En práctica FPKM requiere conteo de fragmentos; RPKM cuenta lecturas. Salmon usa longitudes efectivas que incorporan compatibilidad con tamaños de fragmento.
+
+![Comparación CPM, FPKM y TPM de dos genes.](../../../assets/m10/l05.png){fig-alt="Comparación CPM, FPKM y TPM de dos genes."}
+
+## Nivel riguroso
+
+### 3. Propiedad
+Sumando TPM, factor común y numerador igual a denominador: suma un millón para conjunto definido. CPM también suma un millón bajo N definido como suma. FPKM no tiene esa propiedad, porque numerador suma tasas por longitud y denominador conteos.
+
+### 4. Ejemplo
+Dos genes con 100 fragmentos cada uno y longitudes 1 y 2 kb; RPK 100 y 50. CPM 500 000 cada uno; FPKM 500 000 y 250 000; TPM aproximadamente 666 667 y 333 333. No comparar como si fuese la misma unidad.
+
+### 5. Composición
+Si un gen muy abundante duplica sus moléculas, otros pueden bajar en TPM aunque su abundancia absoluta permanezca igual. Sin escala externa, los datos relativos no identifican cambio global de ARN por célula.
+
+### 6. Control
+Informar conjunto usado, definición de longitud y fragmentos, anotación y unidades. Comparar entre muestras tras estrategia apropiada. Para expresión diferencial con modelos de conteo, usar conteos y factores/offsets, no TPM o FPKM como si tuvieran varianza de conteo.
+
+## Nivel avanzado
+
+### 7. Generalización
+En transcritos solapados, longitud efectiva y estimación de fragmentos dependen de modelo y muestra. Resumir por gen requiere considerar cambios de isoformas.
+
+### 8. Aplicación
+TPM alto en tejido no implica mayor expresión por célula de un subtipo específico, ni mayor cantidad de proteína.
+
+### 9. Transferencia
+Ejecuta abundance y verifica sumas. Multiplica todos los conteos de una muestra por dos: CPM y TPM no cambian bajo modelo, ni FPKM si N se duplica.
+
+### 10. Lecturas y evidencia
+
+[@salmon_docs] · [@rnaseq_workflow] · [@hbc_dge]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+Conteos 60 y 40, longitudes ambas 1 kb: CPM y TPM 600 000 y 400 000.
+
+### 12. Práctica independiente
+Conteos 40 y 60, longitudes 1 y 3 kb. Calcula TPM, CPM y FPKM.
+
+<details>
+<summary>Solución razonada</summary>
+
+RPK 40 y 20; TPM 666 666,7 y 333 333,3; CPM 400 000 y 600 000; FPKM 400 000 y 200 000. TPM favorece al primero al corregir longitud.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [la práctica de U03](../lab.qmd#u03). Guarda entradas, parámetros, resultado y una comprobación con entrada distinta.
+
+### 14. Evaluación formal
+
+Los tres objetivos se evaluarán con ejemplos inéditos, cálculo razonado y defensa de interpretación y reproducibilidad. La evaluación y sus soluciones formales se reservan al seguimiento privado tras la autorización de estudio.
+
+### 15. Cierre y continuidad
+
+Reconstruye el argumento sin mirar la solución, explica la hipótesis principal y comprueba un caso límite. Revisa [formulario y vocabulario](../review.qmd) los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U03 · Abundancia y normalización](index.qmd)
+
+[Siguiente: L02 · Normalización por tamaño y composición →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

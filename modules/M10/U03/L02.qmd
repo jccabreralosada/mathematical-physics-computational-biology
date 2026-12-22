@@ -1,0 +1,122 @@
+---
+id: "M10.U03.L02"
+title: "Normalización por tamaño y composición"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M10.U03.L01"]
+objectives: [{"id": "M10.U03.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir ajuste de biblioteca y transformación"}, {"id": "M10.U03.L02.O02", "level": "rigorous", "critical": true, "description": "Calcular factores mediana de cocientes"}, {"id": "M10.U03.L02.O03", "level": "advanced", "critical": false, "description": "Examinar TMM y fallos por composición"}]
+sources: ["deseq_docs", "edger_docs", "rnaseq_workflow"]
+assets: ["assets/m10/l06.png"]
+labs: ["M10.LAB03"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M10](../index.qmd) › [U03](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M10.U03.L02 · 150 min orientativos.** Consulta la ruta y los prerrequisitos de [este módulo](../index.qmd).
+
+- Distinguir ajuste de biblioteca y transformación.
+- Calcular factores mediana de cocientes.
+- Examinar TMM y fallos por composición.
+
+## Nivel fundamental
+
+### 1. Motivación
+Dos bibliotecas pueden tener distinta profundidad o composición. Un factor de escala permite modelar recuentos esperados relativos. No devuelve abundancia absoluta ni elimina lotes; se usa como offset en el modelo, no como evidencia de que muestras sean iguales.
+
+### 2. Mediana de cocientes
+Para conteos positivos de todos los j de un gen i, media geométrica
+
+$$
+g_i=\exp\left(\frac{1}{n}\sum_{j=1}^n\ln K_{ij}\right).
+$$
+
+Factor por muestra $s_j=\operatorname{mediana}_i(K_{ij}/g_i)$. El método clásico excluye filas con cero en algún j; hay variantes de estimación de DESeq2 para conteos dispersos. Si no queda ninguna fila positiva, el caso clásico no es aplicable.
+
+![Conteos antes y después del ajuste de escala en el caso proporcional.](../../../assets/m10/l06.png){fig-alt="Conteos antes y después del ajuste de escala en el caso proporcional."}
+
+## Nivel riguroso
+
+### 3. Derivación de proporcionalidad
+Si $K_{ij}=a_i b_j$ para genes invariantes con valores positivos, entonces $g_i=a_i(\prod_j b_j)^{1/n}$. Cociente es $b_j/(\prod_j b_j)^{1/n}$ para todos los genes invariantes. Si son mayoría, mediana recupera escala relativa ideal aunque otros genes cambien.
+
+### 4. Ejemplo
+Dos muestras, tres genes (10,20), (20,40), (40,80). Medias geométricas primer gen $10\sqrt2$ y análogas. Factores $1/\sqrt2$ y $\sqrt2$. Conteos normalizados del primer gen ambos $10\sqrt2$. La magnitud global es convencional.
+
+### 5. TMM
+TMM (trimmed mean of M-values) de edgeR estima cambios relativos de composición comparando log-cocientes entre muestras después de excluir extremos de log-cociente y abundancia, con pesos de precisión según método. Combinado con tamaños de biblioteca genera tamaños efectivos. No es la mediana de cocientes ni la división por TPM.
+
+### 6. Fallos
+Si la mayoría de genes cambia en la misma dirección, la normalización relativa puede ocultar cambio global. Controles externos (spike-ins, moléculas de referencia añadidas) pueden aportar escala bajo supuestos específicos; no bastan sin calibración y diseño.
+
+## Nivel avanzado
+
+### 7. Distinción
+Normalización para modelo preserva conteos en respuesta con offset; transformación log o estabilizadora de varianza sirve para exploración. No confundir transformación exploratoria con normalización probabilística.
+
+### 8. Aplicación
+Entre tejidos, composición transcriptómica distinta puede alterar factores. En células inmunes estimuladas, cambios globales de ARN hacen especialmente necesario revisar supuestos de escala.
+
+### 9. Transferencia
+Ejecuta `size_factors`, añade una fila excepcional y compara mediana con total de conteos. Prueba matriz con todos los genes con ceros.
+
+### 10. Lecturas y evidencia
+
+[@deseq_docs] · [@edger_docs] · [@rnaseq_workflow]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+(5,15), (10,30), (20,60): factores $1/\sqrt3$ y $\sqrt3$ si todos son proporcionales.
+
+### 12. Práctica independiente
+(10,20), (20,40), (20,400). Calcula factores clásicos. ¿Qué sucedería si dos de los tres genes aumentan desproporcionadamente?
+
+<details>
+<summary>Solución razonada</summary>
+
+Primeras dos filas dan cocientes 0,7071 y 1,4142; tercera 0,2236 y 4,4721. Mediana 0,7071 y 1,4142. Si mayoría cambia, mediana puede absorber cambio biológico.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [la práctica de U03](../lab.qmd#u03). Guarda entradas, parámetros, resultado y una comprobación con entrada distinta.
+
+### 14. Evaluación formal
+
+Los tres objetivos se evaluarán con ejemplos inéditos, cálculo razonado y defensa de interpretación y reproducibilidad. La evaluación y sus soluciones formales se reservan al seguimiento privado tras la autorización de estudio.
+
+### 15. Cierre y continuidad
+
+Reconstruye el argumento sin mirar la solución, explica la hipótesis principal y comprueba un caso límite. Revisa [formulario y vocabulario](../review.qmd) los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Conteos, CPM, FPKM y TPM](L01.qmd)
+
+[Siguiente: U04 · Diseño matricial, lote y exploración →](../U04/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

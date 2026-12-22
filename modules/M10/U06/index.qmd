@@ -1,0 +1,41 @@
+---
+title: "Visualización y proyecto integrador"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M10](../index.qmd) › U06
+:::
+
+<!-- study-location:end -->
+
+**M10.U06 · 5 horas orientativas.**
+
+- [Visualización, efecto y evidencia biológica](L01.qmd) (150 min)
+- [Proyecto: contraste bulk control/enfermedad sintético](L02.qmd) (150 min)
+
+## Objetivos y síntesis
+
+- Distinguir MA, volcano, heatmap y gráfico de muestras.
+- Calcular coordenadas y escalas de visualización.
+- Interpretar resultados sin circularidad ni inferencias clínicas indebidas.
+- Diseñar un contraste de expresión relativo con lote balanceado.
+- Ejecutar normalización, diseño e inferencia reproducibles.
+- Interpretar controles, sensibilidad y límites biomédicos.
+
+## Transferencia
+
+Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u06) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · DESeq2, edgeR, limma-voom y expresión diferencial](../U05/L02.qmd)
+
+[Siguiente: L01 · Visualización, efecto y evidencia biológica →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

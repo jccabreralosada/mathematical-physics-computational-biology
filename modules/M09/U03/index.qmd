@@ -1,0 +1,41 @@
+---
+title: "Anotación y genómica comparativa"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M09](../index.qmd) › U03
+:::
+
+<!-- study-location:end -->
+
+**M09.U03 · 6 horas orientativas.**
+
+- [Anotación estructural y funcional](L01.qmd) (180 min)
+- [Ortología, paralogía y sintenia](L02.qmd) (180 min)
+
+## Objetivos y síntesis
+
+- Distinguir características genómicas y función inferida.
+- Convertir coordenadas y comprobar longitudes.
+- Evaluar evidencia y límites de anotación.
+- Distinguir homología, ortología, paralogía y sintenia.
+- Interpretar un árbol con duplicación y especiación.
+- Evaluar métodos de agrupación y anotación comparativa.
+
+## Transferencia
+
+Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u03) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Calidad de ensamblaje: N50, QUAST y BUSCO](../U02/L02.qmd)
+
+[Siguiente: L01 · Anotación estructural y funcional →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

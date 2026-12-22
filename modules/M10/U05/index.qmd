@@ -1,0 +1,41 @@
+---
+title: "Modelos de conteo y expresión diferencial"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M10](../index.qmd) › U05
+:::
+
+<!-- study-location:end -->
+
+**M10.U05 · 5 horas orientativas.**
+
+- [Modelos de conteo: Poisson y binomial negativa](L01.qmd) (150 min)
+- [DESeq2, edgeR, limma-voom y expresión diferencial](L02.qmd) (150 min)
+
+## Objetivos y síntesis
+
+- Distinguir conteos, media, dispersión y vínculo.
+- Derivar varianza de mezcla gamma–Poisson.
+- Interpretar offset, fold change y limitaciones.
+- Comparar inferencia diferencial de los tres métodos.
+- Interpretar coeficiente, contraste, intervalos y ajuste BH.
+- Reproducir análisis y evaluar concordancia sin circularidad.
+
+## Transferencia
+
+Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u05) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · PCA y exploración de expresión](../U04/L02.qmd)
+
+[Siguiente: L01 · Modelos de conteo: Poisson y binomial negativa →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

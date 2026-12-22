@@ -1,0 +1,82 @@
+---
+title: "Repaso y formulario M09"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M09](index.qmd) › Repaso y formulario
+:::
+
+<!-- study-location:end -->
+
+## U01–U02: genoma, ensamblaje y calidad
+
+**Vocabulario:** haplotipo, fase, contig (secuencia contigua), scaffold (andamio), ensamblaje de novo (desde cero), OLC (solapamiento, organización y consenso), k-mer (palabra de k bases), recorrido euleriano (cada arista una vez), N50 (longitud al alcanzar mitad de bases), NG50 (denominador externo), BUSCO (ortólogos conservados esperados), QUAST (métricas de calidad).
+
+- Solapamiento ideal: $L=a+b-o$.
+- Recorrido de m aristas de k-mers: $L=(k-1)+m$; multiplicidad genómica no es frecuencia de lecturas.
+- N50: longitud al alcanzar la mitad de suma de contigs; NG50 usa tamaño esperado. No miden corrección.
+
+## U03–U04: anotación y diversidad
+
+**Vocabulario:** CDS (región codificante), UTR (región no traducida), ORF (marco abierto de lectura), GFF3 (anotación de características), BED (intervalos base cero), ortología (divergencia por especiación), paralogía (por duplicación), sintenia (contexto conservado), pangenoma, núcleo, accesorio, burbuja (rutas alternativas), fase.
+
+- GFF3 a BED: $[a,b]_1\mapsto[a-1,b)_0$, misma longitud $b-a+1$.
+- Núcleo/intersección y pangenoma/unión:
+
+$$
+C=\bigcap_i G_i,\qquad P=\bigcup_i G_i,\qquad A=P\setminus C.
+$$
+
+- Jaccard: $J=|G\cap H|/|G\cup H|$, unión no vacía.
+- Un grafo de secuencias requiere rutas observadas para distinguir fase.
+
+## U05–U06: variantes, frecuencias y asociación
+
+**Vocabulario:** SNV (variante de una base), indel (inserción/deleción), SV (variante estructural), VCF (formato de llamada de variantes), GT (genotipo), DP (profundidad), AD (profundidades alélicas), ALT (alelo alternativo), MAF (frecuencia del menor), LD (desequilibrio de ligamiento), GWAS (estudio de asociación de genoma completo).
+
+$$
+\begin{aligned}
+\ell(g)&=a\ln p_g+(n-a)\ln(1-p_g),\\
+\hat p&=\frac{\sum_i g_i}{2n},\\
+D&=p_{AB}-p_Ap_B,\\
+r^2&=\frac{D^2}{p_A(1-p_A)p_B(1-p_B)}.
+\end{aligned}
+$$
+
+Primera fórmula supone error binario e independencia; segunda usa genotipos diploides llamados; LD requiere marginales no monomórficas. GWAS: ajustar covariables, parentesco, estructura y multiplicidad; no causalidad automática.
+
+## U07: filogenómica
+
+**Vocabulario:** MSA (alineamiento múltiple), partición (bloque con modelo declarado), clado (grupo de ancestro y descendientes), bootstrap (remuestreo), árbol de genes y especies, soporte.
+
+$$
+d_p(x,y)=\frac{\#\text{diferencias}}{\#\text{sitios comparables}}.
+$$
+
+Árbol con soporte no demuestra historia única; controla calidad, ortología, discordancia y modelos.
+
+## Recuperación activa
+
+1. Reconstruye cadena con k-mers, prueba caso desconectado y deriva longitud.
+2. Calcula N50 y NG50 y diseña un contraejemplo de falsa unión.
+3. Convierte coordenadas, distingue relaciones de homología y construye pangenoma.
+4. Explica rutas observadas y no observadas de un grafo de secuencias.
+5. Compara genotipos por verosimilitud, calcula frecuencia y LD con denominadores.
+6. Justifica controles de GWAS, multiplica pruebas y explica diferencia de árbol de genes/especies.
+7. Reproduce proyecto, cambia entrada y documenta limitación.
+
+La evaluación formal requiere puertas M04, M08, A08-g y A11-g definidas en el currículo, además de objetivos críticos. No se otorga dominio por práctica guiada.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Laboratorio y proyecto](lab.qmd)
+
+[Siguiente: Bibliografía y recursos →](resources.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

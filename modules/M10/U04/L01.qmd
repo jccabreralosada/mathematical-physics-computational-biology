@@ -1,0 +1,130 @@
+---
+id: "M10.U04.L01"
+title: "Lote, diseño matricial y contrastes"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M10.U03.L02"]
+objectives: [{"id": "M10.U04.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir lote, covariable, confusor e interacción"}, {"id": "M10.U04.L01.O02", "level": "rigorous", "critical": true, "description": "Demostrar identificabilidad de un diseño balanceado"}, {"id": "M10.U04.L01.O03", "level": "advanced", "critical": false, "description": "Evaluar modelos con dependencia y contrastes"}]
+sources: ["deseq_docs", "rnaseq_workflow", "hbc_dge"]
+assets: ["assets/m10/l07.png"]
+labs: ["M10.LAB04"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M10](../index.qmd) › [U04](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M10.U04.L01 · 150 min orientativos.** Consulta la ruta y los prerrequisitos de [este módulo](../index.qmd).
+
+- Distinguir lote, covariable, confusor e interacción.
+- Demostrar identificabilidad de un diseño balanceado.
+- Evaluar modelos con dependencia y contrastes.
+
+## Nivel fundamental
+
+### 1. Motivación
+Lote (batch) es conjunto procesado en condiciones técnicas compartidas; puede introducir variación sistemática. Si coincide exactamente con condición biológica, el efecto técnico y biológico no son separables de los datos. Corrección posterior no inventa comparaciones que faltan.
+
+### 2. Matriz de diseño
+Sea condición c, lote b codificados 0/1. Modelo aditivo con intercepto, efecto condición y efecto lote. Diseño balanceado con una fila por celda (replicadas en práctica):
+
+$$
+X=\begin{pmatrix}
+1&0&0\\1&1&0\\1&0&1\\1&1&1
+\end{pmatrix}.
+$$
+
+Filas son muestras, columnas intercepto, condición, lote.
+
+![Matrices de diseño balanceada y confundida.](../../../assets/m10/l07.png){fig-alt="Matrices de diseño balanceada y confundida."}
+
+## Nivel riguroso
+
+### 3. Demostración
+Si $X\mathbf a=0$, primera fila fuerza $a_0=0$, segunda $a_1=0$, tercera $a_2=0$. Núcleo trivial, rango 3. Si c=b, columnas segunda y tercera iguales, vector $(0,1,-1)^T$ pertenece al núcleo; parámetros no identificables. M06 y M05 contienen álgebra y regresión.
+
+### 4. Contraste
+Para modelo con predictor lineal $\eta=\beta_0+\beta_cc+\beta_bb$, cambio de c de 0 a 1 con lote fijo:
+
+$$
+\eta(1,b)-\eta(0,b)=\beta_c.
+$$
+
+Si hay interacción c por b, contraste depende de lote. Decidir si interesa promedio, efecto específico o interacción y especificar contraste; no incluir término solo al observar un resultado llamativo.
+
+### 5. Diseño emparejado
+Si donante aporta ambas condiciones, incluir donante como bloque cuando identificable; se estima comparación dentro de donante. Si cada donante solo tiene una condición, introducir un indicador para cada donante junto con condición puede producir rango deficiente. Un modelo mixto puede requerir teoría A11.
+
+### 6. Práctica computacional
+En R, model.matrix construye diseño y qr da rango. En Python el modelo docente usa eliminación gaussiana con tolerancia. Comprobar rango antes del ajuste; también revisar grados de libertad, replicación y colinealidad aproximada.
+
+## Nivel avanzado
+
+### 7. Límites
+Ajustar por un mediador puede cambiar estimando; ajustar por variable afectada por selección puede sesgar. No confundir corrección de lote para figura con modificación de la matriz utilizada para inferencia.
+
+### 8. Aplicación
+Muestras control en laboratorio A y casos en laboratorio B: lote y condición confundidos. Conseguir controles/casos en ambos lotes o rediseñar estudio antes de afirmar firma de enfermedad.
+
+### 9. Transferencia
+Evalúa rango con `full_rank`, compara diseño equilibrado y confundido. A12-g permanece obligatorio.
+
+### 10. Lecturas y evidencia
+
+[@deseq_docs] · [@rnaseq_workflow] · [@hbc_dge]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+Filas (1,0,0),(1,1,1): rango a lo sumo dos; condición y lote indistinguibles.
+
+### 12. Práctica independiente
+Tres filas (1,0,0),(1,1,0),(1,0,1). ¿Rango? ¿Suficiente para estimar dispersión entre réplicas?
+
+<details>
+<summary>Solución razonada</summary>
+
+Rango 3 por argumento anterior, pero n=3 y tres coeficientes dejan cero grados de libertad residuales. Identificabilidad no equivale a diseño adecuado.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [la práctica de U04](../lab.qmd#u04). Guarda entradas, parámetros, resultado y una comprobación con entrada distinta.
+
+### 14. Evaluación formal
+
+Los tres objetivos se evaluarán con ejemplos inéditos, cálculo razonado y defensa de interpretación y reproducibilidad. La evaluación y sus soluciones formales se reservan al seguimiento privado tras la autorización de estudio.
+
+### 15. Cierre y continuidad
+
+Reconstruye el argumento sin mirar la solución, explica la hipótesis principal y comprueba un caso límite. Revisa [formulario y vocabulario](../review.qmd) los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U04 · Diseño matricial, lote y exploración](index.qmd)
+
+[Siguiente: L02 · PCA y exploración de expresión →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

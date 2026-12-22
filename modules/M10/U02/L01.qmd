@@ -1,0 +1,123 @@
+---
+id: "M10.U02.L01"
+title: "Alineamiento con splicing: STAR y HISAT2"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M10.U01.L02"]
+objectives: [{"id": "M10.U02.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir genoma, transcriptoma y uniones exónicas"}, {"id": "M10.U02.L01.O02", "level": "rigorous", "critical": true, "description": "Calcular operaciones de alineamiento con intrones"}, {"id": "M10.U02.L01.O03", "level": "advanced", "critical": false, "description": "Evaluar orientación, versiones y ambigüedad"}]
+sources: ["star_docs", "hisat_docs", "galaxy_rna"]
+assets: ["assets/m10/l03.png"]
+labs: ["M10.LAB02"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M10](../index.qmd) › [U02](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M10.U02.L01 · 150 min orientativos.** Consulta la ruta y los prerrequisitos de [este módulo](../index.qmd).
+
+- Distinguir genoma, transcriptoma y uniones exónicas.
+- Calcular operaciones de alineamiento con intrones.
+- Evaluar orientación, versiones y ambigüedad.
+
+## Nivel fundamental
+
+### 1. Motivación
+En eucariotas, el ARN maduro suele carecer de intrones. Splicing (empalme) une exones produciendo un transcrito. Una lectura que cruza una unión exón-exón no coincide como una cadena continua con la referencia genómica; un alineador consciente de empalme representa salto intrónico.
+
+### 2. Referencias
+STAR (Spliced Transcripts Alignment to a Reference) y HISAT2 emplean estrategias de búsqueda para alineamientos con empalme. Requieren genoma, índice y, cuando se usa, anotación compatible. Diferencian uniones conocidas de nuevas evidencias; no concluyen función de isoforma.
+
+![Lectura que cruza unión exónica, salto intrónico no medido.](../../../assets/m10/l03.png){fig-alt="Lectura que cruza unión exónica, salto intrónico no medido."}
+
+## Nivel riguroso
+
+### 3. CIGAR
+CIGAR describe operaciones entre lectura y referencia. En ejemplo 4M6N3M, M consume lectura y referencia, N consume referencia (región omitida).
+
+$$
+L_{\rm query}=4+3=7,\qquad
+L_{\rm ref}=4+6+3=13.
+$$
+
+Para POS 2 (base 1), las bases de referencia observadas son 2–5 y 12–14; intervalo 2–14 incluye posiciones no observadas. No tratar N como seis bases secuenciadas.
+
+### 4. Orientación
+En biblioteca con información de hebra (stranded), orientación ayuda a distinguir genes solapados en hebras opuestas. Si se declara protocolo incorrecto, asignaciones pueden caer sin que la lectura sea mala. Inferir y contrastar protocolo con genes no ambiguos y metadatos.
+
+### 5. Flujo
+STAR/HISAT2 → archivos SAM/BAM → orden e índice según análisis → métricas de mapeo y uniones → conteo. Conservar genoma y GTF de la misma versión, identificadores de cromosoma y anotación. No usar índice construido con otra versión.
+
+### 6. Controles de uniones
+Examinar número de fragmentos que respaldan una unión, anclajes a ambos lados, mapeo múltiple, calidad y concordancia con anotación. Uniones novel pueden reflejar biología, errores, repeticiones o artefactos.
+
+## Nivel avanzado
+
+### 7. Generalización
+La asignación de transcritos muy similares no puede determinarse solo con lectura compartida. Lecturas largas y pares pueden aportar contexto, pero también sesgos. La elección de alineador depende de objetivo, recursos y evidencia.
+
+### 8. Aplicación
+Un cambio en uso de isoformas puede afectar dominios proteicos, pero RNA-seq agregado no prueba traducción o función.
+
+### 9. Transferencia
+Construye manualmente CIGAR para dos exones separados por intrón. Revisa M08 U04 y calcula qué posiciones se cuentan.
+
+### 10. Lecturas y evidencia
+
+[@star_docs] · [@hisat_docs] · [@galaxy_rna]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+3M5N2M: cinco bases de lectura, diez de referencia; cinco posiciones realmente observadas.
+
+### 12. Práctica independiente
+POS 4, CIGAR 2M3N4M. Calcula posiciones cubiertas y longitud de lectura.
+
+<details>
+<summary>Solución razonada</summary>
+
+Cubre 4–5 y 9–12; longitud 6, intervalo de referencia 4–12 (9 posiciones). Intrón 6–8 no observado.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [la práctica de U02](../lab.qmd#u02). Guarda entradas, parámetros, resultado y una comprobación con entrada distinta.
+
+### 14. Evaluación formal
+
+Los tres objetivos se evaluarán con ejemplos inéditos, cálculo razonado y defensa de interpretación y reproducibilidad. La evaluación y sus soluciones formales se reservan al seguimiento privado tras la autorización de estudio.
+
+### 15. Cierre y continuidad
+
+Reconstruye el argumento sin mirar la solución, explica la hipótesis principal y comprueba un caso límite. Revisa [formulario y vocabulario](../review.qmd) los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U02 · Alineamiento y cuantificación](index.qmd)
+
+[Siguiente: L02 · Cuantificación por genes y transcritos: featureCounts y Salmon →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -1,0 +1,134 @@
+---
+id: "M10.U05.L02"
+title: "DESeq2, edgeR, limma-voom y expresión diferencial"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M10.U05.L01"]
+objectives: [{"id": "M10.U05.L02.O01", "level": "fundamental", "critical": true, "description": "Comparar inferencia diferencial de los tres métodos"}, {"id": "M10.U05.L02.O02", "level": "rigorous", "critical": true, "description": "Interpretar coeficiente, contraste, intervalos y ajuste BH"}, {"id": "M10.U05.L02.O03", "level": "advanced", "critical": false, "description": "Reproducir análisis y evaluar concordancia sin circularidad"}]
+sources: ["deseq_docs", "edger_docs", "limma_docs", "rnaseq_workflow"]
+assets: ["assets/m10/l10.png"]
+labs: ["M10.LAB05"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M10](../index.qmd) › [U05](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M10.U05.L02 · 150 min orientativos.** Consulta la ruta y los prerrequisitos de [este módulo](../index.qmd).
+
+- Comparar inferencia diferencial de los tres métodos.
+- Interpretar coeficiente, contraste, intervalos y ajuste BH.
+- Reproducir análisis y evaluar concordancia sin circularidad.
+
+## Nivel fundamental
+
+### 1. Motivación
+Expresión diferencial pregunta si una condición se asocia con cambio sistemático de expresión, bajo diseño y modelo declarados. Un gen con fold change grande y alta variación puede ser menos concluyente que cambio moderado estimado con precisión.
+
+### 2. Métodos
+DESeq2 ajusta modelo binomial negativo con factores de tamaño y dispersión moderada, permite pruebas Wald o razón de verosimilitud. edgeR usa modelos de conteo con normalización TMM y estimación/contraste de dispersión; flujo de cuasi-verosimilitud considera incertidumbre de dispersión. limma-voom estima relación media-varianza de log-CPM, asigna pesos de precisión y ajusta modelos lineales con moderación empírica. No son el mismo algoritmo.
+
+![Valores p originales y ajustados por BH.](../../../assets/m10/l10.png){fig-alt="Valores p originales y ajustados por BH."}
+
+## Nivel riguroso
+
+### 3. Estimando
+Un fold change (FC) es razón de expresión relativa esperada entre condiciones ajustadas. En log base 2:
+
+$$
+\log_2(FC)=\frac{\beta_c}{\ln 2}
+$$
+
+si beta se estima con vínculo log natural. Valores 1 y −1 representan doble y mitad, respectivamente. Paquetes pueden reportar directamente log2FC: no volver a convertir.
+
+### 4. Inferencia
+En prueba Wald aproximada para coeficiente theta y error estándar SE, estadístico $z=\widehat\theta/SE$. Bajo hipótesis nula y condiciones de aproximación, z es normal estándar. Intervalo aproximado al 95 %:
+
+$$
+\widehat\theta\pm 1{,}96\,SE.
+$$
+
+Si estimación 1 y SE 0,3, intervalo 0,412 a 1,588. Interpretar en escala log2 si ese es parámetro. No confundir intervalo de estimación y predicción.
+
+### 5. Multiplicidad
+BH ordena p-valores $p_{(1)}\le\cdots\le p_{(m)}$; ajustados
+
+$$
+q_{(i)}=\min\left(1,\min_{j\ge i}\frac{mp_{(j)}}{j}\right).
+$$
+
+El control FDR (tasa esperada de descubrimientos falsos entre los rechazos) requiere p-valores válidos y dependencia apropiada; M05 U06 demuestra caso independiente. Un q no es probabilidad individual de que gen sea falso.
+
+### 6. R reproducible
+El laboratorio adjunta analysis.R: misma matriz de conteos y mismo diseño ~ lote + condición; filtros de conteos documentados, DESeq2, edgeR cuasi-verosimilitud y limma-voom. Compara signo, estimación y conjuntos rechazados; métodos no tienen obligación de ser idénticos. Registrar versiones y diferencias en filtrado, offsets y pruebas.
+
+## Nivel avanzado
+
+### 7. Límites
+Reducción de efecto (shrinkage) estabiliza estimación pero no equivale a prueba de hipótesis; distinguir efecto estimado, efecto reducido y p ajustado de procedimiento. Evitar escoger método a posteriori porque produce más genes.
+
+### 8. Aplicación
+Un gen diferencial en casos frente a controles no establece causa de enfermedad; considerar covariables, composición, replicación y mecanismos. No usar como diagnóstico individual.
+
+### 9. Transferencia
+Verifica BH con cuatro p-valores sintéticos. Compara con exacta permutación docente sin lote; no reemplaza tres métodos profesionales.
+
+### 10. Lecturas y evidencia
+
+[@deseq_docs] · [@edger_docs] · [@limma_docs] · [@rnaseq_workflow]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+FC=0,25 implica log2FC=−2; si p ajustado 0,08, no cumple FDR 0,05 aunque efecto estimado grande.
+
+### 12. Práctica independiente
+p-valores 0,01, 0,03, 0,04, 0,8. Calcula ajustes BH y cuáles cumplen 0,05.
+
+<details>
+<summary>Solución razonada</summary>
+
+Productos ordenados 0,04, 0,06, 0,05333, 0,8; mínimos hacia atrás 0,04, 0,05333, 0,05333, 0,8. Solo primero. No seleccionar por valor p crudo.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [la práctica de U05](../lab.qmd#u05). Guarda entradas, parámetros, resultado y una comprobación con entrada distinta.
+
+### 14. Evaluación formal
+
+Los tres objetivos se evaluarán con ejemplos inéditos, cálculo razonado y defensa de interpretación y reproducibilidad. La evaluación y sus soluciones formales se reservan al seguimiento privado tras la autorización de estudio.
+
+### 15. Cierre y continuidad
+
+Reconstruye el argumento sin mirar la solución, explica la hipótesis principal y comprueba un caso límite. Revisa [formulario y vocabulario](../review.qmd) los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Modelos de conteo: Poisson y binomial negativa](L01.qmd)
+
+[Siguiente: U06 · Visualización y proyecto integrador →](../U06/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

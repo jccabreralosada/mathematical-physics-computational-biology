@@ -1,0 +1,122 @@
+---
+id: "M09.U01.L01"
+title: "Genomas, haplotipos y referencias"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 180
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M08.U05.L02"]
+objectives: [{"id": "M09.U01.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir genoma, cromosoma, haplotipo y ensamblaje"}, {"id": "M09.U01.L01.O02", "level": "rigorous", "critical": true, "description": "Calcular longitud y complementación de secuencias"}, {"id": "M09.U01.L01.O03", "level": "advanced", "critical": false, "description": "Evaluar representación y sesgo de una referencia"}]
+sources: ["spades_docs", "ncbi_gff", "hprc2023"]
+assets: ["assets/m09/l01.png"]
+labs: ["M09.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M09](../index.qmd) › [U01](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M09.U01.L01 · 180 min orientativos.** Consulta la ruta y los prerrequisitos de [este módulo](../index.qmd).
+
+- Distinguir genoma, cromosoma, haplotipo y ensamblaje.
+- Calcular longitud y complementación de secuencias.
+- Evaluar representación y sesgo de una referencia.
+
+## Nivel fundamental
+
+### 1. Motivación: representar un genoma
+Un genoma es el material genético de un organismo o virus; una referencia es una representación de secuencia con versión, no una persona promedio ni todas las variantes de la especie. En organismos diploides hay dos copias de muchos cromosomas: un haplotipo (haplotype) es una combinación de alelos situados en una misma copia. Una lectura de M08 solo mide un fragmento. El ensamblaje intenta reconstruir secuencias a partir de esos fragmentos. Un locus es una región genética, no necesariamente un gen.
+
+### 2. De la molécula a la referencia
+Distingue cromosomas lineales, circulares, plásmidos (moléculas de ADN extracromosómico), secuencias repetidas y regiones no resueltas. Contig (secuencia contigua) no tiene huecos declarados; scaffold (andamio) ordena y orienta contigs, posiblemente con bases N indeterminadas. Un ensamblaje haploide de consenso puede ocultar heterocigosis. Fase (phasing) asigna variantes a la copia cromosómica de origen.
+
+![Longitud resuelta frente a hueco de un scaffold artificial.](../../../assets/m09/l01.png){fig-alt="Longitud resuelta frente a hueco de un scaffold artificial."}
+
+## Nivel riguroso
+
+### 3. Longitud y orientación
+Si el ensamblaje contiene contigs de longitud $L_i$, la longitud informada es
+
+$$
+L=\sum_{i=1}^{m}L_i.
+$$
+
+No debe interpretarse como longitud física si hay huecos, duplicación de haplotipos o regiones faltantes. Dos contigs de 8 y 5 bases dan 13 bases. Una molécula complementaria se escribe en sentido opuesto: ACGTTA se transforma en TAACGT mediante complementar y revertir.
+
+### 4. Coordenadas reproducibles
+La posición 3 de una versión no necesariamente refiere a la posición 3 de otra; un inserto desplaza las coordenadas posteriores. Identifica acceso, versión, cromosoma y sistema de coordenadas. Si se usa un genoma circular, el origen elegido es convencional y una región puede cruzarlo.
+
+### 5. Ejemplo de haplotipos
+Cadenas sintéticas ACGT y ATGT: difieren en la posición 2. El consenso ACGT no prueba ausencia de T; un consenso con símbolo Y en esa posición expresa C/T, pero pierde fase con otros loci.
+
+### 6. Controles
+Comprueba longitud, bases ambiguas, duplicados, cobertura por referencia alternativa y concordancia de versión. Una referencia incompleta puede dar mapeo único artificial si una copia repetida no está representada.
+
+## Nivel avanzado
+
+### 7. Límites y pangenoma
+Una única referencia puede sesgar la asignación de lecturas hacia alelos presentes en ella. Un pangenoma representa diversidad de genomas; no elimina todo sesgo ni garantiza que cada población esté representada.
+
+### 8. Aplicación biológica
+En regiones de genes inmunitarios con elevada diversidad, distinguir versión, número de copias y fase ayuda a plantear hipótesis, no a inferir respuesta inmune de un individuo.
+
+### 9. Transferencia
+Compara los dos haplotipos artificiales y explica qué información perdería el consenso. Relaciona con M03 U05 y con calidad de M08.
+
+### 10. Lecturas y evidencia
+
+[@spades_docs] · [@ncbi_gff] · [@hprc2023]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+Contigs de 8 y 5 bases unidos por 3 N: scaffold de 16 posiciones, 13 resueltas; fracción resuelta $13/16=0{,}8125$.
+
+### 12. Práctica independiente
+Dos contigs de 12 y 6 con hueco de 4 N. Calcula fracción resuelta y explica si es completitud biológica.
+
+<details>
+<summary>Solución razonada</summary>
+
+Longitud 22, bases resueltas 18; $18/22\approx0{,}8182$. No es completitud: pueden faltar cromosomas o sobrar duplicados.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [la práctica de U01](../lab.qmd#u01). Guarda entradas, parámetros, resultado y una comprobación con entrada distinta.
+
+### 14. Evaluación formal
+
+Los tres objetivos se evaluarán con ejemplos inéditos, cálculo razonado y defensa de interpretación y reproducibilidad. La evaluación y sus soluciones formales se reservan al seguimiento privado tras la autorización de estudio.
+
+### 15. Cierre y continuidad
+
+Reconstruye el argumento sin mirar la solución, explica la hipótesis principal y comprueba un caso límite. Revisa [formulario y vocabulario](../review.qmd) los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U01 · Genomas y estrategias de ensamblaje](index.qmd)
+
+[Siguiente: L02 · Ensamblaje de novo y guiado por referencia →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

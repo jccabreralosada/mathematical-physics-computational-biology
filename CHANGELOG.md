@@ -100,3 +100,12 @@
 ## M08 v0.1.0 — Secuenciación y procesamiento (2026-12-21)
 - 25 horas, 5 unidades, 10 lecciones y 30 objetivos: tecnologías, calidad, cobertura, procesamiento, mapeo, SAMtools y Galaxy.
 - Figuras originales, laboratorio local y proyecto sintético con controles; sin cambio de currículo ni inicio formal.
+
+## M09 v0.1.0 — Genómica y pangenómica (2026-12-22)
+- 40 horas, 7 unidades, 14 lecciones, 42 objetivos: ensamblaje y grafos, anotación, pangenómica, variantes, genética poblacional, LD/GWAS y filogenómica.
+- Figuras originales, notebook y modelo comprobable de comparación sintética; mantiene puertas curriculares de A08/A11.
+
+## M10 v0.1.0 — Bulk RNA-seq (2026-12-22)
+- 30 horas, 6 unidades, 12 lecciones, 36 objetivos: diseño, GEO/SRA, QC, alineamiento, cuantificación, normalización, lote, PCA, modelos de conteo, expresión diferencial y visualización.
+- Fixture gamma-Poisson de 12 donantes y 60 genes, Python descriptivo y R con DESeq2, edgeR y limma-voom integrado en CI. Puertas A11/A12/A13 conservadas.
+- Ambos módulos en revisión académica; sin cambio curricular ni inicio de estudio. Navegación M08→M09→M10 y validaciones ampliadas.

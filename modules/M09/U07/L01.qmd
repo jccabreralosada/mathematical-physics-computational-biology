@@ -1,0 +1,128 @@
+---
+id: "M09.U07.L01"
+title: "Filogenómica: alineamiento, árbol y soporte"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M09.U06.L02"]
+objectives: [{"id": "M09.U07.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir árbol de genes y de especies"}, {"id": "M09.U07.L01.O02", "level": "rigorous", "critical": true, "description": "Calcular distancia y comparar topologías"}, {"id": "M09.U07.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar verosimilitud, soporte y discordancia"}]
+sources: ["mafft_docs", "iqtree_docs", "orthofinder_docs"]
+assets: ["assets/m09/l13.png"]
+labs: ["M09.LAB07"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M09](../index.qmd) › [U07](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M09.U07.L01 · 150 min orientativos.** Consulta la ruta y los prerrequisitos de [este módulo](../index.qmd).
+
+- Distinguir árbol de genes y de especies.
+- Calcular distancia y comparar topologías.
+- Interpretar verosimilitud, soporte y discordancia.
+
+## Nivel fundamental
+
+### 1. Motivación
+Filogenómica reconstruye relaciones evolutivas a partir de múltiples características genómicas. Un árbol de genes no siempre coincide con el de especies por duplicaciones, pérdida, transferencia horizontal, recombinación o linajes ancestrales persistentes.
+
+### 2. Datos
+Selecciona ortólogos de copia única, revisa alineamiento y cobertura. MAFFT alinea secuencias múltiples; IQ-TREE estima árboles mediante modelos explícitos de sustitución. Concatenar genes exige declarar particiones y evaluar discordancia.
+
+![Matriz de distancias de tres secuencias alineadas.](../../../assets/m09/l13.png){fig-alt="Matriz de distancias de tres secuencias alineadas."}
+
+## Nivel riguroso
+
+### 3. Distancia
+Con m sitios comparables (sin gaps o ambigüedad bajo una regla declarada), la distancia p es
+
+$$
+d_p(x,y)=\frac{1}{m}\sum_{i=1}^m\mathbf 1_{\{x_i\ne y_i\}}.
+$$
+
+ACGT vs ACGA: 1/4. Si sitios no comparables difieren por par, distancias pueden perder propiedades métricas. A saturación, diferencias observadas subestiman sustituciones múltiples.
+
+### 4. Verosimilitud
+Un modelo asigna probabilidades de cambios a lo largo de ramas. Para árbol T y parámetros theta, bajo independencia condicional de sitios, log-verosimilitud es suma:
+
+$$
+\ell(T,\theta)=\sum_{i=1}^m\ln P(X_i\mid T,\theta).
+$$
+
+Probabilidad de columna se obtiene sumando sobre estados ancestrales posibles, no fijando un ancestro observado. IQ-TREE explora árboles y modelos; máximo encontrado no prueba historia única.
+
+### 5. Ejemplo
+Secuencias A=ACGT, B=ACGA, C=TTGA. Distancias A-B=0,25, A-C=0,75, B-C=0,5. A y B son más similares, pero con dos sitios informativos no demostrar topología robusta. La raíz requiere criterio externo o modelo apropiado.
+
+### 6. Soporte
+Bootstrap remuestrea columnas con reemplazo y reestima árboles; proporción de réplicas con clado es soporte bajo ese procedimiento, no probabilidad posterior de que clado sea verdadero. Genes ligados y recombinación violan independencia simple.
+
+## Nivel avanzado
+
+### 7. Contraste
+Compara árboles por gen y concatenados, modelos y particiones. Un alto soporte puede coexistir con error sistemático. Métodos de árbol de especies que modelan coalescencia requieren teoría posterior.
+
+### 8. Aplicación
+Comparar evolución de familias de genes de inmunidad en especies modelo ayuda a formular hipótesis de conservación, no a transferir fenotipo sin evidencia.
+
+### 9. Transferencia
+Calcula matriz de distancias y conserva alineamiento. Prueba efecto de eliminar una columna. A08 desarrolla grafos/árboles y A05 inferencia avanzada.
+
+### 10. Lecturas y evidencia
+
+[@mafft_docs] · [@iqtree_docs] · [@orthofinder_docs]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+AC-T vs ACTT: tres posiciones comparables, todas iguales, distancia 0; no prueba identidad completa.
+
+### 12. Práctica independiente
+A=ACGA, B=ACGT, C=TCGT. Calcula las tres distancias. ¿Puede enraizarse el árbol solo con estas distancias?
+
+<details>
+<summary>Solución razonada</summary>
+
+A-B 1/4, B-C 1/4, A-C 2/4. No determina raíz; se necesita información o supuesto adicional.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [la práctica de U07](../lab.qmd#u07). Guarda entradas, parámetros, resultado y una comprobación con entrada distinta.
+
+### 14. Evaluación formal
+
+Los tres objetivos se evaluarán con ejemplos inéditos, cálculo razonado y defensa de interpretación y reproducibilidad. La evaluación y sus soluciones formales se reservan al seguimiento privado tras la autorización de estudio.
+
+### 15. Cierre y continuidad
+
+Reconstruye el argumento sin mirar la solución, explica la hipótesis principal y comprueba un caso límite. Revisa [formulario y vocabulario](../review.qmd) los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U07 · Filogenómica y proyecto integrador](index.qmd)
+
+[Siguiente: L02 · Proyecto: genomas comparativos y genotipado →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

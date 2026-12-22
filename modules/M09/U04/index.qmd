@@ -1,0 +1,41 @@
+---
+title: "Pangenoma de genes y grafos de secuencias"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M09](../index.qmd) › U04
+:::
+
+<!-- study-location:end -->
+
+**M09.U04 · 6 horas orientativas.**
+
+- [Pangenoma de familias: núcleo y accesorio](L01.qmd) (180 min)
+- [Grafos pangenómicos y sesgo de referencia](L02.qmd) (180 min)
+
+## Objetivos y síntesis
+
+- Definir núcleo, accesorio y prevalencia.
+- Derivar crecimiento y similitud entre conjuntos.
+- Evaluar incertidumbre por muestreo y anotación.
+- Distinguir pangenoma de familias y de secuencias.
+- Representar rutas alternativas y coordenadas.
+- Examinar sesgo y límites de genotipado en grafos.
+
+## Transferencia
+
+Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u04) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Ortología, paralogía y sintenia](../U03/L02.qmd)
+
+[Siguiente: L01 · Pangenoma de familias: núcleo y accesorio →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

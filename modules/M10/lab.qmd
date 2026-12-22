@@ -1,0 +1,89 @@
+---
+title: "Laboratorio y proyecto M10"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M10](index.qmd) › Laboratorio y proyecto
+:::
+
+<!-- study-location:end -->
+
+## Preparación
+
+Descarga [M10.ipynb](../../labs/M10/M10.ipynb), [model.py](../../labs/M10/model.py), [analysis.R](../../labs/M10/analysis.R) y [README.md](../../labs/M10/README.md). Python 3.10+ para modelo docente y Jupyter de M06. R y Bioconductor gratuitos para la práctica de inferencia con DESeq2, edgeR y limma. Las muestras y genes son ficticios; no existe dato de enfermedad real.
+
+## U01: diseño y QC {#u01}
+
+Construye una tabla de 12 donantes independientes con dos condiciones, dos lotes, tres por celda. El modelo ofrece SAMPLES. Registra ID, condición, lote y un ID ficticio de corrida. Crea un ejemplo de varias corridas de un donante y resuelve sin pseudorreplicación. Calcula tasa de mapeo 900/1000 y asignación 720/1000, además de 720/900. Consulta GEO/SRA para analizar diferencia entre tipos de acceso sin descargar información controlada.
+
+## U02: alineamiento y cuantificación {#u02}
+
+POS 2, CIGAR 4M6N3M: comprueba siete bases observadas, 13 posiciones de referencia y salto intrónico. Reparte 20 fragmentos ambiguos entre transcritos con 30 y 10 inequívocos: 15 y 5 bajo modelo de proporción inicial. Comprueba conservación de total. Cambia a cero inequívocos y justifica falta de identificación. Describe cómo STAR/HISAT2 producen alineamientos y featureCounts/Salmon cuantifican cantidades diferentes. Usa manuales de [recursos](resources.qmd) para consultar entradas, salidas y versiones. El modelo no ejecuta alineadores ni reconstruye transcritos.
+
+## U03: abundancia y normalización {#u03}
+
+Ejecuta `abundance([100,100],[1000,2000])`, longitudes en bases; verifica sumas de CPM y TPM. Para matriz de tres genes con conteos (10,20), (20,40), (40,80), calcula factores y normaliza. Añade gen con cambio grande y compara con ajuste de total. Prueba matriz sin genes positivos en todos los samples: el método clásico debe fallar explícitamente. Explica cómo TMM corrige composición y por qué conteos originales conservan su estructura de varianza en el GLM.
+
+## U04: diseño y PCA {#u04}
+
+Usa `full_rank` en diseño con intercepto y columnas independientes condición/lote; contrasta matriz con columnas idénticas. Calcula PCA manual para matriz centrada de U04.L02 y revisa en R el archivo pca.csv. Compara coloreado por condición y lote. No usar PCA de genes seleccionados por significación como confirmación independiente.
+
+## U05: inferencia diferencial {#u05}
+
+Calcula varianza NB para media 20 y dispersión 0,1 (60). Ejecuta BH para p-valores 0,01, 0,04, 0,03, 0,8: resultados en orden original 0,04, 0,05333, 0,05333, 0,8. Ejemplo de permutación exacta: [1,2,3] frente a [7,8,9], p bilateral 0,1 bajo intercambiabilidad de etiquetas; no se usa para muestras bloqueadas. Ejecuta después los tres métodos R del proyecto (no equivalen a estos cálculos docentes).
+
+## U06: proyecto integrador {#u06}
+
+### Generador y contraste
+
+12 donantes ficticios, 60 genes artificiales, grupos control y enfermedad sintéticos y dos lotes balanceados. Modelo gamma–Poisson con semilla 42, tamaño relativo de biblioteca 1/2 (factores 1 y 2), efectos multiplicativos 2 y 0,5 para cinco genes cada uno; cinco genes tienen solo efecto de lote 1,5. Dispersión de 0,025 a 0,045 según gen. El modelo no representa una enfermedad ni su fisiología. Compara cambios de expresión relativos, no absolutos.
+
+### Resultados calculados en Python
+
+| Métrica | Resultado de referencia |
+|---|---:|
+| Donantes | 12 |
+| Genes | 60 |
+| Rango completo del diseño balanceado | Sí |
+| Rango completo si condición = lote | No |
+| Mediana log2FC de cinco genes aumentados | 1,006 |
+| Mediana log2FC de cinco genes reducidos | −1,026 |
+| Mediana log2FC de 45 genes sin efecto sistemático | −0,009 |
+| Genes con efecto entre los diez mayores efectos absolutos | 10 de 10 |
+
+Estos resultados son descriptivos y dependen de la semilla; no hay p-valores por gen en Python. No confundir recuperación de efectos con potencia o FDR, que requieren repeticiones y calibración.
+
+### Inferencia con herramientas reales: R
+
+En entorno local con R y paquetes ya instalados (consulta las guías de Bioconductor), ejecuta desde carpeta de descargas:
+
+~~~bash
+python model.py --export toy_input
+Rscript analysis.R toy_input toy_results
+~~~
+
+Los directorios de salida deben ser nuevos para no sobrescribir resultados. En R, si están ausentes los paquetes y existe acceso a repositorios oficiales gratuitos, instala con BiocManager según las instrucciones de Bioconductor. El script valida IDs y rango, conserva genes con al menos 10 conteos en al menos tres muestras, ajusta diseño con lote + condición mediante DESeq2, edgeR cuasi-verosimilitud y limma-voom. Usa los mismos conteos originales y declara normalizaciones de cada método. El CSV contrasts informa efecto, p y FDR por gen y método. NA significa prueba no disponible; no es p=0 ni ausencia de cambio. Reporta criterios de filtrado y diagnósticos; la desactivación de exclusión por Cook en este fixture se declara explícitamente y no es recomendación para datos reales.
+
+Revisa pca.csv, diagnostics.png y session.txt. Contrasta dirección de cambios con efectos simulados; compara discrepancias y conteos de rechazos a umbral 0,05, sin decidir método por número de hallazgos. Compara con descriptivos Python y explica por qué ajuste por lote cambia estimando. La clasificación real exige cohortes y validación independientes. Los tres métodos no son intercambiables ni deben producir idénticas listas.
+
+### Extensión de lectura a conteos (optativa)
+
+El laboratorio empieza en conteos sintéticos. Para práctica opcional sobre lecturas, consulta el tutorial Galaxy enlazado en bibliografía. Antes de usar datos públicos confirma permisos, acceso, versión y compatibilidad de genoma/anotación. QC → STAR o HISAT2 con índice compatible → BAM → featureCounts; ruta alternativa de transcritos: índice Salmon → cuantificación por muestra → resumen a genes con estrategia documentada de tximport. No mezclar TPM con conteos de featureCounts ni reproducir umbrales universales. Las herramientas de alineamiento/cuantificación externas son recursos guiados no ejecutados en este entorno, no parte del fixture de R.
+
+### Entregable
+
+Manifiesto, diseño y rango, QC, factores, tabla de contrastes, gráfico de muestras y de efectos, resumen de incertidumbre y sensibilidad. Entregar únicamente datos sintéticos y scripts. Interpretación de enfermedad real requiere puertas G-FIS/G-PAT/G-INM/G-DAT/G-MOD pertinentes. Este ejercicio no es evaluación formal.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Proyecto: contraste bulk control/enfermedad sintético](U06/L02.qmd)
+
+[Siguiente: Repaso y formulario →](review.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

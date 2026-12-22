@@ -53,13 +53,13 @@
       "id": "M09",
       "title": "Genómica y pangenómica",
       "hours": 40,
-      "status": "planned"
+      "status": "in_review"
     },
     {
       "id": "M10",
       "title": "Bulk RNA-seq",
       "hours": 30,
-      "status": "planned"
+      "status": "in_review"
     },
     {
       "id": "M11",

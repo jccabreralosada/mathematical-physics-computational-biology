@@ -1,0 +1,41 @@
+---
+title: "Grafos y calidad de ensamblaje"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M09](../index.qmd) › U02
+:::
+
+<!-- study-location:end -->
+
+**M09.U02 · 6 horas orientativas.**
+
+- [Grafos de De Bruijn y caminos eulerianos](L01.qmd) (180 min)
+- [Calidad de ensamblaje: N50, QUAST y BUSCO](L02.qmd) (180 min)
+
+## Objetivos y síntesis
+
+- Construir un grafo dirigido a partir de palabras.
+- Demostrar la reconstrucción por un camino de aristas.
+- Diferenciar multiplicidad genómica y cobertura de lecturas.
+- Distinguir continuidad, completitud y corrección.
+- Calcular N50 y NG50.
+- Diseñar comparación de ensamblajes con evidencia.
+
+## Transferencia
+
+Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u02) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Ensamblaje de novo y guiado por referencia](../U01/L02.qmd)
+
+[Siguiente: L01 · Grafos de De Bruijn y caminos eulerianos →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

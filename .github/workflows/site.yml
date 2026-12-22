@@ -59,6 +59,12 @@ jobs:
       - name: Execute M08 notebook from clean kernel
         working-directory: labs/M08
         run: jupyter nbconvert --to notebook --execute M08.ipynb --output-dir /tmp --ExecutePreprocessor.timeout=120
+      - name: Execute M09 notebook from clean kernel
+        working-directory: labs/M09
+        run: jupyter nbconvert --to notebook --execute M09.ipynb --output-dir /tmp --ExecutePreprocessor.timeout=120
+      - name: Execute M10 notebook from clean kernel
+        working-directory: labs/M10
+        run: jupyter nbconvert --to notebook --execute M10.ipynb --output-dir /tmp --ExecutePreprocessor.timeout=120
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: '1.8.27'
@@ -79,10 +85,21 @@ jobs:
       - name: Install free R and Bioconductor packages
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends r-base r-cran-dplyr r-cran-tidyr r-cran-ggplot2 r-bioc-summarizedexperiment
+          sudo apt-get install -y --no-install-recommends r-base r-cran-dplyr r-cran-tidyr r-cran-ggplot2 r-bioc-summarizedexperiment r-bioc-deseq2 r-bioc-edger r-bioc-limma
       - name: Execute R and Bioconductor examples
         working-directory: labs/M06
         run: Rscript analysis.R
+      - name: Execute M10 differential expression (DESeq2, edgeR, limma-voom)
+        working-directory: labs/M10
+        run: |
+          work=$(mktemp -d)
+          python3 model.py --export "$work/input"
+          Rscript analysis.R "$work/input" "$work/results"
+          test -s "$work/results/contrasts.csv"
+          test -s "$work/results/pca.csv"
+          test -s "$work/results/diagnostics.png"
+          test -s "$work/results/session.txt"
+          cat "$work/results/session.txt"
   site-build:
     needs: [content-quality, bootstrap-tests, public-safety]
     runs-on: ubuntu-latest

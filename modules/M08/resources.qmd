@@ -47,7 +47,7 @@ bibliography: "../../references/references.bib"
 ::: {.study-navigation}
 [← Anterior: Repaso y formulario](review.qmd)
 
-[Consultar el programa completo →](../../curriculum.qmd)
+[Siguiente: M09 · Genómica y pangenómica →](../M09/index.qmd)
 
 [Volver al índice del módulo](index.qmd)
 :::

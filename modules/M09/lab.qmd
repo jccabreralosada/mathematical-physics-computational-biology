@@ -1,0 +1,90 @@
+---
+title: "Laboratorio y proyecto M09"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M09](index.qmd) › Laboratorio y proyecto
+:::
+
+<!-- study-location:end -->
+
+## Preparación
+
+Descarga [M09.ipynb](../../labs/M09/M09.ipynb), [model.py](../../labs/M09/model.py) y [README.md](../../labs/M09/README.md) en una carpeta. Python 3.10+ con biblioteca estándar; notebook en Jupyter según M06. Ejecuta `python model.py`, después ejecuta el notebook desde kernel limpio. No requiere conexiones ni archivos grandes. Las secuencias son símbolos artificiales y los conjuntos no representan especies reales.
+
+## U01: genomas y solapamientos {#u01}
+
+Escribe ACGT y GTAA en filas y alinea GT. Comprueba longitud 6. Cambia segunda lectura a GTAC y explica por qué dos resultados son compatibles con prefijo compartido. Calcula fracción resuelta de contigs de ocho y cinco bases con tres N intermedias. Documenta diferencia entre ensamblaje y referencia; verifica orientación por reverso complementario según M07.
+
+## U02: grafos y continuidad {#u02}
+
+Ejecuta `edges(["ACGTA"],3)` y `euler_spell` con inicio AC. Comprueba reconstrucción exacta y caso con aristas desconectadas que debe fallar. Las multiplicidades usadas son las de la cadena conocida, no frecuencias de lecturas. Calcula N50 de 8,5,3, luego NG50 para tamaño esperado 20 y 40. Resultado 8, 5 y no definido. Explica por qué un buen N50 no mide corrección.
+
+## U03: anotación y ortología {#u03}
+
+Convierte GFF3 3–7 a BED [2,7) con `gff_to_bed`; longitud 5. Dibuja un árbol con duplicación antes de separación A/B; identifica ortólogos y parálogos. Crea dos matrices de familias (copias y presencia), identifica pérdida de información. Revisa discrepancia de IDs de referencia y de anotación.
+
+## U04: pangenoma {#u04}
+
+Usa los cuatro conjuntos de familias del modelo. Calcula unión, intersección, accesorio y Jaccard; permuta orden y compara curva. Representa ACGT y ATGT mediante grafo con prefijo A, alternativas C/T y sufijo GT; enumera rutas observadas y no observadas en un caso con dos burbujas. No equiparar grafo docente a software pangenómico.
+
+## U05: genotipado y frecuencias {#u05}
+
+Ejecuta `genotype_likelihood(5,5,.01)`; compara las tres log-verosimilitudes con valores escritos a mano. Repite con diez REF y cero ALT, y cero observaciones. Calcula frecuencia para dosis 0,1,2 y faltante. Comprueba que imputar faltante como cero cambia denominador y estimando. Describe GT con y sin fase, REF, ALT y referencia.
+
+## U06: LD y asociación {#u06}
+
+Compara haplotipos 40,10,10,40 con 10,40,40,10. D cambia signo; r cuadrado permanece 0,36. Con locus monomórfico el modelo devuelve r cuadrado no definido. Usa `slope` con dosis 0,1,2 y rasgo 1,3,5; luego con dos grupos sintéticos y frecuencias diferentes. Calcula umbral Bonferroni para 2000 contrastes. No generar p-valores GWAS a partir de tres observaciones.
+
+## U07: filogenómica y proyecto integrador {#u07}
+
+Calcula distancia p ACGT vs ACGA (0,25). Repite con ACGT vs AC-T, declarando exclusión de gap. Construye matriz de distancias de tres secuencias y comprueba simetría. No inferir raíz solamente a partir de distancias.
+
+### Resultados de referencia
+
+| Control | Resultado |
+|---|---|
+| Recorrido de aristas | ACGTA |
+| N50, NG50 (referencia de 20) | 8, 5 |
+| Núcleo | A, B (2 familias) |
+| Accesorio | C, D, E, F, G (5 familias) |
+| Acumulación | 4, 5, 6, 7 |
+| Jaccard primeros dos | 0,6 |
+| Genotipo de máxima verosimilitud | 0/1 |
+| Frecuencia ALT | 0,5 |
+| D y r cuadrado | 0,15 y 0,36 |
+| Distancia p | 0,25 |
+
+Entrega una tabla de resultados con supuestos, denominadores y casos de fallo. Repite retirando B de un genoma y aumentando tamaño esperado de referencia. Explica por qué son ejercicios separados, no evidencia de un organismo.
+
+### Herramientas reales (extensión optativa)
+
+Las interfaces y entradas se describen en [recursos](resources.qmd). Las herramientas externas no se ejecutan en el modelo Python ni han sido instaladas para esta práctica; los ejemplos son orientaciones, no equivalencias exactas ni benchmark. Para practicar con datos públicos autorizados, selecciona un conjunto de enseñanza de Galaxy o secuencias no clínicas apropiadas y registra acceso, versión, checksum, licencia, recursos y controles. Las cadenas minúsculas del modelo no son entradas adecuadas para parámetros predeterminados.
+
+| Herramienta | Entrada | Salida y control |
+|---|---|---|
+| SPAdes | FASTQ de lecturas | FASTA de contigs, logs, parámetros; evaluar uniones |
+| QUAST | FASTA de ensamblajes, referencia opcional | N50/NG50, cobertura y errores de unión |
+| BUSCO | ensamblaje/proteínas y linaje | categorías de completitud de marcadores |
+| OrthoFinder | proteomas por especie | ortogrupos, árboles, relaciones de ortología |
+| Panaroo | GFF bacterianos compatibles | matriz de familias y grafo de contexto |
+| MAFFT | secuencias homólogas FASTA | MSA; comprobar columnas y gaps |
+| IQ-TREE | MSA | árbol, modelo y soporte; declarar particiones |
+| BCFtools | BAM, referencia FASTA compatible | BCF/VCF, verosimilitudes, filtros y alelos |
+| PLINK | genotipos VCF o formato compatible, fenotipo | frecuencias, LD, PCA, asociación con covariables |
+
+En entorno gratuito previamente instalado, los manuales describen comandos como `mafft --auto homologs.fa > aligned.fa` e `iqtree -s aligned.fa` (el ejecutable puede llamarse iqtree2 o iqtree3 según versión). BCFtools distingue generación de evidencia por mpileup, llamada, normalización y filtros; PLINK 2 usa asociación mediante `--glm`. No ejecutar en secuencias de pacientes. No copiar datasets grandes al repositorio. Las prácticas de Python permiten cumplir el núcleo matemático sin estos recursos; experiencia operacional externa sigue como trabajo académico pendiente.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Proyecto: genomas comparativos y genotipado](U07/L02.qmd)
+
+[Siguiente: Repaso y formulario →](review.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -1,0 +1,41 @@
+---
+title: "Genomas y estrategias de ensamblaje"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M09](../index.qmd) › U01
+:::
+
+<!-- study-location:end -->
+
+**M09.U01 · 6 horas orientativas.**
+
+- [Genomas, haplotipos y referencias](L01.qmd) (180 min)
+- [Ensamblaje de novo y guiado por referencia](L02.qmd) (180 min)
+
+## Objetivos y síntesis
+
+- Distinguir genoma, cromosoma, haplotipo y ensamblaje.
+- Calcular longitud y complementación de secuencias.
+- Evaluar representación y sesgo de una referencia.
+- Diferenciar estrategias de ensamblaje.
+- Reconstruir una cadena por solapamientos.
+- Interpretar ambigüedad y referencia incompleta.
+
+## Transferencia
+
+Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u01) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: M09 · Genómica y pangenómica](../index.qmd)
+
+[Siguiente: L01 · Genomas, haplotipos y referencias →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->
