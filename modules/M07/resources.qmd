@@ -1,0 +1,56 @@
+---
+title: "Bibliografía y recursos M07"
+bibliography: "../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M07](index.qmd) › Bibliografía y recursos
+:::
+
+<!-- study-location:end -->
+
+## Lectura principal
+
+- Xiong, *Essential Bioinformatics* (2006), capítulos 3–7 y 12: alineamiento, búsqueda, perfiles, motivos, estructura [@xiong2006]. Es un texto histórico; la sintaxis de formatos y herramientas se comprueba en especificaciones actuales.
+- Ramsden, Rosalind, Compeau/Pevzner y materiales de Buffalo se mantienen como lectura complementaria curricular; no son requisito de acceso ni se afirma cotejo completo.
+
+## Fuentes abiertas y localizadores
+
+- [Bash Reference Manual: quoting, pipelines and set](https://www.gnu.org/software/bash/manual/html_node/): consulta por tema y especificación [@bash_manual].
+- [About RefSeq](https://www.ncbi.nlm.nih.gov/refseq/about/): consulta por tema y especificación [@refseq_docs].
+- [UniProtKB: reviewed and unreviewed records](https://www.uniprot.org/help/uniprotkb): consulta por tema y especificación [@uniprot_docs].
+- [Ensembl genome browser and stable identifiers](https://www.ensembl.org/info/genome/stable_ids/index.html): consulta por tema y especificación [@ensembl_docs].
+- [HTS format specifications: SAM, BAM, CRAM, VCF, BED](https://samtools.github.io/hts-specs/): consulta por tema y especificación [@hts_specs].
+- [The Sanger FASTQ file format for sequences with quality scores, and the Solexa/Illumina FASTQ variants (2010)](https://doi.org/10.1093/nar/gkp1137): consulta por tema y especificación [@fastq_paper].
+- [GFF3 specification](https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md): consulta por tema y especificación [@gff_specs].
+- [GFF/GTF File Format](https://www.ensembl.org/info/website/upload/gff.html): consulta por tema y especificación [@ensembl_format].
+- [mzML specification and examples](https://github.com/HUPO-PSI/mzML): consulta por tema y especificación [@mzml_specs].
+- [The Newick tree format](https://phylipweb.github.io/phylip/newicktree.html): consulta por tema y especificación [@newick_specs].
+- [Pairwise sequence alignment](https://www.ebi.ac.uk/training/online/courses/guide-to-sequence-analysis-tools/sequence-alignment/pairwise-sequence-alignment/): consulta por tema y especificación [@ebi_pairwise].
+- [A general method applicable to the search for similarities in the amino acid sequence of two proteins (1970)](https://doi.org/10.1016/0022-2836(70)90057-4): consulta por tema y especificación [@nw1970].
+- [Identification of common molecular subsequences (1981)](https://doi.org/10.1016/0022-2836(81)90087-5): consulta por tema y especificación [@sw1981].
+- [BLAST Glossary](https://www.ncbi.nlm.nih.gov/books/NBK62051/): consulta por tema y especificación [@blast_glossary].
+- [BLAST Frequently Asked Questions](https://blast.ncbi.nlm.nih.gov/doc/blast-help/FAQ.html): consulta por tema y especificación [@blast_faq].
+- [Multiple sequence alignment](https://www.ebi.ac.uk/training/online/courses/guide-to-sequence-analysis-tools/sequence-alignment/multiple-sequence-alignment/): consulta por tema y especificación [@ebi_msa].
+- [What are HMMs? Protein classification](https://www.ebi.ac.uk/training/online/courses/protein-classification-intro-ebi-resources/what-are-protein-signatures/signature-types/what-are-hmms/): consulta por tema y especificación [@ebi_hmm].
+- [Guide to Understanding PDB Data: PDBx/mmCIF](https://pdb101.rcsb.org/learn/guide-to-understanding-pdb-data/): consulta por tema y especificación [@pdb101].
+- [AlphaFold Protein Structure Database FAQ](https://www.alphafold.ebi.ac.uk/faq): consulta por tema y especificación [@alphafold_docs].
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Repaso y formulario](review.qmd)
+
+[Consultar el programa completo →](../../curriculum.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

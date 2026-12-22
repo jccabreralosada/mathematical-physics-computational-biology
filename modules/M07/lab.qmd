@@ -1,0 +1,79 @@
+---
+title: "Laboratorio y proyecto M07"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M07](index.qmd) › Laboratorio y proyecto
+:::
+
+<!-- study-location:end -->
+
+## Preparación
+
+Descarga en una carpeta [M07.ipynb](../../labs/M07/M07.ipynb), [model.py](../../labs/M07/model.py) y [README.md](../../labs/M07/README.md). Se requiere Python 3.10 o posterior; el modelo usa solo biblioteca estándar. Para notebook emplea Jupyter del M06. Ejecuta desde terminal `python model.py`, luego las celdas de arriba abajo con kernel reiniciado. No hay descargas de secuencias, pacientes ni servicios de pago. Todos los casos son artificiales.
+
+## U01: terminal y registros {#u01}
+
+En una carpeta de práctica, crea un FASTA con dos registros según U01.L01. Usa Bash para contar encabezados y Python para parsear las secuencias. Comprueba que una secuencia partida en líneas se recupera entera y que un encabezado duplicado se rechaza. Diseña una ficha ficticia de procedencia con IDs y versiones distintas para gen/transcrito/proteína. No consultar datos privados.
+
+## U02: calidad y coordenadas {#u02}
+
+Ejecuta el parser FASTQ sobre @r, secuencia AC, separador + y II. La calidad es 40,40; error esperado 0,0002. Cambia la longitud de calidad y verifica fallo. Calcula GC de GGNN: 1 en conocidas y rango [0,5;1] sobre total. Convierte GFF 3–5 a BED [2,5); vuelve a GFF y calcula intersección con [4,8): una base.
+
+## U03: formatos especializados {#u03}
+
+Para CIGAR 3M1I2M1D2M, el consumo en lectura y referencia es (8,8); con POS 10, BED [9,17). Añade un recorte suave y comprueba que solo cambia lectura. Inspecciona el ejemplo VCF del módulo; explica REF, ALT, GT y FILTER. Para un espectro artificial calcula ppm (500,001 frente a 500: 2 ppm); valida la matriz de dos observaciones por tres variables del ejemplo. Dibuja el árbol Newick de la lección y calcula distancia A–C. Los ejercicios de formato son fragmentos interpretativos; no se implementan lectores completos de BAM, CRAM, mzML, H5AD ni Newick.
+
+## U04: alineamiento exacto {#u04}
+
+Ejecuta `align("AC","AG")` (score 1) y `align("TAC","ACG",local=True)` (score 4). Reconstruye las matrices a mano; comprueba score y los intervalos devueltos. Para AAAA frente a CCCC, local vale cero, global −4. Cambia el costo del hueco y repite. Indica el sistema de puntuación.
+
+## U05: búsqueda y MSA {#u05}
+
+Con BLAST (consulta pública opcional) usa exclusivamente secuencias sintéticas o públicas, conserva programa, base y fecha. El filtro local de palabras exactas del notebook es una analogía de semilla, **no BLAST**, y no asigna E-values calibrados. Calcula SP para `ACGT`, `AC-T` y `ATGT`: score 10. Reporta entropía y cobertura de cada columna. Comprueba que k=3 en filtro puede excluir un candidato con score local positivo.
+
+## U06: motivos y HMM {#u06}
+
+Construye PSSM con A,A,C, pseudoconteo 1 y fondo uniforme. Comprueba los pesos en bits y que al convertir a probabilidades se obtiene suma uno. Escanea una cadena sintética; no convertir puntajes en evidencia funcional. En HMM de dos estados para AG, verifica forward 0,20625 y Viterbi 0,075 con camino R,R. Enumera los cuatro caminos y explica por qué el máximo no supera la marginal.
+
+## U07: estructura y proyecto {#u07}
+
+### Pregunta y algoritmo
+
+¿Cómo cambia el resultado cuando alineamos secuencias completas frente a regiones locales? Se usa consulta ACGTAC y cuatro candidatos artificiales. Valida FASTA, aplica alineamientos exactos, verifica la reconstrucción, calcula cobertura e identidad, y revisa candidatos con filtro pedagógico de palabras. Calcula RMSD de dos pares de puntos de la lección con correspondencia fija. No es una superposición estructural automática ni una búsqueda real calibrada.
+
+### Resultado reproducido
+
+Parámetros: coincidencia +2, discrepancia −1, hueco −2; palabra de longitud 3. El script imprime tabla JSON con hash y versión de Python.
+
+| Candidato | Global | Local | Identidad local | Cobertura consulta | Cobertura sujeto |
+|---|---:|---:|---:|---:|---:|
+| identical | 12 | 12 | 100 % | 100 % | 100 % |
+| deletion | 8 | 8 | 83,3 % | 100 % | 100 % |
+| local | 2 | 8 | 100 % | 66,7 % | 50 % |
+| control | −3 | 2 | 100 % | 16,7 % | 16,7 % |
+
+El control comparte una sola base local en el alineamiento óptimo, sin semilla de tres letras: identidad de 100 % tiene cobertura pequeña. El modelo confirma la diferencia entre filtro y óptimo exacto, no la ausencia de homología. Pruebas exhaustivas de cadenas pequeñas comparan programación dinámica con enumeración independiente.
+
+### Entregables y límites
+
+1. Entrada, hash, versiones, parámetros y tabla de resultados.
+2. Matriz global y local calculadas a mano, alineamiento reconstruido y prueba de score.
+3. Análisis de sensibilidad al costo de hueco y longitud de semilla.
+4. Informe que distinga similitud, homología, evidencia de función y cobertura. Describe limitaciones de formatos, referencia y calidad. No atribuir diagnóstico ni especificidad inmunitaria.
+
+La evaluación formal independiente conserva la rúbrica general y mínimo 90/100; este laboratorio no equivale a acreditación.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Proyecto integrador: comparación de secuencias](U07/L02.qmd)
+
+[Siguiente: Repaso y formulario →](review.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

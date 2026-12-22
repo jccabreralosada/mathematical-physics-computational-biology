@@ -1,0 +1,133 @@
+---
+id: "M07.U03.L01"
+title: "SAM, BAM, CRAM y VCF"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M07.U02.L02"]
+objectives: [{"id": "M07.U03.L01.O01", "level": "fundamental", "critical": true, "description": "Interpretar CIGAR, FLAG, MAPQ y posición"}, {"id": "M07.U03.L01.O02", "level": "rigorous", "critical": true, "description": "Distinguir BAM/CRAM de SAM y VCF de BCF"}, {"id": "M07.U03.L01.O03", "level": "advanced", "critical": false, "description": "Derivar consumo en referencia y validar un ejemplo"}]
+sources: ["hts_specs"]
+assets: ["assets/m07/l05.png"]
+labs: ["M07.LAB03"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M07](../index.qmd) › [U03](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M07.U03.L01 · 150 min orientativos.** Conecta con M03 (secuencias y genética) y M06 (programación científica).
+
+- Interpretar CIGAR, FLAG, MAPQ y posición.
+- Distinguir BAM/CRAM de SAM y VCF de BCF.
+- Derivar consumo en referencia y validar un ejemplo.
+
+## Nivel fundamental
+
+### 1. Motivación: lectura situada y variante
+
+Un alineamiento de lectura relaciona sus bases con una referencia; una variante es una diferencia inferida respecto a esa referencia. SAM (Sequence Alignment/Map) es textual; BAM es su representación binaria comprimida; CRAM comprime mediante codecs que pueden aprovechar una referencia. VCF (Variant Call Format) describe variantes y BCF es una codificación binaria. Un BAM no es una lista de variantes.
+
+### 2. Leer un registro SAM
+
+Ejemplo mínimo ilustrativo, separado por tabuladores:
+
+```text
+r1  0  chrDemo  10  60  3M1I2M1D2M  *  0  0  ACTGACGT  IIIIIIII
+```
+
+QNAME es nombre; FLAG campo de bits (banderas combinables), RNAME referencia, POS posición izquierda basada en uno, MAPQ calidad de mapeo, CIGAR descripción de operaciones, RNEXT/PNEXT referencia y posición de pareja, TLEN longitud de plantilla, SEQ secuencia, QUAL calidad. El texto de muestra usa espacios por legibilidad; SAM real requiere tabuladores. MAPQ 255 significa no disponible, no máxima confianza.
+
+![Operaciones CIGAR: consumo de lectura y referencia en alineamiento con huecos.](../../../assets/m07/l05.png){fig-alt="Operaciones CIGAR: consumo de lectura y referencia en alineamiento con huecos."}
+
+## Nivel riguroso
+
+### 3. CIGAR y coordenadas
+
+CIGAR (Compact Idiosyncratic Gapped Alignment Report) describe longitudes y operaciones. M consume lectura y referencia (puede incluir discrepancias); = coincidencia exacta y X discrepancia; I consume lectura, D y N referencia; S consume lectura (recorte suave); H y P no consumen ninguna. En 3M1I2M1D2M se consumen ocho bases de lectura y ocho de referencia. Si POS=10, BED [9,17). N puede indicar región saltada en alineamientos de ARN.
+
+### 4. FLAG y calidad
+
+FLAG 16 indica que la secuencia está representada en orientación reverso complementaria; FLAG 4 indica sin mapear; FLAG 256 alineamiento secundario; FLAG 2048 suplementario. Las banderas se combinan mediante operaciones binarias, no mediante comparaciones exactas de número. MAPQ idealizada vale $-10\log_{10}p$ para probabilidad de mapeo incorrecto según el alineador. No equivale a Phred por base; valores dependen de la implementación.
+
+### 5. VCF
+
+VCF contiene metadatos con ##, cabecera #CHROM y columnas CHROM, POS, ID, REF, ALT, QUAL, FILTER, INFO, eventualmente FORMAT y muestras. POS es basado en uno; REF representa alelo de referencia y ALT alternativas. Ejemplo: chrDemo 10 . A G 40 PASS . GT 0/1. GT indica genotipo: 0 referencia, 1 primera ALT, / no fase; | fase. PASS significa haber pasado filtros aplicados, no certeza. Indels (inserciones/deleciones) normalmente incluyen base de anclaje; variantes simbólicas necesitan reglas adicionales.
+
+### 6. Implementación y comprobación
+
+El modelo docente calcula consumo CIGAR y convierte POS a intervalo de referencia. Testea M, I, D, N, S, H, = y X; no trata CIGAR * como mapeado. Para usar SAMtools con datos autorizados, `samtools view` representa registros en texto y `samtools quickcheck` realiza comprobaciones estructurales básicas, no una verificación exhaustiva. Los índices requieren orden y formatos adecuados. CRAM puede requerir acceso a la referencia exacta.
+
+## Nivel avanzado
+
+### 7. Diagnóstico
+
+Un alineamiento ambiguo puede tener múltiples lugares igual de plausibles. Un cambio de referencia altera posiciones y alelo REF; verificar secuencia de referencia antes de comparar VCF. Normalizar indels y representación multialélica según procedimiento documentado. No filtrar por un umbral universal sin conocer alineador y estudio.
+
+### 8. Aplicación biológica
+
+En genes relacionados con HLA, polimorfismo y loci semejantes dificultan asignar lecturas. La puntuación de alineamiento sola no prueba variante ni alelo. Se practica con contig artificial, sin genotipos humanos.
+
+### 9. Transferencia
+
+M08 profundizará mapeo y control de lecturas; M09 variantes y ensamblaje. Preserva versión de herramienta, referencia y filtros para que los archivos sean interpretables.
+
+### 10. Lecturas y evidencia
+
+[@hts_specs]. Ejemplos y figuras originales; las referencias fundamentan y permiten ampliar el tema.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Con POS=5 y 4M2I3M1D, consumo lectura 9, referencia 8; intervalo BED [4,12).
+
+### 12. Práctica independiente
+
+Para POS=20 y 2S5M3N4M1I, calcula consumo de lectura y referencia. ¿Significa 3N tres bases eliminadas en el genoma del individuo?
+
+<details>
+<summary>Solución razonada</summary>
+
+Lectura: 2+5+4+1=12; referencia: 5+3+4=12, BED [19,31). N representa salto en referencia según alineamiento, no demuestra deleción del individuo.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [U03 del laboratorio](../lab.qmd#u03). Ejecuta desde un kernel limpio y prueba una entrada alterada; entrega la salida y explica el caso límite.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas originales, razonamiento, evidencia reproducible y defensa de los supuestos. Evaluación formal en chat después de autorización del estudio; no se publica su solucionario.
+
+### 15. Cierre y continuidad
+
+Reformula la definición central, reconstruye el ejemplo sin código y explica una limitación. Usa [repaso y formulario](../review.qmd) para recuperación activa los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U03 · Alineamientos, variantes y formatos especializados](index.qmd)
+
+[Siguiente: L02 · mzML, H5AD y Newick: datos más allá de secuencias →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -1,0 +1,139 @@
+---
+id: "M07.U06.L01"
+title: "Motivos, PSSM y perfiles estadísticos"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M07.U05.L02"]
+objectives: [{"id": "M07.U06.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir motivo, dominio y familia"}, {"id": "M07.U06.L01.O02", "level": "rigorous", "critical": true, "description": "Derivar puntuación log-odds con pseudoconteos"}, {"id": "M07.U06.L01.O03", "level": "advanced", "critical": false, "description": "Evaluar un motivo frente a fondo e interpretar límites"}]
+sources: ["xiong2006", "ebi_hmm"]
+assets: ["assets/m07/l11.png"]
+labs: ["M07.LAB06"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M07](../index.qmd) › [U06](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M07.U06.L01 · 150 min orientativos.** Conecta con M03 (secuencias y genética) y M06 (programación científica).
+
+- Distinguir motivo, dominio y familia.
+- Derivar puntuación log-odds con pseudoconteos.
+- Evaluar un motivo frente a fondo e interpretar límites.
+
+## Nivel fundamental
+
+### 1. Motivación: patrón local de una familia
+
+Un motivo es patrón recurrente corto de secuencia o estructura; un dominio es región de organización estructural/funcional más extensa; una familia agrupa moléculas relacionadas según evidencia. Una expresión regular representa restricciones de letras; una matriz posicional puede asignar evidencias graduales. No todo motivo es funcional ni todo dominio requiere motivo único.
+
+### 2. Patrones e incertidumbre
+
+Un patrón de ADN A[CG]T admite ACT y AGT. La coincidencia exacta de patrón depende de composición y longitud de búsqueda. Bajo fondo uniforme e independencia de bases, probabilidad de coincidir en una ventana de tres bases es 1/4·1/2·1/4=1/32. En una secuencia de 100 bases hay 98 ventanas; por linealidad de esperanza, número esperado de coincidencias es 98/32, incluso si ventanas solapadas son dependientes.
+
+![PSSM de un motivo artificial: contribuciones positivas y negativas por letra y posición.](../../../assets/m07/l11.png){fig-alt="PSSM de un motivo artificial: contribuciones positivas y negativas por letra y posición."}
+
+## Nivel riguroso
+
+### 3. Frecuencias suavizadas
+
+Sea $n_{jb}$ conteo de letra b en columna j y $N_j$ suma de conteos en esa columna. Con alfabeto de tamaño A y pseudoconteo positivo $\alpha$ por letra,
+
+$$
+p_{jb}=\frac{n_{jb}+\alpha}{N_j+A\alpha}.
+$$
+
+La suma sobre letras vale uno. Un pseudoconteo evita probabilidades cero por muestreo finito; no crea observaciones reales ni resuelve sesgo de muestras.
+
+### 4. PSSM
+
+PSSM (position-specific scoring matrix, matriz de puntuación específica por posición) usa logaritmo de razón de probabilidades frente a fondo $q_b>0$.
+
+$$
+w_{jb}=\log_2\frac{p_{jb}}{q_b},\qquad W(x)=\sum_{j=1}^L w_{j,x_j}.
+$$
+
+Si posiciones independientes bajo ambos modelos, el cociente de verosimilitudes es producto de razones; convertir a log2 produce suma. Puntaje positivo favorece motivo frente al fondo, no es probabilidad posterior ni p-valor.
+
+### 5. Ejemplo
+
+En primera columna A,A,C, con fondo uniforme sobre cuatro bases y pseudoconteo 1, $p_A=3/7$, $p_C=2/7$, $p_G=p_T=1/7$. Peso de A es $\log_2(12/7)\approx0,778$; peso de T es $\log_2(4/7)\approx-0,807$. En una columna sin observados, el suavizado uniforme no aporta evidencia frente a fondo uniforme. En práctica registrar huecos y excluir columnas sin soporte.
+
+### 6. Escaneo
+
+Desplaza una ventana de longitud del motivo y calcula score; conserva posición, hebra y valor. Para ADN, distinguir búsqueda en hebra directa y reverso complementario. Umbral de puntuación se debe calibrar con fondo comparable o controles y considerar número de ventanas. El proyecto usa perfil ilustrativo, sin umbral de significación científica.
+
+## Nivel avanzado
+
+### 7. Limitación de independencia
+
+Un perfil de emisión por posición fija no representa dependencia entre posiciones ni huecos variables. Un HMM de perfil puede modelar coincidencia, inserción y deleción mediante estados. Un logo de secuencia visualiza frecuencias/información, no reemplaza el modelo estadístico ni demuestra causalidad.
+
+### 8. Aplicación biológica
+
+Los motivos de proteína pueden ser compatibles con unión o localización, pero suelen necesitar contexto estructural y evidencia funcional. Un motivo en una secuencia sintética no demuestra especificidad inmunitaria. Bases de firmas como InterPro y Pfam organizan evidencia de familias y dominios.
+
+### 9. Transferencia
+
+Compara sensibilidad a suavizado y composición del fondo. Un perfil ajustado con secuencias muy similares puede estar sobreponderado; separa familias de entrenamiento y prueba. En la lección siguiente se modela estructura latente.
+
+### 10. Lecturas y evidencia
+
+[@xiong2006] · [@ebi_hmm]. Ejemplos y figuras originales; las referencias fundamentan y permiten ampliar el tema.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Con la columna A,A,C y pseudoconteo 1, verifica que 3/7+2/7+1/7+1/7=1 y que A pesa más que C.
+
+### 12. Práctica independiente
+
+¿Qué pasa si una columna tiene 4 G y ninguna otra letra, con pseudoconteo cero? ¿Y con 1?
+
+<details>
+<summary>Solución razonada</summary>
+
+Con cero, las demás letras tienen probabilidad cero y log-odds menos infinito. Con 1, G=5/8 y cada otra=1/8; las probabilidades son finitas. El ajuste depende de datos y supuesto de fondo.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [U06 del laboratorio](../lab.qmd#u06). Ejecuta desde un kernel limpio y prueba una entrada alterada; entrega la salida y explica el caso límite.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas originales, razonamiento, evidencia reproducible y defensa de los supuestos. Evaluación formal en chat después de autorización del estudio; no se publica su solucionario.
+
+### 15. Cierre y continuidad
+
+Reformula la definición central, reconstruye el ejemplo sin código y explica una limitación. Usa [repaso y formulario](../review.qmd) para recuperación activa los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U06 · Perfiles, motivos y modelos ocultos de Markov](index.qmd)
+
+[Siguiente: L02 · HMM: modelos ocultos de Markov →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

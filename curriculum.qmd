@@ -14,7 +14,7 @@ title: "Plan de estudios V3.1"
 | M04 | [Evolución, microbiología y sistemas](modules/M04/index.qmd) | 20 | En revisión |
 | M05 | [Matemáticas, probabilidad y bioestadística](modules/M05/index.qmd) | 45 | En revisión |
 | M06 | [R y Python científico](modules/M06/index.qmd) | 30 | En revisión |
-| M07 | Fundamentos bioinformáticos | 35 | Planificado |
+| M07 | [Fundamentos bioinformáticos](modules/M07/index.qmd) | 35 | En revisión |
 | M08 | Secuenciación y procesamiento | 25 | Planificado |
 | M09 | Genómica y pangenómica | 40 | Planificado |
 | M10 | Bulk RNA-seq | 30 | Planificado |

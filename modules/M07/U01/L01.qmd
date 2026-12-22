@@ -1,0 +1,157 @@
+---
+id: "M07.U01.L01"
+title: "Bash, archivos y flujos verificables"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M03.U01.L02", "M06.U05.L01"]
+objectives: [{"id": "M07.U01.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir terminal, shell, archivos y permisos"}, {"id": "M07.U01.L01.O02", "level": "rigorous", "critical": true, "description": "Construir flujos con filtros y estados de salida"}, {"id": "M07.U01.L01.O03", "level": "advanced", "critical": false, "description": "Validar entradas y reproducibilidad sin perder originales"}]
+sources: ["bash_manual", "python_docs"]
+assets: ["assets/m07/l01.png"]
+labs: ["M07.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M07](../index.qmd) › [U01](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M07.U01.L01 · 150 min orientativos.** Conecta con M03 (secuencias y genética) y M06 (programación científica).
+
+- Distinguir terminal, shell, archivos y permisos.
+- Construir flujos con filtros y estados de salida.
+- Validar entradas y reproducibilidad sin perder originales.
+
+## Nivel fundamental
+
+### 1. Motivación: navegar sin perder información
+
+Bash (Bourne Again SHell) es un intérprete de comandos; la terminal es la interfaz que lo comunica con el usuario. Un análisis bioinformático suele involucrar archivos mayores que la memoria disponible. La idea de flujo (stream) permite procesar registros sin cargarlos todos. Comienza en una carpeta de práctica sin archivos personales. En Windows puedes usar WSL, el subsistema Linux; Bash está también en Linux y macOS. No necesitas privilegios administrativos.
+
+### 2. Rutas y archivos
+
+Una ruta absoluta empieza en la raíz del sistema; una relativa se interpreta desde el directorio actual. Un archivo tiene nombre, contenido y permisos: leer no significa poder escribir. Usa comillas al citar rutas con espacios. El patrón `*.fa` es una expansión de nombres hecha por el shell antes de ejecutar un comando.
+
+```bash
+pwd
+mkdir -p practica_m07
+cd practica_m07
+printf '>s1\nACGT\n>s2\nAAGT\n' > ejemplo.fa
+ls -l ejemplo.fa
+wc -l ejemplo.fa
+```
+
+La redirección de salida con > reemplaza un archivo existente; > usado aquí solo crea el archivo de ejercicio. >> agrega. No confundas número de líneas con número de secuencias.
+
+![Flujo de archivos: entrada intacta, parser, validación, resultado y registro de procedencia.](../../../assets/m07/l01.png){fig-alt="Flujo de archivos: entrada intacta, parser, validación, resultado y registro de procedencia."}
+
+## Nivel riguroso
+
+### 3. Entrada, salida y estado
+
+Cada proceso tiene entrada estándar (stdin), salida estándar (stdout) y salida de errores (stderr). Un pipe conecta la salida de un comando a la entrada del siguiente. El estado de salida cero indica éxito convencional, no validez científica. Para buscar encabezados: 
+
+```bash
+set -o pipefail
+grep -c '^>' ejemplo.fa
+grep '^>' ejemplo.fa | cut -c2-
+```
+
+El ancla ^ de una expresión regular exige inicio de línea; no representa exponenciación en este contexto. pipefail hace que una etapa fallida del flujo produzca estado no cero, incluso si la última termina bien. grep devuelve 1 cuando no encuentra coincidencias, lo que no siempre significa error de lectura.
+
+### 4. Filtrar sin cambiar semántica
+
+Separar texto con cut funciona para delimitadores regulares, no para cualquier archivo biológico. FASTA admite secuencias partidas en varias líneas; contar con wc o suponer dos líneas por registro falla. El parser (analizador de sintaxis) acumula líneas hasta el siguiente encabezado. El filtrado por metadatos necesita clave y versión, como M06.
+
+### 5. Complejidad del flujo
+
+Sea un archivo con $N$ bytes y registros de longitud máxima $L$. Leerlo secuencialmente requiere tiempo al menos proporcional a $N$ si se inspecciona cada byte; un contador de registros mantiene memoria constante aparte del búfer. Un parser que guarda un registro usa memoria proporcional a $L$. Ordenar todo por secuencia puede requerir almacenamiento adicional. No deduzcas tiempo de CPU solo del tamaño: compresión y disco cambian constantes.
+
+### 6. Script reproducible
+
+Un script guarda los comandos y sus supuestos. Usa entrada explícita y salida separada. Ejemplo para el archivo del ejercicio:
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+input=ejemplo.fa
+test -s "$input"
+grep '^>' "$input" > ids.txt
+wc -l ids.txt
+```
+
+-e detiene el script en muchos errores, con excepciones del lenguaje; no reemplaza pruebas explícitas. -u detecta variables no definidas. No escribir sobre la entrada; conservar código de retorno y registros de ejecución.
+
+## Nivel avanzado
+
+### 7. Procedencia y verificación
+
+La huella SHA-256 identifica bytes, no significado biológico. Una secuencia FASTA idéntica con distinto salto de línea cambia el hash. Registrar versión de herramienta, comandos, parámetros e identificadores. Distinguir validación sintáctica de validación semántica; una salida no vacía puede estar equivocada.
+
+### 8. Aplicación biológica
+
+Una lista sintética de secuencias de varios donantes puede contener varias lecturas de un individuo. La terminal permite procesarlas, pero no justifica tratar lecturas como donantes independientes. No enviar secuencias humanas, datos de pacientes ni identificadores privados a servicios externos.
+
+### 9. Transferencia
+
+En M08, los archivos de lecturas serán grandes y comprimidos. Practica usando una entrada con espacios en el nombre, una vacía y una inexistente. La comprobación de errores forma parte del método, no de un adorno del script.
+
+### 10. Lecturas y evidencia
+
+[@bash_manual] · [@python_docs]. Ejemplos y figuras originales; las referencias fundamentan y permiten ampliar el tema.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+En el archivo anterior hay cuatro líneas y dos registros. Comprueba ambos resultados; guarda encabezados en otro archivo y verifica que la entrada no cambió.
+
+### 12. Práctica independiente
+
+Si un FASTA de tres registros tiene secuencias de 2, 3 y 1 líneas, ¿cuántas líneas hay? ¿Cómo detectarías un registro vacío sin asumir longitud fija?
+
+<details>
+<summary>Solución razonada</summary>
+
+Hay nueve líneas (tres encabezados más seis líneas de secuencia). Contar encabezados detecta registros, pero para detectar uno vacío se necesita un parser que compruebe que entre encabezados exista al menos una base.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [U01 del laboratorio](../lab.qmd#u01). Ejecuta desde un kernel limpio y prueba una entrada alterada; entrega la salida y explica el caso límite.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas originales, razonamiento, evidencia reproducible y defensa de los supuestos. Evaluación formal en chat después de autorización del estudio; no se publica su solucionario.
+
+### 15. Cierre y continuidad
+
+Reformula la definición central, reconstruye el ejemplo sin código y explica una limitación. Usa [repaso y formulario](../review.qmd) para recuperación activa los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U01 · Terminal, archivos y bases biológicas](index.qmd)
+
+[Siguiente: L02 · Bases de datos, accesiones y evidencia →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

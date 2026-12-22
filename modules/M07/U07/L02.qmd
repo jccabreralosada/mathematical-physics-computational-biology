@@ -1,0 +1,127 @@
+---
+id: "M07.U07.L02"
+title: "Proyecto integrador: comparación de secuencias"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M07.U07.L01"]
+objectives: [{"id": "M07.U07.L02.O01", "level": "fundamental", "critical": true, "description": "Diseñar una comparación reproducible con controles"}, {"id": "M07.U07.L02.O02", "level": "rigorous", "critical": true, "description": "Integrar formatos, búsqueda y alineamientos exactos"}, {"id": "M07.U07.L02.O03", "level": "advanced", "critical": false, "description": "Interpretar evidencia, límites y resultados comparativos"}]
+sources: ["xiong2006", "blast_glossary", "hts_specs", "ebi_pairwise"]
+assets: ["assets/m07/l14.png"]
+labs: ["M07.LAB07"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M07](../index.qmd) › [U07](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M07.U07.L02 · 150 min orientativos.** Conecta con M03 (secuencias y genética) y M06 (programación científica).
+
+- Diseñar una comparación reproducible con controles.
+- Integrar formatos, búsqueda y alineamientos exactos.
+- Interpretar evidencia, límites y resultados comparativos.
+
+## Nivel fundamental
+
+### 1. Motivación: pregunta y estimando
+
+Pregunta: ¿cómo cambian score, identidad y cobertura al comparar fragmentos artificiales bajo diferentes criterios? El objetivo es verificar un procedimiento, no identificar genes de enfermedad. Define consulta, conjunto de candidatos, alfabeto, orientación y parámetros antes de observar resultados.
+
+### 2. Diseño de entradas
+
+Consulta ACGTAC; candidatos: ACGTAC (identidad), ACGAC (hueco), TTACGTGG (segmento local), TTTTTT (control). Son cadenas generadas para ilustración, no genes ni lecturas clínicas. El identificador es único, secuencias no vacías y alfabeto ADN. Conserva entrada original y huella SHA-256 de su representación.
+
+![Comparación de score global y local de candidatos en el proyecto sintético.](../../../assets/m07/l14.png){fig-alt="Comparación de score global y local de candidatos en el proyecto sintético."}
+
+## Nivel riguroso
+
+### 3. Protocolo
+
+1. Parsear FASTA y comprobar identificadores. 2. Evaluar todas las parejas con Needleman–Wunsch y Smith–Waterman bajo match +2, mismatch −1, hueco −2. 3. Reconstruir y verificar puntuación de columnas. 4. Comparar candidatos con filtro de palabra exacta de longitud tres. 5. Construir matriz de resultados de score, identidad y cobertura. 6. Interpretar limitaciones y registrar versiones.
+
+### 4. Resultados matemáticos
+
+En consulta idéntica, ambas puntuaciones son 12. Para la cadena con una deleción, cinco coincidencias y un hueco dan 8 global; el óptimo se verifica en código. Un segmento local puede puntuar más que el global cuando extremos penalizan. La identidad exacta no debe ser menor que la puntuación de ningún otro candidato de longitud igual bajo esos parámetros.
+
+### 5. Control de invariantes
+
+El modelo verifica que el score coincide con las columnas reconstruidas; en global, al quitar huecos se reproducen secuencias completas; en local, se reproducen los intervalos seleccionados. Con puntuación simétrica, invertir el orden de las dos secuencias conserva score. Un resultado nulo local es permitido si ningún segmento mejora el cero. Un empate no implica un único camino.
+
+### 6. Ejecutar proyecto
+
+En una carpeta con model.py y notebook M07, ejecuta `python model.py`; entrega JSON con comparación, hash y parámetros. El notebook calcula un caso de cada unidad con aserciones. Comprueba un control negativo de secuencia sin bases comunes. Cambia penalización de hueco y repite; documenta diferencia. Usa búsqueda BLAST real solo de forma opcional con secuencias públicas o artificiales y sin afirmar que el filtro docente es BLAST.
+
+## Nivel avanzado
+
+### 7. Análisis de sensibilidad
+
+Compara penalización de hueco −1 frente a −3 y longitud de semilla dos frente a tres. Un filtro de palabras pequeñas encuentra más coincidencias casuales. Evalúa contra todos los alineamientos exactos, especificando qué score define candidato relevante; no selecciones umbral únicamente para que el ejemplo parezca perfecto.
+
+### 8. Aplicación y límites
+
+En comparación de genes y proteínas reales, base de datos, isoformas, ortología, anotación, repetición, calidad y referencia afectan los resultados. No inferir diagnóstico, causalidad, especificidad de receptor ni función clínica. Este módulo prepara el procesamiento de lecturas de M08 y la genómica de M09, no sustituye las puertas biomédicas.
+
+### 9. Transferencia
+
+Entrega una explicación de cómo reproducir la tabla sin el notebook, con entrada, parámetros, versión, resultados y límites. Relaciona cada resultado con pregunta y unidad de análisis. Para continuar, consulta el formulario y realiza la práctica de recuperación.
+
+### 10. Lecturas y evidencia
+
+[@xiong2006] · [@blast_glossary] · [@hts_specs] · [@ebi_pairwise]. Ejemplos y figuras originales; las referencias fundamentan y permiten ampliar el tema.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Ejecuta el proyecto con parámetros base; comprueba identidad 1 y cobertura 1 para el candidato idéntico. Observa cómo el candidato de segmento local puede superar su score global.
+
+### 12. Práctica independiente
+
+Introduce una cadena que no comparte ninguna letra con la consulta AAAA y compara modo global y local. ¿Qué evidencia genera el resultado?
+
+<details>
+<summary>Solución razonada</summary>
+
+Con CCCC, global cuatro discrepancias da −4, local vacío da 0. Verifica parámetros y salida. El resultado demuestra cómo responde el algoritmo al control artificial; no demuestra ausencia de relación biológica en datos reales.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [U07 del laboratorio](../lab.qmd#u07). Ejecuta desde un kernel limpio y prueba una entrada alterada; entrega la salida y explica el caso límite.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas originales, razonamiento, evidencia reproducible y defensa de los supuestos. Evaluación formal en chat después de autorización del estudio; no se publica su solucionario.
+
+### 15. Cierre y continuidad
+
+Reformula la definición central, reconstruye el ejemplo sin código y explica una limitación. Usa [repaso y formulario](../review.qmd) para recuperación activa los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Estructura de proteínas y evidencia estructural](L01.qmd)
+
+[Siguiente: Laboratorio y proyecto →](../lab.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

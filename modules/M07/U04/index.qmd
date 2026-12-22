@@ -1,0 +1,32 @@
+---
+title: "Alineamiento exacto por programación dinámica"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M07](../index.qmd) › U04
+:::
+
+<!-- study-location:end -->
+
+**M07.U04 · 5 horas orientativas.**
+
+- [Needleman–Wunsch: alineamiento global](L01.qmd) (150 min)
+- [Smith–Waterman: alineamiento local y medidas](L02.qmd) (150 min)
+
+## Síntesis y transferencia
+
+Definir un alineamiento y su puntuación; Demostrar y calcular la recurrencia global; Reconstruir una solución y reconocer empates; Distinguir puntuación local y global; Derivar reinicio a cero y traceback; Comparar cobertura, identidad y similitud. Verifica los ejercicios y realiza la práctica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · mzML, H5AD y Newick: datos más allá de secuencias](../U03/L02.qmd)
+
+[Siguiente: L01 · Needleman–Wunsch: alineamiento global →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

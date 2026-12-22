@@ -1,0 +1,154 @@
+---
+id: "M07.U02.L01"
+title: "FASTA, FASTQ y calidad de bases"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M07.U01.L02"]
+objectives: [{"id": "M07.U02.L01.O01", "level": "fundamental", "critical": true, "description": "Interpretar registros y alfabetos de secuencias"}, {"id": "M07.U02.L01.O02", "level": "rigorous", "critical": true, "description": "Calcular composición y probabilidad de error Phred"}, {"id": "M07.U02.L01.O03", "level": "advanced", "critical": false, "description": "Validar longitudes, calidad y procedencia de registros"}]
+sources: ["hts_specs", "biopython_docs", "fastq_paper"]
+assets: ["assets/m07/l03.png"]
+labs: ["M07.LAB02"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M07](../index.qmd) › [U02](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M07.U02.L01 · 150 min orientativos.** Conecta con M03 (secuencias y genética) y M06 (programación científica).
+
+- Interpretar registros y alfabetos de secuencias.
+- Calcular composición y probabilidad de error Phred.
+- Validar longitudes, calidad y procedencia de registros.
+
+## Nivel fundamental
+
+### 1. Motivación: cadena y medición
+
+FASTA contiene secuencias con encabezado; FASTQ incluye además información de calidad por base. Una lectura (read) es una secuencia inferida a partir de una señal de secuenciación, no una copia garantizada del genoma. El alfabeto IUPAC (International Union of Pure and Applied Chemistry) incluye N para base desconocida; no interpretar N como A ni como ausencia de molécula.
+
+### 2. Formato de registros
+
+Un FASTA puede tener líneas partidas; el encabezado comienza por >. Un FASTQ de cuatro líneas por registro (convención del laboratorio) empieza por @, sigue secuencia, separador + y calidad. Existen variantes históricas; el parser docente restringe a registros de cuatro líneas.
+
+```text
+@r1
+ACGT
++
+IIII
+```
+
+La cuarta línea contiene caracteres codificados, no letras de ADN; longitud de secuencia y calidad deben coincidir.
+
+![Relación entre Q Phred y probabilidad estimada de error por base.](../../../assets/m07/l03.png){fig-alt="Relación entre Q Phred y probabilidad estimada de error por base."}
+
+## Nivel riguroso
+
+### 3. Calidad Phred
+
+Si $p$ es probabilidad estimada de error en una base, el puntaje Phred se define por
+
+$$
+Q=-10\log_{10}p,\qquad p=10^{-Q/10}.
+$$
+
+Q20 corresponde a 0,01 y Q30 a 0,001. Para Phred+33 se obtiene Q restando 33 al código ASCII del carácter. I tiene código 73, por eso Q40. No deducir calibración real solo del carácter.
+
+### 4. Error esperado
+
+Sea $I_i$ indicador de que la base $i$ es errónea. Por linealidad de esperanza, con probabilidades calibradas $p_i$,
+
+$$
+\mathbb E\left[\sum_{i=1}^{n} I_i\right]=\sum_{i=1}^{n}p_i.
+$$
+
+No requiere independencia. Para probabilidad de al menos un error, si además son independientes, $1-\prod_i(1-p_i)$. Sin independencia, la suma es una cota superior (limitada por 1). Una lectura Q20 homogénea de 100 bases tiene un error esperado, no exactamente uno.
+
+### 5. Composición y orientación
+
+GC es la fracción de guanina y citosina entre bases conocidas:
+
+$$
+f_{GC}=\frac{n_G+n_C}{n_A+n_C+n_G+n_T}.
+$$
+
+Para ACGNN, vale dos tercios si se excluyen ambiguas. Sobre longitud total la fracción posible está entre 2/5 y 4/5. El reverso complementario de ACGTAA es TTACGT; invertir solamente no complementa.
+
+### 6. Implementación
+
+El laboratorio utiliza parser FASTA y FASTQ propios para entradas pequeñas: comprueba encabezados únicos, alfabeto, caracteres y longitudes. Una biblioteca como Biopython se recomienda para formatos más generales. Una lectura vacía o calidad desigual se rechaza. Nunca corregir símbolos silenciosamente.
+
+## Nivel avanzado
+
+### 7. Diagnóstico
+
+Una distribución de calidad por posición puede sugerir degradación de lecturas, pero las decisiones de recorte dependen de tecnología, longitud y tarea (M08). No convertir una media de Q en probabilidad media de error: transformar a p antes de agregar. Comparar calidad por muestra, no confundir calidad por base y calidad de mapeo.
+
+### 8. Aplicación biológica
+
+Un conjunto de lecturas sintéticas de células inmunitarias puede contener secuencias de longitud variable. Calidad baja puede producir diferencias aparentes; no interpretar cambios de bases como mutaciones sin validación, referencia y controles.
+
+### 9. Transferencia
+
+El laboratorio cuantifica error esperado, composición y N; M08 estudiará QC (quality control, control de calidad), adaptadores y tecnologías. Mantén archivos originales y reporta qué registros se excluyeron.
+
+### 10. Lecturas y evidencia
+
+[@hts_specs] · [@biopython_docs] · [@fastq_paper]. Ejemplos y figuras originales; las referencias fundamentan y permiten ampliar el tema.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Para dos bases con Q20 y Q30, el error esperado es 0,011. Bajo independencia, probabilidad de al menos un error es 1−0,99·0,999=0,01099.
+
+### 12. Práctica independiente
+
+Compara una lectura de cuatro bases Q10 con otra de cuatro bases Q30. ¿Qué cambia si no hay independencia?
+
+<details>
+<summary>Solución razonada</summary>
+
+Errores esperados 0,4 y 0,004. La expectativa sigue siendo válida con dependencia, si la calibración es correcta. No puedes multiplicar probabilidades de acierto sin independencia.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [U02 del laboratorio](../lab.qmd#u02). Ejecuta desde un kernel limpio y prueba una entrada alterada; entrega la salida y explica el caso límite.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas originales, razonamiento, evidencia reproducible y defensa de los supuestos. Evaluación formal en chat después de autorización del estudio; no se publica su solucionario.
+
+### 15. Cierre y continuidad
+
+Reformula la definición central, reconstruye el ejemplo sin código y explica una limitación. Usa [repaso y formulario](../review.qmd) para recuperación activa los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U02 · Secuencias y coordenadas genómicas](index.qmd)
+
+[Siguiente: L02 · BED, GFF y GTF: coordenadas y anotaciones →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

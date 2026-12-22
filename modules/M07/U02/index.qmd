@@ -1,0 +1,32 @@
+---
+title: "Secuencias y coordenadas genómicas"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M07](../index.qmd) › U02
+:::
+
+<!-- study-location:end -->
+
+**M07.U02 · 5 horas orientativas.**
+
+- [FASTA, FASTQ y calidad de bases](L01.qmd) (150 min)
+- [BED, GFF y GTF: coordenadas y anotaciones](L02.qmd) (150 min)
+
+## Síntesis y transferencia
+
+Interpretar registros y alfabetos de secuencias; Calcular composición y probabilidad de error Phred; Validar longitudes, calidad y procedencia de registros; Distinguir intervalos cerrados y semiabiertos; Transformar coordenadas sin error de una base; Interpretar anotaciones y comprobar intersecciones. Verifica los ejercicios y realiza la práctica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Bases de datos, accesiones y evidencia](../U01/L02.qmd)
+
+[Siguiente: L01 · FASTA, FASTQ y calidad de bases →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

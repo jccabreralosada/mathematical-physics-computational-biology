@@ -92,3 +92,7 @@
 
 ## M06 — claridad terminológica (2026-12-21)
 - Define términos biológicos y técnicos, siglas y anglicismos en contexto en las doce lecciones, laboratorio y vocabulario del repaso; precisa que los ejemplos ex vivo son simulados. No cambia objetivos, horas, código ni estado de revisión.
+
+## M07 v0.1.0 — Fundamentos bioinformáticos (2026-12-21)
+- 35 horas, 7 unidades, 14 lecciones y 42 objetivos. Bash, recursos, formatos, algoritmos exactos, búsqueda, MSA, perfiles, HMM y estructura.
+- Figuras originales, prácticas, proyecto y notebook con datos artificiales; ampliación de vocabulario contextual. Estado in_review; no cambia el currículo ni autoriza inicio formal.

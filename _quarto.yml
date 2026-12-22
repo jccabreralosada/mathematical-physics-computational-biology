@@ -15,6 +15,7 @@ project:
     - modules/M04/**/*.qmd
     - modules/M05/**/*.qmd
     - modules/M06/**/*.qmd
+    - modules/M07/**/*.qmd
   resources:
     - labs/M01/M01.ipynb
     - labs/M01/model.py
@@ -37,6 +38,9 @@ project:
     - labs/M06/analysis.R
     - labs/M06/requirements.txt
     - labs/M06/report.qmd
+    - labs/M07/M07.ipynb
+    - labs/M07/model.py
+    - labs/M07/README.md
 website:
   title: "Física matemática y biología computacional"
   site-url: https://jccabreralosada.github.io/mathematical-physics-computational-biology/
@@ -391,6 +395,72 @@ website:
                     href: modules/M06/review.qmd
                   - text: "Bibliografía y recursos"
                     href: modules/M06/resources.qmd
+              - section: "M07 · Fundamentos bioinformáticos"
+                contents:
+                  - text: "Índice del módulo"
+                    href: modules/M07/index.qmd
+                  - section: "U01 · Terminal, archivos y bases biológicas"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M07/U01/index.qmd
+                      - text: "L01 · Bash, archivos y flujos verificables"
+                        href: modules/M07/U01/L01.qmd
+                      - text: "L02 · Bases de datos, accesiones y evidencia"
+                        href: modules/M07/U01/L02.qmd
+                  - section: "U02 · Secuencias y coordenadas genómicas"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M07/U02/index.qmd
+                      - text: "L01 · FASTA, FASTQ y calidad de bases"
+                        href: modules/M07/U02/L01.qmd
+                      - text: "L02 · BED, GFF y GTF: coordenadas y anotaciones"
+                        href: modules/M07/U02/L02.qmd
+                  - section: "U03 · Alineamientos, variantes y formatos especializados"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M07/U03/index.qmd
+                      - text: "L01 · SAM, BAM, CRAM y VCF"
+                        href: modules/M07/U03/L01.qmd
+                      - text: "L02 · mzML, H5AD y Newick: datos más allá de secuencias"
+                        href: modules/M07/U03/L02.qmd
+                  - section: "U04 · Alineamiento exacto por programación dinámica"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M07/U04/index.qmd
+                      - text: "L01 · Needleman–Wunsch: alineamiento global"
+                        href: modules/M07/U04/L01.qmd
+                      - text: "L02 · Smith–Waterman: alineamiento local y medidas"
+                        href: modules/M07/U04/L02.qmd
+                  - section: "U05 · Búsqueda de similitud y alineamiento múltiple"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M07/U05/index.qmd
+                      - text: "L01 · BLAST, puntuaciones y significación estadística"
+                        href: modules/M07/U05/L01.qmd
+                      - text: "L02 · Alineamiento múltiple, conservación y árboles"
+                        href: modules/M07/U05/L02.qmd
+                  - section: "U06 · Perfiles, motivos y modelos ocultos de Markov"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M07/U06/index.qmd
+                      - text: "L01 · Motivos, PSSM y perfiles estadísticos"
+                        href: modules/M07/U06/L01.qmd
+                      - text: "L02 · HMM: modelos ocultos de Markov"
+                        href: modules/M07/U06/L02.qmd
+                  - section: "U07 · Estructura molecular y comparación reproducible"
+                    contents:
+                      - text: "Índice de la unidad"
+                        href: modules/M07/U07/index.qmd
+                      - text: "L01 · Estructura de proteínas y evidencia estructural"
+                        href: modules/M07/U07/L01.qmd
+                      - text: "L02 · Proyecto integrador: comparación de secuencias"
+                        href: modules/M07/U07/L02.qmd
+                  - text: "Laboratorio y proyecto"
+                    href: modules/M07/lab.qmd
+                  - text: "Repaso y formulario"
+                    href: modules/M07/review.qmd
+                  - text: "Bibliografía y recursos"
+                    href: modules/M07/resources.qmd
           - text: "Formación científica avanzada (A01–A15) · planificado"
             href: curriculum.qmd#bloque-a
           - text: "Formación biomédica e inmunología (B01–B05) · planificado"

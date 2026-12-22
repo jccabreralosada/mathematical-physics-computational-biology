@@ -1,0 +1,139 @@
+---
+id: "M07.U07.L01"
+title: "Estructura de proteínas y evidencia estructural"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M07.U06.L02"]
+objectives: [{"id": "M07.U07.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir niveles de estructura y tipos de datos"}, {"id": "M07.U07.L01.O02", "level": "rigorous", "critical": true, "description": "Calcular distancia y RMSD bajo correspondencia"}, {"id": "M07.U07.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar predicción y evidencia sin atribuir función automáticamente"}]
+sources: ["xiong2006", "pdb101", "alphafold_docs"]
+assets: ["assets/m07/l13.png"]
+labs: ["M07.LAB07"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M07](../index.qmd) › [U07](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M07.U07.L01 · 150 min orientativos.** Conecta con M03 (secuencias y genética) y M06 (programación científica).
+
+- Distinguir niveles de estructura y tipos de datos.
+- Calcular distancia y RMSD bajo correspondencia.
+- Interpretar predicción y evidencia sin atribuir función automáticamente.
+
+## Nivel fundamental
+
+### 1. Motivación: secuencia y forma
+
+La secuencia de aminoácidos condiciona conformación molecular mediante interacciones físicas y entorno. La estructura primaria es orden de residuos; secundaria son patrones locales como hélices alfa y láminas beta, terciaria es conformación tridimensional de una cadena y cuaternaria asociación de cadenas. Una predicción computacional no es observación experimental.
+
+### 2. Representación y métodos
+
+PDB (Protein Data Bank) almacena modelos estructurales y metadatos. PDBx/mmCIF representa átomos, residuos, cadenas, coordenadas, ocupación y otros atributos; resolución y calidad dependen de método. Cristalografía de rayos X, RMN (resonancia magnética nuclear) y crio-EM (microscopía electrónica criogénica) aportan información distinta y pueden tener regiones sin resolver. Un modelo puede incluir varias conformaciones o componentes no biológicos.
+
+![Coordenadas de dos conformaciones sintéticas y distancias por pares correspondientes.](../../../assets/m07/l13.png){fig-alt="Coordenadas de dos conformaciones sintéticas y distancias por pares correspondientes."}
+
+## Nivel riguroso
+
+### 3. Geometría
+
+Un punto atómico tiene coordenadas cartesianas $r=(x,y,z)^T$ en ångström (Å; $10^{-10}$ m). La distancia euclídea entre dos puntos es
+
+$$
+d(r,s)=\sqrt{(r_x-s_x)^2+(r_y-s_y)^2+(r_z-s_z)^2}.
+$$
+
+Si (0,0,0) y (3,4,0), distancia 5 Å. Ángulos diedros phi y psi describen rotaciones alrededor de enlaces del esqueleto; el mapa de Ramachandran indica regiones conformacionales frecuentes, no fronteras absolutas para toda proteína.
+
+### 4. RMSD
+
+RMSD (root mean square deviation, desviación cuadrática media) para N pares de coordenadas correspondientes tras una superposición dada es
+
+$$
+\operatorname{RMSD}=\sqrt{\frac1N\sum_{i=1}^N\|r_i-s_i\|^2}.
+$$
+
+Para comparar forma independientemente de traslación/rotación, minimizar sobre rotaciones propias y traslaciones. La traslación óptima al fijar rotación alinea centroides: expandir suma de cuadrados respecto a traslación; término cruzado centrado es cero como en M05. El algoritmo Kabsch usa SVD para rotación; aquí solo calculamos RMSD con correspondencia y alineación ya fijadas.
+
+### 5. Ejemplo
+
+Dos puntos de un modelo (0,0,0), (2,0,0) y de otro (0,0,0), (3,0,0) se comparan en el mismo sistema: distancias 0 y 1 Å; RMSD es raíz de 1/2 Å. Una traslación uniforme de todo un modelo aumenta RMSD crudo pero no cambia forma. Por eso reportar si se superpuso, cuántos residuos, cadena y correspondencia.
+
+### 6. Predicción y confianza
+
+AlphaFold produce predicciones con métricas de confianza. pLDDT (predicted Local Distance Difference Test) estima confianza local por residuo, mientras PAE (predicted aligned error) describe incertidumbre relativa de posiciones. No son medidas experimentales de afinidad ni validación de interfaz. Regiones desordenadas, conformaciones alternativas y complejos presentan desafíos. Comparar predicción con evidencia experimental cuando exista.
+
+## Nivel avanzado
+
+### 7. Control de datos
+
+En una superposición estructural, comprobar residuos correspondientes, cadenas, inserciones, átomos faltantes y unidades. No rellenar coordenadas ausentes con cero. Un RMSD pequeño sobre tres residuos no demuestra igualdad de dominios; reportar cobertura y distribución local de diferencias.
+
+### 8. Aplicación biológica
+
+Un esquema de proteína inmunitaria puede mostrar regiones de contacto hipotéticas, pero una estructura estática o modelo predicho no prueba interacción, especificidad ni efecto de una variante. M12 profundizará estructura y proteómica; B04 interpretación inmunitaria.
+
+### 9. Transferencia
+
+El proyecto compara alineamientos y motivos de secuencias artificiales y explica qué evidencia estructural sería necesaria para avanzar. No genera una estructura real a partir de una simple cadena de ADN.
+
+### 10. Lecturas y evidencia
+
+[@xiong2006] · [@pdb101] · [@alphafold_docs]. Ejemplos y figuras originales; las referencias fundamentan y permiten ampliar el tema.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Con distancias 0,1,2 Å en tres pares, RMSD es raíz de 5/3≈1,291 Å antes de una nueva superposición.
+
+### 12. Práctica independiente
+
+Un modelo se desplaza 10 Å en x sin rotar. ¿Qué ocurre con RMSD crudo y con RMSD tras centrar?
+
+<details>
+<summary>Solución razonada</summary>
+
+Crudo 10 Å si todos los pares corresponden; tras centrar debería ser cero si solo hay traslación y no error. No inferir diferencia de forma por posición arbitraria.
+
+</details>
+
+### 13. Laboratorio
+
+Completa [U07 del laboratorio](../lab.qmd#u07). Ejecuta desde un kernel limpio y prueba una entrada alterada; entrega la salida y explica el caso límite.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas originales, razonamiento, evidencia reproducible y defensa de los supuestos. Evaluación formal en chat después de autorización del estudio; no se publica su solucionario.
+
+### 15. Cierre y continuidad
+
+Reformula la definición central, reconstruye el ejemplo sin código y explica una limitación. Usa [repaso y formulario](../review.qmd) para recuperación activa los días 1, 7, 21 y 60.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U07 · Estructura molecular y comparación reproducible](index.qmd)
+
+[Siguiente: L02 · Proyecto integrador: comparación de secuencias →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

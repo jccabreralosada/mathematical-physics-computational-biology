@@ -71,7 +71,7 @@ El currículo V3.1 señala material de R de la Universitat de València como lec
 ::: {.study-navigation}
 [← Anterior: Repaso y formulario](review.qmd)
 
-[Consultar el programa completo →](../../curriculum.qmd)
+[Siguiente: M07 · Fundamentos bioinformáticos →](../M07/index.qmd)
 
 [Volver al índice del módulo](index.qmd)
 :::
