@@ -36,11 +36,11 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: registro y secuencia
 
-Una secuencia de ADN es una cadena ordenada sobre un alfabeto; el registro contiene identificador, descripción y, según formato, anotaciones. FASTA representa encabezado precedido por mayor que y líneas de secuencia; FASTQ añade calidad por base con codificación definida. FASTA no conserva calidad de lectura por posición. Biopython integra Seq, SeqRecord y SeqIO, herramientas reutilizables para manipular datos. M07 desarrollará algoritmos de alineamiento y formatos detalladamente; aquí el objetivo es lectura, validación y uso de abstracciones.
+Una secuencia de ADN es una cadena ordenada sobre un alfabeto; el registro contiene identificador, descripción y, según formato, anotaciones. FASTA (formato de texto de registros de secuencia) representa encabezado precedido por mayor que y líneas de secuencia; FASTQ (formato de secuencias con calidad) añade calidad por base, una puntuación relacionada con la incertidumbre de la identificación de cada base, con codificación definida. FASTA no conserva calidad de lectura por posición. Biopython integra Seq, SeqRecord y SeqIO, herramientas reutilizables para manipular datos. M07 desarrollará algoritmos de alineamiento y formatos detalladamente; aquí el objetivo es lectura, validación y uso de abstracciones.
 
 ### 2. Composición
 
-Para secuencia ACGTAC, longitud 6 y conteos A=2, C=2, G=1, T=1. Fracción GC definida sobre bases canónicas es
+Para secuencia ACGTAC, longitud 6 y conteos A=2, C=2, G=1, T=1. Fracción GC (proporción de guanina y citosina) definida sobre bases canónicas es
 
 $$
 f_{GC}=\frac{n_G+n_C}{n_A+n_C+n_G+n_T}.
@@ -63,15 +63,15 @@ assert len(records) == 2
 assert str(records[0].seq) == "ACGTAC"
 assert str(records[0].seq.reverse_complement()) == "GTACGT"
 ```
-SeqIO.parse devuelve iterador; para grandes archivos recorre registro a registro. `SeqIO.read` exige un único registro. Usar list en el ejemplo pequeño facilita comprobar pero puede cargar todo a memoria.
+SeqIO.parse devuelve un iterador (objeto que entrega elementos sucesivos cuando se solicitan); para grandes archivos recorre registro a registro. `SeqIO.read` exige un único registro. Usar list en el ejemplo pequeño facilita comprobar pero puede cargar todo a memoria.
 
 ### 4. Complemento y orientación
 
-Complementar transforma A por T, C por G y viceversa; invertir cambia orden. Para cadena escrita de 5' a 3', el reverso complementario representa la hebra complementaria escrita también de 5' a 3'. Aplicarlo dos veces retorna original en alfabeto compatible: complementar dos veces es identidad, invertir dos veces es identidad y ambas operaciones conmutan. Esto permite un test metamórfico que no requiere resultado preescrito por cada cadena.
+Complementar transforma A por T, C por G y viceversa; invertir cambia orden. Para cadena escrita de 5' a 3', el reverso complementario representa la hebra complementaria escrita también de 5' a 3'. Aplicarlo dos veces retorna original en alfabeto compatible: complementar dos veces es identidad, invertir dos veces es identidad y ambas operaciones conmutan. Esto permite un test metamórfico (prueba de una relación que debe cumplirse al transformar entradas o salidas) que no requiere resultado preescrito por cada cadena.
 
 ### 5. Validación
 
-Una secuencia puede tener minúsculas y símbolos IUPAC de ambigüedad. Para contrato simple de ADN canónico más N, convertir a mayúsculas y rechazar otro alfabeto; no corregir silenciosamente caracteres. IDs deben ser únicos si el programa los usa como clave. En encabezados FASTA, el identificador usado por SeqIO suele ser el primer token; descripción completa puede contener espacios. Comprueba duplicados tras parsear, no solo cadenas de encabezado completas.
+Una secuencia puede tener minúsculas y símbolos IUPAC (International Union of Pure and Applied Chemistry) de ambigüedad, que representan posibles bases. Para contrato simple de ADN canónico más N, convertir a mayúsculas y rechazar otro alfabeto; no corregir silenciosamente caracteres. IDs deben ser únicos si el programa los usa como clave. En encabezados FASTA, el identificador usado por SeqIO suele ser el primer token; descripción completa puede contener espacios. Comprueba duplicados tras parsear, no solo cadenas de encabezado completas.
 
 ### 6. Ambigüedad
 
@@ -81,7 +81,7 @@ Para un cálculo de composición sobre longitud total $L$, si $g$ bases conocida
 
 ### 7. Procedencia
 
-Formatos y versiones forman parte de la procedencia. Registra nombre de fuente, accesión/versionado, fecha, licencia y checksum si descargas secuencias. En este laboratorio todos los registros son artificiales cortos, no secuencias clínicas. Para un archivo FASTA, un hash de bytes prueba identidad de archivo, no validez de alfabeto, ni identidad biológica si cambia formato sin cambiar secuencia.
+Formatos y versiones forman parte de la procedencia. Registra nombre de fuente, accesión (identificador de registro en una base de datos) y versión, fecha, licencia y checksum si descargas secuencias. En este laboratorio todos los registros son artificiales cortos, no secuencias clínicas. Para un archivo FASTA, un hash de bytes prueba identidad de archivo, no validez de alfabeto, ni identidad biológica si cambia formato sin cambiar secuencia.
 
 ### 8. Aplicación biológica
 
