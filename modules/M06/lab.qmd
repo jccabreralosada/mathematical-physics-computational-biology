@@ -26,7 +26,7 @@ Ejecuta las primeras celdas, comprueba versión, media de 2,4,6 y función que f
 
 ## U02: uniones y agregación {#u02}
 
-Genera 40 donantes, 3 réplicas técnicas cada uno; 120 filas de medición. Metadatos tienen una fila por donante. Comprueba cardinalidad y duplicados. Agrega por donante conservando condición y lote; deben quedar 40 filas. Introduce un duplicado en metadatos y comprueba que se rechaza en vez de replicar. Muestra tabla cruzada de lote y condición; debe estar balanceada en el caso base. R reproduce un join pequeño, pivote y controles.
+Genera 40 donantes, 3 réplicas técnicas (mediciones repetidas de cada donante, no nuevos donantes) cada uno; 120 filas de medición. Metadatos tienen una fila por donante. Comprueba cardinalidad y duplicados. Agrega por donante conservando condición y lote; deben quedar 40 filas. Introduce un duplicado en metadatos y comprueba que se rechaza en vez de replicar. Muestra tabla cruzada de lote y condición; debe estar balanceada en el caso base. R reproduce un join pequeño, pivote y controles.
 
 ## U03: cálculo y dispersión {#u03}
 
@@ -41,7 +41,7 @@ Solución exacta $x=(2,1)^T$, residuo numérico cercano a cero, integral de cuad
 
 ## U04: visualización y preprocesamiento {#u04}
 
-Grafica los dos marcadores de donante por condición y lote; etiqueta unidades arbitrarias. Dos donantes tienen el segundo marcador completamente ausente; no se dibujan en una dispersión con ambos ejes. La normalización por total de (10,30) frente a (20,60) produce la misma proporción. Prueba fila de total cero: se debe rechazar. No imputes antes del split.
+Grafica los dos marcadores de donante por condición y lote; etiqueta unidades arbitrarias. Dos donantes tienen el segundo marcador completamente ausente; no se dibujan en una dispersión con ambos ejes. La normalización por total de (10,30) frente a (20,60) produce la misma proporción. Prueba fila de total cero: se debe rechazar. No imputes (estimes valores faltantes) antes del split (separación de entrenamiento y prueba).
 
 ## U05: contenedores y secuencias {#u05}
 
@@ -49,7 +49,7 @@ Lee los dos registros artificiales. Compara GC conocida y límites para GGNN. Co
 
 ## U06: proyecto integrador {#u06}
 
-**Pregunta:** ¿un modelo sencillo distingue dos condiciones sintéticas en donantes no usados durante entrenamiento? No se trata de una enfermedad. El generador combina señal de condición, lote balanceado, efecto aleatorio de donante y ruido técnico; dos marcadores y ausencias intencionales. Se agrega réplicas a donante antes de separar 28 de entrenamiento y 12 de prueba, estratificados por condición. La mediana y escala son estimadas solo en entrenamiento. Regresión logística regularizada y baseline de clase más frecuente se evalúan sobre mismos 12 donantes.
+**Pregunta:** ¿un modelo sencillo distingue dos condiciones sintéticas en donantes no usados durante entrenamiento? No se trata de una enfermedad. El generador combina señal de condición, lote balanceado, efecto aleatorio de donante y ruido técnico; dos marcadores y ausencias intencionales. Se agrega réplicas a donante antes de separar 28 de entrenamiento y 12 de prueba, estratificados por condición. La mediana y escala son estimadas solo en entrenamiento. Regresión logística regularizada y baseline (referencia sencilla) de clase más frecuente se evalúan sobre mismos 12 donantes.
 
 ### Algoritmo
 
