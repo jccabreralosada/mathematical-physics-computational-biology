@@ -1,0 +1,32 @@
+---
+title: "Aprendizaje automático y proyecto reproducible"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M06](../index.qmd) › U06
+:::
+
+<!-- study-location:end -->
+
+**M06.U06 · 5 horas orientativas.**
+
+- [scikit-learn, particiones y fuga de información](L01.qmd) (150 min)
+- [Quarto, reproducibilidad y entrega de investigación](L02.qmd) (150 min)
+
+## Síntesis y transferencia
+
+Distinguir entrenamiento, validación y prueba; Construir pipeline de imputación, escalado y modelo; Evaluar por donante con baseline y métricas; Distinguir código, dependencias y artefactos; Construir pipeline verificable con pruebas e informe; Defender decisiones, limitaciones y procedencia. Resuelve las actividades y repite las pruebas con una entrada diferente. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Bioconductor, SummarizedExperiment y AnnData](../U05/L02.qmd)
+
+[Siguiente: L01 · scikit-learn, particiones y fuga de información →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

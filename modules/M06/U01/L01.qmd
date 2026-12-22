@@ -1,0 +1,156 @@
+---
+id: "M06.U01.L01"
+title: "Python, Jupyter y contratos de funciones"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M05.U01.L02", "M05.U02.L02"]
+objectives: [{"id": "M06.U01.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir script, intérprete, kernel y entorno"}, {"id": "M06.U01.L01.O02", "level": "rigorous", "critical": true, "description": "Implementar funciones validadas con tipos y pruebas"}, {"id": "M06.U01.L01.O03", "level": "advanced", "critical": false, "description": "Diagnosticar estado oculto y reproducibilidad"}]
+sources: ["python_docs", "pyds", "jupyter_docs"]
+assets: ["assets/m06/u01.png"]
+labs: ["M06.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M06](../index.qmd) › [U01](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M06.U01.L01 · 150 min orientativos.** Consulta M05 para álgebra y estadística descriptiva.
+
+- Distinguir script, intérprete, kernel y entorno.
+- Implementar funciones validadas con tipos y pruebas.
+- Diagnosticar estado oculto y reproducibilidad.
+
+## Nivel fundamental
+
+### 1. Motivación: estado y contrato
+
+Una investigación computacional no termina al obtener una cifra: debe poder reconstruirse cómo se obtuvo. Python es un lenguaje de propósito general; Jupyter ofrece documentos interactivos que combinan narración, código y resultados. El kernel (núcleo de ejecución) conserva variables en memoria, mientras que el archivo notebook conserva celdas y eventualmente sus salidas. El orden visual de las celdas no obliga al orden de ejecución. Una cifra almacenada puede provenir de una versión anterior del código.
+
+Una medida de fluorescencia es un número con unidad, muestra y método. El tipo numérico no contiene esa semántica. Un identificador como `"001"` no es el entero 1. El dato puede ser una cadena, entero, flotante, booleano, lista, diccionario o ausencia explícita. El operador de igualdad compara valor; asignar otro nombre a un objeto mutable no crea una copia. Distinguir dato de transformación permite conservar mediciones originales.
+
+### 2. Tipos, operaciones y algoritmo
+
+Un algoritmo es una secuencia finita de operaciones que resuelve un problema bajo un contrato. Para una lista de señales positivas, definimos media aritmética para $n>0$:
+
+$$
+\bar x=\frac{1}{n}\sum_{i=1}^n x_i.
+$$
+
+Calcular suma recorriendo una vez y dividir una vez requiere tiempo proporcional a $n$ y memoria auxiliar constante si se acumula sin copiar. La lista de entrada ocupa memoria propia. Usar función con nombre, argumentos, valor retornado y error explícito. Las pruebas verifican casos típicos y límites, no demuestran ausencia de errores.
+```python
+from math import isfinite
+
+def mean_signal(values):
+    if not values or not all(isfinite(v) for v in values):
+        raise ValueError("Expected nonempty finite values")
+    return sum(values) / len(values)
+
+assert mean_signal([2, 4, 6]) == 4
+assert mean_signal([0]) == 0
+```
+
+![Flujo de código, entorno, ejecución y pruebas; reiniciar el kernel permite verificar dependencias.](../../../assets/m06/u01.png){fig-alt="Flujo de código, entorno, ejecución y pruebas; reiniciar el kernel permite verificar dependencias."}
+
+## Nivel riguroso
+
+### 3. Entorno y ejecución
+
+El intérprete ejecuta instrucciones; un entorno virtual aísla paquetes de un proyecto. Desde una terminal, `python -m venv .venv` crea un entorno; activar con `source .venv/bin/activate` en Unix o usar directamente `.venv\\Scripts\\python.exe` en Windows. Instalar con `python -m pip install jupyterlab`; iniciar `python -m jupyter lab`. Comprobar el ejecutable del kernel con `sys.executable`. En un repositorio no se guarda el entorno binario: se registran dependencias, versión de Python y comandos de recuperación.
+
+Un script guardado se ejecuta mediante `python analysis.py`; el notebook es excelente para explicar hipótesis y explorar. Reiniciar el kernel y ejecutar todo desde arriba prueba que no depende de variables ocultas. Evita comandos de instalación repetidos dentro de cada celda.
+
+### 4. Invariantes y objetos
+
+Considera `a = [2, 4]; b = a; b.append(6)`. El objeto compartido ahora tiene tres elementos y el promedio pasa de 3 a 4. Para una copia superficial usar `b = a.copy()`; si los elementos son mutables anidados, sus objetos siguen compartidos. Para arrays usaremos controles de vistas en U03. Un bucle puede calcular media acumulando suma y conteo. La invariante después de $k$ iteraciones es que el acumulador vale $\sum_{i=1}^{k}x_i$; por inducción, al terminar vale la suma completa. Precondición de longitud positiva evita dividir por cero.
+
+### 5. Precisión y limitaciones
+
+Los flotantes representan magnitudes con precisión finita; $0{,}1+0{,}2$ no tiene por qué coincidir bit a bit con $0{,}3$. Comparar con `math.isclose` usando tolerancias justificadas por escala; no ocultar diferencias significativas. Para suma con magnitudes muy dispares, `math.fsum` mejora la acumulación. Un resultado reproducible numéricamente puede variar en últimos bits por hardware o biblioteca; documentar tolerancia, no exigir identidad de bytes a todos los cálculos.
+
+### 6. Pruebas y diagnóstico
+
+Procedimiento: escribir primero un contrato, implementar, comprobar casos, guardar versión. En Python, `assert` es útil para pruebas pero se puede deshabilitar al optimizar; las validaciones de entrada en producción deben usar excepciones. Prueba valores vacíos, no finitos, repetidos y un único valor. No conviertas silenciosamente cadenas de identificador en números. Un traceback indica la secuencia de llamadas que llevó al fallo: lee primero el tipo de error y la última ubicación pertinente, y luego reproduce con entrada mínima.
+
+## Nivel avanzado
+
+### 7. Reproducibilidad
+
+Un notebook con celdas ejecutadas en orden 1, 3, 2 puede mostrar una media distinta de la reproducida desde el inicio. Guarda el código, registra entrada, versiones y semilla si existe simulación. La semilla no reemplaza el modelo generador ni la versión del generador. Para mediciones reales, incluir versión y procedencia de datos, unidades, y separar transformación de adquisición.
+
+### 8. Aplicación biológica
+
+En experimentos inmunológicos, dos registros con valores iguales pueden pertenecer a donantes diferentes; identificador y unidad experimental gobiernan la agregación. Las funciones deben recibir una colección con significado explícito. Un experimento normal sintético facilita revisar código antes de interpretar datos biológicos; no representa diagnóstico.
+
+### 9. Transferencia
+
+Transfiere el mismo algoritmo a R en la siguiente lección. Verifica que ambos lenguajes produzcan el mismo resultado dentro de tolerancia y que reporten de forma explícita la muestra vacía; conserva el vector original. No confundas rapidez de ejecución con validez científica.
+
+### 10. Lecturas y evidencia
+
+[@python_docs]: Funciones, estructuras, módulos, errores y entornos; [@pyds]: Jupyter, NumPy, pandas, visualización y aprendizaje; [@jupyter_docs]: JupyterLab y notebooks. Las figuras, ejemplos y ejercicios son originales.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Calcula la media de 2, 4 y 9; predice qué sucede con una lista vacía.
+
+**Solución razonada.** La suma es 15 y el conteo 3: media 5. Para entrada vacía se lanza ValueError antes de dividir.
+
+### 12. Práctica independiente
+
+Construye una prueba que distinga alias de copia, y una prueba de precisión para 0,1 más 0,2.
+
+
+**Ejercicio de transferencia.** Explica por qué una variable definida en una celda posterior puede producir un resultado aparentemente válido. ¿Qué prueba usarías?
+
+<details>
+<summary>Solución razonada</summary>
+
+Después de copiar con copy, añadir a la copia no cambia el original plano. Usar math.isclose(0.1+0.2,0.3); la igualdad estricta puede fallar.
+
+
+**Transferencia:** El kernel conserva estado; ejecutar desde cero en orden detecta la dependencia. Registra también el ejecutable y versiones.
+
+</details>
+
+### 13. Laboratorio
+
+Realiza la práctica [U01 del laboratorio](../lab.qmd#u01). Ejecuta las celdas correspondientes desde un entorno limpio, cambia una entrada y conserva el resultado con la prueba que verifica el contrato.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas nuevos, defensa del algoritmo, interpretación y evidencia reproducible; la evaluación formal se realizará en chat tras autorización del estudio. No se publica aquí su solucionario.
+
+### 15. Cierre y continuidad
+
+Reconstruye el cálculo o procedimiento de esta lección sin consultar código, explica cuándo falla su supuesto principal y verifica el resultado con la práctica. Consulta [repaso y formulario](../review.qmd) antes de avanzar.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U01 · Entornos y fundamentos de programación](index.qmd)
+
+[Siguiente: L02 · R, RStudio y semántica vectorial →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

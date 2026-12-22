@@ -1,0 +1,161 @@
+---
+id: "M06.U04.L02"
+title: "Normalización, escalado y datos faltantes"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M06.U04.L01"]
+objectives: [{"id": "M06.U04.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir normalización, transformación y estandarización"}, {"id": "M06.U04.L02.O02", "level": "rigorous", "critical": true, "description": "Derivar efectos de escala y ausencia sobre resúmenes"}, {"id": "M06.U04.L02.O03", "level": "advanced", "critical": false, "description": "Elegir tratamiento sin fuga ni suposiciones ocultas"}]
+sources: ["pandas_missing", "r4ds", "sklearn_docs"]
+assets: ["assets/m06/u04.png"]
+labs: ["M06.LAB04"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M06](../index.qmd) › [U04](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M06.U04.L02 · 150 min orientativos.** Consulta M05 para álgebra y estadística descriptiva.
+
+- Distinguir normalización, transformación y estandarización.
+- Derivar efectos de escala y ausencia sobre resúmenes.
+- Elegir tratamiento sin fuga ni suposiciones ocultas.
+
+## Nivel fundamental
+
+### 1. Motivación: transformación
+
+Normalizar no es una única operación: puede corregir profundidad de medición, transformar escala, centrar o ajustar dispersión. El contexto determina el propósito. Para una matriz de conteos por muestra, dividir por total produce proporciones relativas, no abundancias absolutas. Estandarizar por rasgo elimina media y escala estimadas; no necesariamente corrige efectos de lote ni vuelve normal una distribución.
+
+### 2. Normalización por total
+
+Con conteo $c_{ij}$ de característica $j$ en muestra $i$ y total positivo $L_i=\sum_j c_{ij}$, una escala por millón es
+
+$$
+q_{ij}=10^6\frac{c_{ij}}{L_i}.
+$$
+
+La suma de cada fila es un millón. Dos muestras con conteos (10,30) y (20,60) tienen las mismas proporciones, aunque el total se duplica. Un aumento global real puede desaparecer por cierre composicional. Si hay ceros de biblioteca, no dividir; decidir exclusión o corrección con criterio explícito. Métodos ómicos específicos de factores de tamaño se desarrollarán en M10.
+
+![Conteos sintéticos de dos rasgos: duplicar todos los conteos conserva las proporciones.](../../../assets/m06/u04.png){fig-alt="Conteos sintéticos de dos rasgos: duplicar todos los conteos conserva las proporciones."}
+
+## Nivel riguroso
+
+### 3. Centrado y escalado
+
+Con media $\mu_j$ y desviación $s_j>0$ calculadas en conjunto de entrenamiento, estandarización es
+
+$$
+z_{ij}=\frac{x_{ij}-\mu_j}{s_j}.
+$$
+
+Para esos datos, suma de valores centrados es cero y varianza calculada con la misma convención es uno. R scale usa usualmente desviación muestral; StandardScaler de scikit-learn utiliza varianza poblacional. Con $n$ datos, las varianzas difieren por factor $n/(n-1)$. Comparar resultados exigiendo misma definición. Una columna constante necesita política declarada.
+
+### 4. Implementación
+
+```python
+import numpy as np
+X = np.array([[10,30],[20,60]],dtype=float)
+tot = X.sum(axis=1,keepdims=True)
+assert (tot>0).all()
+Q = 1e6*X/tot
+assert np.allclose(Q.sum(axis=1),1e6)
+```
+En R: `Q <- sweep(X,1,rowSums(X),"/")*1e6` para matriz no negativa con totales positivos. Para transformación log con pseudoconteo $\log(1+q)$, explica base, unidad convencional y efecto de pseudoconteo. No aplicar a valores menores o iguales a −1.
+
+### 5. Mecanismos de ausencia
+
+Un valor faltante se distingue de cero, cadena vacía y no aplicable. MCAR: ausencia independiente de valores y covariables (ideal); MAR: condicionando en observados, ausencia no depende de lo no observado; MNAR: dependencia restante de no observado. Estas son hipótesis sobre mecanismo, no etiquetas deducibles únicamente por contar ausencias. Ejemplo: sensor que no registra señales bajo límite introduce ausencia relacionada con magnitud.
+
+### 6. Efecto sobre estimación
+
+Si valores verdaderos hipotéticos son 2,4,9 y falta 9, media observada es 3 mientras media completa sería 5. Imputar cero da 2, introduce supuesto adicional; imputar media observada deja media 3 y puede reducir varianza artificialmente. Comparar estrategias y reportar denominadores. Para predicción, la mediana de entrenamiento puede ser imputación simple, pero estimar usando test filtra información. Para inferencia sobre efectos, considerar modelo de ausencia y análisis de sensibilidad; imputación simple no incorpora incertidumbre.
+
+## Nivel avanzado
+
+### 7. Diagnóstico de faltantes
+
+```python
+import pandas as pd
+s = pd.Series([2.,4.,None])
+assert s.isna().sum() == 1
+assert s.mean() == 3
+```
+En R, `mean(c(2,4,NA),na.rm=TRUE)` produce 3. Si todos faltan, no hay una mediana válida; detener o marcar característica. Generar perfil de faltantes por lote, condición y rasgo, sin transformar el crudo. Guardar máscara y distinguir valores imputados.
+
+### 8. Aplicación biológica
+
+En mediciones sintéticas de proteínas, límites de detección pueden dar ausencias no aleatorias. La normalización por composición puede alterar contraste global; métodos no deben interpretarse como mecanismo inflamatorio. Antes de inferencia clínica se requieren fisiología, mecanismos y validación.
+
+### 9. Transferencia
+
+En el proyecto, separa entrenamiento antes de aprender medianas y escalas. Normalización por total de una muestra puede implementarse como regla fija si total es positivo, pero cualquier parámetro global aprendido debe ajustarse exclusivamente en entrenamiento. Registra la transformación inversa cuando exista.
+
+### 10. Lecturas y evidencia
+
+[@pandas_missing]: Sentinelas, isna, reducción; [@r4ds]: Capítulos 1–7, datos ordenados, joins, faltantes; [@sklearn_docs]: Preprocesamiento, fuga y aleatoriedad. Las figuras, ejemplos y ejercicios son originales.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Compara proporciones de (10,30) y (20,60) y explica su diferencia absoluta.
+
+**Solución razonada.** Ambas son (0,25;0,75), pero la segunda tiene el doble de conteos. Normalizar por total elimina diferencia global.
+
+### 12. Práctica independiente
+
+Si entrenamiento contiene 2,4 y test 100, ¿qué mediana usas para imputar test y por qué?
+
+
+**Ejercicio de transferencia.** Un rasgo es constante en entrenamiento pero varía en test. ¿Puedes calcular escala usando test?
+
+<details>
+<summary>Solución razonada</summary>
+
+Mediana de entrenamiento 3. Incorporar 100 cambiaría mediana a 4 y filtraría información del test. Aplicar 3 sin reajustar.
+
+
+**Transferencia:** No; usa política de entrenamiento para constantes (eliminar o escala unitaria documentada), sin estimar parámetros con test.
+
+</details>
+
+### 13. Laboratorio
+
+Realiza la práctica [U04 del laboratorio](../lab.qmd#u04). Ejecuta las celdas correspondientes desde un entorno limpio, cambia una entrada y conserva el resultado con la prueba que verifica el contrato.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas nuevos, defensa del algoritmo, interpretación y evidencia reproducible; la evaluación formal se realizará en chat tras autorización del estudio. No se publica aquí su solucionario.
+
+### 15. Cierre y continuidad
+
+Reconstruye el cálculo o procedimiento de esta lección sin consultar código, explica cuándo falla su supuesto principal y verifica el resultado con la práctica. Consulta [repaso y formulario](../review.qmd) antes de avanzar.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Visualización científica con Matplotlib y ggplot2](L01.qmd)
+
+[Siguiente: U05 · Secuencias y contenedores de datos ómicos →](../U05/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

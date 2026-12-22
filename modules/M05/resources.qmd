@@ -43,7 +43,7 @@ No se requiere comprar libros ni servicios. Las figuras del módulo son original
 ::: {.study-navigation}
 [← Anterior: Repaso y formulario](review.qmd)
 
-[Consultar el programa completo →](../../curriculum.qmd)
+[Siguiente: M06 · R y Python científico →](../M06/index.qmd)
 
 [Volver al índice del módulo](index.qmd)
 :::

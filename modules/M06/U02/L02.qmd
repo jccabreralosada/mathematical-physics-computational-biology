@@ -1,0 +1,167 @@
+---
+id: "M06.U02.L02"
+title: "Uniones, cardinalidad y control de calidad"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M06.U02.L01"]
+objectives: [{"id": "M06.U02.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir unión interna, izquierda y completa"}, {"id": "M06.U02.L02.O02", "level": "rigorous", "critical": true, "description": "Derivar cardinalidad de una unión por clave"}, {"id": "M06.U02.L02.O03", "level": "advanced", "critical": false, "description": "Detectar duplicados, huérfanos y confusión por lote"}]
+sources: ["pandas_merge", "r4ds"]
+assets: ["assets/m06/u02.png"]
+labs: ["M06.LAB02"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M06](../index.qmd) › [U02](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M06.U02.L02 · 150 min orientativos.** Consulta M05 para álgebra y estadística descriptiva.
+
+- Distinguir unión interna, izquierda y completa.
+- Derivar cardinalidad de una unión por clave.
+- Detectar duplicados, huérfanos y confusión por lote.
+
+## Nivel fundamental
+
+### 1. Motivación: claves
+
+Una tabla de mediciones y una tabla de metadatos contienen información distinta. La unión o join relaciona mediante claves, no por posición de fila. Una clave primaria identifica una fila de su tabla y una foránea referencia otra tabla. En la tabla de mediciones es frecuente que una muestra tenga muchas características, mientras que metadatos de muestra deben tener una fila por muestra. Si el segundo contrato se rompe, una unión puede multiplicar lecturas y sesgar resúmenes.
+
+### 2. Cardinalidad de uniones
+
+Sea $a_k$ el número de filas de la primera tabla con clave $k$ y $b_k$ el número en la segunda. Cada fila de la primera combina con cada fila de la segunda con esa clave. Por principio multiplicativo, el join interno produce
+
+$$
+N_{\mathrm{inner}}=\sum_k a_k b_k.
+$$
+
+Para una unión izquierda se conserva una fila sin coincidencia por cada fila izquierda, por lo que
+
+$$
+N_{\mathrm{left}}=\sum_k a_k\max(1,b_k).
+$$
+
+Si todas las claves derechas son únicas, $b_k$ es cero o uno y el tamaño izquierdo no cambia. La igualdad de conteo no garantiza que los metadatos coincidan correctamente: revisar huérfanos.
+
+![Unión izquierda de tres lecturas con metadatos únicos; el lote se replica sin aumentar filas.](../../../assets/m06/u02.png){fig-alt="Unión izquierda de tres lecturas con metadatos únicos; el lote se replica sin aumentar filas."}
+
+## Nivel riguroso
+
+### 3. Control con pandas
+
+```python
+import pandas as pd
+m = pd.DataFrame({"sample":["S1","S1","S2"],"value":[2,3,5]})
+meta = pd.DataFrame({"sample":["S1","S2"],"batch":["B1","B2"]})
+assert meta.sample.notna().all() and meta.sample.is_unique
+out = m.merge(meta, on="sample", how="left",
+              validate="many_to_one", indicator=True)
+assert len(out) == len(m) and out["_merge"].eq("both").all()
+```
+
+Una unión interna descarta no coincidencias; izquierda preserva la tabla primaria; completa preserva claves de ambos lados. Pandas puede combinar claves nulas entre sí; SQL usualmente no, así que prohíbe ausencia de claves antes de unir.
+
+### 4. Control con tidyverse
+
+```r
+library(dplyr)
+m <- tibble(sample=c("S1","S1","S2"), value=c(2,3,5))
+meta <- tibble(sample=c("S1","S2"), batch=c("B1","B2"))
+stopifnot(!anyNA(meta$sample), !anyDuplicated(meta$sample))
+stopifnot(nrow(anti_join(m, meta, by="sample")) == 0)
+out <- left_join(m, meta, by="sample", relationship="many-to-one")
+stopifnot(nrow(out) == nrow(m))
+```
+
+Anti-join devuelve filas sin correspondencia; semi-join retiene las que tienen coincidencia sin replicar por datos derechos. Una unión por nombres implícitos puede incluir columnas homónimas no deseadas; especifica claves.
+
+### 5. Diagnóstico y costo
+
+Antes de unir, haz perfil por clave: tamaños, tipos, nulos, unicidad, duplicados exactos y contradictorios. Comprueba también huérfanos del otro sentido si se esperaba cobertura completa. No elimines duplicados automáticamente: dos filas con misma muestra pero distinto lote pueden reflejar unidades diferentes o error de captura. Una tabla de reconciliación con claves y conteos permite decidir. Para grandes tablas, operaciones por hash esperan tiempo aproximadamente lineal en entradas más tamaño de salida bajo supuestos de hashing; una salida cartesiana puede dominar tiempo y memoria.
+
+### 6. Lote y diseño
+
+Un lote es procesamiento compartido, no un grupo biológico. Construye tabla cruzada de condición y lote. Si condición coincide exactamente con lote, efectos de ambos no son identificables mediante ajustes estadísticos ordinarios (M05.U07). La unión correcta no remedia confusión. Detectar un lote faltante tampoco permite inventarlo de los valores de expresión. Registrar porcentajes de ausencia y cambios de conteo por grupo.
+
+## Nivel avanzado
+
+### 7. Calidad y trazabilidad
+
+La calidad se define mediante reglas comprobables: integridad de clave, dominio, unidades, rango, consistencia de nombres y correspondencia entre tablas. Un informe con conteo inicial y final permite investigar pérdidas. Un error con clave desconocida debe detener el procesamiento si el diseño exige correspondencia completa, no producir una fila silenciosamente incompleta.
+
+### 8. Aplicación biológica
+
+En un experimento sintético de células T, agrupación de células por donante puede unir rasgos de cada célula con edad u otra característica de donante. Ese join no aumenta el número de donantes. Análisis posterior debe respetar la jerarquía: replicar el atributo de donante en mil filas no produce mil observaciones independientes.
+
+### 9. Transferencia
+
+Transfiere a unión de anotaciones génicas: un gen puede tener múltiples transcritos. Unir por gen a anotación de transcrito es uno-a-muchos, adecuado si el nuevo objetivo es transcrito e inadecuado si la salida debe conservar una fila por gen. El contrato depende del estimando y de la versión de anotación.
+
+### 10. Lecturas y evidencia
+
+[@pandas_merge]: Cardinalidad, validate, indicator; [@r4ds]: Capítulos 1–7, datos ordenados, joins, faltantes. Las figuras, ejemplos y ejercicios son originales.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Si S1 tiene 2 mediciones y 3 filas de metadatos, S2 tiene una medición y una fila de metadatos, ¿cuántas filas produce el join interno?
+
+**Solución razonada.** Por multiplicación de cardinalidades, 2 por 3 más 1 por 1, total 7; esperábamos 3 si los metadatos fueran únicos.
+
+### 12. Práctica independiente
+
+Introduce S3 sin metadato y compara left e inner; define una regla de fallo.
+
+
+**Ejercicio de transferencia.** Dos claves tienen conteos izquierdos 3 y 2, derechos 0 y 4. Calcula tamaños interno e izquierdo.
+
+<details>
+<summary>Solución razonada</summary>
+
+Inner descarta S3, left conserva una fila con metadato ausente. Si la cobertura es obligatoria, `anti_join` o indicador deben detectarla y lanzar error antes de analizar.
+
+
+**Transferencia:** Interno: 0+8=8; izquierdo: 3+8=11. La clave sin correspondencia se conserva en left.
+
+</details>
+
+### 13. Laboratorio
+
+Realiza la práctica [U02 del laboratorio](../lab.qmd#u02). Ejecuta las celdas correspondientes desde un entorno limpio, cambia una entrada y conserva el resultado con la prueba que verifica el contrato.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas nuevos, defensa del algoritmo, interpretación y evidencia reproducible; la evaluación formal se realizará en chat tras autorización del estudio. No se publica aquí su solucionario.
+
+### 15. Cierre y continuidad
+
+Reconstruye el cálculo o procedimiento de esta lección sin consultar código, explica cuándo falla su supuesto principal y verifica el resultado con la práctica. Consulta [repaso y formulario](../review.qmd) antes de avanzar.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Datos ordenados, pandas y tidyverse](L01.qmd)
+
+[Siguiente: U03 · Álgebra computacional y cálculo numérico →](../U03/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

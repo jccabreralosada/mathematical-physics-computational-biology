@@ -1,0 +1,163 @@
+---
+id: "M06.U02.L01"
+title: "Datos ordenados, pandas y tidyverse"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M06.U01.L02"]
+objectives: [{"id": "M06.U02.L01.O01", "level": "fundamental", "critical": true, "description": "Definir filas, columnas, variables y unidades"}, {"id": "M06.U02.L01.O02", "level": "rigorous", "critical": true, "description": "Transformar tablas con filtros, agrupaciones y pivotes"}, {"id": "M06.U02.L01.O03", "level": "advanced", "critical": false, "description": "Verificar cardinalidad y trazabilidad de una tabla tidy"}]
+sources: ["r4ds", "pyds", "pandas_merge"]
+assets: ["assets/m06/u08.png"]
+labs: ["M06.LAB02"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M06](../index.qmd) › [U02](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M06.U02.L01 · 150 min orientativos.** Consulta M05 para álgebra y estadística descriptiva.
+
+- Definir filas, columnas, variables y unidades.
+- Transformar tablas con filtros, agrupaciones y pivotes.
+- Verificar cardinalidad y trazabilidad de una tabla tidy.
+
+## Nivel fundamental
+
+### 1. Motivación: unidad y granularidad
+
+El principio de datos ordenados (tidy data) establece una representación en la que cada variable tiene columna, cada observación fila y cada tipo de unidad observacional tabla. No impone que todo dato deba mantenerse largo: una matriz ómica es útil para álgebra lineal. Una tabla larga de señales incluye identificadores de muestra y característica, unidad, valor y lote. Si una medida técnica se repite, la clave debe incluir réplica; si se elimina esa columna, las filas pueden aparentar duplicados legítimos o errores.
+
+Pandas organiza columnas en DataFrame y Series; tidyverse ofrece tibble, dplyr y tidyr. Cada transformación tiene que especificar el nivel al que cambia la granularidad.
+
+### 2. Datos ordenados y agrupación
+
+Ejemplo sintético: dos muestras y dos rasgos, valores de señal 10,20 en S1 y 30,40 en S2. La media por rasgo es 20 y 30; por muestra 15 y 35. La operación de agrupar y reducir produce una fila por grupo. Definir grupo $G$ con observados no faltantes y media
+
+$$
+\bar x_G=\frac{\sum_{i\in G}x_i}{|G|}.
+$$
+
+Si una fila es una lectura técnica y otra una célula, no deben mezclarse denominadores.
+
+```python
+import pandas as pd
+d = pd.DataFrame({"sample":["S1","S1","S2","S2"],
+                  "gene":["G1","G2"]*2,"value":[10,20,30,40]})
+assert not d.duplicated(["sample","gene"]).any()
+summary = d.groupby("gene", as_index=False)["value"].mean()
+wide = d.pivot(index="sample",columns="gene",values="value")
+```
+
+![Pivote largo a ancho: una pareja muestra–rasgo identifica cada celda.](../../../assets/m06/u08.png){fig-alt="Pivote largo a ancho: una pareja muestra–rasgo identifica cada celda."}
+
+## Nivel riguroso
+
+### 3. Equivalencia en R
+
+En R la misma tabla puede leerse y transformar así:
+
+```r
+library(dplyr)
+library(tidyr)
+d <- tibble(sample=rep(c("S1","S2"), each=2),
+            gene=rep(c("G1","G2"), 2), value=c(10,20,30,40))
+summary <- d |> group_by(gene) |> summarise(avg=mean(value))
+wide <- d |> pivot_wider(names_from=gene, values_from=value)
+```
+
+El pipe transmite el resultado al siguiente paso. En Python el encadenamiento de métodos es análogo. Nombres claros y pasos cortos hacen localizable el error. La función mutate/assign añade o transforma columnas sin agregar por defecto; summarise/groupby agg reduce filas.
+
+### 4. Pivote y reversibilidad
+
+Un pivote sin agregación es reversible si la clave de celda (muestra, característica) es única, el conjunto completo de combinaciones está representado o se dispone de una máscara de ausencia y los nombres no se pierden. La demostración es constructiva: a cada fila larga se asigna celda identificada por sus dos claves; el pivote inverso recoge esa celda y las mismas claves. Con duplicados la función deja de ser inyectiva: dos valores pertenecen a una celda; una media elimina información de sus originales. Documenta agregación en vez de usar `pivot_table` por conveniencia.
+
+### 5. Alineamiento
+
+Filtra valores mediante predicados; selecciona columnas necesarias; ordena explícitamente si el resultado se compara con otro lenguaje. En pandas el index puede ser no único y las operaciones se alinean por etiqueta: sumar Series con índices distintos puede crear ausencias. En R base los vectores ordinarios se combinan posicionalmente; dplyr une por claves explícitas. Asegura igualdad de IDs antes de convertir a matrices sin etiquetas.
+
+### 6. Importación y tipos
+
+La lectura CSV es un acto de interpretación: separador decimal, codificación, cabecera y tipos. Usa `pd.read_csv(path, dtype={"sample":"string"})` y en readr `col_types` para preservar identificadores. En ambos, comprueba número de filas, esquema y rango de valores. CSV no fija los tipos por sí mismo y puede perder unidades; acompáñalo de diccionario de datos. Parquet es columnar y permite tipos, pero necesita dependencias; no es requisito del laboratorio.
+
+## Nivel avanzado
+
+### 7. Invariantes
+
+Una agrupación queda determinada por la clave seleccionada; si se incluye lote se obtienen medias lote-rasgo, no medias por rasgo globales. Al sumar subtotales, comprobar que los grupos son disjuntos y cubren registros válidos. Las medias de grupos no se promedian sin ponderar salvo tamaños iguales o estimando deliberadamente por grupo.
+
+### 8. Aplicación biológica
+
+En una medición ex vivo hipotética, una muestra de donante puede contribuir distinto número de células. Media por célula y media por donante responden preguntas diferentes: la primera pondera por cantidad de células. La tabla debe conservar id de donante, muestra y célula si el diseño los diferencia; usar resultados únicamente para probar código.
+
+### 9. Transferencia
+
+Transfiere entre formato ancho y largo y compara conteos, sumas y pares de identificadores. Después de transformar guarda una tabla nueva e inmutable para conservar la evidencia original. En U05 estas reglas sustentan el alineamiento de los objetos ómicos.
+
+### 10. Lecturas y evidencia
+
+[@r4ds]: Capítulos 1–7, datos ordenados, joins, faltantes; [@pyds]: Jupyter, NumPy, pandas, visualización y aprendizaje; [@pandas_merge]: Cardinalidad, validate, indicator. Las figuras, ejemplos y ejercicios son originales.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Pivota la tabla indicada y calcula la media de la fila S2.
+
+**Solución razonada.** Fila S2: 30 y 40, media 35; el pivote tiene 2 filas y 2 columnas de medida.
+
+### 12. Práctica independiente
+
+Agrega otra fila S1,G1,50. ¿Por qué falla pivot y cómo resolver sin perder el diseño?
+
+
+**Ejercicio de transferencia.** Dos grupos tienen 2 y 8 filas, medias 2 y 7. Calcula media global por fila y media por grupo.
+
+<details>
+<summary>Solución razonada</summary>
+
+La clave deja de ser única. Averigua si es réplica o error; introduce id de réplica, o justifica resumen técnico y conserva originales. Una media de 10 y 50 sería 30, no la observación original.
+
+
+**Transferencia:** Media por fila: (4+56)/10=6; media de grupos: (2+7)/2=4,5. Diferente ponderación.
+
+</details>
+
+### 13. Laboratorio
+
+Realiza la práctica [U02 del laboratorio](../lab.qmd#u02). Ejecuta las celdas correspondientes desde un entorno limpio, cambia una entrada y conserva el resultado con la prueba que verifica el contrato.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas nuevos, defensa del algoritmo, interpretación y evidencia reproducible; la evaluación formal se realizará en chat tras autorización del estudio. No se publica aquí su solucionario.
+
+### 15. Cierre y continuidad
+
+Reconstruye el cálculo o procedimiento de esta lección sin consultar código, explica cuándo falla su supuesto principal y verifica el resultado con la práctica. Consulta [repaso y formulario](../review.qmd) antes de avanzar.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U02 · Tablas, claves y transformación de datos](index.qmd)
+
+[Siguiente: L02 · Uniones, cardinalidad y control de calidad →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

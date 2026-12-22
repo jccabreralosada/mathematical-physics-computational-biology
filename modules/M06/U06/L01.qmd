@@ -1,0 +1,172 @@
+---
+id: "M06.U06.L01"
+title: "scikit-learn, particiones y fuga de información"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M06.U05.L02"]
+objectives: [{"id": "M06.U06.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir entrenamiento, validación y prueba"}, {"id": "M06.U06.L01.O02", "level": "rigorous", "critical": true, "description": "Construir pipeline de imputación, escalado y modelo"}, {"id": "M06.U06.L01.O03", "level": "advanced", "critical": false, "description": "Evaluar por donante con baseline y métricas"}]
+sources: ["sklearn_docs", "pyds", "r4ds"]
+assets: ["assets/m06/u06.png"]
+labs: ["M06.LAB06"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M06](../index.qmd) › [U06](index.qmd) › L01
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M06.U06.L01 · 150 min orientativos.** Consulta M05 para álgebra y estadística descriptiva.
+
+- Distinguir entrenamiento, validación y prueba.
+- Construir pipeline de imputación, escalado y modelo.
+- Evaluar por donante con baseline y métricas.
+
+## Nivel fundamental
+
+### 1. Motivación: generalización
+
+Aprendizaje automático ajusta una regla predictiva usando ejemplos. Su objetivo no es automáticamente explicar mecanismo. En clasificación supervisada se dispone de rasgos y etiqueta; en regresión la respuesta es cuantitativa; en no supervisado no se usan etiquetas de respuesta para entrenar. M18 profundizará modelos y validación. Aquí se aprende a mantener separación experimental y establecer un baseline.
+
+El entrenamiento estima parámetros; validación elige configuración; prueba final evalúa procedimiento ya fijado. Si se usa repetidamente test para elegir modelo, deja de ser prueba independiente. Una partición aleatoria por célula es inadecuada si células del mismo donante aparecen en entrenamiento y test: modelo puede memorizar señal de donante.
+
+### 2. Métricas y baseline
+
+Sea conjunto de prueba de $n$ unidades independientes con etiquetas binarias y predicciones. Exactitud es
+
+$$
+\mathrm{Acc}=\frac{TP+TN}{TP+TN+FP+FN}.
+$$
+
+Sensibilidad es $\frac{TP}{TP+FN}$ y especificidad $\frac{TN}{TN+FP}$ con denominadores positivos. Si 90% pertenecen a clase cero, predecir siempre cero da 90% exactitud y sensibilidad cero para minoría. Reportar matriz de confusión y baseline, no solo exactitud. Métrica por célula no equivale a métrica por persona.
+
+![Flujo de validación y separación por donante, ajuste exclusivo en entrenamiento y evaluación final.](../../../assets/m06/u06.png){fig-alt="Flujo de validación y separación por donante, ajuste exclusivo en entrenamiento y evaluación final."}
+
+## Nivel riguroso
+
+### 3. Pipeline
+
+Un Pipeline de scikit-learn encadena transformaciones que aprenden parámetros durante fit y un estimador final. Durante predict usa parámetros aprendidos, no reaprende del test.
+```python
+from sklearn.pipeline import make_pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+model = make_pipeline(SimpleImputer(strategy="median"),
+                      StandardScaler(),
+                      LogisticRegression(max_iter=1000))
+Xtr = [[0,1],[1,1],[2,4],[3,5]]
+ytr = [0,0,1,1]
+model.fit(Xtr,ytr)
+pred = model.predict([[0.5,1],[3,4]])
+assert len(pred) == 2
+```
+Los cuatro ejemplos solo ilustran API; no constituyen evaluación suficiente.
+
+### 4. Clasificación logística
+
+La logística produce una probabilidad modelada mediante
+
+$$
+p(x)=\frac{1}{1+\exp[-(\beta_0+x^T\beta)]}.
+$$
+
+El umbral convierte probabilidad en etiqueta y es decisión del problema, no necesariamente 0,5. El ajuste suele regularizar coeficientes; escalado cambia penalización efectiva. Para datos separables, regresión logística sin regularizar puede no tener óptimo finito; consultar M05 para verosimilitud. El score predictivo no es automáticamente una probabilidad calibrada ni causal.
+
+### 5. Fuga de información
+
+Fuga (data leakage) ocurre si alguna información no disponible al predecir participa en entrenamiento. Ejemplos: imputar con mediana de todo el conjunto, selección de genes por etiquetas incluyendo test, añadir un atributo obtenido después del resultado, dividir filas correlacionadas por donante. Incluso con pipeline, calcular rasgos usando test fuera del pipeline invalida separación. Normalización por muestra con regla fijada no requiere otros individuos, pero estimar parámetro global sí.
+
+### 6. Particiones por grupos
+
+```python
+from sklearn.model_selection import GroupShuffleSplit
+groups = ["D1","D1","D2","D2","D3","D3","D4","D4"]
+split = GroupShuffleSplit(n_splits=1,test_size=.5,random_state=42)
+train,test = next(split.split([[0]]*8,groups=groups))
+assert set(groups[i] for i in train).isdisjoint(
+    groups[i] for i in test)
+```
+La clase GroupShuffleSplit separa grupos, no garantiza balance de clases; comprobar ambas clases y tamaños. Para ajuste repetido, GroupKFold o estrategia estratificada por grupos si compatible y hay suficientes grupos. Cada fold vuelve a ajustar preprocesamiento.
+
+## Nivel avanzado
+
+### 7. Evaluación
+
+Un baseline útil predice clase más frecuente del entrenamiento, nunca del test. Evaluar baseline y modelo sobre exactamente las mismas unidades. Variabilidad entre splits puede ser grande con pocos donantes. No usar ajuste por lote como garantía de generalización: si condición y lote coinciden, el modelo puede aprender protocolo. Una evaluación por lote separado puede ser más exigente cuando corresponde al uso futuro.
+
+### 8. Aplicación biológica
+
+En simulación de marcadores de células inmunitarias normales, etiqueta es condición artificial y la verdad se conoce. Un resultado alto en simulación solo comprueba que procedimiento recupera señal bajo ese generador. No afirmar detección de enfermedad, biomarcadores validados o utilidad clínica.
+
+### 9. Transferencia
+
+Para laboratorio, agregaremos réplicas al nivel de donante antes de ajustar modelo, reservaremos donantes de prueba y reportaremos métricas junto al baseline. Elegir variables predefinidas y política de faltantes antes de mirar test. En R, glm binomial puede reproducir un modelo no regularizado bajo hipótesis adecuadas; no exigir coeficientes idénticos a scikit-learn con regularización.
+
+### 10. Lecturas y evidencia
+
+[@sklearn_docs]: Preprocesamiento, fuga y aleatoriedad; [@pyds]: Jupyter, NumPy, pandas, visualización y aprendizaje; [@r4ds]: Capítulos 1–7, datos ordenados, joins, faltantes. Las figuras, ejemplos y ejercicios son originales.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+En test hay 8 negativos y 2 positivos, y modelo predice todo negativo. Calcula exactitud y sensibilidad.
+
+**Solución razonada.** Exactitud 8/10=0,8 y sensibilidad 0/2=0; no es buen detector de positivos.
+
+### 12. Práctica independiente
+
+Un estudiante estandariza todos los datos antes de GroupKFold. Corrige el procedimiento.
+
+
+**Ejercicio de transferencia.** La exactitud de baseline es 0,8 y la del modelo 0,8, pero sensibilidades difieren. ¿Cómo comparar?
+
+<details>
+<summary>Solución razonada</summary>
+
+Dividir por grupos primero; incluir StandardScaler en Pipeline y ajustar dentro de cada fold. Test final permanece fuera de selección de método.
+
+
+**Transferencia:** Examinar matriz de confusión, sensibilidad y especificidad con costos y objetivos definidos antes de test.
+
+</details>
+
+### 13. Laboratorio
+
+Realiza la práctica [U06 del laboratorio](../lab.qmd#u06). Ejecuta las celdas correspondientes desde un entorno limpio, cambia una entrada y conserva el resultado con la prueba que verifica el contrato.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas nuevos, defensa del algoritmo, interpretación y evidencia reproducible; la evaluación formal se realizará en chat tras autorización del estudio. No se publica aquí su solucionario.
+
+### 15. Cierre y continuidad
+
+Reconstruye el cálculo o procedimiento de esta lección sin consultar código, explica cuándo falla su supuesto principal y verifica el resultado con la práctica. Consulta [repaso y formulario](../review.qmd) antes de avanzar.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: U06 · Aprendizaje automático y proyecto reproducible](index.qmd)
+
+[Siguiente: L02 · Quarto, reproducibilidad y entrega de investigación →](L02.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

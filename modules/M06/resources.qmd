@@ -1,0 +1,79 @@
+---
+title: "Bibliografía y recursos M06"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › [M06](index.qmd) › Bibliografía y recursos
+:::
+
+<!-- study-location:end -->
+
+Fuentes oficiales o abiertas consultadas para orientar los ejemplos originales; la versión concreta del laboratorio se registra por separado. Los libros complementan el contenido autocontenido.
+
+## Ruta de lectura
+
+### U01 · Entornos y fundamentos de programación
+
+- [The Python Tutorial](https://docs.python.org/3/tutorial/): Funciones, estructuras, módulos, errores y entornos.
+- [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/): Jupyter, NumPy, pandas, visualización y aprendizaje.
+- [Project Jupyter Documentation](https://docs.jupyter.org/en/latest/): JupyterLab y notebooks.
+- [An Introduction to R](https://cran.r-project.org/doc/manuals/r-release/R-intro.html): Vectores, matrices, funciones y data frames.
+- [R for Data Science (2e)](https://r4ds.hadley.nz/): Capítulos 1–7, datos ordenados, joins, faltantes.
+- [RStudio Desktop and Server](https://posit.co/downloads): IDE y edición gratuita.
+
+### U02 · Tablas, claves y transformación de datos
+
+- [R for Data Science (2e)](https://r4ds.hadley.nz/): Capítulos 1–7, datos ordenados, joins, faltantes.
+- [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/): Jupyter, NumPy, pandas, visualización y aprendizaje.
+- [Merge, join, concatenate and compare](https://pandas.pydata.org/docs/user_guide/merging.html): Cardinalidad, validate, indicator.
+
+### U03 · Álgebra computacional y cálculo numérico
+
+- [Broadcasting and NumPy fundamentals](https://numpy.org/doc/stable/user/basics.broadcasting.html): Formas, ejes, broadcasting.
+- [Sparse arrays](https://docs.scipy.org/doc/scipy/reference/sparse.html): CSR, CSC, operaciones.
+- [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/): Jupyter, NumPy, pandas, visualización y aprendizaje.
+- [An Introduction to R](https://cran.r-project.org/doc/manuals/r-release/R-intro.html): Vectores, matrices, funciones y data frames.
+- [SciPy API reference](https://docs.scipy.org/doc/scipy/reference/): linalg, integrate, optimize.
+
+### U04 · Visualización, normalización y faltantes
+
+- [Matplotlib Tutorials](https://matplotlib.org/stable/tutorials/index.html): Pyplot, Figure y Axes.
+- [Grammar of graphics](https://ggplot2.tidyverse.org/): Capas, escalas, geometrías.
+- [R for Data Science (2e)](https://r4ds.hadley.nz/): Capítulos 1–7, datos ordenados, joins, faltantes.
+- [Working with missing data](https://pandas.pydata.org/docs/user_guide/missing_data.html): Sentinelas, isna, reducción.
+- [Common pitfalls and recommended practices](https://scikit-learn.org/stable/common_pitfalls.html): Preprocesamiento, fuga y aleatoriedad.
+
+### U05 · Secuencias y contenedores de datos ómicos
+
+- [Biopython Tutorial: Sequence Input/Output](https://biopython.org/docs/latest/Tutorial/chapter_seqio.html): SeqIO parse y read.
+- [The Python Tutorial](https://docs.python.org/3/tutorial/): Funciones, estructuras, módulos, errores y entornos.
+- [SummarizedExperiment for Coordinating Experimental Assays, Samples, and Regions of Interest](https://bioconductor.org/packages/release/bioc/vignettes/SummarizedExperiment/inst/doc/SummarizedExperiment.html): Secciones 2–3, assays, rowData, colData.
+- [anndata.AnnData API](https://anndata.scverse.org/en/stable/generated/anndata.AnnData.html): X, obs, var, layers, slicing.
+- [Sparse arrays](https://docs.scipy.org/doc/scipy/reference/sparse.html): CSR, CSC, operaciones.
+
+### U06 · Aprendizaje automático y proyecto reproducible
+
+- [Common pitfalls and recommended practices](https://scikit-learn.org/stable/common_pitfalls.html): Preprocesamiento, fuga y aleatoriedad.
+- [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/): Jupyter, NumPy, pandas, visualización y aprendizaje.
+- [R for Data Science (2e)](https://r4ds.hadley.nz/): Capítulos 1–7, datos ordenados, joins, faltantes.
+- [Using Python](https://quarto.org/docs/computations/python): Bloques ejecutables, Jupyter, render.
+- [Project Jupyter Documentation](https://docs.jupyter.org/en/latest/): JupyterLab y notebooks.
+- [The Python Tutorial](https://docs.python.org/3/tutorial/): Funciones, estructuras, módulos, errores y entornos.
+
+## Colección privada
+
+El currículo V3.1 señala material de R de la Universitat de València como lectura complementaria. No se certifica una nueva consulta de esa colección privada en esta fase; las explicaciones se sustentan en las fuentes públicas anteriores.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Repaso y formulario](review.qmd)
+
+[Consultar el programa completo →](../../curriculum.qmd)
+
+[Volver al índice del módulo](index.qmd)
+:::
+
+<!-- study-navigation:end -->

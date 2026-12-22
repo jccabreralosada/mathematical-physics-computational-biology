@@ -1,0 +1,153 @@
+---
+id: "M06.U01.L02"
+title: "R, RStudio y semántica vectorial"
+curriculum_version: "3.1"
+content_version: "0.1.0"
+status: "in_review"
+study_minutes: 150
+levels: ["fundamental", "rigorous", "advanced"]
+prerequisites: ["M06.U01.L01"]
+objectives: [{"id": "M06.U01.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir lenguaje R, IDE y sesión"}, {"id": "M06.U01.L02.O02", "level": "rigorous", "critical": true, "description": "Construir vectores, funciones y data frames de R"}, {"id": "M06.U01.L02.O03", "level": "advanced", "critical": false, "description": "Comparar indexación, coerción y valores ausentes"}]
+sources: ["r_intro", "r4ds", "rstudio_docs"]
+assets: ["assets/m06/u07.png"]
+labs: ["M06.LAB01"]
+disease_gates: []
+review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
+bibliography: "../../../references/references.bib"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M06](../index.qmd) › [U01](index.qmd) › L02
+:::
+
+<!-- study-location:end -->
+
+## Objetivos
+
+**M06.U01.L02 · 150 min orientativos.** Consulta M05 para álgebra y estadística descriptiva.
+
+- Distinguir lenguaje R, IDE y sesión.
+- Construir vectores, funciones y data frames de R.
+- Comparar indexación, coerción y valores ausentes.
+
+## Nivel fundamental
+
+### 1. Motivación: lenguaje y entorno
+
+R es un lenguaje orientado a estadística; RStudio Desktop es un entorno de desarrollo (IDE), no el lenguaje. Instala primero R desde CRAN y luego RStudio Desktop gratuito si lo deseas. Una sesión consta de consola, entorno de objetos, archivos y gráficos. Un proyecto RStudio organiza archivos y directorio de trabajo, pero no fija dependencias automáticamente. Los scripts `.R` se ejecutan desde terminal con `Rscript script.R`.
+
+Un vector atómico contiene valores de tipo común; una lista puede mezclar tipos; un data frame representa columnas de igual longitud. R usa posiciones empezando en uno y Python empezando en cero. Un factor codifica categorías mediante niveles: su código interno no es la magnitud medida. Una columna de concentración conserva unidades en documentación explícita, no en el tipo.
+
+### 2. Vectores y funciones
+
+Operaciones vectoriales actúan componente a componente. Para $x=(2,4,6)$, sumar escalar 1 produce $(3,5,7)$. R recicla vectores de longitud menor; si divide exactamente la longitud mayor puede no advertir, de modo que resultados válidos sintácticamente pueden ser erróneos semánticamente. Si se desea sumar por muestra, validar longitud y orden de IDs.
+
+```r
+x <- c(2, 4, 6)
+mean_signal <- function(x) {
+  stopifnot(is.numeric(x), length(x) > 0, all(is.finite(x)))
+  sum(x) / length(x)
+}
+stopifnot(mean_signal(x) == 4)
+stopifnot(x[1] == 2)
+```
+
+![Matriz de dos muestras y tres rasgos: R empieza a indexar en uno; Python en cero.](../../../assets/m06/u07.png){fig-alt="Matriz de dos muestras y tres rasgos: R empieza a indexar en uno; Python en cero."}
+
+## Nivel riguroso
+
+### 3. Control, tipos y ausencia
+
+R utiliza asignación `<-` frecuentemente; una función retorna la última expresión si no usa return explícito. Python usa indentación; R delimita bloques con llaves. R no trata un vector de condiciones como un único booleano de manera genérica: usa all/any para cuantificar. Las comparaciones con NA pueden retornar NA; usa is.na. El operador vectorial & evalúa por elemento; && es control escalar. El valor de NA no equivale a cero ni a una categoría ausente.
+
+### 4. Matrices y orientación
+
+Una matriz de dos pacientes sintéticos y tres medidas puede escribirse:
+
+$$
+X=\begin{pmatrix}2&4&6\\1&3&5\end{pmatrix}.
+$$
+
+En R `matrix(c(2,4,6,1,3,5), nrow=2, byrow=TRUE)` respeta esa orientación; por defecto matrix llena por columnas. `X[1, , drop=FALSE]` conserva matriz de una fila, mientras que sin drop puede caer a vector. Python NumPy se estudia en U03. Las dimensiones forman parte de un contrato: una media por muestra no tiene el mismo eje que una media por característica.
+
+### 5. Tablas y semántica
+
+Un data frame puede crearse con `data.frame(sample=c("S1","S2"), signal=c(2,4))`. Selecciona por nombre con `d[["signal"]]`. Comprueba unicidad con anyDuplicated y faltantes antes de unir. En R base las expresiones de indexado lógico que contienen NA pueden conservar entradas desconocidas; explicita qué quieres hacer. Prueba dimensiones con dim y tipos con str. R suele copiar al modificar objetos ordinarios, pero ambientes y ciertas clases tienen semántica de referencia; no generalices a todos los tipos.
+
+### 6. Instalación y entorno
+
+Instalación de paquetes mediante `install.packages("tidyverse")` en la consola R, no en cada análisis. `library(tidyverse)` carga el conjunto de paquetes; `sessionInfo()` registra R, sistema y paquetes adjuntos. `renv` puede crear un lockfile y restaurar versiones dentro de un proyecto; no confundir versión del IDE con versión del lenguaje. Ante conflictos de nombres, usa el prefijo `dplyr::filter`. Mantén código R y Python en archivos separados cuando los entornos no son compartidos.
+
+## Nivel avanzado
+
+### 7. Costo y memoria
+
+Las funciones vectoriales pueden ser más legibles que ciclos, pero generar copias temporales cuesta memoria. El tiempo y la memoria son observables diferentes. Una suma sobre un vector requiere recorrer sus entradas; el uso de código compilado cambia constantes, no la dependencia lineal respecto a longitud. Para medir, usar entradas de varios tamaños y excluir instalación, lectura de disco y calentamiento si se quiere evaluar solo cómputo.
+
+### 8. Aplicación biológica
+
+En datos de citometría sintéticos, nombres de marcador como CD3 son cadenas y no implican diagnóstico. Los niveles de un factor pueden representar grupo normal de referencia y condición experimental. Documenta el orden de niveles al ajustar modelos: cambiar el nivel de referencia puede cambiar el significado de coeficientes sin cambiar valores predichos.
+
+### 9. Transferencia
+
+Reproduce media y conteo de U01.L01 en R y Python. Comprueba que el dato ausente no se convierta en cero al importar. Las dos herramientas son complementarias: ecosistema Bioconductor para contenedores ómicos, NumPy y SciPy para cálculo y scikit-learn para aprendizaje, sin exclusividad por lenguaje.
+
+### 10. Lecturas y evidencia
+
+[@r_intro]: Vectores, matrices, funciones y data frames; [@r4ds]: Capítulos 1–7, datos ordenados, joins, faltantes; [@rstudio_docs]: IDE y edición gratuita. Las figuras, ejemplos y ejercicios son originales.
+
+## Práctica y cierre
+
+### 11. Práctica guiada
+
+Dado x = c(2,4,6), predice x[1] y x + c(1,2,3).
+
+**Solución razonada.** El primer elemento vale 2 y el vector resultante es (3,6,9). Las longitudes coinciden.
+
+### 12. Práctica independiente
+
+Explica por qué mean(c(2,NA,6)) no vale 4 automáticamente y cómo justificar una media con observados.
+
+
+**Ejercicio de transferencia.** Construye una función R que rechace un vector con Inf. ¿Qué hace con cero?
+
+<details>
+<summary>Solución razonada</summary>
+
+R propaga NA por defecto. Con na.rm=TRUE se obtiene 4 sobre dos observados; registrar el denominador y discutir mecanismo de ausencia antes de inferir.
+
+
+**Transferencia:** is.finite detecta Inf; cero es finito y válido si el contrato no exige positividad.
+
+</details>
+
+### 13. Laboratorio
+
+Realiza la práctica [U01 del laboratorio](../lab.qmd#u01). Ejecuta las celdas correspondientes desde un entorno limpio, cambia una entrada y conserva el resultado con la prueba que verifica el contrato.
+
+### 14. Evaluación formal
+
+Se comprobarán los tres objetivos mediante problemas nuevos, defensa del algoritmo, interpretación y evidencia reproducible; la evaluación formal se realizará en chat tras autorización del estudio. No se publica aquí su solucionario.
+
+### 15. Cierre y continuidad
+
+Reconstruye el cálculo o procedimiento de esta lección sin consultar código, explica cuándo falla su supuesto principal y verifica el resultado con la práctica. Consulta [repaso y formulario](../review.qmd) antes de avanzar.
+
+## Referencias
+
+::: {#refs}
+:::
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L01 · Python, Jupyter y contratos de funciones](L01.qmd)
+
+[Siguiente: U02 · Tablas, claves y transformación de datos →](../U02/index.qmd)
+
+[Volver al índice de la unidad](index.qmd)
+:::
+
+<!-- study-navigation:end -->

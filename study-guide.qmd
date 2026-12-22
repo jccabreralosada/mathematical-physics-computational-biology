@@ -7,4 +7,4 @@ El chat apoyará la evaluación y orientación. Los resultados individuales, evi
 
 La [vista previa de la plantilla académica](template-preview.qmd) muestra la estructura de lectura, niveles, demostraciones y soluciones desplegables. Es sólo un ejemplo de interfaz, no una lección.
 
-[M01: Química y bioquímica](modules/M01/index.qmd) · [M02: Biología celular](modules/M02/index.qmd) · [M03: Biología molecular y genética](modules/M03/index.qmd) · [M04: Evolución, microbiología y sistemas](modules/M04/index.qmd) · [M05: Matemáticas, probabilidad y bioestadística](modules/M05/index.qmd). Contenido en revisión; no inicia el estudio formal.
+[M01: Química y bioquímica](modules/M01/index.qmd) · [M02: Biología celular](modules/M02/index.qmd) · [M03: Biología molecular y genética](modules/M03/index.qmd) · [M04: Evolución, microbiología y sistemas](modules/M04/index.qmd) · [M05: Matemáticas, probabilidad y bioestadística](modules/M05/index.qmd) · [M06: R y Python científico](modules/M06/index.qmd). Contenido en revisión; no inicia el estudio formal.

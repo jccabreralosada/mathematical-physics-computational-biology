@@ -1,0 +1,48 @@
+---
+title: "M06 · R y Python científico"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../index.qmd) › [Programa](../../curriculum.qmd) › M06
+:::
+
+<!-- study-location:end -->
+
+::: {.callout-important}
+## En revisión
+Material en desarrollo. No habilita el inicio formal del programa ni sustituye la revisión académica.
+:::
+
+**30 horas orientativas · 6 unidades · 12 lecciones · 36 objetivos.** Prerrequisito habilitante: matrices y descriptiva de M05 (U01.L02 y U02.L02); se recuperan diseño e inferencia de M05 al tratar validación. Se empieza desde cero en ambos lenguajes. Las horas son planificación flexible, no límite de profundidad. Herramientas gratuitas, datos artificiales, algoritmos y pruebas.
+
+## Ruta
+
+- [Entornos y fundamentos de programación](U01/index.qmd) — 5 h
+- [Tablas, claves y transformación de datos](U02/index.qmd) — 5 h
+- [Álgebra computacional y cálculo numérico](U03/index.qmd) — 5 h
+- [Visualización, normalización y faltantes](U04/index.qmd) — 5 h
+- [Secuencias y contenedores de datos ómicos](U05/index.qmd) — 5 h
+- [Aprendizaje automático y proyecto reproducible](U06/index.qmd) — 5 h
+
+## Material de estudio
+
+- [Laboratorio y proyecto](lab.qmd): análisis de señales ómicas sintéticas con R y Python.
+- [Repaso y formulario](review.qmd).
+- [Bibliografía y recursos](resources.qmd).
+- Evaluación formal independiente: rúbrica 25/15/25/20/15, mínimo 90 y todos los objetivos críticos acreditados.
+
+Se preservan las puertas B01–B03 antes de interpretar resultados clínicos. La reproducibilidad y control de calidad habilitan M07, M10 y M20, no sustituyen fisiología ni diseño experimental.
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: Bibliografía y recursos](../M05/resources.qmd)
+
+[Siguiente: U01 · Entornos y fundamentos de programación →](U01/index.qmd)
+
+[Programa completo](../../curriculum.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -1,0 +1,32 @@
+---
+title: "Visualización, normalización y faltantes"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M06](../index.qmd) › U04
+:::
+
+<!-- study-location:end -->
+
+**M06.U04 · 5 horas orientativas.**
+
+- [Visualización científica con Matplotlib y ggplot2](L01.qmd) (150 min)
+- [Normalización, escalado y datos faltantes](L02.qmd) (150 min)
+
+## Síntesis y transferencia
+
+Elegir representación según variable y estimando; Construir gráficos con ejes, escalas y unidades; Diagnosticar sesgo visual y pseudorreplicación; Distinguir normalización, transformación y estandarización; Derivar efectos de escala y ausencia sobre resúmenes; Elegir tratamiento sin fuga ni suposiciones ocultas. Resuelve las actividades y repite las pruebas con una entrada diferente. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · SciPy, sistemas lineales y estabilidad numérica](../U03/L02.qmd)
+
+[Siguiente: L01 · Visualización científica con Matplotlib y ggplot2 →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

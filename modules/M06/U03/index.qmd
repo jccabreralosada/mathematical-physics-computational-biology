@@ -1,0 +1,32 @@
+---
+title: "Álgebra computacional y cálculo numérico"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M06](../index.qmd) › U03
+:::
+
+<!-- study-location:end -->
+
+**M06.U03 · 5 horas orientativas.**
+
+- [NumPy, matrices y representación dispersa](L01.qmd) (150 min)
+- [SciPy, sistemas lineales y estabilidad numérica](L02.qmd) (150 min)
+
+## Síntesis y transferencia
+
+Interpretar forma, eje, dtype y broadcasting; Derivar productos y costos de almacenamiento; Usar matrices dispersas sin densificar accidentalmente; Distinguir solución analítica y aproximación numérica; Resolver sistemas y verificar residuo y condicionamiento; Comparar métodos numéricos con tolerancias. Resuelve las actividades y repite las pruebas con una entrada diferente. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · Uniones, cardinalidad y control de calidad](../U02/L02.qmd)
+
+[Siguiente: L01 · NumPy, matrices y representación dispersa →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->

@@ -1,0 +1,32 @@
+---
+title: "Tablas, claves y transformación de datos"
+---
+
+<!-- study-location:start -->
+
+::: {.study-location}
+[Inicio](../../../index.qmd) › [Programa](../../../curriculum.qmd) › [M06](../index.qmd) › U02
+:::
+
+<!-- study-location:end -->
+
+**M06.U02 · 5 horas orientativas.**
+
+- [Datos ordenados, pandas y tidyverse](L01.qmd) (150 min)
+- [Uniones, cardinalidad y control de calidad](L02.qmd) (150 min)
+
+## Síntesis y transferencia
+
+Definir filas, columnas, variables y unidades; Transformar tablas con filtros, agrupaciones y pivotes; Verificar cardinalidad y trazabilidad de una tabla tidy; Distinguir unión interna, izquierda y completa; Derivar cardinalidad de una unión por clave; Detectar duplicados, huérfanos y confusión por lote. Resuelve las actividades y repite las pruebas con una entrada diferente. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+
+<!-- study-navigation:start -->
+
+::: {.study-navigation}
+[← Anterior: L02 · R, RStudio y semántica vectorial](../U01/L02.qmd)
+
+[Siguiente: L01 · Datos ordenados, pandas y tidyverse →](L01.qmd)
+
+[Volver al índice del módulo](../index.qmd)
+:::
+
+<!-- study-navigation:end -->
