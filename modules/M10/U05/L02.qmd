@@ -2,13 +2,13 @@
 id: "M10.U05.L02"
 title: "DESeq2, edgeR, limma-voom y expresión diferencial"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M10.U05.L01"]
 objectives: [{"id": "M10.U05.L02.O01", "level": "fundamental", "critical": true, "description": "Comparar inferencia diferencial de los tres métodos"}, {"id": "M10.U05.L02.O02", "level": "rigorous", "critical": true, "description": "Interpretar coeficiente, contraste, intervalos y ajuste BH"}, {"id": "M10.U05.L02.O03", "level": "advanced", "critical": false, "description": "Reproducir análisis y evaluar concordancia sin circularidad"}]
-sources: ["deseq_docs", "edger_docs", "limma_docs", "rnaseq_workflow"]
+sources: ["deseq_docs", "edger_docs", "limma_docs", "rnaseq_workflow", "love2014deseq", "law2014voom"]
 assets: ["assets/m10/l10.png"]
 labs: ["M10.LAB05"]
 disease_gates: []
@@ -40,7 +40,9 @@ Expresión diferencial pregunta si una condición se asocia con cambio sistemát
 ### 2. Métodos
 DESeq2 ajusta modelo binomial negativo con factores de tamaño y dispersión moderada, permite pruebas Wald o razón de verosimilitud. edgeR usa modelos de conteo con normalización TMM y estimación/contraste de dispersión; flujo de cuasi-verosimilitud considera incertidumbre de dispersión. limma-voom estima relación media-varianza de log-CPM, asigna pesos de precisión y ajusta modelos lineales con moderación empírica. No son el mismo algoritmo.
 
-![Valores p originales y ajustados por BH.](../../../assets/m10/l10.png){fig-alt="Valores p originales y ajustados por BH."}
+![Valores p originales y ajustados por BH.](../../../assets/m10/l10.png){fig-alt="Cuatro pares de barras ordenados; umbral horizontal 0,05; después de ajuste BH sólo la primera prueba queda bajo el umbral."}
+
+**Cómo leer la figura.** Las cuatro pruebas muestran pares de barras de valor p original y ajustado; la línea discontinua marca 0,05. Las pruebas 2 y 3 son inferiores al umbral en crudo, pero superiores tras ajuste. La cuarta barra domina la escala vertical; calcula los valores exactos en vez de decidir por proximidad visual.
 
 ## Nivel riguroso
 
@@ -52,6 +54,12 @@ $$
 $$
 
 si beta se estima con vínculo log natural. Valores 1 y −1 representan doble y mitad, respectivamente. Paquetes pueden reportar directamente log2FC: no volver a convertir.
+
+En DESeq2, un modelo binomial negativo por gen estima coeficientes usando la matriz de diseño y dispersión, cuya estimación se estabiliza por información de otros genes. Un contraste vectorial $\mathbf a^T\boldsymbol\beta$ selecciona una combinación lineal; si su estimación tiene matriz de covarianza $V$, la varianza del contraste es $\mathbf a^TV\mathbf a$. Covarianzas importan cuando se suman coeficientes de interacción. La prueba Wald contrasta una combinación específica; la razón de verosimilitud compara un modelo completo con otro anidado que omite términos. El artículo de DESeq2 detalla dispersión y varianza de contrastes [@love2014deseq, ecuación 4 y descripción de contrastes].
+
+edgeR ajusta medias de conteo con tamaños efectivos y enlace logarítmico; en la ruta de cuasi-verosimilitud, un contraste se evalúa mediante una estadística F que incorpora variación estimada adicional. No intercambiar estadísticos de Wald y F. El manual de edgeR explica la ruta QL y el contraste por coeficientes [@edger_docs, sección The quasi-likelihood pipeline (edgeR v3 and v4)].
+
+voom transforma a log-CPM, estima la relación entre media y varianza y asigna pesos de precisión por observación; después limma ajusta el modelo lineal y modera las varianzas. En un ejemplo elemental de media ponderada, dos observaciones 1 y 3 con pesos 4 y 1 dan $(4+3)/5=1,4$, frente a media 2 sin pesos. El ajuste general usa mínimos cuadrados ponderados; este cálculo no replica voom ni sus estimaciones de pesos [@law2014voom, sección The voom method].
 
 ### 4. Inferencia
 En prueba Wald aproximada para coeficiente theta y error estándar SE, estadístico $z=\widehat\theta/SE$. Bajo hipótesis nula y condiciones de aproximación, z es normal estándar. Intervalo aproximado al 95 %:
@@ -71,6 +79,8 @@ $$
 
 El control FDR (tasa esperada de descubrimientos falsos entre los rechazos) requiere p-valores válidos y dependencia apropiada; M05 U06 demuestra caso independiente. Un q no es probabilidad individual de que gen sea falso.
 
+Sea R el número de rechazos y V el número de rechazos de hipótesis nulas verdaderas. FDR se define como $E[V/\max(R,1)]$. No afirma que cada lista contenga exactamente un 5 % de falsos positivos. El procedimiento BH de nivel a busca el mayor índice k para el que $p_{(k)}\le ka/m$ y rechaza los primeros k. El mínimo hacia atrás de los productos garantiza que los valores ajustados no decrezcan al ordenar las pruebas. Si una prueba de un gen no es calculable, reporta NA e identifica el universo sometido al procedimiento; filtrar por el efecto observado antes de aplicar BH altera la selección.
+
 ### 6. R reproducible
 El laboratorio adjunta analysis.R: misma matriz de conteos y mismo diseño ~ lote + condición; filtros de conteos documentados, DESeq2, edgeR cuasi-verosimilitud y limma-voom. Compara signo, estimación y conjuntos rechazados; métodos no tienen obligación de ser idénticos. Registrar versiones y diferencias en filtrado, offsets y pruebas.
 
@@ -81,6 +91,10 @@ Reducción de efecto (shrinkage) estabiliza estimación pero no equivale a prueb
 
 ### 8. Aplicación
 Un gen diferencial en casos frente a controles no establece causa de enfermedad; considerar covariables, composición, replicación y mecanismos. No usar como diagnóstico individual.
+
+**Caso aplicado: comparar evidencia en genes de activación celular artificiales.** El gen A tiene log2FC 1 y SE 0,2; el gen B tiene log2FC 2 y SE 1,2. Los estadísticos Wald son 5 y 1,67; intervalos aproximados 0,608 a 1,392 y −0,352 a 4,352. A posee efecto estimado menor pero intervalo más preciso; B es compatible con ausencia de cambio y con aumentos grandes. Para A, el intervalo en razón es aproximadamente 1,52 a 2,62; al exponenciar se obtiene un intervalo asimétrico. Si tras ajustar el universo A tiene p ajustado 0,01 y B 0,25, sólo A supera el criterio 0,05. Esto es evidencia estadística bajo modelo, no un ensayo funcional.
+
+Comprueba perfiles por donante, controles, dispersión, sentido del contraste, identidad del gen y estabilidad al variar un filtro justificado. Si el efecto cambia de signo entre métodos, investiga normalización, observaciones extremas y definición de estimando; no selecciones el método por número de genes. Una muestra independiente podría comprobar reproducibilidad del efecto agregado, no por sí sola su mecanismo. El rol inmunológico exige evidencia molecular y fisiológica posterior a las puertas correspondientes.
 
 ### 9. Transferencia
 Verifica BH con cuatro p-valores sintéticos. Compara con exacta permutación docente sin lote; no reemplaza tres métodos profesionales.
@@ -101,6 +115,15 @@ p-valores 0,01, 0,03, 0,04, 0,8. Calcula ajustes BH y cuáles cumplen 0,05.
 <summary>Solución razonada</summary>
 
 Productos ordenados 0,04, 0,06, 0,05333, 0,8; mínimos hacia atrás 0,04, 0,05333, 0,05333, 0,8. Solo primero. No seleccionar por valor p crudo.
+
+</details>
+
+**Problema adicional.** En escala log2, el coeficiente de condición vale 1 y el de interacción −0,4; varianzas 0,09 y 0,16, covarianza −0,04. Calcula el contraste conjunto y SE.
+
+<details>
+<summary>Solución razonada adicional</summary>
+
+Efecto 0,6, varianza $0,09+0,16-2(0,04)=0,17$, SE aproximadamente 0,412. Razón estimada $2^{0,6}\approx1,52$. El intervalo de Wald incluye cero en log2: no se demuestra cambio bajo ese contraste.
 
 </details>
 

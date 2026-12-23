@@ -49,6 +49,9 @@ Explica por qué la fracción asignada condicional es indefinida sin mapeos, có
 
 Usa `full_rank` en diseño con intercepto y columnas independientes condición/lote; contrasta matriz con columnas idénticas. Calcula PCA manual para matriz centrada de U04.L02 y revisa en R el archivo pca.csv. Compara coloreado por condición y lote. No usar PCA de genes seleccionados por significación como confirmación independiente.
 
+
+Control de interacción: usa medias 20,40,30,90 ordenadas por condición dentro de lote. Calcula razones 2 y 3, e interacción log natural $\ln(3/2)$. En R verifica rango de la matriz con interacción y compara con la confundida. Repite PCA de cuatro muestras de U04.L02 (covarianza diagonal 16/3, 4/3); la primera componente explica 80 %. Duplica la segunda columna y comprueba empate de varianzas.
+
 ## U05: inferencia diferencial {#u05}
 
 Calcula varianza NB para media 20 y dispersión 0,1 (60). Ejecuta BH para p-valores 0,01, 0,04, 0,03, 0,8: resultados en orden original 0,04, 0,05333, 0,05333, 0,8. Ejemplo de permutación exacta: [1,2,3] frente a [7,8,9], p bilateral 0,1 bajo intercambiabilidad de etiquetas; no se usa para muestras bloqueadas. Ejecuta después los tres métodos R del proyecto (no equivalen a estos cálculos docentes).
@@ -90,6 +93,11 @@ Revisa pca.csv, diagnostics.png y session.txt. Contrasta dirección de cambios c
 ### Extensión de lectura a conteos (optativa)
 
 El laboratorio empieza en conteos sintéticos. Para práctica opcional sobre lecturas, consulta el tutorial Galaxy enlazado en bibliografía. Antes de usar datos públicos confirma permisos, acceso, versión y compatibilidad de genoma/anotación. QC → STAR o HISAT2 con índice compatible → BAM → featureCounts; ruta alternativa de transcritos: índice Salmon → cuantificación por muestra → resumen a genes con estrategia documentada de tximport. No mezclar TPM con conteos de featureCounts ni reproducir umbrales universales. Las herramientas de alineamiento/cuantificación externas son recursos guiados no ejecutados en este entorno, no parte del fixture de R.
+
+
+### Diagnóstico cuantitativo de verdad simulada
+
+Para cada método, lee contrasts.csv por identificador del gen; con criterio de FDR 0,05, forma conjunto de rechazos sin convertir NA en cero. Calcula sensibilidad y FDP observadas con la verdad del generador (g000–g009 tienen efecto de condición). Los genes g010–g014 sólo tienen efecto de lote y son nulos para el contraste de condición. Compara conjuntos mediante Jaccard (intersección sobre unión, no definido si ambos conjuntos están vacíos). Explica por qué esta tabla no estima calibración, potencia ni FDR de un procedimiento a partir de una sola realización. Registra también tamaño del universo filtrado y genes con p no disponible.
 
 ### Entregable
 

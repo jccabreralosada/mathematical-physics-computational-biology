@@ -2,13 +2,13 @@
 id: "M10.U04.L02"
 title: "PCA y exploración de expresión"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M10.U04.L01"]
 objectives: [{"id": "M10.U04.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir exploración de prueba inferencial"}, {"id": "M10.U04.L02.O02", "level": "rigorous", "critical": true, "description": "Derivar puntuaciones PCA de una matriz centrada"}, {"id": "M10.U04.L02.O03", "level": "advanced", "critical": false, "description": "Interpretar patrones de calidad y lote sin selección circular"}]
-sources: ["rnaseq_workflow", "deseq_docs", "hbc_dge"]
+sources: ["rnaseq_workflow", "deseq_docs", "hbc_dge", "diaz2012multi"]
 assets: ["assets/m10/l08.png"]
 labs: ["M10.LAB04"]
 disease_gates: []
@@ -37,10 +37,12 @@ bibliography: "../../../references/references.bib"
 ### 1. Motivación
 PCA (análisis de componentes principales) resume variación de expresión en pocas direcciones. Se aplica a matriz transformada para explorar agrupaciones, valores atípicos o lotes. No es prueba de expresión diferencial ni clasificador clínico.
 
+PCA busca una representación lineal que preserve la máxima dispersión, no que separe etiquetas conocidas. Las puntuaciones corresponden a muestras y las cargas a genes; intercambiarlas confunde la entidad representada. La transformación previa cambia las distancias: la matriz de conteos crudos da peso a profundidad y a genes de gran abundancia. Una transformación estabilizadora intenta reducir la dependencia de la variabilidad con la media; no garantiza eliminar confusión ni convierte a los valores en conteos para la inferencia.
+
 ### 2. Datos
 Matriz genes por muestras se transforma para reducir dependencia entre media y varianza, por ejemplo VST (variance stabilizing transformation) o log sobre abundancia normalizada para explorar. Para PCA por muestras, transponer a muestras por genes, centrar cada gen; escalar por desviación estándar es otra elección que cambia peso de genes.
 
-![PCA del ejemplo de tres muestras con dos genes.](../../../assets/m10/l08.png){fig-alt="PCA del ejemplo de tres muestras con dos genes."}
+![PCA del ejemplo de tres muestras con dos genes.](../../../assets/m10/l08.png){fig-alt="Tres puntos en PC1 en menos raíz de dos, cero y raíz de dos, con PC2 igual a cero. PC1 explica toda la varianza."}
 
 ## Nivel riguroso
 
@@ -52,6 +54,14 @@ $$
 $$
 
 Al expandir v en base ortonormal de vectores propios de covarianza, suma ponderada de valores propios no supera máximo, que se alcanza en primer vector propio. M05 U08 desarrolla demostración; A13-g es prerrequisito adicional.
+
+Formalmente, la matriz de covarianza muestral es $S=Z^TZ/(n-1)$ para $n>1$. Es simétrica y semidefinida positiva pues $v^TSv$ es una suma de cuadrados dividida por $n-1$. El problema de máximo con restricción $v^Tv=1$ tiene condición de Lagrange $Sv=\lambda v$. Tomar un vector propio unitario asociado al mayor valor propio maximiza la varianza. Para componentes sucesivas se exige ortogonalidad al espacio anterior. Si dos valores propios coinciden, los ejes individuales pueden rotar dentro de su subespacio sin cambiar la varianza total.
+
+La varianza total es $\operatorname{tr}(S)=\sum_k\lambda_k$: la traza suma las varianzas de los genes y es invariante bajo una rotación ortogonal. La proporción de varianza de la componente k es
+$$
+\frac{\lambda_k}{\sum_j\lambda_j}
+$$
+si la suma es positiva. Si todos los genes son constantes en las muestras, no hay una proporción definida. Cotejo: Díaz Monroy y Morales Rivera, primera edición (2012), sección 7.4, pp. 281–283, desarrollan covarianza, trazas y efectos de estandarizar [@diaz2012multi]. La figura enseña tres puntuaciones en una recta de PC1 y PC2 igual a cero: invertir el signo de PC1 sólo refleja la figura.
 
 ### 4. Ejemplo
 Tres muestras con dos genes transformados ya centrados:
@@ -76,6 +86,12 @@ Con p mucho mayor que n, rango de matriz centrada no supera n−1. Varios ejes d
 ### 8. Aplicación
 Una separación de casos y controles puede estar impulsada por composición de células, protocolo, lote o enfermedad; no inferir diagnóstico a partir del gráfico.
 
+**Caso aplicado: diagnosticar un lote en expresión agregada artificial.** Cuatro muestras independientes, orden (control lote 0, estímulo lote 0, control lote 1, estímulo lote 1), tienen expresión transformada y centrada
+$$
+Z=\begin{pmatrix}-2&-1\\-2&1\\2&-1\\2&1\end{pmatrix}.
+$$
+El primer gen cambia sólo con lote y el segundo sólo con estímulo. La suma de productos cruzados es 0; las varianzas son $16/3$ y $4/3$. PC1 apunta al primer gen, explica 80 % y separa lotes; PC2 explica 20 % y separa condiciones. No deseches la segunda componente sólo por ser menor. Si se estandarizan ambos genes a varianza uno, las dos direcciones empatan y el eje principal deja de ser único. Visualiza el mismo conjunto con símbolos por lote y colores por condición, revisa el manifiesto y las cargas; no excluyas muestras por distancia sin controles independientes. El patrón sugiere una fuente de variación técnica en este ejemplo conocido, pero PCA no estima un efecto ajustado ni confirma enfermedad en otro conjunto.
+
 ### 9. Transferencia
 Calcula PCA manual del ejemplo y compara con un caso con genes en direcciones contrarias. A13 profundiza SVD y estabilidad.
 
@@ -95,6 +111,15 @@ Matriz centrada con filas (−2,2),(0,0),(2,−2). Halla covarianza, dirección 
 <summary>Solución razonada</summary>
 
 Covarianza con divisor 2 es matriz con diagonal 4 y elementos fuera de diagonal −4. Autovalores 8,0; dirección (1,−1) normalizada por raíz de 2; 100 %. Signo opuesto es equivalente.
+
+</details>
+
+**Problema adicional.** Para la matriz del caso anterior, si duplicas la columna de estímulo en magnitud (no en cantidad de genes), ¿qué sucede con las varianzas y con la unicidad del eje?
+
+<details>
+<summary>Solución razonada adicional</summary>
+
+Ambas varianzas son ahora $16/3$ y la covarianza sigue cero. Cada dirección unitaria explica la misma varianza; ningún primer eje singular identifica de manera única lote o estímulo. La escala es una decisión analítica explícita, no evidencia del mecanismo.
 
 </details>
 

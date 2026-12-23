@@ -78,6 +78,20 @@ def bh(p):
         j=ranked[i]; last=min(last,p[j]*m/(i+1)); out[j]=last
     return out
 
+def synthetic_discovery_summary(rejected, eligible, truth):
+    """One realization only: counts, FDP, sensitivity within declared universe."""
+    r, e, t = set(rejected), set(eligible), set(truth)
+    if not r <= e or not t <= e:
+        raise ValueError("rejections and truth must belong to the tested universe")
+    tp, fp = len(r & t), len(r - t)
+    return dict(tp=tp, fp=fp, fn=len(t-r),
+                fdp=fp/max(len(r),1), sensitivity=tp/len(t) if t else None)
+
+def jaccard(a,b):
+    """Set overlap; empty union is undefined."""
+    a,b=set(a),set(b)
+    return len(a&b)/len(a|b) if a|b else None
+
 def permutation_p(a,b):
     """Two-sided exact randomization under exchangeable labels, no batch."""
     from itertools import combinations

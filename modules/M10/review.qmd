@@ -61,6 +61,10 @@ $$
 
 para matriz centrada y dirección unitaria. No usar PCA como validación independiente si se seleccionaron genes por contraste.
 
+
+- Diseño con interacción: contraste de condición a lote b fijo $\beta_c+\beta_{cb}b$. En escala log natural, exponenciar para obtener razones.
+- PCA: $S=Z^TZ/(n-1)$; la varianza explicada por componente k es $\lambda_k/\operatorname{tr}(S)$ si la traza es positiva. Ejes no únicos para valores propios repetidos; escalar columnas cambia el problema.
+
 ## U05: inferencia de conteos
 
 **Vocabulario:** GLM (modelo lineal generalizado), offset (término conocido), dispersión, binomial negativa, log2FC (log base 2 de cambio relativo), voom (pesos de precisión del modelo lineal), FDR (tasa de falsos descubrimientos), BH (Benjamini–Hochberg), shrinkage (reducción estabilizadora de estimaciones).
@@ -75,9 +79,17 @@ $$
 
 DESeq2/edgeR usan modelos de conteos; limma-voom usa log-CPM con pesos de precisión. Los supuestos y métodos de estimación difieren.
 
+
+- Para media positiva, varianza relativa NB $\operatorname{Var}(K)/\mu^2=1/\mu+\alpha$. Mayor profundidad no elimina el término de dispersión.
+- Contraste $\mathbf a^T\boldsymbol\beta$ con varianza $\mathbf a^TV\mathbf a$, donde V es matriz de covarianzas de estimadores. FDR es esperanza de FDP, no probabilidad de falsedad de cada gen.
+
 ## U06: visualización e interpretación
 
 **Vocabulario:** MA (cambio y abundancia), volcano (cambio y evidencia), heatmap (mapa de calor), universo de prueba. Ejes del volcano: log2FC y menos log10 de p o p ajustado declarado. No reportar cero como p por redondeo. Conservar valores NA y razón de filtrado.
+
+
+- MA docente: $M=\log_2(b/a)$ y $A=(\log_2 a+\log_2 b)/2$ para medias positivas. Inversa: $a=2^{A-M/2}$ y $b=2^{A+M/2}$. El eje de media de plotMA de DESeq2 es distinto.
+- FDP en una realización: $V/\max(R,1)$; sensibilidad observada: verdaderos positivos entre señales conocidas. En el proyecto se conoce verdad artificial; fuera de él no se deduce verdad de una lista de rechazos.
 
 ## Recuperación activa
 

@@ -2,7 +2,7 @@
 id: "M10.U06.L01"
 title: "Visualización, efecto y evidencia biológica"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -37,10 +37,12 @@ bibliography: "../../../references/references.bib"
 ### 1. Motivación
 Un gráfico resume resultados; debe informar estimando, incertidumbre, universo de genes, filtros y método. Un punto extremo no necesariamente es resultado biológico reproducible.
 
+Antes de escoger visualización separa cuatro objetos: matriz por muestra (diagnóstico de calidad), parámetro estimado por gen (magnitud), prueba estadística (evidencia bajo el modelo) y contexto funcional. Una figura debe declarar cuáles muestra. El mapa de calor puede usar conteos transformados y centrados por gen; el contraste se ajusta sobre las entradas apropiadas al método, no sobre colores ni coordenadas de PCA.
+
 ### 2. Gráficos
 MA visualiza abundancia media frente a cambio; volcano representa magnitud y evidencia de contraste. Heatmap (mapa de calor) muestra matriz transformada, con escala explícita. Si se estandariza cada gen, colores comparan muestras dentro de ese gen, no abundancia entre genes.
 
-![Ejemplo MA de medias artificiales con cambio en dos direcciones.](../../../assets/m10/l11.png){fig-alt="Ejemplo MA de medias artificiales con cambio en dos direcciones."}
+![Ejemplo MA de medias artificiales con cambio en dos direcciones.](../../../assets/m10/l11.png){fig-alt="Seis puntos con coordenadas A y M, línea de igualdad M igual a cero; hay cambios positivos y negativos. No se muestran valores p."}
 
 ## Nivel riguroso
 
@@ -53,11 +55,21 @@ $$
 
 Si a=16, b=64: M=2, A=5. En DESeq2 el eje de media de baseMean se define según conteos normalizados; no es necesariamente A de esta fórmula.
 
+La transformación MA anterior tiene inversa para medias positivas:
+$$
+\log_2 a=A-M/2,\qquad \log_2 b=A+M/2.
+$$
+Así, A representa log de la media geométrica y M la diferencia logarítmica. En el gráfico cada punto es un gen artificial; el punto de A=5 y M=2 corresponde al ejemplo de medias 16 y 64. La línea horizontal indica igualdad, no umbral de significación. Cuando alguna media es cero no se define el logaritmo; una pseudocuenta requiere justificar el valor y las unidades, sobre todo en genes de baja expresión. La representación plotMA de DESeq2 muestra log2FC respecto a la media de conteos normalizados, no exactamente la media geométrica del MA docente [@deseq_docs, sección MA-plot].
+
 ### 4. Volcano
 Coordenadas x log2FC e y $-\log_{10}p$ (o valor ajustado declarado). Para p=0,01, y=2; para p=0,001, y=3. No graficar p igual a cero sin declarar tratamiento numérico. Línea de umbral y criterio de efecto deben especificarse.
 
 ### 5. Incertidumbre
 Gráfico por muestra y grupo con valores normalizados y puntos de donantes permite examinar replicación. Reportar intervalo de efecto; ni puntos de genes ni células son sujetos independientes. Un heatmap de genes escogidos por su contraste no valida clasificación.
+
+Para un mapa de calor por gen, sea $z_{ij}=(y_{ij}-\bar y_i)/s_i$, donde $y_{ij}$ es expresión transformada, $\bar y_i$ media en todas las muestras y $s_i$ desviación muestral. Si $s_i=0$, el puntaje no está definido; no lo presentes como evidencia de baja expresión. Dos genes con datos (1,2,3) y (100,200,300) dan los mismos z (−1,0,1): la escala estandarizada comunica patrón, no cantidad. El orden de columnas o agrupación debe declararse; representar donante y lote con etiquetas, no sólo con colores.
+
+El eje vertical de volcano usa p o p ajustado, no una medida directa de tamaño de efecto. Un ejemplo con log2FC 0,2 y p ajustado 0,001 tiene altura 3; otro con log2FC 3 y p ajustado 0,4 tiene altura 0,398. El primero puede ser preciso pero de magnitud pequeña; el segundo incierto. No identificar relevancia biológica sólo por altura ni convertir un criterio gráfico posterior en prueba de una hipótesis de efecto mínimo.
 
 ### 6. Control
 Examinar conteos base, faltantes, dirección de contraste, p-ajustados, genes filtrados, observaciones influyentes y anotación. Comparar métodos y controles, reportar efecto continuo; no interpretar ausencia de significación como equivalencia.
@@ -69,6 +81,8 @@ Enriquecimiento funcional requiere universo elegible, IDs y multiplicidad espec�
 
 ### 8. Aplicación
 En comparación de tejido inflamado y control, expresión de un marcador puede reflejar proporción de células infiltrantes. Una evidencia más fuerte requiere medidas celulares o funcionales independientes.
+
+**Caso aplicado: distinguir composición de regulación en tejidos artificiales.** Supón marcador con expresión relativa 10 unidades en tipo celular A y 2 en B, iguales entre condiciones, y mezcla con peso de ARN de A de 20 % en control y 60 % en estímulo. Las medias agregadas son 3,6 y 6,8; razón 1,89 y log2FC aproximadamente 0,918. En un MA docente, la coordenada A es aproximadamente 2,31. Con p ajustado hipotético 0,01 (no calculado de estas dos medias) un volcano lo situaría a altura 2. La figura no distingue regulación en cada célula de cambio de proporciones: aquí se sabe por construcción que sólo cambió mezcla. Para contrastar alternativas, examina marcadores de tipo celular, medición de composición independiente, datos de los mismos donantes y eventual cuantificación específica de células. No interpretar un enriquecimiento de vías o un cambio de color como actividad funcional. Las medias artificiales no son una cohorte ni permiten inferencia médica.
 
 ### 9. Transferencia
 Toma resultados sintéticos de R y genera MA/volcano con ejes correctos; resultados descriptivos Python no poseen p-valores por gen, no inventarlos.
@@ -89,6 +103,15 @@ a=32, b=8, p ajustado 0,001: calcula ambos ejes de volcano y explica si prueba m
 <summary>Solución razonada</summary>
 
 x=−2, y=3. Evidencia contra nulo del modelo según ajuste; no prueba que el gen cause estado ni descarta confusión.
+
+</details>
+
+**Problema adicional.** Un gen tiene A=4 y M=−2 en el MA docente. Recupera las medias y explica qué eje usarías para incertidumbre.
+
+<details>
+<summary>Solución razonada adicional</summary>
+
+Log2 de medias: 5 y 3; medias 32 y 8. La incertidumbre no está contenida en A ni M. Muestra intervalo del contraste y valores individuales; si existe prueba válida, volcano puede visualizar su valor p, declarando ajuste y universo.
 
 </details>
 

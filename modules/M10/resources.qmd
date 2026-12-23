@@ -53,11 +53,19 @@ Se consultó documentación pública y registros científicos para fundamentar l
 
 ### U04 · Diseño matricial, lote y exploración
 
+- Díaz Monroy y Morales Rivera (2012), 1.ª edición, sección 7.4, pp. 281–283: componentes por covarianza, varianza explicada y estandarización [@diaz2012multi].
+
+- DESeq2, sección Model matrix not full rank: dependencia exacta y combinaciones ausentes [@deseq_docs].
+
 - [Analyzing RNA-seq data with DESeq2](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html) [@deseq_docs].
 - [Introduction to Differential Gene Expression Analysis](https://hbctraining.github.io/Intro-to-DGE/) [@hbc_dge].
 - [RNA-seq workflow: gene-level exploratory analysis and differential expression](https://www.bioconductor.org/packages/release/workflows/vignettes/rnaseqGene/inst/doc/rnaseqGene.html) [@rnaseq_workflow].
 
 ### U05 · Modelos de conteo y expresión diferencial
+
+- Love, Huber y Anders (2014), [DESeq2](https://doi.org/10.1186/s13059-014-0550-8): modelo binomial negativo, función de varianza, contrastes (ecuación 4) [@love2014deseq].
+- Law et al. (2014), [voom](https://doi.org/10.1186/gb-2014-15-2-r29): relación media-varianza y pesos de precisión [@law2014voom].
+- edgeR, sección 2.12 del manual de desarrollo consultado (23-12-2026): QL y prueba F; consultar sección equivalente de versión instalada [@edger_docs].
 
 - [Analyzing RNA-seq data with DESeq2](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html) [@deseq_docs].
 - [edgeR User’s Guide](https://bioconductor.org/packages/release/bioc/vignettes/edgeR/inst/doc/edgeRUsersGuide.pdf) [@edger_docs].
@@ -65,6 +73,8 @@ Se consultó documentación pública y registros científicos para fundamentar l
 - [RNA-seq workflow: gene-level exploratory analysis and differential expression](https://www.bioconductor.org/packages/release/workflows/vignettes/rnaseqGene/inst/doc/rnaseqGene.html) [@rnaseq_workflow].
 
 ### U06 · Visualización y proyecto integrador
+
+- Viñeta DESeq2, sección MA-plot: diferencia entre estimación de cambio y media de conteos normalizados [@deseq_docs].
 
 - [Analyzing RNA-seq data with DESeq2](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html) [@deseq_docs].
 - [edgeR User’s Guide](https://bioconductor.org/packages/release/bioc/vignettes/edgeR/inst/doc/edgeRUsersGuide.pdf) [@edger_docs].

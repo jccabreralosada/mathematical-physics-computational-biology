@@ -2,7 +2,7 @@
 id: "M10.U04.L01"
 title: "Lote, diseño matricial y contrastes"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -37,6 +37,8 @@ bibliography: "../../../references/references.bib"
 ### 1. Motivación
 Lote (batch) es conjunto procesado en condiciones técnicas compartidas; puede introducir variación sistemática. Si coincide exactamente con condición biológica, el efecto técnico y biológico no son separables de los datos. Corrección posterior no inventa comparaciones que faltan.
 
+La condición es el factor científico de interés. Una covariable es una característica medida que entra en el modelo; un confusor se asocia con la exposición y afecta el resultado, sin ser una consecuencia de la exposición en el contraste causal planteado. No toda covariable es un confusor. Una interacción significa que el cambio asociado a una variable depende del valor de otra. Por ejemplo, un lote puede aumentar la señal por igual en ambas condiciones (efecto aditivo en escala logarítmica) o afectar selectivamente una condición (interacción). El diseño experimental debe permitir comparar condiciones dentro de los lotes, distribuir las unidades antes de medir y conservar el manifiesto. No se asignan réplicas técnicas como unidades biológicas.
+
 ### 2. Matriz de diseño
 Sea condición c, lote b codificados 0/1. Modelo aditivo con intercepto, efecto condición y efecto lote. Diseño balanceado con una fila por celda (replicadas en práctica):
 
@@ -48,7 +50,9 @@ $$
 
 Filas son muestras, columnas intercepto, condición, lote.
 
-![Matrices de diseño balanceada y confundida.](../../../assets/m10/l07.png){fig-alt="Matrices de diseño balanceada y confundida."}
+![Matrices de diseño balanceada y confundida.](../../../assets/m10/l07.png){fig-alt="Dos matrices de cuatro filas y tres columnas rotuladas intercepto, condición y lote; a la izquierda, todas las combinaciones de condición y lote y rango tres; a la derecha, columnas de condición y lote idénticas y rango dos."}
+
+**Lectura de la figura.** Cada celda contiene explícitamente cero o uno. La columna de intercepto es constante; en el panel de la derecha, las dos últimas columnas son idénticas. En el de la izquierda aparecen las cuatro combinaciones: variar condición conservando lote, y viceversa, resulta posible. No es necesario que el número de muestras por celda sea idéntico para lograr rango completo, pero el balance suele facilitar estimación.
 
 ## Nivel riguroso
 
@@ -64,6 +68,12 @@ $$
 
 Si hay interacción c por b, contraste depende de lote. Decidir si interesa promedio, efecto específico o interacción y especificar contraste; no incluir término solo al observar un resultado llamativo.
 
+Para un predictor sobre escala log natural, sea
+$$
+\eta(c,b)=\beta_0+\beta_c c+\beta_b b+\beta_{cb}cb.
+$$
+El contraste dentro del lote 0 es $\beta_c$ y dentro del lote 1 es $\beta_c+\beta_{cb}$. La diferencia de contrastes es $\beta_{cb}$. En escala de medias relativas, la razón dentro del lote 1 es $\exp(\beta_c+\beta_{cb})$; promediar efectos en escala log no equivale en general a promediar razones. Para estimar los cuatro parámetros se requieren las cuatro combinaciones y para estimar variabilidad, replicación. En un diseño confundido, cambiar $\beta_c$ a $\beta_c+h$ y $\beta_b$ a $\beta_b-h$ preserva todos los predictores, cualquiera que sea h. Esto demuestra por construcción que la corrección computacional no puede distinguir esos efectos sin supuestos externos. La viñeta DESeq2 documenta tanto dependencia de columnas como combinaciones de niveles ausentes [@deseq_docs, sección Model matrix not full rank].
+
 ### 5. Diseño emparejado
 Si donante aporta ambas condiciones, incluir donante como bloque cuando identificable; se estima comparación dentro de donante. Si cada donante solo tiene una condición, introducir un indicador para cada donante junto con condición puede producir rango deficiente. Un modelo mixto puede requerir teoría A11.
 
@@ -77,6 +87,10 @@ Ajustar por un mediador puede cambiar estimando; ajustar por variable afectada p
 
 ### 8. Aplicación
 Muestras control en laboratorio A y casos en laboratorio B: lote y condición confundidos. Conseguir controles/casos en ambos lotes o rediseñar estudio antes de afirmar firma de enfermedad.
+
+**Caso aplicado: estudiar respuesta de expresión a un estímulo en cultivos de células inmunes (datos inventados).** Supón medias normalizadas de 20 y 40 para control y estímulo en lote 0; 30 y 60 en lote 1. El efecto de condición es doble en ambos lotes, el de lote es 1,5. En log natural, el diseño aditivo tiene intercepto $\ln20$, coeficiente de condición $\ln2$ y coeficiente de lote $\ln1{,}5$. Si se observaran solo 20 (control lote 0) y 60 (estímulo lote 1), la razón 3 admitiría una infinidad de descomposiciones; no demostraría respuesta triple.
+
+Ahora cambia la media del estímulo en lote 1 a 90: razones de estímulo 2 y 3. La interacción en log natural es $\ln(3/2)$; la interpretación depende de lote y procedimiento. En una investigación real, usa varios donantes independientes por celda o cultivos pareados por donante, aleatoriza procesamiento, controla condiciones de adquisición y comprueba estabilidad de genes de referencia. Una interacción puede reflejar sensibilidad técnica y no una interacción biológica. El análisis es ilustrativo, no prueba respuesta clínica; A12 desarrolla diseño y causalidad.
 
 ### 9. Transferencia
 Evalúa rango con `full_rank`, compara diseño equilibrado y confundido. A12-g permanece obligatorio.
@@ -97,6 +111,15 @@ Tres filas (1,0,0),(1,1,0),(1,0,1). ¿Rango? ¿Suficiente para estimar dispersi�
 <summary>Solución razonada</summary>
 
 Rango 3 por argumento anterior, pero n=3 y tres coeficientes dejan cero grados de libertad residuales. Identificabilidad no equivale a diseño adecuado.
+
+</details>
+
+**Problema adicional.** En escala log2, predictores observados por celda $\eta(0,0)=4$, $\eta(1,0)=5$, $\eta(0,1)=6$, $\eta(1,1)=6$. Calcula los cuatro coeficientes del modelo con interacción. ¿Se puede inferir ausencia de respuesta en lote 1 sin incertidumbre?
+
+<details>
+<summary>Solución razonada adicional</summary>
+
+Intercepto 4, condición 1, lote 2, interacción −1. La diferencia de condición en lote 1 es 0, razón estimada uno. Esto no establece equivalencia: se requieren incertidumbre y margen científicamente relevante definido de antemano.
 
 </details>
 

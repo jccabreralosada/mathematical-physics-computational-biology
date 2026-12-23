@@ -2,7 +2,7 @@
 id: "M10.U06.L02"
 title: "Proyecto: contraste bulk control/enfermedad sintético"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -40,7 +40,9 @@ El proyecto simula dos condiciones etiquetadas control y enfermedad, sin enferme
 ### 2. Datos
 12 donantes ficticios independientes, dos condiciones, dos lotes, tres por celda. 60 genes abstractos, cinco duplican efecto en condición 1, cinco reducen a la mitad, cinco tienen efecto de lote y 45 no tienen efecto sistemático. Profundidad artificial alterna factores 1 y 2; conteos simulados mediante mezcla gamma–Poisson, semilla 42 y dispersión entre 0,025 y 0,045. Una sola simulación no permite evaluar calibración.
 
-![Efectos relativos calculados del proyecto, sin p-valores.](../../../assets/m10/l12.png){fig-alt="Efectos relativos calculados del proyecto, sin p-valores."}
+![Efectos relativos calculados del proyecto, sin p-valores.](../../../assets/m10/l12.png){fig-alt="Genes artificiales 0 a 4 con cambios positivos, 5 a 9 negativos; 10 a 14 con efecto sólo de lote, 15 a 59 sin efecto sistemático. Eje vertical de log2 cambio descriptivo."}
+
+**Lectura de la figura.** El eje horizontal identifica genes artificiales por índice 0–59; 0–4 aumentan, 5–9 disminuyen, 10–14 sólo tienen efecto de lote y 15–59 no tienen efecto sistemático. El eje vertical muestra el log2 de la razón descriptiva de medias normalizadas; cero indica razón uno. La separación refleja una realización concreta, con error aleatorio y factores estimados. No son genes descubiertos mediante prueba estadística. Las clases se conocen por el generador, no se asignaron tras observar el gráfico.
 
 ## Nivel riguroso
 
@@ -53,11 +55,19 @@ $$
 
 No es estimador ajustado del GLM ni p-valor.
 
+Para gen i, donante j y condición/lote codificados 0/1, el generador fija media de conteo
+$$
+\mu_{ij}=b_i s_j\exp(\beta_i c_j+\gamma_i l_j),
+$$
+donde $b_i=40+i$ para índice desde cero, $s_j$ es factor de profundidad, $c_j$ condición y $l_j$ lote. Para los primeros cinco genes $\beta_i=\ln2$, para los cinco siguientes $\ln(0,5)$ y para otros cero. En genes de índice 10–14, $\gamma_i=\ln1,5$; en otros cero. La tasa aleatoria gamma tiene forma inversa a dispersión y escala producto de media y dispersión. Se muestrea un conteo Poisson de esa tasa. Con gen índice 0, control y profundidad 1, la media es 40; en estímulo y profundidad 2, es 160. Dividir por factor verdadero da 40 y 80; la razón de expresión esperada es dos, aunque conteos crudos tengan razón cuatro. El laboratorio estima factores sin usar verdad conocida para normalizar.
+
 ### 4. Resultados docentes
 Mediana log2FC de genes aumentados aproximadamente 1,006, reducidos −1,026, nulos sin lote −0,009. Los diez mayores efectos absolutos corresponden a diez genes con efecto de condición en esta semilla. No es una estimación de potencia ni control FDR. Diseño confuso con condición igual a lote no tiene rango completo.
 
 ### 5. Inferencia independiente
 Ejecuta los tres flujos R sobre la misma tabla exportada. Compara efecto, p y ajuste con umbral predefinido 0,05; filtrar conteos bajos con criterio previo. Los modelos están diseñados para conteos biológicos pero este fixture tiene modelo sintético simplificado, por tanto no evaluar calibración ni rendimiento relativo a partir de descubrimientos.
+
+Las tres rutas usan la misma tabla de conteos, diseño aditivo y filtro previo de al menos diez conteos en tres muestras. DESeq2 calcula sus propios factores; edgeR estima TMM y suministra esa estructura a voom. Las estimaciones no son tres réplicas independientes: comparten la entrada. Compara tablas por ID de gen, no por posición de fila; los NA no cuentan como rechazo. Genera tabla de verdad docente junto a resultados y distingue falsos positivos (rechazos entre genes sin efecto de condición, incluidos los de lote) y falsos negativos (genes con efecto de condición no rechazados). Para una sola realización calcula proporción de descubrimientos falsos observada, FDP, y sensibilidad observada. Por ejemplo, si se rechazan 9 hipótesis y 8 pertenecen a los diez genes con señal, FDP=1/9 y sensibilidad=8/10. No inferir FDR o potencia de una única realización; para ello necesitarías muchas simulaciones independientes, escenarios de dispersión y diseño, y cuantificar error Monte Carlo. Las hipótesis y la definición de verdad son parte del generador, no se trasladan a cohortes reales.
 
 ### 6. Comprobación
 Contrasta grupo de genes nulos con efectos, dirección y tamaño; compara normalización simple frente a factor estimado. Prueba diseño confundido y explica por qué debe detenerse. Registra versión de R, paquetes, semilla y tabla de conteos; no descartar genes a posteriori por conveniencia.
@@ -69,6 +79,10 @@ Variar perturbaciones, tamaño de biblioteca y efectos de lote en experimento se
 
 ### 8. Aplicación
 Una futura extensión pública GEO/SRA debe verificar acceso y metadatos, población y fisiología normal, hipótesis y datos. En este módulo no se infiere enfermedad ni respuesta terapéutica; B01–B05 amplían fisiología e inmunología.
+
+**Caso aplicado: pasar de un proyecto simulado a una pregunta sobre expresión inmunitaria.** Imagina que se propone comparar expresión relativa de un conjunto de genes asociados a una vía en muestras de un mismo tejido bajo condiciones diferentes. Primero define población, unidad biológica, condición, momento, composición celular, protocolo y estimando. Con seis unidades independientes por condición y tres por lote, ajusta efecto de condición conservando lote; si una muestra adicional es una repetición técnica, no aumenta el total de donantes. Predefine filtros, normalización, contraste y multiplicidad. Si un método detectara 12 genes y otro 8, con 6 coincidentes, el índice de Jaccard sería $6/(12+8-6)=0,429$. Examina efectos de los 14 de la unión, sus intervalos cuando estén disponibles y los casos con signos distintos. Una coincidencia parcial no determina cuál método es correcto.
+
+Antes de usar una cohorte pública, confirmar permisos de acceso, metadatos y trazabilidad; la expresión agregada puede reflejar tejido, composición, tratamiento o estado de adquisición. Si falta información para separar esas explicaciones, limita el informe a asociaciones observables. No se aplica una interpretación fisiopatológica ni recomendación clínica antes de estudiar las puertas. Este ejemplo transfiere el protocolo de análisis, no la verdad artificial ni un límite diagnóstico.
 
 ### 9. Transferencia
 Prepara informe con QC, diseño, normalización, PCA exploratorio, tabla de contrastes, visualización de efectos y límites. No publicar estadísticas de usuarios ni soluciones formales.
@@ -89,6 +103,15 @@ Vuelve a diseñar 12 muestras cuando un lote contiene solo casos y el otro solo 
 <summary>Solución razonada</summary>
 
 No: columnas de condición y lote son idénticas, rango insuficiente. Distribuir seis casos y seis controles en ambos lotes, tres de cada grupo por lote; conservar independencia o representar donante si hay medidas repetidas.
+
+</details>
+
+**Problema adicional.** En un ensayo del generador, un método rechaza 12 genes: 9 con efecto de condición, 1 de lote solamente y 2 sin efecto. Otro método rechaza 7, todos con efecto de condición. Calcula FDP y sensibilidad observadas de ambos.
+
+<details>
+<summary>Solución razonada adicional</summary>
+
+Primero: tres falsos descubrimientos, FDP 3/12=0,25 y sensibilidad 9/10=0,9. Segundo: FDP 0/7=0 y sensibilidad 7/10=0,7. El contraste incluye lote; un gen de lote sin efecto de condición es nulo para esa hipótesis. Ninguna realización estima por sí sola FDR ni demuestra superioridad de un método.
 
 </details>
 

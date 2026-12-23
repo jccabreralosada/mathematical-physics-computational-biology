@@ -26,6 +26,8 @@ title: "Diseño matricial, lote y exploración"
 
 ## Transferencia
 
+Distingue rango completo y estimación de incertidumbre; deriva el contraste de interacción y comprueba en PCA cómo escala y lote cambian la varianza explicada.
+
 Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u04) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
 
 <!-- study-navigation:start -->

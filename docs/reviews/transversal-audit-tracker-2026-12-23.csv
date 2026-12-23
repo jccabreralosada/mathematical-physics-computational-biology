@@ -111,12 +111,12 @@ M10.U02.L01,Alineamiento con splicing: STAR y HISAT2,ok,ok,ampliacion_lote_2e,ci
 M10.U02.L02,Cuantificación por genes y transcritos: featureCounts y Salmon,ok,ok,ampliacion_lote_2e,cierre_academico_global_y_revision_integral_de_fuentes
 M10.U03.L01,"Conteos, CPM, FPKM y TPM",ok,ok,ampliacion_lote_2e,cierre_academico_global_y_revision_integral_de_fuentes
 M10.U03.L02,Normalización por tamaño y composición,ok,ok,ampliacion_lote_2e,cierre_academico_global_y_revision_integral_de_fuentes
-M10.U04.L01,"Lote, diseño matricial y contrastes",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M10.U04.L02,PCA y exploración de expresión,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M10.U05.L01,Modelos de conteo: Poisson y binomial negativa,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M10.U05.L02,"DESeq2, edgeR, limma-voom y expresión diferencial",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M10.U06.L01,"Visualización, efecto y evidencia biológica",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M10.U06.L02,Proyecto: contraste bulk control/enfermedad sintético,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
+M10.U04.L01,"Lote, diseño matricial y contrastes",ok,ok,ampliacion_lote_2f,cierre_academico_global_y_revision_integral_de_fuentes
+M10.U04.L02,PCA y exploración de expresión,ok,ok,ampliacion_lote_2f,cierre_academico_global_y_revision_integral_de_fuentes
+M10.U05.L01,Modelos de conteo: Poisson y binomial negativa,ok,ok,ampliacion_lote_2f,cierre_academico_global_y_revision_integral_de_fuentes
+M10.U05.L02,"DESeq2, edgeR, limma-voom y expresión diferencial",ok,ok,ampliacion_lote_2f,cierre_academico_global_y_revision_integral_de_fuentes
+M10.U06.L01,"Visualización, efecto y evidencia biológica",ok,ok,ampliacion_lote_2f,cierre_academico_global_y_revision_integral_de_fuentes
+M10.U06.L02,Proyecto: contraste bulk control/enfermedad sintético,ok,ok,ampliacion_lote_2f,cierre_academico_global_y_revision_integral_de_fuentes
 M11.U01.L01,Transcriptómica de célula única y heterogeneidad,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
 M11.U01.L02,"Captura 10x, Smart-seq, códigos de barras y UMI",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
 M11.U02.L01,"Matrices dispersas, AnnData y metadatos",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica

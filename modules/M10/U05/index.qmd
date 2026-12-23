@@ -26,6 +26,8 @@ title: "Modelos de conteo y expresión diferencial"
 
 ## Transferencia
 
+Deriva la mezcla gamma–Poisson; compara metodologías sobre el mismo contraste, error estándar y universo BH, sin confundir fuerza de evidencia con tamaño de efecto.
+
 Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u05) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
 
 <!-- study-navigation:start -->

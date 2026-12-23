@@ -102,6 +102,15 @@ class M10Tests(unittest.TestCase):
         factors=r.size_factors(matrix); norm=r.normalized(matrix,factors)
         self.assertAlmostEqual(factors[1]/factors[0],2)
         self.assertAlmostEqual(norm[2][1]/norm[2][0],8)
+    def test_synthetic_discovery_summary(self):
+        truth=set(range(10)); eligible=set(range(60))
+        result=r.synthetic_discovery_summary([*range(9),10,15,16],eligible,truth)
+        self.assertEqual(result,dict(tp=9,fp=3,fn=1,fdp=.25,sensitivity=.9))
+        self.assertEqual(r.synthetic_discovery_summary([],eligible,truth)['fdp'],0)
+        self.assertIsNone(r.synthetic_discovery_summary([],eligible,[])['sensitivity'])
+        self.assertAlmostEqual(r.jaccard(range(12),range(6,14)),6/14)
+        self.assertIsNone(r.jaccard([],[]))
+        with self.assertRaises(ValueError):r.synthetic_discovery_summary([60],eligible,truth)
     def test_rank_nb(self):
         self.assertTrue(r.full_rank([[1,0,0],[1,1,0],[1,0,1],[1,1,1]]))
         self.assertFalse(r.full_rank([[1,0,0],[1,1,1]]))

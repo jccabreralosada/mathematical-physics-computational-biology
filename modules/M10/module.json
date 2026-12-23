@@ -125,6 +125,7 @@
   ],
   "source_ids": [
     "deseq_docs",
+    "diaz2012multi",
     "edger_docs",
     "fastqc_docs",
     "featurecounts_docs",
@@ -133,7 +134,9 @@
     "hbc_dge",
     "hisat_docs",
     "hts_specs",
+    "law2014voom",
     "limma_docs",
+    "love2014deseq",
     "multiqc_docs",
     "ramsden2015",
     "rnaseq_workflow",
@@ -367,5 +370,5 @@
     }
   ],
   "status": "in_review",
-  "content_version": "0.2.0"
+  "content_version": "0.3.0"
 }
