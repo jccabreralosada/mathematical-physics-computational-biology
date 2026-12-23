@@ -134,3 +134,7 @@
 - Corrige dependencia QC/mapeo en figura original y errata de desigualdad estequiométrica en M01.U01.L01 (no constituye revisión integral M01).
 - Se mantienen currículo, alcance y estados editoriales; pendientes revisión integral M01–M12 y cotejo bibliográfico completo.
 - M09.U01: dos lecciones reforzadas, fase, coordenadas, identificabilidad y ensamblaje, casos de regiones repetidas y prueba de ambigüedad.
+
+## 2026-12-23 — auditoría transversal, etapa 2: lote 2c M09.U02–U03
+- Amplía cuatro lecciones con pruebas constructivas de grafos, denominadores de calidad, estructuras de anotación y ortología; ejercicios, controles y formulario asociados.
+- Inspección de figuras l03–l06, cotejo parcial de manuales y sección de Xiong; conserva objetivos, horas, navegación, estado in_review y alcance M01–M12.

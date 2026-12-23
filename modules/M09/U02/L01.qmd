@@ -2,7 +2,7 @@
 id: "M09.U02.L01"
 title: "Grafos de De Bruijn y caminos eulerianos"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
@@ -37,6 +37,8 @@ bibliography: "../../../references/references.bib"
 ### 1. Motivación
 Una palabra de longitud k (k-mer) codifica contexto local. En un grafo dirigido, vértices son palabras de longitud $k-1$ y cada palabra de longitud k conecta su prefijo con su sufijo. Esta convención usa aristas como k-mers, no como lecturas completas.
 
+Sea una secuencia lineal $s=s_1\cdots s_L$ con $2\le k\le L$. Su espectro es el multiconjunto de las $L-k+1$ ventanas consecutivas. Una arista dirigida es un par ordenado (origen, destino): en ACG, el origen AC y el destino CG comparten C. Las aristas paralelas representan ocurrencias repetidas; un lazo conecta un vértice consigo mismo (AAA conecta AA con AA). No se eliminan repeticiones al construir el multiconjunto. La representación distingue secuencia, espectro y grafo: se pierde el orden global de ventanas al agruparlas por aristas. En el problema ideal conocemos las ventanas del genoma; en los datos experimentales solo observamos ventanas de fragmentos, con error y cobertura desigual. Esta distinción es central para trasladar el planteamiento euleriano al ensamblaje [@pevzner_graph, Box 1 y discusión de recorridos eulerianos].
+
 ### 2. Ejemplo
 ACGTA con k=3 produce ACG, CGT, GTA. Vértices AC, CG, GT, TA; aristas AC→CG→GT→TA. Un camino que utiliza cada arista una sola vez se llama recorrido euleriano (Eulerian trail); admite aristas paralelas según multiplicidad.
 
@@ -53,11 +55,23 @@ $$
 
 Si las multiplicidades son las de una única cadena y se recorren todas, se obtiene una cadena compatible con ese multiconjunto. Compatibilidad no implica unicidad.
 
+**Prueba de la correspondencia.** La palabra inicial es $v_0$. Después de agregar la primera letra nueva, los últimos $k-1$ símbolos forman $v_1$ por la definición de la arista. Supón que después de $i$ pasos el sufijo es $v_i$. La arista siguiente tiene prefijo $v_i$, así que añadir su última letra forma exactamente esa palabra y el nuevo sufijo $v_{i+1}$. Por inducción, cada ventana creada es la arista de ese paso; no hay ventanas adicionales porque cada vez aumenta la longitud en uno. En sentido inverso, las ventanas consecutivas de cualquier secuencia definen un recorrido: el sufijo de una coincide con el prefijo de la siguiente. Si el recorrido consume todas las aristas con la multiplicidad especificada, recupera exactamente el espectro. Este argumento prueba existencia de una reconstrucción compatible cuando existe el recorrido, no que sea la secuencia original ni que sea única.
+
 ### 4. Balance
 En cada vértice intermedio, cada entrada tiene salida correspondiente. En un recorrido abierto, el inicio tiene grado de salida menos entrada igual a 1; final igual a −1; resto 0. Además debe haber conectividad no dirigida entre vértices con aristas. Con balance y conectividad, se puede cerrar con una arista artificial de final a inicio; un ciclo euleriano se construye consumiendo caminos cerrados y empalmándolos hasta agotar aristas. Retirar la arista artificial da recorrido abierto. A08 desarrolla los teoremas generales.
 
+Define $d^+(v)$ y $d^-(v)$ como el número de aristas salientes y entrantes, contando cada ocurrencia. Cada paso aporta una salida a su origen y una entrada a su destino. Al sumar sobre un recorrido de inicio $s$ y final $t$, las contribuciones intermedias se cancelan:
+
+$$
+d^+(v)-d^-(v)=\mathbf{1}_{v=s}-\mathbf{1}_{v=t}.
+$$
+
+Si $s=t$, todos los vértices están balanceados. La conectividad requerida es débil (olvidamos orientación para esta prueba), excluyendo vértices aislados. Para justificar suficiencia en el caso balanceado, comienza en un vértice con arista y sigue aristas no consumidas hasta no poder continuar. Si terminara en un vértice distinto del inicial, allí habría una entrada usada más que salidas usadas; el balance original exigiría una salida todavía sin usar, contradicción. Así se obtiene un circuito. Si quedan aristas, algún vértice del circuito incide en una arista sin usar por conectividad; los grados residuales están balanceados, por lo que dispone de una salida residual. Construye otro circuito desde allí y empálmalo. Cada iteración consume aristas y termina tras a lo sumo el número de aristas. Para el caso abierto añade una única arista identificable de $t$ a $s$ para equilibrar y luego corta el circuito por esa arista, iniciando en $s$. No es un problema de visitar todos los vértices una vez: eso sería hamiltoniano y tiene otro criterio de existencia.
+
 ### 5. Multiplicidades
 Si la misma lectura se observa diez veces, sus aristas aparecen diez veces. La multiplicidad de una arista observada no es necesariamente número de apariciones en genoma. Un ensamblador estima contexto y cobertura, simplifica grafo y conserva incertidumbre.
+
+Si una palabra aparece $c$ veces en el genoma y cada aparición se observa en promedio $q$ veces bajo muestreo homogéneo, el conteo observado tiene esperanza $cq$. Por ejemplo, 20 observaciones pueden corresponder a dos copias con cobertura 10 o una con cobertura 20. Sin estimar cobertura y sesgos no se identifica $c$. Las ventanas de una misma lectura se solapan y no son observaciones independientes. Tampoco un conteo bajo demuestra error: una variante real rara puede producirlo.
 
 ### 6. Algoritmo verificable
 Hierholzer: mantener pila del camino, consumir una arista saliente; cuando no hay salida, desapilar a la lista inversa. Al invertir, comprobar multiconjunto exacto de aristas. Si falla, no aceptar reconstrucción. La implementación docente escanea aristas, no es lineal optimizada.
@@ -67,8 +81,12 @@ Hierholzer: mantener pila del camino, consumir una arista saliente; cuando no ha
 ### 7. Elección de k
 k pequeño conecta contextos comunes y puede colapsar repeticiones; k grande exige cobertura de palabras largas y es más sensible a errores. Una sustitución puede afectar hasta k palabras consecutivas.
 
+Para una sustitución en posición $j$ de una secuencia de longitud $L$, las ventanas afectadas tienen inicio entero entre $\max(1,j-k+1)$ y $\min(j,L-k+1)$. Su número es la longitud de ese intervalo más uno si no está vacío. En posiciones interiores hay $k$ ventanas afectadas; en extremos puede haber menos. En un modelo de errores independientes con probabilidad $e$, una palabra queda sin error con probabilidad $(1-e)^k$. Para $e=0{,}01$, se obtienen aproximadamente 0,817 para $k=20$ y 0,605 para $k=50$. No es una estimación universal de precisión: el supuesto omite errores correlacionados, indels y variaciones de calidad.
+
 ### 8. Aplicación
 En un grafo artificial, burbujas (caminos alternativos entre dos nodos) pueden provenir de variantes o errores; la observación sola no decide entre ambos.
+
+**Caso aplicado: dos rutas en una región genómica simulada.** Considera las dos secuencias ACGA y ATGA con $k=2$. Sus rutas son A→C→G→A y A→T→G→A. En una biblioteca ficticia se observan 30 fragmentos consistentes con la primera y 5 con la segunda. Ambas rutas se separan en A y convergen en G: una burbuja. Las cifras son conteos de fragmentos, no genotipos. Alternativas: dos alelos reales, dos copias homólogas, error sistemático o mezcla de bibliotecas. Antes de simplificar el grafo, examina calidad, soporte por ambas orientaciones, posición dentro de lecturas y fragmentos que enlacen los flancos distintivos. La proporción observada $5/35$ describe soporte, no frecuencia alélica sin un modelo de muestreo. Eliminar automáticamente la rama menor puede perder diversidad genuina; conservar toda rama puede retener errores. En un locus inmunitario repetido esta ambigüedad impide interpretar función o enfermedad sin evidencia independiente.
 
 ### 9. Transferencia
 Usa `edges` y `euler_spell` con ACGTA, k=3. Verifica aristas y reconstrucción; contrasta caso desconectado.
@@ -89,6 +107,14 @@ Reconstruye los k-mers AAC, ACC, CCT, CTG. Identifica vértices inicial y final 
 <summary>Solución razonada</summary>
 
 AA→AC→CC→CT→TG; inicio AA, final TG, cadena AACCTG, longitud $2+4=6$. La solución solo asegura compatibilidad.
+
+</details>
+
+Considera las aristas AA→AA dos veces y AA→AC una vez. Calcula los grados, propone la reconstrucción y explica por qué AA→AC primero no funciona.
+
+<details><summary>Solución razonada adicional</summary>
+
+AA tiene tres salidas y dos entradas, por ello es inicio; AC tiene una entrada y ninguna salida, es final. Primero se consumen ambos lazos y finalmente la salida a AC. Con $k=3$, la secuencia es AAAAC (cinco letras). Si se toma la salida definitiva antes de agotar los lazos se queda sin continuación; Hierholzer garantiza el recorrido mediante empalme y verificación de aristas, no por elegir simplemente cualquier camino abierto y detenerse.
 
 </details>
 

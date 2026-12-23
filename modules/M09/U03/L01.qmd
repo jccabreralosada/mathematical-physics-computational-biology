@@ -2,13 +2,13 @@
 id: "M09.U03.L01"
 title: "Anotación estructural y funcional"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M09.U02.L02"]
 objectives: [{"id": "M09.U03.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir características genómicas y función inferida"}, {"id": "M09.U03.L01.O02", "level": "rigorous", "critical": true, "description": "Convertir coordenadas y comprobar longitudes"}, {"id": "M09.U03.L01.O03", "level": "advanced", "critical": false, "description": "Evaluar evidencia y límites de anotación"}]
-sources: ["ncbi_gff", "busco_docs"]
+sources: ["ncbi_gff", "busco_docs", "xiong2006", "ncbi_gff3_details"]
 assets: ["assets/m09/l05.png"]
 labs: ["M09.LAB03"]
 disease_gates: []
@@ -37,12 +37,16 @@ bibliography: "../../../references/references.bib"
 ### 1. Motivación
 Un ensamblaje es una secuencia; anotación estructural identifica regiones (genes, exones, regiones codificantes CDS); anotación funcional propone funciones, dominios o relaciones a partir de evidencia. Una predicción no es validación experimental.
 
+La secuencia ensamblada es un sistema de coordenadas sobre el cual formulamos hipótesis de estructura y función. La anotación estructural combina modelos de señales de inicio/terminación, sitios de empalme (splicing, corte y unión de ARN), evidencia de ARN transcrito y alineamiento de proteínas conocidas. La anotación funcional integra similitud de secuencia, dominios, literatura y evidencia experimental; no convierte automáticamente una predicción estructural en una función confirmada. Xiong (2006), cap. 17, pp. 250–251, describe históricamente la separación entre predicción de genes y asignación funcional y el uso de vocabularios controlados [@xiong2006, pp. 250–251]. Sus herramientas de época no se tratan como instrucciones operativas actuales.
+
 ### 2. Modelo de genes
 Un gen eucariota puede tener múltiples transcritos (isoformas), con exones compartidos y UTR, regiones no traducidas. CDS es región codificante; no toda secuencia exónica codifica proteína. En procariotas la organización puede incluir operones. GFF3 registra características jerárquicas y hebra.
 
 ![Exones, intrón e intervalo genómico artificial.](../../../assets/m09/l05.png){fig-alt="Exones, intrón e intervalo genómico artificial."}
 
 ## Nivel riguroso
+
+El ADN (ácido desoxirribonucleico) de un gen codificante se transcribe primero a ARN precursor. En genes con intrones, el empalme crea moléculas maduras con exones concatenados; distintas decisiones de empalme generan isoformas. Las regiones UTR (untranslated regions) pueden participar en regulación, estabilidad y localización del ARN sin ser traducidas en aminoácidos. Los genes de ARN no codificante tampoco deben clasificarse por ausencia de una región codificante. La anotación de un gen, sus transcritos y cada CDS (coding sequence) responde a niveles diferentes de organización. El esquema anterior es un caso artificial de coordenadas, no una representación universal de estructura génica.
 
 ### 3. Coordenadas
 GFF3 usa extremos inclusivos, base 1; BED usa inicio base 0 y extremo exclusivo. Para $1\le a\le b$:
@@ -56,11 +60,17 @@ Ambos describen $b-a+1$ posiciones: en BED, $b-(a-1)=b-a+1$. Este cambio preserv
 ### 4. Ejemplo
 GFF3 3–7 se transforma en BED [2,7), longitud 5. Dos exones GFF3 3–7 y 10–12 suman 8 bases no solapadas. La distancia genómica incluye intrón; no usar longitud del intervalo completo como longitud transcrita.
 
+Si hay intervalos exónicos solapados de isoformas diferentes, sumar sus longitudes cuenta posiciones repetidas. La unión de intervalos se calcula ordenando por inicio y fusionando intervalos con intersección (o adyacentes si solo interesa longitud cubierta). Por ejemplo, [2,7) y [5,10) miden 5 cada uno, pero comparten [5,7) de longitud 2; la unión mide 8. Sin embargo, la longitud de un transcrito particular se calcula usando sus propios exones, no la unión de todos los transcritos del gen.
+
 ### 5. Evidencia
 ORF (open reading frame) es marco abierto de lectura, no prueba de gen funcional. Evidencia de homología, expresión e información de estructura permite aumentar confianza. La función transferida por similitud puede ser incorrecta.
 
+Un marco abierto de lectura es una región compatible con traducción continua sin codones de terminación internos, bajo un código genético declarado; los criterios de inicio/terminación dependen del método y de si la secuencia es parcial. En un ADN artificial ATG-GCT-TAA hay tres codones; bajo el código nuclear estándar ATG codifica metionina, GCT alanina y TAA señal de terminación. La proteína hipotética tiene dos residuos, no tres. Este ejemplo solo prueba compatibilidad con el código. No demuestra transcripción, traducción, localización de la proteína ni su función. Un dominio común (región proteica con estructura o función conservada) puede apoyar una hipótesis funcional general, pero el sustrato, la regulación o los socios moleculares pueden diferir.
+
 ### 6. Controles
 Verifica identificadores de referencia GFF3 frente a FASTA, relaciones Parent/ID, hebra y fase de CDS. Traducción de hebra negativa requiere reverso complementario. Reporta versión de catálogo y categoría de evidencia.
+
+GFF3 (General Feature Format versión 3) contiene nueve campos separados por tabuladores: identificador de secuencia, procedencia, clase, inicio, fin, puntuación, hebra, fase y atributos. `ID` y `Parent` expresan relaciones entre características, no posiciones. La fase de CDS especifica cuántas bases desde el extremo 5′ de ese segmento preceden el siguiente codón completo. En hebra negativa el extremo 5′ de la característica corresponde a la coordenada mayor. Si el primer segmento de CDS completo tiene 4 bases y fase 0, después quedan 1 base de un codón iniciado; el siguiente segmento tiene fase 2, porque sus dos primeras bases completan ese codón. No quitarlas del ARN concatenado: son parte del codón que cruza la frontera. Se documenta si el CDS es parcial y si hay excepciones de traducción [@ncbi_gff; @ncbi_gff3_details, columnas 4–9].
 
 ## Nivel avanzado
 
@@ -69,6 +79,8 @@ La anotación de variantes depende de transcrito y versión; una misma posición
 
 ### 8. Aplicación
 La asignación consistente de genes inmunitarios exige distinguir paralogía y transcritos. No atribuir función específica solo porque se identifica un dominio común.
+
+**Caso aplicado: dos transcritos de un locus de señalización inmunitaria hipotético.** T1 contiene exones [0,6), [10,16) y [20,29); T2 omite el exón intermedio. La longitud transcrita de T1 es 21 bases y la de T2 es 15. Una lectura que cubre solo [0,6) es compatible con ambos, mientras una que enlaza los extremos de primer y último exón sin el intermedio apoya T2. Una posición genómica de índice 12 existe en T1 pero no en T2; su efecto depende de si corresponde a CDS o UTR y de la fase. La inferencia de isoformas requiere lecturas que distingan las uniones, metadatos de muestra, controles de mapeo y catálogo compatible. No asumir que una isoforma predicha se traduce ni que modifica respuesta inmunitaria. La evidencia de ARN, proteína y función son capas distintas; para función se requieren estudios específicos y las puertas pertinentes del programa.
 
 ### 9. Transferencia
 Usa `gff_to_bed` y calcula longitudes. Dibuja dos transcritos de un gen; justifica denominadores para RNA-seq.
@@ -89,6 +101,14 @@ Convierte 1–1 y 21–29. ¿Por qué no restar uno al extremo final?
 <summary>Solución razonada</summary>
 
 [0,1) y [20,29), longitudes 1 y 9. El extremo final ya representa límite exclusivo adecuado; restar uno reduciría una base.
+
+</details>
+
+Convierte dos exones GFF3 5–9 y 8–12 a BED y calcula la unión de posiciones. ¿Es esa unión la longitud de un transcrito con un único exón 5–9?
+
+<details><summary>Solución razonada adicional</summary>
+
+[4,9) y [7,12) miden cinco posiciones cada uno; solapamiento [7,9) mide dos, unión [4,12) mide ocho. El transcrito de un solo exón mide cinco. La unión sirve para contar posiciones genómicas distintas, no para determinar una molécula concreta.
 
 </details>
 

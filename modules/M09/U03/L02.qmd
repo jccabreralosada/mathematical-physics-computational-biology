@@ -2,7 +2,7 @@
 id: "M09.U03.L02"
 title: "Ortología, paralogía y sintenia"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
@@ -37,10 +37,14 @@ bibliography: "../../../references/references.bib"
 ### 1. Motivación
 Homología significa ascendencia común. Ortólogos divergen por especiación; parálogos por duplicación. No son porcentajes de identidad. Un ortólogo puede cambiar función y dos parálogos pueden tener función similar. Sintenia es conservación de contexto cromosómico o bloques de genes.
 
+Un árbol de especies describe relaciones ancestrales entre linajes; un árbol de genes describe relaciones entre copias de una familia. Una copia puede duplicarse dentro de un linaje, perderse, cambiar de función o permanecer conservada antes o después de una especiación. La homología es una hipótesis de ascendencia común, no una cantidad porcentual: se mide identidad o similitud de secuencia, no porcentaje de homología. Las relaciones ortología/paralogía se definen por el tipo de evento en el ancestro común de dos copias. Sintenia y colinealidad (conservación del orden relativo) aportan información sobre organización, pero no son sinónimos de identidad ni bastan para identificar el evento ancestral.
+
 ### 2. Árbol de genes
 Una duplicación anterior a la separación de especies produce familias X y Y presentes en ambas especies; X de especie A y X de B son ortólogos, X e Y en A parálogos. Si duplicación ocurre después, hay relaciones uno-a-varios.
 
 ![Árbol esquemático de especiación y duplicación.](../../../assets/m09/l06.png){fig-alt="Árbol esquemático de especiación y duplicación."}
+
+En el árbol de la figura, sigue cada rama desde sus hojas hasta el primer nodo compartido: si corresponde a separación de especies, son ortólogos; si a duplicación, parálogos. Si un gen ancestral se duplica después de separar A de B, las dos copias A1 y A2 son parálogas entre sí y cada una es ortóloga de B1. La ortología puede ser uno-a-varios; no es una relación transitiva porque A1 y B1, y B1 y A2, son ortólogos, pero A1 y A2 no lo son. Distinguir este caso de dos duplicaciones anteriores a la divergencia seguidas de pérdida diferencial.
 
 ## Nivel riguroso
 
@@ -55,11 +59,15 @@ $$
 
 La matriz binaria pierde número de copias. Con tres especies, la primera familia está presente en todas pero no es de copia única.
 
+Para $n$ genomas, la prevalencia de una familia $i$ es $\pi_i=\frac{1}{n}\sum_j P_{ij}$. El núcleo estricto exige $\pi_i=1$; un conjunto de familias de copia única exige además $C_{ij}=1$ para cada genoma. Si uno carece de anotación por calidad insuficiente, el cero representa ausencia de detección, no necesariamente ausencia biológica. En la matriz anterior, la primera familia tiene prevalencia 1 y cuatro copias totales; la segunda, prevalencia 2/3 y tres copias. Este último total no equivale a prevalencia 1. Las matrices dependen de la definición de familia y del universo de especies; cambiar el grupo de referencia cambia los posibles ortogrupos.
+
 ### 4. Evidencia de sintenia
 Orden A-X-B en dos genomas respalda contexto conservado. Frente a dos candidatos de similitud semejante, contexto y árbol aportan evidencia adicional. Reordenamientos, pérdida de genes y duplicación pueden alterar el orden.
 
 ### 5. Algoritmo
 OrthoFinder agrupa secuencias proteicas en ortogrupos, estima árboles de genes y relaciones con árbol de especies. Un ortogrupo incluye genes descendientes de un gen ancestral del conjunto considerado; no todos son ortólogos entre sí. Un mejor hit recíproco es heurística y falla por pérdidas, duplicaciones y tasas desiguales.
+
+La heurística de mejor coincidencia recíproca requiere que X sea la coincidencia mejor puntuada de Y y viceversa, según una métrica y un universo de candidatos. Imagina que de una duplicación antigua surgen X e Y y la especie A pierde Y mientras B pierde X. Las únicas proteínas supervivientes pueden ser las mejores coincidencias recíprocas y aun así ser parálogas. Un árbol reconciliado (comparado con el árbol de especies) y contexto de genes vecinos permiten examinar la alternativa. La documentación de OrthoFinder, sección Output files, separa conteos de ortogrupos, ortólogos, árboles de genes y duplicaciones [@orthofinder_docs]. Registrar versión: la organización de los resultados cambia entre versiones. En MAFFT se elige método de alineamiento según tamaño y características de entrada; su salida es una hipótesis de correspondencia de posiciones, no por sí sola un árbol ni una prueba de función [@mafft_docs, sección Usage].
 
 ### 6. Control
 Usar proteomas con identificación consistente, no combinar todas las isoformas sin criterio. Revisar cobertura de alineamiento además de identidad, genes fragmentados y duplicaciones. MSA (alineamiento múltiple de secuencias) permite examinar posiciones comparables.
@@ -71,6 +79,8 @@ La presencia conservada no demuestra función esencial. Un ortólogo perdido en 
 
 ### 8. Aplicación
 Comparar familias implicadas en señalización celular permite elegir sistemas comparativos, pero el modelo animal no reproduce necesariamente regulación humana.
+
+**Caso aplicado: selección de un sistema comparativo para estudiar una proteína de señalización.** En dos especies ficticias, A tiene copia X situada entre genes vecinos P y Q. B tiene una copia X1 entre P y Q con 82% de identidad sobre 90% de la longitud de X, y una copia X2 en otro contexto con 95% de identidad sobre 30% de X. La primera cubre aproximadamente 73,8% de posiciones de X con identidad, la segunda 28,5% (supuesto: porcentaje de identidad calculado sobre las regiones cubiertas y sin huecos internos). Estas cifras simples no prueban ortología; muestran que la identidad local alta no garantiza conservación global. Comprueba dominios restantes, gene tree (árbol génico), duplicaciones, pérdidas y contexto de varios genes, y controla calidad de ensamblaje. X2 podría compartir un dominio y X1 ser candidato a ortólogo, pero la función de señalización, el patrón de expresión y sus socios requieren evidencia funcional. No se infiere equivalencia fisiológica entre especies.
 
 ### 9. Transferencia
 Construye matrices de copias y presencia; explica con qué regla escogerías genes de copia única para filogenómica.
@@ -91,6 +101,14 @@ Para copias (0,3,1,1), calcula prevalencia, copias totales y si es núcleo estri
 <summary>Solución razonada</summary>
 
 Prevalencia $3/4=0{,}75$, cinco copias; no es núcleo estricto por ausencia en primer genoma.
+
+</details>
+
+Tras una duplicación anterior a la separación de A y B se pierden Y en A y X en B. Solo se observan XA y YB. ¿Son ortólogos si presentan 90% de identidad?
+
+<details><summary>Solución razonada adicional</summary>
+
+No bajo la historia hipotética dada: su ancestro común es la duplicación anterior a la especiación. Son parálogos incluso si su similitud es alta y únicos en sus respectivas especies. En datos reales la historia debe inferirse; se cotejan árboles y genomas adicionales para investigar pérdidas y evitar clasificación falsa por coincidencia recíproca.
 
 </details>
 
