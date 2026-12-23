@@ -69,7 +69,19 @@ for i,j in [(0,2),(0,3),(1,3),(1,4)]:a.plot([xy[i][0],xy[j][0]],[xy[i][1],xy[j][
 for i,(x,y) in enumerate(xy):a.scatter(x,y,s=600,c=T if i<2 else G,zorder=3);a.text(x,y,['P1','P2','a','b','c'][i],color='white',ha='center',va='center',weight='bold',zorder=4)
 a.axis('off');a.set(xlim=(-1,4),ylim=(-2.7,2.7));save(f,'m12',5)
 f,a=fig();_,table=p.qvalues(p.fixture()[0]);a.plot([t[0] for t in table],[t[3] for t in table],color=G,label='FDR estimada');a.plot([t[0] for t in table],[t[4] for t in table],color=T,label='q-value');a.axhline(.01,color=B,ls='--',label='1%');a.invert_xaxis();a.set(xlabel='Score mínimo',ylabel='Fracción estimada');a.legend();save(f,'m12',6)
-f,a=fig();_,samples,data=p.fixture();mat=np.array(list(data.values()));a.boxplot([mat[:,i] for i in range(12)],tick_labels=[str(b) for _,t,b in samples]);a.set(xlabel='Corridas (etiqueta = lote)',ylabel='Log2 intensidad');save(f,'m12',7)
+f,a=fig();_,samples,data=p.fixture();mat=np.array(list(data.values()))
+from matplotlib.patches import Patch
+bp=a.boxplot([mat[:,i] for i in range(len(samples))],tick_labels=[f'C{i+1:02}' for i in range(len(samples))],patch_artist=True)
+for i,box in enumerate(bp['boxes']):
+    _,condition,batch=samples[i]
+    box.set(facecolor=T if batch==0 else G,alpha=.36,edgecolor=T if batch==0 else G,hatch='' if batch==0 else '//')
+    bp['medians'][i].set(color='#173d4b',linewidth=1.5)
+a.axvline(6.5,color=C,linestyle='--')
+a.text(.25,.98,'Condición 0',transform=a.transAxes,ha='center',va='top',fontsize=9)
+a.text(.75,.98,'Condición 1',transform=a.transAxes,ha='center',va='top',fontsize=9)
+a.set(xlabel='Corrida (C01–C12)',ylabel='Log2 intensidad',ylim=(8.3,12.9))
+a.legend(handles=[Patch(facecolor=T,alpha=.36,label='Lote 0'),Patch(facecolor=G,alpha=.36,hatch='//',label='Lote 1')],loc='upper center',bbox_to_anchor=(.5,1.18),ncol=2,fontsize=9)
+save(f,'m12',7)
 f,a=fig();_,out,_=p.analyze();y=np.arange(24);effect=np.array([r['effect'] for r in out]);se=np.array([r['se'] for r in out]);from scipy.stats import t as td
 a.errorbar(effect,y,xerr=td.ppf(.975,9)*se,fmt='o',color=T,ms=4);a.axvline(0,color=G,ls='--');a.set(xlabel='Efecto log2 (IC 95% sin ajustar)',ylabel='Proteína artificial',yticks=[0,5,11,17,23]);save(f,'m12',8)
 f,a=fig();pae=np.full((10,10),22.);pae[:5,:5]=3.;pae[5:,5:]=3.;np.fill_diagonal(pae,0);im=a.imshow(pae,cmap='viridis',vmin=0,vmax=25);f.colorbar(im,ax=a,label='PAE ilustrativa (Å)');a.set(xlabel='Residuo de alineación',ylabel='Residuo evaluado',title='Dos dominios sintéticos');save(f,'m12',9)

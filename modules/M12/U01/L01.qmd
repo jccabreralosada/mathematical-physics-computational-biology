@@ -2,13 +2,13 @@
 id: "M12.U01.L01"
 title: "Estructura de proteínas, dominios y representación"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M07.U07.L02"]
 objectives: [{"id": "M12.U01.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir niveles estructurales y dominio"}, {"id": "M12.U01.L01.O02", "level": "rigorous", "critical": true, "description": "Calcular distancias en coordenadas tridimensionales"}, {"id": "M12.U01.L01.O03", "level": "advanced", "critical": false, "description": "Relacionar estructura, función y resolución experimental"}]
-sources: ["pdb101", "uniprot_kb"]
+sources: ["pdb101", "uniprot_kb", "xiong2006", "vega2020"]
 assets: ["assets/m12/l01.png"]
 labs: ["M12.LAB01"]
 disease_gates: []
@@ -35,38 +35,82 @@ bibliography: "../../../references/references.bib"
 ## Nivel fundamental
 
 ### 1. Motivación
-Una proteína es una cadena de aminoácidos que puede adquirir conformaciones y participar en complejos. Secuencia, estructura y función se relacionan, pero una conformación no captura toda dinámica.
+
+Una proteína se sintetiza como una cadena de aminoácidos de secuencia específica. Los grupos químicos del esqueleto y cadenas laterales interaccionan con otras partes de la cadena y el medio, de manera que pueden favorecer distintas conformaciones (disposiciones espaciales). La función depende de las propiedades químicas, geometría, dinámica, localización y asociaciones con otras moléculas; la secuencia sola no especifica una única imagen rígida de la proteína en todos los contextos. Por ejemplo, una enzima necesita disponer residuos catalíticos de forma adecuada alrededor del sustrato; una proteína receptora puede adquirir conformaciones distintas al interaccionar con otras moléculas. La biología estructural estudia estas relaciones con mediciones y modelos [@xiong2006; @vega2020].
 
 ### 2. Niveles
-Primaria: secuencia covalente. Secundaria: patrones locales como hélices alfa y láminas beta, estabilizados por enlaces de hidrógeno del esqueleto. Terciaria: organización tridimensional de una cadena; cuaternaria: asociación de cadenas. Dominio es región estructural o funcional relativamente autónoma, no necesariamente una cadena.
-![Cadena artificial y mapa de contactos entre residuos.](../../../assets/m12/l01.png){fig-alt="Cadena artificial y mapa de contactos entre residuos."}
+
+La estructura primaria identifica el orden covalente de aminoácidos de la cadena. En la estructura secundaria, segmentos de la cadena adoptan geometrías locales recurrentes como hélices alfa o láminas beta, estabilizadas en parte por puentes de hidrógeno entre grupos del esqueleto peptídico. La estructura terciaria es la organización espacial de una cadena completa, incluyendo contactos entre segmentos alejados en la secuencia. La cuaternaria describe la organización de varias cadenas o subunidades de un complejo; no toda proteína necesita más de una cadena para funcionar [@xiong2006, pp. 173-178].
+
+Un dominio es una región relativamente autónoma en estructura o función; una sola cadena puede tener múltiples dominios unidos por segmentos flexibles. Un motivo es un patrón geométrico o de secuencia más pequeño y no necesariamente autónomo. Por ejemplo, un dominio puede reconocer un ligando y otro participar en el reclutamiento de proteínas asociadas. Un ligando es la molécula que se une a un sitio de otra molécula, como un receptor. La orientación entre dominios puede variar sin que cada dominio pierda su estructura interna. Una modificación postraduccional (PTM) es un cambio químico después de la síntesis de la proteína, por ejemplo fosforilación, que puede modificar sus interacciones.
+
+![Cadena artificial y mapa de contactos entre residuos.](../../../assets/m12/l01.png){fig-alt="Seis residuos de una cadena esquemática y su matriz simétrica de contactos bajo un umbral de 2,5 ångström."}
+La figura no es una estructura experimental: los puntos representan residuos artificiales. El mapa de contactos muestra qué pares de puntos están suficientemente cerca. Al plegarse una cadena, residuos distantes en secuencia pueden quedar próximos en espacio; la matriz permite observar esa relación sin confundirla con enlaces químicos.
 
 ## Nivel riguroso
 
 
 ### 3. Distancia
-Una estructura representa posiciones atómicas $\mathbf r_i=(x_i,y_i,z_i)$, normalmente en ångström (1 Å = 0,1 nm).
+
+La posición de un átomo $i$ se representa por un vector de coordenadas cartesianas $\mathbf r_i=(x_i,y_i,z_i)$, normalmente expresadas en ångström (Å, donde 1 Å = 0,1 nm). La separación euclídea entre dos átomos es la longitud de su desplazamiento:
+
 $$
-d_{ij}=\|\mathbf r_i-\mathbf r_j\|_2=\sqrt{(x_i-x_j)^2+(y_i-y_j)^2+(z_i-z_j)^2}.
+d_{ij}=\|\mathbf r_i-\mathbf r_j\|_2
+=\sqrt{(x_i-x_j)^2+(y_i-y_j)^2+(z_i-z_j)^2}.
 $$
-Tras rotación ortogonal y traslación de todas las coordenadas, distancia no cambia: la matriz de rotación conserva norma.
+
+La resta elimina la posición absoluta; las diferencias de las tres coordenadas son catetos ortogonales y el teorema de Pitágoras proporciona la longitud. La distancia es no negativa y simétrica; vale cero si las posiciones coinciden.
+
+Supón una transformación de todas las coordenadas $\mathbf r_i' = Q\mathbf r_i+\mathbf t$, donde $Q$ es una matriz de rotación ortogonal ($Q^\top Q=I$) y $\mathbf t$ un desplazamiento común. Entonces
+
+$$
+\begin{aligned}
+\|\mathbf r_i'-\mathbf r_j'\|_2^2
+&=(\mathbf r_i-\mathbf r_j)^\top Q^\top Q(\mathbf r_i-\mathbf r_j)\\
+&=\|\mathbf r_i-\mathbf r_j\|_2^2.
+\end{aligned}
+$$
+
+La traslación se cancela y la rotación conserva la norma. Así, un mapa de contactos no depende del sistema de coordenadas elegido. Una deformación que altere distancias internas sí puede modificarlo.
 
 ### 4. Contactos
-Un mapa de contactos marca pares bajo umbral elegido, por ejemplo entre carbonos alfa. No equivale a enlace químico. Dos residuos contiguos pueden estar cerca por secuencia; excluir vecinos directos si se analiza contacto no local.
+
+Un mapa de contactos utiliza una convención explícita, por ejemplo distancia entre átomos de carbono alfa (Cα) de dos residuos igual o inferior a un umbral $r$. Para residuos distintos, la entrada de su matriz binaria es
+
+$$
+C_{ij}=\mathbf{1}(d_{ij}\leq r),\quad i\ne j .
+$$
+
+La matriz es simétrica porque $d_{ij}=d_{ji}$. La diagonal puede omitirse porque compara cada punto consigo mismo. Cambiar el umbral altera qué pares se consideran contactos; un umbral geométrico no equivale a un criterio de enlace químico o energía de interacción. Si el objetivo es analizar contactos no locales, documenta si se excluyen vecinos directos de secuencia. Distingue además distancia Cα–Cα de distancia mínima entre átomos pesados: ambas pueden responder preguntas distintas.
 
 ### 5. Fuentes
-UniProt proporciona secuencia, anotaciones y evidencias; PDB (Protein Data Bank) almacena modelos derivados de experimentos. X-ray, crio-EM y RMN ofrecen información distinta. Evaluar resolución, cobertura, oligomería, método y región ausente.
+
+UniProt ofrece secuencia, anotaciones funcionales y evidencia de proteínas. PDB (Protein Data Bank) conserva modelos estructurales y metadatos, por ejemplo en PDBx/mmCIF; no es una lista de conformaciones exhaustivas para todas las proteínas. Cristalografía de rayos X, criomicroscopía electrónica (crio-EM) y resonancia magnética nuclear (RMN) producen tipos de observación distintos. Una estructura debe interpretarse considerando método, calidad, región resuelta, moléculas presentes, construcción experimental y estado del complejo [@pdb101; @uniprot_kb; @xiong2006, pp. 182-192]. Antes de comparar estructuras, comprueba identidad de cadena, correspondencia de residuos y unidades.
 
 ### 6. Ejemplo
-Puntos (0,0,0) y (3,4,0) distan 5 Å. Umbral 4 Å: sin contacto según esta definición; 6 Å: contacto. No prueba unión.
+
+Las coordenadas de dos átomos ficticios son $(0,0,0)$ y $(3,4,0)$ Å. El desplazamiento tiene longitud $\sqrt{3^2+4^2}=5$ Å. Si el umbral de contacto es 4 Å, no se registra contacto; si es 6 Å, sí se registra. Esta clasificación depende de la convención y no demuestra por sí misma unión. Si trasladamos ambas posiciones cinco unidades en el eje X, las diferencias permanecen iguales. Si sólo trasladamos una, cambiamos la distancia real entre ellas. El ejercicio conecta geometría y mapas estructurales.
+
 ## Nivel avanzado
 
 
 ### 7. Limitaciones
-Un modelo puede omitir residuos flexibles, ligandos o PTM. RMSD (desviación cuadrática media de coordenadas) requiere correspondencia y alineación previa. Comparar conformaciones de dominios por separado.
+
+Un modelo estructural puede omitir residuos flexibles o segmentos no resueltos, ligandos y modificaciones. RMSD (root mean square deviation, desviación cuadrática media) resume desplazamiento de coordenadas correspondientes tras una alineación apropiada. Para $n$ pares alineados, se calcula como
+$$
+\operatorname{RMSD}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}\|\mathbf r_i-\mathbf s_i\|_2^2}.
+$$
+La unidad es la misma que la de las coordenadas. Un valor grande después de alinear una cadena completa puede deberse a movimiento entre dominios, mientras que cada dominio por separado conserva su estructura. Comparar RMSD global y por dominio, número de pares, residuos ausentes y método. La guía PDB y los textos de estructura fundamentan el análisis, pero no permiten inferir función sólo de un valor de RMSD [@xiong2006, pp. 190-192; @vega2020, pp. 247-248].
 
 ### 8. Aplicación
-Un receptor inmunitario puede cambiar orientación de dominios al unirse a ligando. Un modelo sólo de cadena libre no anticipa necesariamente complejo.
+
+**Aplicación: cambio conformacional de un receptor tras unirse a un ligando.** Consideremos un receptor esquemático con dos dominios conectados por una región flexible. Un dominio reconoce el ligando y el otro participa en interacciones con otras moléculas. En la conformación libre, los dominios tienen cierta posición relativa; tras la unión, pueden rotar o desplazarse. El motivo de interés no es que la proteína deba «desplegarse», sino que la geometría relativa de regiones ya plegadas puede alterar superficies de interacción y transmisión de señal.
+
+Imagina dos modelos comparables con los mismos residuos: el estado libre y el estado unido. Alineamos primero los átomos de un dominio de referencia mediante una transformación rígida. Un átomo de referencia del segundo dominio se sitúa a 10 Å de un punto fijo del primero en el estado libre y a 6 Å en el unido. Si al alinear por separado el segundo dominio sus distancias internas son prácticamente iguales, tenemos evidencia geométrica compatible con un cambio de orientación relativo, no necesariamente con un cambio de plegamiento local. Estas distancias son hipotéticas y sólo ilustran el procedimiento.
+
+En un caso concreto se buscarían estructuras comparables del receptor libre y unido en PDB, se verificaría la identidad de secuencia, cadenas, construcción, resolución o indicadores de calidad, estado de oligomerización y presencia del ligando. Se compararían distancias entre residuos de interfaz, mapas de contactos y RMSD global y por dominio. Una estructura de una cadena libre no permite anticipar automáticamente la geometría del complejo ni su efecto sobre señalización. Se necesitaría evidencia independiente de interacción o actividad funcional para sostener esa hipótesis. M12.U05 amplía cómo interpretar modelos y confianza; los fundamentos de inmunología y fisiología de los bloques B deben preceder cualquier interpretación de enfermedad.
+
+Esta aplicación tiene un paralelo con el estudio de enzimas: un cambio relativo de dominios puede acercar sitios que participan en reconocer un sustrato. En ambos casos, el modelo estructural permite formular una hipótesis física que deberá distinguirse de la demostración experimental de función.
 
 ### 9. Transferencia
 Conecta aminoácidos de M01, traducción M03 y estructuras PDB/mmCIF de M07.

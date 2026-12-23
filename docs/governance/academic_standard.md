@@ -226,3 +226,8 @@ Comprueban que las expresiones se rendericen, que no haya errores MathJax,
 desbordamiento del documento ni barras innecesarias en las fórmulas breves.
 La comprobación automática no sustituye la revisión científica y visual de
 cada argumento, ecuación o figura.
+
+
+### Desarrollo explícito de aplicaciones y control de profundidad (23-12-2026)
+
+Una aplicación no se acepta como una afirmación aislada ni como una lista de usos. Desarrollar un caso original suficientemente explicado: pregunta científica o de ingeniería, contexto, variables y datos (observados o sintéticos identificados), hipótesis, procedimiento, ejemplo trabajado con cálculos o razonamiento cuando corresponda, interpretación, controles, alternativas y límites. Conectar la aplicación con el tema de la lección y con los prerrequisitos; no realizar inferencias biomédicas que requieran puertas aún no superadas. Definir términos técnicos y notación cuando se introduzcan. Una única aplicación bien desarrollada es preferible a una lista de menciones. No imponer longitud mecánica: revisar si un estudiante con los prerrequisitos puede comprender y reproducir el razonamiento sin consultar una fuente externa obligatoria. Verificar esta condición en los tres niveles y en las aplicaciones de todos los módulos existentes y futuros. La bibliografía complementa y fundamenta, no sustituye la explicación. La auditoría de 142 lecciones y la ampliación inicial de cinco casos se registran en docs/reviews/transversal-depth-applications-2026-12-23.md; no equivale a cierre de la revisión transversal.

@@ -119,3 +119,7 @@
 - 25 horas, cinco unidades, diez lecciones, 30 objetivos: estructura, plegamiento/PTM, LC-MS/MS y DDA/DIA, identificación, FDR, cuantificación y contraste, AlphaFold y confianza.
 - Proyecto con PSM ficticios, intensidades log2 de 12 donantes/24 proteínas simuladas y coordenadas/PAE ilustrativas. Notebook con SciPy y ajuste BH.
 - Ambos módulos en revisión; bibliografía, 24 figuras originales, prácticas y controles de renderizado. Currículo y progreso sin cambios.
+
+## 2026-12-23 — auditoría transversal de profundidad y primera ampliación
+- Cribado de 142 lecciones M01–M12; ampliación inicial de cinco lecciones señaladas, notación explícita, aplicaciones desarrolladas, figura M12 con corridas identificadas y leyenda por lote.
+- Criterio editorial reforzado de aplicaciones; plan de revisión de las 137 lecciones restantes, sin alterar currículo, horas, IDs ni estado in_review.

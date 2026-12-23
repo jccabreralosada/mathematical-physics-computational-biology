@@ -2,7 +2,7 @@
 id: "M10.U01.L01"
 title: "RNA-seq bulk: medición, diseño y réplicas"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -35,40 +35,86 @@ bibliography: "../../../references/references.bib"
 ## Nivel fundamental
 
 ### 1. Motivación
-RNA-seq (secuenciación de ARN) cuantifica evidencia de moléculas transcritas. Bulk significa que se agrega señal de muchas células de una muestra. La unidad experimental puede ser un donante, organismo o cultivo independiente, no cada lectura ni cada célula dentro de una muestra. M03 explica transcripción y maduración; M08 explica bibliotecas y calidad.
+
+RNA-seq (RNA sequencing, secuenciación de ARN) transforma la información de moléculas transcritas en lecturas digitales de secuencia. En bulk RNA-seq se extrae ARN de una mezcla de muchas células de una muestra, sin conservar la identidad celular individual. Es útil para comparar perfiles de expresión entre condiciones, pero el cambio agregado puede deberse a composición celular, regulación intracelular o ambos.
+
+Distingue tres unidades: la molécula de ARN de origen, la lectura producida por secuenciación y la unidad experimental que aporta una observación biológica independiente. Un donante, organismo o cultivo independiente puede ser una unidad experimental; las lecturas y las bibliotecas técnicas de la misma muestra no constituyen nuevas unidades biológicas. M03 desarrolla transcripción y maduración, M08 explica calidad y bibliotecas. El diseño determina qué inferencias serán posibles incluso si el secuenciador produce millones de lecturas [@hbc_dge].
 
 ### 2. Cadena de medición
-ARN → biblioteca → lecturas → alineamiento o cuantificación → matriz de genes por muestras → comparación estadística. La señal depende de abundancia, longitud, selección de ARN, profundidad, composición y procesamiento. No mide directamente proteína, actividad de vía ni tasa instantánea de transcripción.
+
+La cadena comienza con extracción de ARN, que captura un conjunto de moléculas presentes en el material estudiado. Según el protocolo se selecciona una parte del repertorio (por ejemplo ARN con cola poli(A)) o se reduce ARN ribosomal. La preparación de biblioteca convierte el material en fragmentos compatibles con la tecnología y agrega identificadores; la secuenciación produce lecturas.
+
+Los pasos de QC y procesamiento verifican calidad y adaptadores. Después, la alineación a una referencia o la cuantificación respecto a un transcriptoma asigna evidencia a genes o transcritos. El resultado puede ser una matriz de conteos con genes en filas y muestras en columnas, más metadatos. La abundancia física de ARN no se observa directamente: longitud, profundidad, selección de moléculas, eficiencia y composición afectan la señal [@rnaseq_workflow]. La normalización de M10.U03 trata parte de estos problemas; no convierte automáticamente lecturas en actividad de proteína ni en velocidad instantánea de transcripción.
 
 ![Composición celular y expresión agregada sin cambio intracelular.](../../../assets/m10/l01.png){fig-alt="Composición celular y expresión agregada sin cambio intracelular."}
+La figura visualiza el ejemplo de mezcla que se deriva a continuación. Las barras representan la media agregada bajo pesos celulares distintos, mientras que la producción por célula de cada tipo es fija.
 
 ## Nivel riguroso
 
 ### 3. Mezcla
-Modelo idealizado para un gen con expresión por célula $e_c$ y fracción celular $w_c$ (igual contribución total de ARN):
+
+Supongamos que una muestra contiene $K$ tipos celulares. El índice $c$ identifica uno de ellos, con $c=1,\ldots,K$. Sea $N_c$ el número de células de ese tipo, $N=\sum_{c=1}^{K}N_c$ el total y $e_c$ la expresión media por célula de un gen en ese tipo. Si $N>0$, la fracción celular se define como:
 
 $$
-\bar e=\sum_{c=1}^{K}w_ce_c,\qquad \sum_cw_c=1.
+w_c=\frac{N_c}{N}.
 $$
 
-Para dos tipos con expresión 10 y 2, fracción del primero pasa de 0,2 a 0,6: media 3,6 a 6,8 sin cambiar expresión por célula. Si contribuciones totales de ARN difieren, pesos efectivos son fracciones de ARN, no conteos celulares.
+Entonces $w_c\geq0$ y las fracciones deben cubrir la totalidad de células:
+
+$$
+\sum_{c=1}^{K}w_c=\frac{\sum_{c=1}^{K}N_c}{N}=1.
+$$
+
+Esta igualdad es la **condición de normalización** de los pesos; no es una segunda fórmula de expresión. El total ideal de expresión es $\sum_c N_ce_c$. Al dividir por el número de células obtenemos:
+
+$$
+\begin{aligned}
+\bar e&=\frac{\sum_{c=1}^{K}N_ce_c}{N}\\
+&=\sum_{c=1}^{K}\frac{N_c}{N}e_c\\
+&=\sum_{c=1}^{K}w_ce_c.
+\end{aligned}
+$$
+
+La media ponderada $\bar e$ tiene las mismas unidades que $e_c$. Si todos los tipos expresan el gen igual, modificar su composición no afecta la media. Para dos tipos A y B con expresión 10 y 2 en unidades docentes, la primera muestra contiene 20 % A y la segunda 60 % A:
+
+$$
+\begin{aligned}
+\bar e_1&=0{,}2(10)+0{,}8(2)=3{,}6,\\
+\bar e_2&=0{,}6(10)+0{,}4(2)=6{,}8.
+\end{aligned}
+$$
+
+La diferencia 3,2 no proviene de una modificación de expresión dentro de A o B. Explica la figura anterior. Para una señal normalizada por ARN total, suponiendo medida proporcional a ARN, los pesos efectivos pueden ser las fracciones de ARN y las expresiones se definen por unidad de ARN del tipo correspondiente. Si un tipo posee más ARN por célula, su peso de ARN no equivale necesariamente a su proporción celular. El modelo es ilustrativo: no identifica la expresión de cada tipo a partir de una sola medición bulk.
 
 ### 4. Diseño
-Una diferencia control/enfermedad observacional puede reflejar mezcla, edad, tratamiento, lote o selección. Definir grupo, unidad, estimando (p. ej. cambio medio condicional en expresión relativa), covariables, exclusiones y contraste antes de revisar resultados. Réplicas técnicas miden variación del proceso; no duplican unidades biológicas.
+
+El estimando es la cantidad científica que queremos calcular, por ejemplo la diferencia media de expresión relativa entre dos grupos condicionada a covariables predefinidas. Antes de analizar, identificar la población, unidad independiente, condición, covariables medidas, comparaciones y posibles causas de sesgo. Una comparación observacional no estima automáticamente el efecto causal de una enfermedad: edad, tratamientos, composición y selección pueden generar diferencias.
+
+Las réplicas biológicas aportan evidencia de la variabilidad entre unidades independientes. Las técnicas repiten medición de una misma unidad, permitiendo evaluar precisión técnica, pero no duplican información independiente sobre una población. Si tres donantes de cada condición producen dos bibliotecas por donante, hay seis donantes y 12 bibliotecas, no 12 donantes [@hbc_dge].
 
 ### 5. Bloques
-Distribuye ambos grupos en cada lote cuando sea posible. Si hubiera muestras repetidas del mismo donante, diseño debe representar emparejamiento o dependencia, no usarlas como independientes. Evaluar número de muestras, dispersión, efectos y potencia de M05.
+
+Un bloque reúne unidades medidas bajo una circunstancia técnica compartida, por ejemplo fecha o corrida; un lote puede ser un bloque. En un diseño balanceado, cada condición está representada en los lotes relevantes. Para 12 donantes, asignar tres de cada condición al lote 0 y tres de cada condición al lote 1 hace posible comparar dentro del lote y estimar diferencias entre lotes. Si todos los controles están en lote 0 y todos los casos en lote 1 no se identifica cuál de los dos factores causó una diferencia sistemática.
+
+En medidas repetidas, la misma persona antes y después introduce dependencia; un diseño emparejado conserva la comparación intraindividual. Tratar ambas muestras como individuos distintos altera el cálculo de incertidumbre. La potencia depende de número de unidades, dispersión, magnitud del efecto y diseño, no sólo de la profundidad de secuenciación. M05 aporta estos fundamentos y M10.U04 desarrolla modelos de diseño.
 
 ### 6. Control
-Trazar manifiesto de muestra, donante ficticio, condición, lote, biblioteca, orientación y versión. Predefinir métricas QC, conservar exclusiones y justificar cambios. Una comparación sin réplicas no estima adecuadamente variabilidad entre sujetos.
+
+Construye una tabla con identificador de muestra y donante, condición, lote, protocolo, versión de referencia, biblioteca y orientación. Revisa que cada fila corresponda a una columna de la matriz de genes. Evalúa calidad de lectura, tasas de asignación, distribución de conteos, tamaño efectivo de biblioteca y muestras atípicas. Predefine criterios de exclusión y conserva un registro: eliminar una muestra porque contradice la hipótesis introduce selección. No confundir escasez de lecturas con ausencia absoluta de transcripción. La comparación sin réplicas puede ser descriptiva pero no estima adecuadamente variación biológica.
 
 ## Nivel avanzado
 
 ### 7. Generalización
-RNA total, selección de poli(A) y otras estrategias miden repertorios distintos. No extrapolar entre tejidos, especies, edades o ensayos. A12-g diseño y A11-g GLM son puertas previas; las explicaciones no certifican dominio.
+
+RNA total, selección poli(A) y enriquecimiento de moléculas pequeñas observan repertorios diferentes. Incluso usando la misma especie, la composición del tejido, edad, estado fisiológico y condiciones de preparación pueden limitar comparabilidad. Los datos agregados pueden motivar una hipótesis sobre activación celular, pero no separan por sí solos composición y cambio intracelular. A12-g diseño y A11-g GLM son puertas previas para inferencia avanzada; estas explicaciones no certifican dominio ni sustituyen controles.
 
 ### 8. Aplicación inmunitaria
-En sangre, una diferencia agregada puede provenir de más células de un tipo o activación por célula. Se necesitan medidas independientes o diseños adecuados. No inferir inflamación o enfermedad a partir de un marcador aislado.
+
+**Aplicación: distinguir cambios de composición de cambios intracelulares en una comparación inmunitaria.** Imagina una investigación con muestras de sangre de seis donantes por condición, distribuidas entre dos lotes. Un gen marcador se expresa a diez unidades por célula del tipo A y dos por célula del tipo B. El resultado agregado sube de 3,6 a 6,8 unidades en la mezcla del ejemplo. Una hipótesis es que aumenta el número relativo de A; otra es que cada célula A cambia su producción de ARN.
+
+La ecuación de mezcla muestra por qué las dos hipótesis pueden producir observaciones similares. Para investigarlas, se compara la composición mediante una medición independiente, por ejemplo citometría de poblaciones celulares o scRNA-seq (M11), y se estima el cambio de expresión dentro de cada población con réplicas biológicas. El análisis bulk puede incorporar covariables de composición si el objetivo y las mediciones lo justifican, o reportar explícitamente que estima una diferencia agregada. En un tejido con aportes de ARN desiguales, hay que distinguir proporciones celulares de proporciones de ARN; el ejemplo es sintético, no una estimación de sangre real.
+
+Un resultado defendible incluiría números de donantes independientes, condición y lote, contraste predefinido, magnitud del cambio, incertidumbre y sensibilidad al ajuste por composición. Si lote y condición coinciden exactamente, ni la normalización ni un mapa de expresión separan ambas causas de forma fiable. Una diferencia en un marcador aislado no demuestra inflamación ni establece diagnóstico. La aplicación conecta diseño, mezcla, medición independiente y límites de interpretación, no sólo la ejecución de un paquete estadístico.
 
 ### 9. Transferencia
 Dibuja diseño de 12 donantes artificiales, dos condiciones y dos lotes (tres por celda). Cuenta réplicas por condición y comprueba balance.
