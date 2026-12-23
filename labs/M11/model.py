@@ -141,6 +141,23 @@ def modularity(edges,labels,gamma=1):
     for node,k in degree.items():volumes[labels[node]]+=k
     return sum(internal[c]/m-gamma*(v/(2*m))**2 for c,v in volumes.items())
 
+def proportion_summary(counts):
+    """Donor-macro and cell-pool proportions; undefined donors are rejected."""
+    if not counts or any(type(k) is not int or type(n) is not int or not 0<=k<=n or n==0 for k,n in counts):
+        raise ValueError('positive donor totals and compatible integer counts required')
+    return mean(k/n for k,n in counts),sum(k for k,n in counts)/sum(n for k,n in counts)
+
+def design_effect(m,rho):
+    """Equal cluster sizes and nonnegative exchangeable intraclass correlation."""
+    if type(m) is not int or m<1 or not 0<=rho<=1: raise ValueError('invalid size or correlation')
+    return 1+(m-1)*rho
+
+def annotation_metrics(total,accepted,correct):
+    """Coverage, conditional accuracy (undefined if no labels), overall correct."""
+    if any(type(x) is not int for x in (total,accepted,correct)) or not 0<=correct<=accepted<=total or total<1:
+        raise ValueError('invalid evaluation counts')
+    return accepted/total,correct/accepted if accepted else None,correct/total
+
 def distances(edges,root):
     graph=defaultdict(list)
     for a,b,w in edges:
@@ -185,7 +202,7 @@ def scientific(rows):
     y=np.array([normalize(r['counts']) for r in rows])
     coords=PCA(n_components=3,svd_solver='full').fit_transform(y)
     inds=NearestNeighbors(n_neighbors=11).fit(coords).kneighbors(coords,return_distance=False)
-    edges={tuple(sorted((i,int(j)))) for i,lst in enumerate(inds) for j in lst if i!=j}
+    edges={tuple(sorted((i,j))) for i,lst in enumerate(inds) for j in [int(v) for v in lst if i!=v][:10]}
     assert x.shape==(len(rows),len(GENES))
     return x,y,coords,edges
 if __name__=='__main__':

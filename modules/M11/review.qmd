@@ -31,6 +31,13 @@ title: "Repaso y formulario M11"
 - Proporción bajo multinomial: varianza $p(1-p)/s$; normalizar no iguala la precisión. HVG depende de la escala y variante.
 - PCA: proporción de varianza $\lambda_k/\operatorname{tr}(C)$. t-SNE simetriza afinidades condicionales y usa cola pesada; UMAP combina pesos dirigidos $u+v-uv$. Jaccard de vecinos no es prueba de identidad.
 
+### Controles U04–U05
+- Modularidad: $Q=\sum_c[e_c/m-\gamma(v_c/(2m))^2]$, con volumen por grupo y aristas internas contadas una vez; puente no implica comunidad única. ARI evalúa acuerdo corregido por azar, no identidad.
+- Anotación: margen entre dos puntuaciones; rechazo explícito. Cobertura = aceptados/total; exactitud condicionada = aciertos/aceptados si hay aceptados. Usar referencia independiente del sujeto evaluado.
+- Efecto de diseño $1+(m-1)\rho$ con tamaños iguales y correlación intraclase. Varianza de la media de cada sujeto $\tau^2+\sigma^2/m$. Un promedio poblacional necesita sujetos independientes, no sólo células.
+- Pool $\sum_d N_{dc}/\sum_d N_d$ pondera donantes por captura; media de $N_{dc}/N_d$ los pondera por igual. Total cero es indefinido; abundancia relativa no es número absoluto.
+- Bajo multinomial por sujeto, covarianza de fracciones de distintos tipos $-p_cp_j/N_d$; la variación entre sujetos añade incertidumbre.
+
 ## Vocabulario contextual
 
 | Término | Significado |

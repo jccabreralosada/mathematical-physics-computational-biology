@@ -156,3 +156,7 @@
 ## 2026-12-23 — auditoría transversal, etapa 2: lote 2g M11.U01–U03
 - Profundiza seis lecciones de medición celular, ocupación/UMI, almacén disperso, QC/ARN ambiental, normalización/HVG y afinidades PCA/t-SNE/UMAP. Añade derivaciones y aplicaciones sintéticas con controles, incertidumbre y límites.
 - Refuerza índices, laboratorio, notebook, formulario y bibliografía. Conserva proyecto, fixture, IDs, horas, puertas, objetivos y estado in_review.
+
+## 2026-12-23 — auditoría transversal, etapa 2: lote 2h M11.U04–U05
+- Amplía cuatro lecciones de grafos, modularidad/Leiden, anotación incierta, pseudobulk y composición diferencial. Incluye derivaciones, contraejemplos y aplicaciones cuantitativas originales por donante, controles y ejercicios.
+- Refuerza complementos, notebook, pruebas y referencias; mantiene fixture, alcance, puertas, IDs, objetivos, horas y estados editoriales.

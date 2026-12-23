@@ -24,6 +24,8 @@ title: "Inferencia con réplicas"
 - Calcular proporciones por donante y contrastes.
 - Reconocer composición, faltantes y multiplicidad.
 
+Recupera réplicas y GLM de M10; identifica donante y muestra antes de sumar. Distingue ausencia de célula, pérdida de biblioteca y cero de gen, y calcula un contraste de composición por donante frente al pool. Razona por qué el resultado no es prueba de abundancia absoluta.
+
 ## Transferencia
 
 Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u05) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).

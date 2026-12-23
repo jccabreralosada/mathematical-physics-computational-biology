@@ -123,10 +123,10 @@ M11.U02.L01,"Matrices dispersas, AnnData y metadatos",ok,ok,ampliacion_lote_2g,c
 M11.U02.L02,"Control de calidad, multipletes y ARN ambiental",ok,ok,ampliacion_lote_2g,cierre_academico_global_y_revision_integral_de_fuentes
 M11.U03.L01,"Normalización, HVG y escala",ok,ok,ampliacion_lote_2g,cierre_academico_global_y_revision_integral_de_fuentes
 M11.U03.L02,"PCA, t-SNE y UMAP",ok,ok,ampliacion_lote_2g,cierre_academico_global_y_revision_integral_de_fuentes
-M11.U04.L01,Grafo de vecinos y comunidades Leiden/Louvain,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M11.U04.L02,Marcadores y anotación de tipos celulares,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M11.U05.L01,Pseudobulk y unidad de inferencia,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M11.U05.L02,Abundancia diferencial y diseño de comparación,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
+M11.U04.L01,Grafo de vecinos y comunidades Leiden/Louvain,ok,ok,ampliacion_lote_2h,cierre_academico_global_y_revision_integral_de_fuentes
+M11.U04.L02,Marcadores y anotación de tipos celulares,ok,ok,ampliacion_lote_2h,cierre_academico_global_y_revision_integral_de_fuentes
+M11.U05.L01,Pseudobulk y unidad de inferencia,ok,ok,ampliacion_lote_2h,cierre_academico_global_y_revision_integral_de_fuentes
+M11.U05.L02,Abundancia diferencial y diseño de comparación,ok,ok,ampliacion_lote_2h,cierre_academico_global_y_revision_integral_de_fuentes
 M11.U06.L01,"Integración entre lotes, Harmony y scVI",ok,ok,ampliacion_lote_1,cierre_academico_global_y_revision_integral_de_fuentes
 M11.U06.L02,"Trayectorias, pseudotiempo y dirección",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
 M11.U07.L01,"Comunicación celular: ligandos, receptores y evidencia",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica

@@ -2,13 +2,13 @@
 id: "M11.U04.L01"
 title: "Grafo de vecinos y comunidades Leiden/Louvain"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M11.U03.L02"]
 objectives: [{"id": "M11.U04.L01.O01", "level": "fundamental", "critical": true, "description": "Construir grafo kNN y distinguir clusters de tipos"}, {"id": "M11.U04.L01.O02", "level": "rigorous", "critical": true, "description": "Evaluar modularidad con grados y aristas"}, {"id": "M11.U04.L01.O03", "level": "advanced", "critical": false, "description": "Analizar resolución y estabilidad de comunidades"}]
-sources: ["osca_basic", "scanpy_pbmc", "sc_best"]
+sources: ["osca_basic", "scanpy_pbmc", "sc_best", "newman2010net", "traag2019"]
 assets: ["assets/m11/l07.png"]
 labs: ["M11.LAB04"]
 disease_gates: []
@@ -35,11 +35,13 @@ bibliography: "../../../references/references.bib"
 ## Nivel fundamental
 
 ### 1. Motivación
-kNN (k nearest neighbors, k vecinos más próximos) conecta perfiles similares. Un cluster es agrupamiento algorítmico, no necesariamente un tipo biológico.
+kNN (k nearest neighbors, k vecinos más próximos) conecta perfiles similares. Un cluster es agrupamiento algorítmico, no necesariamente un tipo biológico. Mientras que el mapa de U03 representa células en dos dimensiones para inspección, el grafo retiene relaciones de proximidad en un espacio de análisis escogido. Una arista no representa contacto físico ni comunicación molecular: representa similitud según genes, transformación y métrica. Una comunidad es una colección de nodos con conexiones internas relativamente fuertes según un criterio; un componente conexo es un conjunto máximo cuyos nodos pueden alcanzarse por caminos. Un componente puede contener varias comunidades.
 
 ### 2. Construcción
-Calcular distancia en PCs o espacio latente, seleccionar k vecinos distintos de sí mismo y definir simetrización por unión, intersección o peso compartido. Cada elección cambia el grafo.
-![Dos comunidades de tres nodos y una arista puente.](../../../assets/m11/l07.png){fig-alt="Dos comunidades de tres nodos y una arista puente."}
+Calcular distancia en PCs o espacio latente, seleccionar k vecinos distintos de sí mismo y definir simetrización por unión, intersección o peso compartido. Cada elección cambia el grafo. Para coordenadas de PC $z_i$ y $z_j$, la distancia euclídea es $d(i,j)=\sqrt{\sum_h(z_{ih}-z_{jh})^2}$. Ordena estas distancias por fila sin incluir la diagonal; si hay empates, fija una regla. Define $B_{ij}=1$ si $j$ es uno de los $k$ vecinos de $i$, y cero en otro caso. En general $B$ es asimétrica. La unión usa $A_{ij}=\max(B_{ij},B_{ji})$, la intersección usa el mínimo; ambas dan matriz simétrica. Para un grafo ponderado se usan pesos no negativos que representan afinidad, no distancia grande. El grafo construido por Scanpy puede usar conectividades difusas; la unión binaria de este ejemplo no reproduce sus pesos.
+
+Ejemplo: cuatro células unidimensionales en 0, 1, 3 y 8, con $k=1$. A elige B, B elige A, C elige B y D elige C. Unión: cadena A—B—C—D, tres aristas; intersección: sólo A—B, C y D aisladas. Un grafo puede ser demasiado fragmentado o demasiado denso sin implicar diversidad biológica.
+![Grafo docente: dos triángulos completos unidos por 3–4; no son células ni etiquetas medidas.](../../../assets/m11/l07.png){fig-alt="Nodos 1, 2, 3 unidos en triángulo y nodos 4, 5, 6 en otro, con un solo puente entre 3 y 4."}
 
 ## Nivel riguroso
 
@@ -49,16 +51,30 @@ En grafo no dirigido con matriz $A$, grado $d_i=\sum_jA_{ij}$ y $2m=\sum_id_i$:
 $$
 Q=\frac{1}{2m}\sum_{ij}\left(A_{ij}-\gamma\frac{d_id_j}{2m}\right)\mathbf 1(c_i=c_j).
 $$
-El término nulo compara con conexión esperada por grado; resolución $\gamma$ regula penalización de comunidades grandes.
+El término nulo compara con conexión esperada por grado. Si se emparejan extremos de aristas al azar, un extremo de $i$ tiene probabilidad aproximadamente $d_j/(2m)$ de elegir uno de $j$; con $d_i$ extremos se obtiene el término $d_id_j/(2m)$ como expectativa del modelo nulo habitual [@newman2010net, sec. 7.13, ecs. 7.66–7.70]. No es una probabilidad de enlace entre dos células. Para cada comunidad $c$, define $e_c$ como número de aristas internas contadas una vez y $v_c=\sum_{i:c_i=c}d_i$. La suma de $A_{ij}$ dentro del grupo es $2e_c$ y la de productos de grados es $v_c^2$. Por tanto
+$$
+Q=\sum_c\left[\frac{e_c}{m}-\gamma\left(\frac{v_c}{2m}\right)^2\right].
+$$
+La resolución positiva $\gamma$ penaliza el volumen del grupo respecto del nulo; al subirla suelen favorecerse comunidades menores, sin garantía de una secuencia anidada. En grafo ponderado reemplaza grados por fuerzas (suma de pesos incidentes) y $m$ por peso total no dirigido.
 
 ### 4. Ejemplo
-Dos triángulos separados, seis aristas, cada comunidad tres internas y grado total 6. Con resolución 1, contribución por grupo $3/6-(6/12)^2=0,25$, total 0,5. Un solo grupo da 0.
+Dos triángulos separados, seis aristas, cada comunidad tres internas y grado total 6. Con resolución 1, contribución por grupo $3/6-(6/12)^2=0,25$, total 0,5. Un solo grupo da 0 para $\gamma=1$. En la figura sí existe un puente, por lo que $m=7$, $e_1=e_2=3$ y $v_1=v_2=7$. La partición en dos tiene $Q=6/7-1/2=5/14\approx0,3571$. Un solo grupo tiene $Q=0$: que haya un camino entre todos los nodos no obliga a agruparlos.
+
+Si se fusionan comunidades $a,b$ conectadas por $e_{ab}$ aristas, las contribuciones originales se sustituyen por una con aristas internas $e_a+e_b+e_{ab}$ y volumen $v_a+v_b$. La diferencia resulta
+$$
+\Delta Q=\frac{e_{ab}}{m}-\frac{\gamma v_av_b}{2m^2}.
+$$
+Para el puente de la figura a resolución 1 es $1/7-1/2=-5/14$. La fusión empeora ese objetivo, aun cuando las comunidades están conectadas entre sí; el resultado depende también del tamaño total del grafo.
 
 ### 5. Algoritmos
-Louvain alterna movimientos locales y agregación; Leiden añade refinamiento para mejorar conectividad de comunidades. Pueden optimizar objetivos distintos, no garantizan óptimo global. Usar herramienta real para análisis real.
+Louvain alterna movimientos locales y agregación; Leiden añade refinamiento para mejorar conectividad de comunidades. Pueden optimizar objetivos distintos, como modularidad o CPM (Constant Potts Model). Louvain agrega grupos sin asegurar que se mantengan conectados; Leiden refina las comunidades antes de contraer el grafo y ofrece garantías de conectividad bajo las condiciones del algoritmo ([@traag2019]). Ambas son heurísticas, no garantizan óptimo global. Registrar función de calidad, versión, resolución, semilla, número de iteraciones y grafo. Usar herramienta real para análisis real; el cálculo manual comprueba un objetivo, no ejecuta Leiden.
 
 ### 6. Controles
-Varia k, resolución, genes y semilla; compara particiones con índice Rand ajustado (ARI, acuerdo corregido por azar). No maximizar separación visual a costa de reproducibilidad.
+Varia k, resolución, genes y semilla; compara particiones con índice Rand ajustado (ARI, acuerdo corregido por azar). No maximizar separación visual a costa de reproducibilidad. ARI compara dos particiones de los mismos $n$ perfiles sin depender de los nombres de las clases. Si $n_{ab}$ cuenta el cruce de grupos, $a_a,b_b$ son totales marginales, define $I=\sum_{ab}\binom{n_{ab}}2$, $A=\sum_a\binom{a_a}2$, $B=\sum_b\binom{b_b}2$, $T=\binom n2$. Entonces
+$$
+\operatorname{ARI}=\frac{I-AB/T}{(A+B)/2-AB/T}
+$$
+cuando el denominador es positivo; casos degenerados requieren convención explícita. Mide estabilidad de la partición, no verdad biológica. Para (1,1,2,2) frente a (1,2,2,2), $I=1,A=2,B=3,T=6$ y ARI=0: el par común no supera la expectativa aleatoria condicionada a tamaños.
 ## Nivel avanzado
 
 
@@ -66,14 +82,14 @@ Varia k, resolución, genes y semilla; compara particiones con índice Rand ajus
 Un continuo puede dividirse artificialmente. Grafos pequeños o puentes raros son sensibles a selección. Verifica conectividad, tamaño por donante y marcadores.
 
 ### 8. Aplicación
-En PBMC, subclusters pueden separar estado, calidad o ciclo celular, no linajes nuevos. Exige evidencia independiente.
+**Caso cuantitativo: estados de linfocitos T.** Imagina seis perfiles T de dos donantes con el grafo de la figura. Los tres primeros tienen puntuaciones de activación 2, 3, 4 y los otros 6, 7, 8 en escala normalizada. Medias 3 y 7; modularidad de la división 0,357. Si los tres primeros pertenecen al donante A y los restantes al B, la separación coincide exactamente con donante: una diferencia de activación no puede distinguirse de efecto de procesamiento o sujeto. Si cada comunidad contiene perfiles de ambos sujetos, repite el cálculo por donante y revisa expresión de marcadores de identidad, QC y genes de ciclo. Aumenta k, compara Jaccard de vecinos y ARI; si una comunidad desaparece bajo cambios razonables, reporta inestabilidad. Exige réplicas adicionales y validación independiente de estado antes de hablar de linaje; ni las seis células ni el grafo sostienen un contraste poblacional.
 
 ### 9. Transferencia
 El laboratorio construye un grafo docente y ejecuta Leiden de Scanpy como comparación profesional. Louvain queda como extensión.
 
 ### 10. Lecturas y evidencia
 
-[@osca_basic] · [@scanpy_pbmc] · [@sc_best]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+[@osca_basic] · [@scanpy_pbmc] · [@sc_best] · [@newman2010net] · [@traag2019]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
 
 ## Práctica y cierre
 
@@ -87,7 +103,7 @@ Dos grupos sin aristas cruzadas, con 2 y 6 aristas internas. Calcula modularidad
 <details>
 <summary>Solución razonada</summary>
 
-$2/8-(2/8)^2+6/8-(6/8)^2=0,375$. No demuestra que grupos sean tipos celulares.
+$2/8-(2/8)^2+6/8-(6/8)^2=0,375$. No demuestra que grupos sean tipos celulares. Si se añade una arista cruzada, ahora hay 9 aristas y volúmenes 5 y 13: el cálculo pasa a $8/9-(5/18)^2-(13/18)^2$, aproximadamente 0,2901. El control de puente reduce la modularidad, pero no determina la identidad de las comunidades.
 
 </details>
 
