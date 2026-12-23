@@ -2,7 +2,7 @@
 id: "M07.U02.L02"
 title: "BED, GFF y GTF: coordenadas y anotaciones"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -54,7 +54,7 @@ $$
 \ell=b-a+1=b-(a-1).
 $$
 
-La transformación inversa para un BED no vacío $[s,e)$ es $[s+1,e]$. Un intervalo BED vacío no tiene equivalencia como región GFF inclusiva no vacía.
+La transformación inversa para un BED no vacío $[s,e)$ es $[s+1,e]$. Un intervalo BED vacío no tiene equivalencia como región GFF inclusiva no vacía. GFF3 admite una convención especial para características de longitud cero (sitio inmediatamente después de la base indicada, inicio igual a fin); no aplicar automáticamente la conversión de región a tales sitios de inserción.
 
 ### 4. Intersección
 
@@ -68,7 +68,7 @@ Derivación: el inicio común debe estar después de ambos inicios y el fin ante
 
 ### 5. Campos y jerarquía
 
-BED mínimo: contig, chromStart y chromEnd. GFF3 incluye nueve columnas, entre ellas origen, tipo, inicio, fin, puntuación, hebra, fase y atributos. ID y Parent conectan entidades. GTF usa atributos como `gene_id` y `transcript_id`; no tratar sintaxis GTF y GFF3 como intercambiable. La fase de CDS (coding sequence, secuencia codificante) describe dónde comienza el siguiente codón completo según la hebra.
+BED mínimo: contig, chromStart y chromEnd. GFF3 incluye nueve columnas, entre ellas origen, tipo, inicio, fin, puntuación, hebra, fase y atributos. ID y Parent conectan entidades. GTF usa atributos como `gene_id` y `transcript_id`; no tratar sintaxis GTF y GFF3 como intercambiable. La fase de CDS (coding sequence, secuencia codificante) vale 0, 1 o 2 e indica cuántas bases desde el comienzo biológico del segmento se pasan para llegar al siguiente codón completo; en hebra negativa se cuenta desde el extremo de coordenada mayor. No es el resto de dividir la coordenada genómica por tres, ni significa eliminar esas bases de un CDS concatenado.
 
 ### 6. Ejemplo con código
 
@@ -81,7 +81,7 @@ def gff_to_bed(a,b):
 assert gff_to_bed(3,5) == (2,5)
 ```
 
-Al cruzar intervals, exige referencia y contig iguales; declara si se exige hebra concordante. Para extraer en Python, secuencia[s:e] usa justamente índice de inicio cero, fin excluido.
+Al cruzar intervalos, exige referencia y contig iguales; declara si se exige hebra concordante. Para extraer en Python, secuencia[s:e] usa justamente índice de inicio cero, fin excluido.
 
 ## Nivel avanzado
 
@@ -91,7 +91,9 @@ Controlar longitudes, contig existente, final dentro de la referencia, orientaci
 
 ### 8. Aplicación biológica
 
-Una anotación ficticia de exones alternativos puede superponerse parcialmente. Contar solapamientos de lecturas con ambos exones no demuestra dos genes. M10 explicará cuantificación de expresión con anotación y ambigüedad.
+Una anotación ficticia en el mismo contig y hebra tiene dos isoformas con exones BED [10,16) y [14,20). Una lectura ocupa [12,18). Interseca cuatro bases con cada exón (12–15 y 14–17 en índice cero). La suma ingenua de 8 supera las seis bases de la lectura porque 14 y 15 se contaron dos veces. La unión de exones es [10,20), de modo que la cobertura de la lectura por la anotación unificada es 6/6 = 1. Una segunda lectura [20,23) se toca con el extremo pero cubre cero bases.
+
+El laboratorio comprueba la longitud de intersección con la unión, incluyendo exones repetidos y desordenados. Una lectura con seis bases cubiertas por la unión no distingue cuál isoforma la produjo. Las lecturas con saltos requieren comparar bloques alineados por CIGAR, no todo el intervalo exterior. Control negativo: contig distinto o hebra incompatible según el protocolo no se cruza, aunque las coordenadas coincidan. M10 explicará cuantificación de expresión con anotación y ambigüedad.
 
 ### 9. Transferencia
 
@@ -115,6 +117,15 @@ Convierte GFF 10–14 a BED [9,14); longitud 5. Solapa BED [12,17) en dos bases 
 <summary>Solución razonada</summary>
 
 Cero, porque 4 está excluido del primero. Intervalo GFF 1–4. Verifica que ambos intervalos estén en el mismo contig y ensamblaje.
+
+</details>
+
+**Control adicional.** Para lectura [10,17) y exones [10,13), [15,19), ¿cuántas bases quedan fuera de la unión?
+
+<details>
+<summary>Solución razonada</summary>
+
+La unión cubre 3+2=5 bases de 7; quedan 2. Si la lectura incluye salto N, habrá que interpretar bloques, no solo límites.
 
 </details>
 

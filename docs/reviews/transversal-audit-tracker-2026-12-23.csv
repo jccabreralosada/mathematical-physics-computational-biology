@@ -67,12 +67,12 @@ M06.U05.L01,"Biopython, formatos y control de secuencias",ok,ok,pendiente_revisi
 M06.U05.L02,"Bioconductor, SummarizedExperiment y AnnData",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
 M06.U06.L01,"scikit-learn, particiones y fuga de información",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
 M06.U06.L02,"Quarto, reproducibilidad y entrega de investigación",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M07.U01.L01,"Bash, archivos y flujos verificables",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M07.U01.L02,"Bases de datos, accesiones y evidencia",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M07.U02.L01,"FASTA, FASTQ y calidad de bases",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M07.U02.L02,"BED, GFF y GTF: coordenadas y anotaciones",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M07.U03.L01,"SAM, BAM, CRAM y VCF",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M07.U03.L02,"mzML, H5AD y Newick: datos más allá de secuencias",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
+M07.U01.L01,"Bash, archivos y flujos verificables",ok,ok,ampliacion_lote_3a,cierre_academico_global_y_revision_integral_de_fuentes
+M07.U01.L02,"Bases de datos, accesiones y evidencia",ok,ok,ampliacion_lote_3a,cierre_academico_global_y_revision_integral_de_fuentes
+M07.U02.L01,"FASTA, FASTQ y calidad de bases",ok,ok,ampliacion_lote_3a,cierre_academico_global_y_revision_integral_de_fuentes
+M07.U02.L02,"BED, GFF y GTF: coordenadas y anotaciones",ok,ok,ampliacion_lote_3a,cierre_academico_global_y_revision_integral_de_fuentes
+M07.U03.L01,"SAM, BAM, CRAM y VCF",ok,ok,ampliacion_lote_3a,cierre_academico_global_y_revision_integral_de_fuentes
+M07.U03.L02,"mzML, H5AD y Newick: datos más allá de secuencias",ok,ok,ampliacion_lote_3a,cierre_academico_global_y_revision_integral_de_fuentes
 M07.U04.L01,Needleman–Wunsch: alineamiento global,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
 M07.U04.L02,Smith–Waterman: alineamiento local y medidas,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
 M07.U05.L01,"BLAST, puntuaciones y significación estadística",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica

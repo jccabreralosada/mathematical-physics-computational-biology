@@ -16,11 +16,14 @@ title: "Repaso y formulario M07"
 |---|---|---|
 | Phred | $Q=-10\log_{10}p$ | Probabilidad calibrada, positiva |
 | Error esperado | $\sum_i10^{-Q_i/10}$ | No requiere independencia |
-| GFF → BED | $[a-1,b)$ | GFF inclusivo, referencia común |
+| Al menos un error | $1-\prod_i(1-10^{-Q_i/10})$ | Independencia y calibración |
+| GFF → BED | $[a-1,b)$ | Región no vacía, referencia común |
 | Solapamiento | $\max(0,\min(e_1,e_2)-\max(s_1,s_2))$ | Mismo contig y ensamblaje |
 | E-value | $E\approx mn\,2^{-S'}$ | Longitudes efectivas, aproximación |
 | PSSM | $w_{jb}=\log_2(p_{jb}/q_b)$ | Fondo y estimación explícitos |
 | RMSD | $\sqrt{\frac1N\sum_i\|r_i-s_i\|^2}$ | Correspondencia y superposición declaradas |
+
+Para unión de intervalos, fusionar primero tramos solapados de una misma referencia, sumar intersecciones de tramos disjuntos; nunca sumar solapamientos duplicados. En SAM, FLAG se evalúa por máscara de bits; MAPQ 255 no es confianza máxima. Verifica claves de ejes por identidad y no por forma de matriz. En una consulta a catálogo, distingue cobertura (alguna coincidencia), asignación única y ambigüedad, todas con denominador de consultas.
 
 Alineamiento global, con match/mismatch $s$ y hueco lineal $g$:
 

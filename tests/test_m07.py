@@ -23,6 +23,24 @@ class M07Tests(unittest.TestCase):
         self.assertAlmostEqual(m.ppm(500.001,500),2)
         self.assertTrue(m.validate_axes([[1,2],[3,4]],['s1','s2'],['g1','g2']))
         self.assertFalse(m.validate_axes([[1,2],[3,4]],['s1','s1'],['g1','g2']))
+    def test_controlled_formats(self):
+        self.assertEqual(m.parse_fastq('@r\nAC\n+\n@+')['r'][1],[31,10])
+        self.assertAlmostEqual(m.expected_errors([10,30]),.101)
+        self.assertAlmostEqual(m.any_error_independent([10,30]),.1009)
+        self.assertAlmostEqual(m.expected_errors([10]*50+[30]*50),5.05)
+        self.assertEqual(m.union_overlap((12,18),[(14,20),(10,16),(14,20)]),6)
+        self.assertEqual(m.union_overlap((20,23),[(10,20)]),0)
+        self.assertEqual(m.union_overlap((0,10),[(1,3),(5,7)]),4)
+        with self.assertRaises(ValueError): m.union_overlap((0,2),[(3,1)])
+        records=[(0,60,'A'),(16,40,'G'),(0,10,'G'),(256,10,'G'),
+                 (1024,60,'G'),(4,0,None)]
+        self.assertEqual([b for f,q,b in records if m.retain_mapping(f,q)],['A','G'])
+        self.assertEqual([b for f,q,b in records if m.retain_mapping(f,q,10)],['A','G','G'])
+        for f,q in [(272,60),(2048,60),(0,255)]:
+            self.assertFalse(m.retain_mapping(f,q))
+        self.assertEqual(m.reorder_rows([[20],[10]],['D2','D1'],['D1','D2']),[[10],[20]])
+        for ids in (['D1','D1'],['D1','D3']):
+            with self.assertRaises(ValueError): m.reorder_rows([[20],[10]],['D2','D1'],ids)
     def test_matrices(self):
         self.assertEqual(m.align('AC','AG').matrix,[[0,-2,-4],[-2,2,0],[-4,0,1]])
         self.assertEqual(m.align('TAC','ACG',True).matrix,[[0,0,0,0],[0,0,0,0],[0,2,0,0],[0,0,4,2]])

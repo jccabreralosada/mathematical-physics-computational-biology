@@ -2,13 +2,13 @@
 id: "M07.U01.L02"
 title: "Bases de datos, accesiones y evidencia"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M07.U01.L01"]
 objectives: [{"id": "M07.U01.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir gen, transcrito, proteína y registro"}, {"id": "M07.U01.L02.O02", "level": "rigorous", "critical": true, "description": "Comparar bases primarias, referencias y anotaciones"}, {"id": "M07.U01.L02.O03", "level": "advanced", "critical": false, "description": "Documentar procedencia y evitar inferencias por identificador"}]
-sources: ["refseq_docs", "uniprot_docs", "ensembl_docs", "xiong2006"]
+sources: ["refseq_docs", "uniprot_docs", "ebi_uniprot_overview", "ensembl_docs", "xiong2006"]
 assets: ["assets/m07/l02.png"]
 labs: ["M07.LAB01"]
 disease_gates: []
@@ -52,7 +52,7 @@ La accesión (accession) identifica un registro dentro de un sistema; puede tene
 
 ### 4. Relaciones y cardinalidad
 
-En una tabla, un gen G puede enlazar transcritos T1 y T2, y ambos producir proteínas distintas o compartir producto. La relación gen-transcrito es uno a muchos. La correspondencia entre bases no siempre es biyectiva (uno a uno e invertible). Si el objetivo es contar genes, agrupar primero por gen; si el objetivo es isoformas, conservar el transcrito. En la relación ficticia $R=\{(G_1,T_1),(G_1,T_2)\}$, el número de filas es $|R|=2$, pero las cardinalidades (números de elementos distintos) de sus proyecciones son $|\pi_G(R)|=1$ y $|\pi_T(R)|=2$. Agrupar por gen evita contabilizar dos veces la misma entidad.
+En la figura, las flechas representan correspondencias de entidades, no evidencia experimental de función. En una tabla, un gen G puede enlazar transcritos T1 y T2, y ambos producir proteínas distintas o compartir producto. La relación gen-transcrito es uno a muchos. La correspondencia entre bases no siempre es biyectiva (uno a uno e invertible). Si el objetivo es contar genes, agrupar primero por gen; si el objetivo es isoformas, conservar el transcrito. En la relación ficticia $R=\{(G_1,T_1),(G_1,T_2)\}$, el número de filas es $|R|=2$, pero las cardinalidades (números de elementos distintos) de sus proyecciones son $|\pi_G(R)|=1$ y $|\pi_T(R)|=2$. Agrupar por gen evita contabilizar dos veces la misma entidad.
 
 ### 5. Anotación y evidencia
 
@@ -66,11 +66,19 @@ En el sitio de cada recurso, buscar un identificador público conocido permite c
 
 ### 7. Control de resultados
 
-Para una tabla de correspondencia, prueba unicidad de la clave esperada, cobertura y duplicados. Si dos filas de un identificador corresponden a dos isoformas, no elimines la segunda automáticamente. Si una base actualiza un registro, no reemplaces entradas de un estudio antiguo sin documentar cambio.
+Para una tabla de correspondencia, prueba unicidad de la clave esperada, cobertura y duplicados. Imagina dos registros históricos del mismo transcrito de G1, T1.1 y T1.2; una tabla de expresión tiene una fila por versión y otra de anotación una fila por versión. Una unión por T1 sin versión produce cuatro filas: dos de expresión por dos de anotación. Si los conteos son 20 y 30, sumarlos después de la unión da 100, cuando el total de entrada era 50 (si fueran observaciones aditivas de bibliotecas distintas). La unión por versión devuelve dos filas si cada versión tiene una sola anotación; si hay múltiples evidencias, conserva una tabla relacional separada. Una versión de secuencia y una versión de publicación de base no son intercambiables; al comparar estudios históricos, no sumar mediciones de distintas versiones sin armonización. Si dos filas de un identificador corresponden a dos isoformas, no elimines la segunda automáticamente. Si una base actualiza un registro, no reemplaces entradas de un estudio antiguo sin documentar cambio.
 
 ### 8. Aplicación biológica
 
-HLA (antígeno leucocitario humano) es un sistema de genes muy polimórficos, con múltiples variantes alélicas. La similitud entre regiones no identifica de manera automática un alelo ni predice presentación de antígeno. En M07 se usan ejemplos ficticios y referencias públicas de propósito docente; la interpretación inmunogenética queda para B04.
+HLA (antígeno leucocitario humano) es un sistema de genes muy polimórficos, con múltiples variantes alélicas. La similitud entre regiones no identifica de manera automática un alelo ni predice presentación de antígeno. Considera un catálogo artificial de candidatos de un locus análogo: A y B comparten la secuencia observada, C difiere. Tres consultas independientes tienen estas correspondencias:
+
+| Consulta | Candidatos con evidencia de secuencia |
+|---|---|
+| q1 | A, B |
+| q2 | C |
+| q3 | ninguno |
+
+La cobertura de correspondencia es 2/3; asignación única, 1/3; ambigüedad, 1/3; sin correspondencia, 1/3. Tres filas de coincidencia no son tres consultas resueltas. Si se toma el primer resultado de q1, se inventa certeza. Un control positivo de secuencia exclusiva de C y otro que no figura en el catálogo detectan problemas de cobertura; cambiar versión del catálogo puede cambiar el resultado. La anotación funcional debe distinguir observación directa de inferencia por homología. El catálogo es ficticio: no permite tipar HLA ni evaluar presentación de antígeno; la interpretación inmunogenética queda para B04.
 
 ### 9. Transferencia
 
@@ -78,7 +86,7 @@ Diseña una ficha de procedencia: consulta, tipo molecular, taxón, accesión, v
 
 ### 10. Lecturas y evidencia
 
-[@refseq_docs] · [@uniprot_docs] · [@ensembl_docs] · [@xiong2006]. Ejemplos y figuras originales; las referencias fundamentan y permiten ampliar el tema.
+[@refseq_docs] · [@uniprot_docs] · [@ebi_uniprot_overview] · [@ensembl_docs] · [@xiong2006]. Ejemplos y figuras originales; las referencias fundamentan y permiten ampliar el tema.
 
 ## Práctica y cierre
 
@@ -94,6 +102,15 @@ Dos transcritos T1 y T2 de G1 comparten una proteína P1. Hay un gen, dos transc
 <summary>Solución razonada</summary>
 
 Puede perder organismo, tipo de molécula, isoforma, versión de secuencia, ensamblaje y evidencia; no se puede reconstruir la consulta ni asegurar que una actualización conserve el mismo registro.
+
+</details>
+
+**Control adicional.** Si q1 y q2 tienen dos candidatos cada una y q3 ninguno, ¿cuál es cobertura y asignación única?
+
+<details>
+<summary>Solución razonada</summary>
+
+Cobertura 2/3, única 0/3. Cuatro filas de candidatos no son cuatro consultas ni cuatro identificaciones independientes.
 
 </details>
 

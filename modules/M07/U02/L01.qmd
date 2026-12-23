@@ -2,7 +2,7 @@
 id: "M07.U02.L01"
 title: "FASTA, FASTQ y calidad de bases"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -49,7 +49,7 @@ ACGT
 IIII
 ```
 
-La cuarta línea contiene caracteres codificados, no letras de ADN; longitud de secuencia y calidad deben coincidir.
+La cuarta línea contiene caracteres codificados, no letras de ADN; longitud de secuencia y calidad deben coincidir. En Phred+33, @ y + son caracteres legales de calidad (Q31 y Q10): no se pueden detectar registros buscando cualquier línea que empiece por @. El parser local admite solo A,C,G,T,N, no todo el alfabeto IUPAC ni registros FASTQ envueltos.
 
 ![Relación entre Q Phred y probabilidad estimada de error por base.](../../../assets/m07/l03.png){fig-alt="Relación entre Q Phred y probabilidad estimada de error por base."}
 
@@ -93,11 +93,13 @@ El laboratorio utiliza parser FASTA y FASTQ propios para entradas pequeñas: com
 
 ### 7. Diagnóstico
 
-Una distribución de calidad por posición puede sugerir degradación de lecturas, pero las decisiones de recorte dependen de tecnología, longitud y tarea (M08). No convertir una media de Q en probabilidad media de error: transformar a p antes de agregar. Comparar calidad por muestra, no confundir calidad por base y calidad de mapeo.
+Una distribución de calidad por posición puede sugerir degradación de lecturas, pero las decisiones de recorte dependen de tecnología, longitud y tarea (M08). No convertir una media de Q en probabilidad media de error: transformar a p antes de agregar. En dos bases Q10 y Q30, la media de Q es 20; sin embargo, el error medio es (0,1 + 0,001)/2 = 0,0505, no 0,01. El número esperado de errores es 0,101; bajo independencia, la probabilidad de al menos uno es 1 − 0,9 × 0,999 = 0,1009. La figura tiene eje vertical logarítmico: sumar diez unidades a Q divide la probabilidad por diez. Comparar calidad por muestra, no confundir calidad por base y calidad de mapeo.
 
 ### 8. Aplicación biológica
 
-Un conjunto de lecturas sintéticas de células inmunitarias puede contener secuencias de longitud variable. Calidad baja puede producir diferencias aparentes; no interpretar cambios de bases como mutaciones sin validación, referencia y controles.
+Dos bibliotecas artificiales de células inmunitarias contienen cada una 100 bases alineables antes de filtrar. A tiene las 100 bases a Q30; B tiene 50 a Q10 y 50 a Q30. A tiene 0,1 errores esperados, B tiene 5,05; el error esperado por base es 0,001 frente a 0,0505. Con un filtro pedagógico de bases Q ≥ 20, A conserva las 100 y B solo 50; ambas quedan con tasa esperada 0,001 sobre las retenidas, pero B pierde la mitad de la información. Esto no prescribe un recorte real ni asegura uniformidad de cobertura por región.
+
+Control: compara la longitud/posición retenida, el número de N y la composición antes y después, junto con una biblioteca de secuencia conocida. Una diferencia aparente de bases entre bibliotecas puede reflejar calidad, composición o mapeo: no interpretar como mutaciones sin validación, referencia y controles. La calidad estimada requiere calibración; no se han medido errores reales.
 
 ### 9. Transferencia
 
@@ -121,6 +123,15 @@ Compara una lectura de cuatro bases Q10 con otra de cuatro bases Q30. ¿Qué cam
 <summary>Solución razonada</summary>
 
 Errores esperados 0,4 y 0,004. La expectativa sigue siendo válida con dependencia, si la calibración es correcta. No puedes multiplicar probabilidades de acierto sin independencia.
+
+</details>
+
+**Control adicional.** Compara cuatro Q20 con dos Q10 y dos Q30, ambas con media Q20.
+
+<details>
+<summary>Solución razonada</summary>
+
+Errores esperados 0,04 y 0,202: la segunda tiene 5,05 veces más. La media Q no basta; falta calibración.
 
 </details>
 

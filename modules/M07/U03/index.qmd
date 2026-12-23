@@ -17,7 +17,7 @@ title: "Alineamientos, variantes y formatos especializados"
 
 ## Síntesis y transferencia
 
-Interpretar CIGAR, FLAG, MAPQ y posición; Distinguir BAM/CRAM de SAM y VCF de BCF; Derivar consumo en referencia y validar un ejemplo; Distinguir espectro, matriz anotada y árbol; Interpretar metadatos y unidades de cada formato; Verificar correspondencia de ejes y topología. Verifica los ejercicios y realiza la práctica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+Interpretar CIGAR, FLAG, MAPQ y posición; Distinguir BAM/CRAM de SAM y VCF de BCF; Derivar consumo en referencia y validar un ejemplo; Distinguir espectro, matriz anotada y árbol; Interpretar metadatos y unidades de cada formato; Verificar correspondencia de ejes y topología. Reconstruye intervalos CIGAR y denominadores de filtrado; exige claves únicas para ejes y distingue intensidades de conteos y distancias de árbol. Verifica los ejercicios y realiza la práctica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
 <!-- study-navigation:start -->
 

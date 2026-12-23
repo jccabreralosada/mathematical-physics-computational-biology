@@ -140,11 +140,13 @@
     "ebi_hmm",
     "ebi_msa",
     "ebi_pairwise",
+    "ebi_uniprot_overview",
     "ensembl_docs",
     "ensembl_format",
     "fastq_paper",
     "gff_specs",
     "hts_specs",
+    "martens2011mzml",
     "mzml_specs",
     "newick_specs",
     "nw1970",
@@ -413,5 +415,5 @@
     }
   ],
   "status": "in_review",
-  "content_version": "0.1.0"
+  "content_version": "0.2.0"
 }

@@ -2,7 +2,7 @@
 id: "M07.U03.L01"
 title: "SAM, BAM, CRAM y VCF"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -54,15 +54,25 @@ QNAME es nombre; FLAG campo de bits (banderas combinables), RNAME referencia, PO
 
 ### 3. CIGAR y coordenadas
 
-CIGAR (Compact Idiosyncratic Gapped Alignment Report) describe longitudes y operaciones. M consume lectura y referencia (puede incluir discrepancias); = coincidencia exacta y X discrepancia; I consume lectura, D y N referencia; S consume lectura (recorte suave); H y P no consumen ninguna. En 3M1I2M1D2M se consumen ocho bases de lectura y ocho de referencia. Si POS=10, BED [9,17). N puede indicar región saltada en alineamientos de ARN.
+CIGAR (Compact Idiosyncratic Gapped Alignment Report) describe longitudes y operaciones. M consume lectura y referencia (puede incluir discrepancias); = coincidencia exacta y X discrepancia; I consume lectura, D y N referencia; S consume lectura (recorte suave); H y P no consumen ninguna. En 3M1I2M1D2M se consumen ocho bases de lectura y ocho de referencia. Si POS=10, BED [9,17). N puede indicar región saltada en alineamientos de ARN. Desglosa el ejemplo de la figura; los intervalos son BED y los índices de lectura comienzan en cero.
+
+| Operación | Lectura | Referencia |
+|---|---|---|
+| 3M | [0,3) | [9,12) |
+| 1I | [3,4) | — |
+| 2M | [4,6) | [12,14) |
+| 1D | — | [14,15) |
+| 2M | [6,8) | [15,17) |
+
+La posición de inserción no consume base de referencia; la deleción sí. El total M es siete, pero no se puede inferir siete coincidencias exactas sin comparar las secuencias o campos apropiados.
 
 ### 4. FLAG y calidad
 
-FLAG 16 indica que la secuencia está representada en orientación reverso complementaria; FLAG 4 indica sin mapear; FLAG 256 alineamiento secundario; FLAG 2048 suplementario. Las banderas se combinan mediante operaciones binarias, no mediante comparaciones exactas de número. MAPQ idealizada vale $-10\log_{10}p$ para probabilidad de mapeo incorrecto según el alineador. No equivale a Phred por base; valores dependen de la implementación.
+FLAG 16 indica orientación reverso complementaria de SEQ y orden invertido de QUAL (en registro no mapeado, no implica alineamiento); FLAG 4 es el indicador fiable de lectura sin mapear; FLAG 256 es alineamiento secundario, FLAG 2048 suplementario (segmentos adicionales de alineamiento quimérico) y FLAG 1024 marca duplicado. Ejemplo: 272 = 256 + 16; `272 & 256` es 256, por lo que es secundario aunque el FLAG no sea exactamente 256. Las banderas se combinan mediante operaciones binarias, no mediante comparaciones exactas de número. MAPQ idealizada vale $-10\log_{10}p$ para probabilidad de mapeo incorrecto según el alineador. No equivale a Phred por base; valores dependen de la implementación.
 
 ### 5. VCF
 
-VCF contiene metadatos con ##, cabecera #CHROM y columnas CHROM, POS, ID, REF, ALT, QUAL, FILTER, INFO, eventualmente FORMAT y muestras. POS es basado en uno; REF representa alelo de referencia y ALT alternativas. Ejemplo: chrDemo 10 . A G 40 PASS . GT 0/1. GT indica genotipo: 0 referencia, 1 primera ALT, / no fase; | fase. PASS significa haber pasado filtros aplicados, no certeza. Indels (inserciones/deleciones) normalmente incluyen base de anclaje; variantes simbólicas necesitan reglas adicionales.
+VCF contiene metadatos con ##, cabecera #CHROM y columnas CHROM, POS, ID, REF, ALT, QUAL, FILTER, INFO, eventualmente FORMAT y muestras. POS es basado en uno; REF representa alelo de referencia y ALT alternativas. Ejemplo: chrDemo 10 . A G 40 PASS . GT 0/1. GT indica genotipo: 0 referencia, 1 primera ALT, / no fase; | fase. PASS significa haber pasado filtros aplicados, no certeza. Indels (inserciones/deleciones) normalmente incluyen base de anclaje; variantes simbólicas necesitan reglas adicionales. Con REF=A, ALT=C,G, GT=1/2 contiene C y G sin fase; 1|2 expresa orden de haplotipos, no identidad de progenitores. Si la referencia ficticia en POS 10–11 es AT y REF=AT, ALT=A, se representa la pérdida de T conservando A como anclaje. Verifica REF contra la versión del FASTA; en repeticiones puede haber varias representaciones equivalentes y es necesario normalizar.
 
 ### 6. Implementación y comprobación
 
@@ -76,7 +86,18 @@ Un alineamiento ambiguo puede tener múltiples lugares igual de plausibles. Un c
 
 ### 8. Aplicación biológica
 
-En genes relacionados con HLA, polimorfismo y loci semejantes dificultan asignar lecturas. La puntuación de alineamiento sola no prueba variante ni alelo. Se practica con contig artificial, sin genotipos humanos.
+En regiones relacionadas con HLA, polimorfismo y loci semejantes dificultan asignar lecturas. Supón seis registros artificiales que cubren una posición candidata, salvo el no mapeado:
+
+| Registro | FLAG | MAPQ | Base |
+|---|---:|---:|---|
+| r1 | 0 | 60 | A |
+| r2 | 16 | 40 | G |
+| r3 | 0 | 10 | G |
+| r3 secundario | 256 | 10 | G |
+| r4 | 1024 | 60 | G |
+| r5 | 4 | 0 | — |
+
+Sin control hay cuatro G de cinco registros con base. Si se excluyen no mapeados, secundarios y duplicados y se exige MAPQ disponible ≥ 30, quedan r1 y r2: 1/2 G. A umbral 10 queda también r3: 2/3 G. No son estimaciones independientes de frecuencia alélica: la cobertura es pequeña, el criterio de duplicados depende de tecnología y MAPQ no mide error de base. Declara denominadores y filtros, comprueba calidad local, CIGAR, REF y mapeos alternativos. Un FLAG suplementario o MAPQ 255 necesita tratamiento explícito; el laboratorio ensaya ambas condiciones. El ejemplo no constituye llamada de variantes ni tipificación HLA.
 
 ### 9. Transferencia
 
@@ -100,6 +121,15 @@ Para POS=20 y 2S5M3N4M1I, calcula consumo de lectura y referencia. ¿Significa 3
 <summary>Solución razonada</summary>
 
 Lectura: 2+5+4+1=12; referencia: 5+3+4=12, BED [19,31). N representa salto en referencia según alineamiento, no demuestra deleción del individuo.
+
+</details>
+
+**Control adicional.** Si r2 tuviera MAPQ 255 en la tabla, ¿qué fracción G queda a umbral 30 con el filtro declarado?
+
+<details>
+<summary>Solución razonada</summary>
+
+Queda r1: 0/1. Se retira r2 porque calidad no disponible no equivale a alta. No hay evidencia suficiente de ausencia de variante.
 
 </details>
 
