@@ -128,3 +128,9 @@
 - Inventario estructural de las 142 lecciones y 119 páginas complementarias M01–M12; tracker por ID, sin atribuir cierre académico.
 - Cuatro lecciones M08 ampliadas con mecanismos, demostraciones, casos aplicados, control de supuestos y prácticas razonadas; síntesis, formulario, recursos y laboratorio reforzados.
 - Currículo y progreso intactos; M13/M14 no iniciados. Pendientes restantes documentados en revisión de etapa 2.
+
+## 2026-12-23 — auditoría transversal, etapa 2: lote 2b M08.U03–U05
+- Cinco lecciones restantes de M08 ampliadas: QC, recorte, mapeo, CIGAR y flujos reproducibles. Casos cuantitativos, supuestos, controles, límites y pruebas locales adicionales.
+- Corrige dependencia QC/mapeo en figura original y errata de desigualdad estequiométrica en M01.U01.L01 (no constituye revisión integral M01).
+- Se mantienen currículo, alcance y estados editoriales; pendientes revisión integral M01–M12 y cotejo bibliográfico completo.
+- M09.U01: dos lecciones reforzadas, fase, coordenadas, identificabilidad y ensamblaje, casos de regiones repetidas y prueba de ambigüedad.

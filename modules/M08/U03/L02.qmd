@@ -2,7 +2,7 @@
 id: "M08.U03.L02"
 title: "Adaptadores, recorte, filtrado y contaminación"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -38,11 +38,15 @@ bibliography: "../../../references/references.bib"
 
 Procesamiento puede retirar secuencias técnicas o bases de baja calidad, descartar registros, separar huérfanos y registrar productos. Trimming (recorte) cambia secuencia; filtering (filtrado) decide conservar o excluir. Mayor Q30 no garantiza mejor resultado científico.
 
+Durante la preparación, las moléculas de interés se ligan a secuencias técnicas que permiten su lectura. Si la lectura se extiende más allá del fragmento de interés, puede atravesar su frontera y leer parte del adaptador. Esta secuencia observada es técnicamente real, pero no corresponde al material que se desea alinear. Recortar intenta preservar las bases interpretables; filtrar evita que un fragmento con evidencia insuficiente influya en el análisis. Ambas operaciones son irreversibles si solo se conserva la salida. Conservar FASTQ original y registro de parámetros permite cambiar la hipótesis técnica sin volver a secuenciar.
+
 ### 2. Adaptadores y coincidencias
 
 Cuando un fragmento es más corto que longitud leída puede aparecer parte de una secuencia técnica. Adaptadores se detectan mediante modelos, solapamientos o información de biblioteca; una coincidencia terminal fortuita no es prueba de adaptador. El laboratorio usa sufijo ficticio exacto, no secuencias de kits.
 
 ![Balance de registros y bases antes y después del recorte.](../../../assets/m08/l06.png){fig-alt="Balance de registros y bases antes y después del recorte."}
+
+Para un detector simplificado de sufijos, comparar el final de la lectura con un motivo técnico conocido de longitud $k$. Bajo el modelo nulo de letras independientes equiprobables, la probabilidad de coincidencia exacta de un sufijo fijo es $4^{-k}$. Si $k=3$, es $1/64$; en un millón de lecturas uniformes se esperan unas 15 625 coincidencias fortuitas (linealidad de esperanza). Esto explica por qué el sufijo CCC del laboratorio no es una regla adecuada para datos reales. El modelo nulo ignora composición no uniforme, correlación y errores; una coincidencia parcial debe evaluarse considerando longitud y tolerancia. En lecturas pareadas, solapamiento entre mates (lecturas de extremos del mismo fragmento) aporta evidencia adicional sobre longitud del inserto; no garantiza identificación única en segmentos repetidos [@fastp_docs; @trimmomatic_docs].
 
 ## Nivel riguroso
 
@@ -56,13 +60,25 @@ $$
 
 No son iguales si recortamos lecturas sin eliminarlas. El error esperado de lo retenido utiliza solo calidades retenidas.
 
+El balance se puede descomponer sin contar bases dos veces. Si $D$ es el conjunto de lecturas descartadas y $R$ el conjunto retenido, con longitud original $L_i$ y final $L'_i$, entonces
+
+$$
+ B_0-B_1=\sum_{i\in D}L_i+\sum_{i\in R}(L_i-L'_i).
+$$
+
+El primer término pierde fragmentos completos; el segundo pierde contexto pero conserva registros. Para pares completos, pares con un mate y pares sin salida, si sus números son $P_2,P_1,P_0$, la identidad $P=P_2+P_1+P_0$ conserva unidades originales y $2P_2+P_1$ cuenta lecturas retenidas. No dividir por pares cuando el numerador cuenta lecturas. Un conteo vacío no produce proporción definida.
+
 ### 4. Política y ejemplo
 
 Una lectura con calidades $(30,30,10,10)$ pierde la cola de dos bases: error esperado inicial $2\cdot10^{-3}+2\cdot10^{-1}=0{,}202$; final $0{,}002$. Retención de bases 1/2 y de registros 1 si cumple longitud mínima. Mejor calidad tiene costo en contexto y mapeabilidad. Umbral docente no es recomendación universal.
 
+La política combina operaciones en un orden explícito: retirar adaptador, eliminar cola por calidad y comprobar longitud mínima. En la secuencia ficticia ACCATGCCC, con calidades altas, se elimina CCC aun si la calidad es excelente porque la hipótesis es origen técnico, no error de identificación. Una lectura GGAATCC con cola Q8 pierde CC aun sin sufijo CCC. Si la longitud mínima fuera 6, la segunda saldría del análisis aunque conserve cinco bases muy fiables. Invertir el orden de criterios puede cambiar el resultado, por eso la configuración completa y la implementación son parte del dato procesado. Comprobar que calidad y secuencia se recortan en idénticas coordenadas.
+
 ### 5. Fastp y Trimmomatic
 
 fastp integra informes y tratamiento FASTQ; Trimmomatic permite configurar operaciones y gestionar datos SE/PE con posibles salidas no pareadas. Detección y políticas varían por versión. No asumir que valores por defecto se transfieren entre tecnologías. Verificar informes e IDs.
+
+fastp ofrece operaciones y reportes integrados; Trimmomatic permite secuencias de operaciones como recorte de adaptadores y ventanas de calidad con salidas pareadas y no pareadas [@fastp_docs; @trimmomatic_docs]. La equivalencia de nombres de parámetros no establece equivalencia semántica: una ventana móvil evalúa varias posiciones, mientras un recorte terminal simple comprueba bases desde el final. Para comparar ambos se necesita un conjunto pequeño con resultados esperados, incluyendo adaptador parcial, lectura totalmente descartada y mate huérfano. No se recomienda usar los parámetros ficticios de este módulo en una biblioteca experimental real.
 
 ### 6. Contaminación y controles
 
@@ -74,9 +90,13 @@ Control en blanco es entrada sin muestra objetivo bajo un diseño; puede detecta
 
 Si las categorías tienen retenciones $r_A,r_B$, la composición posterior obedece fórmula de selección de U01. Proporciones 1/2 y retenciones 0,8, 0,4 dan $2/3$ de A en salida. Datos faltantes no necesariamente aleatorios. Reportar retención por muestra y comparar mapeo, sin escoger política que maximiza diferencia.
 
+Derivación: si $P(A)=p$ y $P(R\mid A)=r_A$, el evento de retención tiene probabilidad $P(R)=p r_A+(1-p)r_B$. Por Bayes, $P(A\mid R)=pr_A/P(R)$ si el denominador es positivo. Si $r_A=r_B>0$, la composición se preserva en esperanza; si son distintos, cambia. El recorte puede además modificar la probabilidad de mapeo entre los retenidos, de modo que el sesgo total de selección depende de ambas etapas. Evitar escoger una política después de mirar la diferencia biológica que se quiere demostrar.
+
 ### 8. Aplicación biológica
 
 Si los fragmentos de una biblioteca artificial son más cortos, descartar cortos puede cambiar composición entre grupos. Revisar significado, controles y trazabilidad. No concluir expresión a partir de recorte.
+
+**Caso aplicado: selección de fragmentos en una biblioteca de ARN.** Dos grupos ficticios contienen 500 fragmentos de clase corta y 500 de clase larga. La política P retiene 450 de cada clase (90% global; corta 50% de la salida). La política Q retiene 200 cortos y 450 largos (65% global; corta 30,77%). La salida de Q parece enriquecida en largos aunque las entradas eran idénticas. Si las clases representan regiones o transcritos diferentes, un conteo posterior puede heredar esa selección. Se verifica la distribución de longitudes antes y después, proporción de huérfanos, mapeo único y cobertura por región; las comparaciones usan idéntica referencia. Conclusión limitada: Q induce una diferencia técnica en este modelo. No permite concluir qué política es mejor en datos reales, donde las etiquetas de origen no son conocidas. Una práctica de sensibilidad consiste en fijar políticas antes de comparar condiciones, aplicar ambas a cada biblioteca y reportar si las conclusiones dependen del umbral.
 
 ### 9. Transferencia
 
@@ -100,6 +120,14 @@ Si eliminas dos bases Q10 de una lectura Q30,Q30,Q10,Q10, ¿error esperado antes
 <summary>Solución razonada</summary>
 
 0,202 antes y 0,002 después. No significa medición perfecta: queda error residual y menos posiciones observadas.
+
+</details>
+
+En el fixture del laboratorio, aumenta la longitud mínima de 4 a 6 tras recortar. Predice qué ocurre con ACGTT, GGAATCC (cola Q8) y ACCATGCCC (adaptador CCC).
+
+<details><summary>Solución razonada del segundo caso</summary>
+
+ACGTT tiene longitud 5 y se descarta; GGAATCC queda GGAAT de longitud 5 y se descarta; ACCATGCCC queda ACCATG de longitud 6 y se conserva. Un umbral más estricto reduce evidencia aun cuando las bases que queden tengan buena calidad. La prueba exige revisar los registros y no solo el porcentaje Q30.
 
 </details>
 

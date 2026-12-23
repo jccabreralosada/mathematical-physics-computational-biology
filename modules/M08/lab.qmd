@@ -52,9 +52,34 @@ En el primer par se observan 250 posiciones con 50 de solapamiento; en el segund
 
 Para una lectura ficticia de cuatro bases con Q30,Q30,Q10,Q10, error esperado inicial 0,202. Recorta cola con umbral docente 20: conserva dos bases y error esperado 0,002. Repite con otro umbral y longitud mínima. Prueba entrada FASTQ de longitud de calidad incorrecta, verifica que falla y no genera datos derivados. Comprueba par artificial con mate descartado: conserva el huérfano separado. Documenta soporte por posición, GC sobre bases conocidas, fracción N, Q30 y retención.
 
+Comprueba el caso completo con dos políticas:
+
+~~~python
+from model import READS, REF, evaluate, qc
+assert qc([])["q30"] is None
+for min_len in (4, 6):
+    result = evaluate(REF, READS, dict(suffix="CCC", min_tail_q=20,
+                                      min_len=min_len))
+    print(min_len, result["counts"], result["qc"]["bases"])
+    print(result["coverage"]["breadth1"], result["unique_rate"])
+~~~
+
+Con longitud mínima 4 quedan cinco registros y 27 bases; con 6 quedan dos registros y 12 bases, una coincidencia única, una sin coincidencia y tres descartadas. La tasa única condicional pasa de 3/5 a 1/2, y la amplitud de 15/31 a 6/31; sobre las cinco entradas originales, una única equivale a 1/5. El ejemplo muestra por qué un Q30 de 100% no significa que las políticas sean equivalentes.
+
 ## U04: mapeo y CIGAR {#u04}
 
 La palabra artificial AGGCT está en dos posiciones; verifica que no se cuenta para profundidad única. Prueba reverso complementario de una lectura y caso palindrómico. Para POS 3, CIGAR 2M1D2M, confirma intervalo BED [2,7), cuatro bases de lectura y observaciones en índices 2,3,5,6 (no 4). Compara el cálculo con profundidad de intervalo completo.
+
+~~~python
+from model import hits, REF, cigar_positions
+assert len(hits(REF, "AGGCT")) == 2
+assert hits("CATATG", "ATAT") == [(1, "+"), (1, "-")]
+x = cigar_positions(10, "2S3M1I2M2N1M")
+assert x == {"bed": (9, 17), "query": 9,
+             "observed": [9, 10, 11, 12, 13, 16]}
+~~~
+
+El palíndromo tiene dos orientaciones en la misma posición, no dos regiones distintas. Reconstruye a mano los cursores antes de ejecutar y compara el intervalo exterior de ocho posiciones con las seis observadas.
 
 ## U05: proyecto integrador {#u05}
 

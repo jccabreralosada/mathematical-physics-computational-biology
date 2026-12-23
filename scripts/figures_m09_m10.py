@@ -27,7 +27,7 @@ def node(ax,xy,label):
 def bars(ax,x,y,colors=None):
     ax.bar(x,y,color=colors or TEAL)
 # M09
-f,a=fig();diagram(a,(0,17,0,4));segment(a,.5,2,8,'8 resueltas');segment(a,8.5,2,3,'3 N',GRAY);segment(a,11.5,2,5,'5 resueltas');a.text(8.5,.9,'16 posiciones; 13 resueltas',ha='center');save(f,'m09',1)
+f,a=fig();diagram(a,(0,17,0,4));segment(a,.5,2,8,'8 resueltas');segment(a,8.5,2,3,'3 N','#59636b');segment(a,11.5,2,5,'5 resueltas');a.text(8.5,.9,'16 posiciones; 13 resueltas',ha='center');save(f,'m09',1)
 f,a=fig();diagram(a,(0,10,0,4));segment(a,1,3,4,'AGTC');segment(a,3,2.2,4,'TCAA',BLUE);segment(a,5,1.4,4,'AAGG',GOLD);segment(a,1,.5,8,'AGTCAAGG');save(f,'m09',2)
 f,a=fig();diagram(a);points=[(1,2),(3.6,2),(6.3,2),(9,2)]
 for p,l in zip(points,['AC','CG','GT','TA']):node(a,p,l)

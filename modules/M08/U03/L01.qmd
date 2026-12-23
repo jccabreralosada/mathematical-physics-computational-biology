@@ -2,7 +2,7 @@
 id: "M08.U03.L01"
 title: "FastQC y MultiQC: diagnóstico de calidad"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -38,11 +38,26 @@ bibliography: "../../../references/references.bib"
 
 QC (quality control, control de calidad) reúne comprobaciones de entradas y medición. FastQC produce diagnósticos por archivo; MultiQC agrega resultados de herramientas y muestras, sin recalcular automáticamente todas las métricas de señal. Un informe no corrige por sí mismo archivos.
 
+La medición comienza antes del archivo FASTQ. Una biblioteca contiene moléculas preparadas para secuenciación; la señal registrada se convierte en letras y estimaciones de incertidumbre mediante *base calling* (identificación de bases). Una base Q baja significa incertidumbre de identificación, no necesariamente una molécula alterada. La calidad técnica y la representatividad de la biblioteca son propiedades distintas: una biblioteca de excelente calidad puede muestrear solamente una fracción sesgada del genoma o transcriptoma. Una muestra con señal escasa puede seguir siendo relevante si el diseño y los controles permiten interpretarla.
+
+El objetivo es separar tres cuestiones: ¿se leyó bien cada base?, ¿la biblioteca contiene las moléculas que pretendíamos medir? y ¿los datos permiten responder la pregunta científica? La primera puede explorarse con FastQC; las otras requieren metadatos, controles y análisis posteriores. Antes de comparar debe identificarse la unidad experimental (muestra biológica), la biblioteca técnica y el archivo; dos archivos de una misma biblioteca no constituyen dos muestras independientes.
+
 ### 2. Leer el informe
 
 FastQC muestra calidad por posición y secuencia, contenido de bases, GC (guanina/citosina), N (indeterminada), longitud, duplicación, secuencias sobrerrepresentadas y adaptadores. Las métricas dependen del tipo de biblioteca; composición desigual puede ser esperada. Las alertas no son pruebas estadísticas universales.
 
 ![Perfil por posición de lecturas artificiales y número de observaciones.](../../../assets/m08/l05.png){fig-alt="Perfil por posición de lecturas artificiales y número de observaciones."}
+
+**Lectura del diagnóstico.** El perfil por posición resume las calidades de todas las lecturas que llegan allí; se interpreta conjuntamente con la distribución de longitudes. Un descenso progresivo puede indicar menor capacidad de discriminar la señal en ciclos tardíos, pero la forma por sí sola no establece la causa. Un pico estrecho de GC diferente al esperado puede justificar investigar composición de biblioteca o material no deseado; no permite identificar organismos por porcentaje GC. La duplicación aparente se basa en coincidencias de secuencia y depende de la complejidad, abundancia y profundidad. En ARN una molécula genuinamente abundante puede originar muchas lecturas idénticas. En la figura, las barras de soporte muestra por qué las últimas posiciones deben interpretarse con cautela aunque su calidad aparente sea alta.
+
+| Diagnóstico | Pregunta posterior | Evidencia adicional |
+|---|---|---|
+| Cola de baja calidad | ¿Se pierde precisión de alineamiento? | Mapeo antes/después con igual referencia |
+| Adaptadores | ¿La señal técnica ocupa bases? | Diseño de biblioteca, coincidencia terminal |
+| GC atípico | ¿Composición esperada o mezcla? | Metadatos, mapeo al objetivo y controles |
+| Duplicación | ¿Redundancia técnica o abundancia real? | Tipo de biblioteca, identificadores moleculares si existen |
+
+Los módulos de FastQC evalúan señales específicas y sus alertas dependen de criterios documentados; el gráfico de adaptadores sigue la señal acumulada de motivos conocidos a lo largo de los ciclos [@fastqc_docs; @fastqc_adapter].
 
 ## Nivel riguroso
 
@@ -56,17 +71,37 @@ $$
 
 Solo definida si $n_j>0$. Reportar soporte $n_j$: calidad alta en cola basada en dos lecturas puede ser poco representativa. Fracción global pondera bases, no posiciones por igual.
 
+Sea $B=\sum_i L_i=\sum_j n_j$ el total de bases. Sumando los numeradores del perfil se obtiene
+
+$$
+ f_{30}=\frac{\sum_j n_j f_{30,j}}{B}.
+$$
+
+Es la media ponderada por soporte porque cada base pertenece a exactamente una posición de lectura. No equivale a la media de los porcentajes por posición, salvo si todos los soportes son iguales o se produce coincidencia accidental. Para dos posiciones con soporte 100 y 10 y fracciones 0,9 y 0,1, la fracción de bases Q30 es $(90+1)/110\approx0{,}8273$, no 0,5. Si no existen bases, no se puede definir el cociente. Un resultado vacío debe marcarse como tal, no interpretarse como calidad cero ni perfecta.
+
 ### 4. Calibración y transformación
 
 Dos bases Q10 y Q30: media Q es 20, pero probabilidad media de error $(0{,}1+0{,}001)/2=0{,}0505$. Calidad equivalente $-10\log_{10}(0{,}0505)\approx12{,}97$. Promediar escala logarítmica y escalar promedio de probabilidades responden preguntas distintas.
+
+La definición de puntuación Phred (M07) es $Q=-10\log_{10}p$, donde $p$ es la probabilidad estimada de error. Si $X_i$ indica que la base $i$ es incorrecta, entonces $E[X_i]=p_i$ y por linealidad:
+
+$$
+ E\left[\sum_{i=1}^{B}X_i\right]=\sum_{i=1}^{B}10^{-Q_i/10}.
+$$
+
+No hace falta independencia para obtener esta esperanza. En cambio, calcular la probabilidad de al menos un error como $1-\prod_i(1-p_i)$ sí requiere independencia; errores de una misma lectura pueden correlacionarse. La calibración se verifica contrastando probabilidades predichas con errores observados en datos de referencia adecuados. Las discrepancias con una referencia no son todas errores de secuenciación: también pueden ser variantes reales o errores del alineador. Evitar confundir la estimación con la verdad observada.
 
 ### 5. Contenido y contaminación
 
 Secuencia sobrerrepresentada puede provenir de adaptador, secuencia esperada, duplicación o material ajeno. Contaminación significa material no pretendido en entrada; no toda secuencia atípica es contaminación. N se calcula entre bases observadas; GC sobre A,C,G,T conocidas. Declarar denominadores.
 
+Para $n_A,n_C,n_G,n_T,n_N$ recuentos, la composición de bases conocidas es $(n_G+n_C)/(n_A+n_C+n_G+n_T)$. Si hay otras letras ambiguas, explicitar su manejo. Una biblioteca con 90 bases conocidas y 10 N, 45 de GC, tiene GC 50% sobre conocidas y 45% sobre todas: los dos porcentajes describen objetos distintos. Un fragmento sospechoso solo se clasifica tras comparar alternativas plausibles; el blanco puede informar sobre fondo técnico, pero un blanco negativo no descarta toda contaminación.
+
 ### 6. Usar herramientas
 
 FastQC abre informe individual y MultiQC consolida resultados. En práctica opcional se muestran comandos de lectura e informes en archivos sintéticos. Registrar versión, nombre y etapa, evitar sobrescribir originales e identificar archivos que MultiQC no reconoce.
+
+MultiQC consume informes reconociendo módulos y nombres; una tabla incompleta puede deberse a archivos no reconocidos, muestras con nombres colisionantes o ejecuciones ausentes [@multiqc_docs]. Crear un inventario esperado por muestra y etapa y cotejarlo con el informe agregado. Mantener separados los directorios antes y después. En la práctica de Galaxy se conserva el conjunto de datos original y el informe como producto distinto [@galaxy_qc]. El diagnóstico no debe modificar el archivo ni utilizarse como sustituto de FASTQ.
 
 ## Nivel avanzado
 
@@ -77,6 +112,10 @@ Un sesgo de posición puede ser diseño, tecnología o problema técnico. No eli
 ### 8. Aplicación biológica
 
 Dos bibliotecas artificiales pueden diferir en calidad de cola y Ns. Evalúa si cambió evidencia posterior, no concluyas calidad biológica o condición de las muestras originales.
+
+**Caso aplicado: decidir si una diferencia de calidad compromete una comparación de bibliotecas de ARN.** Datos hipotéticos, sin pacientes. Se reciben dos bibliotecas de igual número de bases (10 000), A con 9 700 bases Q30 y B con 8 000. Tras un procesamiento fijo, A conserva 9 800 bases, 9 600 Q30; B conserva 8 000, 7 900 Q30. Los porcentajes suben de 97% a 97,96% y de 80% a 98,75%, respectivamente. Sin embargo, B pierde 20% de las bases y A solo 2%. La mejora del porcentaje no recupera información perdida. Si solo se dispone de una biblioteca por grupo y lote coincide con condición, no puede distinguirse efecto de preparación de efecto biológico.
+
+Para contrastar la hipótesis técnica, se comparan mapeo, fracción ambigua, cobertura por región y retenciones por longitud con los mismos denominadores y la misma referencia. Se repetiría la preparación de forma balanceada si el diseño lo permite. Una señal que desaparece al cambiar la política no es automáticamente un artefacto: puede ser sensible a selección. El informe final distingue observación (retenciones), hipótesis (deterioro de cola) y evidencia pendiente (controles y réplicas). No se infiere expresión diferencial de estos porcentajes.
 
 ### 9. Transferencia
 
@@ -100,6 +139,14 @@ Si hay cinco N de 100 bases y 40 G/C entre 95 conocidas, calcula fracciones N y 
 <summary>Solución razonada</summary>
 
 N=0,05; GC=40/95≈0,4211 sobre bases conocidas. Declarar si se usa longitud total.
+
+</details>
+
+Otro problema: una biblioteca tiene 900 bases Q30 de 1 000; tras recortar queda con 800 de 800. ¿Qué información adicional permite decidir si mejoró el análisis?
+
+<details><summary>Solución razonada del caso</summary>
+
+La proporción aumenta 90% a 100% pero se perdió el 20% de las bases, incluidas al menos 100 Q30. Hay que comparar retención de lecturas, longitudes, localización y mapeo de los datos originales y procesados. Sin ello no se justifica la política. Un grupo de lecturas cortas puede haber desaparecido selectivamente.
 
 </details>
 

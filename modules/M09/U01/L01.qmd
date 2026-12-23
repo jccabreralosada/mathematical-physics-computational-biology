@@ -2,7 +2,7 @@
 id: "M09.U01.L01"
 title: "Genomas, haplotipos y referencias"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
@@ -37,10 +37,14 @@ bibliography: "../../../references/references.bib"
 ### 1. Motivación: representar un genoma
 Un genoma es el material genético de un organismo o virus; una referencia es una representación de secuencia con versión, no una persona promedio ni todas las variantes de la especie. En organismos diploides hay dos copias de muchos cromosomas: un haplotipo (haplotype) es una combinación de alelos situados en una misma copia. Una lectura de M08 solo mide un fragmento. El ensamblaje intenta reconstruir secuencias a partir de esos fragmentos. Un locus es una región genética, no necesariamente un gen.
 
+La secuencia genómica es información molecular escrita en una convención de orientación, mientras que la referencia es un objeto informático construido mediante evidencia y decisiones de representación. En una célula diploide, los cromosomas homólogos contienen loci correspondientes pero pueden diferir en bases, inserciones y estructura. En un conjunto de lecturas cortas se observa un subconjunto de fragmentos sin etiqueta de origen cromosómico. El problema de reconstrucción es inverso: se busca una o más secuencias que expliquen las observaciones mediante un modelo de muestreo y error (M08). Si más de una reconstrucción explica los mismos datos, el problema no es identificable sin observaciones adicionales.
+
 ### 2. De la molécula a la referencia
 Distingue cromosomas lineales, circulares, plásmidos (moléculas de ADN extracromosómico), secuencias repetidas y regiones no resueltas. Contig (secuencia contigua) no tiene huecos declarados; scaffold (andamio) ordena y orienta contigs, posiblemente con bases N indeterminadas. Un ensamblaje haploide de consenso puede ocultar heterocigosis. Fase (phasing) asigna variantes a la copia cromosómica de origen.
 
 ![Longitud resuelta frente a hueco de un scaffold artificial.](../../../assets/m09/l01.png){fig-alt="Longitud resuelta frente a hueco de un scaffold artificial."}
+
+Un contig es una hipótesis de continuidad basada en solapamientos, caminos u otras evidencias. Un scaffold añade relaciones de orden y orientación entre contigs mediante información de enlace; las N pueden representar longitud estimada desconocida, no bases medidas. En la figura se distinguen bases resueltas y hueco. Si un segmento repetido está representado una vez cuando en realidad aparece dos, se habla de colapso de repetición. El caso inverso, representar por separado regiones alélicas que se pretendía condensar, puede aumentar la longitud reportada. No se deduce completitud del total sin conocer qué objeto debía reconstruirse.
 
 ## Nivel riguroso
 
@@ -53,11 +57,17 @@ $$
 
 No debe interpretarse como longitud física si hay huecos, duplicación de haplotipos o regiones faltantes. Dos contigs de 8 y 5 bases dan 13 bases. Una molécula complementaria se escribe en sentido opuesto: ACGTTA se transforma en TAACGT mediante complementar y revertir.
 
+Si hay $m$ componentes resueltos y $h$ huecos, con longitudes $g_j$, el scaffold tiene $S=\sum_i L_i+\sum_j g_j$. La fracción resuelta $L/S$ describe posiciones del scaffold, no fracción del genoma verdadero. Para un genoma hipotético de 20 bases, un scaffold con 13 bases resueltas y 3 N tiene 81,25% de posiciones resueltas, pero como máximo 65% del genoma representado con letras concretas si no hay duplicados ni errores. Si tres bases son duplicadas erróneamente, ni siquiera ese máximo se alcanza. Un cociente puede ser exacto aritméticamente y responder una pregunta científicamente insuficiente.
+
 ### 4. Coordenadas reproducibles
 La posición 3 de una versión no necesariamente refiere a la posición 3 de otra; un inserto desplaza las coordenadas posteriores. Identifica acceso, versión, cromosoma y sistema de coordenadas. Si se usa un genoma circular, el origen elegido es convencional y una región puede cruzarlo.
 
+Un intervalo BED $[a,b)$ tiene longitud $b-a$; su equivalente cerrado basado en uno es $[a+1,b]$ para intervalos no vacíos. Así [2,5) corresponde a bases 3,4,5. Si una nueva versión inserta dos bases antes de la posición 3 antigua, esta pasa a posición 5 nueva (supuesto: ninguna otra diferencia previa). En cambios más complejos se requiere un mapa de coordenadas obtenido por alineamiento; puede no haber correspondencia uno a uno. Para una secuencia circular de 20 bases, el intervalo que empieza en índice 18 y abarca 5 bases cubre índices 18,19,0,1,2. Dividirlo evita construir un intervalo lineal inválido. Conservar identificador de ensamblaje, versión, secuencia y convención, pues archivos de anotación deben corresponder a la misma representación [@ncbi_gff].
+
 ### 5. Ejemplo de haplotipos
 Cadenas sintéticas ACGT y ATGT: difieren en la posición 2. El consenso ACGT no prueba ausencia de T; un consenso con símbolo Y en esa posición expresa C/T, pero pierde fase con otros loci.
+
+Dos loci bialélicos con genotipos A/G y C/T permiten al menos dos fases: AC y GT, o AT y GC. La lista de alelos marginales no distingue ambas configuraciones. Si n lecturas abarcan simultáneamente los loci, cada par observado aporta información de fase; si ningún fragmento o vínculo los conecta, la fase no se puede deducir con certeza solo de esas observaciones. Un consenso AC en el primer caso puede ser un haplotipo observado y en otro escenario un mosaico no observado. La incertidumbre de fase debe distinguirse de la incertidumbre de genotipo.
 
 ### 6. Controles
 Comprueba longitud, bases ambiguas, duplicados, cobertura por referencia alternativa y concordancia de versión. Una referencia incompleta puede dar mapeo único artificial si una copia repetida no está representada.
@@ -67,8 +77,12 @@ Comprueba longitud, bases ambiguas, duplicados, cobertura por referencia alterna
 ### 7. Límites y pangenoma
 Una única referencia puede sesgar la asignación de lecturas hacia alelos presentes en ella. Un pangenoma representa diversidad de genomas; no elimina todo sesgo ni garantiza que cada población esté representada.
 
+El consorcio HPRC describió en 2023 una referencia de pangenoma humano basada en múltiples ensamblajes diploides con fase; mostró ventajas frente a flujos basados en una referencia lineal en las condiciones específicas de su evaluación [@hprc2023, secciones de construcción y análisis de variantes]. No significa que represente toda diversidad ni que cualquier algoritmo mejore en todos los loci. La representación alternativa añade rutas o secuencias, pero también exige métodos de coordenadas y comparación apropiados. La evaluación debe considerar la población, el tipo de variante y el conjunto de verdad disponible.
+
 ### 8. Aplicación biológica
 En regiones de genes inmunitarios con elevada diversidad, distinguir versión, número de copias y fase ayuda a plantear hipótesis, no a inferir respuesta inmune de un individuo.
+
+**Caso aplicado: interpretar dos copias de un locus inmunitario simulado.** Una referencia ficticia contiene ACCT y otra copia cercana ACCT; la muestra hipotética tiene ACCT y AGCT. Si el ensamblaje colapsa las copias en una única ACCT, los fragmentos AGCT pueden aparecer como discrepancias en el único locus representado. Una variante aparente podría corresponder a una diferencia entre copias, no a heterocigosis en la misma posición. Una cobertura doble esperada en el segmento colapsado puede orientar la investigación, pero sólo bajo muestreo comparable y alineamiento adecuado; GC, sesgo técnico y duplicados pueden producir patrones similares. Se contrastan referencias alternativas, lecturas que abarcan flancos distintivos, número de copias y fase, aplicando el estándar de calidad de M08. No se deriva actividad inmunitaria, patología ni respuesta terapéutica de esta observación. La conclusión admisible es que la representación condiciona la interpretación y que hacen falta datos para discriminar hipótesis.
 
 ### 9. Transferencia
 Compara los dos haplotipos artificiales y explica qué información perdería el consenso. Relaciona con M03 U05 y con calidad de M08.
@@ -89,6 +103,14 @@ Dos contigs de 12 y 6 con hueco de 4 N. Calcula fracción resuelta y explica si 
 <summary>Solución razonada</summary>
 
 Longitud 22, bases resueltas 18; $18/22\approx0{,}8182$. No es completitud: pueden faltar cromosomas o sobrar duplicados.
+
+</details>
+
+Dos loci con genotipos A/G y C/T no se conectan por ninguna lectura. ¿Se puede identificar la fase AC/GT a partir de los genotipos?
+
+<details><summary>Solución razonada adicional</summary>
+
+No. AT/GC conserva los mismos genotipos. Se necesitan observaciones que vinculen loci o inferencia con supuestos y una incertidumbre explícita. Un consenso no resuelve por sí mismo esa ambigüedad.
 
 </details>
 

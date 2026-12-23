@@ -2,7 +2,7 @@
 id: "M08.U05.L01"
 title: "Galaxy y flujos reproducibles"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -38,11 +38,15 @@ bibliography: "../../../references/references.bib"
 
 Workflow (flujo de trabajo) representa etapas, dependencias, entradas y salidas. Galaxy es plataforma de análisis con historial e integración de herramientas y flujos exportables. Un historial sin versiones, entradas o parámetros no garantiza reproducibilidad. El laboratorio base no necesita cuenta externa.
 
+La reproducción responde preguntas distintas: con los mismos datos y configuración, ¿se obtienen resultados equivalentes?, y con una nueva medición independiente, ¿se sostiene la conclusión científica? El primer objetivo exige procedencia computacional; el segundo requiere diseño experimental. Un flujo registra dependencias y transforma datos de manera controlada. La ejecución manual de comandos puede ser correcta pero difícil de inspeccionar si el estado intermedio se pierde. Un flujo explícito permite rastrear qué productos invalidar al cambiar una entrada.
+
 ### 2. DAG y procedencia
 
-DAG (directed acyclic graph, grafo dirigido acíclico) representa dependencias: entrada → QC inicial → procesamiento → QC posterior → mapeo → orden/índice → métricas. Referencia e índice son entradas separadas al mapeo. MultiQC incorpora informes. Un nodo no debe consumir su propia salida.
+DAG (directed acyclic graph, grafo dirigido acíclico) representa dependencias: entrada → procesamiento → mapeo → orden/índice → métricas, con QC inicial y posterior en ramas de informes. Referencia e índice son entradas separadas al mapeo. MultiQC incorpora informes. Un nodo no debe consumir su propia salida.
 
 ![Grafo de dependencias de QC, procesamiento y mapeo.](../../../assets/m08/l09.png){fig-alt="Grafo de dependencias de QC, procesamiento y mapeo."}
+
+**Corrección de la dependencia:** el control inicial y el procesamiento consumen FASTQ original; el control final y el mapeo consumen FASTQ procesado. Los informes de QC no son lecturas y no alimentan el alineador. En una política fijada tras revisar QC inicial, documentar esa decisión como parámetro, sin representar el informe como entrada de secuencias. MultiQC agrega los informes. El mapeo consume también la referencia y el índice apropiado; las métricas consumen alineamientos. Un orden topológico ejecuta nodos cuando todas sus entradas están disponibles. Si existiera un ciclo A→B→A, ni A ni B podría iniciar sin romper alguna dependencia. La figura corregida diferencia las ramas de informes y datos.
 
 ## Nivel riguroso
 
@@ -50,17 +54,25 @@ DAG (directed acyclic graph, grafo dirigido acíclico) representa dependencias: 
 
 Dos tareas independientes toman $t_1,t_2$ y agregación $t_3$. Con recursos suficientes, tiempo ideal de rama $\max(t_1,t_2)+t_3$, secuencial $t_1+t_2+t_3$. Para 3,4,1 minutos, 5 frente a 8. Modelo ideal: E/S, memoria y cola afectan tiempo real.
 
+Para un DAG acíclico con duraciones $t_v$, el final más temprano $F_v=t_v+\max_{u\in\mathrm{pred}(v)}F_u$, tomando máximo cero para nodos sin predecesores. En efecto, una tarea debe esperar a su predecesor que termine más tarde; con recursos ilimitados puede empezar en ese instante. El máximo de los tiempos finales es la longitud del camino crítico (ruta con mayor duración acumulada). Ejemplo sintético: QC inicial 2 min y procesamiento 3 min en paralelo; QC posterior 1 min después del procesamiento y mapeo 5 min también después. Si la agregación de informes tarda 1 min y depende de ambos QC, finaliza a los 5 min; el mapeo termina a los 8 min. Sumando 2 min de métricas, el flujo termina a los 10 min. En un solo trabajador la suma de duraciones es 14 min. Planificar paralelismo no cambia unidades de análisis ni justifica cambiar filtros.
+
 ### 4. Contrato de datos
 
 Registrar IDs, formato, cardinalidad esperada, versiones, argumentos, huella de bytes, estado de salida y productos. Una etapa exitosa no garantiza semántica. Validar calidad y longitud FASTQ, pares, nombres de referencia, orden, denominadores y existencia de resultados. Hash confirma igualdad de bytes, no corrección biológica.
+
+El contrato debe identificar el tipo y las condiciones que debe cumplir el producto. Por ejemplo, un FASTQ tiene igual longitud de secuencia y calidad por registro, IDs únicos según la convención del análisis y pares sincronizados si corresponde. Un informe JSON debe indicar versión, política y métricas con denominadores, además de distinguir valores no definidos. Un alineamiento exige correspondencia de referencia, coordenadas y convenciones. Verificar un código de salida cero es necesario pero no suficiente: una herramienta puede concluir normalmente con ninguna lectura mapeada. Para reutilizar resultados, registrar hash de entradas y configuración, versión (y entorno), dependencias y huella de salida; un nombre de archivo sin hash no acredita identidad de contenido.
 
 ### 5. Historial Galaxy
 
 Un historial conserva datasets y ejecuciones; un workflow puede extraerse o construirse con nodos configurados y ejecutarse sobre entradas equivalentes. Práctica opcional: exclusivamente archivos artificiales del módulo, sin datos privados ni servicios de pago. Registra servidor, wrapper (envoltorio de herramienta), versión y parámetros.
 
+En Galaxy, seleccionar el dataset correcto y comprobar el tipo asignado, establecer parámetros y ejecutar herramientas. El historial muestra productos vinculados a ejecuciones; un workflow permite definir conexiones entre herramientas y repetirlas en otros datasets. Al exportar el flujo, registrar la versión del envoltorio y de herramientas, referencia, parámetros y datos artificiales disponibles localmente. Un enlace al historial no sustituye a descargar el flujo ni garantiza acceso futuro. La práctica de QC y mapeo de Galaxy se usa como complemento de interfaz [@galaxy_qc; @galaxy_mapping], no como requisito de estudio.
+
 ### 6. Ejecución local
 
 Alternativa local separa lectura, resumen, transformación, mapeo exacto y cobertura; usa JSON para comparar ejecuciones. Los comandos estándar se presentan como alternativa no requerida; modelo Python no reproduce algoritmos/reportes completos de las herramientas reales.
+
+El flujo local del módulo proporciona un caso pequeño completamente inspeccionable. Primero validar el FASTQ, calcular indicadores base, generar una salida procesada en memoria, inspeccionar la misma salida, enumerar coincidencias exactas respecto a una referencia fija y resumir evidencia. Repetir dos ejecuciones con entradas y parámetros iguales y comparar el objeto JSON; cambiar solo longitud mínima y registrar diferencia. Si se reportan funciones aleatorias, fijar semilla y documentar generador y versión. Al utilizar programas profesionales, guardar sus informes y comprobar que cada salida proviene de la misma etapa y muestra.
 
 ## Nivel avanzado
 
@@ -68,9 +80,13 @@ Alternativa local separa lectura, resumen, transformación, mapeo exacto y cober
 
 El proceso debe fallar visiblemente si entrada no cumple contrato. No tratar salida faltante como cero. Mantener originales en lectura, registrar cambios de parámetros, comprobar productos corresponden a las mismas entradas. Herramientas pueden depender de concurrencia y semilla.
 
+Distinguir fallo de infraestructura (falta de archivo, espacio, dependencia) de resultado de datos (cero coincidencias en una ejecución correcta). Una salida ausente no es un vector de ceros. El control puede detener el flujo antes de que una etapa inválida genere un producto aparentemente correcto. Las pruebas de sensibilidad deben cambiar un parámetro de forma controlada, mantener el resto fijo y comparar resultados en unidades originales y procesadas.
+
 ### 8. Aplicación biológica
 
 Dos bibliotecas simuladas de distintos lotes requieren criterios comparables o excepciones preespecificadas. Reproducibilidad técnica no elimina confusión de diseño.
+
+**Caso aplicado: auditar una diferencia entre dos políticas de procesamiento.** Con los cinco registros sintéticos del laboratorio, la política inicial sin recorte produce 32 bases, una lectura mapeada de forma única y tres sin match; la política con recorte produce 27 bases, tres únicas y una sin match. La lectura múltiple persiste en ambos casos. Cada ejecución usa la referencia fija de 31 bases. El resultado se interpreta como aumento de coincidencias únicas exactas de 1/5 a 3/5 en este fixture, no como prueba de superioridad universal. La amplitud aumenta de 5/31 a 15/31; la suma de profundidad final es 16 por una posición solapada. Para separar hipótesis de conclusión, probar longitud mínima 6, inspeccionar qué IDs se pierden, y reportar fracción de mapeo global original y condicional sobre retenidos. Un flujo que sólo guarda la métrica final no permite detectar selección. Si se pretendiera comparar dos condiciones biológicas, se aplicarían políticas preespecificadas a cada muestra, con lotes balanceados y réplicas reales; ni la trazabilidad ni la repetición computacional eliminan confusión experimental.
 
 ### 9. Transferencia
 
@@ -94,6 +110,14 @@ QC A 2 min, B 6 min y agregación 2 min: paralelo ideal 8, secuencial 10.
 <summary>Solución razonada</summary>
 
 No por nombre. Verificar hash, referencia, versión de herramienta e índice; regenerar o validar compatibilidad.
+
+</details>
+
+Una etapa de mapeo termina correctamente, pero faltan dos informes QC de cinco muestras. ¿Se puede presentar MultiQC como comparación completa?
+
+<details><summary>Solución razonada adicional</summary>
+
+No. Contrastar inventario de cinco muestras por etapa con informes reconocidos. Investigar ausencia, colisiones de nombre y fallos; documentar faltantes o regenerar. Un mapeo válido no implica que se hayan generado todos los informes esperados.
 
 </details>
 

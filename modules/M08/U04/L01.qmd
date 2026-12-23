@@ -2,7 +2,7 @@
 id: "M08.U04.L01"
 title: "Mapeo: índices, semillas y ambigüedad"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -38,11 +38,15 @@ bibliography: "../../../references/references.bib"
 
 Mapeo busca posiciones de origen plausibles respecto a referencia, usando alineamiento y puntuación. Programación dinámica exacta de M07 no siempre es eficiente frente a referencias extensas. Un índice organiza referencia para reducir candidatos; no es un índice de muestra.
 
+La tarea tiene dos niveles: proponer loci plausibles y evaluar cómo se corresponden las bases de lectura con cada locus. Una referencia es una representación de secuencias, con versión y nombres de contigs (secuencias contiguas ensambladas); no contiene necesariamente todos los alelos ni todas las estructuras de una muestra. Aun con lectura sin errores, su origen puede no ser identificable si existen copias idénticas. Un resultado es una hipótesis computacional sobre localización, no una observación directa del locus de origen. En M07 se construyó un alineamiento entre dos secuencias; aquí se decide cuáles comparaciones merece la pena calcular.
+
 ### 2. Semillas e índices
 
 Semilla (seed) es fragmento corto utilizado para hallar candidatos; k-mer es palabra de k letras. Índice invertido relaciona palabras con posiciones. FM-index es índice comprimido de texto; minimizadores seleccionan palabras según ventanas y orden. Son ideas de reducción de búsqueda, no equivalentes.
 
 ![Esquema de una palabra repetida en dos posiciones de referencia.](../../../assets/m08/l07.png){fig-alt="Esquema de una palabra repetida en dos posiciones de referencia."}
+
+Un índice invertido se puede construir recorriendo posiciones $j=0,\ldots,G-k$ y almacenando pares (palabra, posición). En una consulta, una semilla de lectura empieza en el desplazamiento $s$. Si coincide en referencia en $j$, el inicio candidato sin huecos es $j-s$, siempre que el intervalo completo esté dentro del contig. Repeticiones producen listas largas. Un FM-index permite búsquedas de patrones mediante una representación comprimida del texto y sus estructuras auxiliares, mientras un esquema de minimizadores elige palabras representativas de ventanas; no garantiza que todas las palabras estén indexadas. La figura muestra dos posiciones para una misma semilla. Se deben examinar extensiones para conocer si el contexto permite distinguirlas [@bowtie2_docs; @minimap2_docs].
 
 ## Nivel riguroso
 
@@ -50,13 +54,19 @@ Semilla (seed) es fragmento corto utilizado para hallar candidatos; k-mer es pal
 
 Referencia de longitud $G$ y lectura $L\le G$: hay $G-L+1$ inicios por hebra. Comparar todas las letras requiere a lo sumo $(G-L+1)L$ comparaciones simples por hebra. Indexar palabras de longitud k examina $G-k+1$ ventanas y reutiliza trabajo. No afirmar complejidad del alineador real a partir de esta cota: memoria, repeticiones y extensión cambian costo.
 
+Con $G=10^6$, $L=100$, la búsqueda exhaustiva sin huecos examina 999 901 inicios y hasta 99 990 100 comparaciones por hebra. Un índice de palabras de longitud 5 tiene $4^5=1024$ palabras posibles sobre ADN sin ambigüedad. Bajo letras independientes uniformes se esperan $(G-5+1)/1024\approx977$ ocurrencias de una palabra fija. Con $k=15$, el número esperado es aproximadamente $0{,}00093$ dentro de una referencia aleatoria de esa longitud. Son expectativas de coincidencias de una consulta fija, no garantías ni estimaciones realistas de memoria: rangos repetitivos y composición sesgada invalidan el supuesto. Aumentar $k$ puede eliminar coincidencias fortuitas, pero también reduce tolerancia a errores.
+
 ### 4. Cadenas de semillas y extensión
 
 Una heurística puede reunir coincidencias compatibles, encadenarlas y extender por modelos de sustitución/huecos. Si una lectura carece de la semilla elegida en su origen real, se puede perder alineamiento válido. La reducción de búsqueda puede sacrificar garantía de óptimo. Los alineadores adaptan criterios a perfil de error.
 
+Si cada letra coincide independientemente con probabilidad $1-e$, la probabilidad de que una semilla de $k$ letras en el origen sea exacta es $(1-e)^k$. Para $e=0{,}05$, es 0,599 con $k=10$ y 0,358 con $k=20$. Dos semillas disjuntas de longitud 20 tienen probabilidad idealizada $1-[1-(1-e)^{20}]^2\approx0{,}588$ de que al menos una sea exacta. En semillas superpuestas no vale esta independencia. Un alineador puede usar semillas múltiples y coincidencias no exactas, detectar cadenas con desplazamientos compatibles y extender mediante un algoritmo con puntuación. Ejemplo de cadena: semillas en desplazamientos de lectura 0 y 10 y posiciones de referencia 40 y 50 son compatibles con inicio 40 sin huecos; posiciones 40 y 52 sugieren un desplazamiento de dos bases que deberá evaluar la extensión. La puntuación depende de sustituciones y penalidades de apertura/extensión de huecos. No existe criterio único para todos los tipos de lectura.
+
 ### 5. Orientación y empate
 
 Buscar lectura directa y reverso complementario. Distinguir posición, hebra y puntuación. Una secuencia palindrómica puede coincidir en ambos sentidos en una posición; posición única, orientación ambigua. El modelo enumera coincidencias exactas; no implementa tolerancia a error.
+
+En el modelo exacto de referencia artificial, buscar tanto el texto leído como su reverso complementario (transformar A↔T, C↔G y revertir orden). La secuencia ATAT es su propio reverso complementario y no permite definir orientación incluso si su ubicación es única. Una lectura con varias posiciones compatibles no prueba duplicación de moléculas: la duplicación describe relaciones entre registros o moléculas, la multimapeabilidad describe alternativas de localización de una lectura.
 
 ### 6. Calidad de mapeo
 
@@ -68,15 +78,21 @@ $$
 
 Empate en repeticiones pone en duda unicidad. Los valores dependen del alineador y modelo. MAPQ 255 indica no disponible en SAM, no confianza perfecta. No convertir diferencias de score en probabilidades sin modelo calibrado.
 
+Una MAPQ de 20 representa, en el modelo ideal y si está calibrada, $p_{\rm map}=10^{-2}$; 30 representa $10^{-3}$. Una lectura con todas sus bases Q35 puede mapear ambiguamente en dos copias idénticas. A la inversa, una lectura con un error de identificación puede mapear de manera única gracias a su contexto. Son eventos distintos. Para calibrar MAPQ se requiere un conjunto con origen conocido o simulación realista, agrupar por calidad estimada y comparar frecuencias empíricas de asignaciones incorrectas. Si hay dos candidatos equiprobables bajo un modelo que solo admite esos dos, elegir uno implica error 1/2, MAPQ ideal 3,01; no se debe atribuir este valor a un software específico. La especificación SAM reserva 255 cuando MAPQ no está disponible [@hts_specs].
+
 ## Nivel avanzado
 
 ### 7. Elegir alineador
 
 BWA-MEM2 y Bowtie2 son opciones habituales para lecturas cortas contra referencia; Minimap2 ofrece modos para datos distintos, incluidas lecturas largas y alineamientos empalmados. Elegir por tarea, tipo de lectura, referencia y empalme; no intercambiables sin validar. En M10 los saltos de intrones exigen mapeo apropiado.
 
+Bowtie2 describe un enfoque multisemilla seguido de extensión; BWA-MEM2 implementa el algoritmo BWA-MEM optimizado para su ejecución; Minimap2 usa semillas basadas en minimizadores y cadenas, con perfiles de ejecución según aplicación [@bowtie2_docs; @bwa_mem2_docs; @minimap2_docs]. Antes de comparar resultados se fijan referencia, orientación, modo de alineamiento, tratamiento de múltiples y versión. Los modos que admiten empalme representan huecos de gran escala compatibles con intrones, no se deben interpretar automáticamente como deleciones genómicas.
+
 ### 8. Aplicación biológica
 
 Repetición en contig artificial produce varias posiciones compatibles con lectura corta. Flancos observados pueden distinguirla, pero no si se pierden por recorte. No confundir mapeo múltiple y moléculas duplicadas.
+
+**Caso aplicado: dos copias de una región repetida.** En la referencia artificial del laboratorio, AGGCT tiene dos posiciones exactas. Una observación que abarca el mismo motivo pero se extiende por un flanco distintivo puede reducir candidatos; la longitud adicional no ayuda si el flanco también es idéntico. El proyecto conserva esta lectura como múltiple y no aporta profundidad única. Forzar una asignación arbitraria podría crear evidencia falsa de cobertura en una copia e invisibilizar la otra. En una investigación de regiones génicas repetidas, se investigan cobertura de flancos, lecturas más largas, información de pares y referencia alternativa antes de atribuir una señal a un locus. Se compara la proporción ambigua sobre todas las lecturas elegibles y se reporta qué regiones son insuficientemente identificables. Este caso demuestra limitación de identificabilidad, no ausencia de la región en una muestra.
 
 ### 9. Transferencia
 
@@ -100,6 +116,14 @@ Una lectura exacta tiene dos posiciones válidas de igual score; otra no tiene c
 <summary>Solución razonada</summary>
 
 El empate indica ambigüedad; falta de coincidencia exacta no excluye alineamiento aproximado. Requiere evaluación adicional.
+
+</details>
+
+Una semilla de 12 bases tiene probabilidad por letra de coincidencia 0,98 e independencia. Calcula probabilidad de semilla exacta y explica por qué no es sensibilidad de mapeo.
+
+<details><summary>Solución razonada adicional</summary>
+
+$0{,}98^{12}\approx0{,}785$. Es probabilidad de conservación de una semilla en su origen bajo el modelo; un mapeador puede usar otras semillas o candidatos, perder cadenas durante la extensión o seleccionar otro locus. No es sensibilidad ni precisión global.
 
 </details>
 

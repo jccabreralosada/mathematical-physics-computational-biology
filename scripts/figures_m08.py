@@ -38,8 +38,8 @@ for i in range(9):ax.add_patch(Rectangle((i,1.4),1,.55,fc=GRAY,ec='white'));ax.t
 for i in d['observed']:ax.add_patch(Rectangle((i,.55),1,.5,fc=T,ec='white'))
 ax.text(4.5,.8,'D',ha='center');ax.text(4.5,2.25,'CIGAR 2M1D2M, POS=3',ha='center');save(f,8)
 f,ax=fig();scheme(ax)
-for x,y,w,t in [(.3,2.7,1.5,'FASTQ'),(2.3,2.7,1.5,'QC inicial'),(4.3,2.7,1.5,'Recorte'),(6.3,2.7,1.5,'QC final'),(4.3,.7,1.5,'Referencia'),(6.3,.7,1.5,'Mapeo'),(8.3,.7,1.4,'Métricas')]:box(ax,x,y,w,.65,t)
-for a,b in [((1.8,3.02),(2.3,3.02)),((3.8,3.02),(4.3,3.02)),((5.8,3.02),(6.3,3.02)),((7.05,2.7),(7.05,1.35)),((5.8,1.02),(6.3,1.02)),((7.8,1.02),(8.3,1.02))]:arrow(ax,a,b)
+for x,y,w,t in [(.2,1.65,1.55,'FASTQ'),(2.3,1.65,1.55,'Recorte'),(4.5,1.65,1.6,'FASTQ\nprocesado'),(6.8,1.65,1.35,'Mapeo'),(8.65,1.65,1.15,'Métricas'),(.2,3,1.55,'QC inicial'),(4.5,3,1.6,'QC final'),(2.3,3,1.55,'MultiQC'),(6.8,.25,1.35,'Referencia\ne índice')]:box(ax,x,y,w,.68,t)
+for a,b in [((1.75,1.99),(2.3,1.99)),((3.85,1.99),(4.5,1.99)),((6.1,1.99),(6.8,1.99)),((8.15,1.99),(8.65,1.99)),((.98,2.33),(.98,3)),((5.3,2.33),(5.3,3)),((1.75,3.34),(2.3,3.34)),((4.5,3.34),(3.85,3.34)),((7.48,.93),(7.48,1.65))]:arrow(ax,a,b)
 save(f,9)
 f,axs=plt.subplots(1,2,figsize=(9,3.7));cats=['unique','multiple','unmapped'];x=np.arange(3)
 for j,k in enumerate(['before','after']):
