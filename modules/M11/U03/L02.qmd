@@ -2,13 +2,13 @@
 id: "M11.U03.L02"
 title: "PCA, t-SNE y UMAP"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M11.U03.L01"]
 objectives: [{"id": "M11.U03.L02.O01", "level": "fundamental", "critical": true, "description": "Comparar proyección lineal y mapas no lineales"}, {"id": "M11.U03.L02.O02", "level": "rigorous", "critical": true, "description": "Derivar varianza proyectada y afinidades"}, {"id": "M11.U03.L02.O03", "level": "advanced", "critical": false, "description": "Interpretar mapas sin inferir distancias globales"}]
-sources: ["osca_basic", "scanpy_pbmc", "sc_best"]
+sources: ["osca_basic", "scanpy_pbmc", "sc_best", "diaz2012multi", "tsne2008", "umap_guide"]
 assets: ["assets/m11/l06.png"]
 labs: ["M11.LAB03"]
 disease_gates: []
@@ -37,9 +37,11 @@ bibliography: "../../../references/references.bib"
 ### 1. Motivación
 PCA (componentes principales) reduce dimensiones linealmente; t-SNE y UMAP construyen representaciones no lineales de vecindades. Un punto corresponde a célula, no una medición espacial física.
 
+La geometría inicial depende de qué genes se incluyeron, su escala y la métrica elegida. Cada observación es un vector de rasgos, normalmente log-normalizados o transformados. PCA produce combinaciones lineales ortogonales que preservan varianza; t-SNE y UMAP intentan representar afinidades, pudiendo distorsionar distancias y áreas. Ninguno mide distancia física ni reemplaza una comparación estadística ajustada por diseño. Definir la tarea antes de reducir: detectar efecto técnico, describir poblaciones o visualizar un grafo no son la misma pregunta.
+
 ### 2. Flujo
 Normalizar, seleccionar genes, calcular PCA y construir vecinos en espacio informativo. t-SNE (t-distributed stochastic neighbor embedding) y UMAP (uniform manifold approximation and projection) se usan habitualmente para visualizar.
-![PCA de perfiles PBMC sintéticos, coloreados por tipo artificial.](../../../assets/m11/l06.png){fig-alt="PCA de perfiles PBMC sintéticos, coloreados por tipo artificial."}
+![PCA de perfiles PBMC sintéticos, coloreados por tipo artificial.](../../../assets/m11/l06.png){fig-alt="Puntuaciones PC1 y PC2 de perfiles simulados; T, B, monocitos y desconocidos coloreados por verdad artificial. No muestra distancia física."}
 
 ## Nivel riguroso
 
@@ -50,11 +52,32 @@ $$
 t=Zv,\qquad \operatorname{Var}(t)=v^TCv.
 $$
 
+La traza de C suma varianzas de genes; la varianza total también es suma de autovalores. Para el eje k, la fracción explicada es $\lambda_k/\operatorname{tr}(C)$ con traza positiva. Si hay un empate de autovalores, el eje de ese subespacio no es único. En Díaz Monroy y Morales Rivera (2012), sección 7.4, pp. 281–283, se deriva la maximización de varianza y el efecto de estandarizar variables [@diaz2012multi]. La figura muestra PC1 y PC2 de perfiles retenidos del fixture, coloreados por tipo conocido artificial, no por un algoritmo de anotación. Las agrupaciones parciales también pueden depender de ceros, lote y construcción de los marcadores. Las unidades de los ejes son puntuaciones de la transformación; no distancias físicas ni porcentajes de expresión.
+
 ### 4. t-SNE
 Define afinidad local gaussiana condicional en datos, simetriza y compara con afinidad de cola pesada en mapa. Minimiza divergencia $\sum_{i\ne j}p_{ij}\log(p_{ij}/q_{ij})$. Perplexity controla escala efectiva de vecindad; no es número de clusters.
 
+Sea $x_i$ el vector original de una célula; para j distinto de i y escala local $\sigma_i>0$, t-SNE define
+$$
+p_{j\mid i}=
+\frac{e^{-\lVert x_i-x_j\rVert^2/(2\sigma_i^2)}}
+{\sum_{k\ne i}e^{-\lVert x_i-x_k\rVert^2/(2\sigma_i^2)}}.
+$$
+Las afinidades condicionales suman uno para cada i y se fija la autoafinidad en cero. La afinidad conjunta simétrica se define $p_{ij}=(p_{j\mid i}+p_{i\mid j})/(2n)$. Para coordenadas de mapa $y_i$ se usa
+$$
+q_{ij}=\frac{(1+\lVert y_i-y_j\rVert^2)^{-1}}
+{\sum_{k\ne l}(1+\lVert y_k-y_l\rVert^2)^{-1}}.
+$$
+Ambas distribuciones conjuntas suman uno sobre pares ordenados distintos. Minimizar la divergencia KL anterior penaliza asignar q pequeña a un par de p grande; la cola pesada facilita representar separaciones que no caben en una escala gaussiana simple. Perplejidad es $\exp[-\sum_j p_{j\mid i}\ln p_{j\mid i}]$, número efectivo de vecinos que guía $\sigma_i$, no número de clusters. Van der Maaten y Hinton (2008), secciones 2 y 3, ecuaciones 1–5, exponen estas distribuciones [@tsne2008]. Ejemplo: dos vecinos a distancias 1 y 2 y escala 1 tienen pesos $e^{-1/2}$ y $e^{-2}$, por lo que sus afinidades condicionales son aproximadamente 0,818 y 0,182. Aumentar escala hace menos desigual la asignación.
+
 ### 5. UMAP
 Construye grafo de vecindad ponderado con distancias locales y busca mapa que preserve relaciones difusas. Parámetros de vecinos y distancia mínima cambian forma. No convierte vecindad en parentesco.
+
+UMAP parte de un grafo de vecinos y estima conectividad local: para distancia $d_{ij}$, se ajusta una distancia de referencia $\rho_i$ y escala $\sigma_i$ positivas según los vecinos (la distancia de referencia puede ser cero). Una forma simplificada de peso dirigido es
+$$
+w_{i\to j}=\exp[-\max(0,d_{ij}-\rho_i)/\sigma_i].
+$$
+Los no vecinos se representan con peso cero. La unión difusa simétrica $w_{ij}=w_{i\to j}+w_{j\to i}-w_{i\to j}w_{j\to i}$ conserva el intervalo entre cero y uno; con pesos 0,8 y 0,5 resulta 0,9. No es probabilidad condicional de pertenencia a un tipo. En la proyección una curva de similitud decrece con distancia y la optimización aproxima relaciones del grafo equilibrando atracción y repulsión mediante una pérdida de entropía cruzada. Los parámetros de la curva, vecinos e inicialización afectan el mapa; el procedimiento completo incluye ajuste de escalas, muestreo y optimización [@umap_guide, sección How UMAP Works]. El cálculo de dos pesos ilustra unión difusa, no ejecuta UMAP.
 
 ### 6. Comparación
 PCA admite cargas de genes; t-SNE/UMAP no ofrecen cargas lineales equivalentes. Distancia de dos nubes en mapa, tamaño y densidad visual no estiman directamente distancia molecular, abundancia ni varianza.
@@ -66,6 +89,10 @@ Cambiar semilla, parámetros, HVG y PCs. Evaluar coincidencia de vecinos con Jac
 
 ### 8. Aplicación
 Un mapa con islas separadas por lote puede indicar efecto técnico o diseño confundido. Mostrar color por donante y condición además de marcadores.
+
+**Caso aplicado: comparar vecindades de una población inmunitaria artificial.** Una célula tiene cinco vecinos en PCA (A,B,C,D,E) y cinco en UMAP (A,B,C,F,G). Su Jaccard es 3/7. Con diez células ancla, calcula esta coincidencia por célula y examina distribución, no sólo media; valores bajos en una población pequeña pueden motivar revisar HVG, PCs y escala. Si el grafo en PCA muestra vecinos de distintos lotes pero UMAP separa islas, investiga parámetros e inicialización antes de afirmar un subtipo. Si lote coincide con condición, ninguna visualización separa efecto biológico de técnico de manera identificada (M10 y M11.U06).
+
+Colorea por donante, condición, lote y marcadores definidos sin usar verdad sintética para entrenar. Compara vecindades y resultados por donante; no interpretes áreas de islas como proporciones de células ni distancia entre islas como magnitud de cambio de un gen. Para expresión diferencial, vuelve a conteos y agregación por donante/tipo, y declara incertidumbre. Un mapa de células de la sangre no demuestra una trayectoria ni respuesta clínica.
 
 ### 9. Transferencia
 Conecta PCA con M05 y A13-g; usa mapas para exploración, no para contrastes de DE.
@@ -87,6 +114,15 @@ Dos listas de cinco vecinos comparten tres. Calcula Jaccard y comenta si esto pr
 <summary>Solución razonada</summary>
 
 $3/(5+5-3)=3/7$. Es coincidencia local; no valida marcadores ni inferencia causal.
+
+</details>
+
+**Problema adicional.** Dos puntos tienen afinidades dirigidas de UMAP 0,4 y 0,6. Calcula unión difusa; ¿el resultado indica que ambas células comparten tipo?
+
+<details>
+<summary>Solución razonada adicional</summary>
+
+$0,4+0,6-0,24=0,76$. Es peso del grafo bajo métrica y escalas elegidas, no probabilidad de compartir tipo celular. Marcadores, incertidumbre y reproducibilidad por muestra aportan evidencia adicional.
 
 </details>
 

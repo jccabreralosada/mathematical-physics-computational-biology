@@ -26,6 +26,8 @@ title: "Normalización y reducción"
 
 ## Transferencia
 
+Compara escala cruda, log-normalización y selección de genes; deriva afinidades t-SNE, interpreta pesos UMAP y mide vecindades sin confundirlas con distancias físicas.
+
 Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u03) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
 
 <!-- study-navigation:start -->

@@ -2,13 +2,13 @@
 id: "M11.U03.L01"
 title: "Normalización, HVG y escala"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M11.U02.L02"]
 objectives: [{"id": "M11.U03.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir conteo y expresión transformada"}, {"id": "M11.U03.L01.O02", "level": "rigorous", "critical": true, "description": "Derivar normalización por total y varianza"}, {"id": "M11.U03.L01.O03", "level": "advanced", "critical": false, "description": "Identificar sesgos de composición y selección"}]
-sources: ["osca_basic", "scanpy_pbmc", "sc_best"]
+sources: ["osca_basic", "scanpy_pbmc", "sc_best", "scanpy_hvg"]
 assets: ["assets/m11/l05.png"]
 labs: ["M11.LAB03"]
 disease_gates: []
@@ -37,9 +37,11 @@ bibliography: "../../../references/references.bib"
 ### 1. Motivación
 HVG (highly variable genes, genes altamente variables) reduce dimensiones a genes con variación superior a una tendencia media-varianza. Normalizar no elimina toda variación técnica ni hace absoluto el conteo.
 
+La variabilidad técnica surge de captura, transcripción inversa, profundidad y calidad; la variabilidad biológica surge de tipos, estado, tamaño y número de moléculas. Normalización transforma el problema para un propósito, por ejemplo comparar geometría en PCA, pero no recupera toda esa información perdida. En particular, el conteo UMI acumulado por un gen es una variable discreta y una transformación logarítmica produce números continuos; no utilizarlos como conteos enteros en pseudobulk o modelos binomiales negativos. Conservar conteos y parámetros de cada transformación en capas separadas.
+
 ### 2. Escalas
 CP10K expresa conteos por diez mil, log1p es logaritmo natural de uno más un valor. Los ceros permanecen cero. Los conteos crudos son entrada de modelos de conteo y pseudobulk.
-![Conteos y fracciones antes y después de cambio composicional.](../../../assets/m11/l05.png){fig-alt="Conteos y fracciones antes y después de cambio composicional."}
+![Fracciones de conteos antes y después de un cambio composicional.](../../../assets/m11/l05.png){fig-alt="Dos barras de fracciones; el gen A pasa de 0,5 a 0,1 y el gen B de 0,5 a 0,9; no se muestran conteos absolutos."}
 
 ## Nivel riguroso
 
@@ -51,8 +53,16 @@ y_{ig}=\log\left(1+a\frac{x_{ig}}{s_i}\right).
 $$
 Multiplicar todos los conteos por un factor positivo no cambia proporciones. Para (1,3) y escala 100, valores $\log(26)$ y $\log(76)$.
 
+Supón un vector de conteos X por célula y total s fijo. Bajo modelo multinomial ideal, $E[X_g\mid s]=sp_g$ y $\operatorname{Var}(X_g\mid s)=sp_g(1-p_g)$. La proporción $X_g/s$ tiene varianza $p_g(1-p_g)/s$: menor profundidad produce más dispersión de proporciones aun si p no cambia. Los genes tienen covarianza negativa por la suma fija, no necesariamente regulación antagonista. Transformar después por logaritmo comprime valores grandes; la derivada de $\log(1+u)$ respecto de u es $1/(1+u)$, por lo que un incremento igual cambia menos la escala cuando u es grande. No garantiza varianza constante en todos los genes.
+
 ### 4. Selección
 En datos Poisson, varianza igual media; dispersión aparente crece con expresión. Una estrategia ilustrativa usa residuos de varianza respecto de tendencia ajustada por media; métodos reales tienen variantes. Seleccionar genes en datos normalizados o crudos según algoritmo.
+
+Para mostrar una selección de genes con conteos, considera una predicción de ruido con media $\hat\mu$ y dispersión $\alpha$ (M10). El residuo de Pearson se define como
+$$
+r=\frac{x-\hat\mu}{\sqrt{\hat\mu+\alpha\hat\mu^2}}
+$$
+si la varianza predicha es positiva. Con media 4, dispersión 0,25 y conteo 10, el residuo es $6/\sqrt8\approx2,12$: describe discrepancia respecto al modelo, no expresión negativa/positiva en moléculas. Una estrategia compara varianza de residuos entre genes; otra compara dispersión respecto a genes de media semejante. Los métodos reales estiman tendencia, regularizan, pueden recortar residuos y ponderar lotes. La API de Scanpy especifica que sus variantes habituales de HVG seurat/`cell_ranger` emplean datos log-transformados, mientras que `seurat_v3` y `seurat_v3_paper` esperan conteos; usa la versión y capa declaradas [@scanpy_hvg]. SCTransform y aproximaciones de Pearson no se reducen a esta aritmética; consulta normalización en Single-cell best practices [@sc_best].
 
 ### 5. Composición
 Conteos (10,10) y (10,90): primero cambia de fracción 0,5 a 0,1 sin variar su conteo. Un programa global de expresión no es identificable sólo por proporciones.
@@ -67,6 +77,10 @@ SCTransform ajusta modelos de conteo y genera residuos; no equivale a log1p. Ele
 
 ### 8. Aplicación
 Un estado inmunitario puede tener programa dominante que desplaza otras fracciones. Comprobar comportamiento de genes de referencia de manera empírica.
+
+**Caso aplicado: un programa dominante modifica fracciones en células hipotéticas.** En células de referencia se observan 10 UMI de A y 10 de B; en otro estado, 10 de A y 90 de B. CP10K de A pasa de 5000 a 1000, y log1p pasa aproximadamente de 8,517 a 6,909. A no cambió conteo observado, pero sí proporción; dividir por total no distingue crecimiento de B frente a reducción absoluta de A en otro escenario de eficiencia. La figura l05 sólo representa las fracciones, no conteos crudos: altura total uno en ambas condiciones.
+
+Un marcador raro expresado sólo por cuatro células de un subgrupo pequeño puede no figurar entre HVG globales. Compara análisis con/ sin ese marcador definido de antemano, inspecciona variación por lote y media, verifica que selección no use etiquetas de contraste de manera circular. En una pregunta inmunitaria, conserva genes que fundamentan hipótesis y documenta sensibilidad de la geometría, no cambies HVG para obtener el agrupamiento deseado. Revisa réplicas por donante y posibles fuentes de cambio composicional; los números artificiales no prueban regulación ni cantidad absoluta de ARN.
 
 ### 9. Transferencia
 Compara normalización por total con cocientes de medianas de M10; ambas hacen supuestos de escala.
@@ -88,6 +102,15 @@ Compara normalización por total con cocientes de medianas de M10; ambas hacen s
 <summary>Solución razonada</summary>
 
 $(0,\log 5,\log 7)$. Total nulo: no normalizar; marcar para QC.
+
+</details>
+
+**Problema adicional.** Dos células tienen mismas proporciones p=0,2 de un gen, con totales 10 y 100. Bajo multinomial calcula varianzas de proporción en ambas.
+
+<details>
+<summary>Solución razonada adicional</summary>
+
+$0,2(0,8)/10=0,016$ y $0,2(0,8)/100=0,0016$. La primera es diez veces mayor; normalizar por total no iguala la precisión del muestreo.
 
 </details>
 

@@ -18,13 +18,22 @@ Descarga [notebook M11](../../labs/M11/M11.ipynb), [modelo Python](../../labs/M1
 
 Ejecuta `multiplet(.1)` y `umi_distinct(2,4)`. Comprueba los resultados 0,0492 y 1,75. Repite con tasa 0,5 y con 20 moléculas, 8 códigos. Explica por qué el modelo de Poisson supone ocupación independiente y por qué colisiones no son duplicación PCR. Construye tabla de 12 donantes con dos condiciones y dos lotes, tres por combinación. Cuenta muestras biológicas frente a células.
 
+
+Comprueba con el modelo la probabilidad de colisión de tres moléculas y cuatro códigos (0,625), frente a esperanza de códigos distintos (2,3125). Si dos tipos son igualmente frecuentes y se capturan con probabilidades 0,25 y 0,75, verifica proporciones observadas 0,25 y 0,75; invertir requiere probabilidad conocida y no nula para cada tipo.
+
 ## U02: representación y QC {#u02}
 
 Genera `fixture()` y construye CSR con `scientific` sobre perfiles retenidos. Calcula densidad, inspecciona dimensiones y verifica que la suma por fila coincide con conteos. En AnnData asigna identificadores, donante, condición y lote; conserva capa cruda. Calcula total, genes detectados y fracción mitocondrial con `qc`. Intenta vector nulo y verifica que proporción queda ausente. Filtra antes de normalizar; guarda motivos. Repite umbral de 0,15 y 0,35, sin seleccionar el más favorable.
 
+
+Reconstruye la matriz de l03 en CSR: values (4,2,7,3), indices (1,0,3,3), indptr (0,1,3,4). Comprueba sumas 4,9,3 y que una fila nula tenga punteros idénticos. Contrasta matriz con característica ausente de anotación: no rellenar con cero para inferencia. Invierte mezcla ambiental (0,16,0,84), ambiente (0,4,0,6), contaminación 0,2; perfil propio (0,1,0,9). Comprueba que una mezcla incompatible produzca rechazo, no truncamiento silencioso.
+
 ## U03: normalización y reducción {#u03}
 
 Compara normalización de dos vectores proporcionales y verifica invariancia. Examina varianza de genes y compara PCA con y sin el gen ficticio de efecto. El procedimiento PCA de referencia usa todos los diez genes, no un selector HVG. Explora selección por varianza como ejemplo limitado, documenta tendencia de media-varianza. Visualiza coordenadas por lote, condición y tipo artificial; al retirar un gen, compara vecinos. El notebook ejecuta UMAP en Scanpy; t-SNE queda como extensión. No compares distancias globales.
+
+
+Calcula afinidades gaussianas para distancias 1 y 2 con escala 1: aproximadamente 0,818 y 0,182. Verifica que sumen uno. Combina pesos difusos 0,8 y 0,5 (0,9). Para una misma célula compara cinco vecinos en PCA y cinco en UMAP, usando IDs y excluyendo la propia célula; registra distribución Jaccard por tipo y donante. Es un diagnóstico de geometría, no una validación de identidad. Los cálculos docentes no implementan t-SNE ni UMAP; el notebook usa Scanpy para la segunda.
 
 ## U04: grafo y anotación {#u04}
 

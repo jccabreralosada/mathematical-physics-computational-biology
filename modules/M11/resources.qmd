@@ -17,11 +17,17 @@ Fuentes bibliográficas y documentación pública para fundamentar las explicaci
 
 ### U01 · Medición celular y representación
 
+- Picelli et al. (2014), [Smart-seq2](https://doi.org/10.1038/nprot.2014.006): resumen del protocolo y límites de cobertura [@picelli2014].
+- OSCA multisample, descripción de análisis pseudobulk y abundancia diferencial por muestra [@osca_multi].
+
 - [Basics of Single-Cell Analysis with Bioconductor](https://bioconductor.org/books/3.23/OSCA.basic/) [@osca_basic].
 - [Single-cell best practices](https://www.sc-best-practices.org/) [@sc_best].
 - [Seurat guided clustering tutorial](https://satijalab.org/seurat/articles/pbmc3k_tutorial.html) [@seurat_pbmc].
 
 ### U02 · Calidad y artefactos
+
+- AnnData, [API AnnData](https://anndata.scverse.org/en/stable/generated/anndata.AnnData.html) y [concat](https://anndata.scverse.org/en/latest/generated/anndata.concat.html), anotaciones, capas y relleno exterior de matrices dispersas [@anndata_docs; @anndata_concat].
+- Single-cell best practices, [Quality Control](https://www.sc-best-practices.org/preprocessing-visualization/quality-control/), métricas, ARN ambiental y doublets [@sc_best].
 
 - [Basics of Single-Cell Analysis with Bioconductor](https://bioconductor.org/books/3.23/OSCA.basic/) [@osca_basic].
 - [Single-cell best practices](https://www.sc-best-practices.org/) [@sc_best].
@@ -29,6 +35,11 @@ Fuentes bibliográficas y documentación pública para fundamentar las explicaci
 - [Seurat guided clustering tutorial](https://satijalab.org/seurat/articles/pbmc3k_tutorial.html) [@seurat_pbmc].
 
 ### U03 · Normalización y reducción
+
+- [Normalization](https://www.sc-best-practices.org/preprocessing-visualization/normalization/), log1p y residuos de Pearson [@sc_best].
+- Scanpy, [`highly_variable_genes`](https://scanpy.scverse.org/en/latest/api/generated/scanpy.pp.highly_variable_genes.html), escala de entrada según flavor [@scanpy_hvg].
+- Díaz Monroy y Morales Rivera (2012), sección 7.4, pp. 281–283: PCA, varianza explicada y estandarización [@diaz2012multi].
+- Van der Maaten y Hinton (2008), [Visualizing Data using t-SNE](https://www.jmlr.org/papers/v9/vandermaaten08a.html), secciones 2–3, ecuaciones 1–5 [@tsne2008]; [How UMAP Works](https://umap-learn.readthedocs.io/en/latest/how_umap_works.html), relaciones difusas y pérdida [@umap_guide].
 
 - [Basics of Single-Cell Analysis with Bioconductor](https://bioconductor.org/books/3.23/OSCA.basic/) [@osca_basic].
 - [Single-cell best practices](https://www.sc-best-practices.org/) [@sc_best].

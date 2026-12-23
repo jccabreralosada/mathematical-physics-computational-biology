@@ -13,6 +13,22 @@ class M11Tests(unittest.TestCase):
         with self.assertRaises(ValueError):s.qc([-1],())
         with self.assertRaises(ValueError):s.normalize([0,0])
         self.assertEqual(s.normalize([1,3]),s.normalize([2,6]))
+    def test_measurement_controls(self):
+        self.assertEqual(s.captured_proportions([.5,.5],[.25,.75]),[.25,.75])
+        with self.assertRaises(ValueError):s.captured_proportions([.5,.5],[0,0])
+        self.assertEqual(s.collision_probability(3,4),.625)
+        self.assertEqual(s.collision_probability(5,4),1.)
+        self.assertEqual(s.collision_probability(0,4),0.)
+        self.assertEqual(s.csr_arrays([[0,4,0,0],[2,0,0,7],[0,0,0,3]]),([4,2,7,3],[1,0,3,3],[0,1,3,4]))
+        self.assertEqual(s.csr_arrays([[0,0],[0,2]]),([2],[1],[0,0,1]))
+        with self.assertRaises(ValueError):s.csr_arrays([[1],[2,0]])
+        for a,b in zip(s.ambient_profile([.16,.84],[.4,.6],.2),[.1,.9]):self.assertAlmostEqual(a,b)
+        with self.assertRaises(ValueError):s.ambient_profile([.2,.8],[.6,.4],.5)
+        with self.assertRaises(ValueError):s.ambient_profile([.2,.8],[.6,.4],1)
+        self.assertAlmostEqual(s.gaussian_affinities([1,2],1)[0],.8175744762)
+        self.assertAlmostEqual(sum(s.gaussian_affinities([1,2],1)),1)
+        self.assertAlmostEqual(s.fuzzy_union(.8,.5),.9)
+        with self.assertRaises(ValueError):s.fuzzy_union(-.1,.5)
     def test_graph(self):
         edges=[(0,1),(1,2),(2,0),(3,4),(4,5),(5,3)]
         self.assertEqual(s.modularity(edges,{i:i//3 for i in range(6)}),.5)

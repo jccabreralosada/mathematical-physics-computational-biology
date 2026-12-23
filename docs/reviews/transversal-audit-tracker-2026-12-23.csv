@@ -117,12 +117,12 @@ M10.U05.L01,Modelos de conteo: Poisson y binomial negativa,ok,ok,ampliacion_lote
 M10.U05.L02,"DESeq2, edgeR, limma-voom y expresión diferencial",ok,ok,ampliacion_lote_2f,cierre_academico_global_y_revision_integral_de_fuentes
 M10.U06.L01,"Visualización, efecto y evidencia biológica",ok,ok,ampliacion_lote_2f,cierre_academico_global_y_revision_integral_de_fuentes
 M10.U06.L02,Proyecto: contraste bulk control/enfermedad sintético,ok,ok,ampliacion_lote_2f,cierre_academico_global_y_revision_integral_de_fuentes
-M11.U01.L01,Transcriptómica de célula única y heterogeneidad,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M11.U01.L02,"Captura 10x, Smart-seq, códigos de barras y UMI",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M11.U02.L01,"Matrices dispersas, AnnData y metadatos",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M11.U02.L02,"Control de calidad, multipletes y ARN ambiental",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M11.U03.L01,"Normalización, HVG y escala",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M11.U03.L02,"PCA, t-SNE y UMAP",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
+M11.U01.L01,Transcriptómica de célula única y heterogeneidad,ok,ok,ampliacion_lote_2g,cierre_academico_global_y_revision_integral_de_fuentes
+M11.U01.L02,"Captura 10x, Smart-seq, códigos de barras y UMI",ok,ok,ampliacion_lote_2g,cierre_academico_global_y_revision_integral_de_fuentes
+M11.U02.L01,"Matrices dispersas, AnnData y metadatos",ok,ok,ampliacion_lote_2g,cierre_academico_global_y_revision_integral_de_fuentes
+M11.U02.L02,"Control de calidad, multipletes y ARN ambiental",ok,ok,ampliacion_lote_2g,cierre_academico_global_y_revision_integral_de_fuentes
+M11.U03.L01,"Normalización, HVG y escala",ok,ok,ampliacion_lote_2g,cierre_academico_global_y_revision_integral_de_fuentes
+M11.U03.L02,"PCA, t-SNE y UMAP",ok,ok,ampliacion_lote_2g,cierre_academico_global_y_revision_integral_de_fuentes
 M11.U04.L01,Grafo de vecinos y comunidades Leiden/Louvain,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
 M11.U04.L02,Marcadores y anotación de tipos celulares,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
 M11.U05.L01,Pseudobulk y unidad de inferencia,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica

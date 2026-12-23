@@ -17,6 +17,57 @@ def umi_distinct(m,b):
     if type(m) is not int or type(b) is not int or m<0 or b<1: raise ValueError('invalid counts')
     return b*(1-(1-1/b)**m)
 
+def captured_proportions(proportions, capture):
+    """Conditional type probabilities in an ideal capture model."""
+    if not proportions or len(proportions)!=len(capture) or any(not 0<=x<=1 for x in (*proportions,*capture)) or abs(sum(proportions)-1)>1e-10:
+        raise ValueError('valid proportions and capture probabilities required')
+    weights=[p*q for p,q in zip(proportions,capture)]
+    if sum(weights)==0: raise ValueError('no captured population')
+    return [w/sum(weights) for w in weights]
+
+def collision_probability(m,b):
+    """Probability of at least one collision for iid uniform UMI assignment."""
+    if type(m) is not int or type(b) is not int or m<0 or b<1:
+        raise ValueError('invalid counts')
+    if m>b: return 1.
+    from math import prod
+    return 1-prod(1-k/b for k in range(m))
+
+def csr_arrays(matrix):
+    """Canonical row-wise representation for a small dense count matrix."""
+    if not matrix or not matrix[0] or any(len(r)!=len(matrix[0]) for r in matrix):
+        raise ValueError('nonempty rectangular matrix required')
+    values=[];indices=[];indptr=[0]
+    for row in matrix:
+        qc(row,())
+        for j,x in enumerate(row):
+            if x:
+                indices.append(j);values.append(x)
+        indptr.append(len(values))
+    return values,indices,indptr
+
+def ambient_profile(observed,ambient,rho):
+    """Exact inversion under a known mixture; rejects impossible profiles."""
+    if not observed or len(observed)!=len(ambient) or not 0<=rho<1 or any(not 0<=x<=1 for x in (*observed,*ambient)) or any(abs(sum(x)-1)>1e-10 for x in (observed,ambient)):
+        raise ValueError('valid distributions and fraction required')
+    result=[(p-rho*a)/(1-rho) for p,a in zip(observed,ambient)]
+    if any(x< -1e-12 or x>1+1e-12 for x in result):
+        raise ValueError('incompatible mixture')
+    # Only floating point roundoff at the boundaries is removed.
+    return [min(1,max(0,x)) for x in result]
+
+def gaussian_affinities(distances,sigma):
+    """One normalized row of t-SNE high-dimensional affinities, no self."""
+    if not distances or not isfinite(sigma) or sigma<=0 or any(not isfinite(x) or x<0 for x in distances):
+        raise ValueError('finite nonnegative distances and positive scale required')
+    logs=[-.5*(x/sigma)**2 for x in distances]
+    peak=max(logs); weights=[exp(x-peak) for x in logs]
+    return [w/sum(weights) for w in weights]
+
+def fuzzy_union(u,v):
+    if not (0<=u<=1 and 0<=v<=1): raise ValueError('memberships must be in [0,1]')
+    return u+v-u*v
+
 def qc(row,mito=(9,)):
     if not row or any(type(x) is not int or x<0 for x in row): raise ValueError('nonnegative counts required')
     if len(set(mito))!=len(mito) or any(not 0<=i<len(row) for i in mito): raise ValueError('mito indexes')

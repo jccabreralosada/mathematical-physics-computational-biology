@@ -134,13 +134,20 @@
     "M11.U07.L02.O03"
   ],
   "source_ids": [
+    "anndata_concat",
+    "anndata_docs",
+    "diaz2012multi",
     "harmony2019",
     "osca_basic",
     "osca_multi",
+    "picelli2014",
     "sc_best",
+    "scanpy_hvg",
     "scanpy_pbmc",
     "scvi_guide",
-    "seurat_pbmc"
+    "seurat_pbmc",
+    "tsne2008",
+    "umap_guide"
   ],
   "project_ids": [
     "M11.P01"
@@ -400,5 +407,5 @@
     }
   ],
   "status": "in_review",
-  "content_version": "0.1.0"
+  "content_version": "0.2.0"
 }

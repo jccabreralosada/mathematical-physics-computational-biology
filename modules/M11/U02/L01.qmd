@@ -2,13 +2,13 @@
 id: "M11.U02.L01"
 title: "Matrices dispersas, AnnData y metadatos"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M11.U01.L02"]
 objectives: [{"id": "M11.U02.L01.O01", "level": "fundamental", "critical": true, "description": "Reconocer matriz de células por genes y metadatos"}, {"id": "M11.U02.L01.O02", "level": "rigorous", "critical": true, "description": "Calcular densidad y memoria dispersa"}, {"id": "M11.U02.L01.O03", "level": "advanced", "critical": false, "description": "Auditar capas y conservación de conteos"}]
-sources: ["osca_basic", "scanpy_pbmc", "seurat_pbmc"]
+sources: ["osca_basic", "scanpy_pbmc", "seurat_pbmc", "anndata_docs", "anndata_concat"]
 assets: ["assets/m11/l03.png"]
 labs: ["M11.LAB02"]
 disease_gates: []
@@ -37,9 +37,13 @@ bibliography: "../../../references/references.bib"
 ### 1. Motivación
 Una matriz de expresión celular suele tener muchas entradas cero. Un cero significa ausencia de conteo observado, no necesariamente ausencia biológica. La representación dispersa evita almacenar todos los ceros.
 
+Una matriz de conteos es una tabla de entidades y características, donde $x_{ig}$ significa conteo observado para célula i y gen g. Para una matriz de UMI, un valor no negativo entero representa identificadores distintos según el algoritmo de conteo. Un cero observado puede corresponder a ausencia de transcrito, captura incompleta o ausencia de lecturas informativas. Una característica que no pertenece a la anotación medida es un faltante distinto de cero. Aunque muchas entradas sean cero, no supongas automáticamente un modelo de inflación de ceros sin contrastarlo.
+
+Una matriz dispersa almacena explícitamente valores y su ubicación, con ceros implícitos. CSR permite recorrer filas consecutivas; CSC (compressed sparse column) organiza por columnas. Las operaciones por célula suelen convenir en CSR y las operaciones por gen a veces en CSC; elegir según tarea y memoria, sin cambiar la semántica.
+
 ### 2. Objetos
 AnnData suele organizar observaciones en filas (células) y variables en columnas (genes); obs y var contienen metadatos. SingleCellExperiment y Seurat suelen manejar genes por filas y células por columnas. Verificar orientación y correspondencia de IDs; no transponer a ciegas.
-![Comparación de matriz dispersa y almacenamiento CSR.](../../../assets/m11/l03.png){fig-alt="Comparación de matriz dispersa y almacenamiento CSR."}
+![Matriz con cuatro entradas no nulas, representable mediante CSR.](../../../assets/m11/l03.png){fig-alt="Tres filas y cuatro columnas con entradas no nulas 4, 2, 7 y 3; el texto describe sus valores, índices y punteros CSR."}
 
 ## Nivel riguroso
 
@@ -51,11 +55,26 @@ M_{\mathrm{CSR}}=8z+4(n+1),\qquad M_{\mathrm{densa}}=4ng.
 $$
 No incluye cabeceras, IDs ni copias temporales.
 
+**Lectura de la figura.** Las cuatro entradas no nulas de la matriz visible son 4 en C1/G2, 2 en C2/G1, 7 en C2/G4 y 3 en C3/G4. En CSR con índices de base cero:
+- values: 4, 2, 7, 3.
+- indices: 1, 0, 3, 3.
+- indptr: 0, 1, 3, 4.
+
+El intervalo desde el primer puntero de la fila hasta el siguiente (sin incluirlo) identifica entradas consecutivas de esa fila, por ejemplo C2 corresponde a las posiciones 1 y 2 del arreglo de valores. El último puntero es 4, el total almacenado. Sumas por fila: 4, 9 y 3. Para este ejemplo pequeño, memoria CSR 48 bytes, densa 48 bytes; no hay ahorro bajo el supuesto de enteros de 4 bytes. La figura representa las entradas de una matriz que luego puede almacenarse en CSR; no dibuja el formato interno del archivo. Si existen ceros explícitos almacenados, la cantidad z de entradas del formato puede superar el número de no ceros; eliminar duplicados y ceros explícitos cuando proceda.
+
+La condición de ahorro se obtiene de $8z+4(n+1)<4ng$, de modo que la densidad debe satisfacer
+$$
+\frac{z}{ng}<\frac12-\frac{n+1}{2ng}.
+$$
+No es universal: valores de 8 bytes o índices de 64 bits cambian el umbral; copias y operaciones densas pueden aumentar memoria transitoria.
+
 ### 4. Ejemplo
 Con 1000 células, 2000 genes y 100 000 no ceros, densidad 5 %, 804 004 bytes CSR frente a 8 millones densos. Para matrices densas la sobrecarga de índices puede superar almacenamiento directo.
 
 ### 5. Capas
 Mantener conteos enteros crudos separados de valores log-normalizados, coordenadas PCA, grafo y etiquetas. En AnnData la capa counts puede preservar conteos; no presuponer que X contiene datos crudos.
+
+Según la API AnnData, X es la matriz principal, obs y var alinean anotaciones unidimensionales de observaciones/variables, layers contiene matrices de la misma forma, obsm coordenadas por observación, obsp matrices pareadas de observaciones y uns metadatos generales [@anndata_docs]. Asigna una copia de X cruda a layers["counts"] antes de transformar X, no una referencia que pueda mutarse a la vez. Verifica igualdad gen por gen con la entrada de conteo antes y después de la transformación; tras selección de genes o células, compara con la misma selección del original. No presupongas que raw significa conteos: puede contener una matriz transformada guardada por el usuario.
 
 ### 6. Auditoría
 Comprobar IDs únicos, sumas, forma, tipo numérico, sin valores negativos en conteos, orden de genes y correspondencia donante. Guardar versión/anotación de identificadores. Unir por ID, no posición.
@@ -67,6 +86,8 @@ Evitar densificar matrices grandes sin estimar memoria. Sumas de filas usan disp
 
 ### 8. Aplicación
 Concatenar lotes por intersección puede perder genes; unión puede confundir ausencia de medición con cero. Documentar estrategia y anotación.
+
+**Caso aplicado: combinar dos bibliotecas inmunitarias ficticias con diferentes anotaciones.** A contiene G1/G2 con conteos de una célula (3,7), B contiene G1/G3 con conteos (5,5). Una unión exterior con ceros daría filas (3,7,0) y (5,0,5), en orden G1,G2,G3. La documentación de AnnData advierte que una unión exterior rellena con ceros cuando las matrices son dispersas [@anndata_concat]. La segunda fila no tiene G2 medido; un contraste de G2 7 contra cero sería espurio. La intersección G1 conserva conteos 3 y 5 pero pierde los otros genes; si normalizas sólo sobre G1 ambos se convierten en 100 % y ocultan diferencias. Conserva matriz original, manifiesto de características medidas, versión de referencia e identificadores de donante. Decide universo común para comparar, calcula totales antes/después de seleccionar y documenta faltantes por diseño. No reemplaces faltante de medición por ausencia biológica. Un contraste sobre dos células ni siquiera permite inferencia entre donantes.
 
 ### 9. Transferencia
 Examina los objetos de M06 y el formato H5AD de M07. Registra capas antes y después de normalizar.
@@ -88,6 +109,15 @@ Matriz de tres células por cuatro genes con cuatro no ceros: densidad un tercio
 <summary>Solución razonada</summary>
 
 400 000 y 16 404 bytes, densidad 2 %. No incluye metadatos ni sobrecargos.
+
+</details>
+
+**Problema adicional.** Para 3 células, 4 genes y una matriz con filas (0,2,0,0), (0,0,0,0), (1,0,0,3), construye los tres arreglos CSR.
+
+<details>
+<summary>Solución razonada adicional</summary>
+
+values=(2,1,3), indices=(1,0,3), indptr=(0,1,1,3). Los dos punteros centrales iguales representan una fila sin entradas almacenadas. Las sumas por fila son 2,0,4; la fracción mitocondrial de la fila nula no se define.
 
 </details>
 

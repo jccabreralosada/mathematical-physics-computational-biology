@@ -26,6 +26,8 @@ title: "Medición celular y representación"
 
 ## Transferencia
 
+Separa donante, biblioteca y barcode; deriva la mezcla y el sesgo de captura; distingue colisiones UMI de copias por PCR. Explica denominadores y unidades.
+
 Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u01) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
 
 <!-- study-navigation:start -->
