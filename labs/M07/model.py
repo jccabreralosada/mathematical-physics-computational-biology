@@ -55,6 +55,11 @@ def expected_errors(scores):
     if not scores or any(not 0<=x<=93 for x in scores): raise ValueError("Invalid quality")
     return sum(10**(-q/10) for q in scores)
 
+def any_error_independent(scores):
+    """Probability of at least one error, assuming calibrated independent errors."""
+    expected_errors(scores)  # validate the same restricted Phred range
+    return 1-prod(1-10**(-q/10) for q in scores)
+
 def gc_summary(s):
     s=sequence(s); c=Counter(s); g=c['G']+c['C']; n=len(s)-c['N']
     return {'known':g/n if n else None,'bounds':(g/len(s),(g+c['N'])/len(s))}
@@ -70,6 +75,26 @@ def bed_to_gff(s,e):
 def overlap(a,b):
     if any(not 0<=s<=e for s,e in (a,b)): raise ValueError("Invalid BED")
     return max(0,min(a[1],b[1])-max(a[0],b[0]))
+
+def union_overlap(query, intervals):
+    """Length covered by union; all BED intervals already on same reference/strand."""
+    overlap(query, query)
+    clipped=[]
+    for s,e in intervals:
+        if overlap(query,(s,e)):
+            clipped.append((max(query[0],s),min(query[1],e)))
+    total=0
+    end=query[0]
+    for s,e in sorted(clipped):
+        total+=max(0,e-max(s,end))
+        end=max(end,e)
+    return total
+
+def retain_mapping(flag, mapq, minimum=30):
+    """Illustrative record filter, not a universal variant-calling rule."""
+    if not isinstance(flag,int) or not 0<=flag<=65535 or not 0<=mapq<=255 or not 0<=minimum<=254:
+        raise ValueError("Invalid flag or mapping quality")
+    return not flag & (4|256|1024|2048) and mapq!=255 and mapq>=minimum
 
 def cigar_consumption(cigar):
     terms=re.findall(r'([1-9][0-9]*)([MIDNSHP=X])',cigar)
@@ -89,6 +114,14 @@ def ppm(obs,ref):
 def validate_axes(matrix,obs,var):
     return bool(obs and var and len(set(obs))==len(obs) and len(set(var))==len(var)
           and len(matrix)==len(obs) and all(len(row)==len(var) for row in matrix))
+
+def reorder_rows(matrix, source_ids, target_ids):
+    """Exact one-to-one key alignment; a partial join must be reported separately."""
+    if (len(matrix)!=len(source_ids) or len(set(source_ids))!=len(source_ids)
+        or len(set(target_ids))!=len(target_ids) or set(source_ids)!=set(target_ids)):
+        raise ValueError("IDs do not define a complete unique correspondence")
+    by_id=dict(zip(source_ids,matrix))
+    return [by_id[key] for key in target_ids]
 
 @dataclass
 class Alignment:

@@ -17,7 +17,7 @@ title: "Terminal, archivos y bases biológicas"
 
 ## Síntesis y transferencia
 
-Distinguir terminal, shell, archivos y permisos; Construir flujos con filtros y estados de salida; Validar entradas y reproducibilidad sin perder originales; Distinguir gen, transcrito, proteína y registro; Comparar bases primarias, referencias y anotaciones; Documentar procedencia y evitar inferencias por identificador. Verifica los ejercicios y realiza la práctica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+Distinguir terminal, shell, archivos y permisos; Construir flujos con filtros y estados de salida; Validar entradas y reproducibilidad sin perder originales; Distinguir gen, transcrito, proteína y registro; Comparar bases primarias, referencias y anotaciones; Documentar procedencia y evitar inferencias por identificador. Compara conteos por registro y por donante, y distingue cobertura, asignación única y ambigüedad de catálogos versionados. Verifica los ejercicios y realiza la práctica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
 <!-- study-navigation:start -->
 

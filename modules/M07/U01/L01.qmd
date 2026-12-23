@@ -2,7 +2,7 @@
 id: "M07.U01.L01"
 title: "Bash, archivos y flujos verificables"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -44,14 +44,14 @@ Una ruta absoluta empieza en la raíz del sistema; una relativa se interpreta de
 
 ```bash
 pwd
-mkdir -p practica_m07
-cd practica_m07
+work=$(mktemp -d)
+cd "$work"
 printf '>s1\nACGT\n>s2\nAAGT\n' > ejemplo.fa
 ls -l ejemplo.fa
 wc -l ejemplo.fa
 ```
 
-La redirección de salida con > reemplaza un archivo existente; > usado aquí solo crea el archivo de ejercicio. >> agrega. No confundas número de líneas con número de secuencias.
+La redirección de salida con > reemplaza un archivo existente; aquí es seguro porque mktemp crea una carpeta nueva. En otra carpeta verifica primero el destino o usa `set -C` para evitar sobrescrituras accidentales. >> agrega. No confundas número de líneas con número de secuencias.
 
 ![Flujo de archivos: entrada intacta, parser, validación, resultado y registro de procedencia.](../../../assets/m07/l01.png){fig-alt="Flujo de archivos: entrada intacta, parser, validación, resultado y registro de procedencia."}
 
@@ -67,7 +67,7 @@ grep -c '^>' ejemplo.fa
 grep '^>' ejemplo.fa | cut -c2-
 ```
 
-El ancla ^ de una expresión regular exige inicio de línea; no representa exponenciación en este contexto. pipefail hace que una etapa fallida del flujo produzca estado no cero, incluso si la última termina bien. grep devuelve 1 cuando no encuentra coincidencias, lo que no siempre significa error de lectura.
+El ancla ^ de una expresión regular exige inicio de línea; no representa exponenciación en este contexto. pipefail hace que una etapa fallida del flujo produzca estado no cero, incluso si la última termina bien. grep devuelve 1 cuando no encuentra coincidencias, y 2 ante un error habitual de ejecución o lectura. Un archivo vacío y uno inexistente no deben convertirse indistintamente en cero registros.
 
 ### 4. Filtrar sin cambiar semántica
 
@@ -75,7 +75,7 @@ Separar texto con cut funciona para delimitadores regulares, no para cualquier a
 
 ### 5. Complejidad del flujo
 
-Sea un archivo con $N$ bytes y registros de longitud máxima $L$. Leerlo secuencialmente requiere tiempo al menos proporcional a $N$ si se inspecciona cada byte; un contador de registros mantiene memoria constante aparte del búfer. Un parser que guarda un registro usa memoria proporcional a $L$. Ordenar todo por secuencia puede requerir almacenamiento adicional. No deduzcas tiempo de CPU solo del tamaño: compresión y disco cambian constantes.
+Sea un archivo con $N$ bytes y registros de longitud máxima $L$. Leerlo secuencialmente requiere tiempo al menos proporcional a $N$ si se inspecciona cada byte; un contador de registros mantiene memoria constante aparte del búfer. Un parser que guarda un registro usa memoria proporcional a $L$. Un contador que además verifica unicidad exacta requiere almacenar identificadores (o un índice externo); el parser docente devuelve un diccionario de todas las secuencias y, por tanto, no tiene memoria constante ni es apropiado para archivos gigantes. Ordenar todo por secuencia puede requerir almacenamiento adicional. No deduzcas tiempo de CPU solo del tamaño: compresión y disco cambian constantes.
 
 ### 6. Script reproducible
 
@@ -100,7 +100,21 @@ La huella SHA-256 identifica bytes, no significado biológico. Una secuencia FAS
 
 ### 8. Aplicación biológica
 
-Una lista sintética de secuencias de varios donantes puede contener varias lecturas de un individuo. La terminal permite procesarlas, pero no justifica tratar lecturas como donantes independientes. No enviar secuencias humanas, datos de pacientes ni identificadores privados a servicios externos.
+Supón que se estudia un motivo de secuencia en bibliotecas ficticias de dos donantes D1 y D2. Se quiere estimar cuántas lecturas se recuperaron por donante antes de buscar el motivo, no inferir abundancia biológica a partir de líneas de texto. En una nueva carpeta de práctica:
+
+```bash
+work=$(mktemp -d)
+cd "$work"
+printf '>r1\nAC\nGT\n>r2\nAA\n>r3\nGC\n' > "D1.fa"
+printf '>r1\nATGC\n' > "D2.fa"
+for f in D1.fa D2.fa; do
+    grep -c '^>' "$f"
+done
+```
+
+El resultado es 3 y 1 (cuatro registros totales); D1 tiene siete líneas y D2 dos. El primer identificador se repite entre archivos, por lo que la clave conjunta debe incluir el archivo/donante. D1 aporta 75 % de las lecturas, pero los dos donantes aportan una unidad experimental cada uno. Si todas las lecturas D1 contienen el motivo y ninguna D2, la proporción ponderada por lecturas es 3/4 y la media de proporciones por donante es 1/2. Ninguna de las cifras estima por sí sola prevalencia poblacional.
+
+Control: añade a una copia un encabezado sin secuencia. El contador aumenta en uno, pero el parser FASTA del laboratorio rechaza ese registro. Comprueba además la huella de los originales antes y después y prueba un nombre inexistente (estado no cero). Si falla una biblioteca, repórtala como no evaluable, no como ausencia del motivo. La figura muestra esa separación entre contar, validar y registrar. No enviar secuencias humanas, datos de pacientes ni identificadores privados a servicios externos.
 
 ### 9. Transferencia
 
@@ -124,6 +138,15 @@ Si un FASTA de tres registros tiene secuencias de 2, 3 y 1 líneas, ¿cuántas l
 <summary>Solución razonada</summary>
 
 Hay nueve líneas (tres encabezados más seis líneas de secuencia). Contar encabezados detecta registros, pero para detectar uno vacío se necesita un parser que compruebe que entre encabezados exista al menos una base.
+
+</details>
+
+**Control adicional.** ¿Por qué reportar cero lecturas de un archivo inexistente distorsiona una comparación entre donantes?
+
+<details>
+<summary>Solución razonada</summary>
+
+Cero es un resultado observado; inexistente implica que no se observó la biblioteca. Distingue estado de salida, validación del registro y denominador de donantes.
 
 </details>
 

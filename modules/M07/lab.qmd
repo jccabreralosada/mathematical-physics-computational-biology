@@ -18,13 +18,19 @@ Descarga en una carpeta [M07.ipynb](../../labs/M07/M07.ipynb), [model.py](../../
 
 En una carpeta de práctica, crea un FASTA con dos registros según U01.L01. Usa Bash para contar encabezados y Python para parsear las secuencias. Comprueba que una secuencia partida en líneas se recupera entera y que un encabezado duplicado se rechaza. Diseña una ficha ficticia de procedencia con IDs y versiones distintas para gen/transcrito/proteína. No consultar datos privados.
 
+Reproduce el ejemplo de dos donantes de U01.L01: 3 y 1 registros, 75 % de lecturas del primero, media por donante 50 % bajo el escenario de motivos. Verifica originales, encabezado vacío y error de archivo ausente. Para U01.L02, construye los tres pares consulta–candidato a partir de las tres consultas; conserva la consulta sin correspondencia. Reporta cobertura 2/3, unívoca 1/3 y ambigua 1/3. Repetir con catálogo que resuelva q1 de forma única muestra sensibilidad a versión.
+
 ## U02: calidad y coordenadas {#u02}
 
 Ejecuta el parser FASTQ sobre @r, secuencia AC, separador + y II. La calidad es 40,40; error esperado 0,0002. Cambia la longitud de calidad y verifica fallo. Calcula GC de GGNN: 1 en conocidas y rango [0,5;1] sobre total. Convierte GFF 3–5 a BED [2,5); vuelve a GFF y calcula intersección con [4,8): una base.
 
+Calcula errores esperados Q10/Q30 (0,101) y probabilidad independiente de algún error (0,1009). Para la biblioteca B (50 Q10, 50 Q30), verifica 5,05 errores esperados y 50 bases retenidas al umbral 20. En coordenadas, ejecuta `union_overlap((12,18),[(14,20),(10,16),(14,20)])`: 6, no 8 ni 12. Repite con un intervalo adyacente y con un contig no compatible (debe excluirse antes de llamar a la función).
+
 ## U03: formatos especializados {#u03}
 
 Para CIGAR 3M1I2M1D2M, el consumo en lectura y referencia es (8,8); con POS 10, BED [9,17). Añade un recorte suave y comprueba que solo cambia lectura. Inspecciona el ejemplo VCF del módulo; explica REF, ALT, GT y FILTER. Para un espectro artificial calcula ppm (500,001 frente a 500: 2 ppm); valida la matriz de dos observaciones por tres variables del ejemplo. Dibuja el árbol Newick de la lección y calcula distancia A–C. Los ejercicios de formato son fragmentos interpretativos; no se implementan lectores completos de BAM, CRAM, mzML, H5AD ni Newick.
+
+Usa los seis registros de U03.L01 con `retain_mapping` para reproducir 1/2 y 2/3 a MAPQ 30 y 10. Prueba FLAG 272, suplementario 2048 y MAPQ 255. No es un llamador. Reordena señales D2,D1 a D1,D2 con `reorder_rows`, detecta ID faltante o repetido; si hay D3 sin células, registra la unión parcial como dos de tres donantes. Para el espectro, compara intensidades normalizadas al máximo y a la suma; para el árbol, distancia A–C 0,8 frente a topología sin escala.
 
 ## U04: alineamiento exacto {#u04}
 

@@ -17,7 +17,7 @@ title: "Secuencias y coordenadas genómicas"
 
 ## Síntesis y transferencia
 
-Interpretar registros y alfabetos de secuencias; Calcular composición y probabilidad de error Phred; Validar longitudes, calidad y procedencia de registros; Distinguir intervalos cerrados y semiabiertos; Transformar coordenadas sin error de una base; Interpretar anotaciones y comprobar intersecciones. Verifica los ejercicios y realiza la práctica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+Interpretar registros y alfabetos de secuencias; Calcular composición y probabilidad de error Phred; Validar longitudes, calidad y procedencia de registros; Distinguir intervalos cerrados y semiabiertos; Transformar coordenadas sin error de una base; Interpretar anotaciones y comprobar intersecciones. Transforma calidad a probabilidad antes de agregar; contrasta cobertura por unión de exones con sumas duplicadas. Verifica los ejercicios y realiza la práctica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
 <!-- study-navigation:start -->
 

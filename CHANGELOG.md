@@ -173,3 +173,7 @@
 - Amplía cinco lecciones de identificación, FDR, contraste, confianza estructural y proyecto; refuerza la lección de cuantificación con sensibilidad a faltantes.
 - Añade controles de asignación de picos, señuelos, diseño, incertidumbre, procedencia y geometría; corrige separación del título de nivel avanzado en tres lecciones anteriores de M12. Rediseña diagrama del proyecto para ancho estrecho.
 - Las 10 lecciones M12 cuentan con ampliación registrada, no cierre académico; conserva currículo, IDs, horas, objetivos, puertas, fixture y estados.
+
+## 2026-12-23 — auditoría transversal, etapa 2: lote 3a M07.U01–U03
+- Amplía seis lecciones de archivos, catálogos, calidad, coordenadas, alineamientos y formatos especializados con aplicaciones cuantitativas, controles e interpretación.
+- Complementos, notebook, pruebas, fuentes y dos diagramas adaptados a lectura estrecha; conserva V3.1, IDs, objetivos, horas, puertas, proyecto y estados.
