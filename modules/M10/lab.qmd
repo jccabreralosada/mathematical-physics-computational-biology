@@ -26,6 +26,25 @@ POS 2, CIGAR 4M6N3M: comprueba siete bases observadas, 13 posiciones de referenc
 
 Ejecuta `abundance([100,100],[1000,2000])`, longitudes en bases; verifica sumas de CPM y TPM. Para matriz de tres genes con conteos (10,20), (20,40), (40,80), calcula factores y normaliza. Añade gen con cambio grande y compara con ajuste de total. Prueba matriz sin genes positivos en todos los samples: el método clásico debe fallar explícitamente. Explica cómo TMM corrige composición y por qué conteos originales conservan su estructura de varianza en el GLM.
 
+### Controles cuantitativos transversales U01–U03
+
+~~~python
+from model import qc_rates, responsibilities, abundance, size_factors, normalized
+rates = qc_rates([(100,95,90),(900,800,450)])
+assert abs(rates[1]-.54) < 1e-12
+assert qc_rates([(10,0,0)]) == (0,0,None)
+r = responsibilities([.75,.25],[.1,.3])
+assert all(abs(x-.5) < 1e-12 for x in r)
+assert abundance([100,300],[1000,1000])['tpm'] == [250000,750000]
+mat = [[100,200],[100,200],[100,1600]]
+sf = size_factors(mat)
+norm = normalized(mat,sf)
+assert abs(sf[1]/sf[0]-2) < 1e-12
+assert abs(norm[2][1]/norm[2][0]-8) < 1e-12
+~~~
+
+Explica por qué la fracción asignada condicional es indefinida sin mapeos, cómo una emisión menos probable altera reparto entre transcritos y por qué la expresión relativa de A desciende al aumentar B. La mediana de cocientes conserva cambios relativos a genes de referencia, no garantiza escala absoluta. Estos controles verifican las ecuaciones docentes; no ejecutan STAR, featureCounts, Salmon ni edgeR.
+
 ## U04: diseño y PCA {#u04}
 
 Usa `full_rank` en diseño con intercepto y columnas independientes condición/lote; contrasta matriz con columnas idénticas. Calcula PCA manual para matriz centrada de U04.L02 y revisa en R el archivo pca.csv. Compara coloreado por condición y lote. No usar PCA de genes seleccionados por significación como confirmación independiente.

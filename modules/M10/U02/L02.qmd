@@ -2,13 +2,13 @@
 id: "M10.U02.L02"
 title: "Cuantificación por genes y transcritos: featureCounts y Salmon"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M10.U02.L01"]
 objectives: [{"id": "M10.U02.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir conteo de genes y estimación de transcritos"}, {"id": "M10.U02.L02.O02", "level": "rigorous", "critical": true, "description": "Calcular asignación ambigua y expectativa"}, {"id": "M10.U02.L02.O03", "level": "advanced", "critical": false, "description": "Evaluar evidencia de isoformas y métodos alternativos"}]
-sources: ["featurecounts_docs", "salmon_docs", "galaxy_rna", "rnaseq_workflow"]
+sources: ["salmon_formats", "featurecounts_docs", "salmon_docs", "galaxy_rna", "rnaseq_workflow"]
 assets: ["assets/m10/l04.png"]
 labs: ["M10.LAB02"]
 disease_gates: []
@@ -37,6 +37,8 @@ bibliography: "../../../references/references.bib"
 ### 1. Motivación
 Cuantificar pregunta cuánta evidencia se asigna a una característica molecular. featureCounts resume alineamientos en características anotadas. Salmon estima abundancia de transcritos usando compatibilidad de fragmentos y modelos de sesgos; su salida incluye conteos estimados y longitud efectiva.
 
+Una característica es un intervalo anotado (feature) asociado a un identificador. featureCounts permite agrupar exones por gen (meta-feature): una lectura que atraviesa dos exones del mismo gen aporta una unidad a ese gen bajo la regla de conteo estricto, no dos. Si intersecta genes diferentes, la regla predeterminada puede dejarla sin asignar; habilitar asignación múltiple cambia el estimando y la suma. Para paired-end, la unidad fragmento exige ambos mates identificados y la opción apropiada de conteo de pares; consulta la versión instalada [@featurecounts_docs, Summarizing reads at gene level y paired-end]. Un conteo cero significa ninguna evidencia asignada bajo el método, no ausencia demostrada de moléculas. Distingue archivos de cuantificación y tablas de motivos de no asignación.
+
 ### 2. Unidad
 En paired-end, ambos mates pertenecen a un fragmento. Se puede contar fragmentos, no sumar automáticamente dos lecturas por fragmento. Exones compartidos por isoformas pueden apoyar un gen sin identificar un transcrito único. Multi-mapping significa varias ubicaciones; multi-overlap significa una ubicación que intersecta varias características.
 
@@ -57,11 +59,31 @@ Totales 45 y 15. Conserva 60 fragmentos equivalentes; el reparto no ofrece certe
 ### 4. Iteración
 En un modelo de mezcla, dato x tiene probabilidad $\sum_t\pi_t f_t(x)$. Responsabilidades proporcionales a $\pi_t f_t(x)$ normalizadas por suma; actualización de pesos como promedio de responsabilidades. Esto introduce EM (expectation-maximization, esperanza-maximización). Es modelo docente; Salmon usa métodos y correcciones adicionales.
 
+Derivemos la responsabilidad en el modelo de mezcla. Sea $x_i$ el fragmento observado, $Z_i$ el transcrito origen desconocido, $\pi_t=P(Z_i=t)$ con suma 1, y $f_t(x_i)=P(x_i\mid Z_i=t)$ para una biblioteca discretizada. Por Bayes la probabilidad condicional es
+
+$$
+r_{it}=P(Z_i=t\mid x_i)
+=\frac{\pi_t f_t(x_i)}{\sum_u\pi_u f_u(x_i)}.
+$$
+
+Siempre que el denominador sea positivo, las responsabilidades suman 1 para cada fragmento. Con variables latentes indicadoras y parámetros de emisión fijos, la esperanza de la log-verosimilitud completa que depende de los pesos es
+
+$$
+Q(\pi)=\sum_t c_t\ln\pi_t,
+\qquad c_t=\sum_i r_{it}.
+$$
+
+Para una solución interior, la función de Lagrange agrega $\lambda(1-\sum_t\pi_t)$; derivar respecto a cada peso da $c_t/\pi_t-\lambda=0$. Sumando $\pi_t=c_t/\lambda$ se obtiene $\lambda=n$, el número de fragmentos. Así, en maximización $\pi_t^{\mathrm{nuevo}}=c_t/n$. La concavidad de log garantiza máximo sobre simplex; si $c_t=0$, admite peso cero en el borde. Esta derivación no demuestra convergencia a un único reparto: pesos iniciales cero pueden quedar en cero y transcritos indistinguibles admiten varias soluciones.
+
+Para 30 y 10 inequívocos más 20 compartidos, con emisiones iguales para los compartidos, la proporción inicial 0,75/0,25 produce conteos 45/15, cuya normalización devuelve 0,75/0,25. Con emisiones distintas, por ejemplo $f_1(x)=0{,}1$, $f_2(x)=0{,}3$, y pesos de 0,75/0,25, ambos productos son 0,075: responsabilidades de 0,5. Compatibilidad no significa idéntica probabilidad de muestreo. Salmon incorpora modelos adicionales de generación de fragmentos y sesgos; la demostración solo corresponde al modelo explícito.
+
 ### 5. Conteo
 Para conteo de genes por alineamientos, preparar GTF/GFF y BAM con versiones iguales, definir feature (exón), atributo agrupador (`gene_id`), hebra, pares y reglas de ambigüedad. No interpretar filas no asignadas como expresión cero del gen.
 
 ### 6. Cuantificación transcriptómica
 Salmon usa referencia de transcritos e índice; reportar compatibilidades, longitud efectiva, conteos estimados y TPM. Para análisis a nivel gen con Bioconductor, tximport resume transcritos y maneja longitudes/offsets según estrategia; no introducir TPM directamente como conteo crudo en DESeq2.
+
+En cuantificación, la longitud efectiva representa oportunidades de muestrear fragmentos. En el caso ideal de un transcrito de longitud $L$ y fragmentos fijos de longitud $F\le L$, hay $L-F+1$ posiciones iniciales. Si $L<F$, no hay ningún fragmento completo posible bajo ese modelo. Con distribución de longitudes deben ponderarse esas posibilidades; otros sesgos de secuencia alteran la oportunidad. El archivo quant.sf de Salmon informa identificador de transcrito, longitud, longitud efectiva, TPM y NumReads (conteo estimado, posiblemente fraccionario); metadatos de ejecución permiten examinar compatibilidad y sesgos [@salmon_formats, Quantification file y Auxiliary files]. No redondear conteos sin estrategia justificada ni confundir pesos de mezcla con proporciones moleculares antes de corregir longitud.
 
 ## Nivel avanzado
 
@@ -70,6 +92,8 @@ Si dos transcritos tienen exactamente mismos fragmentos compatibles, el modelo p
 
 ### 8. Aplicación
 Genes de señalización pueden tener isoformas con función distinta. Un cambio de conteo a nivel gen no demuestra cambio de empalme ni cuál isoforma varió.
+
+**Caso aplicado: cambio de isoformas sin cambio del gen total.** Una muestra control tiene 60 fragmentos exclusivos de isoforma A, 20 de B y 20 compartidos; una estimulada tiene 20 de A, 60 de B y los mismos 20 compartidos. Con igual oportunidad de muestreo y el modelo simplificado, los conteos estimados son 75/25 y 25/75. Ambos totales son 100. featureCounts a nivel de gen podría informar el mismo conteo mientras los estimadores transcriptómicos muestran una inversión. Si A contiene un dominio de unión y B no, esa inversión inspira una hipótesis funcional; no demuestra cambio de proteína porque traducción, degradación y rutas alternativas no se midieron. Si la longitud efectiva de A duplica a B, la proporción de fragmentos no es la proporción molecular. Analiza replicación biológica, anotación, cobertura de regiones exclusivas, incertidumbre de cuantificación y composición de células; usa métodos de contraste de uso diferencial de transcritos con corrección por multiplicidad. Si no hay fragmentos exclusivos ni probabilidades de emisión diferentes, reporta el gen agregado o una clase de equivalencia, no una isoforma ganadora.
 
 ### 9. Transferencia
 Compara conteo único estricto y asignación probabilística en ejemplo. Describe qué decide el programa frente a qué observó el instrumento.
@@ -90,6 +114,15 @@ Un transcrito tiene 12 inequívocos y otro 4; 8 ambiguos, mismo modelo. Calcula 
 <summary>Solución razonada</summary>
 
 6 y 2; totales 18 y 6. Sin evidencia exclusiva, proporción inicial arbitraria puede determinar reparto, no datos; reportar no identificabilidad.
+
+</details>
+
+En una biblioteca con dos transcritos compatibles para todas las lecturas y emisiones idénticas, ¿qué ocurre si se inicializa el algoritmo con pesos 0,2 y 0,8? ¿Y si se utilizan 0,7 y 0,3? Calcula las responsabilidades y explica si más iteraciones resuelven el problema.
+
+<details>
+<summary>Solución razonada adicional</summary>
+
+Como las emisiones son iguales, se cancelan en la fórmula de Bayes y las responsabilidades coinciden con cada peso inicial. Para n fragmentos los conteos esperados son 0,2n y 0,8n, o 0,7n y 0,3n. La actualización reproduce esos mismos pesos. Ambas inicializaciones dan idéntica probabilidad marginal para todo fragmento. Se puede estimar el total sin identificar la proporción; se necesita evidencia asimétrica, no más iteraciones.
 
 </details>
 

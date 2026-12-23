@@ -2,13 +2,13 @@
 id: "M10.U02.L01"
 title: "Alineamiento con splicing: STAR y HISAT2"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M10.U01.L02"]
 objectives: [{"id": "M10.U02.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir genoma, transcriptoma y uniones exónicas"}, {"id": "M10.U02.L01.O02", "level": "rigorous", "critical": true, "description": "Calcular operaciones de alineamiento con intrones"}, {"id": "M10.U02.L01.O03", "level": "advanced", "critical": false, "description": "Evaluar orientación, versiones y ambigüedad"}]
-sources: ["star_docs", "hisat_docs", "galaxy_rna"]
+sources: ["hts_specs", "star_manual", "star_docs", "hisat_docs", "galaxy_rna"]
 assets: ["assets/m10/l03.png"]
 labs: ["M10.LAB02"]
 disease_gates: []
@@ -37,6 +37,8 @@ bibliography: "../../../references/references.bib"
 ### 1. Motivación
 En eucariotas, el ARN maduro suele carecer de intrones. Splicing (empalme) une exones produciendo un transcrito. Una lectura que cruza una unión exón-exón no coincide como una cadena continua con la referencia genómica; un alineador consciente de empalme representa salto intrónico.
 
+El pre-ARN mensajero (pre-mRNA) se transcribe a partir del ADN; durante maduración, el espliceosoma (complejo de ARN y proteínas) reconoce señales de empalme, corta regiones intrónicas y liga exones. Un gen puede producir varios transcritos por selección alternativa de exones o sitios de empalme. El genoma conserva intrones y el transcriptoma contiene las secuencias de transcritos expresados; una referencia transcriptómica anotada solo contiene las isoformas incluidas en ella. Una lectura puede cruzar uniones que no están en esa anotación; una unión observada no reconstruye por sí sola la estructura completa del ARN. Una biblioteca de RNA total puede contener también pre-ARN, por lo que leer una región intrónica no prueba retención de intrón. La distinción genoma-transcriptoma sirve para elegir referencia según estimando.
+
 ### 2. Referencias
 STAR (Spliced Transcripts Alignment to a Reference) y HISAT2 emplean estrategias de búsqueda para alineamientos con empalme. Requieren genoma, índice y, cuando se usa, anotación compatible. Diferencian uniones conocidas de nuevas evidencias; no concluyen función de isoforma.
 
@@ -54,6 +56,10 @@ $$
 
 Para POS 2 (base 1), las bases de referencia observadas son 2–5 y 12–14; intervalo 2–14 incluye posiciones no observadas. No tratar N como seis bases secuenciadas.
 
+En CIGAR, $M$ puede incluir coincidencias y sustituciones; los símbolos = y X distinguen esas categorías. I consume lectura pero no referencia; D consume referencia pero no lectura e indica deleción del alineamiento, distinta de la región omitida N. S consume lectura sin alinear bases (recorte suave). La posición POS de SAM es base 1 y corresponde al extremo izquierdo de la referencia, incluso para una lectura de hebra inversa. Si se inicia en POS 101 y CIGAR es 3S8M2I5M100N7M1D4M, la longitud de lectura es 29 y el tramo de referencia 125. Los bloques M ocupan 101–108, 109–113, 214–220 y 222–225: 24 posiciones con bases alineadas; la inserción no tiene coordenadas propias de referencia, N ocupa 114–213, D ocupa 221. La cabecera, bandera de hebra y referencia son necesarias para reconstruir la interpretación biológica [@hts_specs, SAM v1, sección CIGAR].
+
+El alineador debe encontrar pares de anclajes (subsecuencias de lectura alineables) situados en orden y orientación coherentes, permitir un salto intrónico y comparar puntuaciones de candidatos. STAR usa búsqueda de semillas y extensión/ensamblaje de segmentos; HISAT2 usa índices FM jerárquicos basados en grafos, que permiten búsquedas locales y globales [@hisat_docs, What is HISAT2?]. No es necesario reconstruir los índices de producción a mano: el algoritmo conceptual es generar candidatos, penalizar discrepancias e inserciones/deleciones y evaluar soporte de unión según el modelo, manteniendo candidatos ambiguos. Para anclajes de 8 nt, una secuencia ideal uniforme tiene $4^8$ posibilidades; en una referencia de un millón de ventanas se esperan unas 15 coincidencias de una palabra especificada incluso sin homología. Los motivos repetidos agravan la ambigüedad. Un anclaje de cuatro bases del ejemplo CIGAR es solo didáctico, no evidencia suficiente de empalme real.
+
 ### 4. Orientación
 En biblioteca con información de hebra (stranded), orientación ayuda a distinguir genes solapados en hebras opuestas. Si se declara protocolo incorrecto, asignaciones pueden caer sin que la lectura sea mala. Inferir y contrastar protocolo con genes no ambiguos y metadatos.
 
@@ -65,11 +71,15 @@ Examinar número de fragmentos que respaldan una unión, anclajes a ambos lados,
 
 ## Nivel avanzado
 
+En STAR, la tabla de uniones SJ.out.tab registra extremos intrónicos, hebra inferida, motivo, estado de anotación, conteos de lecturas con mapeo único y múltiple y longitud de anclaje máxima. En modo de dos pasadas, la anotación de la segunda puede incluir uniones detectadas en la primera. Consulta el manual de la versión instalada y valida sus coordenadas [@star_manual, Output splice junctions]. No interpretes la suma de lecturas de varias uniones como número de transcritos completos: una misma lectura puede respaldar varias uniones. Compara perfiles por muestra bajo idéntico índice y parámetros; una posible unión no canónica requiere mayor escrutinio, no exclusión automática.
+
 ### 7. Generalización
 La asignación de transcritos muy similares no puede determinarse solo con lectura compartida. Lecturas largas y pares pueden aportar contexto, pero también sesgos. La elección de alineador depende de objetivo, recursos y evidencia.
 
 ### 8. Aplicación
 Un cambio en uso de isoformas puede afectar dominios proteicos, pero RNA-seq agregado no prueba traducción o función.
+
+**Caso aplicado: un exón alternativamente incluido en una señalización inmunitaria hipotética.** Considera exones E1, E2, E3, dos posibles ARN (E1–E2–E3 y E1–E3). En un control se detectan 30 lecturas únicas que cruzan E1–E2, 28 en E2–E3, 12 en E1–E3; bajo estímulo, 15, 16 y 35. Si se usa el promedio de las dos uniones de inclusión como soporte docente, se obtienen 29 y 15,5; la fracción descriptiva de inclusión es $29/(29+12)$ (0,707) y $15{,}5/(15{,}5+35)$ (0,307). Esto no constituye una estimación calibrada de porcentaje de inclusión (PSI, percent spliced in): longitudes efectivas, mapeabilidad, protocolo y abundancia afectan la oportunidad de observar cada unión, y puede haber isoformas adicionales. Una discrepancia fuerte entre dos uniones de inclusión pide examinar otras estructuras y cobertura. Para inferencia, analizar donantes independientes, anclajes, mapeo múltiple y un modelo de uso de exones/uniones, con incertidumbre y control de multiplicidad. Validar por métodos independientes; no concluir función proteica ni enfermedad.
 
 ### 9. Transferencia
 Construye manualmente CIGAR para dos exones separados por intrón. Revisa M08 U04 y calcula qué posiciones se cuentan.
@@ -90,6 +100,15 @@ POS 4, CIGAR 2M3N4M. Calcula posiciones cubiertas y longitud de lectura.
 <summary>Solución razonada</summary>
 
 Cubre 4–5 y 9–12; longitud 6, intervalo de referencia 4–12 (9 posiciones). Intrón 6–8 no observado.
+
+</details>
+
+Una lectura desde POS 20 tiene CIGAR 2S5M1I4M50N6M2D3M. Calcula longitud, intervalo genómico, salto, posiciones que cubren las bases y significado de D frente a N.
+
+<details>
+<summary>Solución razonada adicional</summary>
+
+Lectura: 2+5+1+4+6+3 = 21 bases; referencia: 5+4+50+6+2+3 = 70 posiciones (20–89). Bloques alineados: 20–24, 25–28, 79–84 y 87–89. Las posiciones 29–78 son omitidas; las 85–86 corresponden a D. Se observan 18 bases alineadas a referencia. I y S no consumen posiciones de referencia. D es una deleción en la representación de alineamiento; N es salto, que en RNA-seq puede corresponder a intrón. Ninguno prueba por sí solo mecanismo biológico.
 
 </details>
 

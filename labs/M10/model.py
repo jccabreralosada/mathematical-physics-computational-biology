@@ -6,6 +6,22 @@ import random
 def _counts(values):
     if not values or any(v<0 for v in values): raise ValueError("nonnegative counts required")
 
+def qc_rates(runs):
+    """Aggregate strict nested fragment counts (eligible, mapped, assigned)."""
+    if not runs or any(not 0<=a<=m<=n for n,m,a in runs):
+        raise ValueError("nested fragment counts required")
+    n,m,a=map(sum,zip(*runs))
+    return (m/n if n else None,a/n if n else None,a/m if m else None)
+
+def responsibilities(weights,emissions):
+    """One conditional allocation; emissions refer to a single fragment."""
+    if not weights or len(weights)!=len(emissions) or any(w<0 for w in weights) or not abs(sum(weights)-1)<1e-10 or any(not 0<=f<=1 for f in emissions):
+        raise ValueError("invalid mixture weights or probabilities")
+    products=[w*f for w,f in zip(weights,emissions)]
+    total=sum(products)
+    if total<=0: raise ValueError("fragment incompatible with model")
+    return [v/total for v in products]
+
 def abundance(counts,lengths):
     _counts(counts)
     if len(counts)!=len(lengths) or any(l<=0 for l in lengths) or not sum(counts):
