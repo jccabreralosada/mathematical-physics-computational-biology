@@ -24,6 +24,8 @@ title: "Grafos, clustering y anotación"
 - Calcular puntuación y margen de clasificación.
 - Auditar incertidumbre y referencias.
 
+Antes de empezar, reconstruye distancias en PCs (U03); comprueba cómo unión e intersección cambian conectividad. Al terminar, calcula modularidad con puente, diferencia entre estabilidad y verdad y evalúa una regla de anotación con rechazo, no sólo exactitud de las etiquetas aceptadas.
+
 ## Transferencia
 
 Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u04) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).

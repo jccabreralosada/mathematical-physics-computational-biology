@@ -39,9 +39,13 @@ Calcula afinidades gaussianas para distancias 1 y 2 con escala 1: aproximadament
 
 Construye grafo de vecinos con `scientific`, comprueba que aristas son no dirigidas, sin bucles y no duplicadas. Calcula modularidad de dos triángulos con y sin puente. Razona sobre componentes conexos de los dos triángulos, que no equivalen a Leiden. Anota con `annotate` usando sólo conteos y paneles de marcadores. Contrasta margen y etiqueta desconocida. Usa verdad sintética sólo después de asignar; genera matriz de confusión y revisa candidatos mezclados. El notebook ejecuta Leiden con igraph sobre vecinos de Scanpy; compara ARI sólo frente a verdad sintética. Louvain es extensión opcional.
 
+Control U04: para triángulos unidos por una arista, usa la partición de la figura y comprueba modularidad 5/14; a resolución 2, −1/7. Compara con un grupo (0 y −1 respectivamente). Para 20 perfiles de referencia, 12 aceptados y 9 correctos, calcula cobertura 0,6, exactitud condicionada 0,75 y 0,45 sobre todos; rechazos no son tipos nuevos. El modelo docente conserva como máximo los diez vecinos más próximos distintos de sí mismo antes de simetrizar por unión; los empates dependen de versión y orden de entrada.
+
 ## U05: comparación por donante {#u05}
 
 Ejecuta `project()`; verifica suma gen por gen de conteos originales antes y después de pseudobulk. No excluir etiqueta desconocida sin explicar; aquí conserva sus propias filas. Cuenta donantes por tipo y revisa las proporciones por donante. Compara efecto descriptivo de fracción del gen ficticio en T, B y monocitos. La estimación no es prueba DE: para inferencia, exportar agregados de un tipo y diseño balanceado a métodos de M10; comprobar requisitos de normalización y filtro (extensión, no ejecutada en este laboratorio). Simula efecto de diseño con 100 células por donante y correlación 0,1.
+
+Control U05: contrasta (10/20, 10/100) con (50/100, 2/20). Ambas medias son 0,3 y los pools 1/6 y 52/120. Comprueba rechazo de total cero y aceptación de numerador cero con total positivo. El efecto de diseño de 100 células con correlación 0,1 es 10,9; no usar el tamaño efectivo como número de donantes. Repite sensibilidad del fixture y registra cantidad de donantes por tipo antes de un GLM.
 
 ## U06: integración y trayectorias {#u06}
 

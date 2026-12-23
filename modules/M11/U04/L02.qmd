@@ -2,7 +2,7 @@
 id: "M11.U04.L02"
 title: "Marcadores y anotación de tipos celulares"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
@@ -35,11 +35,11 @@ bibliography: "../../../references/references.bib"
 ## Nivel fundamental
 
 ### 1. Motivación
-Anotar es asignar hipótesis de identidad mediante expresión, referencias y conocimiento biológico. Un marcador es característica informativa, no prueba exclusiva.
+Anotar es asignar hipótesis de identidad mediante expresión, referencias y conocimiento biológico. Un marcador es característica informativa, no prueba exclusiva. El tipo se refiere a una identidad celular relativamente estable (por ejemplo T frente a B); un estado describe actividad, diferenciación o estímulo en ese tipo. Una etiqueta de cluster es una partición matemática, no una identificación de linaje. En una preparación PBMC se enriquecen linfocitos y monocitos en comparación con una muestra de sangre total; la captura, preparación y filtrado condicionan qué células aparecen. Los genes transcritos no miden necesariamente abundancia de sus proteínas ni función celular (M03/M07).
 
 ### 2. PBMC
-CD3D y CD3E orientan a linfocitos T; MS4A1 y CD79A a linfocitos B; LST1 y S100A8 pueden orientar a grupos mieloides/monocitos. Dependen de estado y contexto; no presuponer expresión universal ni especificidad absoluta.
-![Puntuaciones de marcadores y margen de anotación.](../../../assets/m11/l08.png){fig-alt="Puntuaciones de marcadores y margen de anotación."}
+CD3D y CD3E orientan a linfocitos T; MS4A1 y CD79A a linfocitos B; LST1 y S100A8 pueden orientar a grupos mieloides/monocitos. Dependen de estado y contexto; no presuponer expresión universal ni especificidad absoluta. CD3D/E participan en complejo de señalización del receptor T, MS4A1 codifica CD20 y CD79A forma parte del complejo receptor B; no abarcan todas sus etapas de diferenciación. Por ejemplo, una célula secretora de anticuerpo puede tener expresión baja de MS4A1. S100A8 también aparece en otros contextos mieloides. Combina marcadores positivos y negativos, fracción detectada, expresión conjunta y conocimiento de tejido. Un perfil con marcadores incompatibles puede deberse a multiplete o ARN ambiental, no necesariamente transición.
+![Puntuaciones artificiales de dos perfiles: el primero favorece T claramente; el segundo apenas distingue T de B.](../../../assets/m11/l08.png){fig-alt="Perfil 1: T 5, B 1, monocito 0,5. Perfil 2: T 2,2, B 2,1, monocito 0,5."}
 
 ## Nivel riguroso
 
@@ -49,16 +49,20 @@ Para conjunto de genes de referencia $G_c$, una puntuación ilustrativa es
 $$
 S_{ic}=\frac{1}{|G_c|}\sum_{g\in G_c}y_{ig}.
 $$
-En escala comparable, escoger mayor puntuación y calcular margen entre primera y segunda. No es probabilidad; conjuntos de expresión basal diferente requieren fondo de control.
+En escala comparable, escoger mayor puntuación y calcular margen entre primera y segunda. No es probabilidad; conjuntos de expresión basal diferente requieren fondo de control. Una variante didáctica resta el promedio de un conjunto de genes de referencia $H_c$ seleccionados sin usar la etiqueta a predecir:
+$$
+S^*_{ic}=S_{ic}-\frac{1}{|H_c|}\sum_{h\in H_c}y_{ih}.
+$$
+El fondo puede emparejar genes por expresión basal y detectabilidad. No es idéntico a los scores específicos de Seurat o Scanpy. Estandarizar por gen con parámetros aprendidos en referencia es otra opción; evita dividir por una desviación nula. No comparar puntuaciones de métodos distintos como si fueran unidades iguales.
 
 ### 4. Ejemplo
-Puntuaciones T=5, B=1, monocito=0,5, margen 4. Perfil 2,2; 2,1; 0,5, margen 0,1: ambiguo. Predefinir umbral para clase desconocida, calibrar con datos distintos.
+Puntuaciones T=5, B=1, monocito=0,5, margen 4. Perfil 2,2; 2,1; 0,5, margen 0,1: ambiguo. Predefinir umbral para clase desconocida, calibrar con datos distintos. Ejemplo de corrección: T=5 con fondo 4,8 y B=3 con fondo 1. Los scores corregidos quedan 0,2 y 2, y cambia la preferencia a B. No prueba que B sea correcta: revela que nivel basal determina la decisión. Con perfil mixto, separar la política de rechazo de la evidencia de doublet. Un empate exacto se rechaza incluso con umbral cero.
 
 ### 5. Referencias
-Transferir etiquetas por vecinos o modelos entrenados exige coincidencia de especie, tejido, plataforma y anotación. Evaluar etiquetas no presentes en referencia; desconocido es resultado válido.
+Transferir etiquetas por vecinos o modelos entrenados exige coincidencia de especie, tejido, plataforma y anotación. Evaluar etiquetas no presentes en referencia; desconocido es resultado válido. SingleR, por ejemplo, compara perfiles con referencias y refina la puntuación con marcadores que distinguen etiquetas candidatas (OSCA, sección 7.2). Si se calibra sobre una colección de donantes y se prueba sobre otros, no se dividen células al azar dejando el mismo donante en ambos conjuntos: eso permite fuga de información. Una referencia de células sanas puede carecer de estados de enfermedad; usa etiqueta jerárquica (T, subtipo no resuelto), no forzar subtipo. Una referencia entrenada con proteínas no equivale directamente a ARN.
 
 ### 6. Evaluación
-Proporción detectada, media y distribución por donante. Marcadores de cluster seleccionados en los mismos datos son descriptivos; contraste posterior requiere muestras independientes o diseño específico.
+Proporción detectada, media y distribución por donante. Marcadores de cluster seleccionados en los mismos datos son descriptivos; contraste posterior requiere muestras independientes o diseño específico. Para una prueba con 40 perfiles T conocidos, 30 se etiquetan T, 5 se etiquetan B y 5 se rechazan. Sensibilidad T=30/40=0,75; cobertura del clasificador sobre T=35/40=0,875; exactitud condicionada a asignación=30/35=0,857. Si se omiten los rechazados sin comunicar cobertura, la cifra se infla. Para calcular precisión de la etiqueta T, además necesita cuántos no-T terminaron etiquetados T. Reporta matriz de confusión con columna desconocido, cobertura y rendimiento por tipo y donante.
 ## Nivel avanzado
 
 
@@ -66,7 +70,7 @@ Proporción detectada, media y distribución por donante. Marcadores de cluster 
 Ciclo celular, estrés y genes mitocondriales pueden dominar. Remover señal técnica sin quitar estado relevante requiere justificación.
 
 ### 8. Aplicación
-No nombrar poblaciones patológicas por un gen aislado. Asegurar varias líneas de evidencia y resolución de etiquetas apropiada.
+**Caso cuantitativo: anotación de un grupo inflamatorio.** En dos muestras PBMC simuladas se detecta un grupo con LST1 y S100A8: 18/20 células de A y 16/20 de B expresan ambos genes. Los mismos perfiles tienen CD3D en 2/20 y 3/20. Examina intensidad, QC y presunta mezcla por célula; la fracción conjunta mieloide es 34/40=0,85, no 0,85 de probabilidad de identidad. Un score de referencia da monocito 2,4 y B 2,1: margen 0,3 inferior a 0,5. Conservar etiqueta provisional mieloide y subtipo desconocido, comparar con una referencia de sangre y comprobar si se conserva en donantes no usados para seleccionar marcadores. Control negativo: células T claras; control de ambigüedad: perfiles artificiales mixtos. La elevada expresión de S100A8 orienta a un estado, no identifica por sí sola inflamación sistémica ni diagnóstico; validación independiente con proteínas y metadatos clínicos requeriría otro diseño.
 
 ### 9. Transferencia
 Conservar etiqueta, regla, margen, versión de referencia y casos inciertos. Diferenciar verdad sintética de evidencia de laboratorio.
@@ -87,7 +91,7 @@ Tres puntuaciones 1,5; 1,4; 0,2. Con margen mínimo 0,5, ¿qué anotar?
 <details>
 <summary>Solución razonada</summary>
 
-desconocida/ambigua; margen 0,1, no supera criterio. No forzar etiqueta.
+desconocida/ambigua; margen 0,1, no supera criterio. No forzar etiqueta. Si en 20 perfiles de verdad conocida se aceptan 12 y se aciertan 9, cobertura 0,6, exactitud entre aceptados 0,75 y aciertos sobre todos 0,45. Estas tres cantidades no son intercambiables.
 
 </details>
 

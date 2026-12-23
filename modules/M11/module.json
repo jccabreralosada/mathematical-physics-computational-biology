@@ -138,6 +138,7 @@
     "anndata_docs",
     "diaz2012multi",
     "harmony2019",
+    "newman2010net",
     "osca_basic",
     "osca_multi",
     "picelli2014",
@@ -146,6 +147,8 @@
     "scanpy_pbmc",
     "scvi_guide",
     "seurat_pbmc",
+    "squair2021",
+    "traag2019",
     "tsne2008",
     "umap_guide"
   ],
@@ -407,5 +410,5 @@
     }
   ],
   "status": "in_review",
-  "content_version": "0.2.0"
+  "content_version": "0.3.0"
 }

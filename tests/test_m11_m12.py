@@ -36,6 +36,25 @@ class M11Tests(unittest.TestCase):
         self.assertEqual(s.distances([('A','B',1),('B','C',2),('A','C',5),('D','E',1)],'A')['C'],3)
         self.assertEqual(s.distances([('A','B',1),('D','E',1)],'A')['E'],float('inf'))
         with self.assertRaises(ValueError):s.distances([('A','B',-1)],'A')
+    def test_graph_and_inference_controls(self):
+        edges=[(0,1),(1,2),(2,0),(3,4),(4,5),(5,3),(2,3)]
+        labels={i:i//3 for i in range(6)}
+        self.assertAlmostEqual(s.modularity(edges,labels),5/14)
+        self.assertAlmostEqual(s.modularity(edges,labels,gamma=2),-1/7)
+        self.assertAlmostEqual(s.modularity(edges,{i:0 for i in range(6)},gamma=2),-1)
+        self.assertEqual(s.annotation_metrics(20,12,9),(.6,.75,.45))
+        self.assertEqual(s.annotation_metrics(20,0,0),(0,None,0))
+        with self.assertRaises(ValueError):s.annotation_metrics(20,12,13)
+        self.assertAlmostEqual(s.design_effect(100,.1),10.9)
+        self.assertEqual(s.design_effect(100,0),1)
+        with self.assertRaises(ValueError):s.design_effect(0,.1)
+        for counts,pool in [([(10,20),(10,100)],1/6), ([(50,100),(2,20)],52/120)]:
+            macro,actual=s.proportion_summary(counts)
+            self.assertAlmostEqual(macro,.3)
+            self.assertAlmostEqual(actual,pool)
+        with self.assertRaises(ValueError):s.proportion_summary([(0,0)])
+        self.assertEqual(s.proportion_summary([(0,5)]),(0,0))
+
     def test_project(self):
         summary,rows,pb,proportions,effects=s.project()
         self.assertEqual((summary['raw'],summary['retained'],summary['donors'],summary['unknown'],summary['pseudobulk_groups']),(756,732,12,12,48))

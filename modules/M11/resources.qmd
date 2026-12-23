@@ -52,10 +52,18 @@ Fuentes bibliográficas y documentación pública para fundamentar las explicaci
 - [Preprocessing and clustering PBMCs](https://scanpy.readthedocs.io/en/latest/tutorials/basics/clustering-2017.html) [@scanpy_pbmc].
 - [Seurat guided clustering tutorial](https://satijalab.org/seurat/articles/pbmc3k_tutorial.html) [@seurat_pbmc].
 
+- Newman (2010), *Networks: An Introduction*, sec. 7.13, ecs. 7.66–7.70: matriz de modularidad y expectativa por grado [@newman2010net].
+- Traag et al. (2019), [From Louvain to Leiden](https://doi.org/10.1038/s41598-019-41695-z), resumen y discusión de conectividad y funciones objetivo [@traag2019].
+- OSCA 3.16, [Cell type annotation](https://www.bioconductor.org/books/3.16/OSCA.basic/cell-type-annotation.html), sec. 7.2, comparación con referencia y marcadores por pares [@osca_basic].
+
 ### U05 · Inferencia con réplicas
 
 - [Multi-Sample Single-Cell Analyses with Bioconductor](https://bioconductor.org/books/3.18/OSCA.multisample/) [@osca_multi].
 - [Single-cell best practices](https://www.sc-best-practices.org/) [@sc_best].
+
+- OSCA 3.21, [DE analyses between conditions](https://bioconductor.org/books/3.21/OSCA.multisample/multi-sample-comparisons.html), sec. 4.3, agregación por muestra y etiqueta [@osca_multi].
+- Squair et al. (2021), [Confronting false discoveries](https://doi.org/10.1038/s41467-021-25960-2), resumen: variación entre réplicas biológicas [@squair2021].
+- Single-cell best practices, [Compositional analysis](https://www.sc-best-practices.org/conditions/compositional/), sección sobre cierre composicional de conteos [@sc_best].
 
 ### U06 · Integración y trayectorias
 

@@ -2,13 +2,13 @@
 id: "M11.U05.L01"
 title: "Pseudobulk y unidad de inferencia"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M11.U04.L02"]
 objectives: [{"id": "M11.U05.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir inferencia celular y por donante"}, {"id": "M11.U05.L01.O02", "level": "rigorous", "critical": true, "description": "Derivar varianza con correlación intradonante"}, {"id": "M11.U05.L01.O03", "level": "advanced", "critical": false, "description": "Construir pseudobulk con conteos originales"}]
-sources: ["osca_multi", "sc_best"]
+sources: ["osca_multi", "sc_best", "squair2021"]
 assets: ["assets/m11/l09.png"]
 labs: ["M11.LAB05"]
 disease_gates: []
@@ -35,11 +35,11 @@ bibliography: "../../../references/references.bib"
 ## Nivel fundamental
 
 ### 1. Motivación
-Pseudobulk agrega conteos de células del mismo tipo y muestra biológica, recuperando matriz genes por muestra. No usa células como réplicas independientes de condición.
+Pseudobulk agrega conteos de células del mismo tipo y muestra biológica, recuperando matriz genes por muestra. No usa células como réplicas independientes de condición [@squair2021]. En un experimento por donante, una lectura corresponde a molécula, una fila a célula, y el tratamiento o condición se asigna al sujeto o muestra biológica. Células del mismo sujeto comparten genética, exposición y procesamiento. Separar un vial en dos librerías crea réplicas técnicas, no dos sujetos. Si un sujeto aporta varias visitas, los perfiles tampoco son independientes: usar emparejamiento o modelo que represente repetición. En cultivo, la unidad puede ser animal, cultivo independiente o pozo aleatorizado; determinarla a partir del diseño, no del archivo.
 
 ### 2. Estimando
 Pregunta: diferencia de expresión relativa dentro de tipo entre grupos de donantes. No es lo mismo que proporción de tipos o número total de moléculas por tejido.
-![Varianza de media por donante al aumentar células.](../../../assets/m11/l09.png){fig-alt="Varianza de media por donante al aumentar células."}
+![Varianza de la media en un donante con varianza entre sujetos 4 e intracelular 9; el modelo independiente pierde el suelo de 4.](../../../assets/m11/l09.png){fig-alt="Curva sólida 4 más 9 dividido por número de células; cruza 5 al llegar a 9 células. Curva discontinua 13 dividido por número de células tiende a cero."}
 
 ## Nivel riguroso
 
@@ -49,13 +49,22 @@ Modelo simple $Y_{ij}=\mu+u_i+\epsilon_{ij}$, donantes independientes, varianzas
 $$
 \operatorname{Var}(\bar Y_i)=\tau^2+\frac{\sigma^2}{m}.
 $$
-La covarianza entre células del mismo donante es $\tau^2$. Aumentar m no elimina variación entre donantes.
+Suponemos $u_i,\epsilon_{ij}$ centrados, independientes entre sujetos y entre ambos niveles; los residuos son independientes condicionados a sujeto y tienen varianza común. Cada célula tiene varianza $\tau^2+\sigma^2$ y dos células distintas del mismo sujeto covarían $\tau^2$. La derivación usando todas las covarianzas es
+$$
+\operatorname{Var}(\bar Y_i)=\frac{m(\tau^2+\sigma^2)+m(m-1)\tau^2}{m^2}
+=\tau^2+\frac{\sigma^2}{m}.
+$$
+Con $n$ donantes equilibrados, la varianza de la media de sus medias se divide por $n$, no por $nm$. Aumentar células reduce ruido dentro del donante, pero no elimina variación entre donantes. El modelo es ilustrativo para medición continua; los conteos pueden requerir distribución binomial negativa.
 
 ### 4. Agregación
-Conteo $K_{dcg}=\sum_{i\in(d,c)}x_{ig}$. Mantener grupo, lote, donante, número de células y profundidad. Para (4,1) y (2,3), suma (6,4), no promedio de logaritmos.
+Conteo $K_{dcg}=\sum_{i\in(d,c)}x_{ig}$. Mantener grupo, lote, donante, número de células y profundidad. Para (4,1) y (2,3), suma (6,4), no promedio de logaritmos. Verifica suma gen por gen respecto a todos los perfiles incluidos, identificadores únicos de célula y correspondencia de columnas. Las capas normalizadas/logarítmicas y representaciones integradas sirven para exploración, no sustituyen conteos enteros originales. Si se mezclan donantes antes de secuenciación, sólo se pueden recuperar agregados individuales si se conservó información de identidad suficiente. Etiquetas inciertas requieren análisis de sensibilidad; si no hay células de un tipo en un donante, no se añade un vector cero como biblioteca válida.
 
 ### 5. Modelo
-Usar DESeq2/edgeR según diseño y normalización de M10; compensar escala por biblioteca con supuestos. Si donantes contribuyen múltiples tipos, analizar por tipo o modelar dependencia. Ausencia de tipo no equivale a cero expresión en una muestra viable.
+Usar DESeq2/edgeR según diseño y normalización de M10; compensar escala por biblioteca con supuestos. Si donantes contribuyen múltiples tipos, analizar por tipo o modelar dependencia. Ausencia de tipo no equivale a cero expresión en una muestra viable. Para un tipo fijo, con conteo de un gen $K_{dg}$ y factor de tamaño $s_d$, una forma del modelo M10 es
+$$
+\log \mu_{dg}=\log s_d+\beta_{0g}+\beta_{1g}T_d+\beta_{2g}B_d,
+$$
+con $T_d$ condición y $B_d$ lote. Bajo la binomial negativa, $\operatorname{Var}(K)=\mu+\alpha\mu^2$; $e^{\beta_{1g}}$ es razón de medias relativas ajustada en ese modelo. El offset no es una covariable libre. Verifica rango del diseño, réplicas y supuesto de normalización; una comparación de fracciones sólo es descriptiva. Parejas antes/después requieren un término de sujeto y variación de condición dentro de sujeto.
 
 ### 6. Control
 Exigir cantidad suficiente de células por donante/tipo según dispersión, revisar representación, exclusiones y diseño. Comparar análisis con criterios alternativos predefinidos.
@@ -63,17 +72,17 @@ Exigir cantidad suficiente de células por donante/tipo según dispersión, revi
 
 
 ### 7. Efecto de diseño
-Con correlación intraclase $\rho=\tau^2/(\tau^2+\sigma^2)$, varianza frente a independencia se infla por $1+(m-1)\rho$. Derivar dividiendo varianza de media por $(\tau^2+\sigma^2)/m$.
+Con correlación intraclase $\rho=\tau^2/(\tau^2+\sigma^2)$, varianza frente a independencia se infla por $1+(m-1)\rho$. Derivar dividiendo varianza de media por $(\tau^2+\sigma^2)/m$. El tamaño efectivo bajo este modelo equilibrado, a efectos de varianza de media, es $nm/[1+(m-1)\rho]$. No es número de donantes ni grados de libertad para un contraste; cuando $m$ crece y $\rho$ es positivo, la información se satura. El modelo supuesto puede fallar si se seleccionan células por estado, existen subgrupos, o las varianzas dependen de la condición.
 
 ### 8. Aplicación
-En comparación de PBMC, 12 donantes son réplicas, aunque se capturen cientos de células. Un cambio de marcador por tipo requiere control de lote y sujetos.
+**Caso de expresión dentro de T.** Cuatro donantes por condición (dos sujetos en cada lote), 100 células T por sujeto. Para una señal continua de activación, medias de sujeto control (2, 3, 2, 3), estímulo (4, 3, 5, 4). Media control 2,5, estímulo 4, diferencia 1,5. Varianzas de muestra 1/3 y 2/3; error estándar no emparejado $\sqrt{(1/3)/4+(2/3)/4}=0,5$. El efecto descriptivo es tres errores estándar, no una prueba clínica; un análisis formal necesita distribución, diseño y grados de libertad. En un modelo de correlación 0,1, 100 células por sujeto inflan la varianza 10,9 veces frente a independencia. Para conteos, suma por donante/tipo y usa diseño de M10 con offset; compara conteos conservados, marcadores de lote y sensibilidad a mínimos celulares. Un control nulo (un gen sin estímulo en fixture) debe permanecer aproximadamente estable, no necesariamente idéntico. Un solo donante por condición no permite estimar heterogeneidad entre donantes, aunque se secuencien miles de células.
 
 ### 9. Transferencia
 Reutiliza GLM de M10 con conteos agregados; el notebook calcula tamaños y efectos descriptivos, no p-valores celulares.
 
 ### 10. Lecturas y evidencia
 
-[@osca_multi] · [@sc_best]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+[@osca_multi] · [@sc_best] · [@squair2021]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
 
 ## Práctica y cierre
 
@@ -87,7 +96,7 @@ Varianzas 4 y 9, 9 células: varianza de media por donante 5, no 13/9.
 <details>
 <summary>Solución razonada</summary>
 
-$1+99\times0,1=10,9$. La independencia falsa subestima incertidumbre.
+$1+99\times0,1=10,9$. La independencia falsa subestima incertidumbre. Con ocho donantes de 100 células, el tamaño efectivo ilustrativo de la media es $800/10,9\approx73,4$, no 73 donantes. Si se duplica a 200 células por donante, $1600/20,9\approx76,6$: casi no aumenta la precisión bajo estos supuestos.
 
 </details>
 

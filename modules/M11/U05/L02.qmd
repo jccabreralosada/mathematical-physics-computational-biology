@@ -2,7 +2,7 @@
 id: "M11.U05.L02"
 title: "Abundancia diferencial y diseño de comparación"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
@@ -35,11 +35,11 @@ bibliography: "../../../references/references.bib"
 ## Nivel fundamental
 
 ### 1. Motivación
-Abundancia diferencial compara frecuencia de tipos o regiones del grafo entre grupos. Expresión diferencial compara señal de genes; se requieren estimandos separados.
+Abundancia diferencial compara frecuencia de tipos o regiones del grafo entre grupos. Expresión diferencial compara señal de genes; se requieren estimandos separados. Por ejemplo, una intervención puede cambiar la expresión de IFNG en T sin alterar su frecuencia, o cambiar su frecuencia sin variar IFNG por célula. La captura selectiva depende del procesamiento, como vimos en U01; el denominador es el conjunto de células recuperadas y retenidas después de definir QC, no toda la población del cuerpo. Reporta si la etiqueta desconocida está en el denominador, y distingue proporción respecto a todas las PBMC de proporción dentro de linfocitos.
 
 ### 2. Composición
-Las fracciones de tipos suman uno. Aumento de uno obliga a disminuir otros, aunque conteos absolutos tisulares no cambien. No inferir número absoluto sin medida externa.
-![Media de proporciones por donante frente a agrupación celular.](../../../assets/m11/l10.png){fig-alt="Media de proporciones por donante frente a agrupación celular."}
+Las fracciones de tipos suman uno. Aumento de uno obliga a disminuir otros, aunque conteos absolutos tisulares no cambien. No inferir número absoluto sin medida externa. Ejemplo: un tejido con 100 T y 100 B pasa a 200 T y 100 B. B cambia de 1/2 a 1/3, aunque su número absoluto permanezca. Si las probabilidades de recuperación cambian, incluso una composición absoluta constante puede producir cambios capturados. Un recuento por volumen mediante citometría con estándar de conteo, u otra medición absoluta validada, es información complementaria; no está en el fixture.
+![Dos donantes aportan distinto número de células: media por donante 0,3 y fracción agrupada 0,167.](../../../assets/m11/l10.png){fig-alt="Barras A 0,5, B 0,1, media 0,3 y agrupadas 0,167."}
 
 ## Nivel riguroso
 
@@ -49,16 +49,27 @@ Para donante d, total capturado $N_d$ y número de células del tipo c, $p_{dc}=
 $$
 \Delta_c=\frac{1}{n_1}\sum_{d:T_d=1}p_{dc}-\frac{1}{n_0}\sum_{d:T_d=0}p_{dc}.
 $$
-Cada donante pesa igual, a diferencia del pool de células.
+Cada donante pesa igual, a diferencia del pool de células. En el pool,
+$$
+p^{\mathrm{pool}}_c=\frac{\sum_d N_{dc}}{\sum_d N_d}
+=\sum_d\frac{N_d}{\sum_iN_i}p_{dc}.
+$$
+Por tanto un donante con captura grande pesa más. El promedio de donantes describe al sujeto medio en la muestra; el pool describe una célula elegida entre todos los perfiles capturados. Si $N_d=0$, la fracción es indefinida, y no cero. Si $N_d>0$ pero $N_{dc}=0$, cero es un resultado de observación, no prueba de ausencia biológica.
 
 ### 4. Ejemplo
-Donantes A y B aportan 10/20 y 10/100 células de un tipo: media de proporciones 0,3; agrupadas 20/120=0,167. Responden preguntas diferentes.
+Donantes A y B aportan 10/20 y 10/100 células de un tipo: media de proporciones 0,3; agrupadas 20/120=0,167. Responden preguntas diferentes. Si ambas condiciones tienen las mismas fracciones por donante (0,5 y 0,1), pero se intercambia cuántas células aporta cada uno (20,100 frente a 100,20), los pools son 0,167 y 0,433; su diferencia 0,267 parece abundancia diferencial con media por donante idéntica de 0,3. El control es una tabla sujeto × tipo × total antes/después de QC, no simplemente igualar números de células descartándolas.
 
 ### 5. Incertidumbre
-Un modelo binomial simple captura error de muestreo condicionado al sujeto; variación entre sujetos puede ser mayor. Modelos multinomial/Dirichlet-multinomial o métodos por vecindarios permiten abordar dependencia y composición con diseños adecuados.
+Un modelo binomial simple captura error de muestreo condicionado al sujeto; variación entre sujetos puede ser mayor. Para un sujeto, bajo muestreo binomial con probabilidad fija $p$, $\operatorname{Var}(\hat p\mid p)=p(1-p)/N_d$. Con $p=0,2$ y $N_d=100$, el error estándar condicional es 0,04. Por ley de varianza total, si las probabilidades difieren entre sujetos,
+$$
+\operatorname{Var}(\hat p)=\operatorname{Var}(p)+E[p(1-p)/N_d].
+$$
+Si se fija $N_d$ y la probabilidad sigue una beta de parámetros $a,b>0$, el conteo sigue beta-binomial: con $\bar p=a/(a+b)$ y $\rho=1/(a+b+1)$, la varianza de $\hat p$ es $\bar p(1-\bar p)[1+(N_d-1)\rho]/N_d$. Por ejemplo $a=2,b=8$, $N_d=100$ da varianza 0,016 frente a 0,0016 binomial. Esta mezcla introduce sobredispersión, no un efecto de condición por sí sola.
+
+Para múltiples tipos, un multinomial condicionado al total tiene $\operatorname{Cov}(\hat p_c,\hat p_j)=-p_cp_j/N_d$ para tipos distintos. Modelos Dirichlet-multinomial y composicionales pueden representar sobredispersión y efectos relativos, y métodos por vecindario no requieren fronteras discretas. Una razón logarítmica respecto a tipo de referencia sólo tiene sentido si ambos conteos son positivos o se define explícitamente tratamiento de ceros y sensibilidad; efecto relativo no equivale a aumento absoluto. Elegir modelo por pregunta y replicación disponible.
 
 ### 6. Multiplicidad
-Contrastes por tipos y genes crean familias de hipótesis. Predefinir familia, método BH de M05, efecto e intervalo. Una DE significativa no prueba cambio de frecuencia.
+Contrastes por tipos y genes crean familias de hipótesis. Predefinir familia, método BH de M05, efecto e intervalo. Una DE significativa no prueba cambio de frecuencia. Para abundancia, una familia de cuatro valores p (0,01, 0,03, 0,08, 0,20) a FDR 0,05 tiene umbrales BH 0,0125, 0,025, 0,0375, 0,05; sólo el primero pasa por regla del mayor índice admisible. Son p-valores ilustrativos obtenidos de un modelo válido, no del pequeño ejemplo. La dependencia composicional exige considerar las condiciones de control de FDR (M05); no prometer garantía BH bajo dependencia arbitraria.
 ## Nivel avanzado
 
 
@@ -66,7 +77,7 @@ Contrastes por tipos y genes crean familias de hipótesis. Predefinir familia, m
 Cambios de anotación, filtro o batch pueden alterar proporción; comparar por donante antes/después de QC. Ausencia de células de un tipo puede ser muestreo insuficiente.
 
 ### 8. Aplicación
-Una fracción menor de B puede ser expansión T, recuperación diferencial o disminución B. Diseño observacional no identifica mecanismo.
+**Caso PBMC: fracción B tras estímulo.** Cuatro sujetos control tienen (20/100, 30/100, 10/50, 40/200) y cuatro estimulados (10/100, 5/50, 20/100, 30/200). Fracciones control (0,2, 0,3, 0,2, 0,2), media 0,225; estímulo (0,1, 0,1, 0,2, 0,15), media 0,1375. Diferencia −0,0875 (−8,75 puntos porcentuales). Pools: 100/450 y 65/450, diferencia −0,0778. Ambas son descriptivas; no inferir de este ejemplo un cambio absoluto. Contrasta representación por sujeto y lote, QC y anotación; si se excluye un donante con alta tasa de etiquetas desconocidas, documenta razón y muestra sensibilidad con y sin exclusión. Una expansión T, pérdida B o recuperación diferencial producen fracciones similares; medir números por volumen y expresión dentro del tipo ayuda a separar hipótesis. Un estudio observacional no identifica mecanismo causal.
 
 ### 9. Transferencia
 Usa laboratorio con conteos por donante y tipo; contrasta media de proporciones frente al pool.
@@ -87,7 +98,7 @@ Un sujeto con 90/100 y otro con 1/10: obtiene media y pool.
 <details>
 <summary>Solución razonada</summary>
 
-media 0,5; pool 91/110=0,827. Diferencia por número de células, no por error de álgebra.
+media 0,5; pool 91/110=0,827. Diferencia por número de células, no por error de álgebra. Si un tercer sujeto no aporta ninguna célula retenida, no añadir una fracción cero: registrar faltante y evaluar por qué falta. Si aporta 10 células, ninguna B, su fracción observada es cero; la media entre los tres con muestra válida es 1/3.
 
 </details>
 
