@@ -16,13 +16,16 @@ title: "Repaso y formulario M09"
 
 - Solapamiento ideal: $L=a+b-o$.
 - Recorrido de m aristas de k-mers: $L=(k-1)+m$; multiplicidad genómica no es frecuencia de lecturas.
-- N50: longitud al alcanzar la mitad de suma de contigs; NG50 usa tamaño esperado. No miden corrección.
+- Balance euleriano: $d^+(v)-d^-(v)=\mathbf{1}_{v=s}-\mathbf{1}_{v=t}$; conectividad débil entre vértices no aislados.
+- N50: longitud al alcanzar la mitad de suma de contigs; NG50 usa tamaño esperado. No miden corrección. NA50 usa bloques alineados; observa la dependencia de la referencia. BUSCO completo C = S + D; el total incluye F y M (fragmentado y faltante).
 
 ## U03–U04: anotación y diversidad
 
 **Vocabulario:** CDS (región codificante), UTR (región no traducida), ORF (marco abierto de lectura), GFF3 (anotación de características), BED (intervalos base cero), ortología (divergencia por especiación), paralogía (por duplicación), sintenia (contexto conservado), pangenoma, núcleo, accesorio, burbuja (rutas alternativas), fase.
 
 - GFF3 a BED: $[a,b]_1\mapsto[a-1,b)_0$, misma longitud $b-a+1$.
+- La fase de CDS cuenta bases hasta el siguiente codón completo desde el extremo 5′ del segmento; no se eliminan bases que completan un codón entre segmentos.
+- Prevalencia: fracción de genomas con al menos una copia; copia única exige exactamente una en cada genoma.
 - Núcleo/intersección y pangenoma/unión:
 
 $$

@@ -32,6 +32,9 @@ Se consultó documentación pública y registros científicos para fundamentar l
 
 ### U03 · Anotación y genómica comparativa
 
+- Xiong, *Essential Bioinformatics* (2006), cap. 17, pp. 250–251: predicción y anotación funcional, contexto histórico [@xiong2006].
+- [NCBI Datasets: descripción de GFF3](https://www.ncbi.nlm.nih.gov/datasets/docs/v2/reference-docs/file-formats/annotation-files/about-ncbi-gff3/) (columnas, fase y atributos) [@ncbi_gff3_details].
+
 - [BUSCO user guide](https://busco.ezlab.org/busco_userguide) [@busco_docs].
 - [MAFFT version 7: multiple sequence alignment](https://mafft.cbrc.jp/alignment/software/) [@mafft_docs].
 - [Annotating genomes with GFF3 or GTF files](https://www.ncbi.nlm.nih.gov/genbank/genomes_gff/) [@ncbi_gff].

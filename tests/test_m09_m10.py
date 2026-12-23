@@ -20,6 +20,17 @@ class M09Tests(unittest.TestCase):
         self.assertEqual(g.gff_to_bed(1,1),(0,1))
         self.assertEqual(g.gff_to_bed(3,7),(2,7))
         with self.assertRaises(ValueError):g.gff_to_bed(0,2)
+    def test_depth_graph_and_intervals(self):
+        from collections import Counter
+        repeated=g.edges(['AAAAC'],3)
+        self.assertEqual(repeated,Counter({('AA','AA'):2,('AA','AC'):1}))
+        self.assertEqual(g.euler_spell(repeated,'AA'),'AAAAC')
+        with self.assertRaises(ValueError):g.euler_spell(repeated,'AC')
+        self.assertIsNone(g.nx([6,6,2],genome_size=30))
+        self.assertEqual(g.nx([6,6,2,2],genome_size=30),2)
+        self.assertEqual(g.nx([12,4,4]),12)
+        self.assertEqual(g.nx([6,6,4,4]),6)
+        self.assertEqual(len(set(range(*g.gff_to_bed(5,9))) | set(range(*g.gff_to_bed(8,12)))),8)
     def test_pan(self):
         p=g.pan(g.GENOMES)
         self.assertEqual(p['core'],set('AB'))

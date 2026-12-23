@@ -35,9 +35,39 @@ Ambas cadenas contienen AT, TA, AC y CA una vez. El multiconjunto no distingue e
 
 Ejecuta `edges(["ACGTA"],3)` y `euler_spell` con inicio AC. Comprueba reconstrucción exacta y caso con aristas desconectadas que debe fallar. Las multiplicidades usadas son las de la cadena conocida, no frecuencias de lecturas. Calcula N50 de 8,5,3, luego NG50 para tamaño esperado 20 y 40. Resultado 8, 5 y no definido. Explica por qué un buen N50 no mide corrección.
 
+### Controles adicionales de recorrido y métricas
+
+~~~python
+from collections import Counter
+from model import edges, euler_spell, nx
+repeated = edges(["AAAAC"], 3)
+assert repeated == Counter({("AA", "AA"): 2, ("AA", "AC"): 1})
+assert euler_spell(repeated, "AA") == "AAAAC"
+assert nx([6, 6, 2], genome_size=30) is None
+assert nx([6, 6, 2, 2], genome_size=30) == 2
+assert nx([12, 4, 4]) == 12
+assert nx([6, 6, 4, 4]) == 6
+~~~
+
+Las longitudes del último ejemplo representan kilobases en un caso ficticio. Compara las métricas antes y después de dividir hipotéticamente el contig en una unión falsa. El modelo trabaja con longitudes, no inspecciona alineamientos ni detecta uniones por sí mismo.
+
 ## U03: anotación y ortología {#u03}
 
 Convierte GFF3 3–7 a BED [2,7) con `gff_to_bed`; longitud 5. Dibuja un árbol con duplicación antes de separación A/B; identifica ortólogos y parálogos. Crea dos matrices de familias (copias y presencia), identifica pérdida de información. Revisa discrepancia de IDs de referencia y de anotación.
+
+### Control de intervalos y familias
+
+~~~python
+from model import gff_to_bed
+first, second = gff_to_bed(5, 9), gff_to_bed(8, 12)
+positions = set(range(*first)) | set(range(*second))
+assert len(positions) == 8
+copies = [2, 1, 1]
+assert sum(x > 0 for x in copies) / len(copies) == 1
+assert sum(copies) == 4 and not all(x == 1 for x in copies)
+~~~
+
+La enumeración de posiciones sirve para este ejemplo diminuto; para intervalos genómicos extensos conviene fusionar intervalos ordenados sin enumerar cada base. Describe una historia de duplicación más pérdida que produzca una coincidencia recíproca falsa. No uses conteos de copias como evidencia suficiente de función.
 
 ## U04: pangenoma {#u04}
 

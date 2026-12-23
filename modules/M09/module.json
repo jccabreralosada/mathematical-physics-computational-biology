@@ -149,13 +149,15 @@
     "iqtree_docs",
     "mafft_docs",
     "ncbi_gff",
+    "ncbi_gff3_details",
     "orthofinder_docs",
     "panaroo_docs",
     "pevzner_graph",
     "plink_docs",
     "plink_ld",
     "quast_docs",
-    "spades_docs"
+    "spades_docs",
+    "xiong2006"
   ],
   "project_ids": [
     "M09.P01"
@@ -415,5 +417,5 @@
     }
   ],
   "status": "in_review",
-  "content_version": "0.2.0"
+  "content_version": "0.2.1"
 }

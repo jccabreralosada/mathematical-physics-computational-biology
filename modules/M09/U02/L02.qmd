@@ -2,7 +2,7 @@
 id: "M09.U02.L02"
 title: "Calidad de ensamblaje: N50, QUAST y BUSCO"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
@@ -37,6 +37,8 @@ bibliography: "../../../references/references.bib"
 ### 1. Motivación
 Un contig más largo no es necesariamente más correcto. La evaluación debe distinguir continuidad de bases, completitud de regiones y exactitud de uniones. QUAST resume métricas de ensamblaje y comparaciones con referencia cuando existe; BUSCO evalúa conjuntos de ortólogos esperados según un linaje (categorías completo de copia única, completo duplicado, fragmentado y faltante).
 
+Se evalúan objetos distintos. La continuidad expresa tamaño de fragmentos reconstruidos; la completitud pregunta qué parte del objeto esperado está representada; la corrección pregunta si las letras y sus relaciones de orden y orientación están sustentadas. Un scaffold puede enlazar dos contigs con huecos N (bases indeterminadas): su longitud no es necesariamente longitud resuelta. Declara si se comparan scaffolds o contigs y el filtro mínimo de longitud. Una base que aparece dos veces en el ensamblaje puede representar dos copias reales o una duplicación técnica.
+
 ### 2. Orden de longitudes
 N50 se calcula sobre contigs ordenados en longitud decreciente. L50 es número de contigs requeridos para alcanzar ese umbral. NG50 usa una longitud genómica esperada externa; si no se llega a la mitad de esa longitud, queda no definido.
 
@@ -56,19 +58,33 @@ Entonces N50 es $l_j$ y L50 es $j$. Sustituir T por tamaño genómico estimado d
 ### 4. Ejemplo cuantitativo
 Para 8, 5 y 3 unidades, T=16, mitad 8: N50=8 y L50=1. Si tamaño externo es 20, mitad 10: NG50=5. Una duplicación artificial de un contig puede mejorar alguna métrica de continuidad sin mejorar representación.
 
+La definición es un cuantil ponderado por longitud: al elegir una posición uniformemente entre las $T$ posiciones ensambladas, la probabilidad de pertenecer a un contig de longitud al menos $x$ es
+
+$$
+P(L\ge x)=\frac{\sum_i l_i\mathbf{1}_{l_i\ge x}}{T}.
+$$
+
+N50 es la mayor longitud observada para la cual esta probabilidad es al menos 1/2 (los empates no cambian el valor de N50). No es la mediana de las longitudes de contigs considerados por igual; para 8, 5 y 3, esa mediana es 5. En el criterio docente L50 es el mínimo número para alcanzar la mitad; si hay empates en la longitud umbral, explicitar si la implementación cuenta todos los contigs de esa longitud. En NG50, el denominador externo debe corresponder al mismo objeto biológico (por ejemplo, representación haploide o diploide); si el tamaño esperado es desconocido, la métrica depende de una hipótesis. En QUAST el denominador para NG50 es la longitud de referencia suministrada [@quast_docs, sección de métricas de ensamblaje].
+
 ### 5. Completitud y exactitud
 BUSCO: si 80 de 100 marcadores esperados completos, 10 fragmentados y 10 faltantes, completitud de marcadores 80 %. No es fracción del genoma cubierta. Duplicados pueden ser biológicos o técnicos; el linaje de referencia altera denominadores.
+
+BUSCO (Benchmarking Universal Single-Copy Orthologs, evaluación mediante ortólogos universales de copia única) usa un repertorio esperado para el linaje. Si $n$ es su tamaño, $S,D,F,M$ son marcadores completos únicos, completos duplicados, fragmentados y faltantes respectivamente, entonces $n=S+D+F+M$. La fracción completa es $(S+D)/n$. Un marcador duplicado cuenta una vez como marcador, no una vez por copia; S y D son partes de C (completos). Para $n=100$, $S=70,D=10,F=10,M=10$, C es 80% y no 90%. Un modelo de gen truncado puede pasar a fragmentado; duplicación genómica o isoformas sin filtrar pueden elevar D. La guía de BUSCO v6.1.0, sección Interpreting the results, explica criterios de puntuación y longitud del perfil, y causas técnicas y biológicas [@busco_docs].
 
 ### 6. Comparación
 Registra longitudes totales y distribución, contigs filtrados, N50/NG50, bases N, errores de unión, amplitud de mapeo de lecturas, indicadores BUSCO con versión y linaje. QUAST puede contrastar una referencia, pero divergencia real puede confundirse con error.
 
 ## Nivel avanzado
 
+QUAST también proporciona métricas sobre bloques alineados en vez de contigs completos: separa bloques en discrepancias estructurales según sus criterios y excluye segmentos sin alineamiento. Así, un contig ficticio de 16 bases con una unión incorrecta que lo divide en dos bloques de 8 tiene N50 16, pero NA50 8 si todas sus bases corresponden a esos bloques. Esta comparación depende de una referencia adecuada: una inversión verdadera puede parecer discrepancia de ensamblaje [@quast_docs, sección de métricas de bloques alineados]. Se debe contrastar con lecturas y no tratar la referencia como verdad universal.
+
 ### 7. Fallos
 Un ensamblaje único artificial de 16 bases tiene N50=16 aun si unión falsa. Una colección fragmentada puede contener todas las bases correctas. Por eso no existe orden universal por una sola métrica.
 
 ### 8. Aplicación
 En genómica comparativa, identifica genes aparentemente ausentes y revisa cobertura, huecos y evidencia de anotación antes de clasificarlos en conjunto accesorio.
+
+**Caso aplicado: selección de ensamblaje para comparar familias génicas.** Simulación: A tiene tres contigs de 12, 4 y 4 kb; B tiene cinco de 4 kb. Ambos suman 20 kb (kilobases, miles de bases). A tiene N50 12 kb y B 4 kb. A presenta una unión sin soporte que divide el contig de 12 en bloques de 6 y 6; B no tiene uniones conflictivas. Si se consideran los bloques, A alcanza 10 kb tras dos bloques de 6, de modo que NA50=6 kb. En una evaluación de 20 marcadores, A tiene 14 completos únicos, 4 duplicados y 2 faltantes; B tiene 17 únicos, 0 duplicados, 2 fragmentados y 1 faltante. A gana en continuidad (y C=90% frente a 85%), pero su duplicación y unión sospechosa requieren investigación. La elección depende de si interesa recuperar genes individuales, estructura o copias. Comprueba soporte de lecturas en uniones, distribución de profundidad, posible duplicación de haplotipos, versiones y linaje BUSCO. No declares pérdida biológica de los genes faltantes. Una tabla final debe preservar los conflictos entre métricas en vez de promediarlas en una puntuación arbitraria.
 
 ### 9. Transferencia
 Repite nx con referencia de tamaño 40: no alcanza mitad, resultado None. En aplicación real informa criterio de contigs mínimos.
@@ -89,6 +105,14 @@ Compara 9, 1, 1 y 6, 5, 4. Calcula N50; elige si te informan de una unión falsa
 <summary>Solución razonada</summary>
 
 A total 11, N50=9; B total 15, N50=5 (6 no alcanza 7,5). No aceptar A solo por N50; investigar unión, completitud y evidencia independiente.
+
+</details>
+
+Para contigs 6, 6 y 2 kb, calcula N50 y NG50 con referencia de 30 kb. ¿Qué ocurre si se duplica artificialmente el contig de 2 kb?
+
+<details><summary>Solución razonada adicional</summary>
+
+Total 14 kb; la mitad es 7 y se alcanza con los dos contigs de 6: N50=6 kb. NG50 no existe porque 14 es menor que 15. Tras añadir otra copia de 2, total 16 y mitad interna 8: N50 sigue siendo 6. Con denominador externo 30, el acumulado 6+6+2+2 alcanza 15 recién en el cuarto contig (NG50=2), aunque no se recuperaron nuevas posiciones biológicas. La duplicación puede hacer aparecer una métrica previamente no definida.
 
 </details>
 
