@@ -2,13 +2,13 @@
 id: "M08.U01.L02"
 title: "Sanger, NGS, Illumina, PacBio y Nanopore"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M08.U01.L01"]
 objectives: [{"id": "M08.U01.L02.O01", "level": "fundamental", "critical": true, "description": "Comparar principios físicos de tecnologías de secuenciación"}, {"id": "M08.U01.L02.O02", "level": "rigorous", "critical": true, "description": "Derivar un modelo idealizado de consenso"}, {"id": "M08.U01.L02.O03", "level": "advanced", "critical": false, "description": "Elegir criterios de comparación según pregunta y límites"}]
-sources: ["sanger1977", "illumina_sbs", "pacbio_hifi", "nanopore_tech"]
+sources: ["sanger1977", "illumina_sbs", "pacbio_hifi", "nanopore_tech", "xiong2006"]
 assets: ["assets/m08/l02.png"]
 labs: ["M08.LAB01"]
 disease_gates: []
@@ -36,47 +36,94 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: inferir una señal
 
-Sanger y las tecnologías masivamente paralelas difieren en señal, longitud y estructura de errores. NGS (next-generation sequencing, secuenciación de nueva generación) suele designar secuenciación paralela a gran escala; es una categoría histórica, no mecanismo físico único.
+El problema físico de la secuenciación es inferir símbolos de una cadena molecular que no vemos directamente como texto. Se obtiene una señal medible y se aplica un modelo de inferencia. Sanger, Illumina, PacBio y Nanopore difieren en la señal, la entidad cuya señal se mide, la longitud y la dependencia de sus errores. NGS (next-generation sequencing, secuenciación de nueva generación) designa históricamente plataformas de lectura masivamente paralela; no una reacción química única.
+
+El trabajo de Sanger, Nicklen y Coulson (1977) establece un método de terminación de cadenas [@sanger1977]. La historia ayuda a entender dos preguntas que siguen vigentes: qué base produjo una señal y cómo unir muchas observaciones parciales para reconstruir secuencias extensas [@xiong2006, pp. 245-249].
 
 ### 2. Principios de lectura
 
-Sanger infiere orden a partir de fragmentos terminados en diferentes posiciones separados por longitud, con señal de color en un electroferograma (intensidad frente a migración). Illumina usa SBS (sequencing by synthesis, secuenciación por síntesis) con detección óptica de incorporaciones en ciclos paralelos. PacBio usa SMRT (single-molecule real-time, tiempo real de molécula única) y HiFi obtiene consenso de múltiples observaciones de una molécula. Oxford Nanopore interpreta cambios de corriente iónica asociados al paso de una molécula por un poro. Comparación conceptual, no preparación de muestras.
+**Sanger.** La polimerasa sintetiza ADN sobre una cadena molde. Un dideoxinucleótido carece del grupo hidroxilo 3' que permitiría incorporar el siguiente nucleótido; su incorporación detiene la elongación. Una colección de fragmentos terminados a distintas longitudes permite inferir el orden de las bases. En sistemas de fluorescencia, la separación por longitud y la identidad del marcador producen un electroferograma: intensidad de señal en función de migración. Picos superpuestos o débiles pueden crear incertidumbre [@sanger1977; @xiong2006, p. 245].
 
-![Modelo de consenso binario ideal frente a error perfectamente correlacionado.](../../../assets/m08/l02.png){fig-alt="Modelo de consenso binario ideal frente a error perfectamente correlacionado."}
+**Illumina.** SBS (sequencing by synthesis, secuenciación por síntesis) utiliza incorporaciones cíclicas y detección óptica. Los terminadores reversibles hacen posible identificar una incorporación y liberar el bloqueo para continuar. La lectura masivamente paralela requiere distinguir señales de numerosos grupos de moléculas. El algoritmo reconstruye la secuencia local a partir de la serie de señales [@illumina_sbs].
+
+**PacBio.** SMRT (single-molecule real-time, tiempo real de molécula única) observa incorporaciones a lo largo de una molécula. En HiFi, la plantilla circularizada permite observar repetidamente la misma región del inserto; CCS (circular consensus sequencing, secuenciación de consenso circular) integra observaciones para inferir una secuencia de consenso. Repetición de una molécula no implica réplica biológica [@pacbio_hifi].
+
+**Nanopore.** La corriente iónica a través de un poro cambia cuando la molécula de ADN o ARN lo atraviesa. El voltaje y el movimiento molecular generan una serie temporal; los cambios dependen de combinaciones de bases y del estado de la molécula. Los algoritmos de inferencia convierten esa serie en secuencia; no se asigna una letra a cada pico de forma aislada [@nanopore_tech].
+
+![Modelo de consenso binario ideal frente a error perfectamente correlacionado.](../../../assets/m08/l02.png){fig-alt="Curvas de probabilidad de error de mayoría de tres independientes y error perfectamente correlacionado; punto de ejemplo a 0,1 de error individual."}
+
+El gráfico no compara marcas ni tasas instrumentales. Contrasta dos supuestos estadísticos que veremos a continuación.
 
 ## Nivel riguroso
 
 ### 3. Modelo de observación
 
-Esquematizamos señal $Y$ condicionada por secuencia $X$ mediante $P(Y\mid X)$. El basecaller estima secuencia compatible con señal y puede proporcionar calidad. El ruido y errores sistemáticos dependen de tecnología y modelo; FASTQ no contiene necesariamente señales instrumentales. En Nanopore interviene el contexto de bases en la corriente; no es una correspondencia de un pico con una letra.
+Representemos la secuencia desconocida como $X$ y la observación física como $Y$. Un modelo de medición describe la probabilidad o densidad de $Y$ condicionada a $X$. El basecaller intenta estimar $X$ a partir de $Y$ y, si el sistema lo permite, asigna incertidumbre a las bases inferidas. No se debe confundir el símbolo estimado con la verdad molecular: dos secuencias pueden producir señales similares cuando hay ruido.
+
+Para un ejemplo binario, sean A y B dos estados posibles. Si un detector produce una señal positiva con probabilidad 0,9 bajo A y 0,2 bajo B, observar una señal positiva no garantiza A. Con probabilidades previas iguales, Bayes da
+
+$$
+P(A\mid +)=\frac{0{,}9}{0{,}9+0{,}2}\approx0{,}818.
+$$
+
+Las probabilidades son inventadas. El ejemplo muestra que la evidencia requiere un modelo de observación y, para una probabilidad posterior, un supuesto previo. La calidad computada puede no estar bien calibrada; se contrasta con datos de referencia. FASTQ conserva las secuencias y calidades estimadas, no necesariamente la señal original.
 
 ### 4. Consenso idealizado
 
-Para tres observaciones binarias independientes, cada una con error $p$, una mayoría equivocada requiere dos o tres errores. Por binomial:
+Para una base binaria fija, supongamos tres observaciones que son condicionalmente independientes y tienen la misma probabilidad de error $p$. Definimos $E_i=1$ si la observación $i$ es equivocada y cero en caso contrario. La suma $K=E_1+E_2+E_3$ sigue una binomial de parámetros 3 y $p$. La decisión por mayoría es errónea cuando ocurren dos o tres errores.
+
+Hay tres formas disjuntas de tener exactamente dos errores, cada una de probabilidad $p^2(1-p)$; hay una forma de tener tres, de probabilidad $p^3$. Por suma:
 
 $$
-P_{\rm err}=3p^2(1-p)+p^3.
+\begin{aligned}
+P_{\rm err}&=P(K=2)+P(K=3)\\
+&=3p^2(1-p)+p^3\\
+&=3p^2-2p^3.
+\end{aligned}
 $$
 
-Con $p=0{,}1$, resulta $0{,}028$. Modelo binario ilustrativo, no estimación comercial ni modelo completo de ADN de cuatro bases. Para alfabeto real importan los tipos de sustitución, calidad, alineación y dependencia. Con error perfectamente correlacionado, repetir no reduce ese error.
+La diferencia respecto de una observación individual es
+
+$$
+p-P_{\rm err}=p(1-p)(1-2p).
+$$
+
+Es positiva para $0<p<0{,}5$: la mayoría mejora bajo esos supuestos. Es cero en 0, 0,5 y 1; si $p>0{,}5$ la mayoría empeora. Si los errores están perfectamente correlacionados, las tres observaciones comparten un único evento de error y $P_{\rm err}=p$. En la figura, para $p=0{,}1$ el resultado independiente es 0,028 frente a 0,1 correlacionado.
+
+ADN tiene cuatro bases; dos errores podrían votar por símbolos distintos, y existen diferencias de calidad, alineación e indels (inserciones y deleciones). El modelo binario no describe el algoritmo de CCS ni mide precisión comercial.
 
 ### 5. Longitud y precisión
 
-Lecturas cortas permiten grandes colecciones de fragmentos; las largas pueden atravesar repeticiones y conectar variantes. Perfiles de sustitución e indels (inserciones y deleciones) dependen de métodos y versiones. HiFi y modelos modernos de Nanopore cambian con instrumento, software, biblioteca y muestra: no asignar una tasa fija por marca.
+La longitud de lectura determina cuánto contexto se observa en una sola secuencia. Una lectura corta totalmente contenida en una repetición puede ser idéntica a varias posiciones; una más larga que alcance un flanco único puede reducir esa ambigüedad. Sin embargo, el aumento de longitud no garantiza exactitud de bases ni cobertura uniforme. Debemos separar errores de sustitución (un símbolo por otro) de inserciones y deleciones (indels, cambios en la longitud relativa a una secuencia de referencia).
+
+Las distribuciones de longitud y calidad dependen de preparación, instrumento, modelo de inferencia y versión del software. Las fuentes de fabricantes se usan aquí para explicar principios, no como evaluaciones independientes de desempeño. La selección de una tecnología exige una pregunta concreta y evidencia obtenida en condiciones comparables.
 
 ### 6. Comparar mediciones
 
-Sanger puede ser adecuado para una secuencia localizada; NGS facilita escala. Lecturas largas pueden proporcionar contexto de regiones repetidas. Comparar distribución de longitud, bases útiles, calidad calibrada, cobertura y recursos computacionales, no solo número de lecturas. Longitud nominal no garantiza longitud efectiva.
+| Pregunta | Información que importa | Control |
+|---|---|---|
+| Secuencia de una región localizada | Calidad y correspondencia con la región | Señal interpretable y evidencia independiente |
+| Perfil de muchas secuencias | Volumen y representatividad | Calidad, cobertura y sesgo de muestra |
+| Reconstrucción de regiones repetidas | Contexto de lectura y conexiones | Longitud útil y mapeabilidad |
+| Comparación de plataformas | Errores, longitud, bases útiles y recursos | Referencia y métricas equivalentes |
+
+Sanger puede aportar evidencia en regiones localizadas; la lectura paralela ofrece grandes colecciones; las lecturas largas proporcionan contexto para resolver ciertas repeticiones. Ninguno de estos usos es una garantía. Una tecnología puede mostrar buen promedio y fallar en una clase de regiones particular. Evalúa distribuciones de resultados, no sólo sus medias.
 
 ## Nivel avanzado
 
 ### 7. Homopolímeros y repeticiones
 
-Homopolímero es serie de una misma base, por ejemplo AAAA; error de longitud puede aparecer como indel. Repetición genómica es una región que aparece varias veces en referencia aunque no sea homopolímero. El sesgo de medición y ambigüedad de mapeo son mecanismos diferentes que pueden coexistir.
+Un homopolímero es una serie consecutiva del mismo nucleótido (por ejemplo, AAAA). Si la medida no discrimina correctamente su longitud puede aparecer una inserción o deleción respecto a la verdad. Una repetición genómica, en cambio, puede ser una palabra compleja que aparece en distintas posiciones. Una lectura de la repetición puede estar perfectamente inferida y aun así mapear en varios lugares.
+
+Se trata de dos problemas diferentes: el primero afecta la secuencia inferida; el segundo afecta la identificación de la ubicación. Pueden coexistir. Para estudiar una tecnología se usarían secuencias de referencia con regiones conocidas, estratificando resultados por longitud de repetición, composición y tipo de error. No se extrapola la tasa global a todas las regiones.
 
 ### 8. Aplicación biológica
 
-Un segmento artificial con dos regiones repetidas y flancos distintos ilustra por qué leer más allá de la repetición puede aportar contexto. No es recomendación universal ni valida variantes. M09 desarrollará ensamblaje.
+**Caso aplicado: reconstrucción de un fragmento repetido.** Considera una referencia artificial con dos copias idénticas de una palabra de 120 bases, cada una rodeada de flancos diferentes. Una lectura de 100 bases situada completamente dentro de la primera copia coincide también con la segunda. Aun si todas sus bases son correctas, no identifica su origen.
+
+Una lectura ideal de 180 bases que comienza 30 bases antes del inicio de una copia y atraviesa la repetición incorpora 30 bases de cada flanco. Si al menos uno es único, hay evidencia adicional para localizarla. El procedimiento consiste en enumerar las coincidencias compatibles, comprobar orientación y comparar las regiones cubiertas. En datos reales, errores, referencia incompleta y diferencias entre genomas obligan a evaluar también la incertidumbre del alineamiento.
+
+Para estudiar una posible reorganización genómica, el caso sugiere utilizar contexto de lectura y evidencia convergente, pero no demuestra una variante ni prescribe una plataforma. El módulo M09 desarrollará ensamblaje y análisis de variantes; M08 prepara el razonamiento sobre medición y ambigüedad.
 
 ### 9. Transferencia
 
@@ -90,7 +137,7 @@ Construye matriz tecnología × señal × longitud × estructura del error × ta
 
 ### 11. Práctica guiada
 
-Con error independiente 0,2, tres observaciones binarias dan error por mayoría 0,104.
+Con $p=0{,}2$ y tres observaciones independientes, la probabilidad de dos errores es $3(0{,}2)^2(0{,}8)=0{,}096$ y la de tres errores es $0{,}008$. Sumamos porque son casos excluyentes: 0,104. Comprueba que es menor que 0,2. Explica por qué el beneficio desaparece cuando las observaciones repiten exactamente el mismo error.
 
 ### 12. Práctica independiente
 

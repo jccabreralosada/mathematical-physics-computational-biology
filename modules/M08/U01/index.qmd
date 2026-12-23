@@ -17,7 +17,9 @@ title: "De la muestra a las tecnologías de secuenciación"
 
 ## Síntesis y transferencia
 
-Distinguir muestra, molécula, biblioteca y lectura; Relacionar rendimiento, representatividad y sesgo de selección; Diseñar trazabilidad con réplicas y controles; Comparar principios físicos de tecnologías de secuenciación; Derivar un modelo idealizado de consenso; Elegir criterios de comparación según pregunta y límites. Verifica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+La selección de moléculas precede a la adquisición: dos bibliotecas pueden tener idéntico rendimiento y distinta composición. La calidad de base describe la inferencia digital, no toda la incertidumbre de una muestra. Sanger, Illumina, PacBio y Nanopore transforman señales físicas diferentes en secuencias; comparar tecnologías requiere definir la pregunta y el tipo de error.
+
+Comprueba las condiciones del modelo de consenso: independencia, probabilidad de error común y alfabeto binario. Si los errores son perfectamente correlacionados, repetir la medición no reduce la probabilidad de error. Diseña un manifiesto de dos donantes y dos bibliotecas por donante e identifica la unidad de análisis. Usa el [laboratorio U01](../lab.qmd#u01) para verificar los cálculos y [repaso](../review.qmd) para recuperar los conceptos.
 
 <!-- study-navigation:start -->
 

@@ -2,13 +2,13 @@
 id: "M08.U02.L01"
 title: "Geometría de lecturas y pares"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M08.U01.L02"]
 objectives: [{"id": "M08.U02.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir lectura simple, par, fragmento y orientación"}, {"id": "M08.U02.L01.O02", "level": "rigorous", "critical": true, "description": "Calcular bases, solapamiento y N50"}, {"id": "M08.U02.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar distribuciones de longitud y dependencia"}]
-sources: ["illumina_sbs", "galaxy_mapping", "hts_specs"]
+sources: ["illumina_sbs", "galaxy_mapping", "hts_specs", "xiong2006"]
 assets: ["assets/m08/l03.png"]
 labs: ["M08.LAB02"]
 disease_gates: []
@@ -36,47 +36,86 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: qué representa una fila
 
-Una lectura single-end (SE) describe secuencia de un extremo; paired-end (PE) describe dos extremos del mismo fragmento. R1 y R2 identifican segmentos, no dos fragmentos independientes. Una lectura larga puede cubrir varias regiones informativas pero su origen requiere evaluación.
+Una molécula preparada para secuenciación contiene un segmento de interés, llamado inserto (insert). Una lectura (read) representa una secuencia de símbolos inferidos; un fragmento es la entidad física de la cual procede. En secuenciación single-end (SE) se observa un extremo, mientras que paired-end (PE) genera dos lecturas compañeras (mates) desde extremos de un fragmento. Los dos registros no son dos fragmentos independientes. En los datos digitales, R1 y R2 distinguen los lados del par.
+
+La orientación de la lectura importa porque el ADN posee dos hebras complementarias. Una misma región puede representarse en la hebra directa o mediante el reverso complementario. M07 desarrolla la transformación de secuencias. En el modelo de esta lección, ignoramos adaptadores, recorte y errores para separar la geometría del problema de medición.
 
 ### 2. Orientación y longitud
 
-En un par idealizado, R1 y R2 se observan desde extremos opuestos. Longitud del fragmento (insert size) y longitud de cada lectura no son sinónimos. Comprobar identificadores, orden y cardinalidad de mates (lecturas compañeras); la separación en archivos no cambia el vínculo.
+En un par PE ideal con orientación hacia el interior, R1 avanza desde el extremo izquierdo, R2 desde el derecho. Si se representara R2 en coordenadas de la hebra de referencia, puede requerirse obtener su reverso complementario. La longitud del inserto excluye secuencias técnicas externas; no coincide necesariamente con la distancia reportada por un alineador cuando existen huecos o cambios estructurales.
 
-![Geometría de dos lecturas de 150 bases en fragmento de 250.](../../../assets/m08/l03.png){fig-alt="Geometría de dos lecturas de 150 bases en fragmento de 250."}
+![Geometría de dos lecturas de 150 bases en fragmento de 250.](../../../assets/m08/l03.png){fig-alt="Fragmento de 250 bases; R1 avanza de 0 a 150, R2 de 250 a 100 y se solapan entre 100 y 150."}
+
+El eje representa límites de bases con intervalos semiabiertos (incluyen el límite izquierdo y excluyen el derecho), tal como la convención BED de M07. La banda destacada entre 100 y 150 no pertenece a dos regiones distintas: se observa desde ambos extremos. Si quedase un intervalo sin cubrir en el centro, su secuencia seguiría desconocida.
 
 ## Nivel riguroso
 
 ### 3. Solapamiento de pares
 
-Para fragmento de longitud $F$ y lecturas $L_1,L_2\le F$, sin recorte ni bases ajenas al inserto,
+Consideremos un fragmento de $F>0$ bases y dos lecturas de longitud $L_1$ y $L_2$, con ambas longitudes entre cero y $F$. Las posiciones se indexan desde cero. En el modelo ideal, R1 ocupa el intervalo $[0,L_1)$ y R2 ocupa $[F-L_2,F)$. El solapamiento es la cardinalidad de su intersección, es decir, la cantidad de posiciones compartidas.
+
+Si $L_1\le F-L_2$, no se intersectan. En caso contrario, la intersección comienza en $F-L_2$ y termina en $L_1$. Los dos casos se condensan en:
 
 $$
 O=\max(0,L_1+L_2-F).
 $$
 
-Posiciones distintas observadas: $L_1+L_2-O=\min(F,L_1+L_2)$. Con $F=250$ y ambas de 150 bases se solapan 50 bases. No contar esas 50 como posiciones adicionales del fragmento.
+Por inclusión-exclusión, la cantidad de posiciones distintas observadas es
+
+$$
+V=L_1+L_2-O=\min(F,L_1+L_2).
+$$
+
+Las bases no observadas son $F-V$. Para $F=250$ y ambas lecturas de 150 bases, $O=50$, $V=250$ y no hay espacio central. Si $F=350$, las mismas lecturas no se solapan y quedan 50 bases centrales sin observar. Si $F=L_1+L_2$, se tocan sus límites y no comparten ninguna base. Si una lectura es más larga que el inserto, estas fórmulas requieren adaptar el modelo: podrían existir bases técnicas ajenas al inserto.
 
 ### 4. Distribución de longitudes
 
-Bases totales $B=\sum_i L_i$. La N50 de lecturas es longitud del elemento donde, al ordenar de mayor a menor, se alcanza por primera vez al menos la mitad de $B$. Longitudes 100,80,20,10: total 210, mitad 105, N50=80. No confundir N50 de lecturas con N50 de ensamblaje o mediana de lecturas.
+Sean $n$ longitudes positivas $L_i$ y $B=\sum_{i=1}^n L_i$ el volumen total en bases. Ordenamos las longitudes de mayor a menor, denotándolas $L_{(1)},\ldots,L_{(n)}$. El índice $j_*$ es el menor entero tal que la suma acumulada alcanza al menos la mitad del volumen:
+
+$$
+j_*=\min\left\{j:\sum_{i=1}^{j} L_{(i)}\geq\frac{B}{2}\right\}.
+$$
+
+Definimos N50 como $L_{(j_*)}$. El algoritmo ordena, suma longitudes hasta alcanzar el umbral y devuelve la última longitud incorporada. No está definido para una colección vacía.
+
+Ejemplo:
+
+| Longitud | Acumulado (bases) |
+|---:|---:|
+| 100 | 100 |
+| 80 | 180 |
+| 20 | 200 |
+| 10 | 210 |
+
+La mitad de 210 es 105; se supera al incorporar la lectura de 80 y N50 vale 80 bases. La mediana es $(20+80)/2=50$ bases. A diferencia de N50, la mediana asigna igual peso a cada lectura. Para un ensamblaje se puede definir N50 de contigs (secuencias ensambladas), pero el objeto es otro y no se comparan sin declararlo.
 
 ### 5. Ejemplo comparativo
 
-100 lecturas de 100 bases y diez de 1000 tienen igual volumen de 10 000 bases. No garantizan igual información de repeticiones, fragmentos u orientación. Un par que conecta contexto único puede reducir ambigüedad aunque no observe todas las bases del fragmento.
+Una colección de cien lecturas de 100 bases y otra de diez de 1000 producen 10 000 bases cada una. Supón una región repetida de 200 bases entre dos flancos distintos. Una lectura de 100 enteramente dentro de la repetición no contiene un flanco; una de 1000 que cubra la repetición y su contexto puede aportar información de localización. La colección de mayor número de lecturas no es necesariamente la más informativa para esa pregunta.
+
+A su vez, un par cuyo extremo derecho cae en una región única puede restringir la ubicación del extremo ambiguo si la separación y orientación son compatibles con el diseño. Esta es una restricción de geometría, no una observación de las bases intermedias. El principio se utiliza históricamente para resolver ambigüedades de ensamblaje [@xiong2006, pp. 246-248].
 
 ### 6. Integridad de pares
 
-Comprobar igual número de registros PE, IDs emparejados y calidades de longitud correcta. Filtrar cada archivo por separado puede destruir correspondencia; conservar salidas pareadas y huérfanas (mate perdido) por separado. Usar reglas de nombres de la tecnología y reportar colisiones.
+Una colección PE puede distribuirse en dos archivos FASTQ o intercalar los mates en un único archivo. Al leer dos archivos, se verifica que ambos tienen el número esperado de registros y que sus identificadores coinciden bajo la regla de nombres correspondiente. La calidad debe tener la misma longitud que su secuencia. La documentación de Galaxy explica la importancia del emparejamiento al filtrar [@galaxy_mapping].
+
+Ejemplo artificial: se tienen pares P01, P02 y P03. Si se elimina sólo R1 de P02, el nuevo R1 de P03 puede quedar enfrentado a R2 de P02 cuando el programa empareja por orden. Conservar los pares completos y los huérfanos en productos separados evita inventar vínculos entre fragmentos. Se debe registrar qué ID fue descartado y su motivo. La prueba del laboratorio U03 reproduce este caso límite.
 
 ## Nivel avanzado
 
 ### 7. Interpretación de distribuciones
 
-Histograma por número de lecturas y otro ponderado por bases responden preguntas distintas: probabilidad de elegir lectura larga frente a probabilidad de elegir base de lectura larga. Reportar cuantiles, mediana, N50 y bases útiles.
+Para una clase de longitudes $C$, se pueden definir dos frecuencias distintas. Si elegimos una lectura al azar, la probabilidad de que pertenezca a C es la cantidad de lecturas de C dividida por $n$. Si escogemos una base al azar del conjunto completo, la probabilidad de que provenga de esa clase es la suma de longitudes de C dividida por $B$. Una lectura larga contribuye más al segundo cálculo, pero no al primero.
+
+Con nueve lecturas de 100 bases y una de 900, sólo una de diez tiene longitud 900, aunque contiene la mitad del volumen de bases. Se recomienda reportar ambas distribuciones cuando la tarea depende del contexto disponible. Además, no suponer independencia entre bases de una lectura ni entre mates que comparten la molécula original.
 
 ### 8. Aplicación biológica
 
-Un par artificial puede cubrir extremos distintos sin observar el centro. Intervalo físico no equivale a bases medidas; no usarlo como evidencia de cada base intermedia.
+**Caso aplicado: evaluar evidencia sobre una región genómica intermedia.** Imagina un fragmento artificial de 400 bases, con dos lecturas de 150 desde extremos opuestos. Se observan los primeros y últimos 150 nucleótidos, pero quedan 100 centrales sin observar. Si una hipótesis postula una diferencia en la base 200, este par no aporta una observación directa de ella, aunque los extremos mapeen inequívocamente.
+
+Para analizar una colección de estos pares se registran inserto estimado, cobertura por posición y orientación. Se comparan esos resultados con pares que se solapan o lecturas que atraviesan el centro. Un patrón repetido de separación anómala puede motivar hipótesis alternativas, incluida discrepancia entre muestra y referencia, mapeo ambiguo o artefacto de biblioteca. Verificar con evidencia independiente y mantener los filtros de calidad explícitos.
+
+La aplicación conecta la representación matemática de intervalos con observabilidad: cubrir físicamente un segmento con un fragmento no equivale a haber medido toda su secuencia. No establece una variante real ni una conclusión médica.
 
 ### 9. Transferencia
 
@@ -90,7 +129,7 @@ El laboratorio calcula longitudes, solapamiento y N50. Cambia una longitud y exp
 
 ### 11. Práctica guiada
 
-Fragmento 350, lecturas 150 y 150: no se solapan, 300 posiciones observadas, 50 centrales sin observar.
+Con fragmento de 350 bases y dos lecturas de 150, la suma de longitudes es 300. Como 300 es menor que 350, el solapamiento vale cero. Por inclusión-exclusión se observan 300 posiciones distintas; al restarlas de 350 obtenemos 50 centrales no observadas. Si se redujera el fragmento a 280 con las mismas lecturas, habría 20 bases de solapamiento y 280 observadas: el volumen bruto seguiría siendo 300.
 
 ### 12. Práctica independiente
 

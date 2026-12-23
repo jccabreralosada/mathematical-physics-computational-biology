@@ -14,6 +14,7 @@ bibliography: "../../references/references.bib"
 ## Lecturas principales
 
 - Galaxy Training Network: control de calidad y mapeo, prácticas y flujos (consulta de documentación en este módulo).
+- Xiong (2006), cap. 17, pp. 245–249: contexto histórico de secuenciación, fragmentos, restricciones de orientación, ensamblaje y calidad [@xiong2006]. No sustituye documentación de tecnologías actuales.
 - Sanger et al. (1977): principio histórico de secuenciación por terminación, no protocolo de práctica.
 - Documentación de tecnologías: interpretar tecnologías y señales sin usar cifras de precisión comercial como evidencia independiente.
 

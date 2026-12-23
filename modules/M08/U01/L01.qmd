@@ -2,13 +2,13 @@
 id: "M08.U01.L01"
 title: "Extracción, bibliotecas y procedencia"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M07.U02.L01", "M07.U03.L01", "M07.U04.L01"]
 objectives: [{"id": "M08.U01.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir muestra, molécula, biblioteca y lectura"}, {"id": "M08.U01.L01.O02", "level": "rigorous", "critical": true, "description": "Relacionar rendimiento, representatividad y sesgo de selección"}, {"id": "M08.U01.L01.O03", "level": "advanced", "critical": false, "description": "Diseñar trazabilidad con réplicas y controles"}]
-sources: ["illumina_sbs", "galaxy_qc", "fastq_paper"]
+sources: ["illumina_sbs", "galaxy_qc", "fastq_paper", "xiong2006"]
 assets: ["assets/m08/l01.png"]
 labs: ["M08.LAB01"]
 disease_gates: []
@@ -36,47 +36,98 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: cadena de medición
 
-Secuenciar significa inferir orden de nucleótidos a partir de señales. La extracción separa ácidos nucleicos del material biológico; una biblioteca es el conjunto de moléculas preparadas para que el instrumento pueda reconocerlas. Ni una molécula extraída ni una lectura equivalen necesariamente a una célula. Estudiamos principios y consecuencias computacionales, no protocolos operativos de laboratorio.
+Secuenciar significa inferir el orden de nucleótidos de una molécula a partir de observaciones físicas. El ADN de una muestra no es todavía un archivo de secuencias: una muestra contiene material biológico, la extracción recupera parte de sus ácidos nucleicos y una biblioteca reúne moléculas preparadas para el sistema de lectura. El instrumento registra señales ópticas o eléctricas, según la tecnología; un algoritmo convierte estas mediciones en símbolos A, C, G y T y una estimación de calidad. En ARN, según el método, puede medirse una representación en ADN complementario (cDNA, complementary DNA) o la molécula de ARN mediante tecnología compatible. No equivale a observar directamente la concentración de cada molécula.
+
+En secuenciación de ADN genómico se busca evidencia sobre regiones del genoma; en expresión génica, sobre moléculas transcritas. En ambos casos debemos distinguir la entidad biológica, la unidad que entra al instrumento y el registro digital. Por ejemplo, dos células pueden contribuir cantidades diferentes de ARN y una sola molécula puede originar varias copias técnicas. Por tanto, la cantidad de lecturas de una categoría no es automáticamente una medida de su frecuencia celular.
+
+Históricamente, los proyectos genómicos recurrieron a fragmentación y reconstrucción de secuencias para resolver la limitación de la longitud de cada observación [@xiong2006, pp. 245-246]. Hoy sigue siendo necesario entender qué información se pierde antes de obtener los datos. Aquí estudiamos esos principios y sus consecuencias estadísticas, sin prescribir procedimientos experimentales.
 
 ### 2. Biblioteca y señal
 
-Muestra → extracción → biblioteca → instrumento → señal → inferencia de bases (basecalling) → FASTQ → control y mapeo. Un adaptador es una secuencia técnica vinculada a la lectura de bibliotecas. Un índice o barcode (código de barras) permite asociar señales a bibliotecas. Una UMI (unique molecular identifier, identificador molecular único) puede ayudar a distinguir moléculas originales de copias técnicas cuando el diseño lo permite. No confundir índice de muestra con UMI.
+La cadena de medición distingue procesos con resultados diferentes:
 
-![Cadena de medición y posibles sesgos antes de obtener lecturas.](../../../assets/m08/l01.png){fig-alt="Cadena de medición y posibles sesgos antes de obtener lecturas."}
+| Etapa | Entidad de entrada | Salida y posible pérdida |
+|---|---|---|
+| Extracción | Material biológico | Ácidos nucleicos recuperados; algunas moléculas pueden quedar fuera. |
+| Biblioteca | Moléculas recuperadas | Moléculas compatibles; selección por características físicas o químicas. |
+| Adquisición | Biblioteca | Señales instrumentales; ruido y observaciones incompletas. |
+| Inferencia de bases (basecalling) | Señal | Secuencia estimada y calidad por base. |
+| Asignación de muestra | Señales y códigos técnicos | Registros asociados con identificadores de biblioteca. |
+| Procesamiento | FASTQ y metadatos | Lecturas filtradas, mapeos y métricas; ya depende de decisiones del analista. |
+
+Un adaptador es una secuencia técnica asociada a la biblioteca. Un índice de muestra (barcode, código de barras) identifica una biblioteca dentro de una adquisición compartida. Una UMI (unique molecular identifier, identificador molecular único) etiqueta moléculas originales en determinados diseños y ayuda a agrupar copias técnicas. No identifica necesariamente una célula ni sustituye un identificador de muestra. Dos moléculas distintas pueden recibir la misma UMI por azar; la secuencia de la etiqueta también puede contener errores. Por ello su deduplicación requiere reglas y evidencia, no la mera presencia del campo.
+
+![Cadena de medición y posibles sesgos antes de obtener lecturas.](../../../assets/m08/l01.png){fig-alt="Cinco cajas conectadas: muestra, extracción, biblioteca, señal y FASTQ; se distinguen selección molecular y ruido/asignación."}
+
+La figura separa la selección molecular (antes del instrumento) del ruido y la asignación (durante o después de adquisición). Un FASTQ almacena las bases inferidas y calidades, no necesariamente las señales originales [@fastq_paper].
 
 ## Nivel riguroso
 
 ### 3. Rendimiento y selección
 
-Si hay $N$ moléculas y la molécula $i$ entra en la biblioteca con probabilidad $r_i$, el número seleccionado $K$ cumple $\mathbb E[K]=\sum_{i=1}^N r_i$, por linealidad de esperanza. No exige independencia. Un rendimiento alto no implica representatividad: si la recuperación depende de longitud, composición o estado molecular, las frecuencias relativas pueden cambiar. El estimando (cantidad objetivo de inferencia) depende del diseño.
+Sea $N$ el número de moléculas antes de una etapa de selección. Definimos $Z_i=1$ cuando se recupera la molécula $i$ y $Z_i=0$ si no se recupera. Sea $r_i=P(Z_i=1)$ su probabilidad de selección. El número seleccionado es $K=\sum_{i=1}^N Z_i$.
+
+La esperanza de una variable indicadora es $\mathbb E[Z_i]=1\cdot r_i+0\cdot(1-r_i)=r_i$. Por linealidad de la esperanza:
+
+$$
+\mathbb E[K]=\sum_{i=1}^N\mathbb E[Z_i]=\sum_{i=1}^N r_i.
+$$
+
+No se exige independencia para calcular la media. Si las selecciones fueran independientes, la varianza sería $\sum_i r_i(1-r_i)$; con dependencia deben incluirse las covarianzas. Esto distingue rendimiento esperado de incertidumbre.
+
+El rendimiento describe la cantidad recuperada, mientras que la representatividad describe qué tan bien conserva la selección las propiedades relevantes de la población objetivo. El estimando (cantidad que se desea conocer) podría ser, por ejemplo, la fracción original de una categoría molecular. Un rendimiento alto no implica representatividad si unas categorías se recuperan con mayor probabilidad que otras.
 
 ### 4. Sesgo de composición
 
-Sean categorías artificiales A y B con proporciones originales $(p,1-p)$ y probabilidades de inclusión $r_A,r_B$. Por Bayes, la probabilidad de A entre seleccionadas es
+Sea $A$ una categoría de moléculas, $B$ su complemento y $S$ el evento de seleccionar una molécula. Si $P(A)=p$, $P(S\mid A)=r_A$ y $P(S\mid B)=r_B$, las probabilidades conjuntas de selección son $p r_A$ y $(1-p)r_B$. Como las categorías son excluyentes y exhaustivas, la probabilidad total de selección es su suma. Por la definición de probabilidad condicional, si esta suma es positiva:
 
 $$
-p_{\rm sel}=\frac{p r_A}{p r_A+(1-p)r_B}.
+\begin{aligned}
+P(A\mid S)&=\frac{P(A\cap S)}{P(S)}\\
+&=\frac{p r_A}{p r_A+(1-p)r_B}.
+\end{aligned}
 $$
 
-Con $p=0{,}5$, $r_A=0{,}8$ y $r_B=0{,}2$, resulta $0{,}8$. No es cambio en abundancia original. Si ambos rendimientos son iguales se conserva la proporción de la población seleccionada. Sin conocer rendimientos no se identifica la composición inicial.
+Con $p=0{,}5$, $r_A=0{,}8$ y $r_B=0{,}2$, la probabilidad condicional es $0{,}4/0{,}5=0{,}8$. De 1000 moléculas divididas por igual esperamos 400 de A y 100 de B. El cociente de recuentos esperados ilustra la composición condicional; el cociente observado fluctúa en muestras finitas.
+
+Si ambas retenciones son iguales y positivas, se cancelan y la composición condicional es $p$. Si $r_A=0$ y existe recuperación de B, ninguna A se observará aunque estuviera originalmente presente. Si ambas son cero no existe población seleccionada y la proporción no está definida. Sin información sobre los rendimientos, una misma composición observada puede ser compatible con distintas composiciones iniciales.
 
 ### 5. Multiplicidad
 
-En bibliotecas que incluyen amplificación, varias lecturas pueden provenir de la misma molécula. Un duplicado puede reflejar copia técnica o coincidencia genuina de fragmentos; coordenadas idénticas no prueban origen común. Marcarlos o excluirlos depende del ensayo, particularmente cuando se esperan muchas moléculas iguales. No reemplazar diversidad molecular por conteo bruto de lecturas.
+La amplificación produce copias de una molécula. Imagina 10 moléculas originales: una produce 91 lecturas y las nueve restantes producen una cada una. Hay 100 lecturas pero sólo diez originales. Una categoría que contenga la primera molécula parecería dominante si se cuentan copias como unidades biológicas.
+
+Las coordenadas idénticas pueden indicar duplicación técnica o fragmentos biológicos coincidentes. En un ensayo de alta abundancia, la coincidencia por azar no es excepcional. Una etiqueta molecular puede aportar evidencia adicional, con riesgo de colisiones. Por ejemplo, si dos moléculas reciben uniformemente alguna de $m$ etiquetas de modo independiente, la probabilidad de que coincidan es $1/m$. Es un modelo idealizado; no incorpora errores de etiqueta ni sesgo de síntesis. Antes de eliminar duplicados, debe declararse qué objeto se pretende contar y cómo se identifica.
 
 ### 6. Procedencia
 
-Demultiplexar significa separar registros por índice de biblioteca usando señal y reglas documentadas. Error de asignación, intercambio de índice o metadatos equivocados pueden mezclar muestras. Conserva ID estable, réplica, biblioteca, lote, plataforma, modo de lectura, referencia cuando proceda, versión y huella de archivos. No inventar metadatos faltantes.
+Demultiplexar (demultiplex) consiste en asociar registros a bibliotecas usando sus etiquetas e información del instrumento. Se necesita una tabla de correspondencia entre el identificador de biblioteca y su muestra de origen. Una etiqueta equivocada, poco confiable o intercambiada puede producir asignación errónea.
+
+Ejemplo de manifiesto artificial:
+
+| Donante | Muestra | Biblioteca | Lote |
+|---|---|---|---|
+| D01 | S01 | S01-A | L0 |
+| D01 | S01 | S01-B | L1 |
+| D02 | S02 | S02-A | L0 |
+| D02 | S02 | S02-B | L1 |
+
+Hay dos unidades biológicas y cuatro bibliotecas. La llave de biblioteca identifica cada preparación; donante no es llave única en esta tabla. Una unión con conteos por biblioteca debe preservar las cuatro filas, sin multiplicarlas por etiquetas repetidas. Registra plataforma, modo de lectura, referencia, versión del software, parámetros y huellas de archivos. Nunca inventes un lote desconocido: su ausencia es una limitación, no un valor observado.
 
 ## Nivel avanzado
 
 ### 7. Unidades e independencia
 
-Réplica biológica es una unidad biológica independiente según diseño; réplica técnica repite medición de la misma unidad. Para variación entre donantes no se cuentan millones de lecturas como millones de donantes. Efectos de lote (batch effects) son diferencias técnicas sistemáticas entre grupos de procesamiento.
+Una réplica biológica constituye una unidad independiente pertinente a la pregunta: para comparar personas, el donante suele ser la unidad biológica, no la lectura ni cada biblioteca. Una réplica técnica repite la medición de la misma unidad y permite evaluar parte de la variabilidad de medición. Si se comparan dos condiciones, conviene evitar que cada condición pertenezca exclusivamente a un lote técnico (batch). De lo contrario, el cambio por condición es indistinguible del cambio por lote con esos datos.
+
+Los controles negativos ayudan a investigar señal no esperada; los controles positivos permiten comprobar que el procedimiento detecta una señal conocida. No garantizan ausencia de todos los errores. Introduce los controles en el manifiesto y conserva sus resultados aun cuando sean incómodos para la hipótesis. M10 y M11 integran diseño y réplicas en modelos de expresión.
 
 ### 8. Aplicación biológica
 
-Una biblioteca simulada de ADN o ARN de células puede presentar distinta recuperación por categoría. Los datos no representan experimentos reales ni permiten recomendar condiciones de extracción. Se conserva el contexto de unidad de análisis para M10 y M11.
+**Caso aplicado: composición de ARN en una mezcla celular artificial.** Queremos comparar la representación de dos categorías de moléculas de ARN en una mezcla simulada. En dos bibliotecas de la misma muestra se espera que originalmente la mitad de las moléculas corresponda a A. La biblioteca 1 recupera ambas categorías con probabilidad 0,5; la biblioteca 2 recupera A con probabilidad 0,8 y B con 0,2. Ambas tienen rendimiento esperado 500 de 1000, pero la primera conserva una fracción A de 0,5 y la segunda presenta 0,8.
+
+El aumento de 30 puntos porcentuales no demuestra que las células produjeran más ARN de A: la composición inicial fue fijada y el mecanismo de selección explica la discrepancia. Si se desconocieran los rendimientos, necesitaríamos controles de recuperación, metadatos y mediciones de referencia para distinguir la hipótesis técnica de la biológica. Se comparan conteos, fracciones y controles por biblioteca, manteniendo el mismo donante como unidad de análisis.
+
+La aplicación ilustra un riesgo al estudiar expresión inmunitaria: la medición puede favorecer determinados ARN y una fracción aparente de lecturas no es necesariamente una fracción de células. No son datos experimentales ni clínicos, y no se infiere activación inmunitaria a partir de estas cantidades.
 
 ### 9. Transferencia
 
@@ -90,7 +141,7 @@ Diseña una tabla de dos muestras y dos bibliotecas por muestra; comprueba clave
 
 ### 11. Práctica guiada
 
-Con 500 moléculas A y 500 B, probabilidades de inclusión 0,8 y 0,2, conteos esperados 400 y 100: composición esperada 0,8 frente a 0,5 original.
+Con 500 moléculas A y 500 B, probabilidades de inclusión 0,8 y 0,2, calculamos las cantidades esperadas: A aporta 400 y B aporta 100. El total esperado es 500 y el rendimiento esperado es 50 %. El cociente de los conteos esperados es $400/500=0{,}8$. Calcula ahora la biblioteca con retenciones 0,5 y 0,5: aporta 250 de cada una. Mismo rendimiento, diferente composición. Identifica cuál conserva la fracción original y por qué.
 
 ### 12. Práctica independiente
 
