@@ -2,13 +2,13 @@
 id: "M11.U01.L02"
 title: "Captura 10x, Smart-seq, códigos de barras y UMI"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M11.U01.L01"]
 objectives: [{"id": "M11.U01.L02.O01", "level": "fundamental", "critical": true, "description": "Explicar captura por gotas y por pocillos"}, {"id": "M11.U01.L02.O02", "level": "rigorous", "critical": true, "description": "Calcular moléculas distintas y colisiones"}, {"id": "M11.U01.L02.O03", "level": "advanced", "critical": false, "description": "Comparar limitaciones tecnológicas"}]
-sources: ["osca_basic", "sc_best", "seurat_pbmc"]
+sources: ["osca_basic", "sc_best", "seurat_pbmc", "picelli2014"]
 assets: ["assets/m11/l02.png"]
 labs: ["M11.LAB01"]
 disease_gates: []
@@ -37,9 +37,13 @@ bibliography: "../../../references/references.bib"
 ### 1. Motivación
 En plataformas de gotas como 10x, una secuencia corta identifica la célula (barcode, código de barras) y otra identifica la molécula capturada (UMI, unique molecular identifier). Lecturas duplicadas por amplificación pueden compartir UMI.
 
+Una biblioteca de gotas separa células en compartimentos microscópicos con reactivos y una microesfera portadora de oligonucleótidos. Una vez liberado el ARN, la captura y transcripción inversa generan ADN complementario asociado a un barcode celular y un UMI. Tras agrupar bibliotecas, amplificar y secuenciar, se reconstruye la relación lectura–barcode–UMI–gen. El barcode agrupa lecturas del compartimento; el UMI ayuda a reconocer copias de una misma molécula entre lecturas asignadas al mismo gen y barcode. El espacio de UMI se reutiliza entre genes y barcodes: no deduplicar globalmente por UMI. El orden y longitud de los campos dependen de química y versión; no confundir un UMI con un identificador de secuencia de referencia.
+
+En pocillos se separan células individualmente y se preparan bibliotecas con estrategias distintas. Smart-seq2 produce cobertura amplia de ADN complementario y es útil para estudiar estructura de transcritos, aunque no garantiza cobertura completa de cada molécula ni detección de ARN no poliadenilado [@picelli2014, resumen]. Métodos de captura de extremos y métodos de longitud amplia optimizan objetivos diferentes: número de células, sensibilidad, información de empalme y error. No equiparar todos los protocolos Smart-seq a Smart-seq2.
+
 ### 2. Protocolos
 Smart-seq clásico usa pocillos, cobertura de gran parte del transcrito y típicamente no usa UMI; existen variantes con UMI. Captura de extremos en gotas favorece escalabilidad, pero limita resolución de isoformas. Distinguir protocolo de instrumento.
-![Esperanza de códigos distintos frente a moléculas con espacio limitado.](../../../assets/m11/l02.png){fig-alt="Esperanza de códigos distintos frente a moléculas con espacio limitado."}
+![Esperanza de códigos distintos frente a moléculas con espacio limitado.](../../../assets/m11/l02.png){fig-alt="Curva de UMI distintos esperados que se acerca a ocho códigos posibles y diagonal discontinua de ausencia de colisiones."}
 
 ## Nivel riguroso
 
@@ -51,8 +55,16 @@ P(N\ge2\mid N\ge1)=1-\frac{\lambda e^{-\lambda}}{1-e^{-\lambda}}.
 $$
 Se resta probabilidad condicional de una célula. A tasa 0,1 resulta aproximadamente 4,92 %. El modelo no incluye agregados ni selección de gotas.
 
+En el modelo Poisson, $P(N=0)=e^{-\lambda}$ y $P(N=1)=\lambda e^{-\lambda}$. Las gotas vacías no pertenecen al denominador de la tasa condicional. Si se consideran 10 000 gotas ideales y $\lambda=0,1$, se esperan aproximadamente 952 ocupadas y 47 con dos o más células; 47 sobre 952 corresponde a aproximadamente 4,92 %, no 4,92 % de todas las gotas. Al elevar $\lambda$ a 0,5, la fracción condicional alcanza 22,93 %. El modelo no prescribe una concentración de carga: selección, viabilidad y agregados modifican ocupación real.
+
 ### 4. Colisión UMI
 Con espacio de $B$ códigos equiprobables, $m$ moléculas, indicadores de código ocupado: esperanza de distintos $B[1-(1-1/B)^m]$. Derivar con linealidad: probabilidad de que un código no aparezca es $(1-1/B)^m$. Colisiones subestiman moléculas.
+
+Sea $I_b$ un indicador de uso del código b. El número de códigos distintos es $D=\sum_{b=1}^B I_b$. Cada molécula tiene probabilidad $1/B$ de recibir ese código; si las asignaciones son independientes, ninguna lo recibe con probabilidad $(1-1/B)^m$. Así, $E[D]=B[1-(1-1/B)^m]$ por linealidad, sin necesitar independencia entre indicadores. La probabilidad de al menos una colisión (si $m\le B$) es
+$$
+1-\prod_{k=0}^{m-1}\left(1-\frac{k}{B}\right),
+$$
+pues cada siguiente molécula debe evitar los códigos ya usados. Si $m>B$, es uno. La probabilidad de colisión no equivale a fracción esperada de moléculas perdidas: esta última es $(m-E[D])/m$ para m positivo. Para m=3, B=4, probabilidad de alguna colisión 0,625 y esperanza de distintos 2,3125. Un UMI de longitud L con cuatro letras tiene hasta $4^L$ secuencias; error y sesgo pueden reducir el espacio efectivo. La figura de ocho códigos muestra saturación: la curva esperada se aproxima a 8 mientras que la diagonal sin colisiones continúa creciendo.
 
 ### 5. Conteo
 Cinco lecturas del mismo gen y célula con UMI A, A, C, C, G aportan tres códigos. Errores en UMI pueden crear códigos nuevos; corrección depende de abundancia y distancia.
@@ -67,6 +79,8 @@ Eficiencia de captura, amplificación, longitud, orientación y saturación afec
 
 ### 8. Aplicación
 En PBMC, linfocitos pequeños pueden aportar menos ARN que monocitos. Evitar filtro universal por conteo sin explorar tipos.
+
+**Caso aplicado: evaluar cobertura de moléculas de un marcador en células artificiales.** Para enseñar saturación, usa espacio reducido de ocho UMI por gen/barcode. Una célula tiene dos moléculas capturadas y otra veinte; se esperan 1,875 y aproximadamente 7,446 códigos distintos. La razón de moléculas es diez, mientras que la razón de códigos esperados es aproximadamente 3,97. No deduzcas que la segunda aumenta sólo cuatro veces: la ocupación comprime los conteos. En un caso distinto, cinco lecturas con códigos A,A,C,C,G indican tres UMI observados, no cinco moléculas confiables; un error que convierte A en otro código puede inflar el conteo. Para examinar un marcador de linfocitos y de monocitos, compara profundidad por barcode, saturación, número de genes, química, distribución de UMI y errores de asignación; un tipo con menos ARN recuperado puede sufrir mayor proporción de ceros sin estar dañado. El ejemplo de ocho códigos es deliberadamente pequeño, no una descripción de 10x real. No se extrapola a abundancia absoluta ni a función inmunitaria.
 
 ### 9. Transferencia
 Contrasta con amplicones de M08 y conteo de fragmentos en M10; identifica qué unidad entra al conteo.
@@ -88,6 +102,15 @@ Con 2 códigos posibles y tres moléculas, calcula esperanza y explica por qué 
 <summary>Solución razonada</summary>
 
 $2[1-(1/2)^3]=1,75$. Sólo hay dos códigos. No equivale a contar tres moléculas sin error.
+
+</details>
+
+**Problema adicional.** Tres moléculas se asignan a tres códigos equiprobables. Calcula probabilidad de ninguna colisión y esperanza de códigos distintos.
+
+<details>
+<summary>Solución razonada adicional</summary>
+
+Sin colisión: $1\cdot(2/3)\cdot(1/3)=2/9$. La esperanza es $3[1-(2/3)^3]=19/9$. Puede haber tres códigos en una sola realización, pero en promedio hay pérdida. Ninguna cantidad mide moléculas que nunca se capturaron.
 
 </details>
 

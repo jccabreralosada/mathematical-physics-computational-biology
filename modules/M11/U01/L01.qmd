@@ -2,13 +2,13 @@
 id: "M11.U01.L01"
 title: "Transcriptómica de célula única y heterogeneidad"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M10.U06.L02"]
 objectives: [{"id": "M11.U01.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir muestra, célula y perfil de expresión"}, {"id": "M11.U01.L01.O02", "level": "rigorous", "critical": true, "description": "Derivar una mezcla de poblaciones"}, {"id": "M11.U01.L01.O03", "level": "advanced", "critical": false, "description": "Formular un diseño con donantes independientes"}]
-sources: ["osca_basic", "seurat_pbmc", "sc_best"]
+sources: ["osca_basic", "seurat_pbmc", "sc_best", "osca_multi"]
 assets: ["assets/m11/l01.png"]
 labs: ["M11.LAB01"]
 disease_gates: []
@@ -37,9 +37,13 @@ bibliography: "../../../references/references.bib"
 ### 1. Motivación
 scRNA-seq (single-cell RNA sequencing, secuenciación de ARN de células individuales) separa perfiles que en M10 estaban agregados. Dos mezclas con igual promedio pueden contener distribuciones diferentes. PBMC (peripheral blood mononuclear cells, células mononucleares de sangre periférica) incluye linfocitos y monocitos, no todos los componentes sanguíneos.
 
+En un estudio de sangre, la preparación puede enriquecer células mononucleares antes de separar las células y capturar parte del ARN de cada una. Los linfocitos T y B y los monocitos desempeñan funciones distintas; no son estados de una misma población por definición. Tampoco todo perfil con expresión similar corresponde a un tipo discreto: un tipo puede ocupar varios estados de activación o diferenciación. La matriz de conteos registra eventos capturados y asignados a genes; la identidad celular requiere evidencia adicional, no sólo el resultado de un agrupamiento.
+
+Distingue donante (unidad independiente para un contraste entre personas), muestra biológica (material de un tejido y momento), preparación o biblioteca, canal de captura y perfil celular. Un donante puede aportar varias muestras o miles de perfiles. Un barcode (código de barras) identifica un compartimento de captura dentro de una biblioteca, no necesariamente una célula ni una persona. La identidad global exige biblioteca y barcode; los metadatos conectan estos niveles sin suponer independencia entre observaciones del mismo donante.
+
 ### 2. Medición
 Cada célula aporta un perfil de ARN recuperado, no un inventario exacto del proteoma. Tipo celular (identidad relativamente estable) y estado (por ejemplo respuesta transitoria) no son sinónimos. Disociación, supervivencia, captura y profundidad cambian la población observada.
-![Cambio de mezcla de tipos con medias intracelulares constantes.](../../../assets/m11/l01.png){fig-alt="Cambio de mezcla de tipos con medias intracelulares constantes."}
+![Cambio de mezcla de tipos con medias intracelulares constantes.](../../../assets/m11/l01.png){fig-alt="Barras apiladas de media ponderada: con tipo 2 al 25 por ciento total 4; con tipo 2 al 75 por ciento total 8; medias dentro de tipos constantes."}
 
 ## Nivel riguroso
 
@@ -51,11 +55,28 @@ $$
 $$
 Por esperanza total, se promedia primero dentro de cada tipo y luego por sus frecuencias. Para medias 2 y 10, proporción del segundo 0,25 da 4; proporción 0,75 da 8 sin cambiar estados. Bulk pondera además el contenido de ARN.
 
+Para una variable de expresión celular X y tipo C, la ley de probabilidad total da
+$$
+E[X]=\sum_c E[X\mid C=c]P(C=c).
+$$
+Si $\sigma_c^2=\operatorname{Var}(X\mid C=c)$, expandir $(X-\mu)^2$ como suma de la desviación dentro del tipo y la diferencia entre su media y la global produce
+$$
+\operatorname{Var}(X)=\sum_c p_c\sigma_c^2
++\sum_c p_c(\mu_c-\mu)^2.
+$$
+El término cruzado tiene esperanza condicional cero. La primera suma mide variación dentro de tipos; la segunda variación entre tipos. Con dos tipos igualmente frecuentes, medias 2 y 10, varianzas 1 y 1, la media es 6 y varianza 17; 16 unidades de varianza se deben a diferencia de medias. La misma media 6 podría provenir de células homogéneas con otra varianza. La figura muestra contribuciones ponderadas apiladas: con 25 % del tipo 2, 1,5 y 2,5 suman 4; con 75 %, 0,5 y 7,5 suman 8. No son medias de los tipos dibujadas por separado.
+
 ### 4. Diseño
 Una condición se asigna o compara a nivel de donante, no de célula. Capturar mil células del mismo sujeto reduce incertidumbre de su perfil, no reemplaza sujetos independientes. Registrar lote, donante, muestra, condición, calidad y protocolo.
 
 ### 5. Sesgos
 Si células grandes tienen probabilidad de captura $q_c$, proporción observada $p_cq_c/\sum_jp_jq_j$. Con ambos tipos igualmente frecuentes y capturas 0,2 y 0,8, se observa 20 % y 80 %. No es prevalencia real sin conocer captura.
+
+Formaliza sesgo de captura: sea Q el evento de recuperar una célula. Por Bayes, si $P(Q)>0$, la proporción de tipo c en recuperadas es
+$$
+P(C=c\mid Q)=\frac{q_cp_c}{\sum_jq_jp_j}.
+$$
+La distribución observada no identifica la real sin conocer probabilidades de recuperación. Si se conocen y son positivas, dividir cada proporción observada por $q_c$ y renormalizar recupera las proporciones ideales bajo este modelo. Un tipo con probabilidad cero no se recupera por reponderación. En la práctica pueden variar supervivencia, tamaño, disociación, preparación y filtrado; no asignar probabilidades arbitrarias ni usar como estimación clínica.
 
 ### 6. Ejemplo
 En un experimento artificial con seis donantes por condición, cada uno aporta células T, B y monocitos. Se compararán abundancias relativas dentro de la captura y niveles de expresión dentro de tipo, como estimandos distintos.
@@ -67,6 +88,10 @@ scRNA-seq mide fotografía destructiva de un estado. snRNA-seq mide núcleos, co
 
 ### 8. Aplicación biológica
 En un perfil inmunitario simulado, más monocitos en la captura pueden elevar un transcrito sin activación. Contrastar proporciones con medidas independientes y analizar expresión por donante y tipo.
+
+**Caso aplicado: composición frente a estado en muestras inmunitarias artificiales.** Imagina perfiles de dos tipos con media de un transcrito 2 en linfocitos y 10 en monocitos, constantes entre condiciones. Las proporciones observadas de monocitos son 25 % y 75 %; las medias agregadas son 4 y 8, respectivamente. Tres explicaciones posibles del aumento agregado son cambio de composición, cambio dentro de tipo o captura diferencial. Si ambas muestras tuvieran en realidad 50 % de monocitos, pero probabilidades de recuperación de monocitos/linfocitos 0,25/0,75 en una y 0,75/0,25 en otra, se observarían las mismas proporciones 25 % y 75 % sin cambio biológico. El promedio por sí solo no distingue escenarios.
+
+Registra donante, lote, cantidad inicial de material, método de aislamiento y perfiles no retenidos. Compara proporciones por donante (no por una mezcla de todos los barcodes), revisa marcadores múltiples y usa una medición independiente de composición cuando sea lícita y técnicamente adecuada. Después estima expresión dentro de tipo con réplicas biológicas, como explica OSCA en análisis multimuestreo [@osca_multi]. Un cambio de ARN no demuestra función celular; ninguna cifra del ejemplo corresponde a un paciente.
 
 ### 9. Transferencia
 Construye la tabla de diseño de M10 y añade identificador de célula, conservando jerarquía de muestra y sujeto.
@@ -88,6 +113,15 @@ Tipos con medias 3 y 9, proporciones del segundo 0,2 y 0,7. Calcula medias y exp
 <summary>Solución razonada</summary>
 
 4,2 y 7,2. Si un tipo se recupera mejor, la proporción analizada puede cambiar sin cambio en el tejido.
+
+</details>
+
+**Problema adicional.** Dos donantes tienen 100 y 900 células retenidas, de las cuales 50 y 90 pertenecen a tipo A. Calcula proporción global y media de proporciones por donante.
+
+<details>
+<summary>Solución razonada adicional</summary>
+
+Global: 140/1000 = 14 %. Por donante: 50 % y 10 %; su media es 30 %. Los estimandos difieren: en el primero, el segundo donante pesa nueve veces más; en el segundo, cada donante pesa uno. Con dos donantes no se caracteriza una población clínica.
 
 </details>
 

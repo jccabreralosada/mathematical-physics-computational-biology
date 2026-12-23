@@ -26,6 +26,8 @@ title: "Calidad y artefactos"
 
 ## Transferencia
 
+Reconstruye arreglos CSR y la diferencia entre cero y característica no medida. Contrasta filtros, contaminación y retención por muestra sin usar verdad del generador como regla.
+
 Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u02) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
 
 <!-- study-navigation:start -->

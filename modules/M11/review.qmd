@@ -20,6 +20,17 @@ title: "Repaso y formulario M11"
 - U06: condición y lote colineales no son separables; distancia de grafo desde raíz no es reloj.
 - U07: score de ligando-receptor es compatible con hipótesis, no mecanismo; conservar conteos y unidad de análisis.
 
+
+### Controles U01–U03
+
+- Captura de tipo c: $P(C=c\mid Q)=p_cq_c/\sum_jp_jq_j$. Si la captura depende del tipo, las proporciones observadas no son prevalencia.
+- Mezcla: varianza total = varianza media dentro de tipos más varianza entre medias de tipos.
+- UMI: $E[D]=B[1-(1-1/B)^m]$; probabilidad de alguna colisión es $1-\prod_{k=0}^{m-1}(1-k/B)$ cuando $m\le B$.
+- CSR: $8z+4(n+1)$ bytes con valores e índices de 4 bytes, frente a $4ng$ para matriz densa; no incluye sobrecargos.
+- Contaminación ambiental: $t_g=(p_g-\rho a_g)/(1-\rho)$, si $\rho<1$ y el resultado es no negativo y suma uno; el modelo no identifica contaminación por sí solo.
+- Proporción bajo multinomial: varianza $p(1-p)/s$; normalizar no iguala la precisión. HVG depende de la escala y variante.
+- PCA: proporción de varianza $\lambda_k/\operatorname{tr}(C)$. t-SNE simetriza afinidades condicionales y usa cola pesada; UMAP combina pesos dirigidos $u+v-uv$. Jaccard de vecinos no es prueba de identidad.
+
 ## Vocabulario contextual
 
 | Término | Significado |

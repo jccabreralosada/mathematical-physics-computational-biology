@@ -2,7 +2,7 @@
 id: "M11.U02.L02"
 title: "Control de calidad, multipletes y ARN ambiental"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
@@ -37,9 +37,11 @@ bibliography: "../../../references/references.bib"
 ### 1. Motivación
 QC (quality control, control de calidad) identifica perfiles sospechosos. Conteos bajos, pocos genes y fracción mitocondrial alta pueden sugerir daño; no son diagnóstico ni regla universal.
 
+El control de calidad distingue cuatro situaciones: código sin célula, célula viable de baja expresión, célula dañada y compartimento con múltiples células. Una célula dañada puede perder ARN citosólico y aumentar la fracción relativa mitocondrial sin aumentar transcritos mitocondriales en cantidad absoluta. Las diferencias de tejido, preparación y tipo condicionan el comportamiento de las métricas. Un doblete homotípico mezcla células del mismo tipo y puede pasar inadvertido; uno heterotípico puede mostrar marcadores de ambos tipos. Un estado biológico real también puede coexpresar marcadores, por lo que no basta una regla única.
+
 ### 2. Multipletes y ambiente
 Doublet es una gota con dos células; puede parecer tipo intermedio. ARN ambiental de células lisadas aparece en gotas vacías y ocupadas. Scrublet/DoubletFinder sugieren multipletes; SoupX o decontX modelan contaminación. Ninguno obtiene certeza por célula.
-![Fracción mitocondrial y total de conteos en perfiles sintéticos.](../../../assets/m11/l04.png){fig-alt="Fracción mitocondrial y total de conteos en perfiles sintéticos."}
+![Fracción mitocondrial y total de conteos en perfiles sintéticos.](../../../assets/m11/l04.png){fig-alt="Dispersión de fracción mitocondrial frente a conteos, con umbrales docentes 0,25 y 12; perfiles dañados se superponen arriba de 0,8 y perfiles mixtos pasan los cortes."}
 
 ## Nivel riguroso
 
@@ -51,8 +53,18 @@ f_{i,\mathrm{mito}}=\frac{\sum_{g\in M}x_{ig}}{s_i},\quad s_i>0.
 $$
 Para conteos (8,2,0,10), último mitocondrial, total 20, detectados 3, fracción 0,5.
 
+El conjunto M contiene genes mitocondriales identificados según anotación, no necesariamente mediante un prefijo universal. La función indicadora es uno si el conteo es positivo y cero si no. Una fracción mitocondrial alta resulta del numerador, del denominador o de ambos. Por ejemplo, una célula con 10 conteos mitocondriales y 90 restantes tiene fracción 10 %; tras pérdida de 60 no mitocondriales, la fracción será 25 % con los mismos 10 mitocondriales. Una célula pequeña con 10 mitocondriales y 30 restantes podría tener esa misma fracción sin daño. Revisar por muestra y tipo probable, sin asumir que una etiqueta preliminar sea verdad.
+
+La figura contiene perfiles del fixture con líneas de corte docentes en total 12 y fracción 0,25. Los 24 perfiles dañados tienen coordenadas idénticas (22,18/22) y se superponen; los 12 mixtos comparten coordenadas (49,1/49), por lo que un punto visual no equivale a una célula única. Con los cortes docentes se excluye daño simulado, pero los perfiles mixtos atraviesan el filtro. Los colores son verdad del generador y no resultado de un algoritmo de detección.
+
 ### 4. Modelo ambiental
 En una aproximación de fracciones, $p=(1-\rho)t+\rho a$ con perfiles verdaderos $t$ y ambientales $a$. Si $p=0,16$, $a=0,4$, $\rho=0,2$, componente verdadero 0,1. Valores negativos al invertir indican ruido o modelo incorrecto; no basta truncar sin documentar.
+
+En el modelo vectorial de fracciones, los vectores p, t y a tienen componentes no negativas que suman uno; $\rho\in[0,1]$ representa fracción de moléculas observadas procedente del ambiente. Para $\rho<1$, se obtiene
+$$
+t_g=\frac{p_g-\rho a_g}{1-\rho}.
+$$
+El vector invertido suma uno, pero puede tener componentes negativas por incertidumbre o hipótesis incorrectas. Si $\rho=1$, no identifica el perfil propio. Sin información externa, p no basta para estimar simultáneamente t, a y contaminación. SoupX estima composición ambiental a partir de gotas sin célula y contaminación con información del experimento; decontX usa otro modelo. Las guías recomiendan considerar muestra/canal de captura, no corregir artificialmente un ambiente común a canales separados [@sc_best, capítulo Quality Control, sección Correction of ambient RNA]. El despeje anterior no reproduce estos métodos.
 
 ### 5. Filtros
 Evaluar distribución por donante y lote, cuantiles robustos y marcadores. Células con cero conteos se excluyen de proporciones. Registrar razón por célula; contrastar retención de tipos y grupos.
@@ -67,6 +79,10 @@ Umbrales alteran proporciones y DE (expresión diferencial). Comparar una rejill
 
 ### 8. Aplicación
 Monocitos con ARN abundante y linfocitos pequeños muestran rangos diferentes. Qué es señal anómala depende de protocolo y biología.
+
+**Caso aplicado: interpretar un marcador de monocitos observado en células artificiales de otro tipo.** Supón fracción del marcador en un perfil 0,06 (6 %) y fracción ambiental 0,30, medida en gotas vacías. Para contaminación 0,10, el perfil propio estimado por el modelo sería $(0,06-0,03)/0,90\approx0,0333$. Para contaminación 0,20, sería cero. Para 0,30, sería negativo: esa combinación de supuestos es incompatible con el modelo exacto. No concluyas que el marcador demuestra un estado nuevo ni lo borres automáticamente. Examina canales por separado, marcadores alternativos, gotas vacías, evidencia de dobletes y sensibilidad a las fracciones supuestas.
+
+Ahora simula dos grupos con 100 células verdaderas de tipo A y 100 de B cada uno. Si un filtro conserva 90 A y 90 B en el control, pero 50 A y 90 B en el otro grupo, la proporción retenida del tipo B cambia de 50 % a 64,3 % sin cambiar composición original. Reporta retención por donante, tipo provisional y condición; compara reglas de QC predefinidas. La calidad no se determina por escoger el filtro que genere una separación más llamativa; la inferencia requiere replicación y evidencia independiente.
 
 ### 9. Transferencia
 Guarda matriz intacta y tabla booleana de QC. El laboratorio incluye células normales, perfiles dañados y candidatos sintéticos.
@@ -88,6 +104,15 @@ Fracción observada 0,20, ambiental 0,50 y contaminación 0,25. Despeja componen
 <summary>Solución razonada</summary>
 
 $(0,20-0,25\times0,50)/0,75=0,10$ (comas decimales). No es estimación fiable sin incertidumbre de contaminación.
+
+</details>
+
+**Problema adicional.** En un perfil con dos genes, fracciones observadas (0,2,0,8), ambientales (0,6,0,4) y contaminación 0,5. ¿Es posible un perfil propio no negativo?
+
+<details>
+<summary>Solución razonada adicional</summary>
+
+La inversión da (−0,2,1,2). Aunque suman uno, los valores violan no negatividad; no constituyen distribución. Investiga estimación de ambiente, contaminación y ruido. No presentar el truncamiento como una corrección exacta.
 
 </details>
 

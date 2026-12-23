@@ -152,3 +152,7 @@
 - Amplía las seis lecciones restantes de M10: interacción, confusión, PCA, mezcla gamma–Poisson, contraste y multiplicidad, visualización y recuperación de efectos sintéticos. Ejemplos cuantitativos y límites explícitos.
 - Refuerza índices, formulario, bibliografía, laboratorio, notebook y leyendas del gráfico R; conserva generador, análisis curricular, IDs, horas, objetivos, puertas y estado in_review.
 - Las 12 lecciones de M10 cuentan con ampliación registrada; no equivale a cierre académico ni revisión integral de todas las fuentes.
+
+## 2026-12-23 — auditoría transversal, etapa 2: lote 2g M11.U01–U03
+- Profundiza seis lecciones de medición celular, ocupación/UMI, almacén disperso, QC/ARN ambiental, normalización/HVG y afinidades PCA/t-SNE/UMAP. Añade derivaciones y aplicaciones sintéticas con controles, incertidumbre y límites.
+- Refuerza índices, laboratorio, notebook, formulario y bibliografía. Conserva proyecto, fixture, IDs, horas, puertas, objetivos y estado in_review.
