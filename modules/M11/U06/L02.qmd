@@ -2,13 +2,13 @@
 id: "M11.U06.L02"
 title: "Trayectorias, pseudotiempo y dirección"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M11.U06.L01"]
 objectives: [{"id": "M11.U06.L02.O01", "level": "fundamental", "critical": true, "description": "Explicar pseudotiempo frente a tiempo real"}, {"id": "M11.U06.L02.O02", "level": "rigorous", "critical": true, "description": "Calcular distancias de camino desde una raíz"}, {"id": "M11.U06.L02.O03", "level": "advanced", "critical": false, "description": "Identificar ambigüedad de dirección y bifurcaciones"}]
-sources: ["sc_best", "osca_basic"]
+sources: ["sc_best", "osca_basic", "osca_traj", "newman2010net", "lamanno2018"]
 assets: ["assets/m11/l12.png"]
 labs: ["M11.LAB06"]
 disease_gates: []
@@ -35,11 +35,15 @@ bibliography: "../../../references/references.bib"
 ## Nivel fundamental
 
 ### 1. Motivación
-Pseudotiempo ordena perfiles en una trayectoria inferida. Las células se destruyen en la medición clásica; no observamos su destino individual.
+Pseudotiempo ordena perfiles en una trayectoria inferida. Las células se destruyen en la medición clásica; no observamos su destino individual. Una colección de perfiles muestra estados muestreados, no una película de cada célula. Una trayectoria es un camino continuo o discreto propuesto a través del espacio de expresión; una rama describe una posible alternativa de estado. El pseudotiempo depende de representación, geometría, algoritmo y raíz. No tiene por qué ser proporcional a horas y dos ramas no son comparables como si compartieran un reloj. Una célula que se parece a un estado temprano no tiene necesariamente menos edad cronológica.
+
+Un proceso de activación inmunitaria puede inducir cambios reversibles de expresión dentro del mismo tipo; diferenciación y ciclo celular son otros procesos. Un continuo de reclutamiento de perfiles heterogéneos puede parecer una transición sin que la población de origen haya generado la de destino.
 
 ### 2. Representación
-Un camino o árbol entre estados se estima con vecinos, difusión o curvas. Una raíz define inicio; bifurcaciones son hipótesis de programas distintos. Una raíz incorrecta invierte interpretación.
-![Grafo de trayectoria con bifurcación y raíz explícita.](../../../assets/m11/l12.png){fig-alt="Grafo de trayectoria con bifurcación y raíz explícita."}
+Un camino o árbol entre estados se estima con vecinos, difusión o curvas. Una raíz define inicio; bifurcaciones son hipótesis de programas distintos. Una raíz incorrecta invierte interpretación. Recupera grafo kNN de U04: un peso de afinidad grande significa proximidad alta, pero el costo de recorrido debe representar distancia, no afinidad creciente. Se puede usar una distancia en PCs o una transformación decreciente de una afinidad positiva, documentando escala y ausencia de conexión. No mezclar costos de distintas unidades ni calcular a partir de un UMAP bidimensional sólo por su forma.
+
+Un árbol recubridor mínimo conecta nodos de un componente con costo total mínimo, pero precisamente por no tener ciclos no describe retornos o ramas que vuelven a reunirse. Slingshot combina una estructura de linajes basada en agrupamientos con curvas; métodos de difusión usan geometría de transiciones locales. No son equivalentes al camino más corto de este ejemplo [@osca_traj].
+![Grafo artificial: raíz A; B es punto de ramificación; aristas A–B (1), B–C (2), B–D (1) y atajo A–C (5).](../../../assets/m11/l12.png){fig-alt="Desde A, los costos mínimos a A, B, C, D son 0, 1, 3 y 2; el atajo discontinuo a C cuesta 5."}
 
 ## Nivel riguroso
 
@@ -49,31 +53,44 @@ Sea grafo de aristas con costos no negativos. Para raíz r:
 $$
 t_i=\min_{\pi:r\to i}\sum_{e\in\pi}w_e.
 $$
-Es distancia por camino más corto; puede normalizarse por máximo finito. No tiene unidades temporales sin calibración.
+Es distancia por camino más corto; puede normalizarse por máximo finito. Si ese máximo es cero, la normalización no está definida. No tiene unidades temporales sin calibración.
+
+**Algoritmo de Dijkstra** (Newman, sec. 10.4 [@newman2010net]): inicia $d_r=0$ y $d_v=\infty$ para todo otro vértice. Extrae el nodo pendiente con menor distancia tentativa y relaja cada vecino:
+$$
+d_v\leftarrow\min(d_v,d_u+w_{uv}).
+$$
+Repite hasta que no quedan vértices alcanzables. La cola de prioridad guarda distancia candidata; si una entrada quedó obsoleta se descarta. Supón que seleccionamos $u$ de distancia mínima tentativa pero existe una ruta más corta. En esa ruta toma el primer vértice no asentado $v$, precedido por uno asentado $x$. Al procesar $x$ se relajó $v$ con distancia no mayor que la longitud del prefijo de esa ruta. Como todo costo es no negativo, ese prefijo no puede superar el total, que sería menor que la distancia tentativa de $u$. Contradice que $u$ era mínimo. Inducción desde la raíz prueba exactitud de las distancias finitas. Con costos negativos el argumento falla.
+
+Para grafo no dirigido, con cola binaria de inserciones y descartes, cada arista se examina como máximo dos veces al asentar nodos; hay a lo sumo un número lineal de mejoras en aristas. Tiempo del procedimiento con entradas obsoletas: orden $O((|V|+|E|)\log(|V|+|E|))$; espacio para nodos, aristas y cola del orden $O(|V|+|E|)$. Esta prueba establece distancias, no validez biológica del grafo.
 
 ### 4. Ejemplo
-Aristas A-B=1, B-C=2, A-C=5, B-D=1. Desde A: A=0, B=1, C=3, D=2. C no es necesariamente estado ocurrido después de D; ramas distintas.
+Aristas A-B=1, B-C=2, A-C=5, B-D=1. Desde A: A=0, B=1, C=3, D=2. C no es necesariamente estado ocurrido después de D; ramas distintas. Inicialmente A propone B=1 y C=5; al asentar B, actualiza C a 3 y D a 2. Se asienta D y luego C; la propuesta obsoleta C=5 se ignora. Dividir por 3 da (0; 1/3; 1; 2/3). Si se cambia raíz a C, las distancias a (A,B,C,D) son (3,2,0,3): A y D empatan. Si se elimina B–C, desde A el camino a C cuesta 5. Si se elimina también A–C, C queda aislado aunque exista en la matriz original. Registrar explícitamente todos los nodos y valores inalcanzables; no omitirlos por representar sólo aristas.
 
 ### 5. Dirección
-Cambiar raíz a C produce orden distinto. Datos temporales independientes, marcadores, lineage tracing (rastreo de linajes) o modelos de RNA velocity (velocidad inferida de ARN) aportan evidencia, con sus propios supuestos.
+Cambiar raíz a C produce orden distinto. Datos temporales independientes, marcadores, lineage tracing (rastreo de linajes) o modelos de RNA velocity (velocidad inferida de ARN) aportan evidencia, con sus propios supuestos. La raíz puede elegirse por una observación basal o marcador validado, no seleccionarse para obtener la correlación deseada. El rastreo de linaje con marcas heredables aporta parentesco; un muestreo destructivo en múltiples horas estima distribuciones en distintos tiempos, pero por sí solo no identifica el recorrido individual. En un proceso reversible no hay un único punto inicial intrínseco.
 
 ### 6. Incertidumbre
-Vecinos, genes, dimensión y densidad cambian trayectoria. Evaluar estabilidad al submuestrear y cambiar raíz plausible; componentes desconectados requieren tratamiento explícito.
+Vecinos, genes, dimensión y densidad cambian trayectoria. Evaluar estabilidad al submuestrear y cambiar raíz plausible; componentes desconectados requieren tratamiento explícito. Para comparar dos pseudotiempos sobre los mismos perfiles finitos usa correlación de rangos, no igualdad de escalas. En ramas compara pertenencia y progreso dentro de rama; una correlación global alta puede ocultar inversión local. Con múltiples donantes, repetir el análisis dejando fuera uno a la vez y buscar ramas reproducibles. Documentar densidad, genes, vecinos, lote y qué perfiles quedaron sin orden. Si se construye un grafo de datos integrados, comprobar que la integración no haya unido estados distintos (U06.L01).
 ## Nivel avanzado
 
 
 ### 7. Límites
-No deducir transición causal de proximidad en UMAP. RNA velocity usa relación de ARN procesado/no procesado y dinámica de transcripción; no es cronómetro universal.
+No deducir transición causal de proximidad en UMAP. RNA velocity usa relación de ARN procesado/no procesado y dinámica de transcripción [@lamanno2018]. Un modelo cinético simplificado por gen, con cantidades de transcritos no empalmados $u$ y empalmados $s$, es
+$$
+\frac{du}{dt}=\alpha-\beta u,\qquad
+\frac{ds}{dt}=\beta u-\gamma s.
+$$
+$\alpha$ tiene unidades moléculas/tiempo; $\beta,\gamma$ son tasas inversas de tiempo. Con $\alpha$ constante y tasas positivas, el equilibrio es $u^*=\alpha/\beta$, $s^*=\alpha/\gamma$. El signo de $\beta u-\gamma s$ expresa tendencia instantánea de $s$ bajo el modelo, no derivada observada directamente. Si $\beta=1$ y $\gamma=0,5$ por hora, $u=8,s=10$, la derivada es +3 moléculas/h; con $u=2,s=10$ es −3. Ambas células tienen la misma cantidad empalmada y distinta predicción. Sin calibrar tasas no asignar horas reales. Las tasas pueden variar por gen, estado y tecnología, y los conteos son ruidosos; un vector proyectado no prueba dirección, destino, causalidad o cronómetro universal.
 
 ### 8. Aplicación
-Un continuo de activación inmune no prueba diferenciación. Distinguir programa transitorio de cambio de identidad.
+**Caso de activación T simulado.** Se recogen perfiles independientes de cuatro donantes en tres momentos tras estímulo (0, 2 y 6 h). La mediana de pseudotiempo dentro de una rama es 0,1; 0,5; 0,8. Los dos incrementos por hora son 0,2 y 0,075; la escala no es velocidad de ARN ni evolución temporal de una célula. Un gen de activación ilustrativo tiene medias 1, 4 y 3: no es necesariamente monótono ni prueba diferenciación. Comparar por donante, mismos genes y filtros; exigir orden concordante con el tiempo conocido y revisar el control sin estímulo. Si el control también avanza en pseudotiempo o la dirección cambia con la raíz, considerar estrés técnico o reversibilidad. Un supuesto subgrupo terminal en un solo lote requiere separar lote antes de atribuir destino. Validar con marcadores de identidad y medida funcional o rastreo de linajes apropiado; no inferir mecanismo clínico.
 
 ### 9. Transferencia
 Usar grafo manual del laboratorio y distancias verificables, no ejecutar un método de trayectoria de producción.
 
 ### 10. Lecturas y evidencia
 
-[@sc_best] · [@osca_basic]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+[@sc_best] · [@osca_basic] · [@osca_traj] · [@newman2010net] · [@lamanno2018]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
 
 ## Práctica y cierre
 
@@ -87,7 +104,7 @@ Añade nodo E desconectado al ejemplo. ¿Qué pseudotiempo corresponde?
 <details>
 <summary>Solución razonada</summary>
 
-no alcanzable (infinito en distancias); no asignar cero ni máximo finito arbitrariamente.
+No alcanzable (infinito en distancias); no asignar cero ni máximo finito arbitrariamente. Si ahora conectas E a D con costo 2, desde A el camino A–B–D–E cuesta 1+1+2=4; la escala normalizada de C cambia de 1 a 3/4. No se alteró el costo A–C, sólo el denominador de reescalado. Explica por qué no comparar números normalizados entre grafos con distinto soporte.
 
 </details>
 

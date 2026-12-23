@@ -24,6 +24,8 @@ title: "Comunicación y proyecto PBMC"
 - Verificar conservación de conteos y réplicas.
 - Defender límites, reproducibilidad y comparación de herramientas.
 
+Integra inferencia de U05 con el control de hipótesis: calcula scores por donante y distingue disponibilidad de proteína y función; ejecuta fixture y controles de conservación, cobertura y sensibilidad antes de interpretar.
+
 ## Transferencia
 
 Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u07) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).

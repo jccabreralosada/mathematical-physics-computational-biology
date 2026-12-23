@@ -20,6 +20,17 @@ def flow(labels,title):
         a.text(i+.5,1.5,l,ha='center',va='center',bbox=dict(boxstyle='round,pad=.55',fc='#e5f1f1',ec=T),fontsize=10)
         if i<len(labels)-1:a.annotate('',(i+1.23,1.5),(i+.79,1.5),arrowprops={'arrowstyle':'->','color':B,'lw':2})
     return f
+def flow_mobile(labels,title):
+    """Four-step serpentine diagram with large labels for narrow displays."""
+    f,a=plt.subplots(figsize=(5.8,4.3),layout='constrained')
+    a.axis('off');a.set(xlim=(0,4),ylim=(0,3));a.set_title(title,fontsize=12,wrap=True)
+    xy=[(1,2.2),(3,2.2),(3,.8),(1,.8)]
+    for i,((x,y),label) in enumerate(zip(xy,labels),1):
+        a.text(x,y,f'{i}. {label}',ha='center',va='center',fontsize=12,
+               bbox=dict(boxstyle='round,pad=.55',fc='#e5f1f1',ec=T))
+    for start,end in [((1.62,2.2),(2.38,2.2)),((3,1.82),(3,1.18)),((2.38,.8),(1.62,.8))]:
+        a.annotate('',end,start,arrowprops={'arrowstyle':'->','color':B,'lw':2})
+    return f
 def graph(a,xy,edges,labels=None):
     a.axis('off')
     for i,j in edges:a.plot([xy[i][0],xy[j][0]],[xy[i][1],xy[j][1]],color=C,lw=3,zorder=0)
@@ -49,8 +60,8 @@ for aa,m,title in zip(a,[np.array([[3,3],[3,3]]),np.array([[6,0],[0,6]])],['Bala
     for i,j in np.ndindex(m.shape):aa.text(j,i,str(m[i,j]),ha='center',va='center',color='white' if m[i,j]>3 else '#173d4b')
 save(f,'m11',11)
 f,a=fig();graph(a,[(0,0),(2,0),(4,1),(4,-1)],[(0,1),(1,2),(1,3)],['A','B','C','D']);a.plot([0,4],[0,1],ls='--',color=B,zorder=0);a.text(2,.72,'5',color=B);a.text(1,.12,'1');a.text(3,.65,'2');a.text(3,-.65,'1');a.set(xlim=(-.5,4.5),ylim=(-1.6,1.6),title='Raíz A: distancias 0, 1, 3 y 2');save(f,'m11',12)
-f=flow(['Emisor\nARN ligando','Proteína\nsecretada','Receptor\nproteico','Respuesta\nfuncional'],'La expresión no demuestra las etapas intermedias');save(f,'m11',13)
-f=flow(['756\nperfiles','732 tras\nQC','12 donantes\n+ etiquetas','48 grupos\npseudobulk'],'Ejemplo artificial: conservación de conteos');save(f,'m11',14)
+f=flow_mobile(['Emisor\nARN ligando','Proteína\nsecretada','Receptor\nproteico','Respuesta\nfuncional'],'Expresión no equivale a interacción');save(f,'m11',13)
+f=flow_mobile(['756\nperfiles','732 tras\nQC','12 donantes\n+ etiquetas','48 grupos\npseudobulk'],'Ejemplo artificial: agregación');save(f,'m11',14)
 coords=[(0,0,0),(2,1,0),(3,3,0),(1,4,0),(0,2,0),(2,0,0)]
 f,a=plt.subplots(1,2,figsize=(8,3.8),layout='constrained');a[0].plot([x[0] for x in coords],[x[1] for x in coords],'-o',color=T)
 for i,(x,y,z) in enumerate(coords):a[0].text(x+.1,y+.1,str(i+1))

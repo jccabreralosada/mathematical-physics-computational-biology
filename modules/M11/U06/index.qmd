@@ -24,6 +24,8 @@ title: "Integración y trayectorias"
 - Calcular distancias de camino desde una raíz.
 - Identificar ambigüedad de dirección y bifurcaciones.
 
+Antes de empezar, recupera diseño de M10 y el grafo de U04. Comprueba el contraste dentro de lote y el caso confundido, después distancia desde dos raíces, nodos aislados y diferencia entre orden, tiempo y velocidad cinética.
+
 ## Transferencia
 
 Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u06) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).

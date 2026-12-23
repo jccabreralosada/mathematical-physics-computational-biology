@@ -51,9 +51,13 @@ Control U05: contrasta (10/20, 10/100) con (50/100, 2/20). Ambas medias son 0,3 
 
 Construye dos diseños: balanceado y completamente confundido. Explica rango de matriz antes de corregir lote. Simula desplazamiento en una dimensión y centra por lote; demuestra cómo centrado puede eliminar diferencia biológica confundida. No es implementación de Harmony/scVI. Ejecuta `distances` en grafo A-B-C y B-D; cambia raíz y añade componente no conectado. No interpreta caminos como tiempo real. Lee guía scVI y Harmony para comparar tipos de entrada/salida.
 
+Control U06: calcula distancias de A a B,C,D (1,3,2) y de C a A,B,D (3,2,3). Incluye E aislada mediante el argumento `nodes` de `distances`; debe quedar infinita, no desaparecer. Comprueba costo negativo inválido. En cinética ideal de ARN, `velocity_spliced(8,10,1,.5)` y `velocity_spliced(2,10,1,.5)` dan +3 y −3; no son ajustes de scVelo.
+
 ## U07: comunicación y síntesis {#u07}
 
 Calcula puntuación de ligando-receptor ilustrativa para dos pares y explica por qué el producto no es evidencia funcional. Repite proyecto con semilla 43 y margen 0,8. Comprueba conservación, retención y número de etiquetas desconocidas. Guarda resultados sin cambiar parámetros para mejorar concordancia con verdad sintética.
+
+Control U07: usa `donor_lr_scores` con (2,3),(4,1),(1,6); compara media dentro de donante 16/3 frente a producto de medias 70/9. El ejemplo ideal `bound_fraction(4,2)` da 2/3; no es ocupación inferida desde RNA. Con fixture, prueba margen 1,8 (28 desconocidos, 732 retenidos), partición de conteos y primer agregado T de D000 (827 total).
 
 ## Proyecto integrador: PBMC artificiales
 
@@ -71,6 +75,8 @@ Pregunta: ¿puede distinguirse composición, calidad y efecto dentro de tipo sin
 | Conteos conservados al agregar | Sí |
 
 La regla acierta 720/720 perfiles no dañados ni mezclados retenidos, porque el generador impone marcadores muy intensos; no representa rendimiento real. Diferencia descriptiva de fracción `SIM_EFFECT` entre condiciones: T +0,1186, B −0,0059, monocitos −0,0050. Son fracciones relativas, no efectos absolutos ni p-valores. Con una simulación no se evalúa calibración ni potencia.
+
+Por lote, el efecto T del fixture es +0,1169 y +0,1204; control técnico HOUSE2 en T: fracciones medias 0,1130 y 0,1763; proporción T 20/61 por sujeto en ambas condiciones. Con semilla 43 el efecto T es +0,1181 y los controles B/monocito cambian de signo. Son resultados descriptivos; conserva todas las sensibilidades, no sólo las más favorables.
 
 ### Entregable
 
