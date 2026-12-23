@@ -2,7 +2,7 @@
 id: "M08.U05.L02"
 title: "Proyecto: de FASTQ a cobertura y evidencia"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -36,53 +36,80 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: evaluar una política
 
-Pregunta: en una colección pequeña de lecturas inventadas, ¿cómo cambian calidad, volumen, unicidad de mapeo y amplitud al retirar sufijos técnicos ficticios y colas de baja calidad? No se busca maximizar una métrica a cualquier costo. No son genes reales.
+El propósito del proyecto no es solamente ejecutar programas: es determinar si una política de limpieza cambia la evidencia que conservamos sobre una referencia. Una lectura es una secuencia observada de nucleótidos, mientras que su calidad de base estima la incertidumbre de cada símbolo. Una lectura corta y limpia puede ser difícil de localizar si coincide con varias regiones; una lectura larga con un extremo de mala calidad puede ser más informativa si conserva suficiente contexto.
+
+El control de calidad (QC, quality control), recorte (trimming), mapeo (read mapping) y cálculo de cobertura responden preguntas distintas. QC describe las entradas; el recorte modifica sus secuencias; el mapeo determina qué posiciones de una referencia son compatibles; la cobertura cuantifica la evidencia posicional obtenida. El diseño compara dos políticas sobre los mismos identificadores y referencia, evitando cambiar simultáneamente el algoritmo de mapeo y el filtrado. Los tutoriales de Galaxy proporcionan el contexto de herramientas reales [@galaxy_qc; @galaxy_mapping]. El modelo de esta lección es didáctico, con secuencias inventadas; no son genes reales.
 
 ### 2. Entradas controladas
 
-Referencia docente con palabra repetida y flancos únicos. Cinco lecturas ilustran caso limpio, sufijo técnico, cola de baja calidad, ambigua y control sin coincidencia. Registrar ID, secuencia y calidad, conservar entrada intacta y comparar sin procesamiento y con recorte ilustrativo.
+El conjunto inicial contiene cinco lecturas diseñadas para separar situaciones: una coincidencia inequívoca, una lectura con sufijo técnico ficticio, otra con cola de baja calidad, una secuencia repetida y un control negativo sin coincidencia. En un FASTQ, el identificador conecta la secuencia con su cadena de calidades; ambas deben tener la misma longitud. No se sobrescribe el archivo original: se registra una tabla con ID, longitud antes y después, decisión, motivo, coincidencias y contribución a la cobertura.
+
+La referencia contiene regiones repetidas y flancos distintivos. Una repetición puede coincidir en posiciones distintas o en diferentes orientaciones. El flanco aporta contexto y puede romper la ambigüedad. Al recortar, comprueba si la lectura sigue siendo suficientemente larga y si sus coincidencias cambiaron. Compara una política sin recorte con la limpieza controlada; conserva también las eliminadas en el registro aunque ya no estén en FASTQ procesado.
 
 ![Comparación de categorías de mapeo y amplitud en el proyecto sintético.](../../../assets/m08/l10.png){fig-alt="Comparación de categorías de mapeo y amplitud en el proyecto sintético."}
+La figura resume conteos de categorías y fracción de referencia cubierta. Cada barra debe interpretarse junto con su política, denominador y número de lecturas descartadas: más proporción de unicidad no implica necesariamente más cobertura.
 
 ## Nivel riguroso
 
 ### 3. Resumen y transformación
 
-Calcula registros, bases, fracción Q30 y error esperado. Con conjunto $R_0$ inicial y $R_1$ retenido, IDs conservados son subconjunto. Para cada ID, estado único, múltiple, sin coincidencia o descartado. Tasa única
+Sea $R_0$ el conjunto de identificadores antes de limpiar y $R_1$ el conjunto retenido; $R_1\subseteq R_0$. En una etapa cualquiera, $R$ representa los identificadores efectivamente analizados. Sea $L_i$ la longitud de una lectura en esa etapa y $Q_{ij}$ la calidad Phred de su base $j$, definida por $Q=-10\log_{10}p$, donde $p$ es la probabilidad estimada de error. Las métricas deben indicar si se calculan por lectura o por base.
 
 $$
-u=\frac{\#\{i:|H_i|=1\}}{|R|},
+B=\sum_{i\in R}L_i,\qquad
+f_{30}=\frac{\sum_{i\in R}\sum_{j=1}^{L_i}\mathbf{1}(Q_{ij}\geq30)}{B}.
 $$
 
-donde $H_i$ enumera posiciones y hebras exactas y $R$ es universo de lecturas en la etapa. No comparar sin declarar cuántas se excluyeron.
+$B$ cuenta bases; $\mathbf{1}$ es una función indicadora: vale uno si se cumple la condición y cero en otro caso. La fracción $f_{30}$ cuenta bases con error estimado no superior a 0,001. El número esperado de errores es $\sum_{i,j}10^{-Q_{ij}/10}$ por linealidad de la esperanza; no es una lista de errores observados ni requiere suponer independencia para esa media.
+
+Sea $H_i$ el conjunto de coincidencias exactas posición-hebra de la lectura $i$ y $U=\{i\in R:|H_i|=1\}$ el conjunto de lecturas que tienen exactamente una coincidencia. Las barras verticales indican cardinalidad, es decir, cantidad de elementos del conjunto. La tasa de mapeo único, definida cuando $|R|>0$, es:
+
+$$
+u=\frac{|U|}{|R|}=\frac{|\{i\in R:|H_i|=1\}|}{|R|}.
+$$
+
+Por ejemplo, si se analizan 1000 lecturas y 800 son únicas, $u=0,8$ (80 %). Si se eliminan 100 no mapeadas sin cambiar ninguna de las 800 únicas, la tasa sube a $800/900\approx 0,889$, pero el numerador y la evidencia mapeada no aumentaron. Reporta numerador y denominador antes y después, junto con los conteos de lecturas múltiples, sin coincidencia y descartadas. Un conjunto vacío no tiene tasa definida; no lo sustituyas silenciosamente por cero.
 
 ### 4. Mapeo y profundidad
 
-El modelo busca lectura y reverso complementario. Acepta para profundidad solo una coincidencia posición-hebra; no asigna al azar ambigua. No admite sustituciones o huecos ni estima MAPQ, no sustituye BWA-MEM2, Bowtie2 o Minimap2. Reportar ceros de referencia y amplitudes a 1 y 2.
+En la referencia de longitud $G$, el algoritmo docente busca tanto la lectura como su reverso complementario (adenina se empareja con timina; citosina con guanina y se invierte el orden). Una coincidencia exacta define una posición inicial, una orientación y longitud. Si hay varias parejas posición-hebra válidas, no asigna la lectura al azar. Los mapeadores de producción permiten sustituciones, inserciones, deleciones y recortes; esta búsqueda simplificada no estima calidad de mapeo (MAPQ) y no sustituye BWA-MEM2, Bowtie2 o Minimap2 [@galaxy_mapping].
+
+La profundidad $d_j$ en la posición $j$ de la referencia cuenta las lecturas únicas aceptadas que cubren dicha posición. La profundidad media resulta de sumar profundidades y dividir por $G$; la amplitud a umbral $k$ es la proporción de posiciones que alcanzan al menos ese número de lecturas.
+
+$$
+\bar d=\frac{\sum_{j=1}^{G}d_j}{G},\qquad
+a_k=\frac{|\{j\in\{1,\ldots,G\}:d_j\geq k\}|}{G}.
+$$
+
+Ejemplo independiente de la figura: una referencia de seis bases tiene profundidades $(1,2,2,1,0,0)$. La suma es 6, la media es 1, la amplitud a una lectura es $4/6$ y a dos lecturas es $2/6$. No confundir profundidad media uno con cobertura completa: dos posiciones carecen de evidencia. Incluir los ceros es indispensable para evitar sobreestimar la amplitud [@samtools_coverage].
 
 ### 5. Invariantes
 
-Para cada lectura conservada y asignada única,
-
+En el modelo exacto cada base de una lectura única contribuye una vez a la profundidad de una posición de la referencia. Por tanto,
 $$
 \sum_{j=1}^G d_j=\sum_{i\in U}L_i.
 $$
-
-Aquí $U$ excluye descartadas, sin coincidencia y ambiguas. Si falla, detener y revisar posiciones/orientación. No contar adaptadores, inserciones o huecos como bases de referencia.
+La igualdad se obtiene contando las mismas parejas lectura-posición de dos formas: por posición de la referencia en el lado izquierdo y por lectura en el derecho. $U$ excluye descartadas, múltiples y sin coincidencia. En un alineamiento real con indels o clipping, la suma de longitudes originales ya no equivale necesariamente a bases alineadas; se debe usar la definición de cobertura y las operaciones CIGAR pertinentes (M08.U04). Si la igualdad falla aquí, revisar índices, orientación y límites antes de interpretar resultados.
 
 ### 6. Resultados y sensibilidad
 
-Ejecuta modelo y notebook, comprueba métricas de ambas políticas. Cambiar longitud mínima o umbral de cola puede reducir coincidencias únicas al eliminar contexto, aunque aumente Q30. Comparar IDs, bases, categorías, profundidad y amplitud, no solo porcentajes. El sufijo exacto es analogía docente, puede dar falsos positivos.
+Ejecuta el modelo y el notebook sobre las dos políticas, construye una tabla por ID y resume lecturas retenidas, bases, Q30, estimación de errores, categorías de mapeo y amplitudes. Cambia después una sola variable, por ejemplo la longitud mínima admitida o el umbral de calidad de la cola. Predice el efecto antes de ejecutar: eliminar una cola puede corregir una coincidencia, pero recortar un flanco distintivo puede convertir una coincidencia única en múltiple. Contrasta predicción y salida y explica cualquier caso discrepante. La detección exacta del sufijo técnico ficticio es una analogía docente; un recortador real utiliza criterios de coincidencia, calidad y longitud con falsos positivos y negativos [@fastp_docs].
 
 ## Nivel avanzado
 
 ### 7. Interpretación
 
-El proyecto usa verdad conocida por construcción, no señales físicas, comunidad biológica, distribución real de error ni mapeo aproximado. Una mejora en juguete no es benchmark de plataforma. Resultados no estiman cobertura clínica ni recomiendan experimentación.
+El proyecto usa verdad conocida por construcción, no señales físicas, comunidad biológica, distribución real de error ni mapeo aproximado. Una mejora en juguete no es benchmark de plataforma. En muestras reales deben considerarse el origen de las lecturas, contaminación, repetición, duplicados, referencia incompleta y diseño de adquisición. Las proporciones se estiman bajo filtros; su interpretación depende de qué población de lecturas sobrevivió. Los resultados no estiman cobertura clínica ni recomiendan experimentación.
 
 ### 8. Aplicación biológica
 
-En colección ómica real, controles y metadatos informan sesgo. Evitar convertir ausencia de mapeo en ausencia de gen. Usar recursos públicos o autorizados solo con criterios de privacidad y competencia.
+**Aplicación: evaluación de la evidencia que respalda un fragmento genómico.** Imagina un estudio autorizado que compara la cobertura de una referencia pública en dos bibliotecas de ADN. Se desea saber si una región concreta dispone de suficiente evidencia secuenciada para investigarla posteriormente, no si un gen está presente o ausente por definición.
+
+Supón que una región de 1000 bases tiene 780 posiciones con al menos una lectura y 640 con dos o más; se obtiene una amplitud de 78 % y 64 %, respectivamente. Si tras el recorte quedan 700 posiciones cubiertas al menos una vez, aunque la tasa única aumente de 80 % a 89 %, el resultado no constituye una mejora inequívoca: desapareció evidencia en 80 posiciones. Es necesario localizar las pérdidas, inspeccionar calidad y repetición, contrastar con los controles y comprobar qué lecturas fueron eliminadas.
+
+En un análisis reproducible, se conservarían los archivos FASTQ originales, la versión de la referencia, los parámetros del recortador/mapeador, el informe de QC y la tabla de cobertura con posiciones cero. Se analizaría si la ausencia de mapeo se concentra en regiones repetidas, divergentes de la referencia, de baja calidad o poco representadas en la biblioteca. Una región con cobertura cero no demuestra ausencia biológica del gen: puede reflejar falta de profundidad, sesgos técnicos, variación genómica o una referencia inadecuada. Por ello se reporta una limitación de observación y no una conclusión de ausencia sin evidencia independiente y un diseño apropiado.
+
+Este razonamiento también es útil en metagenómica (M14): las referencias incompletas y las secuencias compartidas pueden impedir asignaciones inequívocas; no se identifica un organismo sólo por un porcentaje de mapeo aislado. Las métricas del proyecto se trasladan como principios de control, no como validación de un clasificador real.
 
 ### 9. Transferencia
 
