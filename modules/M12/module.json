@@ -118,10 +118,17 @@
     "ebi_prot",
     "fragpipe_docs",
     "limma_docs",
+    "mascot_frag",
     "maxquant_site",
     "pdb101",
+    "pino2020dia",
     "pride_db",
-    "uniprot_kb"
+    "robic2010",
+    "smith2013proteoform",
+    "unimod21",
+    "unimod35",
+    "uniprot_kb",
+    "xiong2006"
   ],
   "project_ids": [
     "M12.P01"
@@ -309,5 +316,5 @@
     }
   ],
   "status": "in_review",
-  "content_version": "0.1.0"
+  "content_version": "0.2.0"
 }

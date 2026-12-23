@@ -1,5 +1,5 @@
 """Synthetic proteomics and structure teaching model; not a search engine."""
-from math import sqrt,log2,isfinite
+from math import sqrt,log2,isfinite,exp,ceil
 from statistics import mean
 from random import Random
 from collections import defaultdict
@@ -14,6 +14,41 @@ def neutral_mass(seq):
 def mz(mass,z):
     if not isfinite(mass) or mass<=0 or type(z) is not int or z<1:raise ValueError('mass and charge required')
     return mass/z+PROTON
+
+def folded_fraction(delta_g,temperature):
+    """Ideal two-state folding; delta_g in J/mol, temperature in kelvin."""
+    if not isfinite(delta_g) or not isfinite(temperature) or temperature<=0:
+        raise ValueError('finite energy and positive temperature required')
+    x=delta_g/(8.314*temperature)
+    # Equivalent branches avoid overflow for extreme energies.
+    y=exp(-abs(x))
+    return y/(1+y) if x>=0 else 1/(1+y)
+
+def folding_kinetics(kf,ku):
+    """Equilibrium fraction and relaxation time for two nonnegative rates."""
+    if any(not isfinite(k) or k<0 for k in (kf,ku)) or kf+ku<=0:
+        raise ValueError('nonnegative finite rates with positive sum required')
+    return kf/(kf+ku),1/(kf+ku)
+
+def modified_mass(seq,shifts):
+    """Ideal additive mass shifts only; no site localization is inferred."""
+    shifts=tuple(shifts)
+    if any(not isfinite(x) for x in shifts):raise ValueError('finite shifts required')
+    total=neutral_mass(seq)+sum(shifts)
+    if total<=0:raise ValueError('positive modified mass required')
+    return total
+
+def neutral_from_mz(value,z):
+    if not isfinite(value) or value<=PROTON or type(z) is not int or z<1:
+        raise ValueError('valid positive protonated ion required')
+    return z*(value-PROTON)
+
+def dia_cycle(width,window,t_ms1,t_ms2,extra=0):
+    """Ideal contiguous non-overlapping equal windows, sequential time in seconds."""
+    if any(not isfinite(x) for x in (width,window,t_ms1,t_ms2,extra)) or width<=0 or window<=0 or t_ms1<0 or t_ms2<=0 or extra<0:
+        raise ValueError('positive range, window and MS2 time required; other times nonnegative')
+    n=ceil(width/window)
+    return n,t_ms1+n*t_ms2+extra
 
 def fragments(seq):
     neutral_mass(seq)

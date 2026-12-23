@@ -2,13 +2,13 @@
 id: "M12.U02.L01"
 title: "LC-MS/MS, péptidos, masa y fragmentación"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M12.U01.L02"]
 objectives: [{"id": "M12.U02.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir separación cromatográfica y espectrometría tandem"}, {"id": "M12.U02.L01.O02", "level": "rigorous", "critical": true, "description": "Calcular m/z y fragmentos ideales"}, {"id": "M12.U02.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar intensidad, carga y ambigüedad"}]
-sources: ["ebi_prot", "pride_db"]
+sources: ["ebi_prot", "pride_db", "xiong2006", "mascot_frag"]
 assets: ["assets/m12/l03.png"]
 labs: ["M12.LAB02"]
 disease_gates: []
@@ -35,11 +35,11 @@ bibliography: "../../../references/references.bib"
 ## Nivel fundamental
 
 ### 1. Motivación
-LC-MS/MS (liquid chromatography tandem mass spectrometry, cromatografía líquida acoplada a espectrometría de masas en tándem) combina separación temporal, medida de iones y fragmentación. Bottom-up analiza péptidos derivados de proteínas; top-down proteínas intactas.
+LC-MS/MS (liquid chromatography tandem mass spectrometry, cromatografía líquida acoplada a espectrometría de masas en tándem) combina separación temporal, medida de iones y fragmentación. Bottom-up analiza péptidos derivados de proteínas; top-down proteínas intactas y sus fragmentos. En bottom-up, digestión proteolítica (por ejemplo tripsina, que suele cortar después de K o R según contexto) produce péptidos, no una lista inequívoca de proteínas. Cortes omitidos, modificaciones o péptidos compartidos entre isoformas modifican el conjunto observable. La inferencia proteica (U03) sigue al nivel de péptidos. Top-down puede conservar combinaciones de PTM de una misma proteína, pero tiene otros desafíos de separación, carga, fragmentación y sensibilidad. No intercambiar evidencia obtenida por ambos enfoques.
 
 ### 2. Cadena
-Preparación analítica → separación LC por retención → ionización → espectro MS1 de precursores → aislamiento/fragmentación → MS2 de fragmentos. Intensidad depende de cantidad, ionización, interferencia y adquisición, no sólo concentración.
-![Masas calculadas de fragmentos b e y e intensidades ilustrativas para un péptido artificial.](../../../assets/m12/l03.png){fig-alt="Masas calculadas de fragmentos b e y e intensidades ilustrativas para un péptido artificial."}
+Preparación analítica → separación LC por retención → ionización → espectro MS1 de precursores → aislamiento/fragmentación → MS2 de fragmentos. En LC de fase reversa, diferencias de interacción con la fase estacionaria y composición del eluyente generan perfiles de elución; el tiempo de retención depende del método, no sólo secuencia. En electrospray, muchas moléculas generan iones con diferentes estados de carga a partir de gotículas; el espectrómetro separa por relación masa/carga en fase gaseosa, no pesa directamente moléculas neutras. MS1 contiene señales de precursores e isótopos; MS2 contiene fragmentos de uno o varios precursores seleccionados. La fragmentación en tándem es una secuencia de selección y activación/análisis, no necesariamente dos instrumentos físicamente separados. Intensidad depende de cantidad, ionización, interferencia y adquisición, no sólo concentración. Un cromatograma extraído representa intensidad de una región de m/z en función de tiempo; un espectro representa intensidad frente a m/z en una medición o combinación definida.
+![Péptido artificial AGK: fragmentos b1, b2, y1, y2 de carga +1; alturas arbitrarias, no espectro adquirido.](../../../assets/m12/l03.png){fig-alt="Barras a m/z aproximado 72,04 (b1), 129,07 (b2), 147,11 (y1) y 204,13 (y2); intensidades puramente ilustrativas."}
 
 ## Nivel riguroso
 
@@ -49,31 +49,44 @@ Para péptido de masa neutra monoisotópica M y carga positiva z por protones:
 $$
 \frac{m}{z}=\frac{M+z m_p}{z},\qquad m_p\approx1,007276\ \mathrm{Da}.
 $$
-M=1000, z=2: 501,007276. Diferencia de estados isotópicos aproximadamente 1,00335/z.
+Aquí $z$ es número entero de protones añadidos (carga en unidades de carga elemental), $m_p$ masa del protón, y el cociente numérico suele reportarse en m/z. No se trata de masa del átomo neutral de hidrógeno. M=1000 Da, z=2: 501,007276; z=1: 1001,007276; z=3: 334,340609. Despejando,
+$$
+M=z((m/z)-m_p).
+$$
+El pico monoisotópico corresponde a composición isotópica monoisotópica; un pico adyacente por sustitución de carbono ligero por carbono pesado aumenta aproximadamente 1,00335 Da. En un sobre isotópico de un mismo precursor con carga $z$, el espaciado aproximado es $1,00335/z$: 0,50168 para z=2 y 0,33445 para z=3. Para deducir carga no basta un pico aislado; comprobar patrón de varios isótopos, posibles aductos y resolución. El modelo aplica a protonación positiva sin aductos, no a todos los iones.
 
 ### 4. Masa de péptido
-Sumar masas de residuos (aminoácidos en cadena) y añadir agua 18,010565 Da para péptido lineal neutro sin modificaciones. No sumar masas de aminoácidos libres sin retirar agua de los enlaces.
+Sumar masas de residuos (aminoácidos en cadena) y añadir agua 18,010565 Da para péptido lineal neutro sin modificaciones. Si $m_a^{\mathrm{libre}}$ es la masa de aminoácido libre, al formar $n-1$ enlaces el balance formal de átomos resta $(n-1)$ aguas; no describe mecanismo ribosomal. Cada masa de residuo $r_a=m_a^{\mathrm{libre}}-m_{\mathrm{H_2O}}$, luego
+$$
+M=\sum_{i=1}^n r_{a_i}+m_{\mathrm{H_2O}}+\sum_j\delta_j .
+$$
+$\delta_j$ suma modificaciones, cero para cadena sin PTM. Evita añadir agua por residuo. Terminales modificados, enlaces cruzados, péptidos cíclicos y aductos requieren composición distinta. Por ejemplo, AGK tiene masa neutra $71,037114+57,021464+128,094963+18,010565=274,164106$ Da.
 
 ### 5. Fragmentación
-Iones b contienen extremo N, iones y extremo C en nomenclatura típica. Para b con carga 1, sumar masas de residuos del prefijo y protón; y añade agua al sufijo y protón. No se esperan todos los fragmentos ni sólo esas series.
+Iones $b$ contienen extremo N, iones $y$ extremo C en nomenclatura típica de fragmentación de esqueleto peptídico. Para corte después de $k$ en cadena de longitud $n$ y fragmentos de carga +1, las masas ideales son
+$$
+b_k=\sum_{i=1}^{k}r_{a_i}+m_p,\qquad
+y_{n-k}=\sum_{i=k+1}^{n}r_{a_i}+m_{\mathrm{H_2O}}+m_p .
+$$
+Al sumar complementarios se recupera $b_k+y_{n-k}=M+2m_p$ para péptido sin modificaciones. Es un control de cálculo, no exige que ambos iones sean observados en el mismo evento de fragmentación. Para fragmentos con carga mayor divide masa protonada por carga. Las diferencias entre iones consecutivos de una serie de misma carga +1 corresponden a masas de residuos, permitiendo inferir parte de secuencia. Colisiones y tipo de activación, pérdidas neutras, fragmentos internos y química de la secuencia cambian el patrón: no se esperan todos los fragmentos ni sólo series b/y [@mascot_frag].
 
 ### 6. Ejemplo
-Péptido AG: masas de residuos 71,037114 y 57,021464 Da. Masa neutra 146,069143 Da. Ion b de A aproximadamente 72,044390; ion y de G 76,039305.
+Péptido AG: masas de residuos 71,037114 y 57,021464 Da. Masa neutra 146,069143 Da. Ion b de A aproximadamente 72,044390; ion y de G 76,039305. Para AGK de la figura, b1=72,044390; b2=129,065854; y1=147,112804; y2=204,134268. Complementarios b1+y2=276,178658 y b2+y1=276,178658, igual a masa neutra más dos protones. b2−b1=57,021464 (G), y2−y1 también. Los números son calculados; las alturas de las cuatro barras sólo permiten distinguirlas en el diagrama. No deducir probabilidades ni eficiencias a partir de ellas.
 ## Nivel avanzado
 
 
 ### 7. Ambigüedad
-Leucina/isoleucina tienen misma masa de residuo, y sitios PTM pueden ser isómeros. Coincidencia de masa sin patrón ni controles no identifica secuencia inequívocamente.
+Leucina/isoleucina tienen misma masa de residuo, y sitios PTM pueden ser isómeros. Coincidencia de masa sin patrón ni controles no identifica secuencia inequívocamente. AG y GA tienen igual masa neutra y distintos extremos b/y, si los fragmentos diagnósticos se observan. I y L son isómeros de igual composición y por tanto no se distinguen por diferencias de masa de series b/y ideales; otros métodos o iones especiales pueden aportar discriminación. Un espectro puede mezclar fragmentos de varios precursores coaislados. Para identificar, usar masa de precursor calibrada, retenibilidad, fragmentos diagnósticos y score con control de errores (U03). No confundir región de m/z medida con secuencia inequívoca.
 
 ### 8. Aplicación
-Proteína abundante puede producir péptidos difíciles de ionizar, de modo que ausencia de señal no prueba ausencia proteica.
+**Caso artificial: cuantificación de una proteína de señalización.** Dos péptidos A y B exclusivos de una proteína hipotética se miden en dos muestras comparables. Áreas de cromatogramas A: 10000 y 18000; B: 1000 y 1800. Aunque A tiene diez veces la señal de B, ambos muestran razón 1,8 entre muestras, compatible con cambio de abundancia si respuestas y preparación son estables. Un tercer péptido C tiene áreas 2000 y 1000 (razón 0,5), en desacuerdo. Examina interferencia/coelución, modificación, digestión y si el péptido es compartido; no seleccionar sólo A/B por concordancia favorable sin criterios previos. Un estándar isotópico y controles de preparación pueden ayudar a separar recuperación e ionización. Si C no se detecta en una corrida, queda faltante; no asignar concentración cero. Comparar réplicas por donante y péptidos reproducibles, no inferir que una variación de señal mide actividad de la proteína ni mecanismo en pacientes.
 
 ### 9. Transferencia
 M07 introdujo mzML, formato abierto de espectros. Registrar unidad de retención, carga, calibración y niveles MS.
 
 ### 10. Lecturas y evidencia
 
-[@ebi_prot] · [@pride_db]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+[@ebi_prot] · [@pride_db] · [@xiong2006, p. 284] · [@mascot_frag]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
 
 ## Práctica y cierre
 
@@ -87,7 +100,7 @@ Si m/z es 501,007276 y carga 2, reconstruye M. ¿Qué pasa con carga 3?
 <details>
 <summary>Solución razonada</summary>
 
-1000 Da para carga 2; 1500 Da para 3. Carga importa.
+1000 Da para carga 2; 1500 Da para 3. Se obtuvo restando 1,007276 del cociente y multiplicando por z. Si los isótopos adyacentes están a 0,33445, es coherente con carga 3 bajo el modelo; verificar que forman el mismo sobre isotópico. Carga importa.
 
 </details>
 

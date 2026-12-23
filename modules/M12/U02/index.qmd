@@ -26,6 +26,8 @@ title: "Espectrometría de masas y adquisición"
 
 ## Transferencia
 
+Reconstruye la masa neutra de un precursor con carga conocida y comprueba iones complementarios. Calcula el ciclo DIA y su relación con la anchura cromatográfica; compara cobertura y precisión como métricas distintas.
+
 Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u02) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
 
 <!-- study-navigation:start -->

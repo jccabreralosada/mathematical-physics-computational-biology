@@ -26,6 +26,8 @@ title: "Estructura, plegamiento y proteoformas"
 
 ## Transferencia
 
+Compara dos variantes a 298 K y separa equilibrio de tiempo de relajación. Estima ocupación de una PTM con respuesta desigual y explica por qué la masa no localiza el sitio. Contrasta distancias y RMSD sólo tras verificar correspondencias.
+
 Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u01) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
 
 <!-- study-navigation:start -->

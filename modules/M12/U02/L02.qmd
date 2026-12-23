@@ -2,13 +2,13 @@
 id: "M12.U02.L02"
 title: "DDA, DIA y estrategias de adquisición"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M12.U02.L01"]
 objectives: [{"id": "M12.U02.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir selección dependiente e independiente de datos"}, {"id": "M12.U02.L02.O02", "level": "rigorous", "critical": true, "description": "Cuantificar ventanas y costo de ciclo ideal"}, {"id": "M12.U02.L02.O03", "level": "advanced", "critical": false, "description": "Evaluar cobertura, interferencia y reproducibilidad"}]
-sources: ["ebi_prot", "diann_docs", "fragpipe_docs"]
+sources: ["ebi_prot", "diann_docs", "fragpipe_docs", "pino2020dia"]
 assets: ["assets/m12/l04.png"]
 labs: ["M12.LAB02"]
 disease_gates: []
@@ -35,11 +35,11 @@ bibliography: "../../../references/references.bib"
 ## Nivel fundamental
 
 ### 1. Motivación
-DDA (data-dependent acquisition, adquisición dependiente de datos) elige precursores según señal observada. DIA (data-independent acquisition, adquisición independiente de datos) fragmenta conjuntos en ventanas predefinidas de m/z.
+DDA (data-dependent acquisition, adquisición dependiente de datos) elige precursores según señal observada. DIA (data-independent acquisition, adquisición independiente de datos) fragmenta conjuntos en ventanas predefinidas de m/z. En el esquema DDA top-N, una medición MS1 ordena precursores según criterios (intensidad, carga, exclusión dinámica para no repetir los mismos), y selecciona candidatos para MS2. El top-N no garantiza cubrir N péptidos nuevos ni todas las especies. En DIA, el ciclo recorre ventanas definidas antes de medir intensidades de precursores individuales; las anchuras pueden ser fijas o variables. Independencia se refiere a la selección programada, no a independencia estadística entre señales.
 
 ### 2. Consecuencias
-DDA puede omitir precursores poco intensos o seleccionar distintos entre corridas. DIA produce espectros mezclados, exige modelos de deconvolución y bibliotecas experimentales/predichas o enfoques directos. No es automáticamente libre de faltantes.
-![Selección de pocos precursores DDA frente a ventanas DIA.](../../../assets/m12/l04.png){fig-alt="Selección de pocos precursores DDA frente a ventanas DIA."}
+DDA puede omitir precursores poco intensos o seleccionar distintos entre corridas. DIA produce espectros mezclados, exige modelos de deconvolución y bibliotecas experimentales/predichas o enfoques directos. No es automáticamente libre de faltantes. En ambas técnicas, tiempo de análisis, resolución, sensibilidad y rango dinámico condicionan la información. En DDA puede haber espectros relativamente selectivos pero precursores ausentes; DIA mide fragmentos de una ventana con muchos posibles precursores y busca señales coherentes con patrones de fragmentación, tiempo de retención y otras dimensiones. No prometer que DDA siempre aísla un solo precursor ni que DIA identifica todo el proteoma. Pino et al. [@pino2020dia] discuten el compromiso entre cantidad medida y rigor cuantitativo; la estrategia depende del instrumento y pregunta.
+![Esquema artificial: barras MS1, dos intervalos sombreados como selecciones DDA y límites discontinuos de ventanas DIA de 50 m/z.](../../../assets/m12/l04.png){fig-alt="Rango m/z 400 a 800, líneas cada 50 para DIA y dos intervalos sombreados de selección DDA de ejemplo; no son ajustes reales."}
 
 ## Nivel riguroso
 
@@ -49,31 +49,35 @@ En modelo ideal de intervalos iguales, rango de m/z de ancho W y ventanas w:
 $$
 N=\left\lceil\frac{W}{w}\right\rceil,\qquad t_{\mathrm{ciclo}}=t_{\mathrm{MS1}}+Nt_{\mathrm{MS2}}.
 $$
-Supone medición secuencial, sin sobrecarga. Ventanas estrechas reducen coaislamiento pero aumentan ciclo si duración fija.
+Supone medición secuencial, sin sobrecarga. Define intervalo de precursores $[a,b)$ de ancho $W=b-a>0$, ventanas contiguas sin solapamiento $w>0$; el último intervalo puede ser menor. Si se solapan ventanas o se cambia resolución/inyección, cuenta su número real y suma tiempos individuales:
+$$
+t_{\mathrm{ciclo}}=t_1+\sum_{i=1}^{N}t_{2,i}+t_{\mathrm{extra}}.
+$$
+Ventanas estrechas reducen coaislamiento pero aumentan ciclo si duración fija. Para un pico cromatográfico de duración $T_p$, muestreo ideal regular da aproximadamente $T_p/t_{\mathrm{ciclo}}$ intervalos por pico (número preciso de puntos depende de fase inicial y definición de ancho). Si se desea al menos $q$ intervalos, exige $t_{\mathrm{ciclo}}\leq T_p/q$. Es un límite de diseño ideal, no un valor recomendado; tiempo adicional, paralelismo, tiempo de llenado y formato instrumental pueden modificarlo.
 
 ### 4. Ejemplo
-Rango 400–800, ancho 20, veinte ventanas. Si MS1 0,1 s y cada MS2 0,05 s, ciclo ideal 1,1 s. Para pico de 11 s, unos diez puntos temporales. No es recomendación instrumental.
+Rango 400–800, ancho 20, veinte ventanas. Si MS1 0,1 s y cada MS2 0,05 s, ciclo ideal 1,1 s. Para pico de 11 s, unos diez intervalos temporales. Con w=10, N=40, ciclo 2,1 s: sólo unos 5,2 intervalos; con w=40, N=10, ciclo 0,6 s: 18,3 intervalos. Si el objetivo docente es al menos ocho intervalos para pico de 11 s, el ciclo máximo sería 1,375 s; con MS1 0,1 y MS2 0,05, caben como máximo 25 ventanas completas. En el modelo sin solapamiento para W=400, ancho uniforme mínimo 16; 20 cumple y 10 no. Si los picos son la mitad de anchos, cambia la conclusión. No es recomendación instrumental; medir realmente anchos y ciclos de las corridas.
 
 ### 5. Interferencia
-Si dos péptidos comparten ventana, fragmentos combinados complican identificación. Tiempo de retención, ion mobility (movilidad iónica, separación por comportamiento en gas) y coelución pueden aportar restricciones.
+Si dos péptidos comparten ventana, fragmentos combinados complican identificación. Tiempo de retención, ion mobility (movilidad iónica, separación por comportamiento en gas) y coelución pueden aportar restricciones. Un esquema simplificado de fragmentos medidos en el tiempo es una mezcla lineal de contribuciones de precursores. Por ejemplo, dos precursores X,Y comparten un fragmento con intensidad 100. Sin otra información, contribuciones 70/30 y 20/80 son igualmente compatibles. Si un fragmento exclusivo de X tiene intensidad calibrada 60 y un fragmento exclusivo de Y 40, y se conocen factores de respuesta iguales para el fragmento común, se podría explicar el 100: con respuestas desconocidas la descomposición no es única. Los métodos reales ajustan perfiles cromatográficos, masas, espectros y confianza, no resuelven automáticamente cualquier mezcla. La movilidad iónica agrega dimensión de separación, pero no está disponible en todo instrumento.
 
 ### 6. Control
-QC de corridas: retención, intensidad, número de identificaciones con umbral, faltantes, blancos y muestras de referencia. Comparar métricas por muestra/lote y conservar diseño.
+QC de corridas: retención, intensidad, número de identificaciones con umbral, faltantes, blancos y muestras de referencia. Comparar métricas por muestra/lote y conservar diseño. Evaluar blancos para arrastre, muestra de referencia intercalada para estabilidad de retención/señal, réplicas técnicas para precisión analítica y muestras biológicas para variabilidad entre donantes. Si un péptido aparece en 9 de 10 corridas de referencia, cobertura 0,9 (no sensibilidad clínica); si en las 10 pero con áreas muy variables, cobertura no implica precisión. Distinguir tasa de identificaciones a FDR común de exactitud de cuantificación. Randomizar/balancear orden cuando el diseño lo permita, revisar deriva y criterios de exclusión antes de interpretar diferencias.
 ## Nivel avanzado
 
 
 ### 7. Software
-MaxQuant/FragPipe son plataformas de procesamiento con capacidades según versión; DIA-NN está orientado a DIA. Consultar compatibilidad y condiciones de licencia antes de descargar. El módulo no configura adquisición ni ejecuta estos programas.
+MaxQuant/FragPipe son plataformas de procesamiento con capacidades según versión; DIA-NN está orientado a DIA. Consultar compatibilidad y condiciones de licencia antes de descargar. DIA-NN describe análisis con biblioteca predicha desde secuencias o empírica adecuada; FragPipe documenta flujos DIA con bibliotecas empíricas y predichas, parámetros y formatos según versión [@diann_docs; @fragpipe_docs]. Una biblioteca contiene hipótesis de precursor, fragmentos y retención, no verdad de que cada péptido esté presente. No equiparar "sin biblioteca experimental" con "sin hipótesis/secuencias de referencia". El módulo no configura adquisición ni ejecuta estos programas; los ejemplos CPU son gratuitos y reproducibles de manera independiente.
 
 ### 8. Aplicación
-Cuantificación de péptidos de una proteína inmune puede variar por interferencia y cobertura; comparar perfiles de péptidos y criterios de calidad.
+**Caso de una proteína de superficie ficticia.** En ocho muestras biológicas de dos condiciones, un método A detecta un péptido en tres de cuatro controles y uno de cuatro casos (50 % global); método B en cuatro controles y tres casos (87,5 %). La diferencia de cobertura puede deberse a sensibilidad, coelución o selección de precursor; no prueba menor cantidad en casos. En una muestra de referencia, cinco áreas repetidas del péptido en B son 98, 100, 102, 99, 101 (media 100, desviación estándar muestral 1,581, CV 1,58 %), mientras otro fragmento muestra 50, 140, 55, 145, 110 (media 100, desviación 45,41, CV 45,4 %). Controla concordancia de perfiles de fragmentos, rt, interferencia, blancos, espectro y calidad de asignación; incluso con cobertura alta el segundo fragmento es impreciso. Contrasta variabilidad entre péptidos y conserva el número de donantes por condición. No imputar ceros ni decidir adquisición clínica con este ejercicio; el objetivo es diseñar controles que distingan señal de cobertura.
 
 ### 9. Transferencia
 Contrasta missingness (patrón de valores faltantes) en LC-MS con ceros observados en RNA-seq.
 
 ### 10. Lecturas y evidencia
 
-[@ebi_prot] · [@diann_docs] · [@fragpipe_docs]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+[@ebi_prot] · [@diann_docs] · [@fragpipe_docs] · [@pino2020dia]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
 
 ## Práctica y cierre
 
@@ -87,7 +91,7 @@ Con W=400, w=40, MS1 0,2 s, MS2 0,08 s, calcula ciclo.
 <details>
 <summary>Solución razonada</summary>
 
-diez ventanas, 1 s; ignoramos sobrecargas y ventanas variables.
+Diez ventanas, ciclo 0,2+10×0,08=1 s. Ignoramos sobrecargas y ventanas variables. Para pico de 8 s son unos ocho intervalos; si se añade 0,2 s de sobrecarga, ciclo 1,2 s y unos 6,67 intervalos. La misma anchura de ventana no garantiza la misma cobertura temporal.
 
 </details>
 
