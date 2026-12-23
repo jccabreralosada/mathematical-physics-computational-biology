@@ -17,6 +17,10 @@ Se consultó documentación pública y registros científicos para fundamentar l
 
 ### U01 · Diseño, medición y datos públicos
 
+- Ramsden, *Bioinformatics: An Introduction*, 3.ª ed. (2015), sección 14.1, pp. 224–225: contexto histórico de transcriptómica por microarrays [@ramsden2015]. No es manual actual de RNA-seq.
+
+- [SRA Metadata and Submission Overview](https://www.ncbi.nlm.nih.gov/sra/docs/submitmeta/): objetos y accesos de estudio, muestra, experimento y corrida [@sra_metadata].
+
 - [@fastqc_docs] (referencia reutilizada de M07/M08).
 - [RNA-Seq reads to counts](https://training.galaxyproject.org/topics/transcriptomics/tutorials/rna-seq-reads-to-counts/tutorial.html) [@galaxy_rna].
 - [Submitting high-throughput sequence data to GEO](https://www.ncbi.nlm.nih.gov/geo/info/seq.html) [@geo_seq].
@@ -27,6 +31,9 @@ Se consultó documentación pública y registros científicos para fundamentar l
 
 ### U02 · Alineamiento y cuantificación
 
+- STAR, [manual de uniones](https://github.com/alexdobin/STAR/blob/master/extras/doc-latex/STARmanual.tex), sección Output splice junctions [@star_manual]; SAM v1, CIGAR [@hts_specs].
+- Salmon, [formatos de salida](https://salmon.readthedocs.io/en/latest/file_formats.html), Quantification file y Auxiliary files [@salmon_formats].
+
 - [featureCounts: count reads to genomic features](https://subread.sourceforge.net/featureCounts.html) [@featurecounts_docs].
 - [RNA-Seq reads to counts](https://training.galaxyproject.org/topics/transcriptomics/tutorials/rna-seq-reads-to-counts/tutorial.html) [@galaxy_rna].
 - [HISAT2 manual](https://daehwankimlab.github.io/hisat2/manual/) [@hisat_docs].
@@ -35,6 +42,8 @@ Se consultó documentación pública y registros científicos para fundamentar l
 - [STAR: Spliced Transcripts Alignment to a Reference](https://github.com/alexdobin/STAR) [@star_docs].
 
 ### U03 · Abundancia y normalización
+
+- Robinson y Oshlack (2010), [artículo TMM](https://doi.org/10.1186/gb-2010-11-3-r25), sección The trimmed mean of M-values normalization method [@tmm2010].
 
 - [Analyzing RNA-seq data with DESeq2](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html) [@deseq_docs].
 - [edgeR User’s Guide](https://bioconductor.org/packages/release/bioc/vignettes/edgeR/inst/doc/edgeRUsersGuide.pdf) [@edger_docs].

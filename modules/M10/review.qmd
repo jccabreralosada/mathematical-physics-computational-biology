@@ -16,7 +16,17 @@ title: "Repaso y formulario M10"
 
 - Expresión agregada con contribuciones iguales de ARN: $\bar e=\sum_c w_ce_c$. Pesos de células no siempre iguales a pesos de ARN.
 - Tasa de mapeo y asignación: numerador sobre fragmentos elegibles; declarar denominador.
-- N en CIGAR consume referencia, no bases observadas de lectura.
+- Tasas con categorías anidadas: $A/N=(M/N)(A/M)$ si $M>0$; agregar numeradores y denominadores, no promediar tasas de corridas sin ponderar.
+- N y D en CIGAR consumen referencia, no bases observadas de lectura. I y S consumen lectura, no referencia. Distinguir posiciones alineadas de intervalo total.
+- Para mezcla de transcritos, responsabilidad de fragmento i y abundancia siguiente:
+
+$$
+r_{it}=\frac{\pi_t f_t(x_i)}{\sum_u\pi_u f_u(x_i)},
+\qquad
+\pi_t^{\mathrm{nuevo}}=\frac{\sum_i r_{it}}{n}.
+$$
+
+Si las emisiones no distinguen transcritos, el reparto no se identifica.
 
 ## U03: escalas
 
@@ -31,6 +41,15 @@ $$
 $$
 
 Conjunto y unidades declarados, longitudes en kb. Mediana de cocientes: $s_j=\operatorname{mediana}_i(K_{ij}/g_i)$ con $g_i$ media geométrica positiva. Conservar conteos para respuesta de modelos.
+
+TMM: $M_i$ es el log-cociente de proporciones de conteo y $A_i$ su promedio de log-abundancias; sobre conjunto H seleccionado tras recorte,
+
+$$
+m=\frac{\sum_{i\in H} w_iM_i}{\sum_{i\in H}w_i},
+\qquad f=2^m.
+$$
+
+Tamaño efectivo = total de biblioteca por factor; no confundir con expresión absoluta. Un cambio global puede ser invisible en CPM, TPM o factores relativos.
 
 ## U04: diseño y exploración
 

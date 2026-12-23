@@ -2,13 +2,13 @@
 id: "M10.U01.L02"
 title: "GEO, SRA, metadatos y control de calidad"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M10.U01.L01"]
 objectives: [{"id": "M10.U01.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir acceso de estudio, muestra y corrida"}, {"id": "M10.U01.L02.O02", "level": "rigorous", "critical": true, "description": "Auditar metadatos, conteos y denominadores de QC"}, {"id": "M10.U01.L02.O03", "level": "advanced", "critical": false, "description": "Detectar lote, exclusiones y limitaciones de datos públicos"}]
-sources: ["geo_seq", "sra_counts", "galaxy_rna", "fastqc_docs", "multiqc_docs"]
+sources: ["ramsden2015", "sra_metadata", "geo_seq", "sra_counts", "galaxy_rna", "fastqc_docs", "multiqc_docs"]
 assets: ["assets/m10/l02.png"]
 labs: ["M10.LAB01"]
 disease_gates: []
@@ -37,10 +37,26 @@ bibliography: "../../../references/references.bib"
 ### 1. Motivación
 GEO (Gene Expression Omnibus de NCBI) organiza estudios de genómica funcional y metadatos; SRA (Sequence Read Archive) conserva registros de secuenciación cruda. Un estudio puede tener varias muestras, experimentos y corridas. GSE/GSM son accesos GEO de serie/muestra; SRR es acceso de corrida SRA.
 
+El texto de Ramsden, 3.ª edición (2015), sección 14.1, pp. 224–225, distingue la medición por microarrays (hibridación e intensidad) de la cantidad de ARN subyacente [@ramsden2015]. Esa perspectiva histórica ayuda a no confundir matrices de intensidad con conteos de RNA-seq; no es una guía de las herramientas actuales.
+
+La unidad de inferencia es la entidad biológica que recibió una condición o fue muestreada independientemente (por ejemplo, un donante). La muestra física puede ser un tubo de ARN de ese donante, la biblioteca es el conjunto de moléculas preparado para secuenciar y una corrida es una adquisición del instrumento. La jerarquía no es siempre una cadena uno a uno: una biblioteca puede tener varias corridas y un estudio varios tejidos por donante. En SRA, SRP identifica estudio, SRS muestra, SRX experimento y SRR corrida; el experimento recoge datos de biblioteca y tecnología [@sra_metadata, secciones STUDY, SAMPLE, EXPERIMENT y RUN]. BioSample y BioProject son registros relacionados, no sustitutos de identificadores de donante. No deduzcas relaciones solo del prefijo de un acceso ni supongas que los metadatos están completos.
+
 ### 2. Trazabilidad
 Preparar tabla con ID biológico, biblioteca, corrida, condición, lote, plataforma, referencia, anotación, formato, acceso y checksum disponible. Una muestra puede tener varias corridas; sumar lecturas de la misma biblioteca requiere comprobar compatibilidad, nunca contar cada corrida como nuevo donante.
 
 ![Embudo de fragmentos de una biblioteca artificial.](../../../assets/m10/l02.png){fig-alt="Embudo de fragmentos de una biblioteca artificial."}
+
+Ejemplo de manifiesto **sintético** (IDs inventados, no accesos reales):
+
+| Donante | Condición | Muestra | Biblioteca | Corrida | Lote |
+|---|---|---|---|---|---|
+| D1 | control | S1 | B1 | R1 | L1 |
+| D1 | control | S1 | B1 | R2 | L1 |
+| D2 | estímulo | S2 | B2 | R3 | L2 |
+| D3 | control | S3 | B3 | R4 | L2 |
+| D4 | estímulo | S4 | B4 | R5 | L1 |
+
+Hay cinco corridas y cuatro donantes independientes, dos por condición. Comprueba unicidad de corrida, consistencia de biblioteca, identidad y condición de cada muestra, compatibilidad de pares y plataforma, y cruce condición-lote. El diseño balanceado aquí permite separar ambas columnas, pero dos unidades por grupo ofrecen poca precisión. Un checksum (resumen criptográfico del archivo) verifica integridad respecto a una huella conocida, no identidad biológica ni consentimiento. Si no hay información de donante, no certifiques independencia.
 
 ## Nivel riguroso
 
@@ -57,6 +73,16 @@ $$
 
 Si N=1000, M=900 y A=720, mapeo 90 %, asignación 72 %. Entre mapeados, asignación $720/900=0{,}8$. Informar denominador; no sumar registros secundarios como fragmentos nuevos.
 
+Con conteo estricto y categorías anidadas $0\le A\le M\le N$, la fracción asignada es el producto de la fracción mapeada y la fracción asignada condicional:
+
+$$
+\frac{A}{N}=\frac{M}{N}\frac{A}{M},\qquad M>0.
+$$
+
+Si $M=0$, la proporción condicional no está definida; si $N=0$, tampoco se definen las tasas respecto a entrada. La identidad no aplica directamente cuando una herramienta reporta alineamientos en vez de fragmentos o permite asignar un fragmento a múltiples genes. Con corridas de tamaños distintos, la tasa conjunta no es la media simple: se suman los numeradores y los denominadores. Con 100 fragmentos de los cuales 90 asignados y 900 de los cuales 450 asignados, el total es 540/1000 = 54 %, no 70 %. Para diagnóstico conserva tasas por corrida además de la agregada: una corrida pobre puede quedar oculta.
+
+La calidad posterior al mapeo requiere distinguir observación de explicación: una alta proporción de ARN ribosomal podría indicar agotamiento incompleto, pero también reflejar el protocolo de RNA total; una cobertura sesgada hacia 3′ puede relacionarse con degradación o una técnica deliberadamente 3′. Mide la cobertura en transcritos comparables y revisa calidad de ARN, protocolo, lote y longitud. NCBI documenta los conteos derivados de SRA, incluyendo versiones de flujo, ensamblaje, checksum y métricas [@sra_counts, Introduction]. No mezcla automáticamente esos conteos con matrices procesadas mediante otros flujos.
+
 ### 5. Control posterior
 Examinar fracción ribosomal, distribución de clases de biotipo, orientación, sesgo de cobertura 5′/3′, duplicados, genes detectados y muestra frente a lote. Métricas dependen del protocolo; no aplicar corte universal. FastQC resume lecturas y MultiQC consolida informes; no corrigen datos.
 
@@ -70,6 +96,10 @@ Excluir una muestra por expresión de un gen de interés después de ver resulta
 
 ### 8. Aplicación
 Una serie pública de enfermedad puede combinar tejido y sangre o protocolos distintos. El nombre de estudio no garantiza grupos directamente comparables.
+
+**Caso aplicado: auditoría de una comparación de expresión inflamatoria simulada.** Dos bibliotecas de sangre control tienen tasas de asignación 82 % y 80 %; dos bibliotecas de tejido estimulado, 81 % y 83 %. Ambas condiciones parecen excelentes por esta métrica. Sin embargo, la condición coincide con el tejido: el contraste no identifica estimulación manteniendo tipo de tejido constante. Aun si el análisis identifica 100 genes con FDR baja, la diferencia puede reflejar composición celular, RNA por célula o tejido. Define primero el estimando: diferencia de expresión relativa entre muestras del mismo tejido bajo condiciones comparables. Busca controles del mismo tejido, verifica selección y covariables, representa muestras por donante y lote, y reporta límites; si no existen, describe un contraste combinado de tejido/condición. No atribuyas a inflamación un cambio molecular aislado.
+
+Observa otro caso: una muestra con 1 millón de fragmentos elegibles, 900 000 mapeados y 450 000 asignados tiene mapeo del 90 % y asignación del 45 %. Entre mapeados, solo el 50 % llega a genes. Si los no asignados se concentran en regiones intergénicas o en hebra opuesta, revisa versión de anotación y protocolo antes de excluir. Si el identificador del donante no coincide entre metadatos, detener análisis y aclarar procedencia. No descartar por una tasa universal ni eliminar selectivamente resultados discordantes.
 
 ### 9. Transferencia
 Construye manifiesto de IDs artificiales con corrida repetida y detecta duplicidad de muestra. Consulta las guías GEO/SRA para identificar tipos de acceso sin traer datos privados.
@@ -90,6 +120,15 @@ Dos corridas para el mismo donante, 500 y 700 fragmentos; 400 y 560 asignados. C
 <summary>Solución razonada</summary>
 
 960/1200=80 %; un donante, no dos réplicas. Comprobar que ambas corridas pertenecen a la misma biblioteca y son compatibles.
+
+</details>
+
+Un estudio ficticio agrupa una corrida de 200 fragmentos con 160 asignados y otra de 800 con 240 asignados de la misma biblioteca. Un segundo donante tiene 500 con 400 asignados. Calcula las tasas por biblioteca y total; explica por qué la tasa conjunta no determina calidad biológica ni número de réplicas.
+
+<details>
+<summary>Solución razonada adicional</summary>
+
+Primera biblioteca: 400/1000 = 40 %; segunda: 400/500 = 80 %. Total: 800/1500, aproximadamente 53,3 %. Hay dos donantes, no tres. La primera corrida de la primera biblioteca tiene 80 % y la segunda 30 %, por lo que la agregación oculta heterogeneidad. Investiga el segundo registro con métricas y metadatos, sin eliminarlo automáticamente.
 
 </details>
 

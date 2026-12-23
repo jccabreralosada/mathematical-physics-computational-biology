@@ -143,3 +143,7 @@
 - Amplía las ocho lecciones restantes de M09: pangenoma y rutas, genotipado, genética poblacional, LD, asociación, filogenómica y proyecto. Incluye derivaciones, contraejemplos y aplicaciones cuantitativas interpretadas.
 - Refuerza laboratorio, notebook, formulario y referencias; pruebas de faltantes, confusión, distancias y saturación. Conserva los proyectos, IDs, horas, objetivos y estado in_review.
 - M09 completa la primera pasada de ampliación de sus 14 lecciones; aún no implica cierre académico ni cotejo integral de materiales.
+
+## 2026-12-23 — auditoría transversal, etapa 2: lote 2e M10.U01–U03
+- Refuerza cinco lecciones con jerarquías de metadatos, denominadores de QC, empalme y CIGAR, responsabilidad EM, escalas relativas y normalización TMM.
+- Aplicaciones cuantitativas sintéticas, contraejemplos, ejercicios, referencias, controles del notebook y formulario; no altera currículo ni estados.

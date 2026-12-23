@@ -2,7 +2,7 @@
 id: "M10.U03.L01"
 title: "Conteos, CPM, FPKM y TPM"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -37,6 +37,15 @@ bibliography: "../../../references/references.bib"
 ### 1. Motivación
 Un conteo de fragmentos depende de abundancia, longitud y profundidad. CPM (counts per million) divide por volumen de biblioteca; FPKM (fragments per kilobase per million) corrige longitud y volumen; TPM (transcripts per million) normaliza tasas por longitud para suma fija. Son cantidades relativas, no moléculas absolutas por célula.
 
+El conteo $K_i$ es el número de fragmentos asignados al gen o transcrito i (o expectativa de asignación en un modelo probabilístico), no el número de moléculas originales. Para derivar las unidades, imagina una mezcla de especies de ARN con números moleculares $m_i$, longitudes efectivas $l_i$ y muestreo homogéneo. Fragmentar y seleccionar al azar produce una probabilidad ideal proporcional a $m_i l_i$. Con profundidad fija N, el vector de conteos sigue un modelo multinomial ideal, donde
+
+$$
+p_i=\frac{m_i l_i}{\sum_j m_j l_j},
+\qquad E[K_i\mid N]=Np_i.
+$$
+
+La profundidad es el número de fragmentos elegibles y las longitudes se expresan en la misma unidad. El modelo ignora sesgo de captura, duplicación, secuencia, cambios de longitud y heterogeneidad celular. En muestras reales, esas hipótesis requieren diagnóstico. Su función aquí es justificar por qué dividir por longitud y renormalizar aproxima una fracción de moléculas.
+
 ### 2. Denominadores
 Para n genes, conteos $K_i$, longitud positiva en kb $L_i$ y $N=\sum_i K_i>0$ en conjunto elegible, RPK es $R_i=K_i/L_i$.
 
@@ -53,6 +62,20 @@ En práctica FPKM requiere conteo de fragmentos; RPKM cuenta lecturas. Salmon us
 ![Comparación CPM, FPKM y TPM de dos genes.](../../../assets/m10/l05.png){fig-alt="Comparación CPM, FPKM y TPM de dos genes."}
 
 ## Nivel riguroso
+
+**Derivación de escalas.** Sustituyendo la esperanza ideal de conteos,
+
+$$
+\begin{aligned}
+E[K_i]/N&=p_i,\\
+\frac{E[K_i]}{l_i}&=\frac{Nm_i}{\sum_j m_j l_j},\\
+\frac{E[K_i]/l_i}{\sum_j E[K_j]/l_j}&=\frac{m_i}{\sum_j m_j}.
+\end{aligned}
+$$
+
+La última igualdad usa cocientes de esperanzas, no la esperanza del cociente aleatorio. A profundidad alta y bajo el modelo, el cociente empírico converge a esa fracción por la ley de los grandes números. CPM mide fracción de fragmentos en escala millón, FPKM expresa fragmentos por kb por millón de fragmentos elegibles, TPM reescala tasas de longitud a una composición por millón. Cambiar la longitud de bases a kb multiplica todas las tasas por mil y no modifica TPM porque el factor cancela; sí cambia la cifra de FPKM si se olvida convertir unidades. Si se eliminan genes después de calcular denominadores, la suma sobre los restantes puede ser inferior a un millón; documenta si se renormalizó.
+
+No se deben denominar 'conteos normalizados' como si fueran conteos observados con la misma distribución: bajo muestreo multinomial los conteos de genes distintos tienen covarianza negativa $-Np_ip_j$ y la normalización impone una restricción composicional. Ninguna de estas escalas es, por sí sola, un modelo de inferencia diferencial.
 
 ### 3. Propiedad
 Sumando TPM, factor común y numerador igual a denominador: suma un millón para conjunto definido. CPM también suma un millón bajo N definido como suma. FPKM no tiene esa propiedad, porque numerador suma tasas por longitud y denominador conteos.
@@ -74,6 +97,10 @@ En transcritos solapados, longitud efectiva y estimación de fragmentos dependen
 ### 8. Aplicación
 TPM alto en tejido no implica mayor expresión por célula de un subtipo específico, ni mayor cantidad de proteína.
 
+**Caso aplicado: dos genes en células inmunes estimuladas, simulación ideal.** Supón igual longitud y 100 moléculas de A y 100 de B en control; bajo estímulo, A permanece en 100 mientras B pasa a 300. El TPM de A pasa de 500 000 a 250 000 (mitad), el de B de 500 000 a 750 000 (1,5 veces). Si la secuenciación produce 200 fragmentos esperados por muestra, los conteos esperados son 100/100 y 50/150. No hay reducción absoluta de A, aunque su expresión relativa se reduce. Si ambos genes se duplican, TPM no cambia. En un tejido, además, la proporción de linfocitos y otras células puede variar; una mezcla de tipos celulares altera expresión agregada sin modificar expresión por tipo. Para separar explicaciones, usa información de composición, controles externos calibrados por célula y replicación de donantes; la comparación de TPM no permite atribuir mecanismos. Es un ejemplo algebraico, no un conjunto clínico.
+
+Contraejemplo de comparación entre genes: dos transcritos con 200 y 100 fragmentos y longitudes 4 y 1 kb tienen tasas 50 y 100; el de menor conteo tiene mayor TPM. En muestras distintas del mismo gen, un cambio de isoformas modifica longitud efectiva y puede modificar conteos aunque el número de moléculas siga igual. Justifica la estrategia de resumen antes de interpretar cambios.
+
 ### 9. Transferencia
 Ejecuta abundance y verifica sumas. Multiplica todos los conteos de una muestra por dos: CPM y TPM no cambian bajo modelo, ni FPKM si N se duplica.
 
@@ -93,6 +120,15 @@ Conteos 40 y 60, longitudes 1 y 3 kb. Calcula TPM, CPM y FPKM.
 <summary>Solución razonada</summary>
 
 RPK 40 y 20; TPM 666 666,7 y 333 333,3; CPM 400 000 y 600 000; FPKM 400 000 y 200 000. TPM favorece al primero al corregir longitud.
+
+</details>
+
+Una mezcla contiene dos moléculas-tipo de longitudes 1 y 3 kb con cantidades 200 y 100. Calcula proporciones ideales de fragmentos, CPM y TPM. Si ambas cantidades se multiplican por tres, ¿qué podría detectarse con una biblioteca relativa?
+
+<details>
+<summary>Solución razonada adicional</summary>
+
+Los pesos son 200 y 300; probabilidades 0,4 y 0,6. CPM ideal: 400 000 y 600 000. Al dividir las tasas por longitud, 0,4/1 y 0,6/3 dan 0,4 y 0,2: TPM 666 667 y 333 333. Multiplicar ambas cantidades por tres deja los pesos relativos y las escalas invariantes. Para detectar aumento absoluto se necesita escala externa o medición independiente.
 
 </details>
 

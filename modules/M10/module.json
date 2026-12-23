@@ -132,12 +132,18 @@
     "geo_seq",
     "hbc_dge",
     "hisat_docs",
+    "hts_specs",
     "limma_docs",
     "multiqc_docs",
+    "ramsden2015",
     "rnaseq_workflow",
     "salmon_docs",
+    "salmon_formats",
     "sra_counts",
-    "star_docs"
+    "sra_metadata",
+    "star_docs",
+    "star_manual",
+    "tmm2010"
   ],
   "project_ids": [
     "M10.P01"
@@ -361,5 +367,5 @@
     }
   ],
   "status": "in_review",
-  "content_version": "0.1.0"
+  "content_version": "0.2.0"
 }

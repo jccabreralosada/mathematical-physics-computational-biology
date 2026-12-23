@@ -88,6 +88,20 @@ class M10Tests(unittest.TestCase):
         self.assertAlmostEqual(sf[0],1/sqrt(2)); self.assertAlmostEqual(sf[1],sqrt(2))
         for row in r.normalized(matrix,sf):self.assertAlmostEqual(*row)
         with self.assertRaises(ValueError):r.size_factors([[0,1],[2,0]])
+    def test_depth_qc_mixture_composition(self):
+        self.assertEqual(r.qc_rates([(100,95,90),(900,800,450)]),(895/1000,540/1000,540/895))
+        self.assertEqual(r.qc_rates([(10,0,0)]),(0,0,None))
+        self.assertEqual(r.qc_rates([(0,0,0)]),(None,None,None))
+        with self.assertRaises(ValueError):r.qc_rates([(10,5,6)])
+        for a,b in zip(r.responsibilities([.75,.25],[.1,.3]),[.5,.5]):self.assertAlmostEqual(a,b)
+        self.assertEqual(r.responsibilities([.2,.8],[.5,.5]),[.2,.8])
+        with self.assertRaises(ValueError):r.responsibilities([.5,.5],[0,0])
+        self.assertEqual(r.abundance([100,100],[1000,1000])['tpm'],[500000,500000])
+        self.assertEqual(r.abundance([100,300],[1000,1000])['tpm'],[250000,750000])
+        matrix=[[100,200],[100,200],[100,1600]]
+        factors=r.size_factors(matrix); norm=r.normalized(matrix,factors)
+        self.assertAlmostEqual(factors[1]/factors[0],2)
+        self.assertAlmostEqual(norm[2][1]/norm[2][0],8)
     def test_rank_nb(self):
         self.assertTrue(r.full_rank([[1,0,0],[1,1,0],[1,0,1],[1,1,1]]))
         self.assertFalse(r.full_rank([[1,0,0],[1,1,1]]))

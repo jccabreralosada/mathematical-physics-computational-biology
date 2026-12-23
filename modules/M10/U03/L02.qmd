@@ -2,13 +2,13 @@
 id: "M10.U03.L02"
 title: "Normalización por tamaño y composición"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M10.U03.L01"]
 objectives: [{"id": "M10.U03.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir ajuste de biblioteca y transformación"}, {"id": "M10.U03.L02.O02", "level": "rigorous", "critical": true, "description": "Calcular factores mediana de cocientes"}, {"id": "M10.U03.L02.O03", "level": "advanced", "critical": false, "description": "Examinar TMM y fallos por composición"}]
-sources: ["deseq_docs", "edger_docs", "rnaseq_workflow"]
+sources: ["tmm2010", "deseq_docs", "edger_docs", "rnaseq_workflow"]
 assets: ["assets/m10/l06.png"]
 labs: ["M10.LAB03"]
 disease_gates: []
@@ -37,6 +37,8 @@ bibliography: "../../../references/references.bib"
 ### 1. Motivación
 Dos bibliotecas pueden tener distinta profundidad o composición. Un factor de escala permite modelar recuentos esperados relativos. No devuelve abundancia absoluta ni elimina lotes; se usa como offset en el modelo, no como evidencia de que muestras sean iguales.
 
+En un modelo de conteo para gen i, muestra j, expresa la media como $\mu_{ij}=s_j q_{ij}$, donde $s_j>0$ es escala de biblioteca y $q_{ij}$ es expresión relativa esperada bajo una convención de escala. Si todos los $s_j$ se multiplican por una constante positiva c y todos los $q_{ij}$ se dividen por c, las medias no cambian: sin ancla adicional no se identifican ambas magnitudes absolutas. Se suele fijar una escala relativa (por ejemplo media geométrica de factores igual a uno). En la regresión con enlace log, $\ln s_j$ es offset, término conocido que entra con coeficiente fijo 1 y no se estima como efecto de condición. El conteo permanece como variable respuesta; no redondees un conteo dividido por factor para ajustar el modelo.
+
 ### 2. Mediana de cocientes
 Para conteos positivos de todos los j de un gen i, media geométrica
 
@@ -53,11 +55,34 @@ Factor por muestra $s_j=\operatorname{mediana}_i(K_{ij}/g_i)$. El método clási
 ### 3. Derivación de proporcionalidad
 Si $K_{ij}=a_i b_j$ para genes invariantes con valores positivos, entonces $g_i=a_i(\prod_j b_j)^{1/n}$. Cociente es $b_j/(\prod_j b_j)^{1/n}$ para todos los genes invariantes. Si son mayoría, mediana recupera escala relativa ideal aunque otros genes cambien.
 
+Prueba explícita de robustez ideal: si más de la mitad de filas admisibles tienen exactamente el mismo cociente $b_j/(\prod_k b_k)^{1/n}$, independientemente de dónde queden los otros valores ordenados, el elemento central (o los dos centrales) coincide con ese cociente. Por eso la mediana no cambia aunque unos pocos genes sean extremos. En datos aleatorios, la igualdad no es exacta y la mediana es un estimador aproximado. Si muchas filas se excluyen porque tienen al menos un cero, el conjunto de referencia cambia y puede no ser representativo. La documentación de DESeq2 describe la mediana de cocientes de genes con media geométrica no nula y métodos alternativos; verifica cuál se aplica [@deseq_docs]. No reemplazar ceros arbitrariamente por uno: una pseudocuenta cambia cocientes, especialmente en genes raros.
+
 ### 4. Ejemplo
 Dos muestras, tres genes (10,20), (20,40), (40,80). Medias geométricas primer gen $10\sqrt2$ y análogas. Factores $1/\sqrt2$ y $\sqrt2$. Conteos normalizados del primer gen ambos $10\sqrt2$. La magnitud global es convencional.
 
 ### 5. TMM
 TMM (trimmed mean of M-values) de edgeR estima cambios relativos de composición comparando log-cocientes entre muestras después de excluir extremos de log-cociente y abundancia, con pesos de precisión según método. Combinado con tamaños de biblioteca genera tamaños efectivos. No es la mediana de cocientes ni la división por TPM.
+
+**Desarrollo de TMM.** Sea $Y_{ij}$ el conteo y $N_j$ el total de la muestra j, y r una biblioteca de referencia. Para genes positivos en ambas, define
+
+$$
+\begin{aligned}
+M_i&=\log_2\frac{Y_{ij}/N_j}{Y_{ir}/N_r},\\
+A_i&=\frac12\log_2\left(\frac{Y_{ij}}{N_j}
+\frac{Y_{ir}}{N_r}\right).
+\end{aligned}
+$$
+
+Selecciona un conjunto H de genes que permanece tras recortar extremos de $M_i$ y $A_i$. Si $w_i>0$ representa peso de precisión, la media ponderada minimiza $\sum_{i\in H}w_i(M_i-m)^2$. Su derivada igualada a cero da
+
+$$
+m=\frac{\sum_{i\in H}w_i M_i}{\sum_{i\in H}w_i},
+\qquad f_j=2^m.
+$$
+
+El factor se incorpora al tamaño efectivo $N_j f_j$, y puede reescalarse conjuntamente con los demás factores. Los pesos aproximan precisión bajo supuestos de conteo, no evidencia de estabilidad biológica; el recorte depende de la muestra de referencia y versión. El artículo original explica log-cocientes, recorte y pesos [@tmm2010, sección The trimmed mean of M-values normalization method]. La fórmula de media y un ejemplo con conjunto H dado no replican el software edgeR. Un conjunto vacío o una comparación sin genes informativos impide este cálculo.
+
+Ejemplo: referencia con 100,100,100 fragmentos y muestra con 100,100,800. Las bibliotecas suman 300 y 1000; las tasas de genes invariantes producen cociente 0,3. Si el recorte conserva los dos primeros, ambos M son $\log_2(0{,}3)$, de modo que cualquier ponderación positiva da $f_j=0{,}3$ respecto a referencia con factor 1. El tamaño efectivo de la muestra es 300, igual al de referencia. Este ejemplo prescribe el conjunto retenido para enseñar la aritmética: no afirma que la implementación automática de TMM retenga exactamente esas filas en una matriz de tres genes.
 
 ### 6. Fallos
 Si la mayoría de genes cambia en la misma dirección, la normalización relativa puede ocultar cambio global. Controles externos (spike-ins, moléculas de referencia añadidas) pueden aportar escala bajo supuestos específicos; no bastan sin calibración y diseño.
@@ -69,6 +94,8 @@ Normalización para modelo preserva conteos en respuesta con offset; transformac
 
 ### 8. Aplicación
 Entre tejidos, composición transcriptómica distinta puede alterar factores. En células inmunes estimuladas, cambios globales de ARN hacen especialmente necesario revisar supuestos de escala.
+
+**Caso aplicado: activación celular hipotética y normalización de composición.** Con tres genes de referencia docente (100,100,100) y una biblioteca comparada (200,200,1600), el total bruto cambia de 300 a 2000 (factor 6,67). Si se divide por total, los dos primeros parecerían disminuir a 0,3 veces. La mediana de cocientes con medias geométricas produce factores $1/\sqrt2$ y $\sqrt2$: cociente entre factores igual a 2. Los dos primeros quedan iguales y el tercero conserva aumento de 8 veces. Si en realidad todos los genes duplicaron moléculas por célula además de cambiar la captura, la normalización relativa no lo distingue. Es incorrecto declarar que la expresión global no cambió. Para una hipótesis de activación inmune, define antes si interesan moléculas por célula o proporciones, registra número de células y masa de RNA, y considera ARN de referencia añadido en cantidad conocida por célula al inicio del flujo. Controles añadidos tarde o por masa de RNA no recuperan necesariamente escala por célula. Compara factores, distribución de log-cocientes y análisis con referencias de estabilidad justificadas. No elijas el método por maximizar genes significativos.
 
 ### 9. Transferencia
 Ejecuta `size_factors`, añade una fila excepcional y compara mediana con total de conteos. Prueba matriz con todos los genes con ceros.
@@ -89,6 +116,15 @@ Ejecuta `size_factors`, añade una fila excepcional y compara mediana con total 
 <summary>Solución razonada</summary>
 
 Primeras dos filas dan cocientes 0,7071 y 1,4142; tercera 0,2236 y 4,4721. Mediana 0,7071 y 1,4142. Si mayoría cambia, mediana puede absorber cambio biológico.
+
+</details>
+
+Calcula los factores de mediana de cocientes para tres genes con conteos en dos muestras (25,100), (50,200), (100,100). Explica la discrepancia con el factor de total y qué ocurre si todos los genes cambian a la vez.
+
+<details>
+<summary>Solución razonada adicional</summary>
+
+Medias geométricas 50, 100 y 100; cocientes de primera muestra 0,5, 0,5 y 1; segunda 2, 2 y 1. Las medianas son 0,5 y 2; razón 4. Por total, razón 400/175 = 2,286. El primer método toma las dos primeras filas como referencia de escala, pero no puede decidir si reflejan profundidad o aumento biológico global. Sin control externo ambos escenarios pueden dar los mismos conteos.
 
 </details>
 
