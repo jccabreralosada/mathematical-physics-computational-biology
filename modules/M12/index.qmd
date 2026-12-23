@@ -27,6 +27,8 @@ Prerrequisitos curriculares: [M01](../M01/index.qmd) (M01-g); [M03](../M03/index
 - [Cuantificación y análisis diferencial](U04/index.qmd) — 5 h
 - [Modelos estructurales y proyecto](U05/index.qmd) — 5 h
 
+La ruta distingue identidad (PSM y grupos proteicos), abundancia (contraste por donante) y estructura (evidencia experimental frente a predicción). El proyecto final evalúa controles de cada etapa por separado.
+
 ## Material de estudio
 
 - [Laboratorio y proyecto](lab.qmd): Proteómica sintética: identificación, FDR, cuantificación y confianza estructural.

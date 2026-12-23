@@ -2,13 +2,13 @@
 id: "M12.U04.L01"
 title: "Cuantificación proteica, normalización y faltantes"
 curriculum_version: "3.1"
-content_version: "0.2.0"
+content_version: "0.3.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M12.U03.L02"]
 objectives: [{"id": "M12.U04.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir cuantificación relativa y absoluta"}, {"id": "M12.U04.L01.O02", "level": "rigorous", "critical": true, "description": "Calcular log-ratios y ajuste multiplicativo"}, {"id": "M12.U04.L01.O03", "level": "advanced", "critical": false, "description": "Auditar faltantes y resumen de péptidos"}]
-sources: ["ebi_prot", "pride_db", "diann_docs"]
+sources: ["ebi_prot", "pride_db", "diann_docs", "lazar2016"]
 assets: ["assets/m12/l07.png"]
 labs: ["M12.LAB04"]
 disease_gates: []
@@ -77,6 +77,8 @@ Dos corridas del mismo péptido muestran intensidades 100 y 200. La razón obser
 
 Un dato faltante no significa intensidad cero ni ausencia cierta de proteína. MCAR (missing completely at random) es ausencia independiente de datos observados y no observados; MAR (missing at random) permite dependencia de covariables observadas; MNAR (missing not at random) depende de factores no observados, por ejemplo una intensidad real muy baja. Un límite de detección puede producir un mecanismo dependiente de abundancia; una falla instrumental puede producir otro patrón. No se identifica el mecanismo sólo con una tabla de faltantes. Imputar todos como cero inventa observaciones y altera distribución, razones y pruebas. La imputación exige supuestos explícitos y análisis de sensibilidad; M06 desarrolla mecanismos estadísticos.
 
+Una sensibilidad concreta: intensidades log2 de un péptido en controles 8, 9, 10; casos 11, 12, faltante. Con observados, diferencia de medias 11,5−9=2,5. Si el faltante fuera 7 por censura inferior, media de casos 10 y diferencia 1. Si fuera 11 por falla aleatoria, media 11,333 y diferencia 2,333. No conocemos el valor; los tres escenarios no son estimadores equivalentes y el primero sólo describe observados. Mostrar cobertura (2/3 frente a 3/3) y rango de resultados bajo supuestos plausibles, sin imputar cero a escala log ni a escala original. Lazar et al. enfatizan que el mecanismo y momento de agregación condicionan el tratamiento [@lazar2016].
+
 ### 6. Control
 
 Presenta proporción de faltantes por péptido y corrida, distribuciones de intensidades log, controles técnicos, correlaciones y concordancia de péptidos. Revisa si faltantes se concentran en un lote, condición o nivel de intensidad; compara resultados sin imputación y con alternativas justificadas. Un punto fuera del bigote de un diagrama de caja puede ser una proteína con cambio biológico, no una corrida errónea. No excluyas observaciones sólo por su aspecto: establece criterios de calidad y conserva el registro.
@@ -101,7 +103,7 @@ Estudia normalización M10 y faltantes M06. No aplicar un modelo de conteo enter
 
 ### 10. Lecturas y evidencia
 
-[@ebi_prot] · [@pride_db] · [@diann_docs]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+[@ebi_prot] · [@pride_db] · [@diann_docs] · [@lazar2016]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
 
 ## Práctica y cierre
 

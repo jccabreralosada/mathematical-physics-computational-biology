@@ -66,6 +66,7 @@ Con $\Delta G=-RT\ln3$, K=3 y fracción plegada 0,75. A 298 K, $RT\approx2,478$ 
 
 ### 6. Identidad
 Una proteína con dos sitios fosforilables y misma masa de modificación puede producir isómeros posicionales. Fragmentos MS/MS que separan sitios apoyan localización; evidencia insuficiente requiere ambigüedad. Para péptido ideal S-A-T con una fosforilación, los primeros fragmentos b que incluyen S pero no T sólo cambian en la variante fosforilada en S; los fragmentos y del extremo T sólo cambian en la variante T. Se necesita observar iones diagnósticos con calidad suficiente: fragmentos no detectados, pérdidas neutras y mezclas de isómeros pueden limitar la atribución. Identificación del péptido modificado, localización de PTM y cuantificación de ocupación son objetivos diferentes; una masa inicial no identifica una proteoforma completa.
+
 ## Nivel avanzado
 
 

@@ -26,6 +26,8 @@ title: "Cuantificación y análisis diferencial"
 
 ## Transferencia
 
+Compara intensidad observada frente a faltante, deriva SE de Welch y contrastes con lote; revisa BH y el contraejemplo condición=lote.
+
 Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u04) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
 
 <!-- study-navigation:start -->

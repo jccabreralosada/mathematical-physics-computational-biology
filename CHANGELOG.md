@@ -168,3 +168,8 @@
 ## 2026-12-23 — auditoría transversal, etapa 2: lote 2j M12.U01–U02
 - Profundiza tres lecciones de plegamiento, proteoformas, LC-MS/MS y adquisición DDA/DIA; refuerza la lección previa de estructura. Derivaciones, aplicaciones cuantitativas, controles, ejercicios y límites.
 - Complementos, notebook, pruebas y referencias; conserva figuras originales, currículo, IDs, horas, objetivos, estados y fixture.
+
+## 2026-12-23 — auditoría transversal, etapa 2: lote 2k M12.U03–U05
+- Amplía cinco lecciones de identificación, FDR, contraste, confianza estructural y proyecto; refuerza la lección de cuantificación con sensibilidad a faltantes.
+- Añade controles de asignación de picos, señuelos, diseño, incertidumbre, procedencia y geometría; corrige separación del título de nivel avanzado en tres lecciones anteriores de M12. Rediseña diagrama del proyecto para ancho estrecho.
+- Las 10 lecciones M12 cuentan con ampliación registrada, no cierre académico; conserva currículo, IDs, horas, objetivos, puertas, fixture y estados.

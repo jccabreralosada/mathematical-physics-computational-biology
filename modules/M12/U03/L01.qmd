@@ -2,13 +2,13 @@
 id: "M12.U03.L01"
 title: "Coincidencia de péptidos, puntuación y grupos de proteínas"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M12.U02.L02"]
 objectives: [{"id": "M12.U03.L01.O01", "level": "fundamental", "critical": true, "description": "Explicar PSM y búsqueda en base de secuencias"}, {"id": "M12.U03.L01.O02", "level": "rigorous", "critical": true, "description": "Calcular error de masa ppm y coincidencia ideal"}, {"id": "M12.U03.L01.O03", "level": "advanced", "critical": false, "description": "Distinguir péptidos únicos y compartidos"}]
-sources: ["ebi_prot", "fragpipe_docs", "maxquant_site"]
+sources: ["ebi_prot", "fragpipe_docs", "maxquant_site", "xiong2006", "nesvizhskii2005"]
 assets: ["assets/m12/l05.png"]
 labs: ["M12.LAB03"]
 disease_gates: []
@@ -35,59 +35,80 @@ bibliography: "../../../references/references.bib"
 ## Nivel fundamental
 
 ### 1. Motivación
-PSM (peptide-spectrum match, asociación péptido-espectro) es hipótesis de secuencia para un espectro. Motor de búsqueda combina masa de precursor, fragmentos, enzima, modificaciones y puntuación; un score alto no garantiza identificación.
+
+Un espectro MS/MS contiene pares masa/carga e intensidad de fragmentos observados. No contiene por sí mismo una cadena de letras. Un PSM (peptide-spectrum match) es una hipótesis que vincula un espectro a una secuencia peptídica y un estado de modificación y carga, según el motor. Primero se restringen candidatos por precursor y luego se compara evidencia fragmentaria, no al revés necesariamente en todos los algoritmos. Un score ordena compatibilidad bajo un modelo, no es automáticamente probabilidad de acierto. El siguiente paso estima error en un conjunto (U03.L02), y sólo después se infiere qué proteínas pudieron originar los péptidos. Recupera digestión y fragmentos b/y de U02.L01.
 
 ### 2. Base de datos
-Usar proteoma y versión, contaminantes y señuelos. Digestión teórica genera candidatos; buscar PTM y cambios amplía espacio y puede aumentar coincidencias aleatorias.
-![Grafo bipartito péptidos y proteínas compartidas.](../../../assets/m12/l05.png){fig-alt="Grafo bipartito péptidos y proteínas compartidas."}
+
+Partimos de una base de proteínas (secuencias, especie/organismo, isoformas, versión), contaminantes previsibles y secuencias señuelo construidas para el control de error. Una digestión teórica con tripsina, por ejemplo, suele permitir corte después de lisina o arginina salvo determinadas restricciones. Una digestión real puede omitir cortes, por lo que los candidatos dependen del máximo de cortes omitidos, longitud de péptidos, masa, modificaciones fijas y variables. Si un sitio admite dos opciones de modificación, k sitios independientes permiten hasta $2^k$ patrones antes de restricciones; cuatro sitios darían 16. No implica que se observen los 16. Ampliar universo puede recuperar péptidos reales, pero también coincidencias accidentales; calibrar confianza en exactamente el espacio buscado. El texto histórico de Xiong (pp. 284–285) discute digestión y búsqueda en base de datos [@xiong2006]; no se asume que sus herramientas antiguas sigan disponibles.
+
+![Grafo bipartito: P1 conecta con a,b; P2 con b,c.](../../../assets/m12/l05.png){fig-alt="Dos proteínas P1 y P2 a la izquierda; tres péptidos a,b,c a la derecha. a distingue P1, c distingue P2 y b conecta con ambas."}
+
+Las aristas significan compatibilidad de secuencia, no fuerza de unión ni probabilidad de presencia. Un péptido compartido no tiene asignación única.
 
 ## Nivel riguroso
 
 
 ### 3. Error ppm
-Para masa o m/z teórico m y observado o:
+
+Para masa o m/z teórico $m>0$ y observado $o$, en unidades y carga comparables:
 $$
-\varepsilon_{\mathrm{ppm}}=10^6\frac{o-m}{m},\qquad m>0.
+\varepsilon_{\mathrm{ppm}}=10^6\frac{o-m}{m}.
 $$
-Mismo tipo de magnitud y carga. Para 500,002 frente a 500,000, error 4 ppm. No sustituye score de fragmentos.
+El factor millón convierte un error relativo adimensional a partes por millón. El valor absoluto permite filtrar con tolerancia simétrica $e$: $|o-m|\le em/10^6$. A 500 m/z y tolerancia 10 ppm, desviación máxima 0,005; a 1000, 0,010. Una diferencia de 0,002 a 500 produce +4 ppm (observado mayor); invertir el denominador da otro error. Tolerancia no equivale a FDR ni a resolución: calibración sesgada puede desplazar toda la distribución. Examinar errores por corrida y m/z, sin maximizar identificación a posteriori. Candidatos de igual masa (I/L o permutaciones de residuos) pueden pasar simultáneamente.
 
 ### 4. Score ilustrativo
-Contar picos teóricos con un pico observado dentro de tolerancia y con asignación uno a uno. La coincidencia depende de densidad espectral y tolerancia; modelos reales puntúan intensidades, ruido y fragmentos.
+
+Modelo docente: comparar dos listas de picos con tolerancia absoluta $d>0$ en unidades m/z, asignando cada pico observado a lo sumo una vez y cada teórico a lo sumo una vez. El score entero es el tamaño máximo de una asignación; no suma reutilizaciones. Para listas ordenadas y tolerancia fija, avanzar el menor pico si está demasiado abajo; si son compatibles, emparejar y avanzar ambos. Esto maximiza el conteo: si ambos primeros eran compatibles, cualquier solución óptima que los empareja con otros puede intercambiar los pares sin perder compatibilidad, pues las listas están ordenadas y la tolerancia es un intervalo simétrico. Si alguno queda por debajo de todos los candidatos, no puede participar. Por inducción se resuelve el sufijo; costo lineal tras ordenar.
+
+Ejemplo: teóricos 100, 100,04 y 200; observados 100,02 y 200,01, tolerancia 0,03. Ambos primeros teóricos compiten por 100,02; score 2, no 3. Otro candidato con teóricos 100, 150, 200 también puntúa 2. El conteo no distingue la secuencia. Los motores usan evidencia adicional, intensidades, probabilidad del ruido, series iónicas, calibración y fragmentación esperada. Este algoritmo sólo demuestra el problema combinatorio, no implementa búsqueda profesional. Bajo un modelo artificial uniforme de intensidad de puntos $\lambda$ por unidad m/z, un intervalo de longitud $2d$ tiene media $2\lambda d$ y, si Poisson, probabilidad $1-e^{-2\lambda d}$ de contener al menos un punto. Con $\lambda=2$ y $d=0,02$, es 0,077; duplicar d da 0,148. No supone independencia entre ventanas solapadas ni garantiza un error real.
 
 ### 5. Inferencia proteica
-Si dos proteínas comparten péptido AB y sólo ese se observa, no se distingue origen. Péptidos únicos agregan evidencia; proteínas indistinguibles forman grupos. Parsimonia minimiza conjunto explicativo pero no demuestra verdadera abundancia.
+
+La inferencia proteica reconstruye posibles orígenes de péptidos. Sea $A_{ij}=1$ si la proteína j contiene al péptido i y cero si no. Para observados a,b,c en la figura:
+$$
+A=\begin{pmatrix}1&0\\1&1\\0&1\end{pmatrix}.
+$$
+La cobertura requiere que cada fila observada esté representada por al menos una proteína elegida. Parsimonia busca un conjunto pequeño que cubra esas filas (problema de cobertura de conjuntos). No demuestra que las restantes estén ausentes; detectabilidad, abundancia y digestión varían. Dos proteínas con mismas filas observadas forman un grupo indistinguible bajo esta evidencia, aunque sus secuencias completas difieran. Un péptido único es único respecto de la base y reglas usadas, no universalmente. La revisión de Nesvizhskii y Aebersold explica esta pérdida de identidad al pasar de proteína a péptido [@nesvizhskii2005].
 
 ### 6. Ejemplo
-P1 tiene péptidos a,b; P2 b,c. Observar b no resuelve P1/P2; observar a,b respalda P1, no demuestra ausencia de P2.
+
+Si sólo se observa b, hay dos explicaciones mínimas, P1 o P2, además de ambas juntas. Si se observan a y b, P1 es necesaria en esta base, pero P2 sigue siendo posible. Con a y c se requieren ambas. Si se agrega P3 con a,b,c, se puede explicar todo con P3 o con P1+P2: la parsimonia prefiere P3 aunque la mezcla sea real. Reportar universo y evidencia única/compartida antes de adjudicar cantidades.
+
 ## Nivel avanzado
 
 
 ### 7. PTM y localización
-Puntuación de identificación de péptido modificado y probabilidad de sitio modificador son distintas; reportar incertidumbre por separado.
+
+La modificación de un péptido añade alternativas de localización. Un espectro con masa correspondiente a una fosforilación en un péptido con dos serinas no prueba cuál se modificó. Se requieren iones que separen sitios, resolución suficiente, calidad de asignación y estimación específica de error de localización. Un mismo péptido puede producir múltiples PSM (cargas, corridas o fragmentaciones); no contarlos como péptidos independientes ni réplicas biológicas. La probabilidad del sitio y la del PSM tienen eventos distintos.
 
 ### 8. Aplicación
-Familias inmunitarias homólogas pueden compartir péptidos; evitar atribuir isoforma específica a evidencia compartida.
+
+**Caso artificial de dos proteínas inmunorreguladoras homólogas.** Queremos discriminar cuál aumenta en una condición. Dos péptidos únicos de A muestran áreas corregidas 100/150 y 80/120 (control/caso, razones 1,5), uno único de B 90/90 y otro compartido 200/250 (razón 1,25). Si la respuesta por mol fuera estable, los dos únicos de A sugieren aumento relativo; B no muestra cambio en su único péptido. No podemos asignar el compartido de forma exclusiva. Para ilustrar ambigüedad, con respuesta igual a ambos orígenes, señal compartida 200 admite cantidades ficticias A=20 y B=180, o A=120 y B=80. Si sólo se observa 250 después, conocer suma no resuelve los componentes. Controlar consistencia de fragmentos, interferencia y retención, unicidad en base versionada, PTM, digestión y faltantes. Replicar en donantes independientes y cuantificar incertidumbre; no inferir función inmune causal ni concentración clínica de estas áreas. Si no hay péptidos únicos detectables, informar a nivel de grupo y considerar técnica ortogonal.
 
 ### 9. Transferencia
-Relacionar coincidencia de fragmentos con alineamiento y búsqueda de M07, pero no usar E-value BLAST como FDR de PSM.
+
+Conecta búsqueda con M07: restringir candidatos mejora eficiencia pero la distribución de scores depende del universo. El E-value de alineamiento no es un q-value de PSM. Diferenciar hipótesis de precursor, secuencia, sitio y grupo.
 
 ### 10. Lecturas y evidencia
 
-[@ebi_prot] · [@fragpipe_docs] · [@maxquant_site]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+[@xiong2006, pp. 284–285] · [@nesvizhskii2005] · [@ebi_prot] · [@fragpipe_docs] · [@maxquant_site]. Localizadores en [recursos](../resources.qmd); ejemplos originales.
 
 ## Práctica y cierre
 
 
 ### 11. Práctica guiada
-Teórico 1000 y observado 999,995: error −5 ppm.
+
+Teórico 1000 y observado 999,995: error −5 ppm. Acepta con 10 ppm, no con 4 ppm; ello sólo filtra masa. Con teóricos 100 y 100,04 y observado 100,02, tolerancia 0,03, el máximo es un par.
 
 ### 12. Práctica independiente
-P1 tiene a,b; P2 b,c; P3 c,d. Se observa b,c. ¿P2 es única explicación posible?
+
+P1 contiene a,b; P2 b,c; P3 c,d. Se observan b,c. ¿P2 es la única explicación? Calcula además el número máximo de coincidencias de teóricos 100, 100,05, 110 con observados 100,02, 110,01 y tolerancia 0,03.
 
 <details>
 <summary>Solución razonada</summary>
 
-no. P2 sola explica ambos parsimoniosamente; P1 y P3 juntos también. No distingue presencia real.
+P2 sola es parsimoniosa; P1 y P3 juntos también explican b y c. Para los picos, 100,02 puede asignarse al primer teórico dentro de tolerancia (el segundo está en el límite decimal ideal) y 110,01 a 110: dos asignaciones, no tres. Una asignación no prueba presencia biológica.
 
 </details>
 

@@ -24,15 +24,15 @@ Calcula `neutral_mass('AG')`, `mz(1000,2)` y `fragments('AGK')`. Verifica agua t
 
 ## U03: identificación y FDR {#u03}
 
-Calcula `ppm(500.002,500)`, tolerancia y errores de signo. Construye tabla de péptidos compartidos. Ejecuta `qvalues` sobre puntuaciones ficticias, comprueba empates, monotonicidad y caso sin señuelos. No asumir que FDR a nivel PSM se transfiere a proteínas. Añade señuelos altos y recalcula umbrales. Compara FDR con ajuste BH de p-valores: diferentes objetos y supuestos.
+Calcula `ppm(500.002,500)`, tolerancia y errores de signo. Construye tabla de péptidos compartidos y comprueba ambigüedad de cobertura. Ejecuta `match_peaks` con [100,100.04,200] y [100.02,200.01], tolerancia 0,03: dos pares máximos. Cambia tolerancia, registra qué picos compiten. Ejecuta `qvalues` sobre puntuaciones ficticias, comprueba empates, monotonicidad y caso sin señuelos. No asumir que FDR a nivel PSM se transfiere a proteínas. Añade un señuelo alto (101) y recalcula umbrales: ningún objetivo cumple 1 % en esta copia. Verifica invariancia al orden de entrada de empates. Compara FDR con ajuste BH de p-valores: diferentes objetos y supuestos.
 
 ## U04: cuantificación y contraste {#u04}
 
-Genera intensidades log2 de 24 proteínas, 12 donantes (dos condiciones, dos lotes, tres por combinación). Ajusta modelo lineal con intercepto, condición y lote mediante `analyze`. Verifica rango 3 y grados de libertad 9. Cambia semilla, calcula log-ratios, SE, intervalos marginales y ajuste BH. Quita un valor de un grupo y explica requisito para modelo con faltantes; no usar cero. Compara diseño sin lote y con lote; verifica que con condición confundida con lote el rango pierde una dimensión. El ajuste es un modelo normal simple, no limma empírico Bayes.
+Genera intensidades log2 de 24 proteínas, 12 donantes (dos condiciones, dos lotes, tres por combinación). Ajusta modelo lineal con intercepto, condición y lote mediante `analyze`. Verifica rango 3 y grados de libertad 9. Cambia semilla, calcula log-ratios, SE, intervalos marginales y ajuste BH. Quita un valor de un grupo y explica requisito para modelo con faltantes; no usar cero. Calcula sensibilidad observados vs 7 vs 11 para el ejemplo de U04.L01. Comprueba XᵀX, inversa (entrada condición 1/3), rango y grados de libertad; compara P00 y P06 con sus IC marginales. Compara diseño sin lote y con lote; verifica que con condición confundida con lote el rango pierde una dimensión. El ajuste es un modelo normal simple, no limma empírico Bayes.
 
 ## U05: estructura y síntesis {#u05}
 
-Construye matriz de contactos de coordenadas artificiales y PAE ilustrativa de dos dominios, no generada por AlphaFold. Compara confianza local y relativa. Consulta guía AlphaFold DB y PDB; ChimeraX permite visualizar estructuras reales como opción, no es requerido ni probado. Documenta origen de cada tipo de evidencia.
+Construye matriz de contactos de coordenadas artificiales y PAE ilustrativa de dos dominios, no generada por AlphaFold. Compara confianza local y relativa; verifica promedio de bloques sin diagonal 3 Å vs entre bloques 22 Å, orientación de ejes y conservación de contactos al trasladar toda la cadena. Consulta guía AlphaFold DB y PDB; ChimeraX permite visualizar estructuras reales como opción, no es requerido ni probado. Documenta origen de cada tipo de evidencia.
 
 ## Proyecto integrador: identificación, contraste y confianza
 
@@ -48,7 +48,7 @@ Pregunta: ¿cómo distinguir evidencia de identidad, cantidad y estructura? En i
 | Grados de libertad residuales | 9 |
 | Proteínas con BH ≤ 0,05 | 6 |
 
-Las seis proteínas seleccionadas coinciden con efectos artificiales P00–P05 en este fixture. No es estimación de FDR real ni potencia. El modelo lineal usa intensidades log2 completas simuladas; en práctica deben examinarse faltantes, residuos, heterocedasticidad y resumen proteico. No se ejecuta MaxQuant, FragPipe, DIA-NN, ChimeraX ni AlphaFold; se consultan como extensiones sujetas a condiciones de uso.
+Registra por separado los controles de sensibilidad: nuevo señuelo, reordenación de empates, condición confundida con lote, cambio de semilla y traslación de coordenadas. No sustituir resultados del fixture base. Las seis proteínas seleccionadas coinciden con efectos artificiales P00–P05 en este fixture. No es estimación de FDR real ni potencia. El modelo lineal usa intensidades log2 completas simuladas; en práctica deben examinarse faltantes, residuos, heterocedasticidad y resumen proteico. No se ejecuta MaxQuant, FragPipe, DIA-NN, ChimeraX ni AlphaFold; se consultan como extensiones sujetas a condiciones de uso.
 
 ### Entregable
 

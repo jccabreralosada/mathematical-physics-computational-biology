@@ -116,13 +116,21 @@
     "chimerax_docs",
     "diann_docs",
     "ebi_prot",
+    "elias2007",
     "fragpipe_docs",
+    "jumper2021",
+    "lazar2016",
     "limma_docs",
+    "lin2022",
+    "mariani2013",
     "mascot_frag",
     "maxquant_site",
+    "nesvizhskii2005",
     "pdb101",
     "pino2020dia",
     "pride_db",
+    "pride_px",
+    "ritchie2015",
     "robic2010",
     "smith2013proteoform",
     "unimod21",
@@ -316,5 +324,5 @@
     }
   ],
   "status": "in_review",
-  "content_version": "0.2.0"
+  "content_version": "0.3.0"
 }

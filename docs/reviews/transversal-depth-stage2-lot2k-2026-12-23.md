@@ -1,0 +1,29 @@
+# Auditoría transversal — etapa 2, lote 2k (2026-12-23)
+
+Base publicada: PR #35, squash 9198216f252831161d5ac0078121a7b88da6c8ca, árbol bda8ac3e44f5a2252add54214a804d3512d5e518. Workflow main 51414841864: siete jobs satisfactorios, incluidos deploy, notebook M12, Quarto y Responsive browser checks. Pages en M12.U02.L02 muestra 45,41 de desviación muestral, cobertura 87,5 % y ciclo de 1,375 s. En esa página se detectó «## Nivel avanzado» incorporado al párrafo previo: faltaba línea en blanco. Se corrigieron las tres lecciones M12 afectadas (U01.L02, U02.L01, U02.L02); los diez títulos separados se confirmaron con Pandoc. Esta prueba no sustituye inspección navegador ni revisión transversal del mismo defecto en módulos anteriores.
+
+Alcance: cinco nuevas ampliaciones U03.L01, U03.L02, U04.L02, U05.L01, U05.L02 y refuerzo U04.L01. Material complementario de M12, modelo y notebook sin modificar fixture. Conserva V3.1, IDs, horas, objetivos, puertas, estado in_review y proyecto.
+
+| Lección | Evidencia y decisiones |
+|---|---|
+| M12.U03.L01 | PSM y búsqueda; expansión por modificaciones, derivación ppm, emparejamiento máximo sin reutilizar picos y argumento por inducción, ruido Poisson ideal, matriz de incidencia y contraejemplos de parsimonia; aplicación cuantitativa con péptidos únicos y compartidos. Figura l05 explica aristas y no implica unión. |
+| M12.U03.L02 | FDP vs FDR, competencia con supuestos, +1 y truncamiento como en código, q mínimo inverso y empates, contraejemplo PSM vs péptido, subgrupo modificado y controles; no se declara calibración real. Figura l06 interpretada con eje decreciente y línea 1 %. |
+| M12.U04.L01 | Conserva desarrollo inicial, visual y aplicación; sensibilidad explícita de observados y faltantes hipotéticos (2,5 / 1 / 2,333 log2), cobertura y límites; fuente sobre mecanismos de faltantes. |
+| M12.U04.L02 | Deriva SE y grados Welch, efecto e intervalo, ecuaciones normales y rango, XᵀX balanceada, covarianza y BH, confusión exacta y ejemplo inmune artificial con controles. Figura l08 son IC marginales no ajustados, no selección BH. |
+| M12.U05.L01 | Definición y ejemplo lDDT local, pLDDT predicho, PAE como esperanza, orientación de ejes y asimetría, RMSD alineado y contraejemplo de traslación; ejemplo de receptor con incertidumbre de orientación, comprobaciones independientes. Figura l09 cuantificada por bloques. |
+| M12.U05.L02 | Tres objetos separados; conteos y umbrales del fixture, señuelo adicional, diseño, controles geométricos, reporte reproducible y aplicación cuantitativa con identidad compartida e incertidumbre de orientación. Figura l10 original reorganizada en dos filas numeradas, no implica vínculo empírico ni causal. |
+
+## Bibliografía y figuras
+
+- Xiong (2006), *Essential Bioinformatics*, pp. 284–285 (PDF 298–299), lectura real sección Protein Identification through Database Searching sobre digestión imperfecta y búsqueda de candidatos. No se presupone vigencia de programas antiguos ni exhaustividad de bases actuales. Se mantiene el archivo privado fuera del repositorio.
+- Nesvizhskii y Aebersold (2005), DOI 10.1074/mcp.R500012-MCP200, resumen y metadatos sobre péptidos compartidos. Elias y Gygi (2007), DOI 10.1038/nmeth1019, resumen y descripción de figuras 1–5. Lin et al. (2022), DOI 10.1021/acs.jproteome.2c00282, resumen y sección 2.1.1 del manuscrito disponible en OSTI (competencia, +1, mínimo con 1 y diferencia de unidad). No se reproduce algoritmo profesional ni se afirma validez universal.
+- Lazar et al. (2016), DOI 10.1021/acs.jproteome.5b00981, resumen en repositorio Zenodo/Cambridge, relación de mecanismo y momento de agregación. Ritchie et al. (2015), DOI 10.1093/nar/gkv007, sección Statistical principles sobre diseño, factores técnicos y moderación de varianzas. Es fuente de enfoque estadístico, no validación de este OLS de intensidad.
+- Jumper et al. (2021), DOI 10.1038/s41586-021-03819-2, resumen sobre CASP14; texto completo no comprobado. Mariani et al. (2013), DOI 10.1093/bioinformatics/btt473, resumen lDDT; documentación Phenix de umbrales; FAQ AlphaFold DB sobre pLDDT, campo B y PAE (x evaluado, y alineado), asimetría. PRIDE documentación ProteomeXchange sobre PXD y liberación. No se ejecuta AlphaFold ni motores.
+- Inspeccionadas localmente las figuras l05–l10 como montaje y l10 regenerada a tamaño original. Las l05–l09 se conservan; l10 usa función existente flow_mobile y fue inspeccionada aislada. No hay activos externos ni modificación de licencia. Cotejo íntegro de textos y revisión visual en cuatro anchos de este lote pendientes, igual que validación académica final.
+
+## Controles y pendientes
+
+- 109 pruebas locales: 107 aprobadas, 2 omitidas por dependencias M06. Nuevos controles en M12: coincidencia de picos, señuelo de score 101 (0 objetivos al 1 %), invarianza de empate y separación de encabezados. Source, navegación, seguridad y diff check satisfactorios.
+- Ejecutadas todas las celdas notebook M12 secuencialmente en proceso Python: 120 objetivos, 24 contrastes, seis seleccionados, nueve grados, P00 efecto 1,49037 (IC marginal 1,32203 a 1,65871), P06 −0,07548 (−0,28886 a 0,13790), diseño confundido rango 2, bloques 3/22 Å, sensibilidad de faltantes. No equivale a kernel limpio; éste corresponde al CI.
+- Pandoc HTML5/MathJax preliminar de 17 páginas, diez encabezados de nivel avanzado confirmados en HTML. Quarto/controles navegador 360/390/768/1280 y Pages de este lote pendientes. No se equipara CI con evaluación académica independiente.
+- Tras publicación, 60/142 ampliaciones registradas: todas M08–M12; quedan 82 M01–M07 en primera pasada cualitativa, más cierre de fuentes, inspección transversal y materiales complementarios. Priorizar M07–M05, luego M04–M01. No iniciar lote siguiente sin deploy efectivo; sin M13/M14 ni progreso.
