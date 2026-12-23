@@ -55,8 +55,14 @@ write.csv(out,file.path(args[2],"contrasts.csv"),row.names=FALSE)
 pca <- prcomp(t(assay(varianceStabilizingTransformation(dds,blind=FALSE))),center=TRUE)
 write.csv(pca$x,file.path(args[2],"pca.csv"))
 png(file.path(args[2],"diagnostics.png"),width=1000,height=500)
-par(mfrow=c(1,2)); plot(pca$x[,1:2], col=as.integer(meta$condition), pch=as.integer(meta$batch),
-                         xlab="PC1",ylab="PC2",main="Synthetic samples")
+par(mfrow=c(1,2))
+variance_pct <- 100 * pca$sdev^2 / sum(pca$sdev^2)
+plot(pca$x[,1:2], col=c("#176d80","#b36b1d")[as.integer(meta$condition)],
+     pch=c(16,17)[as.integer(meta$batch)],
+     xlab=sprintf("PC1 (%.1f%%)",variance_pct[1]),
+     ylab=sprintf("PC2 (%.1f%%)",variance_pct[2]),main="Synthetic samples")
+legend("topright", legend=c("control","case"),col=c("#176d80","#b36b1d"),pch=16,bty="n")
+legend("bottomright",legend=paste("batch",levels(meta$batch)),pch=c(16,17),bty="n")
 plot(log10(rowMeans(counts(dds,normalized=TRUE))+1),out$DESeq2_logFC,
      xlab="log10 mean normalized count + 1 inside log",ylab="log2 fold change",main="MA-like effect plot")
 abline(h=0,lty=2); dev.off()

@@ -26,6 +26,8 @@ title: "Visualización y proyecto integrador"
 
 ## Transferencia
 
+Interpreta MA, volcano y mapa de calor; contrasta estimaciones con verdad simulada y sensibilidad observada, sin atribuir causalidad clínica.
+
 Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u06) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
 
 <!-- study-navigation:start -->

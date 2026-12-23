@@ -2,13 +2,13 @@
 id: "M10.U05.L01"
 title: "Modelos de conteo: Poisson y binomial negativa"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M10.U04.L02"]
 objectives: [{"id": "M10.U05.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir conteos, media, dispersión y vínculo"}, {"id": "M10.U05.L01.O02", "level": "rigorous", "critical": true, "description": "Derivar varianza de mezcla gamma–Poisson"}, {"id": "M10.U05.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar offset, fold change y limitaciones"}]
-sources: ["deseq_docs", "edger_docs", "rnaseq_workflow"]
+sources: ["deseq_docs", "edger_docs", "rnaseq_workflow", "love2014deseq"]
 assets: ["assets/m10/l09.png"]
 labs: ["M10.LAB05"]
 disease_gates: []
@@ -37,6 +37,8 @@ bibliography: "../../../references/references.bib"
 ### 1. Motivación
 Conteos de RNA-seq son no negativos y su variabilidad depende de abundancia. Poisson iguala media y varianza; bibliotecas biológicas suelen tener sobredispersión. Binomial negativa permite varianza mayor, sin identificar por sí misma mecanismo biológico.
 
+Un conteo Poisson representa número de sucesos de una tasa fija en una exposición dada. Para gen i, la heterogeneidad de donantes y adquisición puede cambiar la tasa entre muestras aun tras ajustar covariables. Al introducir una distribución de tasas positivas se obtiene un modelo de conteos sobredispersos. No se modela con una normal de varianza constante por defecto: una predicción negativa no es un conteo posible.
+
 ### 2. Modelo
 Sea $K_{ij}$ conteo del gen i en muestra j, factor positivo $s_j$ y predictor lineal de expresión relativa $\eta_{ij}=\mathbf x_j^T\boldsymbol\beta_i$. Vínculo log:
 
@@ -47,7 +49,7 @@ $$
 
 Offset (término conocido sin coeficiente libre) es log del factor de escala. Un coeficiente beta de condición representa razón de medias relativas $e^\beta$ si no hay interacción.
 
-![Curvas media-varianza para dispersiones distintas.](../../../assets/m10/l09.png){fig-alt="Curvas media-varianza para dispersiones distintas."}
+![Curvas media-varianza para dispersiones distintas.](../../../assets/m10/l09.png){fig-alt="Tres curvas de varianza frente a media de conteos: dispersión cero lineal, 0,02 y 0,1 convexas, con mayor crecimiento para la última."}
 
 ## Nivel riguroso
 
@@ -72,6 +74,19 @@ $$
 
 La normalización se sigue de integrar masa Poisson normalizada contra densidad gamma; por no negatividad se intercambian suma e integral. CDF se calcula por suma de masas. Si $\alpha$ tiende a cero con $\mu$ fija, la tasa converge en media cuadrática a mu y se recupera Poisson.
 
+La densidad gamma para tasa positiva $\lambda$ es
+$$
+g(\lambda)=\frac{(r/\mu)^r}{\Gamma(r)}
+\lambda^{r-1}e^{-r\lambda/\mu}.
+$$
+Multiplica por la masa Poisson $e^{-\lambda}\lambda^k/k!$ e integra sobre tasas positivas. El núcleo es $\lambda^{k+r-1}\exp[-(1+r/\mu)\lambda]$. Por la integral que define la función gamma, el resultado es $\Gamma(k+r)/(1+r/\mu)^{k+r}$ por el prefactor $(r/\mu)^r/[\Gamma(r)k!]$. Reordenar términos produce la masa binomial negativa anterior. La Poisson límite tiene masa $e^{-\mu}\mu^k/k!$; con media cero la distribución se concentra en cero. La curva de la figura compara dispersión 0, 0,02 y 0,1: a media 100, las varianzas respectivas son 100, 300 y 1100, con diferencias crecientes.
+
+En un GLM, la varianza relativa al cuadrado de la media es
+$$
+\frac{\operatorname{Var}(K)}{\mu^2}=\frac{1}{\mu}+\alpha
+$$
+para media positiva. La componente de Poisson disminuye al aumentar profundidad; la dispersión deja un piso relativo. La parametrización media más dispersión cuadrática es la usada por el modelo de DESeq2, con factores de escala y dispersión por gen [@love2014deseq, modelo binomial negativo y función de varianza]. El algoritmo de moderación de dispersión requiere más pasos que esta mezcla.
+
 ### 4. Ejemplo
 Media 20, dispersión 0,1: varianza $20+0{,}1(20)^2=60$; desviación estándar raíz de 60. Poisson daría 20. Con media 40 y dispersión igual, varianza 200; comparar desviaciones absolutas sin considerar media engaña.
 
@@ -88,6 +103,8 @@ La mezcla gamma es representación estadística, no evidencia de tasas físicas 
 
 ### 8. Aplicación
 La dispersión en expresión agregada puede reflejar diversidad entre donantes, lote o variación técnica. Separarla requiere diseño, no solo distribución.
+
+**Caso aplicado: decidir entre más profundidad y más donantes en una comparación inmunológica simulada.** Para un gen de referencia, supón media 25 y dispersión 0,16. La varianza esperada es 125; la desviación relativa al promedio es $\sqrt{125}/25\approx 0,447$. Si cuadruplicas profundidad y mantienes la dispersión, media 100 y varianza 1700: desviación relativa 0,412. Con cuatro donantes independientes de media 25, la varianza de su promedio es $125/4$ y la desviación relativa del promedio es 0,224. La comparación ilustra por qué profundidad no sustituye replicación biológica; no es una regla de presupuesto universal ni cálculo de potencia. Los efectos pueden variar entre donantes, y expresar un gen en células mezcladas no identifica el subtipo que originó el cambio. Compara conteos, lotes, exposición, células y replicación; revisar si el ajuste de la media y la dispersión es coherente antes del contraste.
 
 ### 9. Transferencia
 Usa `nb_variance`, compara alpha=0 y varios valores. No declarar dominio A11-g con este puente; conserva puerta de conteos.
@@ -108,6 +125,15 @@ Media 10, varianza 30 bajo modelo NB. Despeja alpha e interpreta si varianza fue
 <summary>Solución razonada</summary>
 
 $\alpha=(30-10)/100=0{,}2$. Varianza 8 daría −0,02 imposible con NB estándar; variación muestral o modelo alternativo requieren revisión.
+
+</details>
+
+**Problema adicional.** Un gen tiene media 50 con factor de tamaño 1 en control y media esperada 200 con tamaño 2 en estímulo, y dispersión 0,04. Calcula cambio de expresión relativo y varianzas crudas.
+
+<details>
+<summary>Solución razonada adicional</summary>
+
+Las medias relativas son 50 y 100; la razón es 2, no 4. Varianzas crudas 150 y 1800. La diferencia de varianzas no basta para afirmar mayor heterogeneidad biológica porque la media también cambió.
 
 </details>
 

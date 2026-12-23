@@ -147,3 +147,8 @@
 ## 2026-12-23 — auditoría transversal, etapa 2: lote 2e M10.U01–U03
 - Refuerza cinco lecciones con jerarquías de metadatos, denominadores de QC, empalme y CIGAR, responsabilidad EM, escalas relativas y normalización TMM.
 - Aplicaciones cuantitativas sintéticas, contraejemplos, ejercicios, referencias, controles del notebook y formulario; no altera currículo ni estados.
+
+## 2026-12-23 — auditoría transversal, etapa 2: lote 2f M10.U04–U06
+- Amplía las seis lecciones restantes de M10: interacción, confusión, PCA, mezcla gamma–Poisson, contraste y multiplicidad, visualización y recuperación de efectos sintéticos. Ejemplos cuantitativos y límites explícitos.
+- Refuerza índices, formulario, bibliografía, laboratorio, notebook y leyendas del gráfico R; conserva generador, análisis curricular, IDs, horas, objetivos, puertas y estado in_review.
+- Las 12 lecciones de M10 cuentan con ampliación registrada; no equivale a cierre académico ni revisión integral de todas las fuentes.
