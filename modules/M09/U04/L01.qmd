@@ -2,13 +2,13 @@
 id: "M09.U04.L01"
 title: "Pangenoma de familias: núcleo y accesorio"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M09.U03.L02"]
 objectives: [{"id": "M09.U04.L01.O01", "level": "fundamental", "critical": true, "description": "Definir núcleo, accesorio y prevalencia"}, {"id": "M09.U04.L01.O02", "level": "rigorous", "critical": true, "description": "Derivar crecimiento y similitud entre conjuntos"}, {"id": "M09.U04.L01.O03", "level": "advanced", "critical": false, "description": "Evaluar incertidumbre por muestreo y anotación"}]
-sources: ["panaroo_docs", "orthofinder_docs", "hprc2023"]
+sources: ["panaroo_docs", "orthofinder_docs", "hprc2023", "panaroo2020"]
 assets: ["assets/m09/l07.png"]
 labs: ["M09.LAB04"]
 disease_gates: []
@@ -50,8 +50,12 @@ Accesorio $A_n=P_n\setminus C_n$. Una familia de núcleo puede tener varias copi
 
 ## Nivel riguroso
 
+La unidad de observación es el genoma ensamblado y anotado bajo reglas comparables, no cada lectura ni cada copia de un gen. Una familia se define mediante homología y una regla de agrupación; por tanto su asignación depende del algoritmo, umbral y contexto descritos en U03. La matriz binaria $M_{ig}=1$ si se detecta al menos una copia de familia $g$ en genoma $i$ y 0 si no se detecta permite estimar prevalencia. Si el genoma está incompleto, el 0 puede ser desconocimiento. Un estado explícito desconocido debe mantenerse separado antes de construir conjuntos confirmados. La matriz de la figura tiene filas de genomas, columnas de familias y celdas de presencia; ninguna celda mide expresión ni abundancia.
+
 ### 3. Demostración de monotonicidad
 Por definición $P_{n+1}=P_n\cup G_{n+1}$ contiene a $P_n$, y $C_{n+1}=C_n\cap G_{n+1}$ es subconjunto de $C_n$. Por tanto tamaño de pangenoma nunca baja y tamaño de núcleo nunca sube al agregar genomas bajo una agrupación fija. Si el software reagrupa familias, este argumento ya no aplica a etiquetas redefinidas.
+
+El incremento exacto es $|P_{n+1}|-|P_n|=|G_{n+1}\setminus P_n|$, porque el nuevo conjunto se descompone en familias ya conocidas y familias nuevas, disjuntas. La pérdida de núcleo es $|C_n|-|C_{n+1}|=|C_n\setminus G_{n+1}|$. Si el nuevo genoma es igual al primero, la unión no crece y el núcleo no disminuye por esa incorporación. La unión, intersección y tamaño final son invariantes al orden por asociatividad y conmutatividad; los incrementos intermedios no. Para cuantificar efecto del muestreo, si una familia tiene probabilidad de detección $p$ en cada uno de $n$ genomas independientes, la probabilidad de detectarla alguna vez es $1-(1-p)^n$; la de detectarla en todos es $p^n$. Para $p=0{,}8$ y diez genomas, son aproximadamente 0,9999999 y 0,1074. No confundir $p$ con prevalencia biológica: la detección también depende de calidad. Una distribución de familias raras puede producir crecimiento sostenido sin que el repertorio verdadero sea ilimitado.
 
 ### 4. Similitud
 Jaccard compara presencia:
@@ -70,11 +74,15 @@ Panaroo usa información de contexto entre anotaciones de genomas bacterianos, c
 
 ## Nivel avanzado
 
+La agrupación por similitud puede fragmentar una familia por divergencia o fusionar parálogos. Panaroo parte de agrupaciones y usa vecindad de genes en contigs para corregir parte de estas discordancias. Su grafo de contexto representa familias y adyacencias, no rutas nucleotídicas. El artículo de Tonkin-Hill y colaboradores (2020), resultados y Fig. 1, compara modos de limpieza y recuperación de anotaciones; el modo estricto puede sacrificar señales raras mientras que uno sensible puede conservar artefactos [@panaroo2020]. No se corrigen todos los ceros por decreto: registrar familias rescatadas y evidencia de secuencia local.
+
 ### 7. Sesgo
 Muestrear cepas muy cercanas sobrerrepresenta núcleo y reduce diversidad observada. Mantén población objetivo, criterios de inclusión, sensibilidad a umbral y a familias ambiguas.
 
 ### 8. Aplicación
 Modelar repertorios de genes de comunidades microbianas no es medir abundancia ni actividad. Integrar RNA-seq requiere muestras, contextos y anotación comparables.
+
+**Caso aplicado: repertorios bacterianos y potencial metabólico de una comunidad simulada.** Pregunta: ¿es una familia de enzimas del metabolismo de carbohidratos común a cuatro aislados no clínicos? La matriz ficticia arroja presencia 1,1,0,1; el genoma tercero tiene 60% de marcadores de completitud y los demás superan 95% en este ejemplo. Si se trata el 0 como ausencia confirmada se estima prevalencia 3/4. Si permanece indeterminado, entre los cuatro genomas el rango compatible es 3/4 a 4/4; solo tres genomas tienen dato concluyente. Buscar homólogos en contigs sin anotar, comprobar contexto vecino, longitud e integridad de dominio y calidad comparable. Si se recupera el gen íntegro, pertenece al núcleo estricto del conjunto; si se demuestra ausencia, es accesorio. En ninguno de los casos se infiere flujo metabólico: el ADN indica potencial, mientras expresión, proteína, sustrato y condiciones experimentales determinan actividad. Un análisis de ARN de otro conjunto no resuelve automáticamente el caso. El denominador y el estado desconocido deben figurar en el informe.
 
 ### 9. Transferencia
 Ejecuta pan y accumulation, modifica orden y compara tamaño final. Justifica cómo reportar valores inciertos.
@@ -95,6 +103,14 @@ Agrega BDE a esos conjuntos. Calcula núcleo, pangenoma, accesorio y prevalencia
 <summary>Solución razonada</summary>
 
 Núcleo B, unión ABCDE, accesorio ACDE, prevalencia de A $2/3$. La ausencia nueva disminuye núcleo sin quitar familias del pangenoma.
+
+</details>
+
+Con tres genomas ABC, AB y AD, calcula las curvas en los órdenes dado y AD, AB, ABC. ¿Qué concluyes sobre el efecto de orden?
+
+<details><summary>Solución razonada adicional</summary>
+
+Primer orden: 3,3,4; segundo: 2,3,4. Núcleo A, accesorio BCD en ambos. La segunda trayectoria empieza por una muestra menos diversa; el tamaño final es idéntico, pero el número de genes nuevos por paso difiere. Reportar curvas con varios órdenes y no extrapolar infinito desde tres puntos.
 
 </details>
 

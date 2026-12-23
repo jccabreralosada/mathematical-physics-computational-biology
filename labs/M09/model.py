@@ -1,7 +1,7 @@
 """Small synthetic, offline models; not a production genome analysis pipeline."""
 from collections import Counter
 from itertools import combinations, permutations
-from math import log, sqrt
+from math import log, log1p, sqrt
 
 def kmers(seq,k):
     if not 2 <= k <= len(seq) or set(seq)-set("ACGT"):
@@ -90,6 +90,34 @@ def p_distance(a,b):
     pairs=[(x,y) for x,y in zip(a,b) if x in "ACGT" and y in "ACGT"]
     if not pairs: raise ValueError("no comparable sites")
     return sum(x!=y for x,y in pairs)/len(pairs)
+
+def allele_frequency_bounds(genotypes):
+    """Worst-case ALT bounds, assuming diploidy even for missing calls."""
+    if not genotypes or any(g not in (0,1,2,None) for g in genotypes):
+        raise ValueError("invalid diploid dosage")
+    alt=sum(g for g in genotypes if g is not None)
+    missing=genotypes.count(None)
+    return alt/(2*len(genotypes)), (alt+2*missing)/(2*len(genotypes))
+
+def within_group_slope(x,y,groups):
+    """Slope after removing group means; no inferential p-values."""
+    if len(x)!=len(y) or len(x)!=len(groups) or len(x)<2:
+        raise ValueError("paired group data required")
+    dx=[]; dy=[]
+    for group in dict.fromkeys(groups):
+        indices=[i for i,g in enumerate(groups) if g==group]
+        mx=sum(x[i] for i in indices)/len(indices)
+        my=sum(y[i] for i in indices)/len(indices)
+        dx.extend(x[i]-mx for i in indices)
+        dy.extend(y[i]-my for i in indices)
+    den=sum(a*a for a in dx)
+    if not den: raise ValueError("no within-group variation")
+    return sum(a*b for a,b in zip(dx,dy))/den
+
+def jc69_distance(p):
+    """Corrected substitutions/site under JC69; no finite estimate at saturation."""
+    if not 0<=p<=1: raise ValueError("invalid mismatch proportion")
+    return -.75*log1p(-4*p/3) if p<.75 else None
 
 GENOMES=[set("ABCD"),set("ABCE"),set("ABEF"),set("ABFG")]
 def project():

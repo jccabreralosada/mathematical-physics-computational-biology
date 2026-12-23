@@ -2,7 +2,7 @@
 id: "M09.U05.L01"
 title: "Variantes, VCF y verosimilitud de genotipo"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
@@ -37,10 +37,14 @@ bibliography: "../../../references/references.bib"
 ### 1. Motivación
 Una variante es una diferencia respecto de una representación de referencia. SNV (variante de un nucleótido), indel (inserción o deleción corta) y SV (variante estructural) describen clases; no indican impacto biológico. Genotipo es combinación de alelos de una muestra.
 
+REF es el alelo de la representación de referencia, no necesariamente el más frecuente ni ancestral; ALT designa alternativas. Una sustitución A→G no tiene dirección evolutiva establecida por el registro. Un indel en repetición puede representarse de varias maneras equivalentes; alinear y normalizar respecto de la misma referencia permite comparaciones, no resuelve por sí mismo variantes complejas. Las variantes estructurales pueden cambiar longitud, orientación, posición o número de copias y requerir evidencia de enlaces y distribución de profundidad.
+
 ### 2. VCF
 VCF (Variant Call Format) incluye CHROM, POS base 1, REF, ALT, QUAL, FILTER, INFO y FORMAT por muestra. GT 0/1 es heterocigoto sin fase; 0|1 con fase en contexto definido. DP profundidad y AD profundidades de alelos se interpretan según el emisor. Un sitio no informado no implica 0/0; ausencia de cobertura puede ser desconocimiento.
 
 ![Log-verosimilitudes de tres genotipos con cinco lecturas de cada alelo.](../../../assets/m09/l09.png){fig-alt="Log-verosimilitudes de tres genotipos con cinco lecturas de cada alelo."}
+
+Un ejemplo artificial es el fragmento de campos `POS=10, REF=A, ALT=G, GT:DP:AD=0/1:20:12,8`. Describe 12 lecturas de referencia y 8 alternativas bajo el criterio de ese emisor; el genotipo es una inferencia basada en evidencia. La suma de AD no tiene por qué igualar DP para todo software. En VCF, el separador vertical registra fase relativa donde se ha establecido, y los puntos representan valores faltantes; 0/0 es llamado de dos REF, distinto de ./., que no determina genotipo. QUAL califica el sitio, mientras GQ (genotype quality) es una medida de confianza genotípica; no sustituir una por otra. Consultar formato y encabezado de campos [@hts_specs, VCF v4.3, sección 1.6].
 
 ## Nivel riguroso
 
@@ -52,6 +56,8 @@ $$
 $$
 
 Se deriva multiplicando probabilidades de observaciones, luego logaritmo; coeficiente binomial no cambia comparación entre genotipos.
+
+Derivación: sea $q_g$ la fracción de copias ALT en el genotipo (0, 1/2 o 1). Por probabilidad total, $p_g=q_g(1-\epsilon)+(1-q_g)\epsilon=\epsilon+(1-2\epsilon)q_g$. Para una secuencia ordenada de observaciones con $a$ ALT, su probabilidad es $p_g^a(1-p_g)^{n-a}$. Para el conteo sin orden hay $\binom na$ órdenes con igual probabilidad, de modo que aparece ese factor; en una comparación del mismo conteo entre genotipos es constante. La log-verosimilitud de la lección omite solo esa constante. La razón de verosimilitudes entre dos genotipos es $\exp(\ell_1-\ell_2)$. No es una probabilidad de que el primero sea correcto. Dados pesos previos $\pi_g$ que suman 1, la probabilidad posterior normalizada se obtiene como $\pi_g\exp(\ell_g)/\sum_h \pi_h\exp(\ell_h)$. En cálculo numérico se resta el máximo logarítmico antes de exponenciar; el factor común se cancela.
 
 ### 4. Ejemplo
 Cinco ref y cinco alt con error 0,01: heterocigoto tiene $10\ln(0{,}5)\approx-6{,}93$; homocigotos dan $5\ln(0{,}01)+5\ln(0{,}99)\approx-23{,}08$. Máxima verosimilitud favorece heterocigoto. No es probabilidad posterior: requeriría prior y normalización.
@@ -69,6 +75,8 @@ Para ploidía distinta, el número de genotipos cambia. Tumores, mezcla y mosaic
 
 ### 8. Aplicación
 Una variante en gen de señalización inmune no es diagnóstico; interpretación requiere evidencia funcional, poblacional y contexto clínico.
+
+**Caso aplicado: una llamada ambigua en una región de señalización inmune simulada.** Se observan 18 REF y 2 ALT con error binario homogéneo 0,01. El modelo da log-verosimilitudes aproximadamente −9,39 para 0/0, −13,86 para 0/1 y −82,91 para 1/1. Favorece 0/0 frente a 0/1 bajo sus supuestos. Pero las dos ALT podrían ser errores, lecturas de una copia paráloga o señal real de una población celular minoritaria; la verosimilitud no incluye esos mecanismos. En este ejemplo hay dos alternativas: si provienen de una misma molécula duplicada, la independencia falla; si el alelo alternativo mapea peor, el muestreo de copias no es igual. Verificar familias de fragmentos, posición, calidad, hebras, soporte de flancos y cobertura en ambas representaciones. El flujo mpileup/call de BCFtools calcula verosimilitudes y llamadas según un modelo más rico y parámetros explícitos [@bcftools_call]. La llamada didáctica no autoriza clasificación clínica ni determina función o enfermedad. Para discriminar una mezcla de poblaciones celulares harían falta observaciones y modelos adecuados a ese diseño.
 
 ### 9. Transferencia
 Ejecuta `genotype_likelihood` y varía la profundidad. Identifica cuándo verosimilitudes son parecidas.
@@ -89,6 +97,14 @@ Cero ref y ocho alt con error 0,02; compara homocigoto ALT vs heterocigoto y exp
 <summary>Solución razonada</summary>
 
 $8\ln(0{,}98)\approx-0{,}162$ frente a $8\ln(0{,}5)\approx-5{,}545$; favorece 1/1. Sin observaciones todos tienen log-verosimilitud 0; no hay información de lectura.
+
+</details>
+
+Si el error llega al límite 1/2, ¿qué sucede con el modelo? ¿Por qué no se debe resolver profundidad cero escogiendo el primer genotipo?
+
+<details><summary>Solución razonada adicional</summary>
+
+Con error 1/2 todas las probabilidades de observar ALT son 1/2, independientemente del genotipo: no hay información discriminante. A profundidad cero el producto vacío vale 1, todas las log-verosimilitudes son cero. Un criterio de desempate no añade información; declarar no llamado o usar una inferencia explícita con sus supuestos. El código rechaza error 1/2 como degenerado.
 
 </details>
 

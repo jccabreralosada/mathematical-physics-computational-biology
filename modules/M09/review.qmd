@@ -50,6 +50,10 @@ $$
 
 Primera fórmula supone error binario e independencia; segunda usa genotipos diploides llamados; LD requiere marginales no monomórficas. GWAS: ajustar covariables, parentesco, estructura y multiplicidad; no causalidad automática.
 
+- Hardy–Weinberg: frecuencias $p^2$, $2p(1-p)$ y $(1-p)^2$ bajo apareamiento aleatorio; no equivale a prueba de selección.
+- Si hay $N$ individuos diploides, $m$ faltantes y $a$ alelos ALT observados, los límites para el conjunto completo son $a/(2N)$ y $(a+2m)/(2N)$.
+- Bonferroni: umbral $\alpha/M$ para $M$ contrastes preespecificados; controla el error familiar por la cota de la unión, sin exigir independencia.
+
 ## U07: filogenómica
 
 **Vocabulario:** MSA (alineamiento múltiple), partición (bloque con modelo declarado), clado (grupo de ancestro y descendientes), bootstrap (remuestreo), árbol de genes y especies, soporte.
@@ -57,6 +61,14 @@ Primera fórmula supone error binario e independencia; segunda usa genotipos dip
 $$
 d_p(x,y)=\frac{\#\text{diferencias}}{\#\text{sitios comparables}}.
 $$
+
+Corrección de Jukes–Cantor (JC69), con $0\le p<0.75$:
+
+$$
+d=-\frac{3}{4}\ln\left(1-\frac{4p}{3}\right).
+$$
+
+Es una estimación bajo el modelo, en sustituciones por sitio; no tiene valor finito para $p\ge0.75$.
 
 Árbol con soporte no demuestra historia única; controla calidad, ortología, discordancia y modelos.
 

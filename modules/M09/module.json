@@ -147,10 +147,12 @@
     "hprc2023",
     "hts_specs",
     "iqtree_docs",
+    "klug2006",
     "mafft_docs",
     "ncbi_gff",
     "ncbi_gff3_details",
     "orthofinder_docs",
+    "panaroo2020",
     "panaroo_docs",
     "pevzner_graph",
     "plink_docs",
@@ -417,5 +419,5 @@
     }
   ],
   "status": "in_review",
-  "content_version": "0.2.1"
+  "content_version": "0.2.2"
 }

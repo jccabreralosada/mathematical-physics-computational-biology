@@ -2,7 +2,7 @@
 id: "M09.U04.L02"
 title: "Grafos pangenómicos y sesgo de referencia"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
@@ -38,9 +38,11 @@ bibliography: "../../../references/references.bib"
 Un grafo pangenómico de secuencias representa alternativas de haplotipos mediante nodos etiquetados por secuencias y aristas que conectan rutas. Se diferencia del grafo de De Bruijn que usa palabras para reconstruir secuencias y del pangenoma de presencia de genes.
 
 ### 2. Rutas
-En dos haplotipos artificiales ACGT y ATGT, divide prefijo A, alternativa C/T y sufijo GT. Cada ruta válida describe una combinación observada. Aristas por sí solas no conservan fase entre burbujas distantes; las rutas deben registrar combinaciones originales.
+En dos haplotipos artificiales ACGT y ATGT, divide prefijo A, alternativa C/T y sufijo GT. En este grafo de una sola burbuja, las dos rutas corresponden a combinaciones observadas. Aristas por sí solas no conservan fase entre burbujas distantes; las rutas deben registrar combinaciones originales.
 
 ![Burbuja de secuencias y dos rutas haplotípicas.](../../../assets/m09/l08.png){fig-alt="Burbuja de secuencias y dos rutas haplotípicas."}
+
+Una ruta se especifica como secuencia ordenada de identificadores de nodos y sus orientaciones; una arista autoriza contigüidad, no la frecuencia observada. Un haplotipo es una ruta registrada para una copia cromosómica. En la figura solo hay una burbuja, de modo que sus dos rutas coinciden con los dos haplotipos introducidos; con dos burbujas, hay combinaciones no necesariamente observadas. La iniciativa HPRC distingue ensamblajes de haplotipos, grafo de alineamiento y coordenadas compatibles como componentes relacionados [@hprc2022, figura 3]. No existe una convención universal de nodos aplicable a todos los formatos.
 
 ## Nivel riguroso
 
@@ -56,6 +58,8 @@ La concatenación preserva orden, no implica que todas las rutas del grafo exist
 ### 4. Conteo de trayectorias
 Si hay dos burbujas independientes con dos alternativas cada una, el grafo permite cuatro combinaciones. Si solo se observaron dos haplotipos AC y GT en las posiciones alternativas, las otras dos combinaciones no tienen respaldo de fase. En general, para m elecciones binarias independientes hay $2^m$ rutas posibles (producto de tamaños); el número observado puede ser menor.
 
+La longitud de una ruta sin solapamientos es $L=\sum_{i=1}^r |s(v_i)|$, contando una visita repetida cada vez. Supón etiquetas A, C/T, GG, A/G, T. Observamos ACGGAT y ATGGGT. El grafo con ramas libres acepta además ACGGGT y ATGGAT; ninguna de estas dos se observó. El producto de dos cardinalidades solo es válido si todas las transiciones son compatibles y se cuentan rutas, no secuencias necesariamente distintas (varias rutas pueden escribir la misma secuencia). Con ciclos puede haber infinitas caminatas sin límite de longitud. Para reconstrucción de haplotipos se usa restricción de rutas y longitud, no enumeración indiscriminada de caminatas.
+
 ### 5. Sesgo de referencia
 Una lectura que contiene inserción no representada puede acumular desajustes en referencia lineal. Incorporar una ruta alternativa puede mejorar compatibilidad sin resolver repetición o error. Comparar rendimiento por locus y por población; no usar una reducción global como garantía individual.
 
@@ -64,11 +68,15 @@ Registrar identificador de nodo, desplazamiento, orientación y ruta de referenc
 
 ## Nivel avanzado
 
+En rutas A-GG-C y A-T-C las coordenadas lineales desde cero para C son 3 y 2 respectivamente; el nodo C y desplazamiento cero identifican la misma etiqueta en el esquema, pero no la misma coordenada lineal. La inserción GG frente a T no admite correspondencia base por base sin una hipótesis de alineamiento. La orientación negativa exige convertir desplazamiento en una etiqueta de longitud $l$ mediante $l-1-i$ y usar complemento inverso si se representa la secuencia en el sentido opuesto. Distinguir ocurrencia de nodo en ruta de identificador compartido cuando se repiten nodos. Mantener versión y ruta en anotaciones, de lo contrario dos números de posición pueden referirse a bases distintas.
+
 ### 7. Evidencia
 El HPRC (Human Pangenome Reference Consortium) publicó un borrador en 2023 basado en ensamblajes diploides con fase. Su resultado demuestra una estrategia representacional, no cobertura exhaustiva de diversidad humana ni uso clínico automático.
 
 ### 8. Aplicación
 Regiones diversas de genes de reconocimiento inmune motivan representación alternativa; la asignación de alelos requiere evidencia adecuada y validación especializada.
+
+**Caso aplicado: mapeo de un locus de reconocimiento inmunitario hipotético.** Una referencia lineal contiene ACGT; un segundo haplotipo simulado es ACGGGT. Una lectura completa ACGGGT exige introducir un hueco de dos bases en la referencia para representar la inserción. Bajo una penalización docente de 2 unidades por base insertada y cero por coincidencia, el costo mínimo frente a ACGT es 4 (la diferencia de longitudes obliga a dos inserciones netas); en el grafo que contiene la ruta exacta cuesta 0. No es un resultado de un alineador profesional. Considera 30 lecturas con evidencia de la inserción y 20 sin ella, y compara cuántas se asignan sin ambigüedad con ambas representaciones. Si se añade otra copia idéntica, el costo cero ya no distingue su origen. Debe comprobarse cobertura de flancos, calidad, falso positivo en datos de verdad sintéticos y sensibilidad por grupo de muestreo. La ruta exacta mejora la compatibilidad representacional, no prueba el alelo completo, función inmunitaria ni susceptibilidad a enfermedad. El estudio HPRC de 2023 evalúa representaciones con datos de referencia específicos, no garantiza que cada lectura mejore [@hprc2023].
 
 ### 9. Transferencia
 Dibuja la burbuja de ACGT/ATGT y escribe rutas. A08-g permanece como prerrequisito de teoría de grafos avanzada.
@@ -89,6 +97,14 @@ Tres burbujas binarias; solo se observaron 000 y 111. ¿Cuántas combinaciones s
 <summary>Solución razonada</summary>
 
 $2^3=8$ rutas permitidas si conexiones son independientes, dos observadas. No asignar las otras seis como haplotipos reales sin evidencia.
+
+</details>
+
+Observa solamente ACGA y ATGT, con diferencias en dos posiciones unidas por una G. Enumera las rutas posibles y las observadas.
+
+<details><summary>Solución razonada adicional</summary>
+
+ACGA, ACGT, ATGA, ATGT son posibles en el grafo libre. ACGA y ATGT son las dos observadas. Un fragmento que cubre exclusivamente la primera burbuja no permite saber con qué alternativa terminal está en fase.
 
 </details>
 

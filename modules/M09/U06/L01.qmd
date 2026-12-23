@@ -2,7 +2,7 @@
 id: "M09.U06.L01"
 title: "Desequilibrio de ligamiento (LD)"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -44,6 +44,28 @@ Para haplotipos AB, Ab, aB y ab con probabilidades $p_{AB},p_{Ab},p_{aB},p_{ab}$
 
 ## Nivel riguroso
 
+En la figura, las cuatro celdas son frecuencias de haplotipos (no cuatro genotipos diploides). Las sumas por filas y columnas dan las frecuencias marginales; al fijar esas marginales, la tabla completa puede expresarse con un único parámetro $D$:
+
+$$
+\begin{aligned}
+p_{AB}&=p_Ap_B+D,\\
+p_{Ab}&=p_A(1-p_B)-D,\\
+p_{aB}&=(1-p_A)p_B-D,\\
+p_{ab}&=(1-p_A)(1-p_B)+D.
+\end{aligned}
+$$
+
+Se obtiene la segunda restando la primera de $p_A$, la tercera restándola de $p_B$ y la cuarta completando la suma unitaria. Al exigir las cuatro frecuencias no negativas se concluye
+
+$$
+\begin{aligned}
+D&\ge -\min(p_Ap_B,(1-p_A)(1-p_B)),\\
+D&\le \min(p_A(1-p_B),(1-p_A)p_B).
+\end{aligned}
+$$
+
+Las cotas dependen de las marginales; no todos los valores de $D$ son posibles. Si $D=0$, las cuatro celdas son productos de marginales, lo que prueba independencia para estos dos indicadores binarios. No garantiza independencia de tres o más loci.
+
 ### 3. Derivación
 Sean indicadores X,Y de alelos A,B en un haplotipo. Entonces $E[XY]=p_{AB}$ y $E[X]E[Y]=p_Ap_B$.
 
@@ -57,6 +79,8 @@ La varianza de cada indicador es p(1−p). Así r cuadrado es correlación de Pe
 ### 4. Ejemplo
 40,10,10,40 haplotipos: marginales 0,5; $D=0{,}4-0{,}25=0{,}15$. Denominador $0{,}5^4=0{,}0625$, r cuadrado 0,36. Si un locus es monomórfico, r cuadrado es indefinido.
 
+La desigualdad de Cauchy–Schwarz aplicada a $X-E[X]$ e $Y-E[Y]$ implica $\operatorname{Cov}(X,Y)^2\le\operatorname{Var}(X)\operatorname{Var}(Y)$; dividir por varianzas positivas prueba $0\le r^2\le 1$. Para dos marginales 0,5, los haplotipos AB y ab exclusivamente dan $D=0{,}25$ y $r^2=1$; Ab y aB exclusivamente dan $D=-0{,}25$ y también $r^2=1$. Cuadrar pierde signo. Si $p_A=0{,}1$, $p_B=0{,}5$ y $p_{AB}=0{,}1$, entonces $D=0{,}05$ es máximo positivo permitido, pero $r^2=0{,}0025/0{,}0225\approx0{,}111$. Todos los A están en haplotipos con B; no todos los B están con A. El desequilibrio máximo para las marginales no equivale a correlación perfecta.
+
 ### 5. Fase
 Genotipos sin fase no distinguen AB/ab de Ab/aB en doble heterocigoto. PLINK puede calcular LD con distintas definiciones basadas en haplotipos o dosis; especificar qué estimando y método se han usado.
 
@@ -68,8 +92,12 @@ Analiza por población y conjuntos de calidad; tamaño pequeño y faltantes afec
 ### 7. Generalización
 LD no implica interacción molecular de loci. Una variante asociada puede marcar otra en correlación. La magnitud depende de frecuencias; comparar también dirección de D y composición muestral.
 
+En un modelo ideal de recombinación con frecuencia de recombinación $c$ entre los loci (0 a 1/2), sin selección, deriva, migración ni cambios de marginales, la nueva frecuencia conjunta es $(1-c)p_{AB}+cp_Ap_B$. Restar el producto marginal produce $D_{t+1}=(1-c)D_t$, por iteración $D_t=(1-c)^tD_0$. El modelo representa gametos en generaciones discretas y una población ideal con apareamiento aleatorio; no es un reloj universal. Si no hay recombinación, mantiene D; si hay recombinación libre, D se reduce a la mitad por generación. Mezcla o selección pueden crear LD nuevamente. El valor de $c$ no se obtiene directamente de una distancia física sin un mapa de recombinación.
+
 ### 8. Aplicación
 Una asociación genómica en una región de variación inmunitaria puede corresponder a varios alelos correlacionados; requiere mapeo fino y evidencia independiente.
+
+**Caso aplicado: dos marcadores en un locus inmunitario simulado.** A y B son alelos de dos variantes cercanas. En 100 haplotipos de una población se observan 40 AB, 10 Ab, 10 aB y 40 ab. El cálculo anterior da $r^2=0{,}36$: si se usa A como marcador de B, no es sustituto perfecto. En otro grupo se observan 25 de cada haplotipo: $r^2=0$, aunque los loci hipotéticos están igualmente próximos. Si un análisis encuentra asociación con A en el primer grupo, puede estar capturando señal de B o de otra variante que no se midió. Se deben contrastar matrices de LD por población, fase, frecuencias, incertidumbre y análisis condicional; una reducción de asociación tras condicionar no prueba causalidad por sí sola. PLINK distingue correlación de haplotipos con fase y correlación entre dosis no faseadas [@plink_ld, tutorial Linkage]. En particular no mezclar ambas estimaciones en una tabla. La correlación de alelos no demuestra que dos proteínas interactúen ni que exista una enfermedad.
 
 ### 9. Transferencia
 Usa ld para 25,25,25,25 y para 50,0,0,50. Comprueba extremos.
@@ -90,6 +118,14 @@ Haplotipos 10,40,40,10. Calcula D y r cuadrado. Compara con 40,10,10,40.
 <summary>Solución razonada</summary>
 
 Marginales 0,5, D=−0,15, r cuadrado=0,36. Misma intensidad al cuadrado pero dirección opuesta.
+
+</details>
+
+Con recuentos AB=10, Ab=0, aB=40, ab=50, verifica la cota positiva de D y calcula la correlación al cuadrado.
+
+<details><summary>Solución razonada adicional</summary>
+
+$p_A=0{,}1$ y $p_B=0{,}5$, $D=0{,}05$, cota positiva 0,05. El denominador es 0,0225; $r^2=1/9$. El hecho de que Ab esté ausente no identifica B a partir de A en ambas direcciones.
 
 </details>
 

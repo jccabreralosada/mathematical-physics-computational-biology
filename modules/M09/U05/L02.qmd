@@ -2,13 +2,13 @@
 id: "M09.U05.L02"
 title: "Frecuencias alélicas y genética de poblaciones"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M09.U05.L01"]
 objectives: [{"id": "M09.U05.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir frecuencia alélica y genotípica"}, {"id": "M09.U05.L02.O02", "level": "rigorous", "critical": true, "description": "Derivar estimación y heterocigosidad esperada"}, {"id": "M09.U05.L02.O03", "level": "advanced", "critical": false, "description": "Interpretar estructura, faltantes y representatividad"}]
-sources: ["plink_ld", "hprc2023"]
+sources: ["plink_ld", "hprc2023", "klug2006"]
 assets: ["assets/m09/l10.png"]
 labs: ["M09.LAB05"]
 disease_gates: []
@@ -53,8 +53,12 @@ $$
 
 Numerador cuenta alelos ALT y denominador copias observadas. Si cada copia marginal tiene probabilidad p de ser ALT, por linealidad $E[\sum_i g_i]=2np$, incluso sin independencia; varianza del estimador sí depende de correlaciones.
 
+Sea $n_0,n_1,n_2$ el número de llamados con 0, 1 y 2 copias ALT. Entonces $n=n_0+n_1+n_2$, numerador $n_1+2n_2$ y heterocigosidad observada $H_O=n_1/n$. Si el muestreo de las $2n$ copias fuese independiente e idéntico Bernoulli de parámetro $p$, la suma tiene varianza $2np(1-p)$ y la varianza de la frecuencia es $p(1-p)/(2n)$ al dividir por $(2n)^2$. El error estándar es la raíz cuadrada; este cálculo no aplica tal cual a muestras emparentadas, estratificadas ni con faltantes informativos. Un estimando poblacional requiere definir cómo se seleccionaron individuos.
+
 ### 4. Hardy–Weinberg
 Bajo apareamiento aleatorio ideal, dos alelos independientes con frecuencia p producen proporciones $(1-p)^2,2p(1-p),p^2$ por expansión de producto. Heterocigosidad esperada $2p(1-p)$; su máximo 1/2 ocurre en p=1/2 por completar cuadrado. No demuestra equilibrio poblacional a partir de frecuencia sola.
+
+Considera dos gametos independientes del mismo acervo con $P(ALT)=p$. Las posibilidades 00, 01, 10 y 11 tienen probabilidades $(1-p)^2$, $(1-p)p$, $p(1-p)$ y $p^2$. Sumar las dos formas del heterocigoto da $2p(1-p)$. En siguiente generación, la frecuencia ALT esperada es $p^2+\frac12[2p(1-p)]=p$. Para persistencia de equilibrio entre generaciones, además de apareamiento aleatorio y acervo comparable se requiere ausencia de fuerzas que cambien frecuencias (idealización de migración, selección, mutación y deriva despreciables). La combinación de gametos es la derivación mendeliana, no una afirmación de equilibrio de cualquier muestra. Véase Klug, Cummings y Spencer, *Conceptos de genética*, 8.ª ed., sección 25.2, pp. 727–728 [@klug2006]. El máximo de heterocigosidad se sigue de $2p(1-p)=\frac12-2(p-\frac12)^2$; en extremos 0 y 1 no hay heterocigotos esperados.
 
 ### 5. Ejemplo
 Dosis 0,1,2 y faltante: $\widehat p=3/6=0{,}5$; heterocigosidad observada 1/3, esperada bajo modelo 1/2. Tamaño pequeño no permite fuerte inferencia.
@@ -67,8 +71,19 @@ Comparar tasa de genotipos faltantes por lote y grupo, revisión de calidad, par
 ### 7. Mezcla
 Dos poblaciones con frecuencias 0,1 y 0,9: media 0,5 si peso igual, heterocigosidad esperada dentro de cada una 0,18 frente a 0,5 si se mezcla bajo apareamiento aleatorio. Diferencia no implica selección.
 
+Para pesos de subpoblación $w_j$ que suman 1, frecuencia media $\bar p=\sum_j w_j p_j$. El déficit de heterocigosidad al mezclar muestras sin aparearlas es
+
+$$
+2\bar p(1-\bar p)-\sum_j 2w_jp_j(1-p_j)
+=2\left(\sum_j w_jp_j^2-\bar p^2\right).
+$$
+
+El término de la derecha es dos veces la varianza ponderada de frecuencias, no negativa. Se conoce como efecto Wahlund en este contexto: una desviación agregada puede explicarse por estructura incluso si cada estrato está en equilibrio. No concluye selección ni error de genotipo sin evaluar las alternativas.
+
 ### 8. Aplicación
 Frecuencias de alelos de genes inmunes varían entre poblaciones; no extrapolar estimaciones hechas en un grupo a otro sin evaluar representatividad.
+
+**Caso aplicado: transportabilidad de una frecuencia de alelo en un locus inmunitario ficticio.** Dos grupos de 100 individuos llamados exhiben 20 y 100 copias ALT respectivamente (frecuencias 0,10 y 0,50). El estimador agrupado es 120/400=0,30. En una población objetivo con pesos 0,8 y 0,2, si ambos estimadores fueran representativos de sus estratos y comparables, la frecuencia estandarizada sería 0,18. Con independencia ideal, los errores estándar en las muestras son aproximadamente 0,021 y 0,035. Ahora descubre que 20 individuos adicionales del primer grupo carecen de llamada. Los 200 alelos observados no cambian; si todos los 40 alelos faltantes fueran REF, la frecuencia total sería 20/240; si todos ALT, 60/240. Es un intervalo de sensibilidad, no intervalo de confianza. Comparar calidad y mapeo por grupo antes de atribuir diferencias a biología. Ninguna frecuencia es riesgo individual de enfermedad, que depende de penetrancia, contexto y evidencia adicional.
 
 ### 9. Transferencia
 Prueba `allele_frequency` con faltantes y compara con imputación cero incorrecta.
@@ -89,6 +104,14 @@ Dosis 0,0,2, faltante,1: calcula frecuencia ALT y MAF.
 <summary>Solución razonada</summary>
 
 3 ALT de 8, frecuencia 0,375 y MAF 0,375. Faltante queda fuera del denominador y debe compararse entre grupos.
+
+</details>
+
+Para 80 individuos con 0 copias, 15 con 1 y 5 con 2, calcula frecuencia y heterocigosidad esperada.
+
+<details><summary>Solución razonada adicional</summary>
+
+Hay 25 copias ALT de 200, frecuencia 0,125; heterocigosidad observada 0,15 y esperada 0,21875. Comparar desviación requiere un procedimiento estadístico apropiado y revisar parentesco, estructura y errores; no basta declarar desequilibrio a partir de la diferencia.
 
 </details>
 
