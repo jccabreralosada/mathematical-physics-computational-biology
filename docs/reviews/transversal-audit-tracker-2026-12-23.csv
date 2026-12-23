@@ -97,14 +97,14 @@ M09.U02.L01,Grafos de De Bruijn y caminos eulerianos,ok,ok,ampliacion_lote_2c,ci
 M09.U02.L02,"Calidad de ensamblaje: N50, QUAST y BUSCO",ok,ok,ampliacion_lote_2c,cierre_academico_global_y_revision_integral_de_fuentes
 M09.U03.L01,Anotación estructural y funcional,ok,ok,ampliacion_lote_2c,cierre_academico_global_y_revision_integral_de_fuentes
 M09.U03.L02,"Ortología, paralogía y sintenia",ok,ok,ampliacion_lote_2c,cierre_academico_global_y_revision_integral_de_fuentes
-M09.U04.L01,Pangenoma de familias: núcleo y accesorio,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M09.U04.L02,Grafos pangenómicos y sesgo de referencia,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M09.U05.L01,"Variantes, VCF y verosimilitud de genotipo",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M09.U05.L02,Frecuencias alélicas y genética de poblaciones,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M09.U06.L01,Desequilibrio de ligamiento (LD),ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M09.U06.L02,"GWAS, asociación y confusión poblacional",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M09.U07.L01,"Filogenómica: alineamiento, árbol y soporte",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M09.U07.L02,Proyecto: genomas comparativos y genotipado,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
+M09.U04.L01,Pangenoma de familias: núcleo y accesorio,ok,ok,ampliacion_lote_2d,cierre_academico_global_y_revision_integral_de_fuentes
+M09.U04.L02,Grafos pangenómicos y sesgo de referencia,ok,ok,ampliacion_lote_2d,cierre_academico_global_y_revision_integral_de_fuentes
+M09.U05.L01,"Variantes, VCF y verosimilitud de genotipo",ok,ok,ampliacion_lote_2d,cierre_academico_global_y_revision_integral_de_fuentes
+M09.U05.L02,Frecuencias alélicas y genética de poblaciones,ok,ok,ampliacion_lote_2d,cierre_academico_global_y_revision_integral_de_fuentes
+M09.U06.L01,Desequilibrio de ligamiento (LD),ok,ok,ampliacion_lote_2d,cierre_academico_global_y_revision_integral_de_fuentes
+M09.U06.L02,"GWAS, asociación y confusión poblacional",ok,ok,ampliacion_lote_2d,cierre_academico_global_y_revision_integral_de_fuentes
+M09.U07.L01,"Filogenómica: alineamiento, árbol y soporte",ok,ok,ampliacion_lote_2d,cierre_academico_global_y_revision_integral_de_fuentes
+M09.U07.L02,Proyecto: genomas comparativos y genotipado,ok,ok,ampliacion_lote_2d,cierre_academico_global_y_revision_integral_de_fuentes
 M10.U01.L01,"RNA-seq bulk: medición, diseño y réplicas",ok,ok,ampliacion_lote_1,cierre_academico_global_y_revision_integral_de_fuentes
 M10.U01.L02,"GEO, SRA, metadatos y control de calidad",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
 M10.U02.L01,Alineamiento con splicing: STAR y HISAT2,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica

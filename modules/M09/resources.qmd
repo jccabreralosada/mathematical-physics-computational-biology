@@ -42,6 +42,8 @@ Se consultó documentación pública y registros científicos para fundamentar l
 
 ### U04 · Pangenoma de genes y grafos de secuencias
 
+- Tonkin-Hill et al. (2020), [Panaroo: artículo y figura 1](https://doi.org/10.1186/s13059-020-02090-4): errores de anotación y contexto genómico [@panaroo2020].
+
 - [The Human Pangenome Project: a global resource to map genomic diversity](https://doi.org/10.1038/s41586-022-04601-8) [@hprc2022].
 - [A draft human pangenome reference](https://doi.org/10.1038/s41586-023-05896-x) [@hprc2023].
 - [OrthoFinder documentation](https://github.com/OrthoFinderLab/OrthoFinder) [@orthofinder_docs].
@@ -49,6 +51,8 @@ Se consultó documentación pública y registros científicos para fundamentar l
 - [How to apply de Bruijn graphs to genome assembly](https://doi.org/10.1038/nbt.2023) [@pevzner_graph].
 
 ### U05 · Variantes y genética de poblaciones
+
+- Klug et al., *Conceptos de genética*, 8.ª ed. (2006), sección 25.2, pp. 727–728 impresas: equilibrio de Hardy–Weinberg [@klug2006].
 
 - [BCFtools variant calling how-to](https://samtools.github.io/bcftools/howtos/variant-calling.html) [@bcftools_call].
 - [A draft human pangenome reference](https://doi.org/10.1038/s41586-023-05896-x) [@hprc2023].
@@ -62,6 +66,8 @@ Se consultó documentación pública y registros científicos para fundamentar l
 - [PLINK 2.0: linkage disequilibrium tutorial](https://www.cog-genomics.org/plink/2.0/tutorials/qc2a) [@plink_ld].
 
 ### U07 · Filogenómica y proyecto integrador
+
+- Xiong (2006), capítulo 11, pp. 158–159 y 163–164: verosimilitud y remuestreo, como fundamento histórico [@xiong2006].
 
 - [BCFtools variant calling how-to](https://samtools.github.io/bcftools/howtos/variant-calling.html) [@bcftools_call].
 - [IQ-TREE beginner’s tutorial](https://iqtree.github.io/doc/Tutorial) [@iqtree_docs].

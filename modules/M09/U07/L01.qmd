@@ -2,13 +2,13 @@
 id: "M09.U07.L01"
 title: "Filogenómica: alineamiento, árbol y soporte"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M09.U06.L02"]
 objectives: [{"id": "M09.U07.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir árbol de genes y de especies"}, {"id": "M09.U07.L01.O02", "level": "rigorous", "critical": true, "description": "Calcular distancia y comparar topologías"}, {"id": "M09.U07.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar verosimilitud, soporte y discordancia"}]
-sources: ["mafft_docs", "iqtree_docs", "orthofinder_docs"]
+sources: ["mafft_docs", "iqtree_docs", "orthofinder_docs", "xiong2006"]
 assets: ["assets/m09/l13.png"]
 labs: ["M09.LAB07"]
 disease_gates: []
@@ -44,6 +44,8 @@ Selecciona ortólogos de copia única, revisa alineamiento y cobertura. MAFFT al
 
 ## Nivel riguroso
 
+Un alineamiento múltiple (MSA, multiple sequence alignment) propone equivalencias entre posiciones homólogas. Un gap (hueco) representa ausencia de carácter en esa columna bajo ese alineamiento, no necesariamente un evento único. Una topología especifica relaciones de ramificación, longitudes de ramas pueden medir sustituciones esperadas por sitio y una raíz aporta orientación temporal. Un árbol sin raíz describe separaciones, no cuál linaje es ancestral; las especies actuales no son antecesoras unas de otras por tener ramas cortas. En la figura, la matriz de distancias es simétrica con diagonal cero y no representa en sí misma una filogenia orientada.
+
 ### 3. Distancia
 Con m sitios comparables (sin gaps o ambigüedad bajo una regla declarada), la distancia p es
 
@@ -52,6 +54,8 @@ d_p(x,y)=\frac{1}{m}\sum_{i=1}^m\mathbf 1_{\{x_i\ne y_i\}}.
 $$
 
 ACGT vs ACGA: 1/4. Si sitios no comparables difieren por par, distancias pueden perder propiedades métricas. A saturación, diferencias observadas subestiman sustituciones múltiples.
+
+Para un conjunto fijo de columnas sin huecos, la distancia p es una distancia normalizada de Hamming: no negativa, simétrica y, si toda secuencia se compara en los mismos sitios, satisface desigualdad triangular porque por cada columna $\mathbf 1_{x_i\ne z_i}\le\mathbf 1_{x_i\ne y_i}+\mathbf 1_{y_i\ne z_i}$. Sumar y dividir por el mismo número de sitios preserva la desigualdad. Si se elimina por pares, no: A=AA-, B=A-A, C=-CA. A/B comparten primera columna y son iguales, B/C comparten tercera y son iguales, A/C comparten segunda y difieren. Distancias 0,0,1 violan la desigualdad triangular. No se deben tratar todas las matrices de eliminación por pares como distancias métricas exactas.
 
 ### 4. Verosimilitud
 Un modelo asigna probabilidades de cambios a lo largo de ramas. Para árbol T y parámetros theta, bajo independencia condicional de sitios, log-verosimilitud es suma:
@@ -62,8 +66,23 @@ $$
 
 Probabilidad de columna se obtiene sumando sobre estados ancestrales posibles, no fijando un ancestro observado. IQ-TREE explora árboles y modelos; máximo encontrado no prueba historia única.
 
+Para introducir el modelo de sustituciones JC69 (Jukes–Cantor, cuatro bases con tasas iguales), sea $\mu$ la tasa total de salida por base por unidad de tiempo. Cada una de las otras tres bases tiene tasa $\mu/3$. Si $u(t)$ es probabilidad de conservar la base inicial tras tiempo $t$, las llegadas desde las otras bases tienen tasa $\mu(1-u)/3$, y las salidas tasa $\mu u$. Por tanto
+
+$$
+\frac{du}{dt}=\frac{\mu}{3}-\frac{4\mu}{3}u,
+\qquad u(0)=1.
+$$
+
+Restar el equilibrio 1/4 y resolver la ecuación lineal da $u(t)=\frac14+\frac34e^{-4\mu t/3}$. La probabilidad de diferencia es $p(t)=1-u(t)$ y, para longitud evolutiva $d=\mu t$, despejando:
+
+$$
+d=-\frac34\ln\left(1-\frac43p\right).
+$$
+
+Es válida con $0\le p<3/4$ en este modelo. Para p=1/4, d es aproximadamente 0,304 sustituciones por sitio; p=0 da d=0 y al aproximarse a 3/4 desde abajo d diverge. El modelo ideal puede fallar por frecuencias, tasas heterogéneas, selección o alineamiento; no estima tiempo sin calibración. Para máxima verosimilitud de un sitio con dos puntas observadas A y G, la probabilidad se calcula como $\sum_x \pi_x P_{xA}(t_1)P_{xG}(t_2)$, donde $x$ recorre cuatro bases ancestrales y $\pi_x$ son probabilidades en raíz. En árboles grandes se evalúan sumas mediante recursión. Xiong (2006), cap. 11, pp. 158–159, presenta la motivación de verosimilitud con modelos de sustitución [@xiong2006]. La búsqueda exhaustiva de árboles no es viable en general; los programas usan estrategias de búsqueda y comparan modelos.
+
 ### 5. Ejemplo
-Secuencias A=ACGT, B=ACGA, C=TTGA. Distancias A-B=0,25, A-C=0,75, B-C=0,5. A y B son más similares, pero con dos sitios informativos no demostrar topología robusta. La raíz requiere criterio externo o modelo apropiado.
+Secuencias A=ACGT, B=ACGA, C=TTGA. Distancias A-B=0,25, A-C=0,75, B-C=0,5. A y B son más similares, pero tres secuencias y cuatro columnas no permiten demostrar una topología robusta. La raíz requiere criterio externo o modelo apropiado.
 
 ### 6. Soporte
 Bootstrap remuestrea columnas con reemplazo y reestima árboles; proporción de réplicas con clado es soporte bajo ese procedimiento, no probabilidad posterior de que clado sea verdadero. Genes ligados y recombinación violan independencia simple.
@@ -75,6 +94,8 @@ Compara árboles por gen y concatenados, modelos y particiones. Un alto soporte 
 
 ### 8. Aplicación
 Comparar evolución de familias de genes de inmunidad en especies modelo ayuda a formular hipótesis de conservación, no a transferir fenotipo sin evidencia.
+
+**Caso aplicado: conservación de una proteína inmunitaria entre especies hipotéticas.** Supón cuatro taxones A,B,C,D con dos genes ortólogos. El primer alineamiento contiene ocho columnas informativas compatibles con la separación AB|CD y dos con AC|BD; el segundo contiene dos compatibles con AB|CD y ocho con AC|BD. Es un conteo de patrones artificial, no un cálculo de máxima verosimilitud. Concatenar sin examinar los genes produce diez frente a diez, mientras analizar cada uno revela discordancia. Investiga calidad del alineamiento, ortología, duplicación/pérdida y recombinación o historia ancestral antes de interpretar. En un bootstrap convencional se remuestrean columnas; si hay 100 árboles y 85 contienen una separación, soporte 85%, condicionado a modelo, alineamiento y estrategia de remuestreo. Xiong describe el remuestreo en la sección Phylogenetic Tree Evaluation del capítulo 11; IQ-TREE distingue bootstrap convencional y ultrarrápido y utiliza alineamientos/modelos explícitos [@xiong2006; @iqtree_docs]. Una rama bien apoyada no demuestra conservación de una respuesta inmune: confirmar dominios, expresión, función molecular y fisiología comparada antes de transferir hipótesis.
 
 ### 9. Transferencia
 Calcula matriz de distancias y conserva alineamiento. Prueba efecto de eliminar una columna. A08 desarrolla grafos/árboles y A05 inferencia avanzada.
@@ -95,6 +116,14 @@ A=ACGA, B=ACGT, C=TCGT. Calcula las tres distancias. ¿Puede enraizarse el árbo
 <summary>Solución razonada</summary>
 
 A-B 1/4, B-C 1/4, A-C 2/4. No determina raíz; se necesita información o supuesto adicional.
+
+</details>
+
+Dos secuencias alineadas sin huecos tienen 2 diferencias en 8 posiciones. Calcula p-distancia y JC69. ¿Qué pasa si tienen 6 diferencias?
+
+<details><summary>Solución razonada adicional</summary>
+
+p=0,25, JC69 aproximadamente 0,304 sustituciones por sitio. Con p=0,75 no hay valor finito según la inversión de JC69; no sustituir por cero ni por una distancia exacta. El resultado indica límite del modelo/estimación, no antigüedad infinita observada.
 
 </details>
 

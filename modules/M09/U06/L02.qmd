@@ -2,7 +2,7 @@
 id: "M09.U06.L02"
 title: "GWAS, asociación y confusión poblacional"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -44,6 +44,8 @@ Define rasgo continuo o binario, población, criterios de muestra, calidad de ge
 
 ## Nivel riguroso
 
+Una asociación puede definirse como diferencia de media del rasgo por copia alélica, condicionada a covariables. Se requiere identificar el alelo de efecto, unidades del rasgo, población y modelo antes de mirar resultados. Un caso-control es un diseño que selecciona individuos por estado de un rasgo binario; la proporción de casos de esa muestra no estima automáticamente prevalencia poblacional. Una covariable no debe elegirse por conveniencia después de observar significancia. Estructura genética puede asociarse tanto a ambiente como a frecuencia de variantes; ajustar por componentes principales ayuda a representar estructura, pero no reemplaza un diseño comparable ni aborda todos los factores ambientales o técnicos.
+
 ### 3. Modelo
 Para rasgo continuo:
 
@@ -62,8 +64,19 @@ $$
 
 Para dosis 0,1,2 y rasgos 1,3,5, media de dosis 1, media de rasgo 3, numerador 4, denominador 2: pendiente 2. Es descriptiva si diseño no permite inferencia.
 
+Para el modelo sin covariables, minimiza $S(a,b)=\sum_i(Y_i-a-bg_i)^2$. Las derivadas parciales respecto a $a$ y $b$ son cero en el mínimo. La primera produce $a=\bar Y-b\bar g$. Sustituir en la segunda da
+
+$$
+\sum_i(g_i-\bar g)(Y_i-\bar Y)
+=b\sum_i(g_i-\bar g)^2.
+$$
+
+Si la suma de cuadrados de dosis es positiva, se obtiene la pendiente mostrada; el objetivo es una cuadrática convexa y la solución única. Si todas las dosis coinciden, no hay identificación de una pendiente. Para rasgo binario, define $P(Y=1\mid g,z)=p$, entonces $\log(p/(1-p))=\beta_0+\beta_Gg+\gamma^Tz$. Comparando dos dosis consecutivas con covariables fijas, la razón de odds es $\exp(\beta_G)$; con $p_0=0{,}2$ y razón de odds 2, las odds pasan de 0,25 a 0,5, la probabilidad a 1/3 y la razón de probabilidades es 5/3, no 2. No extrapolar a predicción individual sin validación y calibración.
+
 ### 5. Multiplicidad
 Con m pruebas, Bonferroni usa nivel $\alpha/m$ para controlar probabilidad de al menos un falso rechazo por cota de unión. Con 1000 y 0,05, umbral 0,00005. BH controla FDR bajo hipótesis de M05; no sustituye replicación ni validación de modelo.
+
+Un p-valor se calcula bajo una hipótesis nula y un modelo de muestreo; no es probabilidad de que la hipótesis sea verdadera. Si hay $m$ hipótesis y cada test nulo válido satisface $P(p_i\le t)\le t$, entonces la probabilidad de algún falso rechazo es a lo sumo la suma de esas probabilidades. Al elegir $t=\alpha/m$, esa suma no supera $\alpha$; no se necesita independencia para la cota. Los SNP correlacionados no justifican eliminar arbitrariamente pruebas del denominador. Los tamaños de efecto, error estándar, intervalo y replicación deben acompañar a los p-valores.
 
 ### 6. PLINK
 El programa ofrece tasas de faltantes, frecuencias, LD, PCA y modelos de asociación. Antes de inferir, examinar estructura, parentesco, modelo, codificación de efecto y diagnóstico; guardar alelos de efecto y errores estándar. Ajustar por PCA no garantiza ausencia de confusión.
@@ -75,6 +88,8 @@ Modelos mixtos pueden controlar relación genética; se estudiarán en A11. Mant
 
 ### 8. Aplicación
 Una asociación con fenotipo inflamatorio puede orientar hipótesis, no diagnosticar ni definir tratamiento. Replicación independiente y funciones moleculares son necesarias.
+
+**Caso aplicado: confusión por estratos en un rasgo inflamatorio simulado.** En el grupo A, dosis 0,0,1 y rasgo 1,1,1 unidades arbitrarias; en B, dosis 1,2,2 y rasgo 5,5,5. Dentro de ambos grupos la pendiente es 0, con variación de dosis. Al unir, la media de dosis es 1 y la media de rasgo 3. El numerador de la pendiente es 8 y el denominador 4, por tanto la pendiente agregada es 2. El grupo explica simultáneamente diferencias del rasgo y de frecuencias; no hay efecto de dosis dentro de grupo. Ajustar explícitamente el indicador de grupo deja pendiente cero para estos datos (modelo con intercepto y grupo; no inferir p-valores con seis observaciones). En un estudio real verificar covariables, solapamiento entre grupos, lotes, fenotipo medido en condiciones equivalentes, parentesco y posibles consecuencias de selección. PLINK describe regresión por variante mediante --glm y el registro de alelo probado, estimación y error [@plink_docs, sección --glm]. Replicar en cohorte independiente y comparar con mecanismos normales de regulación antes de proponer una alteración fisiopatológica. No es una asociación clínica observada ni un ensayo funcional.
 
 ### 9. Transferencia
 Construye ejemplo donde dosis y rasgo difieren entre grupos pero no dentro de ellos. Usa pendiente simple y examina estratos.
@@ -95,6 +110,14 @@ Se realizan 2000 pruebas a 0,05. Calcula Bonferroni; ¿qué implica asociación 
 <summary>Solución razonada</summary>
 
 $0{,}05/2000=0{,}000025$. Control bajo pruebas válidas; significativa no distingue variante causal de marcador en LD ni excluye confusión.
+
+</details>
+
+Si el alelo de efecto cambia de ALT a REF, la nueva dosis es $g'=2-g$. Demuestra cómo cambia el modelo lineal.
+
+<details><summary>Solución razonada adicional</summary>
+
+Sustituir $g=2-g'$ da intercepto nuevo $\beta_0+2\beta_G$ y pendiente $-\beta_G$; las predicciones y residuos son idénticos, con las mismas covariables. Un signo opuesto puede deberse a codificación, no a un resultado biológico contradictorio. Comprobar alelos, versión y orientación.
 
 </details>
 

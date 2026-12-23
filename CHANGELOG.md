@@ -138,3 +138,8 @@
 ## 2026-12-23 — auditoría transversal, etapa 2: lote 2c M09.U02–U03
 - Amplía cuatro lecciones con pruebas constructivas de grafos, denominadores de calidad, estructuras de anotación y ortología; ejercicios, controles y formulario asociados.
 - Inspección de figuras l03–l06, cotejo parcial de manuales y sección de Xiong; conserva objetivos, horas, navegación, estado in_review y alcance M01–M12.
+
+## 2026-12-23 — auditoría transversal, etapa 2: lote 2d M09.U04–U07
+- Amplía las ocho lecciones restantes de M09: pangenoma y rutas, genotipado, genética poblacional, LD, asociación, filogenómica y proyecto. Incluye derivaciones, contraejemplos y aplicaciones cuantitativas interpretadas.
+- Refuerza laboratorio, notebook, formulario y referencias; pruebas de faltantes, confusión, distancias y saturación. Conserva los proyectos, IDs, horas, objetivos y estado in_review.
+- M09 completa la primera pasada de ampliación de sus 14 lecciones; aún no implica cierre académico ni cotejo integral de materiales.

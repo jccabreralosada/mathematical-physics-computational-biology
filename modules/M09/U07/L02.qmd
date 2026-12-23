@@ -2,7 +2,7 @@
 id: "M09.U07.L02"
 title: "Proyecto: genomas comparativos y genotipado"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -44,6 +44,8 @@ Cuatro conjuntos de familias y una cadena de cinco bases conocida; referencia de
 
 ## Nivel riguroso
 
+Antes de ejecutar, define tres preguntas separadas: ¿qué secuencia explica las aristas observadas?, ¿qué familias aparecen en todos los genomas sintéticos?, ¿qué genotipo explica mejor un conjunto de observaciones REF/ALT? No se pueden combinar esos resultados como si fueran muestras del mismo estudio. El objeto de evaluación es la relación entre entradas, supuestos, algoritmo y salida. Para cada pregunta registra versión de Python, datos exactos (o hash de archivo), parámetros, resultado esperado, comprobación y criterio de fallo. No hay aleatoriedad en el modelo básico, por lo que no requiere semilla; si se permutan genomas aleatoriamente o se simulan errores, registrar semilla y repetir con varias.
+
 ### 3. Reconstrucción
 Con palabras ACG, CGT, GTA, el recorrido reconstruye ACGTA. Comprueba igualdad del multiconjunto. Para longitudes 8,5,3, N50=8 y NG50=5. No comparar ambos sin denominador.
 
@@ -59,6 +61,8 @@ A y B están en todas; unión tiene siete familias. Curva 4,5,6,7. Jaccard de pr
 ### 5. Genotipado
 Cinco observaciones de cada alelo, error 0,01: log-verosimilitud máxima 0/1. Dosis 0,1,2, faltante da frecuencia 0,5. Tabla de haplotipos 40,10,10,40 da D=0,15 y r cuadrado 0,36. Estos últimos son ejercicios independientes de los conjuntos génicos.
 
+Construye un control positivo (cadena conocida reconstruible), un negativo (aristas de componentes desconectados), y un control de ambigüedad (ATACA y ACATA, U01). El primer control comprueba que la implementación puede recuperar una secuencia conocida; el negativo impide soluciones falsas; el tercero muestra que el multiconjunto no basta para certeza de orden. En análisis de familia, comparar cada curva con orden inverso y simular una detección faltante; para frecuencias, repetir imputando erróneamente como cero y calcular cuánto cambia. Son pruebas de supuestos con interpretación, no optimización de métricas. Los resultados de referencia del laboratorio son controles para detectar regresiones de código.
+
 ### 6. Reproducibilidad
 Ejecuta Python local, registra versión, entradas y salidas. Escribe tabla con métrica, denominador, unidad, supuesto y error posible. Usa fixture de grafo desconectado y tamaño genómico demasiado grande para NG50 como casos de fallo. No declarar que simulación equivale a SPAdes o BCFtools.
 
@@ -69,6 +73,10 @@ Retira una familia de núcleo simulando fallo de anotación; nuevo núcleo de un
 
 ### 8. Aplicación
 Una extensión futura compara datos públicos no clínicos con acceso, versión, checksum y permisos comprobados. No usar datos de pacientes; preguntas de asociación y enfermedad requieren puertas pertinentes.
+
+**Caso integrador: diseño de una comparación genómica reproducible no clínica.** Un laboratorio ficticio desea comparar repertorios de cuatro aislados bacterianos ambientales. Su pregunta es si la familia B pertenece al núcleo y si las diferencias en repertorio son robustas a anotación. El ejercicio aislado de datos sintéticos tiene B presente en 4/4 y unión siete familias; al simular una omisión en cuarto genoma, núcleo pasa de dos a una familia, unión sigue siete, prevalencia de B pasa a 3/4. La hipótesis de pérdida exige recuperar evidencia de secuencia y flancos, no solo un cero en matriz. Para trasladar el flujo a un conjunto autorizado real, primero registra accesiones y permisos, realiza control de lecturas y ensamblaje, revisa contigs, marcadores y anotación, ejecuta clustering de familias consistente, mide incertidumbre y compara con referencia. El análisis filogenómico requeriría alineamientos de ortólogos y modelo explícito; genotipado requeriría referencia, lecturas y modelo de error. No usar los conteos de alelos sintéticos de otra práctica como evidencia de aislados reales. Ningún resultado establece actividad fisiológica sin medición independiente.
+
+El entregable es un informe reproducible con tabla de entradas, dependencias, parámetros, resultados, fallos y límites. Incluye la tabla de cambios antes y después de perturbar la anotación, casos de fallo con mensajes controlados y una justificación de cuándo no se puede concluir. El laboratorio realiza el núcleo matemático con biblioteca estándar; SPAdes, QUAST, BUSCO, Panaroo, BCFtools, PLINK e IQ-TREE siguen como extensiones con protocolos y software documentados, sin afirmar que se ejecutaron sobre organismos reales.
 
 ### 9. Transferencia
 Propón DAG (grafo dirigido acíclico de dependencias) para ensamblaje, QC, anotación y comparación. Separa rutas para variantes y filogenómica.
@@ -89,6 +97,14 @@ Agrega un quinto genoma ABH. Calcula unión, núcleo, prevalencia de C y explica
 <summary>Solución razonada</summary>
 
 Unión ABCDEFGH, núcleo AB, C aparece en dos de cinco (0,4). Verificar anotación, cobertura y comparabilidad de familias antes de concluir novedad.
+
+</details>
+
+Si el tamaño externo aumenta de 20 a 40 mientras los contigs suman 16, ¿qué cambia en el informe? ¿Cómo reportar un genotipo con cero lecturas?
+
+<details><summary>Solución razonada adicional</summary>
+
+N50 permanece 8 pues su denominador interno sigue siendo 16. NG50 pasa de 5 a no definido porque no se alcanza 20. Las tres verosimilitudes genotípicas empatan a profundidad cero, por lo que los datos no discriminan genotipo. Reportar esos dos resultados como no determinados, no introducir ceros arbitrarios ni escoger el genotipo que aparece primero.
 
 </details>
 

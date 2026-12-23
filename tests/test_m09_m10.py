@@ -57,6 +57,22 @@ class M09Tests(unittest.TestCase):
         self.assertEqual(g.p_distance('AC-T','ACTT'),0)
         with self.assertRaises(ValueError):g.p_distance('---','NNN')
         self.assertEqual(g.project(),g.project())
+    def test_depth_missing_confounding_saturation(self):
+        self.assertEqual(g.allele_frequency_bounds([0,1,2,None]),(.375,.625))
+        self.assertEqual(g.allele_frequency_bounds([None]),(0,1))
+        with self.assertRaises(ValueError):g.allele_frequency_bounds([3])
+        x=[0,0,1,1,2,2]; y=[1,1,1,5,5,5]
+        self.assertEqual(g.slope(x,y),2)
+        self.assertEqual(g.within_group_slope(x,y,[0,0,0,1,1,1]),0)
+        with self.assertRaises(ValueError):g.within_group_slope([0,1],[1,2],[0,1])
+        self.assertAlmostEqual(g.jc69_distance(.25),.30409883108112323)
+        self.assertEqual(g.jc69_distance(0),0)
+        self.assertIsNone(g.jc69_distance(.75))
+        self.assertIsNone(g.jc69_distance(1))
+        with self.assertRaises(ValueError):g.jc69_distance(-.1)
+        self.assertEqual(g.p_distance("AA-","A-A"),0)
+        self.assertEqual(g.p_distance("A-A","-CA"),0)
+        self.assertEqual(g.p_distance("AA-","-CA"),1)
 class M10Tests(unittest.TestCase):
     def test_scale(self):
         a=r.abundance([100,100],[1000,2000])
