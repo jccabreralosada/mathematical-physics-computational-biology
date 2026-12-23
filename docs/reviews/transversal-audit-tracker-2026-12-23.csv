@@ -85,14 +85,14 @@ M08.U01.L01,"Extracción, bibliotecas y procedencia",ok,ok,ampliacion_lote_2a,ci
 M08.U01.L02,"Sanger, NGS, Illumina, PacBio y Nanopore",ok,ok,ampliacion_lote_2a,cierre_academico_global_y_revision_integral_de_fuentes
 M08.U02.L01,Geometría de lecturas y pares,ok,ok,ampliacion_lote_2a,cierre_academico_global_y_revision_integral_de_fuentes
 M08.U02.L02,"Phred, profundidad y amplitud de cobertura",ok,ok,ampliacion_lote_2a,cierre_academico_global_y_revision_integral_de_fuentes
-M08.U03.L01,FastQC y MultiQC: diagnóstico de calidad,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M08.U03.L02,"Adaptadores, recorte, filtrado y contaminación",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M08.U04.L01,"Mapeo: índices, semillas y ambigüedad",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M08.U04.L02,"SAMtools, banderas, profundidad y estadísticas",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M08.U05.L01,Galaxy y flujos reproducibles,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
+M08.U03.L01,FastQC y MultiQC: diagnóstico de calidad,ok,ok,ampliacion_lote_2b,cierre_academico_global_y_revision_integral_de_fuentes
+M08.U03.L02,"Adaptadores, recorte, filtrado y contaminación",ok,ok,ampliacion_lote_2b,cierre_academico_global_y_revision_integral_de_fuentes
+M08.U04.L01,"Mapeo: índices, semillas y ambigüedad",ok,ok,ampliacion_lote_2b,cierre_academico_global_y_revision_integral_de_fuentes
+M08.U04.L02,"SAMtools, banderas, profundidad y estadísticas",ok,ok,ampliacion_lote_2b,cierre_academico_global_y_revision_integral_de_fuentes
+M08.U05.L01,Galaxy y flujos reproducibles,ok,ok,ampliacion_lote_2b,cierre_academico_global_y_revision_integral_de_fuentes
 M08.U05.L02,Proyecto: de FASTQ a cobertura y evidencia,ok,ok,ampliacion_lote_1,cierre_academico_global_y_revision_integral_de_fuentes
-M09.U01.L01,"Genomas, haplotipos y referencias",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M09.U01.L02,Ensamblaje de novo y guiado por referencia,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
+M09.U01.L01,"Genomas, haplotipos y referencias",ok,ok,ampliacion_lote_2b,cierre_academico_global_y_revision_integral_de_fuentes
+M09.U01.L02,Ensamblaje de novo y guiado por referencia,ok,ok,ampliacion_lote_2b,cierre_academico_global_y_revision_integral_de_fuentes
 M09.U02.L01,Grafos de De Bruijn y caminos eulerianos,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
 M09.U02.L02,"Calidad de ensamblaje: N50, QUAST y BUSCO",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
 M09.U03.L01,Anotación estructural y funcional,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica

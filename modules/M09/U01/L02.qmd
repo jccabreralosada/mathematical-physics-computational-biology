@@ -2,7 +2,7 @@
 id: "M09.U01.L02"
 title: "Ensamblaje de novo y guiado por referencia"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
@@ -37,10 +37,14 @@ bibliography: "../../../references/references.bib"
 ### 1. Motivación
 Ensamblar de novo (desde cero) busca reconstruir secuencia sin imponer una referencia previa. En ensamblaje guiado, mapeo y ordenamiento aprovechan una referencia. Son preguntas distintas: determinar orden desconocido frente a inferir diferencias sobre un orden previo.
 
+Un ensamblaje de novo no significa ausencia de información previa: sigue utilizando hipótesis sobre longitud, errores, cobertura, orientación y tipo de moléculas. La diferencia es que no obliga a las lecturas a seguir un orden fijado por una referencia. Una estrategia guiada puede reducir ambigüedad si la referencia es adecuada, pero no puede aportar evidencia medida sobre segmentos inexistentes en ella. En ambos casos se debe distinguir secuencia reconstruida sustentada por lecturas de bases copiadas o inferidas sin observación propia.
+
 ### 2. Solapamiento
 En una colección ideal sin errores y con orientación conocida, une lecturas cuando sufijo de una coincide con prefijo de otra. Un algoritmo de solapamiento-grafo-consenso (OLC, overlap-layout-consensus) construye relaciones, selecciona conectividad y calcula consenso; no es la regla voraz por sí sola.
 
 ![Solapamiento de tres lecturas y contig resultante.](../../../assets/m09/l02.png){fig-alt="Solapamiento de tres lecturas y contig resultante."}
+
+Para un ejemplo exacto, usa las lecturas AGTC, TCAA y AAGG. Las coincidencias de sufijo y prefijo TC y AA conducen a AGTCAAGG, como se ilustra en la figura. En OLC, se detectan solapamientos candidatos, se construye una disposición de lecturas compatibles y se calcula una secuencia consenso teniendo en cuenta errores y calidad. Si dos lecturas aportan bases distintas en una columna, no basta una regla de mayoría sin considerar dependencia, calidad y posibles alelos. En laboratorio, el solapamiento exacto sólo modela una pequeña parte del proceso, no implementa OLC completo.
 
 ## Nivel riguroso
 
@@ -53,22 +57,34 @@ $$
 
 Se cuentan los símbolos comunes una vez. Para ACGT y GTAA, el solapamiento GT tiene longitud 2; resultado ACGTAA. Si hay repetición, un solapamiento máximo no identifica necesariamente orden correcto.
 
+La fórmula se deriva dividiendo la primera lectura en parte exclusiva de longitud $a-o$ y solapamiento de longitud $o$, y la segunda en solapamiento más parte exclusiva $b-o$. Al conservar una sola copia del solapamiento, la unión mide $(a-o)+o+(b-o)=a+b-o$. En una cadena de tres lecturas sin solapamientos no consecutivos adicionales, el mismo argumento da $L=a+b+c-o_{12}-o_{23}$. Si una lectura está contenida por completo en otra no añade nuevas bases, aunque puede añadir evidencia. Si el solapamiento es cero, concatenar sin evidencia de enlace produciría una hipótesis no sustentada; no debe presentarse como contig resuelto.
+
 ### 4. Complejidad
 Con $n$ lecturas, hay $n(n-1)$ pares ordenados distintos; intentar todos los solapamientos (hasta longitud $L$) mediante comparaciones directas puede costar del orden de $n^2L^2$. Índices y semillas reducen candidatos, no garantizan resolución. Lecturas largas pueden atravesar repeticiones.
+
+Para un par dirigido y longitud máxima $L$, comprobar todos los sufijos desde 1 hasta $L$ comparando carácter por carácter cuesta como máximo $1+2+\cdots+L=L(L+1)/2$. Multiplicado por $n(n-1)$, produce una cota $O(n^2L^2)$ de ese algoritmo ingenuo; hay métodos más eficientes para comparar cadenas. Por ejemplo, 1000 lecturas de 100 bases implican 999 000 pares ordenados y hasta 5 044 950 000 comparaciones en esa implementación. Un índice de palabras puede eliminar pares que no comparten semillas informativas, pero una palabra repetida genera muchos candidatos. Aumentar longitud reduce ambigüedad sólo si aporta contexto distinguible. En U02 se utilizará una construcción por palabras de longitud fija y grafos de De Bruijn.
 
 ### 5. Referencia guiada
 Si referencia ACGTAC y observación ATGTAC, el consenso guiado podría incorporar T si hay evidencia; inserciones ausentes de referencia pueden quedar sin mapear. Un ensamblaje nuevo exige identificar de manera independiente regiones no representadas.
 
+Considera referencia ACCTGT y una muestra con ACCAATGT. Las lecturas cortas ACCA y AATG podrían no concordar de forma exacta con la referencia, aunque provienen de la muestra. Si se descartan por ausencia de match exacto, la reconstrucción guiada omite la inserción AA. Un ensamblaje de novo puede recuperar esa inserción si hay suficientes solapamientos y evidencia de flancos; si ninguno conecta ambos lados, la longitud y el orden siguen siendo inciertos. En el análisis guiado, mapeo aproximado con huecos, lecturas parcialmente alineadas y evidencia de lecturas sin mapeo pueden ayudar a plantear alternativas. La ausencia de mapeo no identifica por sí sola una inserción.
+
 ### 6. Flujo computacional
 SPAdes es un ensamblador con métodos basados en grafos de De Bruijn; recibe lecturas compatibles, no una tabla de variantes. Conserva FASTQ, configuración, logs, FASTA de contigs y métricas QUAST. Evalúa orientación, cobertura, longitud y evidencia de uniones. No maximizar N50 a costa de exactitud.
+
+SPAdes combina información de grafos construidos a partir de k-mers y estrategias de corrección y simplificación; requiere escoger un modo compatible con los datos y conservar archivos de entrada y salida [@spades_docs; @pevzner_graph]. QUAST resume características del ensamblaje y, si hay referencia adecuada, evalúa concordancia y posibles discrepancias estructurales [@quast_docs]. Una diferencia respecto a la referencia no es automáticamente un error de ensamblaje: también puede ser diversidad verdadera. Es útil remapear las lecturas y examinar soporte de las uniones, secuencias no representadas y alternativas. El laboratorio no ejecuta el ensamblador profesional en su núcleo; sus funciones de juguete permiten razonar sobre el problema inverso.
 
 ## Nivel avanzado
 
 ### 7. Contraejemplo
 Con lecturas AAA, AAT y ATA hay más de una extensión posible en un genoma con repeticiones. Si falta información de enlace, múltiples reconstrucciones compatibles pueden existir. No rellenar región faltante por similitud como si fuera observación.
 
+Para mostrar ambigüedad exacta, toma el multiconjunto de 2-mers AT, TA, AC, CA. Las secuencias ATACA y ACATA comparten exactamente estas cuatro aristas dirigidas, con igual inicio y fin, pero su orden interno difiere. Incluso sin errores, el conjunto de palabras de longitud 2 no identifica la secuencia. Un fragmento más largo ATA o ACA aporta contexto, y uno que abarque la transición entre ramas podría discriminar orden. Con datos reales se requiere un modelo de orientación, multiplicidad y errores.
+
 ### 8. Aplicación biológica
 Comparar genomas de organismos no patógenos o cadenas sintéticas permite detectar diferencias de organización; una ausencia aparente requiere descartar fallo de ensamblaje.
+
+**Caso aplicado: comprobar una ausencia aparente en un ensamblaje comparativo.** En dos genomas ficticios, uno contiene una región de 100 bases flanqueada por dos segmentos repetidos de 150 bases. Las lecturas de 100 bases no atraviesan por completo los flancos; el ensamblaje puede fragmentarse en esas repeticiones y dejar la región sin conectar. Un contig largo del segundo genoma no demuestra que el primero carece de esa región. Se buscan lecturas compatibles con el segmento, se contrastan regiones no ensambladas, se inspecciona la cobertura y se usa evidencia de enlace de fragmentos o lecturas largas si está disponible. Si hay lecturas de alta calidad compatibles pero no unión resuelta, concluir presencia de evidencia de fragmentos, no posición ni continuidad. Si faltan lecturas y la cobertura general es baja, la ausencia permanece no determinada. El control más informativo simula una región conocida con igual patrón de cobertura y compara sensibilidad del flujo. Separar presencia de secuencia, ensamblaje correcto y función biológica: ninguna se infiere únicamente de N50.
 
 ### 9. Transferencia
 Reconstruye una cadena por solapamiento manual y contrasta con el modelo de aristas de U02. El reto avanzado depende de A08 para teoría general.
@@ -89,6 +105,14 @@ Une CAGT, GTAC, ACGA con máximo solapamiento en ese orden. ¿Qué comprobarías
 <summary>Solución razonada</summary>
 
 CAGTACGA, longitud 8. Comprobar calidad, ambas hebras, pares o lecturas largas que conecten región repetida; mantener alternativas si no son distinguibles.
+
+</details>
+
+Demuestra que ATACA y ACATA tienen el mismo multiconjunto de 2-mers.
+
+<details><summary>Solución razonada adicional</summary>
+
+ATACA produce AT, TA, AC, CA; ACATA produce AC, CA, AT, TA. Ambas cadenas tienen longitud 5 pero difieren en el orden. Por ello la reconstrucción no es única con estas observaciones. No se resuelve el problema simplemente escogiendo la primera ruta.
 
 </details>
 

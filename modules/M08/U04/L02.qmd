@@ -2,7 +2,7 @@
 id: "M08.U04.L02"
 title: "SAMtools, banderas, profundidad y estadísticas"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -38,11 +38,15 @@ bibliography: "../../../references/references.bib"
 
 SAM, BAM y CRAM representan registros de alineamiento (M07). SAMtools agrupa utilidades de consulta, orden, índice y resumen. Un registro secundario o suplementario no equivale a otra molécula.
 
+SAM es la representación textual de alineamientos; BAM es su representación binaria comprimida, CRAM permite codificar alineamientos mediante estrategias que pueden depender de la referencia. Conservar versión y referencia exacta, incluidas secuencias, no solo nombre del ensamblaje [@hts_specs]. La cabecera contiene metadatos como secuencias de referencia y longitudes; cada registro contiene nombre de lectura, bandera, referencia, posición, MAPQ, CIGAR, información de pareja, secuencia y calidades y posibles etiquetas. Un archivo contiene evidencia transformada por el alineador: no garantiza que una alineación sea correcta. Registros suplementarios pueden describir partes distintas de una lectura; secundarios, alternativas. Antes de contar moléculas se define la unidad y el tratamiento de estas clases.
+
 ### 2. Banderas y campos
 
 FLAG combina bits: 0x4 sin mapear, 0x10 orientación inversa, 0x100 secundario, 0x200 fallo QC, 0x400 duplicado, 0x800 suplementario. Para comprobar bit $b$, operación binaria AND entre FLAG y $b$ no debe ser cero. CIGAR describe consumos; MAPQ confianza de mapeo, no calidad por base.
 
 ![Profundidad por bases observadas frente al intervalo consumido por CIGAR.](../../../assets/m08/l08.png){fig-alt="Profundidad por bases observadas frente al intervalo consumido por CIGAR."}
+
+Por ejemplo, FLAG decimal 272 = 256 + 16 = 0x110 indica orientación inversa y alineamiento secundario. La prueba `flag & 0x100 != 0` detecta el bit secundario incluso cuando otros bits están activos. La bandera 0x400 marca duplicación según el proceso de marcado; no afirma por sí sola que debe eliminarse. En CIGAR (Compact Idiosyncratic Gapped Alignment Report, codificación de operaciones del alineamiento), M puede incluir coincidencias y discrepancias, = y X las distinguen explícitamente. H (hard clipping, recorte duro) representa bases no incluidas en SEQ, S (soft clipping, recorte suave) bases presentes en SEQ pero no alineadas. P es relleno y no consume bases de lectura ni referencia. La especificación establece restricciones adicionales de sintaxis y semántica [@hts_specs].
 
 ## Nivel riguroso
 
@@ -56,9 +60,20 @@ $$
 
 Profundidad por base observada suma M,=,X en política docente; D/N consumen referencia sin base alineada. I/S consumen lectura pero no referencia. 2M1D2M con POS=3: BED [2,7), profundidad en índices 2,3,5,6; índice 4 sin base.
 
+| Operación | Consume secuencia de lectura en SEQ | Consume referencia | Aporta observación de base alineada |
+|---|---|---|---|
+| M, =, X | Sí | Sí | Sí |
+| I, S | Sí | No | No |
+| D, N | No | Sí | No |
+| H, P | No | No | No |
+
+Al recorrer operaciones, iniciar un cursor de referencia $r=p-1$ y otro de lectura $q=0$. Para M, =, X se registra $(r,q)$ por cada base y avanzan ambos; para D o N avanza solo referencia, para I o S solo lectura. El intervalo exterior no equivale a las posiciones efectivamente observadas. Para POS 10 y 2S3M1I2M2N1M, el inicio base cero es 9, se consumen 8 posiciones de referencia y 9 bases SEQ; aportan profundidad los índices 9,10,11,12,13,16. El intervalo BED es [9,17). La figura ilustra el mismo principio para una deleción. El modelo docente no efectúa validación completa de un registro SAM ni interpreta el significado biológico de una operación.
+
 ### 4. Diferencia entre métricas
 
 flagstat resume categorías de banderas; idxstats resume registros por referencia; coverage informa profundidad y amplitud; depth informa profundidades por posición con opciones explícitas. Pueden aplicar distintos filtros, omitir ceros o tratar pares de modo distinto. No comparar sin armonizar criterios.
+
+Una tasa de mapeo divide lecturas o registros mapeados por lecturas o registros de la población definida. Profundidad es el número de observaciones alineadas por posición tras filtros; amplitud es la fracción de una región que alcanza el umbral. Si $G$ es longitud de la región y $k$ umbral positivo, $b_k=G^{-1}\sum_{j=1}^G\mathbf 1_{\{d_j\ge k\}}$. Las posiciones no cubiertas cuentan en el denominador; si se solicita solo posiciones con salida, se puede sesgar la media. En SAMtools, las opciones y filtros de `depth`, `coverage` y de resúmenes de banderas deben consultarse por versión; los números no se equiparan por compartir palabra cobertura [@samtools_docs; @samtools_coverage].
 
 ### 5. Conservación de profundidad
 
@@ -70,9 +85,13 @@ $$
 
 Si se cuenta un fragmento PE una vez en zonas solapadas, usar unión de posiciones de mates. Práctica SE: M,=,X.
 
+Explicitando el cambio de orden, $\sum_j\sum_i\mathbf1_{\{j\in A_i\}}=\sum_i\sum_j\mathbf1_{\{j\in A_i\}}$, y la suma interior cuenta exactamente $|A_i|$. Esto supone posiciones dentro de la región y una política fija de filtros. Si dos lecturas observan {0,1,2} y {2,3}, sobre región de cinco bases, el vector es (1,1,2,1,0), total 5 igual a 3+2; media 1, amplitud a una 4/5 y a dos 1/5. Si pertenecen al mismo fragmento y se cuenta la unión, el vector sería (1,1,1,1,0). Diferencias entre políticas pueden afectar la evaluación de suficiencia sin cambiar los registros originales.
+
 ### 6. Orden e índice
 
 BAM puede ordenarse por nombre o coordenada; indexar acceso regional exige orden/formato adecuados. Índice BAI/CSI no cambia contenido ni garantiza referencia correcta. quickcheck detecta algunos problemas estructurales, no todos los registros corruptos ni errores de interpretación.
+
+El orden por coordenada y el índice permiten restringir la lectura a regiones; un índice para un archivo anterior puede producir resultados incoherentes después de reemplazar el archivo. Registrar hash y regenerar productos dependientes si cambian sus entradas. Comprobar correspondencia de nombres y longitudes de referencia antes de extraer regiones. La integridad estructural de un archivo no confirma su procedencia científica.
 
 ## Nivel avanzado
 
@@ -83,6 +102,8 @@ Tasa de mapeo por lectura exige denominador de lecturas elegibles y definición 
 ### 8. Aplicación biológica
 
 Cobertura alta en región ficticia no asegura independencia ni inferencia de variante. D, N y mapeo múltiple dependen del contexto. M09 y M10 estudiarán variantes y expresión.
+
+**Caso aplicado: evaluar cobertura de una región candidata sin inferir una variante.** Supón seis posiciones de una región artificial con profundidades (8,8,0,0,2,0). La media es 18/6=3 y la amplitud a una base es 3/6; a cinco, 2/6. Otra región con (3,3,3,3,3,3) tiene la misma media pero amplitud a una 100%. Reportar solo la media ocultaría los tres índices sin observación. En la primera región, ausencia de bases alternativas en las posiciones sin cobertura no es evidencia de ausencia de una variante. Incluso en las cubiertas se necesitan calidades de base, MAPQ, orientación, composición, duplicación, que la referencia represente el locus y un modelo de errores. Si las lecturas son solapamientos del mismo fragmento o copias duplicadas, ocho registros no equivalen a ocho moléculas independientes. El caso orienta a revisar profundidad, amplitud y evidencia efectiva, no a asignar un estado clínico.
 
 ### 9. Transferencia
 
@@ -106,6 +127,14 @@ POS=5, 2S3M1I2M1D: consumo de lectura, referencia y bases que aportan profundida
 <summary>Solución razonada</summary>
 
 Lectura 8, referencia 6, profundidad aportada por 5 bases. BED [4,10).
+
+</details>
+
+A partir de las profundidades (0,2,2,1,0), calcula media y amplitud a una y dos bases.
+
+<details><summary>Solución razonada adicional</summary>
+
+La suma es 5, la media 1, amplitud a una 3/5 y a dos 2/5. Excluir los ceros daría media 5/3 sobre posiciones cubiertas, que no responde a la misma pregunta.
 
 </details>
 

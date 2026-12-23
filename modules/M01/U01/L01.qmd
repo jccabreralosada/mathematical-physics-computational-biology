@@ -2,7 +2,7 @@
 id: "M01.U01.L01"
 title: "Átomos, elementos, iones y medida química"
 curriculum_version: "3.1"
-content_version: "0.3.0"
+content_version: "0.3.1"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -97,7 +97,7 @@ La reacción $CH_4+2O_2\rightarrow CO_2+2H_2O$ conserva C, H y O porque los vect
 
 #### Fundamento general de la conservación y la extensión de reacción
 
-Sean $n_i$ los moles de cada especie $i$ y $\nu_i$ sus coeficientes estequiométricos con signo (negativo para reactivos). Definimos una variable de avance $\xi$ (mol de reacción según la ecuación elegida). A cada incremento corresponde $dn_i=\nu_i d\xi$; al integrar con coeficientes constantes, $n_i=n_{i,0}+\nu_i\xi$. Si una especie se consume, la exigencia $n_i\geq0$ impone $\frac{\xi\leq n_{i,0}}{-\nu_i}$. Por tanto, para reacción en sentido directo sin aportes externos, el avance máximo estequiométrico es el mínimo de esas razones. Es un límite de disponibilidad, no una predicción de equilibrio ni de velocidad.
+Sean $n_i$ los moles de cada especie $i$ y $\nu_i$ sus coeficientes estequiométricos con signo (negativo para reactivos). Definimos una variable de avance $\xi$ (mol de reacción según la ecuación elegida). A cada incremento corresponde $dn_i=\nu_i d\xi$; al integrar con coeficientes constantes, $n_i=n_{i,0}+\nu_i\xi$. Si una especie se consume, la exigencia $n_i\geq0$ impone $\xi\leq\frac{n_{i,0}}{-\nu_i}$ (al dividir por $-\nu_i>0$). Por tanto, para reacción en sentido directo sin aportes externos, el avance máximo estequiométrico es el mínimo de esas razones. Es un límite de disponibilidad, no una predicción de equilibrio ni de velocidad.
 
 Para un elemento $k$, sea $a_{ki}$ el número de sus átomos por entidad $i$. Los moles de átomos de ese elemento son $b_k=\sum_i a_{ki}n_i$. Sustituyendo:
 

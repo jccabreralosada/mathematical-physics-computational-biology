@@ -26,6 +26,9 @@ $$
 Modelo Poisson de inicios independientes uniformes, sin sesgo ni error, no resolución clínica. En la referencia circular finita, $q=L/G$ y $D$ es binomial de parámetros $n,q$; la probabilidad de cero observaciones es $(1-q)^n$. La aproximación requiere $q$ pequeño y $n$ grande con $c=nq$ fijo. El efecto de heterogeneidad se analiza en M08.U02.L02.
 
 - Retención: $r_N=\frac{N_1}{N_0}$ y $r_B=\frac{B_1}{B_0}$; declarar denominadores.
+- Q30 global: $f_{30}=\frac{\sum_j n_j f_{30,j}}{\sum_j n_j}$, ponderado por soporte; indefinido si no hay bases.
+- Semilla exacta: $(1-e)^k$ bajo independencia de errores y probabilidad constante $e$; no equivale a sensibilidad del alineador.
+- MAPQ ideal: $-10\log_{10}p_{\rm map}$; 255 en SAM significa no disponible.
 - Mapeo único: número de lecturas con una coincidencia dividido por lecturas elegibles; no es MAPQ.
 - Conservación: $\sum_j d_j=\sum_i |A_i|$ para posiciones observadas por registros aceptados, no intervalo completo de CIGAR.
 

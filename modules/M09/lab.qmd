@@ -18,6 +18,19 @@ Descarga [M09.ipynb](../../labs/M09/M09.ipynb), [model.py](../../labs/M09/model.
 
 Escribe ACGT y GTAA en filas y alinea GT. Comprueba longitud 6. Cambia segunda lectura a GTAC y explica por qué dos resultados son compatibles con prefijo compartido. Calcula fracción resuelta de contigs de ocho y cinco bases con tres N intermedias. Documenta diferencia entre ensamblaje y referencia; verifica orientación por reverso complementario según M07.
 
+Comprueba que una reconstrucción puede no ser única:
+
+~~~python
+from collections import Counter
+from model import kmers
+a, b = "ATACA", "ACATA"
+assert a != b
+assert Counter(kmers(a, 2)) == Counter(kmers(b, 2))
+print(Counter(kmers(a, 2)))
+~~~
+
+Ambas cadenas contienen AT, TA, AC y CA una vez. El multiconjunto no distingue el orden. Prueba longitud 3: los conjuntos ahora no son iguales. Esta prueba no simula un ensamblador profesional ni prueba que cambiar k siempre resuelva repeticiones.
+
 ## U02: grafos y continuidad {#u02}
 
 Ejecuta `edges(["ACGTA"],3)` y `euler_spell` con inicio AC. Comprueba reconstrucción exacta y caso con aristas desconectadas que debe fallar. Las multiplicidades usadas son las de la cadena conocida, no frecuencias de lecturas. Calcula N50 de 8,5,3, luego NG50 para tamaño esperado 20 y 40. Resultado 8, 5 y no definido. Explica por qué un buen N50 no mide corrección.
