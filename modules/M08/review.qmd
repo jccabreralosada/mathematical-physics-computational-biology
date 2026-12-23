@@ -12,9 +12,10 @@ title: "Repaso y formulario M08"
 
 ## Fórmulas y supuestos
 
-- Selección: $p_{\rm sel}=p r_A/[p r_A+(1-p)r_B]$ si el denominador es positivo.
+- Selección: $p_{\rm sel}=\frac{p r_A}{p r_A+(1-p)r_B}$ si el denominador es positivo.
 - Mayoría binaria de tres observaciones independientes: $P_{\rm err}=3p^2(1-p)+p^3$.
 - Solapamiento PE ideal: $O=\max(0,L_1+L_2-F)$, si longitudes no exceden fragmento.
+- Posiciones distintas de un par: $V=L_1+L_2-O$; las bases no observadas son $F-V$. N50: longitud en que la suma acumulada descendente alcanza la mitad del volumen de bases; no es la mediana de las lecturas.
 - Phred: $p_i=10^{-Q_i/10}$, error esperado $\sum_i p_i$, sin exigir independencia.
 - Profundidad y amplitud: $\bar d=G^{-1}\sum_j d_j$, $b_k=G^{-1}\sum_j\mathbf 1_{\{d_j\ge k\}}$.
 
@@ -22,9 +23,9 @@ $$
 P(D\ge k)\approx 1-e^{-c}\sum_{j=0}^{k-1}\frac{c^j}{j!}.
 $$
 
-Modelo Poisson de inicios independientes uniformes, sin sesgo ni error, no resolución clínica.
+Modelo Poisson de inicios independientes uniformes, sin sesgo ni error, no resolución clínica. En la referencia circular finita, $q=L/G$ y $D$ es binomial de parámetros $n,q$; la probabilidad de cero observaciones es $(1-q)^n$. La aproximación requiere $q$ pequeño y $n$ grande con $c=nq$ fijo. El efecto de heterogeneidad se analiza en M08.U02.L02.
 
-- Retención: $r_N=N_1/N_0$ y $r_B=B_1/B_0$; declarar denominadores.
+- Retención: $r_N=\frac{N_1}{N_0}$ y $r_B=\frac{B_1}{B_0}$; declarar denominadores.
 - Mapeo único: número de lecturas con una coincidencia dividido por lecturas elegibles; no es MAPQ.
 - Conservación: $\sum_j d_j=\sum_i |A_i|$ para posiciones observadas por registros aceptados, no intervalo completo de CIGAR.
 

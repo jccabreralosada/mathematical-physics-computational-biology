@@ -16,11 +16,37 @@ Descarga [M08.ipynb](../../labs/M08/M08.ipynb), [model.py](../../labs/M08/model.
 
 ## U01: selección y consenso {#u01}
 
-Ejecuta las funciones `selected_fraction` y `majority_error`. Con proporción inicial 0,5 y retenciones 0,8 y 0,2, la proporción de A seleccionada es 0,8. Consenso binario de tres observaciones independientes con error 0,2: 0,104. Comprueba caso de selección igual y compara el error correlacionado 0,2. Diseña tabla de dos muestras y dos bibliotecas por muestra, con IDs y lotes ficticios; identifica número de réplicas biológicas. No extrapolar a tasas de plataformas.
+Ejecuta las funciones `selected_fraction` y `majority_error`. Con proporción inicial 0,5 y retenciones 0,8 y 0,2, la proporción de A seleccionada es 0,8. Consenso binario de tres observaciones independientes con error 0,2: 0,104. Para reproducir el razonamiento de las lecciones sin depender de enlaces externos, ejecuta en la carpeta de los archivos descargados:
+
+~~~python
+from model import selected_fraction, majority_error
+print(selected_fraction(0.5, 0.8, 0.2))
+print(selected_fraction(0.5, 0.5, 0.5))
+print(majority_error(0.2))
+~~~
+
+Las salidas esperadas son 0,8, 0,5 y aproximadamente 0,104. Prueba también retenciones ambas cero: la función debe rechazar un denominador nulo. Para consenso, verifica los extremos 0 y 1 y el caso 0,5. Compara con error perfectamente correlacionado de 0,2, donde repetir no mejora la probabilidad marginal. Diseña tabla de dos muestras y dos bibliotecas por muestra, con IDs y lotes ficticios; identifica número de réplicas biológicas. No extrapolar a tasas de plataformas.
 
 ## U02: geometría y profundidad {#u02}
 
 Con fragmento 250 y lecturas 150/150, verifica 50 bases solapadas y 250 observadas distintas. Calcula N50 de 12,7,5,4 (7). Simula inicios independientes en referencia circular artificial de longitud 1000, 300 lecturas de 10 bases, semilla 42 fija. Comprueba suma de profundidades 3000 y media 3. Compara amplitud observada con $1-e^{-3}$ y amplitud a dos con $1-e^{-3}(1+3)$; revisa discrepancias de muestreo. No modela errores ni sesgos reales.
+
+Para ejecutar los cálculos de geometría y profundidad directamente:
+
+~~~python
+from model import pair_geometry, n50, circular_depth, poisson_breadth
+
+print(pair_geometry(250, 150, 150))
+print(pair_geometry(350, 150, 150))
+print(n50([12, 7, 5, 4]))
+depth = circular_depth(1000, 300, 10, seed=42)
+assert sum(depth) == 3000
+for k in (1, 2, 3):
+    print(k, sum(d >= k for d in depth) / len(depth),
+          poisson_breadth(3, k))
+~~~
+
+En el primer par se observan 250 posiciones con 50 de solapamiento; en el segundo, 300 con 50 sin observar. La N50 es 7. La simulación conserva exactamente el volumen alineado del modelo; la amplitud observada no tiene por qué coincidir exactamente con su esperanza. Repite con la semilla 43 sin cambiar los demás parámetros y comenta qué métricas se conservan. Después compara un perfil heterogéneo con uno constante de la misma media. Define la región de referencia antes de contar los ceros.
 
 ## U03: QC y recorte {#u03}
 

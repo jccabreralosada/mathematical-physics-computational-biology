@@ -2,7 +2,7 @@
 id: "M08.U02.L02"
 title: "Phred, profundidad y amplitud de cobertura"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -36,59 +36,119 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: cuántas veces vemos una base
 
-Profundidad (depth) es cuántas observaciones alineadas cubren una posición según las reglas de conteo. Amplitud (breadth) es fracción de posiciones que alcanzan profundidad mínima. Cobertura nominal usa bases producidas sobre tamaño de referencia y no garantiza las métricas observadas.
+La secuenciación produce observaciones parciales y redundantes de una referencia. La profundidad (depth) en una posición cuenta cuántas bases alineadas contribuyen a ella bajo una política de conteo. La amplitud (breadth) expresa qué fracción de una región cumple un umbral de profundidad. El vocabulario «cobertura» puede utilizarse para cualquiera de las dos cantidades, por lo que conviene especificar cuál se mide. SAMtools coverage separa las posiciones cubiertas y la profundidad media [@samtools_coverage].
+
+Si una referencia tiene 100 posiciones y se producen 200 bases de lectura, la profundidad nominal es dos. Es sólo un cociente de volúmenes. Si todas las bases proceden de la misma mitad, habrá posiciones sin evidencia; si algunas se recortan, mapean mal o se excluyen, la cantidad alineada puede ser menor. El objetivo es comprender por qué conviene complementar la media con la distribución espacial de observaciones.
 
 ### 2. Calidad de base
 
-De M07, $Q=-10\log_{10}p$ con $p$ probabilidad estimada de error, no error observado. Q20 y Q30 representan 0,01 y 0,001 si están calibradas. Para calidades heterogéneas, transformar primero a probabilidades antes de agregar. Calidad de base no informa si el mapeo es correcto.
+Phred representa de forma logarítmica una probabilidad estimada de error de base [@fastq_paper, sección PHRED SCORES AND THE QUAL FORMAT]. Si $p$ es dicha probabilidad y $0<p\le1$,
 
-![Amplitud esperada bajo Poisson para profundidades mínimas distintas.](../../../assets/m08/l04.png){fig-alt="Amplitud esperada bajo Poisson para profundidades mínimas distintas."}
+$$
+Q=-10\log_{10}p,\qquad p=10^{-Q/10}.
+$$
+
+Aumentar diez unidades de Q divide por diez la probabilidad estimada de error. Q20 corresponde a 0,01 y Q30 a 0,001. Estas cifras requieren calibración: entre muchas bases de una clase de calidad, la frecuencia real de errores debería aproximarse a la probabilidad anunciada. Q no mide por sí solo si la lectura está bien ubicada en la referencia.
+
+No promedies Q para inferir directamente la tasa media de error. Dos bases con Q10 y Q30 tienen probabilidades 0,1 y 0,001. El promedio de probabilidades es 0,0505, mientras que el Q medio es 20 y su transformación es 0,01. Las operaciones no son equivalentes por la no linealidad del logaritmo.
+
+![Amplitud esperada bajo Poisson para profundidades mínimas distintas.](../../../assets/m08/l04.png){fig-alt="Curvas de amplitud esperada de umbrales uno, dos y tres frente a profundidad media ideal; aumentan a ritmos distintos."}
+
+La figura representa un modelo probabilístico ideal, no calidades Phred ni una medición experimental de un genoma.
 
 ## Nivel riguroso
 
 ### 3. Profundidad y amplitud
 
-Para referencia de longitud $G$ y profundidades $d_j$,
+Sea $G>0$ el número de bases de la región objetivo y $d_j$ la profundidad observada en la posición $j$. Cada $d_j$ es un entero no negativo. La profundidad media y la amplitud al umbral entero positivo $k$ son:
 
 $$
-\bar d=\frac1G\sum_{j=1}^G d_j,\qquad b_k=\frac1G\sum_{j=1}^G\mathbf 1_{\{d_j\ge k\}}.
+\bar d=\frac{1}{G}\sum_{j=1}^{G} d_j.
 $$
 
-La indicadora vale uno si se cumple el criterio. Profundidades 0,2,2,4: media 2, $b_1=3/4$, $b_3=1/4$. Incluir ceros y declarar filtros de calidad, duplicados, pares solapados y deleciones.
+$$
+b_k=\frac{1}{G}\sum_{j=1}^{G}\mathbf 1_{\{d_j\ge k\}}.
+$$
+
+La función indicadora vale uno cuando se cumple la condición y cero si no. La amplitud es adimensional (fracción); la profundidad se expresa como número de observaciones por posición. Ambas deben incluir las posiciones de profundidad cero de la región definida.
+
+Con profundidades de ejemplo $(0,2,2,4)$, la suma es 8 y la media 2; tres de cuatro posiciones tienen una o más, así que $b_1=3/4$. Sólo una alcanza tres, por lo que $b_3=1/4$. Si se excluye arbitrariamente la posición cero, la media sube de 2 a $8/3$ y la amplitud a una lectura parece completa, ocultando una pérdida de evidencia. Declara máscara de regiones, filtrado de calidad, tratamiento de duplicados, pares solapados y operaciones de alineamiento (U04).
 
 ### 4. Derivación probabilística
 
-En referencia circular ideal de $G$ posiciones, $n$ lecturas independientes de longitud fija $L\le G$, inicio uniforme y mapeo perfecto, una base es cubierta con probabilidad $L/G$ por lectura. Profundidad marginal binomial de media $c=nL/G$. Si $L/G$ es pequeño y $n$ grande con $c$ fijo,
+Consideremos una referencia circular ideal de $G$ posiciones y $n$ lecturas independientes de longitud fija $L$, donde $1\le L\le G$. Una lectura comienza en una posición escogida uniformemente y cada una de sus bases se alinea perfectamente. Para una posición fija $j$, exactamente $L$ de los $G$ posibles inicios cubren esa posición. Cada lectura la cubre con probabilidad $q=L/G$.
+
+Sea $Z_i$ el indicador de que la lectura $i$ cubre $j$. La profundidad aleatoria es $D=\sum_i Z_i$; por independencia de inicios, $D$ sigue una binomial de parámetros $n,q$ con media $c=nq$. La probabilidad de no observar la posición es la de que ninguna lectura la cubra:
 
 $$
-P(D=0)=(1-L/G)^n\longrightarrow e^{-c}.
+P(D=0)=(1-q)^n.
 $$
 
-Amplitud esperada a una lectura es $1-e^{-c}$ en aproximación de Poisson. Profundidades vecinas pueden estar correlacionadas por solapamiento.
+En el régimen $q=c/n$ con $c$ fijo, usamos el límite exponencial:
+
+$$
+\begin{aligned}
+\log P(D=0)&=n\log(1-c/n)\\
+&\longrightarrow -c.
+\end{aligned}
+$$
+
+La última relación se obtiene de $\lim_{x\to0}\log(1-x)/x=-1$. Por continuidad de la exponencial, $P(D=0)\to e^{-c}$. La probabilidad de una o más observaciones tiende a $1-e^{-c}$.
+
+La amplitud de una realización es la media de los indicadores de cobertura. Por linealidad de la esperanza, su esperanza es la media de las probabilidades marginales y, por simetría circular, éstas son iguales. No se requiere que posiciones vecinas sean independientes para esta identidad: las lecturas producen solapamientos y correlación entre ellas. La simulación U02 verifica el balance exacto de bases sin afirmar que todos los experimentos producirán la misma amplitud.
 
 ### 5. Umbral de cobertura
 
-Bajo Poisson de media $c$, para entero positivo $k$,
+En la aproximación de Poisson de media $c$, la probabilidad de profundidad entera $d\ge0$ es
 
 $$
-P(D\ge k)=1-e^{-c}\sum_{j=0}^{k-1}\frac{c^j}{j!}.
+P(D=d)=e^{-c}\frac{c^d}{d!}.
 $$
 
-Con $c=3$, amplitud a una lectura aproximadamente 0,9502 y a dos 0,8009. Media 3 no significa mínimo 3. No modela sesgo de GC, límites lineales, amplificación ni mapeabilidad desigual.
+El factorial $d!$ cuenta el producto de los enteros positivos hasta $d$ y $0!=1$. La amplitud esperada al umbral $k$ se obtiene del evento complementario:
+
+$$
+P(D\ge k)=1-e^{-c}\sum_{d=0}^{k-1}\frac{c^d}{d!}.
+$$
+
+Para $c=3$, el umbral 1 da $1-e^{-3}\approx0{,}9502$; el umbral 2 da $1-4e^{-3}\approx0{,}8009$. En el tercero se añade el término $9/2$ a la suma acumulada, y la amplitud baja aproximadamente a 0,5768. Observa en la figura que exigir más observaciones disminuye la fracción cubierta, manteniendo fija la media.
+
+Para $c=0$ la amplitud esperada es cero para cualquier umbral positivo. A profundidad media creciente, las curvas tienden a uno, pero describen un modelo sin sesgo. No modelan composición GC, límites lineales, amplificación desigual ni mapeabilidad variable.
 
 ### 6. Error esperado y volumen útil
 
-Para probabilidades de error $p_i$, el número esperado de bases erróneas es $\sum_i p_i$ por linealidad. Una lectura de 100 bases Q20 tiene un error esperado, no exactamente uno. El cálculo nominal $B/G$ puede incluir bases recortadas, no mapeadas o excluidas.
+Para cada base $i$, el evento de error tiene probabilidad estimada $p_i$. Sea $E_i$ su indicadora. El total de errores es $E=\sum_i E_i$ y su esperanza es
+
+$$
+\mathbb E[E]=\sum_i p_i.
+$$
+
+Por linealidad no se exige independencia. Para 100 bases Q20, la esperanza es uno; no significa que cada lectura contenga exactamente un error. Si además fueran independientes, la probabilidad de al menos uno sería $1-(0{,}99)^{100}\approx0{,}634$. Con dependencia, el valor puede cambiar.
+
+Distingue el total bruto de bases $B$, las bases retenidas tras recorte, las alineadas y las finalmente aceptadas por la política de profundidad. El cociente nominal $B/G$ no sustituye la media observada. Una calidad alta no garantiza cobertura si no hay lecturas ni garantiza mapeo correcto en regiones repetidas.
 
 ## Nivel avanzado
 
 ### 7. Heterogeneidad
 
-Perfiles (0,0,4,4) y (2,2,2,2) comparten media 2, amplitudes 1/2 y 1. Por convexidad de la exponencial, para Poisson local de medias distintas, el promedio de probabilidades de cero es al menos la probabilidad predicha por la media global. No extrapolar a un mínimo clínico.
+Dos perfiles $(0,0,4,4)$ y $(2,2,2,2)$ tienen media 2. El primero cubre sólo la mitad al umbral uno y el segundo toda la región. El problema también aparece en modelos probabilísticos de profundidad desigual. Si cada posición tiene una distribución Poisson con media local $c_j$, la fracción esperada de posiciones cero es el promedio de $e^{-c_j}$.
+
+Como la segunda derivada de $e^{-x}$ es $e^{-x}>0$, es convexa. La desigualdad de Jensen (M05/A01) afirma que el promedio de los valores de una función convexa es al menos el valor de la función en el promedio. Aplicada aquí:
+
+$$
+\frac{1}{G}\sum_j e^{-c_j}
+\geq e^{-\frac{1}{G}\sum_j c_j}.
+$$
+
+Por ello, heterogeneidad puede aumentar la fracción esperada de posiciones cero respecto de la predicción uniforme. Ejemplo artificial con dos regiones del mismo tamaño, medias 0 y 4: amplitud esperada $\frac12(1-e^{-4})\approx0{,}491$. Si ambas tienen media 2, la amplitud esperada es $1-e^{-2}\approx0{,}865$. Ambas conservan media global 2. No interpretar el modelo como un mínimo de suficiencia para uso clínico.
 
 ### 8. Aplicación biológica
 
-Una región artificial de baja cobertura no permite decidir ausencia de variante o expresión. Ausencia de evidencia no es evidencia de ausencia. M09 y M10 introducirán modelos de inferencia.
+**Caso aplicado: auditar evidencia en una región genómica sintética.** Una región de 100 bases se divide en dos mitades. La primera tiene profundidad 4 en cada posición; la segunda, profundidad cero. Se observaron 200 bases alineadas, con media 2 y amplitud 50 %. El modelo uniforme con media nominal 2 habría predicho 86,5 % de amplitud. La diferencia no demuestra por sí sola una causa técnica determinada.
+
+Se compara la profundidad por posición con calidad de mapeo y base, contenido de la referencia, repetición, selección de biblioteca y controles. Se distingue la fracción de la región efectivamente observada del modelo esperado; se reportan los ceros y se prueba sensibilidad a los filtros documentados. En la mitad no cubierta no se puede descartar una variante porque no se observaron sus bases. Se necesitaría evidencia adicional, sin presuponer que toda ausencia de señal corresponde a ausencia molecular.
+
+M09 desarrolla inferencia sobre variantes y M10 sobre expresión. La lección establece una condición previa: caracterizar la información observada y sus límites, sin tomar decisiones sobre diagnóstico o tratamiento.
 
 ### 9. Transferencia
 
@@ -102,7 +162,7 @@ Compara amplitud observada con ideal Poisson y explica discrepancias por supuest
 
 ### 11. Práctica guiada
 
-2 millones de lecturas de 100 bases y referencia de 100 millones: nominal 2×. Poisson ideal predice amplitud próxima a 0,865.
+Dos millones de lecturas de 100 bases proporcionan 200 millones de bases brutas. Al dividir por una referencia de 100 millones, la profundidad nominal es 2. Bajo el supuesto circular, uniforme, independiente y sin pérdidas, la amplitud a una lectura se aproxima a $1-e^{-2}=0{,}8647$. No obtuvimos un resultado de alineamiento: sólo predijimos una media bajo hipótesis. Si se retiene la mitad de las bases en una región del mismo tamaño, la profundidad nominal de bases retenidas sería 1, pero todavía habría que medir su distribución.
 
 ### 12. Práctica independiente
 

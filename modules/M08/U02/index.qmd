@@ -17,7 +17,11 @@ title: "Lecturas, calidad probabilística y cobertura"
 
 ## Síntesis y transferencia
 
-Distinguir lectura simple, par, fragmento y orientación; Calcular bases, solapamiento y N50; Interpretar distribuciones de longitud y dependencia; Distinguir calidad, volumen, profundidad y amplitud; Derivar cobertura esperada bajo muestreo uniforme; Interpretar sesgo y regiones sin información. Verifica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+Un par de lecturas proviene del mismo fragmento. Los intervalos pueden solaparse o dejar un hueco; el volumen de bases no es el número de posiciones distintas. N50 pondera longitudes por bases, mientras que la mediana pondera cada lectura por igual.
+
+La calidad Phred expresa incertidumbre estimada de las bases; no mide localización. La profundidad media cuenta bases observadas por posición y la amplitud mide la fracción que alcanza un umbral. Un modelo uniforme Poisson aproxima la amplitud esperada, pero la heterogeneidad, los filtros y la correlación espacial obligan a revisar la distribución real, incluidos los ceros.
+
+Contrasta dos perfiles con igual media y diferente amplitud. Ejecuta la [simulación U02](../lab.qmd#u02), conserva la semilla y verifica el balance; luego cambia sólo la semilla para distinguir una identidad exacta de una predicción probabilística. Consulta el [repaso](../review.qmd).
 
 <!-- study-navigation:start -->
 

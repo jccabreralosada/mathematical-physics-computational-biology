@@ -112,7 +112,8 @@
     "samtools_coverage",
     "samtools_docs",
     "sanger1977",
-    "trimmomatic_docs"
+    "trimmomatic_docs",
+    "xiong2006"
   ],
   "project_ids": [
     "M08.P01"
@@ -300,5 +301,5 @@
     }
   ],
   "status": "in_review",
-  "content_version": "0.1.0"
+  "content_version": "0.2.0"
 }

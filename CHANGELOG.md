@@ -123,3 +123,8 @@
 ## 2026-12-23 — auditoría transversal de profundidad y primera ampliación
 - Cribado de 142 lecciones M01–M12; ampliación inicial de cinco lecciones señaladas, notación explícita, aplicaciones desarrolladas, figura M12 con corridas identificadas y leyenda por lote.
 - Criterio editorial reforzado de aplicaciones; plan de revisión de las 137 lecciones restantes, sin alterar currículo, horas, IDs ni estado in_review.
+
+## 2026-12-23 — auditoría transversal, etapa 2: lote 2a M08.U01–U02
+- Inventario estructural de las 142 lecciones y 119 páginas complementarias M01–M12; tracker por ID, sin atribuir cierre académico.
+- Cuatro lecciones M08 ampliadas con mecanismos, demostraciones, casos aplicados, control de supuestos y prácticas razonadas; síntesis, formulario, recursos y laboratorio reforzados.
+- Currículo y progreso intactos; M13/M14 no iniciados. Pendientes restantes documentados en revisión de etapa 2.
