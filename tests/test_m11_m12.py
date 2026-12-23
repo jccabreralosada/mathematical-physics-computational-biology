@@ -102,6 +102,16 @@ class M11Tests(unittest.TestCase):
         self.assertEqual(s.project(),s.project())
 
 class M12Tests(unittest.TestCase):
+    def test_level_heading_separation(self):
+        from pathlib import Path
+        root=Path(__file__).resolve().parents[1]/'modules'/'M12'
+        paths=list(root.glob('U*/L*.qmd'))
+        self.assertEqual(len(paths),10)
+        for path in paths:
+            for level in ('fundamental','riguroso','avanzado'):
+                self.assertRegex(path.read_text(),rf'\n\n## Nivel {level}\n',str(path))
+
+
     def test_mass(self):
         self.assertAlmostEqual(p.neutral_mass('AG'),146.069143)
         self.assertAlmostEqual(p.mz(1000,2),501.007276)
@@ -138,6 +148,19 @@ class M12Tests(unittest.TestCase):
         self.assertAlmostEqual(p.dia_cycle(400,40,.2,.08,.2)[1],1.2)
         self.assertEqual(p.dia_cycle(5,10,0,.1)[0],1)
         with self.assertRaises(ValueError):p.dia_cycle(400,0,.1,.05)
+
+    def test_peak_matching_and_decoy_sensitivity(self):
+        self.assertEqual(p.match_peaks([100,100.04,200],[100.02,200.01],.03),[(100,100.02),(200,200.01)])
+        self.assertEqual(p.match_peaks([3,2,1],[1,2,3],.01),[(1,1),(2,2),(3,3)])
+        self.assertEqual(p.match_peaks([1],[],.01),[])
+        with self.assertRaises(ValueError): p.match_peaks([1],[1],0)
+        psms=[(101.,True)]+p.fixture()[0]
+        q,_=p.qvalues(psms)
+        self.assertEqual(sum(not d and v<=.01 for (_,d),v in zip(psms,q)),0)
+        q1,stats1=p.qvalues([(3.,False),(2.,True),(2.,False)])
+        q2,stats2=p.qvalues([(2.,False),(2.,True),(3.,False)])
+        self.assertEqual(stats1,stats2)
+        self.assertEqual(q1,list(reversed(q2)))
 
     def test_fdr(self):
         q,table=p.qvalues(p.fixture()[0])

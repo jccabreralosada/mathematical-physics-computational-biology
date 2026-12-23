@@ -2,13 +2,13 @@
 id: "M12.U03.L02"
 title: "FDR de identificación y estrategia target-decoy"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M12.U03.L01"]
 objectives: [{"id": "M12.U03.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir FDR de PSM, péptido y proteína"}, {"id": "M12.U03.L02.O02", "level": "rigorous", "critical": true, "description": "Calcular estimador target-decoy y q-value"}, {"id": "M12.U03.L02.O03", "level": "advanced", "critical": false, "description": "Identificar supuestos y separación de FDR diferencial"}]
-sources: ["ebi_prot", "fragpipe_docs", "diann_docs"]
+sources: ["ebi_prot", "fragpipe_docs", "diann_docs", "elias2007", "lin2022"]
 assets: ["assets/m12/l06.png"]
 labs: ["M12.LAB03"]
 disease_gates: []
@@ -35,59 +35,86 @@ bibliography: "../../../references/references.bib"
 ## Nivel fundamental
 
 ### 1. Motivación
-Controlar falsos descubrimientos de identificación requiere estimar cuántos hits objetivo son espurios. Target-decoy (objetivo-señuelo) usa secuencias sin correspondencia biológica prevista para modelar coincidencias erróneas.
+
+Después de elegir el mejor candidato, una parte de los PSM puede ser incorrecta. Sea R el número de objetivos aceptados y V el de incorrectos entre ellos (desconocido en datos reales). La proporción de falsos descubrimientos es $V/\max(R,1)$; FDR es su esperanza sobre experimentos bajo un procedimiento definido. Una FDR del 1 % no es probabilidad de error del 1 % de cada hit ni garantía de que en cada lista exactamente 1 de 100 sea falso. A diferencia de una etiqueta verdadera, una secuencia señuelo (decoy) se diseña para modelar coincidencias aleatorias.
 
 ### 2. Competencia
-Una estrategia típica compara mejor coincidencia objetivo y señuelo por espectro. Se espera que falsos objetivos y señuelos sean comparables bajo nulidad, considerando tamaños de espacios.
-![Curvas de FDR estimada y q-value por umbral de identificación.](../../../assets/m12/l06.png){fig-alt="Curvas de FDR estimada y q-value por umbral de identificación."}
+
+En competencia target-decoy concatenada, cada espectro compite por mejor objetivo y mejor señuelo; se retiene un ganador. Construir señuelos (p. ej. inversión o barajado condicionado) conservando características relevantes de candidatos y controlando solapamiento con objetivos. Bajo nulidad, si falsos objetivos y señuelos son intercambiables, tienen oportunidades iguales de ganar. No basta igual tamaño de bases: digestión, modificaciones, composición y calibración deben ser comparables. Evitar contar simultáneamente los dos ganadores o usar señuelos como resultados reales [@elias2007].
+
+![Curvas FDR y q-value frente a score mínimo del fixture; línea de referencia 1 %.](../../../assets/m12/l06.png){fig-alt="Eje horizontal score mínimo decreciente; FDR estimada inicialmente alta por pocos objetivos y corrección +1, baja al acumular objetivos y sube al entrar señuelos. q-value suavizado y línea discontinua al uno por ciento."}
+
+No leer la curva como precisión del instrumento; representa conteos artificiales según el umbral.
 
 ## Nivel riguroso
 
 
 ### 3. Estimador docente
-Con objetivos T y señuelos D sobre umbral, bases de igual oportunidad y competencia válida:
+
+Para score mayor mejor, $T(s)$ y $D(s)$ cuentan ganadores objetivo y señuelo con score al menos s. Bajo oportunidades iguales, el conteo D aproxima la cantidad desconocida de objetivos incorrectos. Se usa el estimador docente con corrección de una unidad:
 $$
-\widehat{\mathrm{FDR}}(s)=\frac{D(s)+1}{\max(T(s),1)}.
+\widehat{\mathrm{FDR}}(s)=\min\left(1,\frac{D(s)+1}{\max(T(s),1)}\right).
 $$
-El +1 es corrección conservadora frecuente; no fórmula universal de todos los motores. Si T=100, D=2, estimación 3 %. No significa que cada objetivo tenga 3 % de error.
+La cota superior evita fracciones superiores a uno. Con T=100 y D=2, resulta 0,03. Con T=0 no hay objetivos a reportar; el código usa valor uno como convención. El +1 evita estimar cero cuando ningún señuelo pasó; la validez formal de la regla exige condiciones estadísticas sobre signos de errores (no se demuestra sólo por igualdad de tamaños). Lin et al. discuten la corrección y muestran que incluso la competencia a nivel PSM puede producir estimaciones sesgadas en la práctica [@lin2022]. No es fórmula de todo motor. Con oportunidades diferentes o múltiples señuelos por objetivo se necesita una estrategia específicamente justificada, no una multiplicación arbitraria.
 
 ### 4. q-value
-Para score mayor mejor, q-value de hit es mínimo FDR estimado entre umbrales que lo incluyen. Orden descendente y mínimo acumulado desde el final produce valores monótonos. Resolver empates juntos para evitar arbitrariedad.
+
+Para un objetivo de score s, los umbrales observados $t\le s$ lo incluyen. Se asigna
+$$
+q(s)=\min_{t\le s}\widehat{\mathrm{FDR}}(t).
+$$
+Ordenar score descendente, sumar conteos conjuntamente en cada empate y calcular el mínimo acumulado desde el umbral más permisivo hacia el más estricto. Si s aumenta, el conjunto de umbrales que incluye el hit sólo puede crecer, y el mínimo no aumenta; así los mejores scores tienen q no mayor. Aceptar objetivos con q menor o igual a nivel elegido antes de evaluar resultados; no reportar señuelos. q-value es mínimo nivel estimado del conjunto que incluye el hit, no probabilidad posterior de error local. Los empates entre PSM ya ganadores deben entrar juntos; los empates entre candidatos de un mismo espectro se resuelven por una regla de competencia predefinida.
 
 ### 5. Niveles
-FDR al nivel PSM no garantiza 1 % al nivel proteína o PTM. Consolidación de múltiples PSM y proteínas compartidas cambia unidad de inferencia.
+
+El nivel de error depende de la unidad. A nivel PSM, 10 espectros del mismo péptido son 10 hipótesis; al consolidarlos se convierten en una sola secuencia. Ejemplo artificial: 100 PSM correctos del mismo péptido y uno incorrecto de otro: FDP de PSM 1/101, pero FDP de péptidos 1/2. No es un estimador ni una situación típica, sólo demuestra que controlar una unidad no basta para otra. Incluir grupos proteicos cambia además las relaciones péptido-proteína. Reportar procedimientos específicos para péptido, grupo proteico y localización de PTM, con sus denominadores. El cálculo de este módulo es de PSM, no implementa FDR de proteínas.
 
 ### 6. Ejemplo
-Umbrales con (T,D)=(20,0),(100,0),(200,5): FDR 5 %, 1 %, 3 %. Smoothing de q-value hace primeros hits q=1 % según estimador. Con muestras pequeñas estimación inestable.
+
+Para tres umbrales de mayor a menor:
+
+| Umbral | T | D | FDR estimada | q |
+|---|---:|---:|---:|---:|
+| 100 | 20 | 0 | 5 % | 1 % |
+| 90 | 100 | 0 | 1 % | 1 % |
+| 80 | 200 | 5 | 3 % | 3 % |
+
+En sentido inverso, mínimo 3 %, luego 1 %, luego 1 %. A 1 % se acepta la lista de 100 objetivos de score ≥90. La corrección exige al menos 100 objetivos para 1 % aun con D=0. Si entra un señuelo a score 95, a umbral 90 se obtiene 2 %, no 1 %. El valor fluctúa, especialmente en conjuntos pequeños; no forzar aceptación de un péptido de interés.
+
 ## Nivel avanzado
 
 
 ### 7. Diferencial
-FDR de identificación responde a existencia/identidad de péptido; BH en abundancia diferencial responde a contraste de grupos. Dos etapas no son intercambiables.
+
+Identificación: hipótesis de identidad de espectro o péptido. Análisis diferencial: hipótesis de no cambio de abundancia en población/diseño; p-valores por proteína, ajuste BH (M05 y U04). Aplicar 1 % de FDR de identificación y 5 % de BH diferencial no significa 6 %, 0,05 % ni una probabilidad conjunta conocida. Diferentes universos, dependencia, selección y estimandos. Registrar filtros, familia final, criterios de exclusión; no interpretar q de identificación como p de cambio.
 
 ### 8. Aplicación
-Un péptido de interés encontrado con FDR global bajo aún necesita evidencia espectral y calidad; no evaluar hipótesis clínicas con un score.
+
+**Caso artificial de péptido de una proteína de señalización.** En un conjunto de 600 objetivos y 5 señuelos a un umbral elegido con el protocolo, FDR estimada 6/600=1 %. El péptido de interés está en la lista; su espectro tiene cinco fragmentos compatibles, pero cuatro son compartidos por dos candidatos y el diagnóstico del sitio no se observa. Aunque la lista cumple el criterio, la hipótesis de isoforma específica sigue ambigua. En un subgrupo de 20 PSM modificados con un señuelo, estimador del subgrupo sería 2/20=10 %, no el 1 % global; es un diagnóstico ilustrativo y pequeño, no control formal del subconjunto seleccionado. Asegura competencia y umbral propios para un análisis preespecificado, revisa masas, fragmentos diagnósticos, blancos y evidencia independiente. Si en seis donantes cambia señal, analizar contraste y covariables por separado. No aceptar por importancia biológica de un hit ni convertir una lista exploratoria en diagnóstico.
 
 ### 9. Transferencia
-Contrasta FDR target-decoy con BH de M05 y DE de M10. Verifica cálculo agrupando empates.
+
+Contrasta q-value de PSM con BH de M05/M10. Cambia un señuelo a score alto y repite la tabla; verifica que reordenar filas empatadas no modifique resultados.
 
 ### 10. Lecturas y evidencia
 
-[@ebi_prot] · [@fragpipe_docs] · [@diann_docs]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+[@elias2007] · [@lin2022] · [@ebi_prot] · [@fragpipe_docs] · [@diann_docs]. Véase [recursos](../resources.qmd) para distinción entre el artículo original y la corrección docente.
 
 ## Práctica y cierre
 
 
 ### 11. Práctica guiada
-200 objetivos y un señuelo: $(1+1)/200=0,01$.
+
+200 objetivos y un señuelo: $(1+1)/200=0,01$. Con igual T y cinco señuelos, 3 %. Son estimaciones de conjuntos, no probabilidades individuales.
 
 ### 12. Práctica independiente
-T=50, D=0; ¿FDR estimada 0? ¿por qué?
+
+T=50, D=0; ¿FDR estimada 0? Si nuevo umbral reúne T=100, D=0 y otro T=150, D=3, calcula q para los tres.
 
 <details>
 <summary>Solución razonada</summary>
 
-corrección da 1/50=2 %. Cero señuelos observados no prueba error cero.
+FDR estimadas 2 %, 1 % y 2,667 %; mínimos desde el final: 1 %, 1 %, 2,667 %. El umbral de 100 objetivos cumple 1 %. Si se selecciona sólo una proteína después, este q global no controla automáticamente ese subconjunto.
 
 </details>
 

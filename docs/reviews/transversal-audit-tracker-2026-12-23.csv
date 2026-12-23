@@ -135,9 +135,9 @@ M12.U01.L01,"Estructura de proteínas, dominios y representación",ok,ok,ampliac
 M12.U01.L02,"Plegamiento, energía libre y modificaciones postraduccionales",ok,ok,ampliacion_lote_2j,cierre_academico_global_y_revision_integral_de_fuentes
 M12.U02.L01,"LC-MS/MS, péptidos, masa y fragmentación",ok,ok,ampliacion_lote_2j,cierre_academico_global_y_revision_integral_de_fuentes
 M12.U02.L02,"DDA, DIA y estrategias de adquisición",ok,ok,ampliacion_lote_2j,cierre_academico_global_y_revision_integral_de_fuentes
-M12.U03.L01,"Coincidencia de péptidos, puntuación y grupos de proteínas",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M12.U03.L02,FDR de identificación y estrategia target-decoy,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
+M12.U03.L01,"Coincidencia de péptidos, puntuación y grupos de proteínas",ok,ok,ampliacion_lote_2k,cierre_academico_global_y_revision_integral_de_fuentes
+M12.U03.L02,FDR de identificación y estrategia target-decoy,ok,ok,ampliacion_lote_2k,cierre_academico_global_y_revision_integral_de_fuentes
 M12.U04.L01,"Cuantificación proteica, normalización y faltantes",ok,ok,ampliacion_lote_1,cierre_academico_global_y_revision_integral_de_fuentes
-M12.U04.L02,Abundancia diferencial y replicación biológica,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M12.U05.L01,Predicción estructural AlphaFold y confianza,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M12.U05.L02,Proyecto proteómico y evidencia estructural reproducible,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
+M12.U04.L02,Abundancia diferencial y replicación biológica,ok,ok,ampliacion_lote_2k,cierre_academico_global_y_revision_integral_de_fuentes
+M12.U05.L01,Predicción estructural AlphaFold y confianza,ok,ok,ampliacion_lote_2k,cierre_academico_global_y_revision_integral_de_fuentes
+M12.U05.L02,Proyecto proteómico y evidencia estructural reproducible,ok,ok,ampliacion_lote_2k,cierre_academico_global_y_revision_integral_de_fuentes

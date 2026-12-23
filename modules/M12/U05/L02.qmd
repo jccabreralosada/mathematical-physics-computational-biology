@@ -2,13 +2,13 @@
 id: "M12.U05.L02"
 title: "Proyecto proteómico y evidencia estructural reproducible"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M12.U05.L01"]
 objectives: [{"id": "M12.U05.L02.O01", "level": "fundamental", "critical": true, "description": "Construir un flujo de identificación y abundancia artificial"}, {"id": "M12.U05.L02.O02", "level": "rigorous", "critical": true, "description": "Comprobar FDR, diseño, efectos y coordenadas"}, {"id": "M12.U05.L02.O03", "level": "advanced", "critical": false, "description": "Elaborar informe con procedencia y límites"}]
-sources: ["pride_db", "uniprot_kb", "pdb101", "alpha_faq", "ebi_prot"]
+sources: ["pride_db", "uniprot_kb", "pdb101", "alpha_faq", "ebi_prot", "pride_px"]
 assets: ["assets/m12/l10.png"]
 labs: ["M12.LAB05"]
 disease_gates: []
@@ -35,59 +35,84 @@ bibliography: "../../../references/references.bib"
 ## Nivel fundamental
 
 ### 1. Motivación
-Proyecto integra péptidos teóricos, puntuaciones ficticias target-decoy, intensidades de donantes artificiales y coordenadas/PAE simuladas. No es procesamiento de espectros de pacientes ni predicción AlphaFold real.
+
+El proyecto combina tres etapas didácticas independientes: identificación de espectro con scores ficticios, abundancia diferencial de 24 proteínas de 12 donantes sintéticos y geometría/confianza con coordenadas y matriz PAE artificiales. No hay correspondencia empírica entre PSM y proteínas de la simulación. La pregunta es cómo auditar evidencia de identidad, cambio y estructura sin convertirlas en un único score. Define de antemano unidades, umbrales (1 % de q de PSM, 5 % BH en contrastes), semilla, criterios de matriz y qué se reportará, incluso si no se cumple el resultado esperado. Recupera U01–U05 y modelos lineales/pruebas de M05.
 
 ### 2. Datos públicos
-PRIDE almacena conjuntos proteómicos y metadatos. UniProt permite revisar secuencia y evidencia; PDB-101 y EMBL-EBI ofrecen formación. Registrar acceso, versión, licencia y diseño antes de usar datos públicos; no descargar datos controlados.
-![Flujo de espectros, identificación, abundancia y evidencia estructural separados.](../../../assets/m12/l10.png){fig-alt="Flujo de espectros, identificación, abundancia y evidencia estructural separados."}
+
+PRIDE archiva conjuntos proteómicos y metadatos; para datos MS liberados, ProteomeXchange asigna accesiones PXD. Una accesión identifica el conjunto, no certifica que su diseño responda a nuestra pregunta. Registrar especie, preparación, digestión, adquisición, base de secuencias y versión, software y parámetros, número de sujetos, condición y lote; verificar asociación corrida–sujeto y requisitos de acceso/uso. UniProt da secuencia y evidencia; PDB informa estructuras experimentales y modelos depositados con procedencia; AlphaFold DB distribuye predicción. No descargar datos controlados ni motores para este proyecto. Los datos sintéticos pueden reproducirse sin red.
+
+![Flujo docente de evidencias: identificación, intensidad y estructura.](../../../assets/m12/l10.png){fig-alt="Cuatro pasos numerados en dos filas: espectros artificiales, PSM y FDR, intensidad y modelo, estructura y confianza. Las flechas indican orden de exposición, no prueba causal ni vínculo empírico entre datos."}
+
+Se conservan los objetos separados: scores, intensidades y PAE no se convierten entre sí.
 
 ## Nivel riguroso
 
 
 ### 3. Criterios
-Separar identificación y contraste estadístico, con estimador de FDR a nivel PSM:
+
+Ejecuta el fixture con el modelo del [laboratorio](../lab.qmd#u05). Scores mayores son mejores. Para los umbrales t observados, con competencia ya supuesta:
 $$
-q(s)=\min_{t\le s}\frac{D(t)+1}{\max(T(t),1)}
+q(s)=\min_{t\le s}\min\left(1,\frac{D(t)+1}{\max(T(t),1)}\right).
 $$
-para scores mayores mejores, umbrales observados que incluyen el hit. En proyecto, puntuaciones artificiales permiten probar monotonicidad y empates, no calibración real.
+Los primeros 120 objetivos tienen scores 100 a 88,1; antes del primer señuelo, estimador 1/120=0,00833. Al ampliar a score 88, entra un señuelo, estimador 2/120=0,01667. A 87,9 entra un objetivo, estimador 2/121=0,01653, y los umbrales posteriores incluyen otros señuelos. El q del objetivo de score 88,1 queda 0,00833; hay 120 objetivos aceptados a 0,01. Control: agregar un señuelo de score 101 eleva el numerador a 2 antes del umbral 88,1 y hace que ningún umbral del fixture llegue al 1 %. Verifica empates, que el q no disminuya al bajar score y que no se cuenten señuelos como aceptados. Este control de código no demuestra calibración FDR real.
 
 ### 4. Abundancia
-Doce sujetos balanceados en dos lotes y condiciones; intensidades log2 artificiales de 24 proteínas con efectos conocidos. Modelo lineal con lote y condición; p-valores t bajo supuesto normal y ajuste BH. Faltantes se agregan como sensibilidad y no se reemplazan por cero.
+
+El generador usa dos condiciones (0/1), dos lotes (0/1), tres donantes independientes por celda y 24 proteínas artificiales. Modelo en log2: intercepto por proteína, efecto de condición +1,4 para P00–P02, −1,4 para P03–P05 y cero restante, lote +0,7 y ruido normal de desviación 0,20. Ajuste OLS por proteína con intercepto, condición y lote; rango 3 y grados residuales 9, p bilateral t, después BH por 24. El código puede recuperar efectos dentro del ruido, no exactamente los parámetros. Compara P00 con P06 y registra coeficiente, SE, intervalo marginal, p y ajustado. Con condición=lote el diseño pierde rango: no interpretar coeficientes separados. Añade faltante sólo en una copia y describe cómo cambian cobertura/grados libres; el modelo base exige observaciones completas y no inventa ceros. Repetir semilla es sensibilidad a realización, no validación externa.
 
 ### 5. Estructura
-Calcular contactos, distancias y RMSD de coordenadas artificiales; visualizar PAE simulada. No atribuir coordenadas a una proteína real ni representar score como resultado AlphaFold.
+
+Con coordenadas artificiales A=((0,0,0),(1,0,0),(1,2,0)) y B=((0,0,0),(1,0,0),(1,5,0)) ya alineadas, desplazamientos 0,0,3 dan RMSD $\sqrt3$ Å. Distancias de A son 1, 2 y $\sqrt5$; con umbral 2 se identifican (0,1) y (1,2). Tras trasladar todo por el mismo vector, contactos idénticos: control de invariancia. PAE ilustrativa de 10×10 con bloques de cinco, interior 3 Å y cruzado 22 Å; diagonal cero. Promedio por bloques sin diagonal separa confianza relativa y local bajo la convención ilustrativa. Nunca denominarla predicción AlphaFold.
 
 ### 6. Reporte
-Documentar conteos de identificaciones, método y familia de pruebas, efecto de condición, genes/proteínas simulados, calidad, parámetros, versión, semillas y limitaciones.
+
+El informe debe permitir a otro lector reproducir la pregunta y resultados: semilla, versión de Python/paquetes, datos generados, manifiesto de 12 sujetos, parámetros (umbral, familia de contrastes, unidad y modelo), conteo de objetivos/señuelos, tabla por proteína, diagnóstico de diseño, mapa con unidades/orientación, y límites. Documentar cambios de sensibilidad por separado, no sobrescribir resultados centrales.
+
+| Objeto | Resultado de referencia | Control |
+|---|---:|---|
+| Objetivos aceptados | 120 | señuelo adicional alto |
+| Proteínas probadas | 24 | universo fijo |
+| Grados libres | 9 | rango del diseño |
+| BH ≤ 0,05 | 6 | semilla 42 |
+| RMSD | 1,732 Å | correspondencias |
+
+No resumir un fracaso de control como evidencia positiva. Los resultados numéricos provienen del código docente, no de muestras de pacientes.
+
 ## Nivel avanzado
 
 
 ### 7. Herramientas
-MaxQuant/FragPipe/DIA-NN y ChimeraX: documentación y entradas/salidas como extensión opcional sujeta a licencia; el laboratorio usa código docente sin descargar motores ni modelos. Diferenciar resultado teórico y observado.
+
+Un pipeline profesional podría usar FragPipe/MaxQuant, DIA-NN según adquisición, análisis diferencial con métodos adecuados y visualización ChimeraX; verificar formatos, versiones, licencias, documentación y parámetros. No asumir que motores producen scores comparables ni que procesan indistintamente todo tipo de adquisición. El proyecto local usa código Python y no invoca esos servicios ni solicita GPU. Documentación PRIDE, UniProt, PDB y AFDB sirven para planificar procedencia; no adjudicamos un registro real a nuestros scores.
 
 ### 8. Aplicación
-Unir un cambio proteico con función propuesta por estructura requiere evidencia independiente; no extrapolar a terapia ni enfermedad.
+
+**Caso de interpretación de una hipótesis inmunitaria ficticia.** Un supuesto grupo proteico asociado a señalización muestra razón estimada 2,64 después de ajustar lotes. Sus PSM globales cumplen 1 % de q, pero los péptidos sólo son compartidos entre dos homólogos; por tanto el cambio se atribuye al grupo, no a una de sus isoformas. Una predicción hipotética tiene pLDDT local 90 y PAE entre módulos 22 Å, así que no adjudicamos el cambio a reorientación. Si una proteína de control está estable y los dos péptidos únicos que se miden posteriormente son discordantes (razones 1,0 y 2,6), revisar localización, modificación e interferencia, no promediar sin justificar. Diseñar medición independiente en nuevos donantes, evaluar identidad con péptidos únicos y validar cambios estructurales/funcionales con evidencia ortogonal. Los números son escenarios docentes no enlazados empíricamente al fixture; ningún p, q o puntaje estructural prueba mecanismo, diagnóstico, terapia ni causalidad.
 
 ### 9. Transferencia
-Conecta M13 metabolómica (medición LC-MS), M16 anotación funcional y M19 integración multiómica.
+
+Conecta medición LC-MS con futuras metabolómica y anotación funcional, sin iniciar esos módulos. El patrón repetible es: unidad, hipótesis, control, incertidumbre, procedencia y límite.
 
 ### 10. Lecturas y evidencia
 
-[@pride_db] · [@uniprot_kb] · [@pdb101] · [@alpha_faq] · [@ebi_prot]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+[@pride_db] · [@pride_px] · [@uniprot_kb] · [@pdb101] · [@alpha_faq] · [@ebi_prot]. Localizadores en [recursos](../resources.qmd).
 
 ## Práctica y cierre
 
 
 ### 11. Práctica guiada
-Si T=120, D=1, FDR estimada 2/120=1,67 %. No transferir a pruebas diferenciales.
+
+T=120, D=1 da FDR estimada 2/120=1,67 %. Si 24 pruebas diferenciales dan seis seleccionadas, 6/24=25 % es fracción seleccionada, no FDR. Con el fixture, a 1 % se conservan 120 objetivos antes del primer señuelo.
 
 ### 12. Práctica independiente
-Una proteína muestra cambio alto pero sólo péptidos compartidos y PAE interdominio alta. ¿Qué reportar?
+
+Una proteína muestra cambio alto pero únicamente péptidos compartidos y PAE interdominio alta. ¿Qué reportar? ¿Qué cambia si lote coincide con condición?
 
 <details>
 <summary>Solución razonada</summary>
 
-cambio a nivel grupo proteico según evidencia, incertidumbre de identidad y orientación; no atribuir mecanismo específico sin datos adicionales.
+Cambio a nivel de grupo proteico, con incertidumbre y controles de identidad; orientación interdominio incierta. No unir como mecanismo. Si lote y condición coinciden, no existe efecto separado estimable: reportar confusión y requerir diseño balanceado u otra evidencia. El q de PSM no corrige esa confusión ni mide el cambio.
 
 </details>
 

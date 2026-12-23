@@ -72,6 +72,7 @@ Al sumar complementarios se recupera $b_k+y_{n-k}=M+2m_p$ para péptido sin modi
 
 ### 6. Ejemplo
 Péptido AG: masas de residuos 71,037114 y 57,021464 Da. Masa neutra 146,069143 Da. Ion b de A aproximadamente 72,044390; ion y de G 76,039305. Para AGK de la figura, b1=72,044390; b2=129,065854; y1=147,112804; y2=204,134268. Complementarios b1+y2=276,178658 y b2+y1=276,178658, igual a masa neutra más dos protones. b2−b1=57,021464 (G), y2−y1 también. Los números son calculados; las alturas de las cuatro barras sólo permiten distinguirlas en el diagrama. No deducir probabilidades ni eficiencias a partir de ellas.
+
 ## Nivel avanzado
 
 

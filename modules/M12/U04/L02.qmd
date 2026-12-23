@@ -2,13 +2,13 @@
 id: "M12.U04.L02"
 title: "Abundancia diferencial y replicación biológica"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M12.U04.L01"]
 objectives: [{"id": "M12.U04.L02.O01", "level": "fundamental", "critical": true, "description": "Definir contraste de intensidades por donante"}, {"id": "M12.U04.L02.O02", "level": "rigorous", "critical": true, "description": "Derivar diferencia, error estándar y ajuste BH"}, {"id": "M12.U04.L02.O03", "level": "advanced", "critical": false, "description": "Distinguir efecto, incertidumbre y confusión"}]
-sources: ["ebi_prot", "pride_db", "limma_docs"]
+sources: ["ebi_prot", "pride_db", "limma_docs", "ritchie2015"]
 assets: ["assets/m12/l08.png"]
 labs: ["M12.LAB04"]
 disease_gates: []
@@ -35,60 +35,96 @@ bibliography: "../../../references/references.bib"
 ## Nivel fundamental
 
 ### 1. Motivación
-Proteómica diferencial compara abundancia relativa estimada de proteínas o péptidos entre condiciones. Una señal estadística debe acompañarse de magnitud, calidad de identificación y diseño.
+
+La pregunta de abundancia diferencial es si el nivel relativo de una proteína o grupo proteico difiere entre condiciones en la población de interés. Una observación típica es una intensidad resumida por donante, en escala log2 tras QC; no un espectro ni un péptido tomado como sujeto. Define el estimando (diferencia de medias logarítmicas, ajustada por covariables cuando corresponda), el universo de proteínas contrastables y el origen de la identificación. Distingue contraste estadístico, tamaño de efecto, incertidumbre y relevancia biológica. Recupera media/varianza y modelo lineal de M05, faltantes de M06, diseño de M10 y señal de U04.L01.
 
 ### 2. Diseño
-Asignar lote balanceado, replicación biológica, metadatos de preparación y controles. Inyecciones repetidas no son donantes adicionales. Contraste observado puede depender de composición del tejido.
-![Efectos estimados e intervalos en proteómica artificial.](../../../assets/m12/l08.png){fig-alt="Efectos estimados e intervalos en proteómica artificial."}
+
+En diseño transversal dos grupos de donantes independientes; múltiples péptidos o inyecciones del mismo donante informan precisión técnica pero no crean nuevos sujetos. Si se toman ambos estados del mismo donante, el contraste pareado estima diferencias intra-donante y exige modelar el pareamiento. Controlar preparación, orden de corridas, lote, condición, covariables biológicas y composición celular. Balancear condiciones dentro de cada lote cuando sea posible; si se mide sólo un grupo por lote, un cambio técnico es indistinguible de condición. Evitar seleccionar o excluir muestras con base en el resultado deseado.
+
+![Efectos e intervalos marginales de 24 proteínas P00–P23 simuladas.](../../../assets/m12/l08.png){fig-alt="Eje horizontal diferencia log2 ajustada por condición, línea vertical en cero; eje vertical índice de proteína; seis efectos alejados de cero y otros cercanos."}
+
+Cada punto es un coeficiente estimado con intervalo t del 95 % no ajustado por multiplicidad. La línea cero representa ausencia de diferencia ajustada; que un intervalo no cruce cero no determina por sí solo selección BH. Los datos son sintéticos.
 
 ## Nivel riguroso
 
 
 ### 3. Diferencia
-Para log-intensidades de dos grupos independientes y varianzas finitas:
+
+Para dos grupos independientes, medias de intensidades log2 $\bar y_j$, varianzas poblacionales $\sigma_j^2$ y tamaños $n_j\ge 2$:
 $$
-\widehat\delta=\bar y_1-\bar y_0,\quad
+\widehat\delta=\bar y_1-\bar y_0,
+\qquad \operatorname{Var}(\widehat\delta)
+=\frac{\sigma_1^2}{n_1}+\frac{\sigma_0^2}{n_0}.
+$$
+La varianza de media independiente es la suma de n varianzas dividida por n al cuadrado; la covarianza entre medias es cero bajo independencia. Estimamos con varianzas muestrales $s_j^2$ de denominador $n_j-1$:
+$$
 \mathrm{SE}(\widehat\delta)=\sqrt{\frac{s_1^2}{n_1}+\frac{s_0^2}{n_0}}.
 $$
-Derivación por independencia de medias; estimación de varianzas muestrales. En escala log2, $2^{\widehat\delta}$ es razón de medias geométricas.
+Welch usa estadístico $t=\widehat\delta/\mathrm{SE}$ bajo nula de diferencia cero, y aproximación de grados de libertad
+$$
+\nu=\frac{(v_1+v_0)^2}{\frac{v_1^2}{n_1-1}+\frac{v_0^2}{n_0-1}},
+\qquad v_j=\frac{s_j^2}{n_j}.
+$$
+Bajo distribuciones aproximadamente normales independientes, intervalo marginal de nivel $1-\alpha$ es $\widehat\delta\pm t_{1-\alpha/2,\nu}\mathrm{SE}$. A tamaños pequeños, asimetría/subgrupos pueden afectar la validez. Con SE cero la prueba no es definida por esta fórmula. En escala log2, $2^{\widehat\delta}$ es razón de medias geométricas de intensidades, no razón de medias aritméticas ni de concentraciones absolutas.
 
 ### 4. Ejemplo
-Medias 10 y 11, varianzas 0,25 y 1, cuatro sujetos por grupo: efecto 1, SE $\sqrt{0,3125}\approx0,559$. Grados de libertad Welch y prueba dependen de supuestos; no fijar 1,96 automáticamente.
+
+Medias control 10 y caso 11, varianzas 0,25 y 1 respectivamente, cuatro sujetos cada una: efecto 1 (razón 2), SE $\sqrt{0,3125}=0,5590$. Los componentes $v_0=0,0625$, $v_1=0,25$ producen $\nu\approx4,41$. El estadístico es 1,789; intervalo t 95 % aproximadamente [−0,50, 2,50] (el valor crítico es aproximadamente 2,68). El efecto puntual sugiere duplicación pero el intervalo incluye cero, y es amplio en escala de razón. No interpretar ausencia de evidencia concluyente como igualdad demostrada. La incertidumbre cambia si cambia número de donantes, no por repetir diez veces una misma inyección.
 
 ### 5. Modelo
-Con lote balanceado usar matriz diseño y OLS de M05 sobre log-intensidades si adecuado; limma modera varianzas entre proteínas bajo supuestos. No aplicar voom de conteos indiscriminadamente a intensidades.
+
+Con datos balanceados entre condición $C_i$ y lote $B_i$ (0/1), para proteína g:
+$$
+y_{gi}=\beta_{g0}+\beta_{gC}C_i+\beta_{gB}B_i+\epsilon_{gi}.
+$$
+En OLS, minimizar suma de cuadrados de residuos lleva a ecuaciones normales $X^\top X\widehat\beta=X^\top y$. Para las 12 corridas del fixture, tres por combinación, las columnas son intercepto, condición y lote. Entonces
+$$
+X^\top X=\begin{pmatrix}12&6&6\\6&6&3\\6&3&6\end{pmatrix},
+\qquad \widehat\beta=(X^\top X)^{-1}X^\top y.
+$$
+Rango 3, grados residuales 12−3=9. Bajo errores independientes normales homocedásticos, $\widehat\sigma^2=\|y-X\widehat\beta\|^2/9$ y la varianza de coeficientes se estima con $\widehat\sigma^2(X^\top X)^{-1}$. La entrada de condición de la inversa es 1/3, así que su SE es $\widehat\sigma/\sqrt3$. Este equilibrio permite separar lote; si $C=B$, las columnas son iguales y rango 2, ningún algoritmo recupera ambos efectos sin información extra. Una interacción condición-lote requeriría otra columna y estimando; un ajuste aditivo no prueba ausencia de interacción.
+
+El paquete limma permite moderar varianzas residuales compartiendo información entre características [@limma_docs; @ritchie2015]. El código aquí no hace Bayes empírico, sino OLS independiente por proteína. El método voom está pensado para media-varianza de conteos, no se aplica indiscriminadamente a intensidades proteicas logarítmicas.
 
 ### 6. Multiplicidad
-BH ordena p-valores y compara con $iq/m$. Reportar ajuste por familia predefinida, faltantes, efectos e intervalos. Un volcano muestra log-ratio y evidencia estadística; no confundir eje con relevancia biológica.
+
+Con m hipótesis predefinidas y nivel q, ordena $p_{(1)}\le\cdots\le p_{(m)}$. BH elige el mayor k con $p_{(k)}\le kq/m$ y rechaza las primeras k (si ninguno cumple, ninguna). FDR se controla bajo independencia o ciertas dependencias positivas y p válidos. Los p ajustados se obtienen con mínimo acumulado inverso de $mp_{(i)}/i$, truncado a 1. Ejemplo cuatro p 0,001; 0,020; 0,040; 0,30 con q=0,05; puntos críticos 0,0125; 0,025; 0,0375; 0,05: se seleccionan dos. Ajustados 0,004; 0,040; 0,0533; 0,30. Definir universo antes del contraste; filtros ligados a p pueden invalidar inferencia. Intervalos marginales no son simultáneos ni FDR sobre intervalos. Un volcano (si se construye) pone magnitud en x y evidencia transformada en y; no hace relevante cualquier efecto pequeño significativo.
+
 ## Nivel avanzado
 
 
 ### 7. Robustez
-Comparar filtros, normalización y tratamiento de faltantes; no seleccionar método por número de hits. Si lote y condición son colineales, no hay efecto separable.
+
+Diagnósticos: rango del diseño, residuos vs ajuste, puntos influyentes, varianza desigual, dependencia, faltantes por condición/lote; examinar estabilidad ante filtrado y normalización justificados. Si dato faltante depende del valor no observado, ajuste sólo con observados puede sesgar efecto; no se resuelve por imputación universal. Si una condición se enriquece en células de un tipo, el contraste de tejido total puede reflejar composición y no regulación por célula. Para pareados, usar diferencias o modelo con efecto de donante. No convertir múltiples réplicas técnicas en mayor n. Un efecto estable ante escenarios alternativos es evidencia más robusta, no garantía causal.
 
 ### 8. Aplicación
-Proteínas asociadas a condición no son diagnóstico ni mecanismos demostrados. Requieren replicación independiente, evidencia y alcance correcto.
+
+**Caso artificial de abundancia de una proteína de respuesta inmune.** En dos lotes, medias log2 por grupo son control (10, 10,7) y caso (11,4, 12,1), con tres donantes por celda como el fixture. Contrastes dentro de lote 1,4 y 1,4; condición ajustada 1,4 (razón 2,64), lote 0,7 (razón técnica 1,62). Si sólo se observara control de lote 0 y caso de lote 1, diferencia 2,1 (4,29 veces), no separable. Supón SE de condición 0,20 y nueve grados libres en un ejemplo distinto de residual: t=7, intervalo marginal 95 % [0,948,1,852], razones [1,93;3,61]. Para selección final, aplicar BH a toda familia preespecificada de 24 proteínas; no usar este intervalo individual como sustituto. Examinar péptidos únicos, interferencia, deriva, faltantes, concordancia de controles, y comparar con ensayo independiente; si mRNA cambia, no prueba actividad proteica. La asociación no identifica mecanismo ni diagnóstico ni población clínica de estos datos ficticios.
 
 ### 9. Transferencia
-Reutiliza diseño y multiplicidad M05/M10; diferencia intensidad continua de conteos.
+
+Reutiliza diseño y multiplicidad M05/M10, distinguiendo intensidad continua y conteos. Recalcula con datos sintéticos y replica por donante, no por espectro.
 
 ### 10. Lecturas y evidencia
 
-[@ebi_prot] · [@pride_db] · [@limma_docs]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+[@ebi_prot] · [@pride_db] · [@limma_docs] · [@ritchie2015]. En [recursos](../resources.qmd) se localizan fuentes; las derivaciones y casos son propios.
 
 ## Práctica y cierre
 
 
 ### 11. Práctica guiada
-Log2 efecto −1: razón 0,5, no reducción absoluta de 1 unidad de concentración.
+
+Log2 efecto −1: razón 0,5; no reducción absoluta de 1 unidad. Para contraste pareado de tres donantes con cambios 0, 1, 2, media 1, varianza muestral 1, SE de diferencias $1/\sqrt3$. No usar seis observaciones independientes.
 
 ### 12. Práctica independiente
-Si grupos tienen medias 8 y 10, varianzas 1 cada uno, n=8 por grupo, calcula diferencia y SE.
+
+Si grupos independientes tienen medias 8 y 10, varianzas 1 cada una, n=8 por grupo, calcula diferencia, SE, Welch y razón. ¿El efecto ajustado por lote es identificable si condición=lote?
 
 <details>
 <summary>Solución razonada</summary>
 
-efecto 2, razón 4, SE 0,5. No basta para significancia ajustada a toda familia.
+Efecto 2, razón 4, SE 0,5; varianzas iguales y tamaños iguales dan 14 grados de libertad, t=4 e intervalo marginal aproximadamente [0,928,3,072]. No basta para significancia ajustada a toda familia. Si condición=lote no se identifican coeficientes separados: rediseñar o limitar la inferencia.
 
 </details>
 

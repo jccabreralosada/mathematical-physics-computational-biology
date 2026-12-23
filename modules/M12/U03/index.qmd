@@ -26,6 +26,8 @@ title: "Identificación, inferencia y FDR"
 
 ## Transferencia
 
+Contrasta candidatos compartidos y competencia de fragmentos; calcula umbral, FDR y q por empate. Explica por qué cambiar de PSM a péptido cambia la unidad de inferencia.
+
 Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u03) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
 
 <!-- study-navigation:start -->

@@ -58,6 +58,20 @@ def ppm(obs,theory):
     if not all(isfinite(x) and x>0 for x in [obs,theory]):raise ValueError('positive m/z required')
     return 1e6*(obs-theory)/theory
 
+def match_peaks(theory,observed,tolerance):
+    """Maximum count of disjoint pairs for a fixed absolute tolerance."""
+    theory,observed=sorted(theory),sorted(observed)
+    if not isfinite(tolerance) or tolerance<=0 or any(not isfinite(v) or v<=0 for v in theory+observed):
+        raise ValueError('positive finite masses and tolerance required')
+    i=j=0; pairs=[]
+    while i<len(theory) and j<len(observed):
+        diff=theory[i]-observed[j]
+        if abs(diff)<=tolerance:
+            pairs.append((theory[i],observed[j]));i+=1;j+=1
+        elif diff<0:i+=1
+        else:j+=1
+    return pairs
+
 def qvalues(psms):
     """(score, is_decoy) rows, equal opportunity T/D assumption, +1; tie groups."""
     groups=defaultdict(list)

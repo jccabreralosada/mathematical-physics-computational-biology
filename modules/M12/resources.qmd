@@ -45,12 +45,19 @@ Fuentes bibliográficas y documentación pública para fundamentar las explicaci
 - [FragPipe documentation](https://fragpipe.nesvilab.org/docs/tutorial_setup_fragpipe.html) [@fragpipe_docs].
 - [MaxQuant](https://www.maxquant.org/) [@maxquant_site].
 
+- [@xiong2006], pp. 284–285: digestión y búsqueda por masas/fragments en base teórica; ejemplos y herramientas históricas.
+- [@nesvizhskii2005], resumen sobre pérdida de identidad por péptidos compartidos.
+- [@elias2007], resumen y descripción de figuras 1–5 sobre competencia; [@lin2022], sec. 2.1.1 (corrección +1 y truncamiento) y resumen sobre niveles.
+
 ### U04 · Cuantificación y análisis diferencial
 
 - [DIA-NN documentation](https://github.com/vdemichev/diann) [@diann_docs].
 - [Proteomics: an introduction](https://www.ebi.ac.uk/training/online/courses/proteomics-an-introduction/) [@ebi_prot].
 - [@limma_docs] (referencia reutilizada de módulos anteriores).
 - [PRIDE Archive](https://www.ebi.ac.uk/pride/archive) [@pride_db].
+
+- [@lazar2016], resumen (mecanismo de faltantes, momento de agregación).
+- [@ritchie2015], sección Statistical principles (modelo lineal, factores técnicos y Bayes empírico); no implementación de limma en el fixture.
 
 ### U05 · Modelos estructurales y proyecto
 
@@ -60,6 +67,10 @@ Fuentes bibliográficas y documentación pública para fundamentar las explicaci
 - [PDB-101: Guide to Understanding PDB Data](https://pdb101.rcsb.org/learn/guide-to-understanding-pdb-data/) [@pdb101].
 - [PRIDE Archive](https://www.ebi.ac.uk/pride/archive) [@pride_db].
 - [UniProt knowledgebase](https://www.uniprot.org/) [@uniprot_kb].
+
+- [@jumper2021], resumen y evaluación CASP14; [@mariani2013], resumen sobre lDDT sin superposición.
+- [Phenix, guía de modelos predichos](https://www.phenix-online.org/version_docs/1.21rc1-5063/reference/process_predicted_model.html), explicación de umbrales de lDDT; FAQ AlphaFold DB, secciones de confianza local y posiciones relativas.
+- [@pride_px], documentación de accesiones PXD y acceso a datos publicados.
 
 ## Lectura complementaria
 

@@ -63,6 +63,7 @@ Si dos péptidos comparten ventana, fragmentos combinados complican identificaci
 
 ### 6. Control
 QC de corridas: retención, intensidad, número de identificaciones con umbral, faltantes, blancos y muestras de referencia. Comparar métricas por muestra/lote y conservar diseño. Evaluar blancos para arrastre, muestra de referencia intercalada para estabilidad de retención/señal, réplicas técnicas para precisión analítica y muestras biológicas para variabilidad entre donantes. Si un péptido aparece en 9 de 10 corridas de referencia, cobertura 0,9 (no sensibilidad clínica); si en las 10 pero con áreas muy variables, cobertura no implica precisión. Distinguir tasa de identificaciones a FDR común de exactitud de cuantificación. Randomizar/balancear orden cuando el diseño lo permita, revisar deriva y criterios de exclusión antes de interpretar diferencias.
+
 ## Nivel avanzado
 
 

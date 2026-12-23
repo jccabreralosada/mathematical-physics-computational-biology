@@ -96,4 +96,4 @@ save(f,'m12',7)
 f,a=fig();_,out,_=p.analyze();y=np.arange(24);effect=np.array([r['effect'] for r in out]);se=np.array([r['se'] for r in out]);from scipy.stats import t as td
 a.errorbar(effect,y,xerr=td.ppf(.975,9)*se,fmt='o',color=T,ms=4);a.axvline(0,color=G,ls='--');a.set(xlabel='Efecto log2 (IC 95% sin ajustar)',ylabel='Proteína artificial',yticks=[0,5,11,17,23]);save(f,'m12',8)
 f,a=fig();pae=np.full((10,10),22.);pae[:5,:5]=3.;pae[5:,5:]=3.;np.fill_diagonal(pae,0);im=a.imshow(pae,cmap='viridis',vmin=0,vmax=25);f.colorbar(im,ax=a,label='PAE ilustrativa (Å)');a.set(xlabel='Residuo de alineación',ylabel='Residuo evaluado',title='Dos dominios sintéticos');save(f,'m12',9)
-f=flow(['Espectros\nartificiales','PSM +\nFDR','Intensidad\n+ modelo','Estructura\n+ confianza'],'Evidencias distintas: no equivalen a mecanismo');save(f,'m12',10)
+f=flow_mobile(['Espectros\nartificiales','PSM +\nFDR','Intensidad\n+ modelo','Estructura\n+ confianza'],'Evidencias distintas, no mecanismo');save(f,'m12',10)

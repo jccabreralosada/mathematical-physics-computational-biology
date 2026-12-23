@@ -26,6 +26,8 @@ title: "Modelos estructurales y proyecto"
 
 ## Transferencia
 
+Distingue confianza predicha de discrepancia observada; compara bloques PAE y verifica sensibilidad del proyecto a señuelos y diseño.
+
 Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u05) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
 
 <!-- study-navigation:start -->

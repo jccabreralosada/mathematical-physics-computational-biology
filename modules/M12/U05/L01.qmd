@@ -2,13 +2,13 @@
 id: "M12.U05.L01"
 title: "Predicción estructural AlphaFold y confianza"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M12.U04.L02"]
 objectives: [{"id": "M12.U05.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir estructuras experimentales y predicciones"}, {"id": "M12.U05.L01.O02", "level": "rigorous", "critical": true, "description": "Interpretar pLDDT, PAE y alineación"}, {"id": "M12.U05.L01.O03", "level": "advanced", "critical": false, "description": "Examinar limitaciones de dominios y complejos"}]
-sources: ["alpha_faq", "pdb101", "chimerax_docs"]
+sources: ["alpha_faq", "pdb101", "chimerax_docs", "jumper2021", "mariani2013"]
 assets: ["assets/m12/l09.png"]
 labs: ["M12.LAB05"]
 disease_gates: []
@@ -35,59 +35,76 @@ bibliography: "../../../references/references.bib"
 ## Nivel fundamental
 
 ### 1. Motivación
-AlphaFold predice coordenadas estructurales a partir de información de secuencia y modelos aprendidos. PDB y AlphaFold DB tienen procedencia distinta. Confianza del modelo no es prueba experimental ni probabilidad de función.
+
+Las estructuras experimentales se infieren de mediciones (difracción, cryo-EM o NMR, entre otras), con incertidumbre, condiciones y resolución propias. Una estructura en el PDB no es una fotografía perfecta: examinar método, cobertura, validación, cadenas, ligandos, estado y condiciones. AlphaFold2 predice coordenadas a partir de secuencia e información aprendida, empleando representaciones de relaciones entre residuos y, en su configuración clásica, alineamientos múltiples y posibles plantillas. Su desempeño fue evaluado frente a estructuras experimentales en CASP14 [@jumper2021]; no equivale a integración explícita de dinámica molecular ni a prueba de que toda proteína adopte una estructura única. AlphaFold DB distribuye modelos, no convierte sus coordenadas en mediciones experimentales. Recupera estructura, dominios, RMSD y plegamiento de U01.
 
 ### 2. pLDDT
-pLDDT (predicted local distance difference test, confianza local predicha) escala 0–100 por residuo. Valores elevados indican confianza local según modelo, bajos pueden reflejar flexibilidad, desorden o error. No es una probabilidad de estar plegado.
-![Matriz PAE sintética con confianza local en dos dominios.](../../../assets/m12/l09.png){fig-alt="Matriz PAE sintética con confianza local en dos dominios."}
+
+pLDDT (predicted local distance difference test) estima un puntaje de concordancia geométrica local para cada residuo en escala 0–100. El lDDT-Cα de referencia evalúa cuánto coinciden distancias locales entre átomos Cα sin alinear globalmente. En una versión didáctica, para vecinos definidos en referencia, se calcula la diferencia absoluta entre distancias modelo y referencia y se promedian indicadores en cuatro umbrales (0,5, 1, 2 y 4 Å). Para un par con error 0,7 Å, satisface tres umbrales; contribuye 3/4. Si sólo dos pares tuviesen errores 0,7 y 3 Å, el promedio de indicadores sería (3+1)/8=0,5. El lDDT original considera distancias locales sin superposición y extensiones de plausibilidad estereoquímica [@mariani2013]. Este ejercicio requiere referencia verdadera y simplifica el cálculo; pLDDT es una estimación del puntaje, no el lDDT observado ni una probabilidad de estar plegado. La guía AlphaFold DB considera >90 alta confianza local, 70–90 generalmente confiable, 50–70 baja y <50 muy baja, como orientaciones empíricas [@alpha_faq]. Una región de baja confianza puede ser flexible, desordenada o una predicción fallida; no diagnosticar desorden por un número aislado.
+
+![PAE artificial para dos dominios con error bajo intrabloque y alto entre bloques.](../../../assets/m12/l09.png){fig-alt="Matriz 10 por 10, eje horizontal residuo de alineación, vertical evaluado. Dos bloques diagonales oscuros de cinco residuos, error ilustrativo 3 Å salvo diagonal cero; bloques cruzados amarillos, 22 Å."}
+
+La barra indica Å, no pLDDT. Se asignó simetría sólo para ilustrar el patrón. No son salidas de AlphaFold.
 
 ## Nivel riguroso
 
 
 ### 3. PAE
-PAE (predicted aligned error, error alineado predicho), en Å, estima error de posición de un residuo cuando se alinea usando otro. Puede ser asimétrica. Dos dominios localmente confiables con PAE alta entre ellos tienen orientación relativa incierta.
+
+PAE (predicted aligned error, error alineado predicho) indica el error esperado de posición del residuo evaluado cuando se alinea el modelo a la referencia usando el marco de otro residuo, según definición del modelo. No se calcula como diferencia directa de coordenadas predichas sin referencia. El orden de índices importa: en la FAQ, coordenada (x,y) corresponde a error del residuo x al alinear en y; en nuestra figura se rotularon ejes al contrario (vertical evaluado, horizontal alineación). La matriz puede ser asimétrica. Si se dispone de distribución de error por intervalos con probabilidades $p_k$ y representantes $e_k$, una esperanza discreta es $\sum_k p_ke_k$. Es una explicación matemática general de esperanza; no se implementa la cabeza de red. Ejemplo hipotético: error 2 Å con probabilidad 0,75 y 10 Å con 0,25 produce esperanza 4 Å, no una cota de 4 Å.
+
+Para posiciones de pares correspondientes, RMSD después de alineación elegida:
 $$
-\mathrm{RMSD}=\sqrt{\frac{1}{n}\sum_i\|\mathbf r_i-\mathbf r'_i\|^2}.
+\mathrm{RMSD}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}\|\mathbf r_i-\mathbf r'_i\|_2^2}.
 $$
-RMSD mide discrepancia observada tras alineación y correspondencia; no es PAE, que es predicción de incertidumbre.
+Mide discrepancia calculada, no confianza predicha. Sin alineación común, una traslación de 10 Å produciría RMSD 10 aunque todas las distancias internas fueran idénticas. Alineación óptima requiere rotación propia y traslación, no reflexión (U01.L01). Comparar cobertura y número de pares; una media puede ocultar movimiento relativo de dominios.
 
 ### 4. Ejemplo
-Tres pares alineados con distancias 1,2,2 Å: RMSD $\sqrt{(1+4+4)/3}=\sqrt3$ Å. Media pLDDT 90 no predice ese RMSD global.
+
+Tres pares ya alineados con desplazamientos 1,2,2 Å: RMSD $\sqrt{(1+4+4)/3}=\sqrt3$ Å. Si dos dominios tienen cinco residuos cada uno y RMSD internos 1 Å después de alinearlos por separado, aún pueden tener RMSD global alto. En la figura PAE sintética, dos bloques de 5×5 tienen 20 entradas fuera de la diagonal cada uno a 3 Å, y 50 entradas cruzadas a 22 Å. Media dentro de dominio sin diagonal 3 Å; media entre dominios 22 Å. No promediar las 100 entradas como único resumen: oculta la diferencia. Distingue error relativo de confianza local; no inferir RMSD observado de pLDDT 90.
 
 ### 5. Interpretación
-Inspeccionar segmentos de pLDDT, matriz PAE, dominios, oligomería, ligandos, PTM, secuencia y método. ChimeraX permite visualizar estructuras y colorear confianza; distinguir campo B-factor con pLDDT en archivo predictivo frente a factor de desplazamiento experimental.
+
+Inspeccionar primero secuencia, versión, longitud y cobertura, luego distribución de pLDDT por residuo y bloques de PAE, dominios, interfaces, regiones faltantes, ligandos, PTM y estado oligomérico. La pLDDT se guarda en el campo de factor B de muchos archivos predictivos; en un archivo experimental ese campo suele representar desplazamiento/orden y tiene interpretación distinta. El mismo formato no implica la misma medida. ChimeraX permite visualizar estructuras y colorear por atributo, pero comprobar leyenda y procedencia; no se ejecuta aquí. Para complejos usar además indicadores específicos de confianza de interfaz si están disponibles; pLDDT alto por cadena no prueba ensamblaje correcto.
 
 ### 6. Evidencia
-Buscar estructuras experimentales con cobertura y condiciones relevantes. Ausencia de modelo fiable no demuestra ausencia de estructura en contexto específico.
+
+Los controles independientes pueden ser estructuras experimentales de dominio o complejo, mutaciones dirigidas con evidencia funcional, mediciones de unión o restricciones de distancia; la disponibilidad y condiciones importan. Una estructura de un dominio aislado no valida orientación de un complejo entero. Al comparar con referencia, mapear secuencia y cadenas, registrar cobertura y alineamiento; medir tanto discrepancia local como relativa. No orientar regiones de PAE alta como si fueran posiciones verificadas. No afirmar que el modelo de un monómero demuestre ausencia de interacciones.
+
 ## Nivel avanzado
 
 
 ### 7. Límites
-Predicciones pueden no representar cambios conformacionales, unión, variantes, cofactores o estados de plegamiento múltiples. No inferir afinidades ni efectos patogénicos de pLDDT.
+
+Una predicción estructural representa una hipótesis de conformación, no distribución de equilibrio, cinética, afinidad o energía libre. La confianza puede depender de información evolutiva, regiones desordenadas, ligandos y contexto. Variantes, PTM y estados conformacionales pueden requerir métodos específicos; comparar pLDDT entre variantes no mide directamente estabilidad diferencial ni patogenicidad. No confundir interfaz plausible con evidencia de unión. Usar predicción como generador de hipótesis, no causa demostrada.
 
 ### 8. Aplicación
-Dos dominios de receptor artificial se predicen localmente; PAE entre bloques alta. Concluir incertidumbre de orientación, no pérdida de función.
+
+**Caso artificial de receptor con dos dominios.** Supón 50 residuos de dominio A con pLDDT medio 94 y 70 en B con media 91, y 20 del conector con media 45. Media global ponderada $(50\times94+70\times91+20\times45)/140\approx85,5$. La media oculta conector y no responde si orientaciones son confiables. PAE intradominio de 3 Å y entre dominios de 22 Å: las hipótesis sobre geometría local son más razonables que una distancia entre centros. Si dos modelos sitúan dos sitios a 8 y 28 Å, con PAE interdominio alta no elijas una orientación como evidencia de activación. Controlar secuencia/longitud, orientación del mapa, estructuras de dominio independientes y presencia de ligando. Ensayo ortogonal de unión o restricciones relativas puede discriminar estados; medir función por separado. Los datos inventados no justifican diseño terapéutico, efecto clínico ni alteración de señalización real.
 
 ### 9. Transferencia
-Conecta estructura M07 y energía M01; futuras dinámicas físicas requerirán nuevos prerrequisitos.
+
+Conecta U01 con predicción; pLDDT, PAE y RMSD responden a preguntas diferentes. Las dinámicas físicas futuras exigirán prerrequisitos adicionales, sin adelantar M13 ni M14.
 
 ### 10. Lecturas y evidencia
 
-[@alpha_faq] · [@pdb101] · [@chimerax_docs]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+[@jumper2021] · [@mariani2013] · [@alpha_faq] · [@pdb101] · [@chimerax_docs]. Consulta secciones de confianza de la FAQ en [recursos](../resources.qmd).
 
 ## Práctica y cierre
 
 
 ### 11. Práctica guiada
-pLDDT 95 en ambos dominios, PAE interdominio 22 Å: confianza local alta y orientación incierta.
+
+pLDDT 95 en ambos dominios, PAE interdominio 22 Å: confianza local alta, orientación incierta. Si PAE entre dominios baja a 3 Å, el modelo predice mayor certeza relativa, no confirmación experimental.
 
 ### 12. Práctica independiente
-Distancias tras alineación 0,0,3 Å. Calcula RMSD; ¿es pLDDT?
+
+Desplazamientos de pares ya alineados 0,0,3 Å. Calcula RMSD. En otro caso dos errores esperados dentro de bloque son 2 y 4 Å y dos cruzados 12 y 28 Å: medias, interpretación y una limitación.
 
 <details>
 <summary>Solución razonada</summary>
 
-$\sqrt3$ Å. No: pLDDT es estimación local predicha en otra escala.
+RMSD $\sqrt3$ Å; no es pLDDT. Medias 3 y 20 Å sugieren incertidumbre mayor entre bloques, no prueba que estén separados físicamente 20 Å. La media no garantiza ningún error individual; una matriz asimétrica exige identificar qué eje es el residuo alineado.
 
 </details>
 

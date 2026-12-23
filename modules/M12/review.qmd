@@ -14,7 +14,7 @@ title: "Repaso y formulario M12"
 
 - U01: distancia $d_{ij}=\|\mathbf r_i-\mathbf r_j\|$; equilibrio plegado $p_F=1/(1+e^{\Delta G/(RT)})$ bajo modelo de dos estados.
 - U02: masa-carga $m/z=M/z+m_p$; péptido neutro suma residuos y agua. DDA selecciona precursores; DIA fragmenta ventanas.
-- U03: error $10^6(o-m)/m$ ppm; FDR docente $(D+1)/\max(T,1)$, q-value mínimo sobre umbrales que incluyen hit. Distinto de BH diferencial.
+- U03: error $10^6(o-m)/m$ ppm; FDR docente $\min(1,(D+1)/\max(T,1))$, q-value mínimo sobre umbrales que incluyen hit. Distinto de BH diferencial.
 - U04: contraste log2 $\bar y_1-\bar y_0$, razón $2^{\widehat\delta}$; SE Welch $\sqrt{s_1^2/n_1+s_0^2/n_0}$. Faltante no equivale a cero.
 - U05: RMSD tras alineación; PAE incertidumbre de posición relativa; pLDDT confianza local predicha. No equivalen a probabilidad de función.
 
@@ -23,6 +23,20 @@ title: "Repaso y formulario M12"
 Para la diferencia estándar de plegamiento $\Delta G=G_F^\circ-G_U^\circ$, $K=e^{-\Delta G/(RT)}$ y $p_F=K/(1+K)$. A dos tasas positivas, $p_F^*=k_f/(k_f+k_u)$ y $\tau=1/(k_f+k_u)$. No inferir tiempo a partir de energía libre. Incrementos de PTM monoisotópicos: fosforilación +79,966331 Da, oxidación +15,994915 Da; no localizan el sitio.
 
 Para ion positivo protonado, $M=z(m/z-m_p)$; los fragmentos b e y de carga unitaria complementarios suman $M+2m_p$ en ausencia de pérdidas. En DIA ideal, $N=\lceil W/w \rceil$, $t_{\mathrm{ciclo}}=t_1+Nt_2+t_{\mathrm{extra}}$; intervalos de muestreo aproximados $T_p/t_{\mathrm{ciclo}}$. Cobertura es proporción de corridas detectadas; CV muestral es $s/\bar x$ para media positiva. Identificación, precisión y exactitud son distintos.
+
+### U03–U05: inferencia y contraste
+
+Para error de masa, tolerancia e ppm implica $|o-m|\le em/10^6$. El conteo máximo de pares de picos no permite reutilizar picos. La matriz de incidencia péptido–proteína describe candidatos; una cobertura mínima no prueba exclusividad biológica.
+
+Para grupos independientes, $v_j=s_j^2/n_j$, SE $=\sqrt{v_0+v_1}$ y grados Welch:
+
+$$
+\nu=\frac{(v_0+v_1)^2}{v_0^2/(n_0-1)+v_1^2/(n_1-1)}.
+$$
+
+Con diseño de intercepto, condición y lote, $\widehat\beta=(X^\top X)^{-1}X^\top y$ si rango completo, y $\widehat\sigma^2=\|y-X\widehat\beta\|^2/(n-3)$. BH compara $p_{(i)}$ con $iq/m$, no q de identificación.
+
+PAE es error de posición esperado de un residuo al alinear en otro; puede ser asimétrica. RMSD observado para pares previamente alineados, $\sqrt{\sum_i\|\mathbf r_i-\mathbf r'_i\|^2/n}$, no equivale a pLDDT ni PAE. Informar cobertura, correspondencias y orientación de ejes.
 
 ## Vocabulario contextual
 
