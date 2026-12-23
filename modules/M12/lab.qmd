@@ -16,11 +16,11 @@ Descarga [notebook M12](../../labs/M12/M12.ipynb), [modelo Python](../../labs/M1
 
 ## U01: estructura y proteoformas {#u01}
 
-Usa `distance`, `contacts` y `rmsd_aligned` para coordenadas de tres residuos. Comprueba invariancia de distancias por traslación, y que RMSD exige correspondencias alineadas previamente. Calcula fracción plegada para energía libre de cero y de menos RT por logaritmo de 3. Calcula cambio de masa por fosforilación; dos sitios con igual masa son ambiguos. Consulta UniProt/PDB-101 para revisar las diferencias entre secuencia, dominio y modelo.
+Usa `distance`, `contacts` y `rmsd_aligned` para coordenadas de tres residuos. Comprueba invariancia de distancias por traslación, y que RMSD exige correspondencias alineadas previamente. Con `folded_fraction`, verifica fracciones 0,5 y 0,75 para energía libre de cero y de menos RT por logaritmo de 3. A 298 K, contrasta −5000 y −1000 J/mol; con `folding_kinetics`, compara (3,1) y (0,03,0,01) por segundo: mismo equilibrio, tiempos de 0,25 y 25 s. Usa `modified_mass` para dos fosforilaciones y una oxidación (incremento 175,927577 Da); sitios alternativos pueden ser isobáricos. Calcula ocupación del ejemplo 2000/8000 con respuesta igual y respuesta de la forma modificada a la mitad. No confundir señal con cantidad. Consulta UniProt/PDB-101 para revisar las diferencias entre secuencia, dominio y modelo.
 
 ## U02: LC-MS/MS y adquisición {#u02}
 
-Calcula `neutral_mass('AG')`, `mz(1000,2)` y `fragments('AGK')`. Verifica agua terminal y masa de protón. Compara I y L como isóbaros; una masa no identifica secuencia. Dibuja barras de fragmentos ideales con carga 1. Calcula ventanas y ciclo en el modelo DDA/DIA de la lección; no configurar instrumento. Revisa en documentación qué entradas usan FragPipe, MaxQuant y DIA-NN y restricciones de licencia.
+Calcula `neutral_mass('AG')`, `mz(1000,2)` y `fragments('AGK')`. Verifica agua terminal y masa de protón. Compara I y L como isóbaros; una masa no identifica secuencia. Dibuja barras de fragmentos ideales con carga 1. Con `neutral_from_mz`, verifica la ida y vuelta del precursor AGK a carga 2; contrasta sumas complementarias b/y y masa neutra. Con `dia_cycle`, compara ventanas 10, 20 y 40 para rango 400 y tiempos de la lección, y divide 11 s por cada ciclo. Añade 0,2 s de sobrecosto y vuelve a calcular; documenta cobertura, CV muestral de los dos fragmentos sintéticos y límites; no configurar instrumento. Revisa en documentación qué entradas usan FragPipe, MaxQuant y DIA-NN y restricciones de licencia.
 
 ## U03: identificación y FDR {#u03}
 

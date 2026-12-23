@@ -2,7 +2,7 @@
 id: "M12.U01.L01"
 title: "Estructura de proteínas, dominios y representación"
 curriculum_version: "3.1"
-content_version: "0.2.0"
+content_version: "0.3.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -45,7 +45,7 @@ La estructura primaria identifica el orden covalente de aminoácidos de la caden
 Un dominio es una región relativamente autónoma en estructura o función; una sola cadena puede tener múltiples dominios unidos por segmentos flexibles. Un motivo es un patrón geométrico o de secuencia más pequeño y no necesariamente autónomo. Por ejemplo, un dominio puede reconocer un ligando y otro participar en el reclutamiento de proteínas asociadas. Un ligando es la molécula que se une a un sitio de otra molécula, como un receptor. La orientación entre dominios puede variar sin que cada dominio pierda su estructura interna. Una modificación postraduccional (PTM) es un cambio químico después de la síntesis de la proteína, por ejemplo fosforilación, que puede modificar sus interacciones.
 
 ![Cadena artificial y mapa de contactos entre residuos.](../../../assets/m12/l01.png){fig-alt="Seis residuos de una cadena esquemática y su matriz simétrica de contactos bajo un umbral de 2,5 ångström."}
-La figura no es una estructura experimental: los puntos representan residuos artificiales. El mapa de contactos muestra qué pares de puntos están suficientemente cerca. Al plegarse una cadena, residuos distantes en secuencia pueden quedar próximos en espacio; la matriz permite observar esa relación sin confundirla con enlaces químicos.
+La figura no es una estructura experimental: los puntos representan residuos artificiales y distancias elegidas para visualizar el algoritmo. El umbral 2,5 Å no es una calibración típica entre carbonos alfa de residuos contiguos; no usar esta cadena como geometría molecular físicamente realizable. El mapa de contactos muestra qué pares de puntos están suficientemente cerca. Al plegarse una cadena, residuos distantes en secuencia pueden quedar próximos en espacio; la matriz permite observar esa relación sin confundirla con enlaces químicos.
 
 ## Nivel riguroso
 
@@ -61,7 +61,7 @@ $$
 
 La resta elimina la posición absoluta; las diferencias de las tres coordenadas son catetos ortogonales y el teorema de Pitágoras proporciona la longitud. La distancia es no negativa y simétrica; vale cero si las posiciones coinciden.
 
-Supón una transformación de todas las coordenadas $\mathbf r_i' = Q\mathbf r_i+\mathbf t$, donde $Q$ es una matriz de rotación ortogonal ($Q^\top Q=I$) y $\mathbf t$ un desplazamiento común. Entonces
+Supón una transformación de todas las coordenadas $\mathbf r_i' = Q\mathbf r_i+\mathbf t$, donde $Q$ es una matriz de rotación ortogonal ($Q^\top Q=I$ y $\det Q=1$) y $\mathbf t$ un desplazamiento común. Entonces
 
 $$
 \begin{aligned}
@@ -100,13 +100,13 @@ Un modelo estructural puede omitir residuos flexibles o segmentos no resueltos, 
 $$
 \operatorname{RMSD}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}\|\mathbf r_i-\mathbf s_i\|_2^2}.
 $$
-La unidad es la misma que la de las coordenadas. Un valor grande después de alinear una cadena completa puede deberse a movimiento entre dominios, mientras que cada dominio por separado conserva su estructura. Comparar RMSD global y por dominio, número de pares, residuos ausentes y método. La guía PDB y los textos de estructura fundamentan el análisis, pero no permiten inferir función sólo de un valor de RMSD [@xiong2006, pp. 190-192; @vega2020, pp. 247-248].
+La unidad es la misma que la de las coordenadas. Un valor grande después de alinear una cadena completa puede deberse a movimiento entre dominios, mientras que cada dominio por separado conserva su estructura. Comparar RMSD global y por dominio, número de pares, residuos ausentes y método. Una reflexión también conserva distancias, pero puede invertir quiralidad; no se admite como rotación física para superponer proteínas. El RMSD requiere correspondencia entre átomos y alineación rígida sin reflexión, no simplemente restar las filas de dos archivos. En este módulo se calculan desplazamientos de coordenadas ya alineadas; una alineación óptima exige minimizar sobre rotaciones y traslaciones, no la implementa el modelo docente. La guía PDB y los textos de estructura fundamentan el análisis, pero no permiten inferir función sólo de un valor de RMSD [@xiong2006, pp. 190-192; @vega2020, pp. 247-248].
 
 ### 8. Aplicación
 
 **Aplicación: cambio conformacional de un receptor tras unirse a un ligando.** Consideremos un receptor esquemático con dos dominios conectados por una región flexible. Un dominio reconoce el ligando y el otro participa en interacciones con otras moléculas. En la conformación libre, los dominios tienen cierta posición relativa; tras la unión, pueden rotar o desplazarse. El motivo de interés no es que la proteína deba «desplegarse», sino que la geometría relativa de regiones ya plegadas puede alterar superficies de interacción y transmisión de señal.
 
-Imagina dos modelos comparables con los mismos residuos: el estado libre y el estado unido. Alineamos primero los átomos de un dominio de referencia mediante una transformación rígida. Un átomo de referencia del segundo dominio se sitúa a 10 Å de un punto fijo del primero en el estado libre y a 6 Å en el unido. Si al alinear por separado el segundo dominio sus distancias internas son prácticamente iguales, tenemos evidencia geométrica compatible con un cambio de orientación relativo, no necesariamente con un cambio de plegamiento local. Estas distancias son hipotéticas y sólo ilustran el procedimiento.
+Imagina dos modelos comparables con los mismos residuos: el estado libre y el estado unido. Alineamos primero los átomos de un dominio de referencia mediante una transformación rígida. Un átomo de referencia del segundo dominio se sitúa a 10 Å de un punto fijo del primero en el estado libre y a 6 Å en el unido. Si al alinear por separado el segundo dominio sus distancias internas son prácticamente iguales, tenemos evidencia geométrica compatible con un cambio de orientación relativo, no necesariamente con un cambio de plegamiento local. Estas distancias son hipotéticas y sólo ilustran el procedimiento. Cuantifica con cuatro pares de referencia después de alinear el primer dominio: magnitudes de desplazamiento de 0 Å para cada uno de los dos primeros residuos y 4 Å para cada uno de los dos siguientes. El RMSD respecto a esa alineación es $\sqrt{(0+0+16+16)/4}=\sqrt8\approx2,83$ Å. Si los dos del segundo dominio se desplazaron juntos cuatro Å y conservan su distancia interna, al alinearlo por separado el RMSD local es cero. La diferencia entre medidas comprueba que una reorganización rígida de dominios puede modificar la interfaz sin desplegar la cadena. No es un RMSD global optimizado; se mantuvo fijo el marco del primer dominio.
 
 En un caso concreto se buscarían estructuras comparables del receptor libre y unido en PDB, se verificaría la identidad de secuencia, cadenas, construcción, resolución o indicadores de calidad, estado de oligomerización y presencia del ligando. Se compararían distancias entre residuos de interfaz, mapas de contactos y RMSD global y por dominio. Una estructura de una cadena libre no permite anticipar automáticamente la geometría del complejo ni su efecto sobre señalización. Se necesitaría evidencia independiente de interacción o actividad funcional para sostener esa hipótesis. M12.U05 amplía cómo interpretar modelos y confianza; los fundamentos de inmunología y fisiología de los bloques B deben preceder cualquier interpretación de enfermedad.
 

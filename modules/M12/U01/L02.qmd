@@ -2,13 +2,13 @@
 id: "M12.U01.L02"
 title: "Plegamiento, energía libre y modificaciones postraduccionales"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M12.U01.L01"]
 objectives: [{"id": "M12.U01.L02.O01", "level": "fundamental", "critical": true, "description": "Explicar plegamiento, estabilidad y proteoforma"}, {"id": "M12.U01.L02.O02", "level": "rigorous", "critical": true, "description": "Calcular equilibrio de dos estados y cambio de masa"}, {"id": "M12.U01.L02.O03", "level": "advanced", "critical": false, "description": "Reconocer límites de modelos y PTM"}]
-sources: ["pdb101", "uniprot_kb", "ebi_prot"]
+sources: ["pdb101", "uniprot_kb", "ebi_prot", "robic2010", "smith2013proteoform", "unimod21", "unimod35"]
 assets: ["assets/m12/l02.png"]
 labs: ["M12.LAB01"]
 disease_gates: []
@@ -35,45 +35,56 @@ bibliography: "../../../references/references.bib"
 ## Nivel fundamental
 
 ### 1. Motivación
-El plegamiento adopta conformaciones a partir de interacciones y medio. PTM (post-translational modification, modificación postraduccional) altera químicamente una proteína después o durante su maduración; proteoforma designa una forma molecular definida por secuencia y modificaciones.
+El plegamiento es la organización espacial que resulta de las interacciones entre grupos de la cadena y el medio. No es una conversión irreversible hacia una estructura rígida: las proteínas fluctúan y algunas contienen regiones intrínsecamente desordenadas. Distingue estabilidad termodinámica (poblaciones en equilibrio), estabilidad cinética (barreras y tiempos), solubilidad (permanencia en solución) y función (capacidad en un contexto químico/celular). Una estructura estable puede estar inactiva, y una proteína flexible puede ser funcional [@robic2010].
+
+PTM (post-translational modification, modificación postraduccional) es un cambio químico de la proteína durante o después de su maduración. Una proteoforma identifica una forma molecular concreta producto de un gen, considerando variación en secuencia y modificaciones combinadas [@smith2013proteoform]. Dos proteoformas pueden compartir secuencia primaria y diferir en sitios modificados. Una conformación distinta de la misma composición no es por ello otra proteoforma. Recupera termodinámica de M01 y síntesis/traducción de M03.
 
 ### 2. Interacciones
-Efecto hidrofóbico, enlaces de hidrógeno, electrostática, fuerzas de van der Waals y puentes disulfuro contribuyen a estabilidad. Chaperonas ayudan a plegamiento y evitan agregación; no se deriva función sólo de una estructura.
-![Fracción plegada en equilibrio de dos estados.](../../../assets/m12/l02.png){fig-alt="Fracción plegada en equilibrio de dos estados."}
+Efecto hidrofóbico, enlaces de hidrógeno, electrostática, fuerzas de van der Waals y puentes disulfuro contribuyen a estabilidad. En agua, exponer superficies apolares cambia organización del solvente; su enterramiento puede favorecer plegamiento, sin que todas las interacciones individuales sean favorables. Los puentes de hidrógeno deben competir con los del agua; su número aislado no determina energía libre. La protonación depende de pH y cambia electrostática; fuerza iónica modifica apantallamiento. Un disulfuro entre cisteínas limita conformaciones de la cadena, pero su formación depende del estado redox y puede enlazar subunidades. Las proteínas de membrana tienen un entorno lipídico distinto. Chaperonas pueden facilitar trayectorias de plegamiento y limitar agregación; no son prueba de que todo polipéptido tenga una sola estructura ni de equilibrio celular. La estabilidad es un balance de contribuciones de proteína y entorno, no sólo energía de enlaces.
+![Modelo ideal: fracción plegada frente a energía libre adimensional ΔG/RT; el cruce en cero vale 0,5.](../../../assets/m12/l02.png){fig-alt="Curva sigmoide decreciente, próxima a uno para energía libre muy negativa y a cero para muy positiva; en cero es un medio."}
 
 ## Nivel riguroso
 
 
 ### 3. Dos estados
-En equilibrio ideal U (desplegado) y F (plegado), $\Delta G=G_F-G_U$ por mol, $K=[F]/[U]=e^{-\Delta G/(RT)}$:
+En equilibrio ideal U (desplegado) y F (plegado), para una misma proteína sin asociación ni intermediarios, define $\Delta G^\circ=G_F^\circ-G_U^\circ$ por mol (energía libre estándar de plegamiento, signo elegido aquí). En solución ideal diluida, igualdad de potenciales químicos da $\Delta G^\circ+RT\ln([F]/[U])=0$, así que $K=[F]/[U]=e^{-\Delta G^\circ/(RT)}$. $R=8,314\ \mathrm{J\,mol^{-1}\,K^{-1}}$, $T$ absoluta en kelvin; exponente sin unidades. En adelante $\Delta G$ abrevia esta diferencia estándar a condiciones fijadas. Las concentraciones positivas tienen el mismo estándar y su cociente es adimensional. La fracción, por conservación de proteína total $[U]+[F]$, es:
 $$
 p_F=\frac{K}{1+K}=\frac{1}{1+e^{\Delta G/(RT)}}.
 $$
-Se obtiene normalizando pesos de Boltzmann. Si $\Delta G=0$, mitad plegada; al hacerse negativo, p aumenta. No es cinética.
+En forma equivalente, si ambos macroestados tienen pesos proporcionales a $e^{-G_j/(RT)}$, dividir numerador y denominador por el peso de U recupera la expresión. $G_j$ incorpora multiplicidad conformacional, no es sólo energía potencial de una conformación. Si $\Delta G=0$, mitad plegada; al hacerse negativo, p aumenta. La derivada a T fija es
+$$
+\frac{\partial p_F}{\partial \Delta G}
+=-\frac{p_F(1-p_F)}{RT},
+$$
+obtenida por regla de cadena. La sensibilidad en magnitud es máxima cerca de 0, donde $p_F=1/2$; disminuye al saturarse. Límites: energía muy favorable da 1, muy desfavorable da 0. No es cinética. En una descripción de dos estados la energía de plegamiento tiene signo opuesto a la energía de desplegamiento; no mezclar convenciones.
 
 ### 4. PTM
-Fosforilación añade aproximadamente 79,9663 Da de masa monoisotópica; oxidación de metionina añade 15,9949 Da. Glicosilación tiene composición variable; no asumir masa universal. Una misma modificación en posiciones distintas puede tener misma masa.
+Fosforilación añade aproximadamente 79,966331 Da de masa monoisotópica (HPO3, Unimod 21); oxidación de metionina añade 15,994915 Da (O, Unimod 35) [@unimod21; @unimod35]. La masa monoisotópica utiliza una composición isotópica definida de los elementos; no equivale a masa promedio. Glicosilación tiene composición variable; no asumir masa universal. La modificación puede alterar carga, conformación, unión o estabilidad; por ejemplo un fosfato modifica ambiente electrostático. Para dos fosforilaciones y una oxidación independientes, el incremento ideal es 175,927577 Da. Una misma modificación en posiciones distintas puede tener misma masa; en muestras reales la oxidación puede introducirse durante preparación.
 
 ### 5. Ejemplo
-Con $\Delta G=-RT\ln3$, K=3 y fracción plegada 0,75. Cambiar temperatura puede cambiar también la propia energía libre; no extrapolar constante.
+Con $\Delta G=-RT\ln3$, K=3 y fracción plegada 0,75. A 298 K, $RT\approx2,478$ kJ/mol. Dos variantes ideales con energías −5 y −1 kJ/mol tienen fracciones aproximadamente 0,883 y 0,600. La segunda está menos estabilizada bajo esas condiciones. Si la modificación eleva energía en +4 kJ/mol, el cociente de constantes de plegamiento es $e^{-4/2,478}\approx0,199$: el cociente de fracciones plegadas no es esa misma cantidad. Cambiar temperatura puede cambiar entalpía y entropía: $\Delta G=\Delta H-T\Delta S$; capacidades caloríficas distintas hacen ambas dependientes de T. Un único valor no permite extrapolar curva térmica, ni determinar temperatura de fusión sin datos adicionales.
 
 ### 6. Identidad
-Una proteína con dos sitios fosforilables y misma masa de modificación puede producir isómeros posicionales. Fragmentos MS/MS que separan sitios apoyan localización; evidencia insuficiente requiere ambigüedad.
+Una proteína con dos sitios fosforilables y misma masa de modificación puede producir isómeros posicionales. Fragmentos MS/MS que separan sitios apoyan localización; evidencia insuficiente requiere ambigüedad. Para péptido ideal S-A-T con una fosforilación, los primeros fragmentos b que incluyen S pero no T sólo cambian en la variante fosforilada en S; los fragmentos y del extremo T sólo cambian en la variante T. Se necesita observar iones diagnósticos con calidad suficiente: fragmentos no detectados, pérdidas neutras y mezclas de isómeros pueden limitar la atribución. Identificación del péptido modificado, localización de PTM y cuantificación de ocupación son objetivos diferentes; una masa inicial no identifica una proteoforma completa.
 ## Nivel avanzado
 
 
 ### 7. Límites
-Paisaje de energía tiene conformaciones, intermediarios y barreras; equilibrio de dos estados ignora agregación, complejos y condiciones celulares. Conecta A06 y A09 futuros.
+Paisaje de energía tiene conformaciones, intermediarios y barreras; equilibrio de dos estados ignora agregación, complejos y condiciones celulares. Para un esquema cinético reversible, velocidades de plegamiento $k_f[U]$ y de desplegamiento $k_u[F]$ (tasas de primer orden en tiempo inverso). Con total constante,
+$$
+\frac{dp_F}{dt}=k_f(1-p_F)-k_u p_F .
+$$
+Reordenando, la desviación del equilibrio $p_F^*=k_f/(k_f+k_u)$ decae como $[p_F(0)-p_F^*]e^{-(k_f+k_u)t}$. La solución se obtiene por separación de variables; tiempo característico $1/(k_f+k_u)$. Con (3,1) por segundo y (0,03,0,01) por segundo, ambos equilibrios son 0,75, pero tiempos 0,25 s y 25 s. En equilibrio ideal $k_f/k_u=K$; la diferencia de energía no fija la suma de tasas. Modelos multietapa, irreversibilidad, agregación y máquinas celulares no obedecen necesariamente esta ecuación. Conecta A06 y A09 futuros.
 
 ### 8. Aplicación
-Fosforilación puede cambiar señalización inmunitaria, pero detectar péptido modificado no mide por sí solo actividad ni ocupación completa.
+**Caso artificial de señalización inmunitaria.** En un péptido de una proteína reguladora ficticia se mide señal 2000 para forma fosforilada y 8000 no modificada. Si la eficiencia de detección por mol fuera idéntica y ambas formas agotaran el conjunto, la fracción modificada sería 2000/(2000+8000)=0,20. Si la forma fosforilada tiene la mitad de respuesta por mol, sus unidades corregidas son 4000, y la fracción sería 4000/(4000+8000)=1/3. Por tanto intensidad sin calibrar no equivale a ocupación. Comparar péptido no modificado, proteína total, estándares adecuados, réplicas y fragmentos que localicen el sitio. Si la forma fosforilada aumenta pero proteína total se duplica, no concluir mayor ocupación sin corregir. Una señal de PTM compatible con activación exige lectura funcional independiente y contexto de vía; no inferir actividad inmunitaria ni diagnóstico a partir del péptido aislado.
 
 ### 9. Transferencia
 Relaciona termodinámica de M01 con proteómica: masas observadas y secuencia pueden ser compatibles con varias proteoformas.
 
 ### 10. Lecturas y evidencia
 
-[@pdb101] · [@uniprot_kb] · [@ebi_prot]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+[@pdb101] · [@uniprot_kb] · [@ebi_prot] · [@robic2010] · [@smith2013proteoform] · [@unimod21] · [@unimod35]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
 
 ## Práctica y cierre
 
@@ -87,7 +98,7 @@ Si K=1/4, calcula fracción plegada. ¿Predice tiempo de plegamiento?
 <details>
 <summary>Solución razonada</summary>
 
-0,2. No; velocidades dependen de barreras y mecanismos.
+0,2 porque 0,25/1,25=0,2. No; velocidades dependen de barreras y mecanismos. Si las tasas son 1 y 4 por segundo, tiempo característico 0,2 s; si son 0,01 y 0,04, 20 s. Mantienen la misma fracción. Una mutación que cambie ambas tasas por igual puede modificar cinética sin alterar equilibrio.
 
 </details>
 

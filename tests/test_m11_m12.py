@@ -111,6 +111,34 @@ class M12Tests(unittest.TestCase):
         self.assertAlmostEqual(p.ppm(500.002,500),4)
         with self.assertRaises(ValueError):p.mz(1000,0)
         with self.assertRaises(ValueError):p.neutral_mass('X')
+    def test_thermodynamics_and_mass_controls(self):
+        from math import log
+        self.assertAlmostEqual(p.folded_fraction(-8.314*298*log(3),298),.75)
+        self.assertEqual(p.folded_fraction(0,298),.5)
+        self.assertEqual(p.folded_fraction(1e8,298),0)
+        self.assertEqual(p.folded_fraction(-1e8,298),1)
+        with self.assertRaises(ValueError):p.folded_fraction(0,0)
+        self.assertEqual(p.folding_kinetics(3,1),(.75,.25))
+        self.assertEqual(p.folding_kinetics(.03,.01),(.75,25))
+        with self.assertRaises(ValueError):p.folding_kinetics(0,0)
+        self.assertAlmostEqual(p.modified_mass('AGK',[79.966331,79.966331,15.994915])-p.neutral_mass('AGK'),175.927577)
+        for z in (1,2,3):self.assertAlmostEqual(p.neutral_from_mz(p.mz(1000,z),z),1000)
+        with self.assertRaises(ValueError):p.neutral_from_mz(1,2)
+        f=p.fragments('AGK')
+        self.assertAlmostEqual(f[0][1]+f[1][2],p.neutral_mass('AGK')+2*p.PROTON)
+        self.assertAlmostEqual(f[1][1]+f[0][2],p.neutral_mass('AGK')+2*p.PROTON)
+        self.assertEqual(p.neutral_mass('AG'),p.neutral_mass('GA'))
+        self.assertNotEqual(p.fragments('AG'),p.fragments('GA'))
+
+    def test_dia_sampling_controls(self):
+        n,t=p.dia_cycle(400,20,.1,.05)
+        self.assertEqual(n,20);self.assertAlmostEqual(t,1.1)
+        self.assertAlmostEqual(11/t,10)
+        self.assertEqual(p.dia_cycle(410,20,.1,.05)[0],21)
+        self.assertAlmostEqual(p.dia_cycle(400,40,.2,.08,.2)[1],1.2)
+        self.assertEqual(p.dia_cycle(5,10,0,.1)[0],1)
+        with self.assertRaises(ValueError):p.dia_cycle(400,0,.1,.05)
+
     def test_fdr(self):
         q,table=p.qvalues(p.fixture()[0])
         self.assertEqual(sum(not decoy and v<=.01 for (_,decoy),v in zip(p.fixture()[0],q)),120)

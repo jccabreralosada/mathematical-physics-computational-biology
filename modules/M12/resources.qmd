@@ -21,7 +21,17 @@ Fuentes bibliográficas y documentación pública para fundamentar las explicaci
 - [PDB-101: Guide to Understanding PDB Data](https://pdb101.rcsb.org/learn/guide-to-understanding-pdb-data/) [@pdb101].
 - [UniProt knowledgebase](https://www.uniprot.org/) [@uniprot_kb].
 
+- [@robic2010], resumen y sección 2 indexada: estabilidad y modelos de plegamiento (consulta parcial, no texto íntegro).
+- [@smith2013proteoform], definición en material suplementario.
+- Unimod [fosforilación](https://www.unimod.org/modifications_view.php?editid1=21) [@unimod21] y [oxidación](https://www.unimod.org/modifications_view.php?editid1=35) [@unimod35]: incrementos monoisotópicos.
+- [@xiong2006], pp. 190–192 y [@vega2020], pp. 247–248 (cotejo previo de estructura).
+
 ### U02 · Espectrometría de masas y adquisición
+
+- [@xiong2006], p. 284 (PDF p. 298): fragmentación, huellas de masas, digestión incompleta y MS/MS; texto histórico, no describe todos los instrumentos actuales.
+- [Matrix Science, fragmentación](https://www.matrixscience.com/help/fragmentation_help.html) [@mascot_frag]: convenciones de iones b/y y CID de baja energía.
+- [@pino2020dia], resumen y sección sobre estrategia equilibrada de adquisición DIA; el ciclo y los datos de aplicación de la lección son modelos docentes.
+
 
 - [DIA-NN documentation](https://github.com/vdemichev/diann) [@diann_docs].
 - [Proteomics: an introduction](https://www.ebi.ac.uk/training/online/courses/proteomics-an-introduction/) [@ebi_prot].

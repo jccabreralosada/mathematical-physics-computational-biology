@@ -18,6 +18,12 @@ title: "Repaso y formulario M12"
 - U04: contraste log2 $\bar y_1-\bar y_0$, razón $2^{\widehat\delta}$; SE Welch $\sqrt{s_1^2/n_1+s_0^2/n_0}$. Faltante no equivale a cero.
 - U05: RMSD tras alineación; PAE incertidumbre de posición relativa; pLDDT confianza local predicha. No equivalen a probabilidad de función.
 
+### U01–U02: convenciones y controles
+
+Para la diferencia estándar de plegamiento $\Delta G=G_F^\circ-G_U^\circ$, $K=e^{-\Delta G/(RT)}$ y $p_F=K/(1+K)$. A dos tasas positivas, $p_F^*=k_f/(k_f+k_u)$ y $\tau=1/(k_f+k_u)$. No inferir tiempo a partir de energía libre. Incrementos de PTM monoisotópicos: fosforilación +79,966331 Da, oxidación +15,994915 Da; no localizan el sitio.
+
+Para ion positivo protonado, $M=z(m/z-m_p)$; los fragmentos b e y de carga unitaria complementarios suman $M+2m_p$ en ausencia de pérdidas. En DIA ideal, $N=\lceil W/w \rceil$, $t_{\mathrm{ciclo}}=t_1+Nt_2+t_{\mathrm{extra}}$; intervalos de muestreo aproximados $T_p/t_{\mathrm{ciclo}}$. Cobertura es proporción de corridas detectadas; CV muestral es $s/\bar x$ para media positiva. Identificación, precisión y exactitud son distintos.
+
 ## Vocabulario contextual
 
 | Término | Significado |

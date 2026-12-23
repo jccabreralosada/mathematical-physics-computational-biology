@@ -164,3 +164,7 @@
 ## 2026-12-23 — auditoría transversal, etapa 2: lote 2i M11.U06–U07
 - Amplía tres lecciones de trayectorias, comunicación celular y proyecto; refuerza la lección previamente ampliada de integración. Cálculos de Dijkstra, cinética ideal, ocupación, scores por donante y controles del fixture.
 - Complementos, notebook, referencias, pruebas y diagramas móviles originales; las 14 lecciones de M11 cuentan con ampliación registrada, no cierre académico. Conserva IDs, horas, objetivos, puertas, fixture y estados.
+
+## 2026-12-23 — auditoría transversal, etapa 2: lote 2j M12.U01–U02
+- Profundiza tres lecciones de plegamiento, proteoformas, LC-MS/MS y adquisición DDA/DIA; refuerza la lección previa de estructura. Derivaciones, aplicaciones cuantitativas, controles, ejercicios y límites.
+- Complementos, notebook, pruebas y referencias; conserva figuras originales, currículo, IDs, horas, objetivos, estados y fixture.
