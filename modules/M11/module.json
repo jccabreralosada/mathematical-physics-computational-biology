@@ -137,10 +137,13 @@
     "anndata_concat",
     "anndata_docs",
     "diaz2012multi",
+    "dimitrov2022",
     "harmony2019",
+    "lamanno2018",
     "newman2010net",
     "osca_basic",
     "osca_multi",
+    "osca_traj",
     "picelli2014",
     "sc_best",
     "scanpy_hvg",
@@ -410,5 +413,5 @@
     }
   ],
   "status": "in_review",
-  "content_version": "0.3.0"
+  "content_version": "0.4.0"
 }

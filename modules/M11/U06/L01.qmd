@@ -2,7 +2,7 @@
 id: "M11.U06.L01"
 title: "Integración entre lotes, Harmony y scVI"
 curriculum_version: "3.1"
-content_version: "0.2.0"
+content_version: "0.3.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -91,6 +91,8 @@ Compara coordenadas y perfiles antes/después por etiqueta celular, donante, lot
 
 Considera 12 donantes artificiales, tres por combinación de condición y lote. Dicho balance permite comparar condiciones dentro del lote, aunque el número de células por donante pueda ser distinto. Si trasladamos seis controles a lote 0 y seis casos a lote 1, el diseño queda confundido. Un UMAP visualmente atractivo no recupera el contraste perdido; cualquier separación técnica/biológica atribuida al algoritmo requerirá supuestos adicionales o evidencia externa.
 
+Caso balanceado de una coordenada promedio por donante (unidades arbitrarias): control/lote 0 = 1, control/lote 1 = 3, condición/lote 0 = 4, condición/lote 1 = 6. Diferencia de condición dentro de ambos lotes: 3; diferencia de lote dentro de ambas condiciones: 2. Si sólo observamos control/lote 0 y condición/lote 1, el contraste 5 no permite separar ambas contribuciones. Centrar cada lote sobre su media en ese diseño confundido deja ambos promedios en cero: elimina indistintamente señal técnica y biológica. En el diseño balanceado, centrar por lote deja medias −1,5 y 1,5 por condición. Es una comprobación algebraica del diseño aditivo, no una implementación de Harmony o scVI.
+
 ## Nivel avanzado
 
 
@@ -102,7 +104,7 @@ La representación integrada sirve para explorar vecindad, clustering y anotaci�
 
 **Aplicación: investigar una población inmunitaria rara.** Supón que en datos sintéticos de sangre, un grupo pequeño de células aparece sólo en el lote 1 con marcadores de linfocitos T y B simultáneamente. Un artefacto técnico es una señal aparente producida por el procedimiento experimental o computacional y no por el fenómeno biológico que queremos medir. En este caso, el grupo podría contener multipletes (dos o más células capturadas bajo un mismo identificador), contaminación por ARN ambiental o perfiles de un lote con medición anómala. También podría representar un estado biológico genuino o una población ausente de los donantes del otro lote.
 
-Para discriminar hipótesis, compara número de moléculas, genes detectados, fracción mitocondrial, marcadores coherentes y estimación de multipletes con otras células del mismo lote. Verifica si el patrón se repite en donantes independientes y si sus marcadores son reproducibles con parámetros de integración distintos. No uses la separación visual en UMAP como evidencia suficiente: puede cambiar por elección de vecindad, semilla o método.
+Para discriminar hipótesis, compara número de moléculas, genes detectados, fracción mitocondrial, marcadores coherentes y estimación de multipletes con otras células del mismo lote. Supón 12 perfiles ambiguos entre 600 retenidos en lote 1 (2 %) y ninguno entre 600 en lote 0. Si los 12 provienen de un único donante, hay una sola unidad positiva; tratar las 600 células como réplicas sería pseudorreplicación. Si hay 2 de 100 en cada uno de seis donantes del lote 1, el patrón es reproducible entre donantes de ese lote, no necesariamente atribuible a la condición. Si al endurecer QC quedan 4 de 500, la fracción cambia de 2 % a 0,8 %: documenta ambas cantidades y cambios de composición, sin interpretar la reducción como prueba de artefacto. Verifica si el patrón se repite en donantes independientes y si sus marcadores son reproducibles con parámetros de integración distintos. No uses la separación visual en UMAP como evidencia suficiente: puede cambiar por elección de vecindad, semilla o método.
 
 Si el grupo persiste en varios donantes independientes, tiene un perfil coherente y supera controles, puede justificar validación adicional mediante una técnica independiente. Si sólo aparece en un lote con todos los donantes de una condición, el diseño no permite atribuirlo únicamente a biología. Debe reportarse como hallazgo incierto, sin borrarlo automáticamente ni presentarlo como descubrimiento. Una nueva adquisición balanceada puede separar hipótesis. Este ejemplo explica por qué conviene integrar para exploración y conservar conteos y metadatos originales para inferencia; no es un resultado observado en pacientes.
 

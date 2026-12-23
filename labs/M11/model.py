@@ -4,6 +4,7 @@ from math import exp, expm1, log1p, sqrt, isfinite
 from random import Random
 from statistics import mean
 from heapq import heappush, heappop
+from itertools import count
 
 GENES=('CD3D','CD3E','MS4A1','CD79A','LST1','S100A8','SIM_EFFECT','HOUSE1','HOUSE2','MT-SIM')
 MARKERS={'T':(0,1),'B':(2,3),'Mono':(4,5)}
@@ -158,19 +159,40 @@ def annotation_metrics(total,accepted,correct):
         raise ValueError('invalid evaluation counts')
     return accepted/total,correct/accepted if accepted else None,correct/total
 
-def distances(edges,root):
-    graph=defaultdict(list)
+def distances(edges,root,nodes=()):
+    """Nonnegative undirected path costs, with optional explicit isolated nodes."""
+    graph=defaultdict(list,{node:[] for node in nodes})
     for a,b,w in edges:
-        if not isfinite(w) or w<0:raise ValueError('nonnegative distances required')
+        if not isfinite(w) or w<0:raise ValueError('nonnegative finite distances required')
         graph[a].append((b,w));graph[b].append((a,w))
     if root not in graph: raise ValueError('root missing')
-    d={a:float('inf') for a in graph};d[root]=0;h=[(0,root)]
+    d={a:float('inf') for a in graph};d[root]=0;counter=count();h=[(0,next(counter),root)]
     while h:
-        x,a=heappop(h)
+        x,_,a=heappop(h)
         if x!=d[a]:continue
         for b,w in graph[a]:
-            if x+w<d[b]:d[b]=x+w;heappush(h,(x+w,b))
+            if x+w<d[b]:d[b]=x+w;heappush(h,(x+w,next(counter),b))
     return d
+
+def velocity_spliced(unspliced,spliced,beta,gamma):
+    """One-gene ideal kinetic rate, not a fitted RNA velocity algorithm."""
+    if any(not isfinite(x) or x<0 for x in (unspliced,spliced,beta,gamma)):
+        raise ValueError('nonnegative finite amounts and rates required')
+    return beta*unspliced-gamma*spliced
+
+def bound_fraction(ligand,kd):
+    """Ideal one-to-one occupancy for free ligand and positive dissociation constant."""
+    if not isfinite(ligand) or ligand<0 or not isfinite(kd) or kd<=0:
+        raise ValueError('nonnegative free ligand and positive Kd required')
+    return ligand/(ligand+kd)
+
+def donor_lr_scores(pairs):
+    """Scores within donor; product of across-donor means is a comparison, not inference."""
+    if not pairs:raise ValueError('paired donors required')
+    if any(not isfinite(x) or x<0 for pair in pairs for x in pair):
+        raise ValueError('nonnegative finite expression required')
+    scores=[a*b for a,b in pairs]
+    return scores,mean(scores),mean(a for a,b in pairs)*mean(b for a,b in pairs)
 
 def project(seed=42,min_total=12,max_mito=.25,margin=.6):
     all_rows=fixture(seed); rows=[]

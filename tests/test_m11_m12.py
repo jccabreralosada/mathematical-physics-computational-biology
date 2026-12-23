@@ -55,6 +55,39 @@ class M11Tests(unittest.TestCase):
         with self.assertRaises(ValueError):s.proportion_summary([(0,0)])
         self.assertEqual(s.proportion_summary([(0,5)]),(0,0))
 
+    def test_trajectory_and_communication_controls(self):
+        edges=[('A','B',1),('B','C',2),('A','C',5),('B','D',1)]
+        self.assertEqual(s.distances(edges,'A',nodes=['E']),{'A':0,'B':1,'C':3,'D':2,'E':float('inf')})
+        self.assertEqual(s.distances(edges,'C'),{'A':3,'B':2,'C':0,'D':3})
+        self.assertEqual(s.distances([],'E',nodes=['E']),{'E':0})
+        self.assertEqual(s.distances([(0,'a',1),(0,2,1)],0),{0:0,'a':1,2:1})
+        with self.assertRaises(ValueError):s.distances([], 'E')
+        self.assertEqual(s.velocity_spliced(8,10,1,.5),3)
+        self.assertEqual(s.velocity_spliced(2,10,1,.5),-3)
+        self.assertEqual(s.bound_fraction(2,2),.5)
+        self.assertAlmostEqual(s.bound_fraction(4,2),2/3)
+        self.assertEqual(s.bound_fraction(0,2),0)
+        with self.assertRaises(ValueError):s.bound_fraction(2,0)
+        scores,macro,pooled=s.donor_lr_scores([(2,3),(4,1),(1,6)])
+        self.assertEqual(scores,[6,4,6])
+        self.assertAlmostEqual(macro,16/3)
+        self.assertAlmostEqual(pooled,70/9)
+        with self.assertRaises(ValueError):s.donor_lr_scores([])
+        with self.assertRaises(ValueError):s.donor_lr_scores([(-1,2)])
+
+    def test_project_sensitivity(self):
+        sum42,rows,pb,props,e=s.project()
+        self.assertEqual(sum(pb[('D000','T')]),827)
+        self.assertTrue(all(p['T']==20/61 for p in props.values()))
+        for d in props:
+            self.assertEqual(sum(r['donor']==d for r in rows),61)
+        q,*_,e43=s.project(seed=43)
+        self.assertEqual(q['retained'],732)
+        self.assertAlmostEqual(e43['T'],.11805925873649631)
+        q,*_,e18=s.project(margin=1.8)
+        self.assertEqual(q['unknown'],28)
+        self.assertAlmostEqual(e18['T'],.1184321524940633)
+
     def test_project(self):
         summary,rows,pb,proportions,effects=s.project()
         self.assertEqual((summary['raw'],summary['retained'],summary['donors'],summary['unknown'],summary['pseudobulk_groups']),(756,732,12,12,48))

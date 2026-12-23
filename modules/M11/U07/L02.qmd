@@ -2,7 +2,7 @@
 id: "M11.U07.L02"
 title: "Proyecto PBMC sintético y reporte reproducible"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -35,11 +35,11 @@ bibliography: "../../../references/references.bib"
 ## Nivel fundamental
 
 ### 1. Motivación
-Se integran los procedimientos de M11 en un proyecto de células T, B y monocitos ficticias. PBMC reales públicas pueden explorarse como extensión, sin confundir datos sintéticos con estudio clínico.
+Se integran los procedimientos de M11 en un proyecto de células T, B y monocitos ficticias. PBMC (células mononucleares de sangre periférica) reales públicas pueden explorarse como extensión, sin confundir datos sintéticos con estudio clínico. Aquí la pregunta es si podemos recuperar un efecto de expresión relativa dentro de T sin inventar una variación de composición o una réplica biológica inexistente. No se simula una enfermedad ni un mecanismo causal particular. Cada perfil es una fila con ID, donante, lote, condición, conteos y verdad artificial separada; una etiqueta inferida puede ser desconocida. Reutiliza los controles U01–U06 en secuencia, no elijas el método sólo por la forma del mapa.
 
 ### 2. Diseño
-Doce donantes, dos condiciones, dos lotes balanceados, tres sujetos por combinación. Marcadores artificialmente intensificados para facilitar control; gen ficticio de efecto dentro de T. Verdad sintética sirve sólo para comprobar resultados, no para entrenar anotación.
-![Flujo sintético desde conteos hasta pseudobulk por donante.](../../../assets/m11/l14.png){fig-alt="Flujo sintético desde conteos hasta pseudobulk por donante."}
+Doce donantes, dos condiciones, dos lotes balanceados, tres sujetos por combinación. Marcadores artificialmente intensificados para facilitar control; gen ficticio de efecto dentro de T. Verdad sintética sirve sólo para comprobar resultados, no para entrenar anotación. Hay 63 perfiles por sujeto: 20 por cada uno de T, B y monocitos, dos dañados y uno mixto; 12×63=756. Para perfiles normales, se simulan conteos Poisson independientes condicionados a parámetros docentes: medias de marcadores fuertes 12 frente a 0,5 en otros tipos; el gen ficticio de efecto tiene media 2 salvo T en condición 1 (media 8). Otro gen de fondo tiene media 5 en lote 0 y 8 en lote 1. No hay heterogeneidad de parámetros realista entre donantes, dependencia biológica ni bibliotecas reales. El balance controla colinealidad de condición y lote, no representa un ensayo clínico.
+![Flujo artificial de 756 perfiles a 732 retenidos; 12 donantes y cuatro etiquetas producen 48 grupos agregados.](../../../assets/m11/l14.png){fig-alt="Cuatro pasos numerados: 756 perfiles, 732 tras control de calidad, 12 donantes con etiquetas y 48 grupos pseudobulk."}
 
 ## Nivel riguroso
 
@@ -49,24 +49,28 @@ Después de QC y asignación, pseudobulk suma los conteos originales por donante
 $$
 \sum_{d,c}K_{dcg}=\sum_{i\in\mathrm{retenidas}}x_{ig}.
 $$
-Comprobación gene por gene detecta pérdida o duplicación de filas. No implica normalización correcta.
+La identidad se deduce porque los conjuntos de índices por donante y etiqueta forman una partición de los perfiles retenidos: son disjuntos y su unión es todo el conjunto. Cada $x_{ig}$ aparece exactamente una vez al expandir la suma doble. Comprobar gen por gen puede detectar pérdidas o duplicación, pero es necesario comprobar IDs únicos y pertenencia: pérdidas compensadas por duplicación podrían conservar sumas casualmente. No implica normalización correcta ni anotación verdadera. En el primer donante control, grupo T, el vector agregado de diez genes es (238,250,11,12,10,13,42,136,96,19); total 827. La fracción del gen ficticio es $42/827\approx0,0508$, no 42 moléculas absolutas por célula. Comprueba suma de las 20 filas del grupo; un perfil de otro tipo no debe contribuir.
 
 ### 4. Etapas
-Generar matriz, QC, normalización, PCA, kNN, marcadores sin consultar etiquetas verdaderas, pseudobulk, tabla por donante. Revisar células ambiguas y distribución por condición/lote. Guardar parámetros y semilla.
+Generar matriz, QC, normalización, PCA, kNN, marcadores sin consultar etiquetas verdaderas, pseudobulk, tabla por donante. Revisar células ambiguas y distribución por condición/lote. Guardar parámetros y semilla. Orden operativo: (1) valida unicidad de IDs y tabla de 12 sujetos balanceados; (2) calcula QC con conteos, justifica motivo de exclusión, conserva copia cruda; (3) normaliza sólo la representación, PCA y vecinos; (4) puntúa marcadores y registra margen/rechazo, usa verdad artificial después; (5) agrega conteos enteros y comprueba invariantes; (6) calcula proporciones y fracciones a nivel de donante; (7) construye reporte y sensibilidad.
+
+La retención de referencia es 732/756=96,83 % (24 excluidos). Cada donante conserva 61 perfiles: 20 T, 20 B, 20 monocitos y uno desconocido. Las fracciones de cada tipo son 20/61≈0,3279; desconocido 1/61≈0,0164. Excluir este último del denominador cambia a 1/3 para cada tipo sin cambiar número de perfiles conocidos. Cuatro etiquetas por donante producen 48 filas de pseudobulk; hay 12 réplicas independientes, no 48.
 
 ### 5. Herramientas
-Scanpy y Seurat ofrecen flujos de QC, reducción, vecindad, clustering y anotación; OSCA usa ecosistema Bioconductor. El notebook implementa controles docentes con NumPy/SciPy y scikit-learn, y crea objeto AnnData y ejecuta PCA, vecinos, Leiden y UMAP con Scanpy. Seurat, Harmony, scVI y PBMC públicas son extensiones.
+Scanpy y Seurat ofrecen flujos de QC, reducción, vecindad, clustering y anotación; OSCA usa ecosistema Bioconductor. El notebook implementa controles docentes con NumPy/SciPy y scikit-learn, y crea objeto AnnData y ejecuta PCA, vecinos, Leiden y UMAP con Scanpy. Seurat, Harmony, scVI y PBMC públicas son extensiones. Para comparar plataformas, conserva IDs, genes, conteos y filtros; registra normalización, selección de genes, componentes, k, métrica, algoritmo de clustering y resolución. Si se cambia a la vez cada preprocesamiento no se puede atribuir la diferencia de partición a la biblioteca. Las etiquetas de la regla docente no son clusters de Leiden; un ARI con verdad artificial es un diagnóstico del fixture y una coincidencia alta no certifica generalización. No se usan paquetes costosos: el código de base se ejecuta de forma independiente del paso profesional.
 
 ### 6. Reporte
-Mostrar retención, mapa PCA, matriz de confusión sólo contra verdad artificial, abundancias por donante y diferencia descriptiva de expresión agregada. No usar accuracy de simulación como rendimiento real.
+Mostrar retención, mapa PCA, matriz de confusión sólo contra verdad artificial, abundancias por donante y diferencia descriptiva de expresión agregada. No usar accuracy de simulación como rendimiento real. Se aciertan 720 de 720 perfiles normales retenidos, y los 12 mixtos se rechazan; la cobertura entre todos los retenidos es 720/732=0,9836. La exactitud de asignaciones aceptadas sobre las clases normales es 1 en este fixture de marcadores artificialmente separados. Falta evaluar rendimiento bajo perfiles realistas, estados intermedios y referencias externas.
+
+Para cada tipo, calcula la fracción del gen ficticio dentro de cada agregado; promedia por condición sobre los seis sujetos y reporta diferencia (condición 1 menos 0). El resultado de semilla 42 es T +0,1186, B −0,0059, monocitos −0,0050 (puntos de fracción, no log-fold change). Las diferencias pequeñas en controles negativos pueden surgir por azar y composición. No son p-valores ni evidencia de calibración de inferencia; el GLM de M10 sería otra etapa con supuestos y diagnóstico propios.
 ## Nivel avanzado
 
 
 ### 7. Robustez
-Cambiar semilla, umbral QC y margen de anotación; medir células retenidas, cambios de etiqueta y conservación. No ajustar criterios hasta maximizar coincidencia con verdad.
+Cambiar semilla, umbral QC y margen de anotación; medir células retenidas, cambios de etiqueta y conservación. No ajustar criterios hasta maximizar coincidencia con verdad. Con semilla 43 y umbrales originales hay 732 retenidos y 12 desconocidos; el efecto T es +0,1181, B +0,0059 y monocitos +0,0082. El signo de controles negativos cambia. Con semilla 42 y margen 1,8, sin cambiar QC, hay 28 desconocidos: 16 perfiles normales rechazados además de 12 mixtos; la cobertura baja a 704/732=0,9617, el efecto T queda +0,1184. No presentar la mayor abstención como mejor clasificador sin calibrar costos de error/rechazo y cobertura. Los umbrales máximos de fracción mitocondrial 0,15 y 0,35 no alteran resultados del fixture en la prueba; su estabilidad no evalúa otros regímenes de contaminación. Predefine pruebas positivas (gen ficticio T), negativas (otros tipos), controles de calidad y duplicados; realiza otra semilla sin seleccionar la más favorable.
 
 ### 8. Aplicación
-En sistemas inmunes, composición e intensidad pueden variar simultáneamente. Reportar cada estimando con sus límites.
+**Aplicación integradora: separar activación de composición.** El gen ficticio representa una señal de activación. La fracción T media por donante es exactamente 20/61 en ambas condiciones (diferencia 0), pero la fracción del gen dentro de agregados T cambia +0,1186. Por tanto el resultado observable del fixture es cambio de intensidad relativa con composición retenida constante, conforme al generador. Una media global mezclando los tipos diluiría un efecto restringido a T. Para contrastar la hipótesis alternativa, calcula cuánta mezcla de tipos cambiaría la media global incluso con intensidad fija (U01.L01). Repite por lote y sujeto: en el fixture, diferencias T +0,1169 (lote 0) y +0,1204 (lote 1). La fracción media de HOUSE2 dentro de T es 0,1130 en lote 0 y 0,1763 en lote 1; sustenta que hay un efecto técnico artificial, no que todo patrón de lote de datos reales sea espurio. Revisa si eliminarlo de representación cambia vecindad. No interpretar el efecto como secreción o interacción del gen, ni asumir que es un biomarcador clínico. El experimento artificial no valida protocolos de captura ni asociaciones clínicas.
 
 ### 9. Transferencia
 Plantear uso en M15 y B04, sujeto a puertas de matemática, diseño y mecanismos biológicos.
@@ -79,7 +83,7 @@ Plantear uso en M15 y B04, sujeto a puertas de matemática, diseño y mecanismos
 
 
 ### 11. Práctica guiada
-Si tres células asignadas tienen conteos de gen 2, 4 y 1, total pseudobulk 7. Si suma global difiere, revisar joins.
+Si tres células asignadas tienen conteos de gen 2, 4 y 1, total pseudobulk 7. Si suma global difiere, revisar joins. Si eliminas la fila de valor 2 y duplicas otra fila de valor 2 en un conjunto más grande, la suma puede coincidir por casualidad: compara IDs y asignación además de totales. Un join uno-a-muchos puede generar ese error.
 
 ### 12. Práctica independiente
 ¿Se pueden comparar 300 células de un donante contra 500 de otro para inferir condición poblacional?
@@ -87,7 +91,7 @@ Si tres células asignadas tienen conteos de gen 2, 4 y 1, total pseudobulk 7. S
 <details>
 <summary>Solución razonada</summary>
 
-no; son dos unidades biológicas, condición confundida con donante. Agregar no crea replicación; se necesita diseño adecuado.
+No; son dos unidades biológicas, condición confundida con donante. Agregar no crea replicación; se necesita diseño adecuado. Si además ambos donantes pertenecen a lotes distintos, ni siquiera un modelo lineal separa lote de condición. Propón al menos varias unidades independientes por condición y representación de ambas condiciones en ambos lotes; el número necesario depende de variabilidad y potencia, no de la cantidad de células solamente.
 
 </details>
 

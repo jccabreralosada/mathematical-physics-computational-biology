@@ -2,13 +2,13 @@
 id: "M11.U07.L01"
 title: "Comunicación celular: ligandos, receptores y evidencia"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M11.U06.L02"]
 objectives: [{"id": "M11.U07.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir expresión compatible e interacción demostrada"}, {"id": "M11.U07.L01.O02", "level": "rigorous", "critical": true, "description": "Calcular puntuación ligando-receptor ilustrativa"}, {"id": "M11.U07.L01.O03", "level": "advanced", "critical": false, "description": "Diseñar controles y reconocer restricciones espaciales"}]
-sources: ["sc_best", "osca_multi"]
+sources: ["sc_best", "osca_multi", "dimitrov2022"]
 assets: ["assets/m11/l13.png"]
 labs: ["M11.LAB07"]
 disease_gates: []
@@ -35,11 +35,11 @@ bibliography: "../../../references/references.bib"
 ## Nivel fundamental
 
 ### 1. Motivación
-Algoritmos de comunicación celular buscan pares ligando-receptor expresados en tipos candidatos. Ligando es molécula potencialmente señalizadora; receptor puede reconocerla. Expresión de ARN no mide unión, proteína secretada ni activación.
+Algoritmos de comunicación celular buscan pares ligando-receptor expresados en tipos candidatos. Ligando es molécula potencialmente señalizadora; receptor puede reconocerla. Expresión de ARN no mide unión, proteína secretada ni activación. Una interacción molecular puede producir respuesta sólo si ligando y receptor están disponibles en el tiempo y compartimento adecuados, con cofactores y vías intracelulares funcionales. En inmunología una célula puede emitir citocinas solubles, otras señales necesitan contacto membrana-membrana y algunas tienen efectos sobre el mismo tipo emisor (autocrinas). Un grafo dirigido de candidatos resume hipótesis, no transporte de moléculas ni interacción física demostrada. Revisa en M02/M03 los niveles de expresión, proteína y señalización; no confundir ARN con concentración molar.
 
 ### 2. Flujo
-Definir tipos, base curada de interacciones, expresión por grupo y regla de puntuación. CellPhoneDB y CellChat son ejemplos de herramientas; complejos multiméricos y cofactores requieren modelos más ricos.
-![Esquema emisor-ligando-receptor con evidencia faltante.](../../../assets/m11/l13.png){fig-alt="Esquema emisor-ligando-receptor con evidencia faltante."}
+Definir tipos, base curada de interacciones, expresión por grupo y regla de puntuación. CellPhoneDB y CellChat son ejemplos de herramientas; complejos multiméricos y cofactores requieren modelos más ricos. Una base curada indica parejas previamente descritas en algún contexto; registra especie, identificadores, evidencia, complejos, versión y si se trata de señal secretada o de contacto. Puede faltar un par real o contener uno que no se activa en este tejido. La comparación de recursos y métodos por Dimitrov et al. [@dimitrov2022] muestra que las predicciones cambian con ambos; contrastar resultados es una comprobación de sensibilidad, no verdad de referencia. En preparación PBMC se pierde información espacial original; no deducir vecindad física a partir de un mapa UMAP.
+![Cadena hipotética de evidencia: ARN de ligando, proteína secretada, receptor proteico y respuesta funcional; cada flecha necesita verificación.](../../../assets/m11/l13.png){fig-alt="Cuatro pasos numerados y conectados: ARN del emisor, proteína secretada, receptor proteico y respuesta funcional. Medir el primero no verifica los otros."}
 
 ## Nivel riguroso
 
@@ -49,31 +49,39 @@ Ejemplo docente no probabilístico, para ligando L en emisor a y receptor R en r
 $$
 S_{ab}=\bar x_{aL}\bar x_{bR}.
 $$
-Si medias 2 y 3, puntuación 6. Escala y composición afectan producto. Si receptor requiere dos subunidades, mínimo de expresiones puede ser aproximación ilustrativa.
+Si medias 2 y 3, puntuación 6. Escala y composición afectan producto. Las medias deben estar en escala comparable, con tipo y donante definidos; reescalar el ligando por dos duplica el score sin cambiar el mecanismo. Para un receptor formado por dos subunidades, exige detección de ambas en células receptoras; mínimo de medias puede servir de cuello de botella aproximado, pero no representa ensamblaje ni estequiometría. Dos células con una subunidad distinta cada una pueden tener medias positivas de ambas sin que ninguna posea las dos. Comprueba fracción positiva conjunta y proteína.
+
+Una razón adicional para no interpretar el producto como unión física aparece incluso en un modelo elemental. Si un ligando en concentración libre $L$ se une con relación uno a uno a receptor libre $R$, formando complejo $C$, en equilibrio ideal $K_d=LR/C$. Con receptor total $R_T=R+C$ y ligando libre aproximadamente constante,
+$$
+\frac{C}{R_T}=\frac{L}{K_d+L}.
+$$
+Se obtiene al sustituir $R=R_T-C$ y despejar $C$. $K_d$ y $L$ tienen unidades de concentración; la fracción está entre 0 y 1. Para $K_d=2$ nM y $L=2$ nM, ocupación 1/2; al duplicar L, 2/3, no el doble. Es un modelo ideal de equilibrio con una especie de receptor, no score scRNA-seq ni respuesta funcional. RNA normalizado no es concentración libre de ligando ni receptor superficial.
 
 ### 4. Controles
-Comparar contra combinaciones no compatibles, expresión de fondo y disponibilidad por donante. Permutar etiquetas celulares indiscriminadamente no respeta diseño; nulidad debe corresponder a hipótesis.
+Comparar contra combinaciones no compatibles, expresión de fondo y disponibilidad por donante. Permutar etiquetas celulares indiscriminadamente no respeta diseño; nulidad debe corresponder a hipótesis. Una permutación de identidad prueba asociación de etiqueta y expresión bajo intercambiabilidad, no que dos células se comuniquen. Para comparar condiciones a nivel de donante, calcula primero scores dentro de cada donante, usando sólo los tipos disponibles en el mismo sujeto. Si falta un tipo, el score no es estimable, no necesariamente cero. Un diseño emparejado antes/después admite invertir signos de diferencias por donante bajo nulidad de intercambiabilidad de las dos mediciones; un diseño balanceado independiente puede permutar condiciones en bloques de lote cuando lo permita el experimento. No reutilizar etiquetas de miles de células como si fueran tratamientos independientes.
 
 ### 5. Multiplicidad
-Número de pares y tipos multiplica pruebas. Ajuste FDR, efectos y disponibilidad. Un resultado de base de datos no es validación funcional.
+Número de pares y tipos multiplica pruebas. Con tres tipos, incluyendo autocandidatos, hay nueve pares emisor–receptor dirigidos por cada par molecular; con diez pares moleculares, 90 candidatos antes de filtrar. Predefine familia y criterios de detección, evita escoger después de ver efecto, ajusta FDR según condiciones del método. Reporta score y dirección, número de sujetos disponibles, efecto entre condiciones e incertidumbre. Una p pequeña sólo se refiere a la nulidad especificada; no garantiza interacción física ni excluye que haya otro emisor.
 
 ### 6. Espacio
-Dos tipos presentes en tejido no necesariamente contactan. Comunicación paracrina implica señal a células cercanas; endocrina puede ser distante. Evidencia espacial/proteómica ayuda.
+Dos tipos presentes en tejido no necesariamente contactan. Comunicación paracrina implica señal a células cercanas; endocrina puede ser distante. Evidencia espacial/proteómica ayuda. Para contacto, exige co-localización a escala compatible con membranas; para una molécula difusible, considerar secreción, difusión, degradación y tiempo de exposición. La presencia en la misma región no demuestra contacto ni concentración local. En preparación ex vivo se alteran señales de microambiente; una citocina circulante puede venir de otra fuente. Contrastar proteína secretada y receptor superficial, y una lectura de activación aguas abajo, como fosforilación o un reportero. Son mediciones diferentes.
 ## Nivel avanzado
 
 
 ### 7. Causalidad
-Perturbación controlada y resultados funcionales apoyan mecanismo; ni correlación ni score dirigen causalidad por sí mismos.
+Perturbación controlada y resultados funcionales apoyan mecanismo; ni correlación ni score dirigen causalidad por sí mismos. Diseña comparadores: receptor competente frente a ausente/inhibido, vehículo o control de perturbación, emisor sin ligando y, cuando sea posible, rescate experimental con ligando. Verifica viabilidad y especificidad; bloquear una vía puede modificar composición. No equivale a recomendación terapéutica. La eficacia de un rescate tampoco excluye que existan señales redundantes o autocrinas.
 
 ### 8. Aplicación
-Analiza ejemplo ficticio de ligando de monocitos y receptor de T, sin afirmar interacción clínica. Distingue expresión de disponibilidad proteica.
+**Caso sintético monocito–T.** En tres donantes independientes, medias de ARN de ligando L en monocitos (2, 4, 1), receptor R en T (3, 1, 6), ambas en escala docente común. El score por donante es 6, 4, 6, media 16/3=5,33. El producto de medias entre donantes es (7/3)(10/3)=70/9=7,78; combina emisor y receptor de sujetos que nunca compartieron microambiente. Para un segundo par, medias (1, 2, 1) y (2, 2, 2) dan scores 2, 4, 2, media 8/3. Priorizar el primer candidato sólo como hipótesis. Si dos donantes carecen de T después de QC, queda una única pareja evaluable y no hay evidencia de replicación. Si un receptor necesita dos subunidades detectadas por separado pero nunca juntas, el score por medias no es interpretable como complejo disponible.
+
+En una validación hipotética posterior, un reportero de activación aumenta de 1 a 4 unidades con medio de monocitos, pero permanece en 1,2 con control perturbado. El exceso sobre basal es 3 frente a 0,2; se reduce 93,3 %. Hace falta repetir, comprobar salud celular y verificar que se manipuló el par específico; no asumir que el RNA score predijo esa magnitud. Sin dato espacial, temporal o proteico, la conclusión original sigue siendo compatibilidad de expresión, no interacción clínica.
 
 ### 9. Transferencia
 Conecta redes biológicas futuras M17 y transcriptómica espacial M15.
 
 ### 10. Lecturas y evidencia
 
-[@sc_best] · [@osca_multi]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+[@sc_best] · [@osca_multi] · [@dimitrov2022]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
 
 ## Práctica y cierre
 
@@ -87,7 +95,7 @@ Par A: (5,2), par B: (2,4). Ordena scores y comenta limitación.
 <details>
 <summary>Solución razonada</summary>
 
-10 frente a 8. No son probabilidades ni evidencias comparables sin calibración.
+10 frente a 8. No son probabilidades ni evidencias comparables sin calibración. Si para el par A hacen falta dos subunidades con medias 2 y 0, una regla conservadora de mínimo da 0 en lugar de 10. Esto reprioriza candidatos, pero cero de ARN no demuestra que la subunidad proteica esté ausente. Señala qué medición adicional resolvería la duda.
 
 </details>
 

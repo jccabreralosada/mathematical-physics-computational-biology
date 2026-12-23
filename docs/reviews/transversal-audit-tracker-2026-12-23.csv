@@ -128,9 +128,9 @@ M11.U04.L02,Marcadores y anotación de tipos celulares,ok,ok,ampliacion_lote_2h,
 M11.U05.L01,Pseudobulk y unidad de inferencia,ok,ok,ampliacion_lote_2h,cierre_academico_global_y_revision_integral_de_fuentes
 M11.U05.L02,Abundancia diferencial y diseño de comparación,ok,ok,ampliacion_lote_2h,cierre_academico_global_y_revision_integral_de_fuentes
 M11.U06.L01,"Integración entre lotes, Harmony y scVI",ok,ok,ampliacion_lote_1,cierre_academico_global_y_revision_integral_de_fuentes
-M11.U06.L02,"Trayectorias, pseudotiempo y dirección",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M11.U07.L01,"Comunicación celular: ligandos, receptores y evidencia",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M11.U07.L02,Proyecto PBMC sintético y reporte reproducible,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
+M11.U06.L02,"Trayectorias, pseudotiempo y dirección",ok,ok,ampliacion_lote_2i,cierre_academico_global_y_revision_integral_de_fuentes
+M11.U07.L01,"Comunicación celular: ligandos, receptores y evidencia",ok,ok,ampliacion_lote_2i,cierre_academico_global_y_revision_integral_de_fuentes
+M11.U07.L02,Proyecto PBMC sintético y reporte reproducible,ok,ok,ampliacion_lote_2i,cierre_academico_global_y_revision_integral_de_fuentes
 M12.U01.L01,"Estructura de proteínas, dominios y representación",ok,ok,ampliacion_lote_1,cierre_academico_global_y_revision_integral_de_fuentes
 M12.U01.L02,"Plegamiento, energía libre y modificaciones postraduccionales",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
 M12.U02.L01,"LC-MS/MS, péptidos, masa y fragmentación",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica

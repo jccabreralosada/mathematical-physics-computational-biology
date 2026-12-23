@@ -73,6 +73,11 @@ Fuentes bibliográficas y documentación pública para fundamentar las explicaci
 - [Single-cell best practices](https://www.sc-best-practices.org/) [@sc_best].
 - [scvi-tools user guide](https://docs.scvi-tools.org/en/latest/user_guide/) [@scvi_guide].
 
+- Newman (2010), *Networks: An Introduction*, sección 10.4: caminos ponderados, Dijkstra e invariante de selección [@newman2010net].
+- OSCA Advanced 3.14, [Trajectory Analysis](https://bioconductor.org/books/3.14/OSCA.advanced/trajectory-analysis.html), capítulo 10: orientación y tiempo real como información adicional [@osca_traj].
+- La Manno et al. (2018), [RNA velocity of single cells](https://doi.org/10.1038/s41586-018-0414-6), resumen: relación de ARN empalmado/no empalmado y predicción dinámica [@lamanno2018].
+- scVI, [generative process](https://docs.scvi-tools.org/en/latest/user_guide/models/scvi.html), conteos, variable latente, tamaño de biblioteca y covariables [@scvi_guide].
+
 ### U07 · Comunicación y proyecto PBMC
 
 - [Basics of Single-Cell Analysis with Bioconductor](https://bioconductor.org/books/3.23/OSCA.basic/) [@osca_basic].
@@ -80,6 +85,8 @@ Fuentes bibliográficas y documentación pública para fundamentar las explicaci
 - [Single-cell best practices](https://www.sc-best-practices.org/) [@sc_best].
 - [Preprocessing and clustering PBMCs](https://scanpy.readthedocs.io/en/latest/tutorials/basics/clustering-2017.html) [@scanpy_pbmc].
 - [Seurat guided clustering tutorial](https://satijalab.org/seurat/articles/pbmc3k_tutorial.html) [@seurat_pbmc].
+
+- Dimitrov et al. (2022), [Comparison of methods and resources for cell-cell communication inference](https://doi.org/10.1038/s41467-022-30755-0), resumen y comparación de recursos, métodos y modalidades de validación [@dimitrov2022].
 
 ## Referencias
 

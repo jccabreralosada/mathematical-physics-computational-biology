@@ -38,6 +38,13 @@ title: "Repaso y formulario M11"
 - Pool $\sum_d N_{dc}/\sum_d N_d$ pondera donantes por captura; media de $N_{dc}/N_d$ los pondera por igual. Total cero es indefinido; abundancia relativa no es número absoluto.
 - Bajo multinomial por sujeto, covarianza de fracciones de distintos tipos $-p_cp_j/N_d$; la variación entre sujetos añade incertidumbre.
 
+### Controles U06–U07
+- Identificabilidad: si condición y lote coinciden, sólo se identifica su efecto combinado. Con balance, compara contrastes dentro de lote; integración no crea información.
+- Camino corto $t_v=\min_{\pi:r\to v}\sum_{e\in\pi}w_e$ con costos no negativos; nodo inalcanzable infinito, raíz 0, normalización por máximo finito positivo sólo en el soporte declarado. Pseudotiempo no es tiempo.
+- Cinética ideal de RNA velocity: $du/dt=\alpha-\beta u$, $ds/dt=\beta u-\gamma s$; el signo depende de tasas y cantidades, no de RNA empalmado solo.
+- Score ligando–receptor $S_{ab}=\bar x_{aL}\bar x_{bR}$ por sujeto; no multiplicar medias de distintos sujetos como si compartiesen entorno. Ocupación ideal $L/(K_d+L)$ requiere concentración libre y constante de disociación, no ARN.
+- Proyecto: conserva conteos gen a gen **y** verifica IDs, etiquetas, sujetos y total; 48 agregados no son 48 donantes. Reporta efectos separados de composición, expresión relativa, calidad y lote.
+
 ## Vocabulario contextual
 
 | Término | Significado |

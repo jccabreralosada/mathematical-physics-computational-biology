@@ -1,0 +1,26 @@
+# Auditoría transversal — etapa 2, lote 2i (2026-12-23)
+
+Base publicada: PR #33, squash 5fd2d44057797b824a10c24dfebf2936752e4b0c. Workflow main 51364477708: siete jobs satisfactorios, incluidos deploy, Quarto y Responsive browser checks; contenido nuevo de M11.U05.L02 ("beta-binomial", "8,75 puntos porcentuales") confirmado en Pages. El script comprobó las páginas desarrolladas a 360, 390, 768 y 1280 px, no equivale a inspección humana exhaustiva ni revisión científica. Se reconstruyó localmente este árbol exacto de main (4ebbd03f6f7df6b3e13c0bee8098c32882969897) tras limpieza de copias de trabajo; se recuperaron dos archivos privados autorizados desde la biblioteca, fuera del repo.
+
+Alcance: M11.U06–U07, tres nuevas ampliaciones y revisión/refuerzo de la lección U06.L01 ya ampliada. Índice M11, índices de unidad, laboratorio/notebook, repaso, bibliografía, diagramas, pruebas. Conserva V3.1, IDs, horas, objetivos, puertas, estados in_review y generador/fixture, sin cambios de progreso ni M13/M14.
+
+| Lección | Evidencia y criterios |
+|---|---|
+| M11.U06.L01 | Conserva formulación de confusión e identificabilidad, representación Harmony/scVI y ELBO; contraste balanceado 3 frente a confundido 5, centrado como demostración de pérdida de información, aplicación cuantitativa a población rara, denominadores y réplicas. Figura l11 contrastada con generador; no se ejecuta Harmony/scVI. |
+| M11.U06.L02 | Distancia y afinidad, árbol y trayectorias alternativas, demostración del invariante de Dijkstra, ejemplo con raíces A/C y aislados, costos, complejidad, normalización; cinética ideal de ARN, signo de derivada, caso temporal T y controles por sujeto. Figura l12 y ampliación de código de aislados con pruebas. |
+| M11.U07.L01 | Niveles de evidencia ARN–proteína–función, sesgo de base curada, complejos, puntuación dentro de donante y contraste con producto de medias, ocupación ideal derivada, nulidad, multiplicidad, espacio, perturbación controlada y ejemplo artificial monocito–T. Figura l13 rediseñada para ancho estrecho. |
+| M11.U07.L02 | Diseño, generador y réplica, prueba de conservación y límites, agregado ejecutado D000 T (827, 42 del gen ficticio), composición y expresión, efectos por lote y control técnico, cobertura y sensibilidad reproducible, comparación de herramientas. Figura l14 rediseñada para ancho estrecho; fixture no modificado. |
+
+## Fuentes y activos
+
+- Newman (2010), *Networks: An Introduction*, OUP, sec. 10.4, figuras 10.4–10.5 y exposición del invariante de Dijkstra, consulta real de PDF autorizado 324–326 (paginación impresa no identificada con certeza). Formulación/ejemplo propios; no se redistribuye libro.
+- OSCA Advanced 3.14, cap. 10, sección de trayectoria y tiempo de activación T; OSCA 3.12 cap. 18.2.3 sobre curvas y limitaciones del árbol. La Manno et al. (2018), DOI 10.1038/s41586-018-0414-6, resumen y descripción de balance spliced/unspliced. El modelo cinético de la lección es simplificado, no ajuste profesional.
+- Harmony, introducción/resultados de agrupamiento suave desde PCA; scVI guía oficial, Generative process, covariables, verosimilitud NB/ZINB y tamaño de biblioteca. Se conservan modelos ilustrativos, no se promete integración implementada.
+- Dimitrov et al. (2022), DOI 10.1038/s41467-022-30755-0, resumen/comparación de recursos, métodos y modalidades de contraste. Las puntuaciones y la ocupación se derivan como ejemplos docentes, no reproducción de método. El catálogo privado de Biología recuperado no contenía un manual moderno dedicado a estos métodos; se citan fuentes públicas actuales. No se afirma cotejo íntegro de todas las fuentes ni revisión independiente.
+- Inspeccionados originales l11–l14 en conjunto y l11 a mayor tamaño: 6 en blanco sobre azul oscuro (regeneración idéntica), ramas/costos l12, texto muy pequeño en l13/l14; reordenados los cuatro pasos en dos filas con numeración, flechas y texto mayor, regeneradas sólo l13/l14 e inspeccionadas. Se conserva procedencia original y licencia pendiente de definición; no se incorporan imágenes externas ni material protegido. Gráfico R M10 sigue pendiente de inspección visual (CI R aprobado, imagen no conservada).
+
+## Validación
+
+- 105 pruebas locales: 103 aprobadas, 2 omitidas por dependencias M06. Controles nuevos: Dijkstra raíz alternativa, aislados explícitos, etiquetas distintas empatadas, tasas idealizadas, ocupación y scores, agregados, cobertura y sensibilidad. Source/seguridad/navegación/diff checks satisfactorios.
+- Celdas del notebook ejecutadas secuencialmente con Python (no kernel limpio completo); omitidas las dos que dependen de AnnData y Scanpy/igraph no instalados. Resultado T por lote +0,1169 y +0,1204, control HOUSE2 0,1130 vs 0,1763; margen 1,8 produce 28 desconocidos y conservación. Pandoc HTML5/MathJax preliminar de diez páginas; no se presenta como Quarto ni navegador. CI y controles de cuatro anchos del nuevo lote pendientes, así como inspección visual en publicación y revisión científica/bibliográfica global.
+- Una vez publicado, 52/142 lecciones tendrán ampliación registrada (90 pendientes de intervención específica). Las 14 de M11 cuentan con ampliación, no cierre académico definitivamente validado. Continuar M12 y luego M01–M07 y complementos; no comenzar lote siguiente antes del deploy verificado.
