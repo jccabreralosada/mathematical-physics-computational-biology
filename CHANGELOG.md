@@ -1,5 +1,9 @@
 # Cambios
 
+## Auditoría transversal M05 U06/U08 (lote 4d)
+
+- Completa primera pasada de M05: regresión y GLM, control de multiplicidad y dependencia, PCA y clustering con casos cuantitativos, pruebas de rango, sensibilidad y verdad sintética. Laboratorio, notebook, figuras, repaso y evidencia por lección; sin modificar V3.1.
+
 ## Auditoría transversal M05 U04–U05 (lote 4c)
 
 - Refuerza cuatro lecciones de distribuciones e inferencia: derivaciones, casos de cuentas e intensidades, exposición, cobertura y diseño emparejado; laboratorio, notebook, figuras, controles y expediente por lección. Sin alterar V3.1.

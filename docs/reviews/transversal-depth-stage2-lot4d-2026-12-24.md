@@ -1,0 +1,25 @@
+# Auditoría transversal — lote 4d, M05 U06/U08 (2026-12-24)
+
+Base PR #45 squash 5ca80c62b9872072b62f8b56c9c77372ef76a6a0, workflow main 51611351978: los siete jobs satisfactorios incluido deploy. HTTP 200 del laboratorio M05 con anclas/títulos Controles cuantitativos U04/U05, 113,3033, 0,91386 y 4/64=0,0625. Clon actual verificado contra main; sin PR abierto al comenzar. Se respetan los retos optativos ya publicados de M05 y M06 (issue #39, PR #43 y #41); no se añaden obligaciones nuevas. Gobierno, informe transversal, objetivos y materiales previos consultados.
+
+## Evidencia por lección
+
+| ID | Rigor, autosuficiencia, aplicación y controles |
+|---|---|
+| M05.U06.L01 | Conserva derivación OLS, proyección, varianza, normalidad condicional y verosimilitud. Desarrolla t e intervalos de media y predicción, odds vs probabilidad, puntuación Bernoulli y Poisson y condiciones de existencia. Ocho cultivos sintéticos: diferencia marginal 5, ajustada por lote 2, lote 6, SSE 4, SE 0,7303, IC nominal [0,123;3,877]. Invariancia de pendiente al desplazar lote, confusión perfecta rechazada; no causalidad ni uso clínico. |
+| M05.U06.L02 | Conserva pruebas Bonferroni, Holm y BH bajo independencia; aclara esperanza bajo nulos superuniformes y diferencia de familia/objetivo. Contraejemplo exacto de dependencia: p marginales válidos, dos nulos verdaderos, FDR=0,075 a q=0,05. Ocho genes sintéticos con efectos y p: BH cuatro, Holm/Bonferroni/BY dos, ajuste BH 0,004/0,012/0,02933/0,038; selección de familia, efecto vs precisión, validación y no probabilidad individual de falsedad. |
+| M05.U08.L01 | Conserva teorema de máxima varianza y proyección óptima; desarrolla SVD delgada y covarianza (rango cero, n>1), cargas vs correlación, signos y escalas. Seis cultivos sintéticos con espectro 5,6 y 2,4: PC1 explica 70 %, media de scores igual por condición y omite SSE 12; PC2 conserva contraste. Estandarizar produce empate de autovalores; reconstrucción, no fuga y estabilidad. |
+| M05.U08.L02 | Conserva prueba de centroides, Lloyd y distancias; completa álgebra Ward y convención de altura, silhouette requiere al menos dos grupos. Cuatro observaciones sintéticas: J=4 por lote vs 100 por estado; al reducir escala técnica, J=4 vs 1. Enumera siete biparticiones, verifica mínimos y traslado; silhouette 0,802 para lote pese a mezcla de estados. Interpreta criterio geométrico frente a verdad generadora y validación independiente. |
+
+Se mantienen los ejercicios, objetivos, prerrequisitos, demostraciones válidas y prácticas previas. Se amplían índices U06/U08, laboratorio, notebook, repaso y controles de código; casos originales sintéticos, sin evidencia ni diagnóstico clínico. Revisión asistida, no revisión académica independiente.
+
+## Cotejo de fuentes y figuras
+
+- Fuentes abiertas consultadas focalizadamente: MSMB §8.8 (GLM, enlace y exposición), §6.9.2/§6.11 (BH y selección/ponderación), §§7.5, 7.6.3–7.6.4 (SVD y scores) y cap. 5 (Ward, silhouette y métodos no convexos); Penn State STAT 501 lección 3, SE predictivo frente al de la media (pasaje accesible en búsqueda); documentación R p.adjust, métodos y objetivo de control. Se citan estas fuentes en las lecciones. No se afirma haber leído ediciones completas ni artículo original BH completo.
+- Cotejo focalizado de material docente privado autorizado sobre componentes principales de datos funcionales (scores, espectro y reconstrucción) y regresión lineal/logística sobre esos scores. Se contrastó la analogía finita y el enlace logit sin importar datos, código, texto ni ejercicios. Es material de extensión, no demostración de todas las propiedades de MCO ni de multiplicidad/clustering. Los manuales privados específicos candidatos de álgebra/inferencia no se localizaron en catálogos conectados; cotejo integral de éstos y del catálogo permanece pendiente. No se publican títulos, identificadores ni localizadores privados.
+- Figuras originales regression, bh, pca, cluster regeneradas con proporciones compactas y leyenda explícita de grupos. Inspección de imágenes aisladas a ~310 px (ejes, valores, leyendas, marcadores, residuos y frontera visibles). No equivale a inspección visual de toda página.
+
+## Controles y pendientes
+
+- 120 pruebas locales: 118 satisfactorias, 2 omitidas por dependencias ajenas a M05. Todas las celdas de código del notebook M05 ejecutadas secuencialmente en proceso Python (no kernel Jupyter). Se verificaron resultados, contraste con fronteras, ajuste, errores, multiplicidad, espectro, óptimos y sensibilidad. Fuente, seguridad, navegación y diff satisfactorios. Conversión preliminar Pandoc HTML5/MathJax de ocho páginas; Quarto no disponible localmente. CI y navegador 360/390/768/1280 px pendientes.
+- Tras publicación: 102/142 primeras ampliaciones (16/16 M05), 40 lecciones restantes M01–M04. Pendiente cierre científico, bibliografía y revisión visual integral de todo M01–M12, incluyendo páginas complementarias y trazabilidad de otros puntos del issue #39 aplicables a módulos ya construidos. Se mantienen V3.1, horas, objetivos, prerequisitos, puertas, evaluación, proyectos obligatorios, progreso, estados, licencias y M13/M14.

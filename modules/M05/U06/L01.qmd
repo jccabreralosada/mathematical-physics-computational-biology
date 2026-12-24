@@ -2,7 +2,7 @@
 id: "M05.U06.L01"
 title: "Regresión lineal y fundamentos de GLM"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
@@ -224,7 +224,25 @@ $$
 \sqrt{[(X^TX)^{-1}]_{jj}}.
 $$
 
-Para nueva fila $x_0^T$, la varianza de estimar la media es $\sigma^2x_0^T(X^TX)^{-1}x_0$; predecir una observación futura independiente añade $\sigma^2$.
+El estadístico para contrastar $H_0:\beta_j=b_j$ es
+
+$$
+t=\frac{\widehat\beta_j-b_j}
+{s_e\sqrt{[(X^TX)^{-1}]_{jj}}}.
+$$
+
+Bajo el nulo es t con $n-p$ grados de libertad si $n>p$, el diseño tiene rango completo y se cumplen las hipótesis gaussianas anteriores. El numerador estandarizado por la desviación poblacional es normal estándar; el estimador de varianza independiente en el denominador proporciona la raíz de un chi-cuadrado dividido por sus grados de libertad (U05). Invertir el contraste bilateral da el IC para el coeficiente.
+
+Para nueva fila $x_0^T$ fija, define $h_0=x_0^T(X^TX)^{-1}x_0$. La media ajustada tiene varianza $\sigma^2h_0$; predecir una observación futura independiente añade $\sigma^2$. Los respectivos intervalos nominales de nivel $1-\alpha$ son
+
+$$
+\begin{aligned}
+\widehat y_0&\pm t_c s_e\sqrt{h_0},\\
+\widehat y_0&\pm t_c s_e\sqrt{1+h_0},
+\end{aligned}
+$$
+
+donde $t_c=t_{n-p,1-\alpha/2}$. El segundo es más ancho por el error irreducible de un nuevo dato. En la recta del ejemplo, en $x_0=1$, $h_0=1/3$, $\widehat y_0=7/3$ y $s_e^2=1/6$. Los errores estándar respectivos son $1/\sqrt{18}$ y $\sqrt{2}/3$; con un grado de libertad, el cuantil t al 97,5 % es 12,706, señal de enorme incertidumbre pese a un R² alto. Véase [Penn State, STAT 501, lección 3](https://online.stat.psu.edu/stat501/Lesson03). No extrapolar más allá de condiciones ensayadas.
 
 ### 5. Regresión múltiple y confusión
 $Y=\beta_0+\beta_1X+\beta_2Z+\epsilon$. Coeficiente β₁ es cambio medio asociado a X manteniendo Z fija. Si se omite Z, pendiente poblacional simple con $\operatorname{Var}(X)>0$ y $\mathbb E[\epsilon\mid X,Z]=0$ es
@@ -284,7 +302,15 @@ p_i&=\frac{e^{\eta_i}}{1+e^{\eta_i}}.
 \end{aligned}
 $$
 
-La segunda igualdad resulta de multiplicar $p_i=e^{\eta_i}(1-p_i)$ y despejar. El coeficiente de una variable es log odds ratio por incremento unitario, no una diferencia directa de probabilidad.
+La segunda igualdad resulta de multiplicar $p_i=e^{\eta_i}(1-p_i)$ y despejar. El coeficiente de una variable es logaritmo de la razón de odds por incremento unitario, manteniendo covariables fijas. Odds significa $p/(1-p)$. Si el coeficiente es $\ln 2$, las odds se duplican: pasar de $p=0,2$ a odds 0,5 implica $p=1/3$, no 0,4. Desde $p=0,5$, el mismo incremento da $p=2/3$. La diferencia absoluta depende del punto inicial.
+
+Para observaciones Bernoulli independientes, la masa es $p_i^{y_i}(1-p_i)^{1-y_i}$, con $y_i$ igual a 0 o 1. Sustituir la función logística y tomar logaritmos da
+
+$$
+\ell(\beta)=\sum_i[y_i\eta_i-\ln(1+e^{\eta_i})].
+$$
+
+Como $d\eta_i/d\beta=x_i$ y la derivada del segundo término respecto a $\eta_i$ es $p_i$, la puntuación (gradiente) es $\sum_i x_i(y_i-p_i)$. Resolverla requiere normalmente iteración. Si una combinación de predictores separa perfectamente los 0 y 1, puede no existir una MV finita sin regularización; una clasificación perfecta en la muestra no garantiza estimabilidad.
 
 Para $Y_i\mid x_i\sim\operatorname{Poisson}(\mu_i)$, elegimos $\ln\mu_i=\eta_i$, luego $\mu_i=e^{\eta_i}>0$. La masa y la log-verosimilitud de observaciones independientes son
 
@@ -296,7 +322,7 @@ $$
 \ell(\beta)=\sum_i\left[y_i\eta_i-e^{\eta_i}-\ln(y_i!)\right].
 $$
 
-Esto se deriva sustituyendo $\ln\mu_i=\eta_i$ en el logaritmo de la masa. Con exposición $s_i>0$, sustituimos $\eta_i=\ln s_i+x_i^T\beta$: la exposición tiene coeficiente fijo 1. Un incremento unitario de un predictor multiplica la media por $e^{\beta_j}$, manteniendo lo demás fijo.
+Esto se deriva sustituyendo $\ln\mu_i=\eta_i$ en el logaritmo de la masa. La puntuación es $\sum_i x_i(y_i-\mu_i)$; la hessiana es $-X^TWX$ con $W$ diagonal y entradas $\mu_i>0$. El gradiente nulo generaliza el balance de residuos, pero no es una ecuación lineal en los coeficientes. La hessiana es negativa definida para diseño de rango completo y parámetros finitos; ello no garantiza que el máximo interior exista (p. ej., todos los conteos cero). Con exposición $s_i>0$, sustituimos $\eta_i=\ln s_i+x_i^T\beta$: la exposición tiene coeficiente fijo 1. Un incremento unitario de un predictor multiplica la media por $e^{\beta_j}$, manteniendo lo demás fijo.
 
 La binomial negativa de [U04](../U04/L01.qmd) permite mayor dispersión. Con media 20 y $\alpha=0{,}2$,
 
@@ -307,7 +333,22 @@ $$
 frente a 20 bajo Poisson. Sobredispersión no prueba una causa biológica específica. En expresión génica, exposición, dependencia, donantes y lote deben justificarse. La binomial negativa con dispersión fija admite formulación GLM; estimar la dispersión requiere pasos adicionales. El ajuste se basa en la verosimilitud propia de cada modelo, no en trasladar automáticamente MCO gaussiano. M10 y A03 amplían inferencia y regularización.
 
 ### 8. Aplicación
-Si expresión relativa y lote perfectamente alineados con grupo, columnas diseño duplicadas; efecto biológico y técnico no separables. Registrar profundidad, estado normal, covariables, procesamiento, y evitar inferir causalidad a partir del coeficiente. No hacer uso clínico con modelo sintético.
+**Pregunta:** ¿la diferencia en señal logarítmica de una proteína entre dos condiciones de cultivo sigue presente al comparar dentro de lote? En ocho cultivos sintéticos independientes, el indicador T vale 1 para condición experimental y B vale 1 para segundo lote. Las señales están en unidades log2 arbitrarias.
+
+| Lote B | Control T=0 | Condición T=1 |
+|---|---|---|
+| 0 | 9, 10, 11 | 12 |
+| 1 | 16 | 17, 18, 19 |
+
+Sin ajustar, media control 11,5 vs condición 16,5: diferencia 5. El desequilibrio de lotes puede explicarla parcialmente. Ajustamos
+
+$$
+Y=\beta_0+\beta_T T+\beta_B B+\varepsilon.
+$$
+
+Las cuatro medias de celda son 10,12,16,18. Satisfacen el modelo aditivo con $\widehat\beta_0=10$, $\widehat\beta_T=2$, $\widehat\beta_B=6$. Los residuos por celda suman cero; por tanto son ortogonales a intercepto, T y B, y esta es la solución OLS única. SSE=4 y, con tres parámetros, $s_e^2=4/5$. Para T, al restar su media dentro de cada lote (0,25 y 0,75), la suma de cuadrados residualizada es 1,5. Usando la proyección sobre el complemento de intercepto y B, la varianza estimada de la pendiente ajustada es $0,8/1,5$; SE=0,7303. Con t de cinco grados de libertad, IC nominal 95 % aproximadamente [0,123;3,877] bajo el modelo. No inferir de ello una magnitud fisiológica: señales sintéticas, pocos cultivos, sin garantía causal.
+
+Control de diseño: si sólo conservas las celdas T=B, las columnas coinciden; entonces sólo se identifica la suma de ambos coeficientes. Si agregas 3 a todas las señales del lote B=1, sólo cambia el coeficiente de B (a 9); al comparar dentro de lote la diferencia queda 2. Si los efectos difieren por lote, revisar interacción; si hay sólo una unidad por celda, no fingir réplicas. Registrar preparación, calibración, donante/unidad y calidad. Para conteos, el modelo normal no es automáticamente apropiado: el [cap. 8.8 de MSMB](https://web.stanford.edu/class/bios221/book/08-chap.html) desarrolla GLM de conteos con factores de exposición. No usar este ejemplo para decisiones clínicas.
 
 ### 9. Transferencia
 Regresión de calibración instrumental en física y modelos salariales en economía comparten método, no necesariamente interpretación causal. Extrapolar puede violar límites físicos.

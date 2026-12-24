@@ -2,7 +2,7 @@
 id: "M05.U08.L02"
 title: "Clustering: objetivos, enlaces y validación"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 120
 levels: ["fundamental", "rigorous", "advanced"]
@@ -39,14 +39,14 @@ bibliography: "../../../references/references.bib"
 Clustering organiza observaciones sin etiquetas según semejanza o modelo. No existe «agrupación verdadera» universal sin definir representación, distancia, resolución y objetivo. Una muestra puede pertenecer a mezcla de estados celulares o a gradiente continuo; imponer grupos discretos puede ocultarlo. Clustering de genes (columnas) y de muestras (filas) responde preguntas distintas. Una etiqueta algorítmica no es identidad celular ni subtipo patológico sin validación.
 
 ### 2. Distancias y escalas
-Distancia métrica d cumple no negatividad, $d(x,y)=0$ iff $x=y$, simetría y desigualdad triangular. Euclidiana por norma; triangular se obtiene expandiendo ||x+y||² y aplicar Cauchy–Schwarz ≤(||x||+||y||)². Manhattan $d(x,y)=\sum_i|x_i-y_i|$, triangular componente a componente. Para vectores no cero, similitud coseno=uᵀv/(||u||||v||) mide orientación, 1−cos no siempre métrica (ángulos 0°,60°,120°: disimilitudes 0,5+0,5<1,5). Datos con unidades distintas requieren escala justificada. Distancias en alta dimensión pueden concentrarse, afectando vecindad. Para composiciones usar geometría específica (M14/A13), no aplicar euclidiana sin considerar cierre.
+Distancia métrica d cumple no negatividad, $d(x,y)=0$ si y sólo si $x=y$, simetría y desigualdad triangular. Euclidiana por norma; triangular se obtiene expandiendo ||x+y||² y aplicar Cauchy–Schwarz ≤(||x||+||y||)². Manhattan $d(x,y)=\sum_i|x_i-y_i|$, triangular componente a componente. Para vectores no cero, similitud coseno=uᵀv/(||u||||v||) mide orientación, 1−cos no siempre métrica (ángulos 0°,60°,120°: disimilitudes 0,5+0,5<1,5). Datos con unidades distintas requieren escala justificada. Distancias en alta dimensión pueden concentrarse, afectando vecindad. Para composiciones usar geometría específica (M14/A13), no aplicar euclidiana sin considerar cierre.
 
 ![Dos clusters unidimensionales: verde azulado (0,1), ocre (5,6), cruces rojas para centroides y línea discontinua para frontera.](../../../assets/m05/cluster.png){fig-alt="Dos clusters unidimensionales: verde azulado (0,1), ocre (5,6), cruces rojas para centroides y línea discontinua para frontera."}
 
 ## Nivel riguroso
 
 ### 3. k-means y objetivo
-Para k no vacío, partición con etiquetas $c_i\in\{1,\ldots,k\}$ y centroides $\mu_j$,
+Para una partición en k grupos no vacíos, con etiquetas $c_i\in\{1,\ldots,k\}$ y centroides $\mu_j$,
 
 $$
 J=\sum_{j=1}^k\sum_{i:c_i=j}\|x_i-\mu_j\|^2.
@@ -64,7 +64,7 @@ $$
 Mínimo único $\mu_j=\bar x_j$ para $n_j>0$. Fijados centroides, el mínimo para cada $i$ es grupo de menor distancia al cuadrado, salvo requisito no vacío. Lloyd alterna asignar al más cercano y actualizar medias. Cada paso no aumenta $J$; $J\ge0$, converge en valores. Con número finito de particiones, reglas deterministas y sin empates/ciclos ni clusters vacíos, termina en partición estable. No garantiza mínimo global: inicialización influye. Grupos vacíos necesitan regla explícita (reinicializar o declarar fallo). Repetir semillas y reportar solución y estabilidad. $k=1$ media global; $k=n$ objetivo cero pero no útil; el mínimo óptimo no aumenta con $k$ porque subdividir no lo empeora.
 
 ### 4. Clustering jerárquico
-Aglomerativo empieza con n singleton, fusiona dos grupos de menor disimilitud, actualiza, hasta uno. Single linkage: min distancias cruzadas; complete: max; average: promedio sobre |A||B| pares; Ward para euclidiana minimiza incremento de SSE. Derivación de Ward: para grupos A,B, media conjunta la media conjunta es
+Aglomerativo empieza con n singleton, fusiona dos grupos de menor disimilitud, actualiza, hasta uno. Single linkage: min distancias cruzadas; complete: max; average: promedio sobre |A||B| pares; Ward para euclidiana minimiza incremento de SSE. Derivación de Ward: para grupos A y B no vacíos, la media conjunta es
 
 $$
 \mu=\frac{n_A\mu_A+n_B\mu_B}{n_A+n_B}.
@@ -76,10 +76,26 @@ $$
 \Delta J=n_A\|\mu_A-\mu\|^2+n_B\|\mu_B-\mu\|^2.
 $$
 
- Sustituir μ, factor $n_An_B/(n_A+n_B)\|\mu_A-\mu_B\|^2$. Dendrograma representa orden y nivel de fusión según criterio, no árbol evolutivo. Cortar altura fija número de grupos, no prueba separación real. Single puede encadenar puentes, complete favorece grupos de diámetro pequeño; escalamiento afecta todos.
+Al sustituir la media conjunta,
+
+$$
+\begin{aligned}
+\mu_A-\mu&=\frac{n_B}{n_A+n_B}(\mu_A-\mu_B),\\
+\mu_B-\mu&=\frac{n_A}{n_A+n_B}(\mu_B-\mu_A).
+\end{aligned}
+$$
+
+Sumar los dos términos ponderados deja
+
+$$
+\Delta J=\frac{n_A n_B}{n_A+n_B}
+\|\mu_A-\mu_B\|^2.
+$$
+
+Para dos puntos singleton, el incremento es la mitad de su distancia euclidiana al cuadrado. No es una distancia entre centroides sin ponderar; algunos softwares muestran alturas transformadas, documentar la convención. Dendrograma representa orden y nivel de fusión según criterio, no árbol evolutivo. Cortar altura fija número de grupos, no prueba separación real. Single puede encadenar puentes, complete favorece grupos de diámetro pequeño; escalamiento afecta todos.
 
 ### 5. Validación interna y externa
-Silhouette para i: $a_i$ es distancia media a otros de su grupo y $b_i$ mínima media a otro grupo no vacío. Si denominador positivo,
+Para una partición con al menos dos grupos, silhouette para i: $a_i$ es distancia media a otros de su grupo y $b_i$ mínima media a otro grupo no vacío. Si denominador positivo,
 
 $$
 s_i=\frac{b_i-a_i}{\max(a_i,b_i)}.
@@ -88,7 +104,7 @@ $$
  Entre −1 y1; singleton se define $s=0$ usualmente; si ambas cero, usar convención cero. Alto valor indica separación bajo distancia elegida, no verdad biológica. Estabilidad: repetir remuestreo, inicialización, escalas, k y comparar coasignación (evitar dependencia de nombre del grupo). Validación externa con etiquetas independientes, marcadores definidos antes y nuevas muestras. Elegir k por objetivo, estabilidad, error y evidencia; no solo máximo silhouette ni codo visual.
 
 ### 6. Ejemplo computacional
-1D puntos (0,1,5,6), $k=2$ inicial 0,6. Asignar 0,1→grupo 1 y 5,6→grupo 2. Centroides 0,5 y 5,5; SSE=4·0,25=1. Siguiente asignación no cambia. Para punto 1, $a=1$, $b=\frac{4+5}{2}=4,5$; $s=\frac{4,5-1}{4,5}=0,7778$. Para jerárquico, fusionar (0,1) y (5,6) a altura 1 (empates); distancia single entre grupos 4, complete 6, average 5. Verify manual y código. 
+1D puntos (0,1,5,6), $k=2$ inicial 0,6. Asignar 0,1→grupo 1 y 5,6→grupo 2. Centroides 0,5 y 5,5; SSE=4·0,25=1. Siguiente asignación no cambia. Para punto 1, $a=1$, $b=\frac{4+5}{2}=4,5$; $s=\frac{4,5-1}{4,5}=0,7778$. Para jerárquico, fusionar (0,1) y (5,6) a altura 1 (empates); distancia single entre grupos 4, complete 6, average 5. Verifica a mano y con código.
 
 ## Nivel avanzado
 
@@ -96,7 +112,17 @@ $$
 k-means equivale a elegir centroides según distancia², favorece grupos compactos de tamaño/dispersion parecidos. Anillos concéntricos no se separan por fronteras lineales de Voronoi: igualdad de distancias² a dos centroides es hiperplano al cancelar xᵀx. Métodos de densidad, mezclas probabilísticas y clustering espectral tienen supuestos distintos; A08/A13 profundizan. Reducción PCA puede quitar señal de grupos si poca varianza, o quitar ruido; evaluar ambas representaciones.
 
 ### 8. Aplicación
-En single-cell, agrupación depende de normalización, genes variables, vecinos y resolución. Un cluster corresponde a conjunto de observaciones en representación, no necesariamente tipo celular. Verificar marcadores, composición de donantes, dobletes, batch y reproducibilidad. Antes de interpretar lupus, vasculitis o tumor, estudiar linajes sanos y fisiopatología (B01–B03). M11 desarrollará flujo específico.
+**Pregunta:** ¿un agrupamiento bien separado recupera la clase generadora o la diferencia técnica dominante? Cuatro observaciones ficticias, cada una con dos rasgos: X marcador (0 o 2) y Y señal técnica (0 o 10). Se construyen los estados A=(0,0),(0,10) y B=(2,0),(2,10), con ambos lotes en ambos estados. No se ajusta con las etiquetas.
+
+Con k=2 y distancia euclidiana, la partición por lote (Y=0 y Y=10) tiene centroides (1,0),(1,10) y J=4; la partición por estado tiene centroides (0,5),(2,5) y J=100. La primera es preferida por el criterio, aunque mezcla A y B en cada grupo. Para un punto en el primer grupo, distancia interna a=2 y distancia media al otro grupo
+
+$$
+b=\frac{10+\sqrt{104}}2\approx10,099.
+$$
+
+Silhouette = 0,802 aproximadamente: buena separación geométrica pero no recupera la clase con la que generamos los datos. Si Y se expresa en décimas de su escala original (multiplicar por 0,1), la partición por lote conserva J=4 y la de estado pasa a J=1. Ahora el mínimo favorece estados. Comprueba enumerando las siete biparticiones no etiquetadas de cuatro puntos (se fija el primer punto en grupo 1 y se descarta el grupo 2 vacío). Ambas particiones por separado pueden ser mínimos locales de Lloyd; comparar reinicios, no sólo un resultado. Las parejas coasignadas antes y después son distintas, aunque el número de grupos es idéntico.
+
+Control: si desplazas todos los puntos por el mismo vector, J y distancias no cambian; un cambio de escala sólo de Y sí cambia el criterio. No decidir esta escala después de ver las etiquetas y luego reportar validación independiente. En single-cell, normalización, genes variables, vecinos y resolución cambian representación. Inspeccionar marcadores definidos previamente, composición de donantes, dobletes, lote y estabilidad en muestras independientes. [MSMB, cap. 5](https://web.stanford.edu/class/bios221/book/05-chap.html) contrasta métodos aglomerativos, particionales y silhouette. Antes de interpretar lupus, vasculitis o tumor estudiar linajes sanos y fisiopatología (B01–B03). M11 desarrolla el flujo; ninguna etiqueta ficticia es un tipo celular ni diagnóstico.
 
 ### 9. Transferencia
 En física, clusters pueden representar estados o dominios; en estudios sociales, segmentación de agentes puede reflejar selección de variables y no categorías esenciales. No atribuir causalidad o juicio social a una agrupación geométrica.

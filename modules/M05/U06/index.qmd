@@ -15,6 +15,8 @@ title: "Regresión y multiplicidad"
 - [Regresión lineal y fundamentos de GLM](L01.qmd) (180 min)
 - [Pruebas múltiples, FWER y FDR](L02.qmd) (180 min)
 
+Pregunta conductora: ¿separa el diseño un cambio de condición del lote, y cómo cambia la decisión al controlar una familia de contrastes? Verifica las aplicaciones y controles U06 del laboratorio.
+
 Reconstruye las demostraciones sin apuntes, resuelve los ejercicios y realiza la práctica correspondiente. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
 <!-- study-navigation:start -->

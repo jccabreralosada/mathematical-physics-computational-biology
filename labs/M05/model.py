@@ -237,3 +237,68 @@ def paired_randomization_p(differences):
     extreme = sum(abs(math.fsum(s*d for s,d in zip(signs,differences))) >= obs
                   for signs in product((-1,1), repeat=n))
     return extreme, 2**n, extreme/2**n
+
+def binary_adjusted_ols(y, treatment, batch):
+    """Two binary predictors + intercept, via residualization within batch."""
+    if not y or len(y)!=len(treatment) or len(y)!=len(batch):
+        raise ValueError("dimensions")
+    if not all(math.isfinite(v) for v in y) or set(treatment)!={0,1} or set(batch)!={0,1}:
+        raise ValueError("finite response, both levels required")
+    ymean={b:st.mean(v for v,w in zip(y,batch) if w==b) for b in (0,1)}
+    tmean={b:st.mean(v for v,w in zip(treatment,batch) if w==b) for b in (0,1)}
+    yt=[v-ymean[b] for v,b in zip(y,batch)]
+    tt=[v-tmean[b] for v,b in zip(treatment,batch)]
+    denom=dot(tt,tt)
+    if denom==0:
+        raise ValueError("confounded design")
+    slope=dot(tt,yt)/denom
+    intercept=ymean[0]-slope*tmean[0]
+    bcoef=ymean[1]-slope*tmean[1]-intercept
+    errors=[v-intercept-slope*t-bcoef*b for v,t,b in zip(y,treatment,batch)]
+    sse=dot(errors,errors)
+    se=math.sqrt(sse/(len(y)-3)/denom) if len(y)>3 else None
+    return intercept,slope,bcoef,sse,se
+
+def multiplicity(pvalues, alpha=.05):
+    """Indices of rejections for four procedures, given valid p-values."""
+    adj,bhrej=bh(pvalues,alpha)
+    m=len(pvalues)
+    if m==0:
+        return {name:[] for name in ("bonferroni","holm","bh","by")}
+    bonf=[i for i,p in enumerate(pvalues) if p<=alpha/m]
+    order=sorted(range(m),key=lambda i:pvalues[i])
+    holm=[]
+    for j,i in enumerate(order):
+        if pvalues[i]>alpha/(m-j):
+            break
+        holm.append(i)
+    harmonic=math.fsum(1/j for j in range(1,m+1))
+    _,byrej=bh(pvalues,alpha/harmonic)
+    return {"bonferroni":bonf,"holm":sorted(holm),
+            "bh":[i for i,v in enumerate(bhrej) if v],
+            "by":[i for i,v in enumerate(byrej) if v]}
+
+def partition_sse(rows, labels):
+    """Within-group sum of squared Euclidean distances, nonempty groups."""
+    if not rows or not rows[0] or len(rows)!=len(labels):
+        raise ValueError("dimensions")
+    d=len(rows[0])
+    if any(len(row)!=d or not all(math.isfinite(v) for v in row) for row in rows):
+        raise ValueError("finite rectangular data")
+    groups={}
+    for row,label in zip(rows,labels):
+        groups.setdefault(label,[]).append(row)
+    total=0.
+    for group in groups.values():
+        centroid=[st.mean(col) for col in zip(*group)]
+        total+=math.fsum((v-c)**2 for row in group for v,c in zip(row,centroid))
+    return total
+
+def bipartition_optimum(rows):
+    """Exact tiny-data control; first row assigned group 0, no empty groups."""
+    from itertools import product
+    if not 2<=len(rows)<=16:
+        raise ValueError("2 to 16 observations")
+    candidates=[(partition_sse(rows,(0,)+rest),(0,)+rest)
+                for rest in product((0,1),repeat=len(rows)-1) if any(rest)]
+    return min(candidates)

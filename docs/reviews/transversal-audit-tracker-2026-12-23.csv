@@ -49,12 +49,12 @@ M05.U04.L01,"Bernoulli, binomial, Poisson y binomial negativa",ok,ok,ampliacion_
 M05.U04.L02,Distribución normal y teorema central del límite,ok,ok,ampliacion_lote_4c,cierre_academico_global_y_revision_integral_de_fuentes
 M05.U05.L01,"Estimación, verosimilitud y leyes límite",ok,ok,ampliacion_lote_4c,cierre_academico_global_y_revision_integral_de_fuentes
 M05.U05.L02,"Intervalos, contrastes y potencia",ok,ok,ampliacion_lote_4c,cierre_academico_global_y_revision_integral_de_fuentes
-M05.U06.L01,Regresión lineal y fundamentos de GLM,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M05.U06.L02,"Pruebas múltiples, FWER y FDR",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
+M05.U06.L01,Regresión lineal y fundamentos de GLM,ok,ok,ampliacion_lote_4d,cierre_academico_global_y_revision_integral_de_fuentes
+M05.U06.L02,"Pruebas múltiples, FWER y FDR",ok,ok,ampliacion_lote_4d,cierre_academico_global_y_revision_integral_de_fuentes
 M05.U07.L01,"Unidad experimental, lote y aleatorización",ok,ok,ampliacion_lote_4a,cierre_academico_global_y_revision_integral_de_fuentes
 M05.U07.L02,"Simulación, calibración y potencia empírica",ok,ok,ampliacion_lote_4a,cierre_academico_global_y_revision_integral_de_fuentes
-M05.U08.L01,"PCA: geometría, espectro y reconstrucción",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M05.U08.L02,"Clustering: objetivos, enlaces y validación",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
+M05.U08.L01,"PCA: geometría, espectro y reconstrucción",ok,ok,ampliacion_lote_4d,cierre_academico_global_y_revision_integral_de_fuentes
+M05.U08.L02,"Clustering: objetivos, enlaces y validación",ok,ok,ampliacion_lote_4d,cierre_academico_global_y_revision_integral_de_fuentes
 M06.U01.L01,"Python, Jupyter y contratos de funciones",ok,ok,ampliacion_lote_3c,cierre_academico_global_y_revision_integral_de_fuentes
 M06.U01.L02,"R, RStudio y semántica vectorial",ok,ok,ampliacion_lote_3c,cierre_academico_global_y_revision_integral_de_fuentes
 M06.U02.L01,"Datos ordenados, pandas y tidyverse",ok,ok,ampliacion_lote_3c,cierre_academico_global_y_revision_integral_de_fuentes
