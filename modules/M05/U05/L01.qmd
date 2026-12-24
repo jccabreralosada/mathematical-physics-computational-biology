@@ -2,7 +2,7 @@
 id: "M05.U05.L01"
 title: "Estimación, verosimilitud y leyes límite"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
@@ -81,7 +81,12 @@ $$
 P(|T-\mathbb E T|\ge\epsilon)\le \frac{\operatorname{Var}(T)}{\epsilon^2}.
 $$
 
-Para X̄, límite σ²/(nε²)→0: ley débil para i.i.d. con varianza finita. No afirma que cada observación se acerque a μ, ni garantiza convergencia a verdad si modelo muestral sesgado. La ley fuerte y casos más generales se estudian en A02. TCL describe forma de fluctuaciones escaladas (U04), LGN concentración. Ejemplo $\sigma ^{2}=4,n=100,\epsilon =0,5$, cota $\frac{4}{100\cdot 0,25}=0,16$, conservadora.
+Para $\bar X$,
+$$
+P(|\bar X-\mu|\ge\epsilon)
+\le\frac{\sigma^2}{n\epsilon^2}\longrightarrow0.
+$$
+Así obtenemos la ley débil para i.i.d. con varianza finita. No afirma que cada observación se acerque a μ, ni garantiza convergencia a verdad si modelo muestral sesgado. La ley fuerte y casos más generales se estudian en A02. TCL describe forma de fluctuaciones escaladas (U04), LGN concentración. Ejemplo $\sigma ^{2}=4,n=100,\epsilon =0,5$, cota $\frac{4}{100\cdot 0,25}=0,16$, conservadora.
 
 ### 4. Varianza muestral insesgada
 
@@ -93,7 +98,9 @@ $$
 &=\sum_{i=1}^n(X_i-\mu)^2\\
 &\quad-n(\bar X-\mu)^2.
 \end{aligned}
-$$ Esperanza primer término nσ², segundo n $\operatorname{Var}(\bar X)=\sigma ^{2}$, diferencia (n−1)σ². Así el estimador
+$$
+
+Esperanza del primer término nσ², segundo n $\operatorname{Var}(\bar X)=\sigma ^{2}$, diferencia (n−1)σ². Así el estimador
 
 $$
 s^2=\frac{1}{n-1}\sum_{i=1}^n(X_i-\bar X)^2
@@ -131,16 +138,30 @@ $$
 \sum_{i=1}^n(x_i-\mu)^2.
 $$
 
-Maximizar equivale a minimizar la suma de cuadrados, luego $\hat\mu=\bar x$ (U02). Con media y varianza desconocidas, derivando la log-verosimilitud respecto de la varianza positiva,
+Maximizar equivale a minimizar la suma de cuadrados, luego $\hat\mu=\bar x$ (U02). Con media y varianza desconocidas, para $v=\sigma^2>0$,
+
+$$
+\ell(\mu,v)=-\frac n2\ln(2\pi v)
+-\frac1{2v}\sum_i(x_i-\mu)^2.
+$$
+
+Para todo v, el máximo en μ es la media. Sea $S=\sum_i(x_i-\bar x)^2$. La derivada respecto de v es
+
+$$
+\ell'_v(\bar x,v)=-\frac n{2v}+\frac S{2v^2}
+=\frac{S-nv}{2v^2}.
+$$
+
+Si S>0 es positiva antes de $v=S/n$ y negativa después: el máximo interior es
 
 $$
 \hat\sigma^2_{\mathrm{MV}}=\frac{1}{n}\sum_{i=1}^n(x_i-\bar x)^2.
 $$
 
-Esto supone que los datos no son todos iguales. No todos los estimadores de máxima verosimilitud son insesgados.
+Si todos los datos son iguales, S=0; la log-verosimilitud perfilada crece sin cota al disminuir v y no hay máximo en v>0. No todos los estimadores de máxima verosimilitud son insesgados.
 
 ### 6. Método de momentos y remuestreo
-Igualar momento empírico a teórico: en Poisson $E[X]=\lambda$ ⇒ estimador media, también MLE ($\ell(\lambda)=-n\lambda+\sum_i x_i\ln\lambda-\sum_i\ln(x_i!)$). Bootstrap no paramétrico: remuestrear n observaciones con reemplazo de muestra, recalcular estadístico B veces; SD de réplicas aproxima error estándar bajo condiciones. Si observaciones anidadas, remuestrear unidades independientes (donantes) no células como si independientes. Bootstrap no corrige sesgo de selección ni inventa variación ausente.
+Igualar momento empírico a teórico: en Poisson $E[X]=\lambda$ ⇒ estimador media, también MLE ($\ell(\lambda)=-n\lambda+\sum_i x_i\ln\lambda-\sum_i\ln(x_i!)$). Bootstrap no paramétrico: remuestrear n observaciones con reemplazo de muestra, recalcular estadístico B veces; desviación estándar de réplicas aproxima error estándar bajo condiciones. Para la media, el bootstrap supone que la distribución empírica asigna probabilidad 1/n a cada observación. Si los datos son 8, 10, 12, la varianza de esa distribución es $8/3$ y la varianza exacta de la media de tres extracciones bootstrap es $8/9$. Hay $3^3=27$ secuencias igualmente probables; enumerarlas da SE $\sqrt{8/9}\approx0{,}943$, mientras $s/\sqrt n=2/\sqrt3\approx1{,}155$. La diferencia de divisor a n pequeño ilustra que la aproximación bootstrap no es exacta para el SE poblacional. Repite con más observaciones independientes. [MSMB, cap. 4](https://web.stanford.edu/class/bios221/book/04-chap.html). Si observaciones anidadas, remuestrear unidades independientes (donantes) no células como si independientes. Bootstrap no corrige sesgo de selección ni inventa variación ausente.
 
 ## Nivel avanzado
 
@@ -152,7 +173,7 @@ $$
 s(\theta)=\frac{\partial}{\partial\theta}\log f_\theta(X).
 $$
 
-Bajo regularidad (soporte fijo y posibilidad de derivar bajo la integral),
+Para parámetro interior, bajo regularidad (soporte fijo, densidad diferenciable, momentos requeridos y derivación bajo integral; suma en caso discreto),
 
 $$
 \begin{aligned}
@@ -188,8 +209,43 @@ $$
 
 El estimador $\hat p$ alcanza la cota para $0<p<1$. No aplicar cuando el soporte depende del parámetro o en la frontera sin revisar hipótesis.
 
-### 8. Aplicación
-Un estimador de proporción de reads de una característica no es necesariamente proporción de individuos ni moléculas; eficiencia de captura modifica estimando. Definir población objetivo, denominador, diseño y mecanismo de observación. M10 y A02–A03 amplían métodos.
+### 8. Aplicación: estimar tasa con exposiciones diferentes
+
+Se midieron cuentas sintéticas de una característica de ARN en tres bibliotecas independientes con factores de profundidad conocidos s. Supón eficiencia y composición iguales y un modelo Poisson condicional $K_i\sim\operatorname{Poisson}(s_i\lambda)$ con tasa común desconocida $\lambda$ por unidad de profundidad.
+
+| Biblioteca | Exposición s | Conteo K |
+|---|---:|---:|
+| 1 | 1 | 8 |
+| 2 | 2 | 22 |
+| 3 | 1 | 11 |
+
+Para $\lambda>0$ la log-verosimilitud, salvo términos constantes respecto de λ, es
+
+$$
+\begin{aligned}
+\ell(\lambda)&=\left(\sum_i K_i\right)\ln\lambda
+-\lambda\sum_i s_i+C,\\
+\ell'(\lambda)&=\frac{\sum_i K_i}{\lambda}-\sum_i s_i .
+\end{aligned}
+$$
+
+Igualar la derivada a cero y notar la segunda derivada negativa si la suma de K es positiva:
+
+$$
+\widehat\lambda=\frac{\sum_i K_i}{\sum_i s_i}
+=\frac{41}{4}=10{,}25.
+$$
+
+Si todos los conteos son cero, el máximo está en λ=0. El estimador simple de la media de tasas (8,11,11) da 10, distinto: no pondera la precisión desigual. Bajo el modelo, la esperanza de la suma es $\lambda\sum_i s_i$ y su varianza también por independencia; así $\widehat\lambda$ es insesgada y
+
+$$
+\operatorname{SE}(\widehat\lambda)
+=\sqrt{\frac{\lambda}{\sum_i s_i}}.
+$$
+
+Sustituir λ por 10,25 estima SE=1,601. El término no cuantifica variabilidad biológica si las bibliotecas no tienen tasa común; si las exposiciones son estimadas o hay sobredispersión, esta incertidumbre puede subestimarse. Control: para exposiciones iguales a uno, MV es la media ordinaria; para duplicar tanto todos los conteos como la exposición, MV se mantiene pero SE teórico baja por $\sqrt2$ sólo si el modelo de información adicional es válido. Duplicar filas del archivo no añade información independiente.
+
+No confundir tasa relativa de lecturas con abundancia absoluta en tejido. Inspecciona residuos, donantes y composición; M10 desarrolla modelos de conteos. [MSMB, cap. 2](https://web.stanford.edu/class/bios221/book/02-chap.html) apoya estimación por verosimilitud y [Penn State, STAT 415, lección 4](https://online.stat.psu.edu/stat415/Lesson04) la derivación Poisson sin exposición variable.
 
 ### 9. Transferencia
 Promedios temporales de un proceso físico no equivalen a muestra i.i.d.; sería necesario ergodicidad y dependencia. En economía muestras oportunistas pueden converger a parámetro de población seleccionada.

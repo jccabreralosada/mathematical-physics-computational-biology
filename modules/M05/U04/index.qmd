@@ -15,6 +15,8 @@ title: "Distribuciones y modelos de medición"
 - [Bernoulli, binomial, Poisson y binomial negativa](L01.qmd) (180 min)
 - [Distribución normal y teorema central del límite](L02.qmd) (180 min)
 
+Pregunta conductora: ¿qué mecanismo genera las cuentas y qué diferencia un conteo, una intensidad y una media muestral? Contrasta momentos, probabilidad de cero, colas y supuestos; usa los controles cuantitativos U04.
+
 Reconstruye las demostraciones sin apuntes, resuelve los ejercicios y realiza la práctica correspondiente. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
 <!-- study-navigation:start -->

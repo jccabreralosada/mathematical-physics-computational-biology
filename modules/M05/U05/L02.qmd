@@ -2,7 +2,7 @@
 id: "M05.U05.L02"
 title: "Intervalos, contrastes y potencia"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
@@ -36,7 +36,7 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: cuantificar incertidumbre y decidir
 
-Un intervalo de confianza es procedimiento aleatorio C(X) con cobertura $P_\theta(\theta\in C(X))\ge1-\alpha$ según modelo. En interpretación frecuentista, θ fijo y los intervalos varían; una vez observado intervalo, contiene o no contiene θ, no se asigna probabilidad 95% a θ sin modelo bayesiano. Un contraste define H₀ y alternativa H₁ antes de observar, estadístico, distribución de referencia y región de rechazo. Error tipo I rechazar H₀ cierta, tipo II no rechazar bajo alternativa concreta. Potencia=1−β. No rechazar no prueba igualdad; sin diseño adecuado, puede faltar potencia.
+Un intervalo de confianza nominal 1−α es un procedimiento aleatorio C(X); uno exacto o conservador garantiza cobertura $P_\theta(\theta\in C(X))\ge1-\alpha$ según modelo. En interpretación frecuentista, θ fijo y los intervalos varían; una vez observado intervalo, contiene o no contiene θ, no se asigna probabilidad 95% a θ sin modelo bayesiano. Un contraste define H₀ y alternativa H₁ antes de observar, estadístico, distribución de referencia y región de rechazo. Error tipo I rechazar H₀ cierta, tipo II no rechazar bajo alternativa concreta. Un procedimiento aproximado (p. ej., Wilson) tiene cobertura nominal objetivo, no garantía uniforme. Potencia=1−β. No rechazar no prueba igualdad; sin diseño adecuado, puede faltar potencia.
 
 ### 2. Intervalo normal y prueba bilateral
 Para $X_i$ normales independientes con $\sigma$ conocida,
@@ -64,7 +64,37 @@ $$
 T=\frac{\bar X-\mu}{s/\sqrt n}=\frac Z{\sqrt{U/(n-1)}}\sim t_{n-1}
 $$
 
-con $Z,U$ independientes. La t tiene colas más pesadas por incertidumbre en el denominador. El IC usa el cuantil t, no 1,96 automáticamente. Para dos grupos normales independientes,
+con $Z,U$ independientes y $n>1$. Sea $\nu=n-1$. A partir de la gamma (U04), $U$ tiene forma $\nu/2$ y tasa $1/2$ (resultado de suma de cuadrados normales; [Penn State STAT 414, §16.5](https://online.stat.psu.edu/stat414/Lesson16)). Su densidad es
+
+$$
+g(u)=\frac{u^{\nu/2-1}e^{-u/2}}{2^{\nu/2}\Gamma(\nu/2)},
+\quad u>0.
+$$
+
+Condicionado a $U=u$, T es normal de media cero y varianza $\nu/u$. Integrar su densidad respecto de g(u) produce otra integral gamma:
+
+$$
+f_T(t)=c_\nu\int_0^\infty
+u^{(\nu+1)/2-1}e^{-(1+t^2/\nu)u/2}\,du,
+$$
+
+donde $c_\nu=1/(\sqrt{2\pi\nu}\,2^{\nu/2}\Gamma(\nu/2))$. Al sustituir $w=(1+t^2/\nu)u/2$,
+
+$$
+f_T(t)=\frac{\Gamma((\nu+1)/2)}
+{\sqrt{\pi\nu}\Gamma(\nu/2)}
+\left(1+\frac{t^2}{\nu}\right)^{-(\nu+1)/2}.
+$$
+
+El soporte es toda la recta real, simétrica respecto a cero; el área uno proviene de mezclar densidades normalizadas. La cola es polinómica; la media existe para $\nu>1$ y vale cero por simetría. Para $\nu>2$ la varianza es $\nu E[1/U]=\nu/(\nu-2)$, obtenido con la integral gamma y su recurrencia. Para ν pequeño no hay momentos finitos correspondientes. CDF por integración numérica, cuantil por invertir la CDF. Al crecer ν, $U/\nu$ converge en probabilidad a uno por LGN y T converge en distribución a normal (teorema de Slutsky, citado). La t no es una normal con varianza ajustada.
+
+El intervalo bilateral se obtiene despejando μ en $P(-t_c\le T\le t_c)=1-\alpha$, donde $t_c=t_{n-1,1-\alpha/2}$:
+
+$$
+\bar X\pm t_c\frac{s}{\sqrt n}.
+$$
+
+Véase [Penn State, §26.4](https://online.stat.psu.edu/stat414/Lesson26) y [OpenStax, §8.2](https://openstax.org/books/introductory-statistics-2e/pages/8-2-a-single-population-mean-using-the-student-t-distribution). No usar 1,96 automáticamente. Para dos grupos normales independientes,
 
 $$
 \operatorname{SE}=\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}.
@@ -91,10 +121,18 @@ $$
 \frac{\hat p+z^2/(2n)\pm z\sqrt{\hat p(1-\hat p)/n+z^2/(4n^2)}}{1+z^2/n}.
 $$
 
-Cobertura aproximada, no exacta. Intervalos exactos binomiales por inversión de colas dan al menos cobertura nominal (discreción puede ser conservadora). Verificar modelo Bernoulli y muestreo antes.
+La cobertura de Wilson es aproximada, no exacta. Para un p fijado, puede calcularse sin simulación: sumar las masas binomiales para los k cuyos límites contienen p. Con n=10, 95% nominal:
+
+| p verdadero | Cobertura Wald | Cobertura Wilson |
+|---:|---:|---:|
+| 0,05 | 0,40023 | 0,91386 |
+| 0,10 | 0,64969 | 0,92981 |
+| 0,50 | 0,89063 | 0,97852 |
+
+Así Wilson evita el colapso en la frontera y suele mejorar en muestras pequeñas, pero no siempre alcanza 0,95. [NIST §7.2.4.1](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm) deriva la inversión score. Intervalos exactos binomiales por inversión de colas dan al menos cobertura nominal (discreción puede ser conservadora). Verificar modelo Bernoulli y muestreo antes.
 
 ### 5. Pruebas exactas y permutación
-Bajo nulo de no efecto en experimento asignado al azar, etiquetas de grupos son intercambiables según mecanismo. Enumerar asignaciones posibles, calcular T cada una; p=fracción con $|T|\ge|T_{\mathrm{obs}}|$ para regla bilateral. Para valores 1,2,5,6, grupos 1,2 vs 5,6; diferencias medias absolutas entre pares posibles 4,1,0,0,1,4 ⇒ $p=\frac{2}{6}=\frac{1}{3}$. Este contraste exacto requiere asignación válida; dependencia o bloque exigen permutar dentro del bloque. Monte Carlo con B permutaciones usa (b+1)/(B+1) cuando incluye observado como intercambio válido, evita $p=0$.
+Bajo nulo de no efecto en experimento asignado al azar, etiquetas de grupos son intercambiables según mecanismo. Enumerar asignaciones posibles, calcular T cada una; p=fracción con $|T|\ge|T_{\mathrm{obs}}|$ para regla bilateral. Para valores 1,2,5,6, grupos 1,2 vs 5,6; diferencias medias absolutas entre pares posibles 4,1,0,0,1,4 ⇒ $p=\frac{2}{6}=\frac{1}{3}$. Este contraste exacto requiere asignación válida; dependencia o bloque exigen permutar dentro del bloque. Si el nulo y el mecanismo garantizan intercambiabilidad, para B reasignaciones independientes al azar (posiblemente con repetición) y b resultados al menos tan extremos como el observado, incluye el observado como una comparación adicional: el valor p Monte Carlo es $(b+1)/(B+1)$, nunca cero. No unir esta corrección con una enumeración exhaustiva que ya cuenta el observado.
 
 ### 6. Potencia y tamaño de muestra
 Para un contraste unilateral superior normal con $\sigma$ conocida, rechazamos cuando
@@ -128,8 +166,21 @@ Bilateral requiere ambas colas; sustituir por $z_{1-\alpha/2}$ proporciona una a
 ### 7. Robustez y decisión
 t es exacta bajo normalidad i.i.d., puede aproximarse con n suficiente bajo condiciones TCL; colas fuertes, asimetría y n pequeño exigen cuidado. Mann–Whitney contrasta distribuciones bajo independencia, no siempre diferencia de medianas (formas pueden diferir). Prueba χ² de Pearson para tablas requiere conteos esperados adecuados y unidades independientes; 2×2 con pocos conteos usar Fisher exacto condicionado a márgenes, distribución hipergeométrica U04. Elegir prueba por estimando y diseño, no por una batería hasta encontrar p pequeño.
 
-### 8. Aplicación
-En expresión de genes, diferencia estadísticamente significativa no indica relevancia biológica: reportar efecto, unidades, IC y multiplicidad U06. Datos de enfermedad necesitan comparador fisiológico y mecanismos previos B01–B03. No usar p para clasificación clínica individual.
+### 8. Aplicación: diferencias emparejadas, importancia e incertidumbre
+
+Un experimento ficticio con seis donantes mide intensidad de un marcador en dos alícuotas de cada donante; la etiqueta de condición se asigna al azar dentro de cada par. Se preespecificó diferencia condición menos control, y se considera científicamente relevante un cambio de al menos 3 unidades. Las diferencias sintéticas son 1, 2, 0, 3, 2, 4. El donante es la unidad independiente.
+
+La media de diferencias es 2 unidades, la suma de desviaciones cuadradas 10 y la varianza muestral 2. SE $=\sqrt{2/6}=0{,}57735$. Con modelo de diferencias i.i.d. normales, t=3,464 con 5 grados de libertad para el nulo de media cero. El cuantil 95% bilateral es aproximadamente 2,5706, por lo que
+
+El margen es $2{,}5706\cdot0{,}57735\approx1{,}484$; por tanto,
+
+$$
+IC_{95\%}\approx[0{,}516;3{,}484].
+$$
+
+El IC excluye cero pero incluye 3 y valores menores a 3; no demuestra que el cambio sea al menos el umbral científico. Tampoco demuestra equivalencia. Para una segunda comprobación, bajo el nulo **agudo** de ningún efecto en ninguna alícuota y asignaciones independientes por par, enumera las $2^6=64$ inversiones de signos. El estadístico elegido antes de análisis es valor absoluto de la media de diferencias. Sólo las asignaciones con los cinco signos no nulos todos iguales alcanzan el extremo observado; el signo del cero duplica el conteo, por tanto p exacto $4/64=0{,}0625$. Es otra inferencia basada en aleatorización; no sólo «la misma prueba sin normalidad». El contraste t de media y el nulo agudo no son idénticos, y discreción y tamaño muestral importan. No seleccionar el menor p después de verlos.
+
+Para una colección de genes, reportar estimación, unidades, IC, diseño, réplicas y controlar multiplicidad (U06). Los datos son sintéticos; ningún resultado permite clasificar pacientes ni inferir respuesta clínica. Un efecto de enfermedad requiere comparador fisiológico y puertas B01–B03. Control de diseño: invertir condición y control cambia signo de la media, no p bilateral; duplicar mediciones de un donante no aumenta n.
 
 ### 9. Transferencia
 Potencia en física de medición o economía evalúa detectabilidad bajo efectos y ruido concretos. Un resultado no significativo puede reflejar precisión insuficiente.

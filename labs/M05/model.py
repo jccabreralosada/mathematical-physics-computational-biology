@@ -196,3 +196,44 @@ def collision_mc(n, m=365, reps=10000, seed=2026, batch=1000):
 def collision_curve(sizes=(0,5,10,15,20,23,30,40,50,60), m=365, reps=10000, seed=2026, batch=1000):
     """Each point uses a separate deterministic seed; not a simultaneous band."""
     return [collision_mc(n,m,reps,seed+i,batch) for i,n in enumerate(sizes)]
+
+def poisson_rate(counts, exposures):
+    """MLE and plug-in SE for independent Poisson(s_i * rate), known s_i > 0."""
+    if not counts or len(counts) != len(exposures):
+        raise ValueError("length")
+    if any(type(k) is not int or k < 0 for k in counts):
+        raise ValueError("nonnegative integer counts")
+    if any(not math.isfinite(s) or s <= 0 for s in exposures):
+        raise ValueError("positive finite exposures")
+    exposure = math.fsum(exposures)
+    rate = sum(counts)/exposure
+    return rate, math.sqrt(rate/exposure)
+
+def binomial_interval_coverage(n, p, method="wilson", z=1.959963984540054):
+    """Exact repeated-sample coverage of a nominal Wilson or Wald procedure."""
+    if type(n) is not int or n < 1 or not 0 <= p <= 1 or not math.isfinite(z) or z <= 0:
+        raise ValueError("parameters")
+    if method not in ("wilson", "wald"):
+        raise ValueError("method")
+    masses = []
+    for k in range(n+1):
+        phat = k/n
+        if method == "wilson":
+            lo,hi = wilson(k,n,z)
+        else:
+            margin = z*math.sqrt(phat*(1-phat)/n)
+            lo,hi = phat-margin,phat+margin
+        if lo <= p <= hi:
+            masses.append(binomial(n,k,p))
+    return math.fsum(masses)
+
+def paired_randomization_p(differences):
+    """Exact two-sided absolute sum under independently randomized pair labels."""
+    from itertools import product
+    n = len(differences)
+    if not 1 <= n <= 20 or any(not math.isfinite(x) for x in differences):
+        raise ValueError("1 to 20 finite pair differences")
+    obs = abs(math.fsum(differences))
+    extreme = sum(abs(math.fsum(s*d for s,d in zip(signs,differences))) >= obs
+                  for signs in product((-1,1), repeat=n))
+    return extreme, 2**n, extreme/2**n

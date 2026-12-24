@@ -2,7 +2,7 @@
 id: "M05.U04.L01"
 title: "Bernoulli, binomial, Poisson y binomial negativa"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
@@ -40,13 +40,26 @@ Una distribución representa un mecanismo ideal, no una etiqueta de forma. Ensay
 
 ### 2. Binomial y conteos finitos
 
-Para k éxitos específicos, producto $p^k(1-p)^{n-k}$. Hay C(n,k) posiciones posibles disjuntas; por tanto
+Para k éxitos específicos, producto $p^k(1-p)^{n-k}$. Hay $\binom nk=\frac{n!}{k!(n-k)!}$ posiciones posibles disjuntas, donde $n!=1\cdot2\cdots n$ y $0!=1$; por tanto
 
 $$
 P(K=k)=\binom nk p^k(1-p)^{n-k},\quad k=0,\ldots,n.
 $$
 
-Binomio de Newton (expandir n factores eligiendo k términos p) da suma $(p+1-p)^n=1$. $K=\sum_i X_i$; linealidad e independencia: E[K]=np, $\operatorname{Var}=np(1-p)$. Para hipergeométrica N población, M positivas, n extracción sin reemplazo, masa C(M,k)C(N−M,n−k)/C(N,n) cuando términos posibles; justificación por conteo de subconjuntos. Si $n=N$ no hay variación en cuenta positiva. Para binomial, $n=10$ $p=0,2$, $P(K=0)=0,8^{10}\approx 0,10737$, $P(K\ge 1)=0,89263$.
+Binomio de Newton (expandir n factores eligiendo k términos p) da suma $(p+1-p)^n=1$. $K=\sum_i X_i$; linealidad e independencia: E[K]=np, $\operatorname{Var}=np(1-p)$. Para la hipergeométrica se extrae al azar, sin reemplazo, una muestra de tamaño $n\le N$ de una población de tamaño N con M elementos positivos. Cada subconjunto de n es igual de probable; para obtener k positivos se eligen k de los M y n−k de los N−M restantes:
+
+$$
+P(K=k)=\frac{\binom Mk\binom{N-M}{n-k}}{\binom Nn},
+$$
+
+con $\max(0,n-N+M)\le k\le\min(n,M)$ y masa cero fuera. La suma vale uno porque cada subconjunto se cuenta una vez. Si $p=M/N$, cada extracción tiene esperanza p por simetría. Para dos extracciones distintas, la probabilidad de ambas positivas es $\frac{M(M-1)}{N(N-1)}$. Restar $p^2$ da covarianza $-p(1-p)/(N-1)$ para $N>1$. Sumando n varianzas y n(n−1) covarianzas,
+
+$$
+E[K]=np,\qquad
+\operatorname{Var}(K)=np(1-p)\frac{N-n}{N-1}.
+$$
+
+El factor de corrección finita es uno para una extracción, cero para censo completo; si $N=1$ el conteo es determinista. Ejemplo: N=10, M=2, n=3; $P(K=0)=56/120$ y $P(K=2)=8/120$. No sustituir por ensayos independientes si la fracción muestreada es grande. Para binomial, $n=10$ $p=0,2$, $P(K=0)=0,8^{10}\approx 0,10737$, $P(K\ge 1)=0,89263$.
 
 ![Masas de tres distribuciones con media 10; colas más allá de k=30 no se muestran.](../../../assets/m05/counts.png){fig-alt="Masas de tres distribuciones con media 10; colas más allá de k=30 no se muestran."}
 
@@ -54,14 +67,20 @@ Binomio de Newton (expandir n factores eligiendo k términos p) da suma $(p+1-p)
 
 ### 3. Poisson como límite y sus momentos
 
-Si n→∞, $p=\frac{\lambda}{n}$ con $\lambda >0$ fijo, para k fijo,
+Si n→∞, $p=\frac{\lambda}{n}$ con $\lambda >0$ fijo, para k fijo y n suficientemente grande, la masa binomial
 
 $$
 \binom nk\left(\frac{\lambda}{n}\right)^k\left(1-\frac{\lambda}{n}\right)^{n-k}
 $$
 
+se puede factorizar como
+
 $$
-=\frac{\lambda^k}{k!}\prod_{j=0}^{k-1}\left(1-\frac{j}{n}\right)\left(1-\frac{\lambda}{n}\right)^n\left(1-\frac{\lambda}{n}\right)^{-k}.
+\begin{aligned}
+&\frac{\lambda^k}{k!}\prod_{j=0}^{k-1}\left(1-\frac{j}{n}\right)\\
+&\quad\cdot\left(1-\frac{\lambda}{n}\right)^n
+\left(1-\frac{\lambda}{n}\right)^{-k}.
+\end{aligned}
 $$
 
 Cada factor producto tiende a 1, último a 1 y central a $e^{-\lambda}$ (tomar log: $n\ln(1-\lambda/n)\to-\lambda$). Masa Poisson $\frac{e^{-\lambda}\lambda^k}{k!}$ para k entero ≥0; suma $e^{-\lambda}e^\lambda=1$ por serie exponencial. 
@@ -74,7 +93,18 @@ $$
 \end{aligned}
 $$
 
- $E[K(K-1)]=\lambda ^{2}$ de análogo corrimiento; $\mathbb E[K^2]=\lambda^2+\lambda$, $\operatorname{Var}(K)=\lambda$. En ventana de exposición t con eventos homogéneos independientes, $\lambda =rt$ (r tasa por tiempo); intensidad no es probabilidad. En secuenciación la exposición puede ser profundidad de biblioteca, no tiempo.
+ Para el segundo momento factorial:
+
+$$
+\begin{aligned}
+E[K(K-1)]&=\sum_{k=2}^\infty
+\frac{k(k-1)e^{-\lambda}\lambda^k}{k!}\\
+&=\lambda^2\sum_{j=0}^\infty
+\frac{e^{-\lambda}\lambda^j}{j!}=\lambda^2.
+\end{aligned}
+$$
+
+Como $K^2=K(K-1)+K$, $\mathbb E[K^2]=\lambda^2+\lambda$, $\operatorname{Var}(K)=\lambda$. En ventana de exposición t con eventos homogéneos independientes, $\lambda =rt$ (r tasa por tiempo); intensidad no es probabilidad. En secuenciación la exposición puede ser profundidad de biblioteca, no tiempo.
 
 ### 4. Binomial negativa: dos construcciones
 
@@ -90,7 +120,7 @@ $$
 \sum_{k=1}^\infty kq^{k-1}=\frac1{(1-q)^2}.
 $$
 
-Así $\mathbb E[K]=\frac{q}{p}$. Derivar dos veces da $E[K(K-1)]=\frac{2q^{2}}{p^{2}}$ y $\operatorname{Var}=\frac{q}{p^{2}}$. Suma r tiempos de espera independientes por memoria del ensayo ⇒ $E=\frac{rq}{p}$ y $\operatorname{Var}=\frac{rq}{p^{2}}$. Parametrizar por $\mu =\frac{rq}{p}$, entonces $p=\frac{r}{r+\mu }$, $\operatorname{Var}=\mu +\mu ^{2}/r$. La dispersión $\alpha =\frac{1}{r}$.
+Así $\mathbb E[K]=\frac{q}{p}$. Derivar dos veces da $E[K(K-1)]=\frac{2q^{2}}{p^{2}}$ y $\operatorname{Var}=\frac{q}{p^{2}}$. Suma r tiempos de espera independientes por memoria del ensayo ⇒ $E=\frac{rq}{p}$ y $\operatorname{Var}=\frac{rq}{p^{2}}$. La espera cuenta fallos, no número total de ensayos; este último sería K+r. Parametrizar por $\mu =\frac{rq}{p}$, entonces $p=\frac{r}{r+\mu }$, $\operatorname{Var}=\mu +\mu ^{2}/r$. La dispersión $\alpha =\frac{1}{r}$.
 
 ### 5. Mezcla gamma–Poisson
 
@@ -100,7 +130,19 @@ $$
 \Gamma(r)=\int_0^\infty u^{r-1}e^{-u}\,du.
 $$
 
- sustitución $u=\beta l$ normaliza. Integración por partes da $\Gamma (r+1)=r\Gamma (r)$, luego $\mathbb E[\Lambda]=\frac{r}{\beta}=\mu$ y $\operatorname{Var}(\Lambda)=\frac{r}{\beta^2}=\frac{\mu^2}{r}$. Condicional $K\mid\Lambda=l\sim\operatorname{Poisson}(l)$. Multiplicar masa y densidad e integrar:
+ sustitución $u=\beta l$ normaliza. Integración por partes da $\Gamma (r+1)=r\Gamma (r)$, luego $\mathbb E[\Lambda]=\frac{r}{\beta}=\mu$ y $\operatorname{Var}(\Lambda)=\frac{r}{\beta^2}=\frac{\mu^2}{r}$. Condicional $K\mid\Lambda=l\sim\operatorname{Poisson}(l)$. La tasa gamma es una variable aleatoria condicional sobre la cual hacemos un promedio; no una probabilidad. Para $\mu>0$, sustituye las expresiones:
+
+$$
+\begin{aligned}
+P(K=k)&=\int_0^\infty
+\frac{e^{-l}l^k}{k!}
+\frac{\beta^r l^{r-1}e^{-\beta l}}{\Gamma(r)}\,dl\\
+&=\frac{\beta^r}{k!\Gamma(r)}\int_0^\infty
+l^{k+r-1}e^{-(1+\beta)l}\,dl.
+\end{aligned}
+$$
+
+El cambio de variable $u=(1+\beta)l$ convierte la integral en $\Gamma(k+r)/(1+\beta)^{k+r}$. Así:
 
 $$
 P(K=k)=\frac{\beta^r\Gamma(k+r)}{k!\Gamma(r)(1+\beta)^{k+r}}.
@@ -129,7 +171,15 @@ mientras que en Poisson es $e^{-\mu}$. A igual media, introducir heterogeneidad 
 **Vínculo con modelos condicionales.** Para una respuesta binaria, $p_i=P(Y_i=1\mid x_i)$ puede depender de covariables mediante enlace logit; para conteos Poisson o NB, la media positiva suele modelarse con enlace log. La distribución elegida determina la función de verosimilitud y la relación media-varianza. La [lección de regresión y GLM](../U06/L01.qmd) desarrolla estos vínculos. Una media de conteos puede aproximarse a la normal por TCL sin convertir en normales los conteos individuales.
 
 ### 6. Comparar modelos
-A $\mu =10$, Poisson $\operatorname{Var}=10$; NB con $r=2$ $\operatorname{Var}=60$ $(\alpha =0,5)$. Binomial con $n=20,p=0,5$ $\operatorname{Var}=5$. Para datos observados, varianza muestral puede diferir por azar; comparar residuos, exposición y ajuste, no solo media-varianza. En implementación, usar log gamma math.lgamma para masas grandes, no factoriales convertidos a float. Comprobar casos $\lambda =0$ degenerado $K=0$ y $p=1$.
+A $\mu =10$, Poisson $\operatorname{Var}=10$; NB con $r=2$ $\operatorname{Var}=60$ $(\alpha =0,5)$. Binomial con $n=20,p=0,5$ $\operatorname{Var}=5$. Para datos observados, varianza muestral puede diferir por azar; comparar residuos, exposición y ajuste, no solo media-varianza. Para cada modelo discreto, la CDF $F(k)=\sum_{j\le k}P(K=j)$ (suma sobre el soporte) y la cola $P(K\ge k)$ se calculan sumando masas, no evaluando la masa sólo en el límite. Con media 10:
+
+| Modelo | Varianza | P(K=0) | P(K≥16) |
+|---|---:|---:|---:|
+| Binomial | 5 | 0,000000954 | 0,005909 |
+| Poisson | 10 | 0,0000454 | 0,048740 |
+| NB (r=2) | 60 | 0,027778 | 0,198322 |
+
+En la figura, el rango mostrado omite colas. Para Poisson y NB se sumó hasta k=399; el resto es despreciable a las cifras reportadas. La razón entre masas sucesivas es $\lambda/(k+1)$ para Poisson y $(1-p)(k+r)/(k+1)$ para NB; cuando esas razones se mantienen por debajo de una constante menor que 1, se acota el resto con una serie geométrica. No renormalizar un truncamiento sin explicarlo. En implementación, usar log gamma math.lgamma para masas grandes, no factoriales convertidos a float. Comprobar casos $\lambda =0$ degenerado $K=0$ y $p=1$.
 
 ## Nivel avanzado
 
@@ -137,8 +187,24 @@ A $\mu =10$, Poisson $\operatorname{Var}=10$; NB con $r=2$ $\operatorname{Var}=6
 
 Para $K_i$ con media condicional $\mu_i$, $\log\mu_i=\log s_i+\eta_i$, $s_i>0$ factor de exposición; $\log s_i$ es offset (coeficiente fijo 1). Esto modela media positiva y variación conforme a exposición. No division por tamaño y aplicar Poisson sin justificar: los conteos normalizados pueden no ser enteros ni tener la misma ley. NB se aproxima a Poisson para α→0 (tasa mezclada se concentra por Chebyshev, o función generadora). Alta dimensionalidad requiere estimar dispersiones con regularización; M10.
 
-### 8. Aplicación
-Contar transcritos, variantes o lecturas microbianas requiere explicar preparación de muestra, asignación de reads, profundidad y dependencia. Sobredispersión puede provenir de lote, donante, mezcla de células, heterogeneidad real; no identifica una causa por sí misma.
+### 8. Aplicación ómica: separar profundidad y dispersión
+
+La preparación de bibliotecas de ARN, la asignación de lecturas a una característica y la profundidad efectiva determinan cuántas lecturas se observan. Supón seis bibliotecas sintéticas de igual exposición con cuentas del mismo gen:
+
+| Biblioteca | Conteo |
+|---|---:|
+| 1 | 0 |
+| 2 | 2 |
+| 3 | 8 |
+| 4 | 12 |
+| 5 | 18 |
+| 6 | 20 |
+
+Media 10; suma de desviaciones al cuadrado 336 y varianza muestral 67,2. Bajo Poisson la varianza esperada por observación al fijar media 10 sería 10. Como exploración, el método de momentos iguala varianza con $\mu+\alpha\mu^2$: da $\hat\alpha=(67{,}2-10)/100=0{,}572$, $r\approx1{,}748$. Es una estimación pedagógica inestable con seis réplicas; no un ajuste validado ni prueba de NB.
+
+Para entender exposición, una biblioteca con factor $s=1$ tiene media 10 y otra de doble profundidad $s=2$ tiene media 20 bajo la misma abundancia relativa. Si $\alpha=0{,}5$ la varianza condicional respectivamente es 60 y 220. Comparar conteos sin offset confundiría profundidad y abundancia. Control negativo: si todas las bibliotecas duplican tanto profundidad como media esperada, la tasa por unidad no cambia. Control de modelo: con $\alpha=0$ se recupera la varianza Poisson; una media cero implica conteo cero determinista.
+
+La sobredispersión puede venir de lote, composición, heterogeneidad o dependencia de lecturas; los ceros adicionales no demuestran inflación de ceros. Necesitamos replicación biológica, metadatos de profundidad y calidad, ajuste condicional y diagnóstico predictivo. [MSMB, §8.4.1–8.4.2](https://web.stanford.edu/class/bios221/book/08-chap.html) discute estas motivaciones; M10 trabaja con modelos pertinentes y no aplica pruebas normales a cuentas crudas por conveniencia.
 
 ### 9. Transferencia
 Poisson describe procesos ideales de eventos físicos o llegadas económicas, pero independencia y tasa constante no valen universalmente. NB modela heterogeneidad; no es sinónimo de evento raro.

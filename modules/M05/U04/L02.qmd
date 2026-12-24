@@ -2,7 +2,7 @@
 id: "M05.U04.L02"
 title: "Distribución normal y teorema central del límite"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
@@ -52,7 +52,7 @@ $$
 Z=\frac{X-\mu}{\sigma},\qquad x=\mu+\sigma z.
 $$
 
-Como $dx=\sigma\,dz$, el cambio de variable cancela la escala y produce la densidad estándar y su distribución acumulada:
+La función de distribución es la probabilidad acumulada hasta un punto; el cuantil $q_p$ satisface $F(q_p)=p$ para $0<p<1$. Como $dx=\sigma\,dz$, el cambio de variable cancela la escala y produce la densidad estándar y su distribución acumulada:
 
 $$
 \phi(z)=\frac{1}{\sqrt{2\pi}}e^{-z^2/2},
@@ -139,7 +139,7 @@ $$
 M_{S_n}(t)=M_Y(t/\sqrt n)^n.
 $$
 
-Tomar log: $n\ln(1+t^2/(2n)+o(1/n))\to t^2/2$. Por continuidad de convergencia de generadoras en entorno de cero (teorema que se emplea aquí, no se prueba), $S_n$ converge en distribución a estándar normal. El TCL general para i.i.d. con varianza finita no exige generadora; se estudia con funciones características en A02. Convergencia en distribución significa convergencia de CDF en puntos de continuidad; no garantiza exactitud con n pequeño ni ausencia de sesgo. En particular una media de conteos puede ser aproximadamente normal aunque conteos individuales no lo sean.
+Tomar log: $n\ln(1+t^2/(2n)+o(1/n))\to t^2/2$. Por el teorema de convergencia de generadoras (si existen y convergen a la generadora de una ley en un entorno común de cero; resultado citado, no probado aquí), $S_n$ converge en distribución a estándar normal. El TCL general para i.i.d. con varianza finita no exige generadora; se estudia con funciones características en A02. Convergencia en distribución significa convergencia de CDF en puntos de continuidad; no garantiza exactitud con n pequeño ni ausencia de sesgo. En particular una media de conteos puede ser aproximadamente normal aunque conteos individuales no lo sean.
 
 ### 6. Cálculo y simulación
 **La función de error y la integral gaussiana.** La densidad normal no posee antiderivada elemental. Definimos la función especial de error [@nist_dlmf_erf]:
@@ -195,7 +195,7 @@ $$
 
 La función de error es una función especial; **no** es el error aleatorio $\varepsilon$ de la regresión ni el residuo observado. En [regresión](../U06/L01.qmd) derivaremos cómo la distribución del error determina la ley condicional de la respuesta.
 
-Un diagrama Q–Q compara cuantiles observados con cuantiles de la normal teórica; curvatura o colas sugieren discrepancia, no es prueba definitiva. Simula medias binomiales y compara estandarización.
+Un diagrama Q–Q compara cuantiles observados con cuantiles de la normal teórica; curvatura o colas sugieren discrepancia, no es prueba definitiva. Simula medias de Bernoulli y compara estandarización. El TCL requiere condiciones y una escala adecuada; para aproximar una CDF discreta conviene considerar corrección de continuidad: $P(K\le k)$ se aproxima mediante $\Phi((k+0{,}5-np)/\sqrt{np(1-p)})$. La aproximación no cambia la distribución real. Con $p=0{,}02$, el evento cero en n=10 ensayos tiene probabilidad exacta 0,81707 y aproximación 0,75100; con n=100, 0,13262 y 0,14199. A n=500 la cola exacta es 0,0000410 y la aproximación 0,001204: mejorar cerca del centro no garantiza error relativo pequeño en colas. Para esas colas usa distribución binomial exacta. [OpenStax, §7.1 y §7.3](https://openstax.org/books/introductory-statistics-2e/pages/7-1-the-central-limit-theorem-for-sample-means-averages) distingue medias y observaciones.
 
 ## Nivel avanzado
 
@@ -216,10 +216,34 @@ $$
 \operatorname{Var}(X)=x_0^2e^{2\mu+\sigma^2}(e^{\sigma^2}-1).
 $$
 
-La mediana es $x_0e^\mu$ por monotonía y simetría; la media es mayor si $\sigma>0$. Exponenciar una media logarítmica no estima la media aritmética sin corrección y supuestos.
+Para x>0, la monotonía del logaritmo permite escribir
 
-### 8. Aplicación
-Mediciones de intensidad pueden exhibir error multiplicativo; log transforma producto en suma. Normalidad de residuo no es normalidad de datos crudos. En transcriptómica, inferencia sobre conteos utiliza modelos de U04; no sustituirlos por normal debido al TCL sin analizar estimador.
+$$
+F_X(x)=\Phi\left(\frac{\ln(x/x_0)-\mu}{\sigma}\right).
+$$
+
+Derivando con la regla de cadena se obtiene
+
+$$
+f_X(x)=\frac{\exp\left[-\frac{(\ln(x/x_0)-\mu)^2}{2\sigma^2}\right]}{x\sigma\sqrt{2\pi}} .
+$$
+
+Para x≤0, CDF y densidad son cero. Su integral es uno por el cambio de variable $y=\ln(x/x_0)$: $dy=dx/x$. Los cuantiles son $q_p=x_0\exp(\mu+\sigma\Phi^{-1}(p))$. La mediana es $x_0e^\mu$ por monotonía y simetría; la media es mayor si $\sigma>0$. Exponenciar una media logarítmica no estima la media aritmética sin corrección y supuestos.
+
+### 8. Aplicación: intensidad con ruido multiplicativo
+
+Imaginemos un patrón fluorescente estable medido repetidamente en un detector calibrado sin saturación. Cada lectura sintética positiva cumple $X=100e^E$ unidades de intensidad con $E\sim\mathcal N(0,0{,}5^2)$ independiente entre lecturas. El modelo supone que fluctuaciones relativas, y no absolutas, tienen escala estable. No representa células distintas ni datos clínicos.
+
+La mediana de X es 100, la media aritmética es $100e^{0{,}125}\approx113{,}31$. La región central de probabilidad 0,95 para una lectura se obtiene transformando los cuantiles de E, no añadiendo 1,96 veces una desviación logarítmica a la intensidad:
+
+$$
+[100e^{-0{,}98},100e^{0{,}98}]
+\approx[37{,}53;266{,}45].
+$$
+
+Los extremos son asimétricos en escala original; su razón geométrica con 100 es simétrica. No es un IC para la media. Si se tienen 25 lecturas independientes, la media de sus log-ratios tiene desviación $0{,}5/\sqrt{25}=0{,}1$ y es normal exacta bajo el modelo; en cambio la media aritmética de las intensidades no es lognormal exacta en general.
+
+Control: simula 10 000 lecturas con semilla fija y compara mediana, media y fracción dentro de los extremos; cuantifica error Monte Carlo. Para $\sigma\to0$ ambas medidas centrales convergen a 100. Si hay ruido de fondo aditivo, lecturas cero, censura o mezcla de dos estándares, esta ley puede fallar; no transformes automáticamente con pseudoconteos. Usa controles de calibración y un gráfico Q–Q de log-ratios, con réplicas técnicas y biológicas distinguidas. [NIST, lognormal](https://itl.nist.gov/div898/handbook/eda/section3/eda3669.htm) documenta la relación de la densidad y cuantiles. Los datos crudos de conteo requieren otro modelo (U04.L01); normalidad del residuo no equivale a normalidad de observaciones.
 
 ### 9. Transferencia
 La gaussiana aparece en caminatas aleatorias, fluctuaciones térmicas y agregación económica. Si varianza infinita o dependencias fuertes, TCL clásico no aplica; las colas importan.

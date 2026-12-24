@@ -35,6 +35,13 @@ Este formulario no sustituye las demostraciones. Para cada resultado, reconstruy
 - Proyección de y sobre columnas independientes de X: las ecuaciones normales son $X^TX\hat\beta=X^Ty$, condición equivalente a residuo ortogonal a cada columna. Colinealidad impide identificar coeficientes únicos. Un rango pequeño no equivale a señal causal.
 - Varianza muestral de datos centrados: divisor $n-1$ con $n>1$; Pearson sólo existe para dos varianzas positivas. El promedio por células pondera donantes por su número de observaciones; no sustituye el promedio de medias por donante. [Controles U01/U02](lab.qmd#controles-cuantitativos-u01).
 
+### Conteos, distribuciones muestrales e incertidumbre
+
+- Hipergeométrica: sin reemplazo, corrección finita $(N-n)/(N-1)$ para N>1. NB mezcla gamma–Poisson: varianza $\mu+\alpha\mu^2$ y cero $(1+\alpha\mu)^{-1/\alpha}$ para α>0; límite Poisson.
+- Lognormal: si $\ln(X/x_0)$ es normal, mediana $x_0e^\mu$ y media $x_0e^{\mu+\sigma^2/2}$. Normalidad de la media no implica normalidad de una medición.
+- MV Poisson con exposiciones conocidas y tasa común: suma de conteos dividida por suma de exposiciones; la incertidumbre asume independencia y modelo Poisson. IC t: usa cuantil con n−1 grados de libertad para varianza desconocida y muestra normal independiente.
+- Wilson nominal no es cobertura garantizada; sumar las masas de los resultados cuyos intervalos contienen el p verdadero permite verificar cobertura exacta del procedimiento. Contraste por pares: respetar asignación y unidad de aleatorización. [Controles U04/U05](lab.qmd#controles-cuantitativos-u04).
+
 ### Colisiones, dependencia y diseño
 
 - Para n extracciones independientes uniformes con reemplazo, probabilidad de al menos una colisión $1-\prod_{k=0}^{n-1}(1-\frac{k}{m})$ si $n\le m$, uno si $n>m$; la esperanza del número de parejas es $\frac{\binom n2}{m}$, no la probabilidad.
