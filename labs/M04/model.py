@@ -192,3 +192,51 @@ def flower_overlap(a, b):
         if any(not isfinite(v) or not 0 <= v <= 1 for v in x) or abs(sum(x)-1) > 1e-10:
             raise ValueError("Normalized probabilities required")
     return sum(min(x, y) for x, y in zip(a, b))
+
+def jc_standard_error(p, n):
+    """First-order binomial standard error of JC distance; assumes iid sites."""
+    jc(p)
+    if type(n) is not int or n <= 0:
+        raise ValueError("Positive integer site count required")
+    return sqrt(p*(1-p)/n)/(1-4*p/3)
+
+def bootstrap_clade(seqs, target, reps, seed):
+    """Bootstrap a UPGMA clade using fixed taxa and aligned ungapped columns."""
+    labels = list(seqs)
+    if len(labels) < 3 or not set(target) < set(labels) or len(set(target)) < 2:
+        raise ValueError("Nontrivial proper subset of labels required")
+    L = len(seqs[labels[0]])
+    if not L or any(len(s) != L or '-' in s or '?' in s for s in seqs.values()):
+        raise ValueError("Aligned equal-length complete sequences required")
+    if type(reps) != int or reps <= 0:
+        raise ValueError("Positive integer repetitions")
+    rng = Random(seed)
+    successes = 0
+    wanted = {labels.index(t) for t in target}
+    for _ in range(reps):
+        cols = [rng.randrange(L) for _ in range(L)]
+        matrix = [[sum(seqs[a][i] != seqs[b][i] for i in cols) for b in labels] for a in labels]
+        _, joins = upgma(labels, matrix)
+        successes += any(set(a+b) == wanted for a,b,_ in joins)
+    return successes/reps
+
+def marker_standard_error(r, u, v, n, n_u=None, n_v=None):
+    """Delta-method EE, independent binomial measurements and calibration."""
+    f = marker_fraction(r,u,v)
+    if not 0 <= f <= 1:
+        raise ValueError("Incompatible fraction for approximate variance")
+    if type(n) is not int or n <= 0:
+        raise ValueError("Positive integer sample size")
+    variance = r*(1-r)/n
+    for m, weight, p in [(n_u,f,u),(n_v,1-f,v)]:
+        if m is not None:
+            if type(m) is not int or m <= 0:
+                raise ValueError("Positive integer calibration size")
+            variance += weight**2*p*(1-p)/m
+    return sqrt(variance)/abs(u-v)
+
+def detector_ceiling(value, ceiling):
+    """Ideal saturation of an abstract counter, not a population dynamic."""
+    if not isfinite(value) or not isfinite(ceiling) or value < 0 or ceiling <= 0:
+        raise ValueError("Nonnegative input and positive finite ceiling")
+    return min(value, ceiling)

@@ -34,7 +34,9 @@ title: "Repaso y formulario M04"
 - Hamming: $d_H=\sum I(x_i\ne y_i)$; p-distancia $\frac{d_H}{L}$; Jukes–Cantor $d=\frac{-3\ln(1-\frac{4p}{3})}{4}$ con $p<0,75$.
 - UPGMA: distancia de unión ponderada por tamaños; altura $\frac{d}{2}$.
 - Crecimiento: $N=N_0e^{rt}$; logística $N=\frac{K}{[1+(\frac{K}{N_0}-1)e^{-rt}]}$.
+- Bootstrap de clado: fracción de árboles reconstruidos que contienen el clado al remuestrear columnas; no probabilidad posterior de verdad. Jukes–Cantor: sensibilidad $dd/dp=1/(1-4p/3)$; no usar el modelo de cuatro nucleótidos para proteínas.
 - Medición: $r=v+(u-v)f$; identificabilidad si $u\ne v$.
+- Error estándar de fracción corregida con calibración fija: $\frac{\sqrt{r(1-r)/n}}{|u-v|}$. La estimación de u,v añade incertidumbre; saturación instrumental no implica equilibrio de población.
 - Composición: $p_i=\frac{x_i}{\sum x_j}$; Shannon $H=-\sum p_i\ln p_i$; Simpson concentración $\sum p_i^2$; Bray–Curtis $B=\frac{\sum_i|x_i-y_i|}{\sum_i(x_i+y_i)}$.
 - Balance: $\dot x=J-kx$; $x_*=\frac{J}{k}$ y $x(t)=x_*+(x_0-x_*)e^{-kt}$; $\tau =\frac{1}{k}$. Euler estable en relajación si $0<hk<2$.
 

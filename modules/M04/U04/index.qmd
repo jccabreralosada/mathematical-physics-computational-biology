@@ -15,6 +15,8 @@ title: "Microbiología y virus"
 - [Microorganismos, metabolismo y crecimiento](L01.qmd) (120 min)
 - [Virus, huésped y medición molecular](L02.qmd) (120 min)
 
+Distingue dinámica latente, saturación del contador y error de calibración mediante datos de referencia abstractos.
+
 Reconstruye definiciones y derivaciones sin apuntes, completa ejercicios y contrasta resultados. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
 <!-- study-navigation:start -->

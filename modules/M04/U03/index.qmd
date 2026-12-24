@@ -15,6 +15,8 @@ title: "Filogenética y comparación molecular"
 - [Homología, alineación y distancia evolutiva](L01.qmd) (120 min)
 - [Árboles filogenéticos y comparación interespecies](L02.qmd) (120 min)
 
+Contrasta dominio y sensibilidad de la distancia, identidad con denominadores distintos, y estabilidad de clados por remuestreo de columnas.
+
 Reconstruye definiciones y derivaciones sin apuntes, completa ejercicios y contrasta resultados. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
 <!-- study-navigation:start -->
