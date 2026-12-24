@@ -15,6 +15,8 @@ title: "Diseño experimental y simulación"
 - [Unidad experimental, lote y aleatorización](L01.qmd) (150 min)
 - [Simulación, calibración y potencia empírica](L02.qmd) (150 min)
 
+[Reto optativo U03/U07: colisiones de identificadores sintéticos](../lab.qmd#colisiones-optativas) (horas adicionales, no evaluación).
+
 Reconstruye las demostraciones sin apuntes, resuelve los ejercicios y realiza la práctica correspondiente. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
 <!-- study-navigation:start -->

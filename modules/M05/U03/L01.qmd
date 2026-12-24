@@ -2,7 +2,7 @@
 id: "M05.U03.L01"
 title: "Axiomas, independencia y Bayes"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
@@ -50,6 +50,22 @@ $P(∅)=0$ por aditividad de Ω y ∅; $P(A^{c})=1-P(A)$, pues unión disjunta �
 
 Para $P(B)>0$, $P(A|B)=\frac{P(A\cap B)}{P(B)}$: restringir espacio a B y renormalizar. Multiplicar da regla de producto. A,B independientes si P(A∩B)=P(A)P(B); para $P(B)>0$ equivale P(A|B)=P(A). Disjuntos con probabilidades positivas no son independientes. Independencia mutua de varios eventos exige factorización para todo subconjunto, no solo pares. Contraejemplo: X,Y bits justos independientes y $Z=X$ XOR Y; cada pareja independiente, pero $P(X=0,Y=0,Z=0)=\frac{1}{4}\ne\frac{1}{8}$. Modelar independencia por sujeto, tiempo, gen o instrumento requiere justificarla.
 
+**Complemento y colisiones (derivación).** Imagina $n$ etiquetas sintéticas generadas independientemente, cada una uniforme entre $m$ códigos válidos. Sea $D_k$ que las primeras $k$ son distintas. Si $k<m$, dado $D_k$ hay exactamente $m-k$ códigos aún libres. Por tanto
+
+$$
+P(D_{k+1}\mid D_k)=\frac{m-k}{m}.
+$$
+
+Como $D_0$ es seguro y $D_{k+1}\subseteq D_k$, la regla del producto da
+
+$$
+P(D_n)=\prod_{k=0}^{n-1}\left(1-\frac{k}{m}\right).
+$$
+
+El evento de al menos una colisión es $C=D_n^c$, así que $P(C)=1-P(D_n)$. Para $n=0$ o 1 vale cero; si $n>m$, el principio del palomar garantiza colisión. No multiplicamos probabilidades de que cada pareja sea distinta: los eventos de pareja no son mutuamente independientes. Para tres etiquetas y dos códigos, cada pareja coincide con probabilidad 1/2, y los tres indicadores son independientes por pares, pero si coinciden las dos primeras parejas con un miembro común también coincide la tercera.
+
+Esta es la estructura de la paradoja del cumpleaños bajo el modelo ideal de 365 fechas equiprobables, sin bisiestos y con independencia. El valor exacto al tomar 23 etiquetas es 0,507297; el cálculo por complemento y el ámbito de sus hipótesis se desarrollan en el [reto optativo](../lab.qmd#colisiones-optativas). Regla de producto cotejada con [OpenStax, sección 3.3](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability); cotejo del método con [MIT 6.042J, sección 16.4](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_session28.pdf).
+
 ### 4. Ley total y Bayes
 
 Si $B_1,\ldots,B_k$ particionan $\Omega$ y $P(B_i)>0$, A se descompone en uniones disjuntas $A\cap B_i$, luego
@@ -77,6 +93,15 @@ Condicionar puede crear dependencia: X,Y bits independientes, seleccionar al men
 ### 8. Aplicación biológica
 El objetivo de un ensayo molecular es observar estado o señal bajo mecanismo de medición. Prevalencia depende de población; sensibilidad y especificidad también pueden cambiar por composición y procedimiento. Los ejemplos solo ilustran matemática. B01–B03 establecerán fisiología y fisiopatología antes de inferencia de enfermedad.
 
+**Caso cuantitativo: control de una señal molecular artificial.** Una placa de 10000 alícuotas sintéticas contiene 100 con marcador presente por construcción y 9900 con marcador ausente. El procedimiento marca como positiva una fracción 0,9 de las primeras y 0,05 de las segundas. Estos son parámetros elegidos para aprender, no estimaciones de un instrumento real.
+
+| Estado de referencia | Positivo | Negativo |
+|---|---:|---:|
+| Presente | 90 | 10 |
+| Ausente | 495 | 9405 |
+
+La tasa de positivos en la placa es 585/10000 = 0,0585; la fracción que realmente porta marcador entre positivos es 90/585 = 0,15385. Si el mismo modelo se aplica a una placa enriquecida de prevalencia 0,10, su posterior es 2/3. La sensibilidad no cambia en esta construcción, pero sí la interpretación de un positivo. El control positivo de marcador conocido y el negativo sin marcador permiten contrastar las tasas condicionales; los resultados desconocidos no bastan para identificar prevalencia y ambas tasas a la vez. Control límite: si se elimina todo falso positivo, un positivo posible implica marcador presente, pero esto no elimina falsos negativos. En experimentos reales, preparación, concentración y lote pueden romper la constancia de las tasas. El cálculo no identifica enfermedad ni utilidad diagnóstica.
+
 ### 9. Transferencia
 Condicionales aparecen en ensambles restringidos de física estadística y selección de créditos en economía. El mismo cálculo no valida las hipótesis contextuales.
 
@@ -98,6 +123,8 @@ Dos lotes: A 30% con 2% fallas, B 70% con 5%. Total=0,3·0,02+0,7·0,05=0,041. D
 3. Positivos $0,16+0,08=0,24$; posterior $\frac{0,16}{0,24}=\frac{2}{3}$.
 
 </details>
+
+**Transferencia adicional.** Con tres códigos y dos extracciones independientes, enumera los nueve pares ordenados: tres coinciden. Si asignas sin reemplazo, hay seis pares posibles y ninguna colisión. Explica qué hipótesis cambió.
 
 ### 12. Integración
 Especifica universo, evento, condicional y tasa base para una medición imperfecta de una señal.

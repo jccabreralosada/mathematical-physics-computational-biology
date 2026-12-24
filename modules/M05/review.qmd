@@ -29,6 +29,12 @@ Este formulario no sustituye las demostraciones. Para cada resultado, reconstruy
 | U08 | PCA: $t=Zv$, $\lambda=v^TCv$ en dirección propia unitaria | datos centrados, covarianza |
 | U08 | $J=\sum_i\|x_i-\mu_{c_i}\|^2$ | k-means euclidiano, centroides no vacíos |
 
+### Colisiones, dependencia y diseño
+
+- Para n extracciones independientes uniformes con reemplazo, probabilidad de al menos una colisión $1-\prod_{k=0}^{n-1}(1-\frac{k}{m})$ si $n\le m$, uno si $n>m$; la esperanza del número de parejas es $\frac{\binom n2}{m}$, no la probabilidad.
+- Varianza de media para n donantes independientes con m células: $\frac{\sigma_u^2}{n}+\frac{\sigma_e^2}{nm}$. El contraste dentro de lote elimina efecto aditivo de lote, no interacción.
+- SE Monte Carlo para indicador es a lo sumo $\frac{1}{2\sqrt B}$; intervalo Wilson puntual y control analítico. [Reto de aplicación](lab.qmd#colisiones-optativas).
+
 ## Preguntas de recuperación
 
 - U01: ¿cuándo una inversa existe? Demuestra Cauchy–Schwarz y proyección.

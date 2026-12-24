@@ -251,6 +251,10 @@ assets:
     lesson: M05.U07.L02
     source: original, generado mediante scripts/figures_m05.py
     license: pendiente de definición
+  - path: assets/m05/collisions.png
+    lesson: M05.U07.L02
+    source: original, generado mediante scripts/figures_m05.py; simulación sintética
+    license: pendiente de definición
   - path: assets/m05/pca.png
     lesson: M05.U08.L01
     source: original, generado mediante scripts/figures_m05.py

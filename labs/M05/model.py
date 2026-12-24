@@ -152,3 +152,47 @@ def simulate(n=16,m=100,m1=20,delta=1.,sigma=1.,q=.05,reps=500,rho=0.,gamma=0.,c
             out=output[name];out["fdp"].append(v/max(r,1));out["fwer"].append(float(v>0));out["r"].append(r)
             if m1:out["power"].append(s/m1)
     return {method:{key:(st.mean(vals),st.stdev(vals)/math.sqrt(reps)) if vals else None for key,vals in out.items()} for method,out in output.items()}
+
+def collision_probability(n, m=365):
+    """Probability of any repeated code, iid discrete uniform, stable complement."""
+    if type(n) is not int or type(m) is not int or n < 0 or m < 1:
+        raise ValueError("nonnegative integer n, positive integer m")
+    if n <= 1:
+        return 0.0
+    if n > m:
+        return 1.0
+    return -math.expm1(math.fsum(math.log1p(-k/m) for k in range(1,n)))
+
+def collision_trial(n, m, rng):
+    """One independent trial; stop at first duplicate, not a count of pairs."""
+    seen = set()
+    for _ in range(n):
+        code = rng.randrange(m)
+        if code in seen:
+            return 1
+        seen.add(code)
+    return 0
+
+def collision_mc(n, m=365, reps=10000, seed=2026, batch=1000):
+    """Accumulate hits in batches; retain neither trials nor draws."""
+    exact = collision_probability(n,m)
+    if type(reps) is not int or type(batch) is not int or reps < 1 or batch < 1:
+        raise ValueError("positive integer reps and batch")
+    rng = random.Random(seed)
+    hits = 0
+    for start in range(0,reps,batch):
+        b = min(batch,reps-start)
+        if n <= 1:
+            continue
+        if n > m:
+            hits += b
+        else:
+            hits += sum(collision_trial(n,m,rng) for _ in range(b))
+    p = hits/reps
+    return {"n":n,"m":m,"reps":reps,"hits":hits,"estimate":p,"exact":exact,
+            "se":math.sqrt(p*(1-p)/reps),"lo":wilson(hits,reps)[0],
+            "hi":wilson(hits,reps)[1],"seed":seed,"batch":batch}
+
+def collision_curve(sizes=(0,5,10,15,20,23,30,40,50,60), m=365, reps=10000, seed=2026, batch=1000):
+    """Each point uses a separate deterministic seed; not a simultaneous band."""
+    return [collision_mc(n,m,reps,seed+i,batch) for i,n in enumerate(sizes)]
