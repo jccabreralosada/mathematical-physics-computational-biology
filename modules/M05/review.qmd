@@ -29,6 +29,12 @@ Este formulario no sustituye las demostraciones. Para cada resultado, reconstruy
 | U08 | PCA: $t=Zv$, $\lambda=v^TCv$ en dirección propia unitaria | datos centrados, covarianza |
 | U08 | $J=\sum_i\|x_i-\mu_{c_i}\|^2$ | k-means euclidiano, centroides no vacíos |
 
+### Dominio, proyección y estimando
+
+- Calibración saturante $f(c)=Vc/(K+c)$ con $c\ge0$; inversa $c=Ky/(V-y)$ para $0\le y<V$. Su derivada inversa es $KV/(V-y)^2$: verificar propagación exacta en extremos cuando hay saturación.
+- Proyección de y sobre columnas independientes de X: las ecuaciones normales son $X^TX\hat\beta=X^Ty$, condición equivalente a residuo ortogonal a cada columna. Colinealidad impide identificar coeficientes únicos. Un rango pequeño no equivale a señal causal.
+- Varianza muestral de datos centrados: divisor $n-1$ con $n>1$; Pearson sólo existe para dos varianzas positivas. El promedio por células pondera donantes por su número de observaciones; no sustituye el promedio de medias por donante. [Controles U01/U02](lab.qmd#controles-cuantitativos-u01).
+
 ### Colisiones, dependencia y diseño
 
 - Para n extracciones independientes uniformes con reemplazo, probabilidad de al menos una colisión $1-\prod_{k=0}^{n-1}(1-\frac{k}{m})$ si $n\le m$, uno si $n>m$; la esperanza del número de parejas es $\frac{\binom n2}{m}$, no la probabilidad.

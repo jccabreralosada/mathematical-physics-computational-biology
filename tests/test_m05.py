@@ -76,3 +76,26 @@ class TestM05(unittest.TestCase):
         self.assertAlmostEqual(m.power(64,.5),.807430419432557)
         self.assertAlmostEqual(m.power(16,.7),.5079931528290483)
         self.assertAlmostEqual(3/8+1/160,.38125)
+
+    def test_u01_u02_quantitative_controls(self):
+        inv=lambda y:3*y/(12-y)
+        self.assertAlmostEqual(inv(7.8),39/7)
+        self.assertAlmostEqual(inv(11.2),42)
+        self.assertAlmostEqual(math.log2((300/20000)/(100/10000)),math.log2(1.5))
+        from fractions import Fraction as F
+        a,b=F(7,3),F(4,3)
+        residual=[2-a,1-b,4-a-b]
+        self.assertAlmostEqual(m.dot(residual,[1,0,1]),0)
+        self.assertAlmostEqual(m.dot(residual,[0,1,1]),0)
+        self.assertAlmostEqual(m.dot(residual,residual),1/3)
+        _,ev,axes,_=m.pca2([(-3,-1),(-1,-3),(1,3),(3,1)])
+        self.assertAlmostEqual(ev[0],32/3)
+        self.assertAlmostEqual(ev[1],8/3)
+        self.assertAlmostEqual(ev[0]/sum(ev),.8)
+        self.assertAlmostEqual(m.dot(axes[0],axes[1]),0)
+        _,ev,_,_=m.pca2([(-1,1),(1,-1),(-1,1),(1,-1)])
+        self.assertAlmostEqual(ev[0],8/3)
+        self.assertAlmostEqual(ev[1],0)
+        self.assertAlmostEqual(st.mean([2]*10+[4]*90),3.8)
+        self.assertAlmostEqual(st.mean([2]*10+[4]*180),740/190)
+        self.assertEqual(st.mean([2,4]),3)

@@ -2,7 +2,7 @@
 id: "M05.U02.L01"
 title: "Autovalores y teorema espectral"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
@@ -36,7 +36,7 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: direcciones que conservan orientación
 
-Una matriz representa una transformación. Algunas direcciones se transforman únicamente por un factor, posibilidad esencial para modos colectivos y reducción dimensional. Para A real cuadrada, un vector $v\ne 0$ es autovector si $Av=\lambda v$; $\lambda$ es autovalor. $\lambda =0$ es permitido; $v=0$ no identifica dirección alguna. El mismo λ corresponde a todos los múltiplos no nulos de v. La aplicación puede invertir orientación (λ negativo), conservarla (positivo) o anular (cero).
+Una matriz representa una transformación. Algunas direcciones se transforman únicamente por un factor, posibilidad esencial para modos colectivos y reducción dimensional. Para $A\in\mathbb R^{p\times p}$, un vector $v\ne 0$ es autovector si $Av=\lambda v$; $\lambda$ es autovalor. $\lambda =0$ es permitido; $v=0$ no identifica dirección alguna. El mismo λ corresponde a todos los múltiplos no nulos de v. La aplicación puede invertir orientación (λ negativo), conservarla (positivo) o anular (cero).
 
 ### 2. Cálculo en dimensión dos
 
@@ -87,11 +87,27 @@ Verificamos que $v_1^Tv_2=\frac{1-1}{2}=0$. Multiplicar por $A$ estira tres vece
 
 ### 3. Simetría y ortogonalidad
 
-Para $A=A^{T}$, si $Av=\lambda v$, $Aw=\mu w$ con reales, entonces $v^{T}Aw=\mu v^{T}w$ y también $(Av)^{T}w=\lambda v^{T}w$. Restar: $(\lambda -\mu )v^{T}w=0$, por tanto $\lambda \ne \mu$ implica ortogonalidad. Para demostrar existencia de autovector real, maximizar q(x)=xᵀAx en esfera ||x||=1 (compacta, q continua). Sea v maximizador. Para w ortogonal a v, curva x(t)=(v+tw)/||v+tw|| tiene derivada w en $t=0$. Derivada de q es $2w^{T}Av=0$. Entonces Av no tiene componente perpendicular a v, es λv con $\lambda =v^{T}Av$. Complemento ortogonal invariante: si w⊥v, $v^{T}Aw=(Av)^{T}w=0$. Restringir A a este subespacio sigue siendo simétrica; repetir por inducción hasta dimensión uno. Así existe base ortonormal de autovectores, incluso cuando $\lambda$ se repite (teorema espectral simétrico).
+Para $A=A^{T}$, si $Av=\lambda v$, $Aw=\mu w$ con reales, entonces $v^{T}Aw=\mu v^{T}w$ y también $(Av)^{T}w=\lambda v^{T}w$. Restar: $(\lambda -\mu )v^{T}w=0$, por tanto $\lambda \ne \mu$ implica ortogonalidad. **Demostración del teorema espectral.** Para existencia real, maximiza $q(x)=x^TAx$ en la esfera $\|x\|=1$. En dimensión finita la esfera es compacta y la función es continua, por lo que alcanza un máximo (resultado de análisis). Sea $v$ un maximizador unitario. Si $w^Tv=0$,
+
+$$
+x(t)=\frac{v+tw}{\sqrt{1+t^2\|w\|^2}},
+\qquad x'(0)=w .
+$$
+
+Como $t=0$ maximiza $q(x(t))$, su derivada es cero:
+
+$$
+\left.\frac{d}{dt}q(x(t))\right|_{t=0}
+=2w^TAv=0.
+$$
+
+Esto vale para cada $w$ ortogonal a $v$. Descompón $Av=(v^TAv)v+w_0$ con $w_0\perp v$. Tomando $w=w_0$, resulta $\|w_0\|^2=0$; entonces $Av=\lambda v$ con $\lambda=v^TAv$ real. El complemento ortogonal de $v$ es invariante: si $w\perp v$, entonces $v^TAw=(Av)^Tw=\lambda v^Tw=0$. En una base ortonormal de ese subespacio, la restricción sigue siendo simétrica: los elementos espejo coinciden por $u^TAw=w^TAu$. Por inducción en la dimensión (en dimensión uno basta el único eje unitario), el complemento tiene base ortonormal de autovectores; agregamos $v$. La prueba funciona incluso con valores repetidos; las direcciones individuales dentro de un espacio propio no son únicas.
 
 $$
 A=Q\Lambda Q^T,\qquad Q^TQ=I.
 $$
+
+Compárala con [MIT 18.06, lección 25](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-25-symmetric-matrices-and-positive-definiteness/).
 
 ### 4. Descomposición espectral y cociente de Rayleigh
 
@@ -106,7 +122,13 @@ Es un promedio ponderado de autovalores; máximo $\lambda_{\max}$ y mínimo $\la
 
 ### 5. Covarianza y espectro
 
-Si Z es n×p centrada, $C=\frac{Z^TZ}{n-1}$, $n>1$. C es simétrica; xᵀCx=||Zx||$\frac{^{2}}{n-1}\ge 0$. Cada λ mide variación en dirección asociada, no tasa causal. En dos dimensiones consideramos
+Si Z es n×p centrada, $C=\frac{Z^TZ}{n-1}$, $n>1$. C es simétrica; para cada vector $x$ de $p$ entradas,
+
+$$
+x^TCx=\frac{\|Zx\|^2}{n-1}\ge0.
+$$
+
+Por tanto C es semidefinida positiva. Cada λ mide variación en dirección asociada, no tasa causal. En dos dimensiones consideramos
 
 $$
 C=\begin{pmatrix}4&2\\2&1\end{pmatrix},
@@ -123,7 +145,7 @@ $$
 \lambda_\pm=\frac{a+d\pm\sqrt{(a-d)^2+4b^2}}{2}.
 $$
 
- Verifica Av−λv por norma, $Q^{T}Q\approx I$ y reconstrucción. Para matrices grandes, algoritmos QR/SVD; iteración de potencia multiplica y normaliza, converge a autovector dominante si |λ₁|>|λ₂| y componente inicial no nula (expandir x en base y dividir por $\lambda_1^k$). Signo puede alternar si λ₁ negativo. Con espectro repetido no hay identificabilidad de orientación dentro del subespacio.
+ Verifica Av−λv por norma, $Q^{T}Q\approx I$ y reconstrucción. Para matrices grandes, algoritmos QR/SVD; iteración de potencia multiplica y normaliza, converge a autovector dominante si |λ₁|>|λ₂| y componente inicial no nula (expandir x en base y dividir por $\lambda_1^k$). Si $\lambda_1<0$, el signo puede alternar: converge la recta propia, no necesariamente el vector orientado. La razón de magnitud $|\lambda_2/\lambda_1|$ gobierna la velocidad asintótica en la base propia. Con espectro repetido no hay identificabilidad de orientación dentro del subespacio.
 
 ## Nivel avanzado
 
@@ -131,9 +153,28 @@ $$
 
 $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ tiene $\lambda =1$ doble, ecuación $y=0$; solo un autovector independiente. No es diagonalizable, no es simétrica. Una rotación 90° real tiene polinomio λ²+1 y no autovectores reales. En redes dirigidas o modelos de dinámica no simétricos se requieren herramientas adicionales; no emplear PCA como análisis general de estabilidad.
 
-### 8. Aplicación física y ómica
+### 8. Aplicación física y ómica: cuándo un modo es biológico
 
-En dinámica lineal discreta $x_{t+1}=Ax_t$, $x_t=Q\Lambda^tQ^Tx_0$ para A simétrica; |λ|<1 amortigua y |λ|>1 amplifica. En covarianzas λ posee unidades de varianza, no significa crecimiento temporal. Un modo de genes altamente variable puede corresponder a lote, composición celular o biología. A08 y A13 conectarán espectros de grafos y alta dimensión.
+En dinámica lineal discreta $x_{t+1}=Ax_t$, para A simétrica y constante, $x_t=Q\Lambda^tQ^Tx_0$. En cada modo, $|\lambda|<1$ amortigua, $|\lambda|>1$ amplifica y $|\lambda|=1$ conserva magnitud (puede alternar signo). En una covarianza no hay evolución temporal; cada autovalor cuantifica varianza de una proyección, en las unidades al cuadrado si todos los rasgos tienen las mismas unidades. A08 y A13 conectarán espectros de grafos y alta dimensión.
+
+Consideremos cuatro bibliotecas ficticias con dos genes en la misma escala centrada, dos lotes y dos condiciones balanceadas. Cada gen recibe un desplazamiento común de lote de −2 o +2; la condición introduce ±1 en el primer gen y el signo opuesto en el segundo.
+
+| Lote | Condición | Gen 1 | Gen 2 |
+|---|---|---:|---:|
+| A | − | −3 | −1 |
+| A | + | −1 | −3 |
+| B | − | 1 | 3 |
+| B | + | 3 | 1 |
+
+Los cuatro vectores tienen media cero por columna. Sumando productos y dividiendo por 3 obtenemos
+
+$$
+C=\frac13\begin{pmatrix}20&12\\12&20\end{pmatrix}.
+$$
+
+El modo común $v_1=(1,1)^T/\sqrt2$ tiene autovalor $32/3$; el contraste $v_2=(1,-1)^T/\sqrt2$ tiene autovalor $8/3$. La primera fracción de varianza es $(32/3)/(40/3)=0{,}8$: retener sólo este modo podría ocultar la condición. Proyectar cada fila sobre $v_1$ separa lotes por construcción; sobre $v_2$ separa condiciones. Comprueba que al restar la media de cada lote, en este diseño balanceado se conserva el contraste y se elimina el desplazamiento común: los autovalores pasan a $8/3$ y 0. Este control usa conocimiento del generador y no autoriza eliminar automáticamente el primer componente.
+
+Si lote y condición coinciden perfectamente, no se pueden separar ambos sin información adicional; si hay interacción o variación de dispersión, restar promedios no resuelve todo. Inspecciona metadatos, réplicas, escala de columnas y estabilidad de subespacios. PCA es descriptivo, no prueba mecanismo ni significación. [MSMB, cap. 7](https://web.stanford.edu/class/bios221/book/07-chap.html) desarrolla la reducción dimensional; U08 la formaliza.
 
 ### 9. Transferencia
 Comparar modos normales de sistemas acoplados, matrices de covarianza económica y expresión. La similitud algebraica no transfiere unidades ni significado de amplitudes.
@@ -161,7 +202,7 @@ $$
 
 1. $(5-\lambda )^{2}-4=0$ ⇒ $5-\lambda =\pm 2$ ⇒ $\lambda =7,3$; direcciones (1,1)/√2 y (1,−1)/√2.
 2. $v=(1,-1)$; $Av=(-1,1)=-v$, $v^{T}Av=-2<0$; basta contraejemplo.
-3. $Cz=0$ implica zᵀCz=||Zz||$\frac{^{2}}{n-1}=0$ ⇒ $Zz=0$. Núcleos iguales y dimensión 3; por espectro no negativo hay exactamente dos λ positivos.
+3. $Cz=0$ implica $z^TCz=\frac{\|Zz\|^2}{n-1}=0$ ⇒ $Zz=0$. Núcleos iguales y dimensión 3; por espectro no negativo hay exactamente dos λ positivos.
 
 </details>
 

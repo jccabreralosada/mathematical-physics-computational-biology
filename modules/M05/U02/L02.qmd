@@ -2,7 +2,7 @@
 id: "M05.U02.L02"
 title: "Medición, descripción y covarianza"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
@@ -46,7 +46,7 @@ $$
 \bar x=\frac{1}{n}\sum_{i=1}^n x_i.
 $$
 
-La mediana es el valor central (promedio de los dos centrales si $n$ es par). La distribución empírica $F_n(x)$ cuenta la fracción de observaciones no mayores que $x$. El cuantil de orden $p$, con $0<p\le1$, se define por su inversa generalizada:
+La mediana convencional de la muestra es el valor central (promedio de los dos centrales si $n$ es par). La inversa empírica que se define a continuación elige el central inferior para $p=0{,}5$ cuando $n$ es par; son convenciones distintas, y ambas minimizan la pérdida absoluta. La distribución empírica $F_n(x)$ cuenta la fracción de observaciones no mayores que $x$. El cuantil de orden $p$, con $0<p\le1$, se define por su inversa generalizada:
 
 $$
 \begin{aligned}
@@ -78,7 +78,7 @@ El término cruzado es cero porque $\sum_i(x_i-\bar x)=0$. El primer término no
 
 ### 4. Varianza y covarianza
 
-La varianza descriptiva de los datos observados y la varianza muestral son, respectivamente,
+Para $n\ge1$, la varianza descriptiva de los datos observados y, para $n>1$, la varianza muestral corregida son, respectivamente,
 
 $$
 v_n=\frac{1}{n}\sum_{i=1}^n(x_i-\bar x)^2,
@@ -88,7 +88,7 @@ $$
 s^2=\frac{1}{n-1}\sum_{i=1}^n(x_i-\bar x)^2.
 $$
 
-La desviación descriptiva $\sqrt{v_n}$ tiene las unidades originales; la varianza tiene unidades al cuadrado. La corrección $n-1$ permite estimar insesgadamente la varianza de una población i.i.d. (prueba en U05). La covarianza muestral de dos variables, para $n>1$, es
+Véanse [OpenStax, §2.5](https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data) y [§2.7](https://openstax.org/books/introductory-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data) para la interpretación de centro y dispersión. La desviación descriptiva $\sqrt{v_n}$ tiene las unidades originales; la varianza tiene unidades al cuadrado. La corrección $n-1$ permite estimar insesgadamente la varianza de una población i.i.d. (prueba en U05). La covarianza muestral de dos variables, para $n>1$, es
 
 $$
 s_{xy}=\frac{1}{n-1}\sum_{i=1}^n(x_i-\bar x)(y_i-\bar y).
@@ -104,7 +104,19 @@ Es indefinida si alguna varianza es cero. Aplicar Cauchy–Schwarz a vectores ce
 
 ### 5. Escalas, faltantes y error
 
-Si $y=ax+b$, media $y=a$ x̄+b, varianza y=a²var x por cancelar b al centrar. Estandarización z=(x−x̄)/s produce media cero y varianza muestral uno si $s>0$. Dato faltante no es cero. Un instrumento que censura por debajo de límite de detección crea faltantes dependientes de señal; eliminar o imputar puede sesgar. Identificar metadatos, unidades, validez, distribución y unidad experimental antes de analizar. Medir repetidamente permite separar error técnico de variabilidad biológica bajo modelo; no elimina sesgo sistemático de calibración.
+Si $y_i=ax_i+b$, entonces
+
+$$
+\bar y=a\bar x+b,\qquad s_y^2=a^2s_x^2.
+$$
+
+La segunda igualdad se obtiene porque $y_i-\bar y=a(x_i-\bar x)$. Si $s_x>0$, estandarizar $z_i=(x_i-\bar x)/s_x$ produce media cero y varianza muestral uno. Si $a<0$, una correlación de y con otra variable cambia de signo; un desplazamiento o escala positiva conserva Pearson. Dato faltante no es cero. Un instrumento que censura por debajo de límite de detección crea faltantes dependientes de señal; eliminar o imputar puede sesgar. Identificar metadatos, unidades, validez, distribución y unidad experimental antes de analizar. Medir repetidamente permite separar error técnico de variabilidad biológica bajo modelo; no elimina sesgo sistemático de calibración. Para una observación $Y_{ij}=\mu+U_i+E_{ij}$ de la réplica técnica j de la unidad i, supón efectos centrados mutuamente independientes con varianzas $\sigma_U^2,\sigma_E^2$. Entonces
+
+$$
+\operatorname{Var}(Y_{ij})=\sigma_U^2+\sigma_E^2.
+$$
+
+Promediar m réplicas de la misma unidad reduce sólo el término de error a $\sigma_E^2/m$. No reduce la dispersión entre unidades ni un desplazamiento de calibración común. Por ejemplo, varianzas 4 y 1 dan 5 para una lectura y 4,25 para la media de cuatro. Es un modelo ilustrativo; U03 fundamentará momentos y U07 el diseño anidado.
 
 ### 6. Ejemplo de cálculo en tabla
 
@@ -132,9 +144,26 @@ $$
 
 Es la descomposición de suma total de cuadrados en variación intra y entre grupos, base de ANOVA. No implica causalidad. En células de distintos donantes, la variación entre donantes puede dominar; muchas células no reemplazan muchos donantes.
 
-### 8. Aplicación biológica
+### 8. Aplicación biológica: composición y ponderación
 
-Proporciones de células inmunes dependen de composición: si un tipo crece, otras fracciones pueden bajar aun con conteos absolutos fijos. Correlación entre proporciones condicionadas a suma uno puede ser negativa por restricción. M04 discutió composición; M14/A13 abordarán métodos. Para lupus y vasculitis se requerirá estudiar fisiología e inmunología en B01–B03; aquí ejemplos sintéticos, sin interpretar biomarcadores clínicos.
+En un conjunto ficticio de células inmunes, el tipo A conserva el mismo conteo, pero B cambia. Se supone, sólo para ilustrar proporciones, que ambos tipos se cuentan exhaustivamente dentro de cada muestra. Queremos distinguir el conteo absoluto de A y su fracción entre las células observadas.
+
+| Muestra | Tipo A | Tipo B | Fracción A |
+|---|---:|---:|---:|
+| 1 | 20 | 80 | 0,20 |
+| 2 | 20 | 180 | 0,10 |
+
+La fracción de A cae a la mitad aunque el conteo sea el mismo. Si sólo hay dos partes, $p_B=1-p_A$; siempre que las fracciones varíen, Pearson es −1 exactamente por la relación afín, no por antagonismo biológico. Controla denominador, pérdidas por preparación y eficiencia de captura; en datos reales ni siquiera el conteo observado equivale automáticamente al absoluto en tejido.
+
+**Otro estimando.** Dos donantes ficticios aportan 10 y 90 células y sus medias de intensidad son 2 y 4, respectivamente. Promediar células da
+
+$$
+\bar x_{\rm cel} =\frac{10(2)+90(4)}{100}=3{,}8.
+$$
+
+Promediar donantes con igual peso da $(2+4)/2=3$. La primera describe una célula de la colección ponderada por cantidad capturada; la segunda describe la media de las medias de estos donantes. No son estimadores intercambiables. Si duplicamos las 90 filas del segundo donante, la primera aumenta a $740/190\approx3{,}895$ y la segunda no cambia. Controlar el ID de donante, la unidad, el número de células y el estimando antes de calcular.
+
+No se infiere prevalencia, cambio de abundancia absoluta, efecto de tratamiento ni mecanismo de enfermedad. Harían falta mediciones calibradas, muestreo, réplicas independientes y modelos composicionales y de dependencia. M04 conecta composición y M11 aborda el análisis de células; la interpretación de enfermedad requiere las puertas biomédicas correspondientes.
 
 ### 9. Transferencia
 El centrado separa fluctuación de nivel medio en física estadística; dispersión económica puede depender de escala y asimetría. El resumen elegido determina qué se pierde.
@@ -148,12 +177,12 @@ $x=(2,4,6)$, media 4, desviaciones −2,0,2. Suma cuadrados 8. Varianza descript
 
 1. En 1,1,3,9, calcula media, mediana y cuantiles por inversa empírica.
 2. Demuestra que trasladar una variable por 100 no cambia su varianza.
-3. Dos donantes tienen 100 y 200 células medidas, $¿n=300$ sujetos independientes?
+3. Dos donantes tienen 100 y 200 células medidas: ¿son 300 sujetos independientes?
 
 <details>
 <summary>Soluciones paso a paso</summary>
 
-1. Suma 14, media 3,5; mediana=(1+3)/2=2. $F_n$ alcanza 0,25 en 1, 0,75 en 3 ⇒ $q_{1}=1$, $q_{3}=3$ e IQR=2.
+1. Suma 14, media 3,5; mediana=(1+3)/2=2. $F_n$ alcanza 0,25 en 1, 0,75 en 3 ⇒ $q_{0{,}25}=1$, $q_{0{,}75}=3$ e IQR=2.
 2. Si $y_i=x_i+100$, $\bar y=\bar x+100$, luego $y_i-\bar y=x_i-\bar x$. Los cuadrados y denominador no cambian.
 3. No. Hay 2 donantes, 300 observaciones celulares anidadas; dependencia por donante. El estimando celular o del donante exige modelo distinto.
 
