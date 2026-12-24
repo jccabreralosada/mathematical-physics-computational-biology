@@ -30,6 +30,14 @@ title: "Repaso y formulario M06"
 - Pivote reversible: clave de celda única, máscara de presencia si existen combinaciones no registradas, tipos y etiquetas conservados.
 - R: el reciclaje de vectores no verifica IDs; los códigos de un factor no son magnitudes. En Python la anotación de tipo no sustituye validación.
 
+### Controles adicionales U03/U04
+
+- CSR almacena valores, columnas y punteros: comparar bytes efectivos, no asumir que toda entrada almacenada es no cero.
+- Condicionamiento no es residuo; verificar sensibilidad ante perturbaciones y convergencia frente a solución analítica.
+- En un estudio emparejado, las diferencias por donante son unidades de análisis; SD, SE e intervalo no son intercambiables.
+- Ausencias: distinguir valor censurado por detección de falla técnica; acotar la media bajo supuestos y declarar que no es intervalo de confianza.
+- [Reto optativo](lab.qmd#colisiones-optativas): error Monte Carlo, semillas y memoria por lote, no incertidumbre clínica.
+
 ## Recuperación activa
 
 - U01: distingue entorno, intérprete, kernel e IDE. ¿Qué prueba descubre estado oculto?

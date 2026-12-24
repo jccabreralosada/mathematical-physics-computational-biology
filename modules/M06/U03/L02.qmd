@@ -2,7 +2,7 @@
 id: "M06.U03.L02"
 title: "SciPy, sistemas lineales y estabilidad numérica"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -97,6 +97,10 @@ En R, `integrate(function(t)t^2,0,1)`. Una estimación de error interna no es un
 
 Raíz de función continua con signos opuestos en extremos: teorema del valor intermedio garantiza existencia. Bisección conserva intervalo con cambio de signo y reduce longitud por dos en cada paso; tras $k$ pasos, longitud inicial dividida por $2^k$. SciPy `brentq` usa un método híbrido; R `uniroot` resuelve el mismo tipo de problema. Para raíz de $t^2-2$ en [1,2], comprobar residuo y distancia al valor de referencia. No buscar raíz fuera de dominio físico.
 
+**Refinamiento y sensibilidad.** En una aproximación por trapecios compuestos, para una partición uniforme de paso $h$, se suman áreas de trapecios de bases $f(t_i)$ y $f(t_{i+1})$. Para una función dos veces derivable con segunda derivada acotada, el orden global es dos bajo las hipótesis habituales; para $t^2$ el error exacto del trapecio en el intervalo unitario es $h^2/6$. Se obtiene en cada subintervalo: la recta interpolante excede a la parábola en $(t-t_i)(t_{i+1}-t)$; su integral es $h^3/6$. Al sumar $1/h$ intervalos resulta $h^2/6$. No extrapoles esta tasa a funciones discontinuas.
+
+En norma euclídea la condición de una matriz invertible es la razón entre sus valores singulares máximo y mínimo. En una matriz casi singular, una pequeña perturbación puede producir un cambio muy amplio aunque el residuo calculado sea cero. El estimador de error de `quad` se refiere a cuadratura, no a ruido del sensor [@scipy_docs].
+
 ## Nivel avanzado
 
 ### 7. Tolerancias
@@ -106,6 +110,17 @@ Un test numérico debe combinar tolerancia absoluta y relativa. Cerca de cero la
 ### 8. Aplicación biológica
 
 En balances de concentraciones del M01/M02, matrices casi singulares pueden indicar información insuficiente para separar parámetros. Un solver (algoritmo para resolver el sistema) que devuelve números no convierte un problema no identificable en identificable. Compara residuo, condición, sensibilidad y restricciones físicas, por ejemplo no negatividad en concentración.
+
+**Caso trabajado: dos mezclas de una señal ficticia.** Dos sensores lineales miden componentes $x_1,x_2$ en UA mediante
+
+$$
+A=\begin{pmatrix}1&1\\1&1{,}001\end{pmatrix},
+\quad b=\begin{pmatrix}3\\3{,}002\end{pmatrix}.
+$$
+
+La diferencia de ecuaciones da $0{,}001x_2=0{,}002$, de donde $x_2=2$ y $x_1=1$. Si la segunda medida sube sólo 0,001 UA, la solución pasa a (0,3); ambas soluciones ajustan exactamente sus respectivos datos. La perturbación relativa de la señal es aproximadamente 0,024 %, pero la norma del cambio relativo en las componentes es aproximadamente 63 %. El problema tiene condición del orden de 4000 en norma euclídea, no se arregla al reducir tolerancia del solver.
+
+Comprueba el residuo respecto de cada entrada, registra la precisión de las medidas y cambia el segundo coeficiente de 1,001 a 1,1 en un escenario controlado. Con señal base (3; 3,2), la misma perturbación de 0,001 produce (0,99; 2,01). Es una demostración de sensibilidad, no de identificación de proteínas reales; en un ensayo se necesitarían calibración, ruido, controles y un diseño de medición que separe componentes. No imponer no negatividad como prueba de identificabilidad.
 
 ### 9. Transferencia
 
@@ -137,6 +152,14 @@ Resultados 1/2 y 3/8; exacto 1/3. Errores 1/6 y 1/24, el segundo es cuatro veces
 
 
 **Transferencia:** Cota de error relativo 0,1. No es error exacto ni garantía de que se alcance.
+
+</details>
+
+**Control adicional.** ¿Qué error da el trapecio con cuatro intervalos uniformes en la parábola anterior?
+
+<details><summary>Solución razonada</summary>
+
+El paso vale 1/4; error absoluto $h^2/6=1/96$. La aproximación vale $1/3+1/96=11/32$. La comparación con la referencia distingue error numérico de incertidumbre experimental.
 
 </details>
 

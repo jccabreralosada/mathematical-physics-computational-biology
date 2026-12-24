@@ -138,3 +138,96 @@ def frame_hash(frame):
     """Stable for the same CSV serialization and software version."""
     return hashlib.sha256(frame.to_csv(index=False,lineterminator="\n",
         float_format="%.10g",na_rep="NA").encode("utf-8")).hexdigest()
+
+# Optional experiment: independent uniform synthetic identifiers, no real data.
+def collision_probability(n, m=365):
+    """Exact probability of >=1 collision, using a stable complement."""
+    from math import log1p, expm1
+    if type(n) is not int or type(m) is not int or n < 0 or m < 1:
+        raise ValueError("n >= 0 and m >= 1 must be integers")
+    if n > m:
+        return 1.0
+    if n < 2:
+        return 0.0
+    return -expm1(fsum(log1p(-i/m) for i in range(n)))
+
+
+def collision_flags(draws):
+    """One flag per experiment (row); sorting only within each row."""
+    draws = np.asarray(draws)
+    if draws.ndim != 2:
+        raise ValueError("Expected rows of draws")
+    ordered = np.sort(draws, axis=1)
+    return (ordered[:, 1:] == ordered[:, :-1]).any(axis=1)
+
+
+def collision_experiment(n, m=365, repetitions=10000, batch=2000, seed=42,
+                         method="vector"):
+    """Return reproducible count and array bytes; profile separately from RNG."""
+    from math import sqrt
+    p = collision_probability(n, m)
+    if (type(repetitions) is not int or type(batch) is not int
+            or repetitions < 1 or batch < 1 or method not in {"vector", "scalar"}):
+        raise ValueError("Positive integer repetitions/batch; valid method")
+    rng = np.random.default_rng(seed)
+    hits = 0
+    buffer_bytes = 0
+    for start in range(0, repetitions, batch):
+        r = min(batch, repetitions-start)
+        # Exact boundaries need no sampled array.
+        if n < 2 or n > m:
+            hits += r if n > m else 0
+            continue
+        draws = rng.integers(0, m, size=(r, n), dtype=np.int64)
+        # Count principal arrays, not process memory or sort workspace.
+        if method == "vector":
+            flags = collision_flags(draws)
+            buffer_bytes = max(buffer_bytes, 2*draws.nbytes + r*(n-1) + flags.nbytes)
+            hits += int(flags.sum())
+        else:
+            buffer_bytes = max(buffer_bytes, draws.nbytes)
+            hits += sum(len(set(row)) != n for row in draws)
+    phat = hits / repetitions
+    # Wilson interval, normal-score approximation at each n (not simultaneous).
+    z = 1.959963984540054
+    d = 1 + z*z/repetitions
+    center = (phat + z*z/(2*repetitions))/d
+    half = z*sqrt(phat*(1-phat)/repetitions + z*z/(4*repetitions**2))/d
+    lo, hi = max(0.0, center-half), min(1.0, center+half)
+    if hits == 0:
+        lo = 0.0
+    if hits == repetitions:
+        hi = 1.0
+    if n < 2 or n > m:
+        lo = hi = p  # analytically determined boundaries
+    return {"n": n, "m": m, "repetitions": repetitions, "hits": hits,
+            "estimate": phat, "exact": p, "se": sqrt(phat*(1-phat)/repetitions),
+            "lo": lo, "hi": hi, "array_bytes": buffer_bytes}
+
+
+def collision_curve(sizes=(5, 10, 15, 20, 23, 30, 40, 50, 60),
+                    m=365, repetitions=20000, batch=2000, seed=42):
+    """Independent RNG stream for each n; same configuration reproduces results."""
+    children = np.random.SeedSequence(seed).spawn(len(sizes))
+    return pd.DataFrame([collision_experiment(n, m, repetitions, batch, child)
+                         for n, child in zip(sizes, children)])
+
+
+def plot_collision_curve(table):
+    """Draw theory, simulation and pointwise 95% Wilson intervals."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(5.2, 4.6))
+    m = int(table.m.iloc[0])
+    x = np.arange(int(table.n.min()), int(table.n.max())+1)
+    ax.plot(x, [collision_probability(int(n), m) for n in x],
+            color="#254d77", lw=2, label="Teoría exacta")
+    ax.errorbar(table.n, table.estimate,
+                yerr=np.vstack([table.estimate-table.lo, table.hi-table.estimate]),
+                fmt="o", color="#b47c23", capsize=3, label="MC + IC 95 %")
+    ax.set(xlabel="Identificadores por ensayo (n)",
+           ylabel="Probabilidad de colisión", ylim=(-.03, 1.03),
+           title=f"Claves sintéticas uniformes (m={m})")
+    ax.grid(alpha=.2)
+    ax.legend(loc="lower right")
+    fig.tight_layout()
+    return fig

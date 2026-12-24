@@ -2,7 +2,7 @@
 id: "M06.U04.L01"
 title: "Visualización científica con Matplotlib y ggplot2"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -88,6 +88,14 @@ Un boxplot (diagrama de caja y bigotes) resume mediana y cuartiles; los bigotes 
 
 Un gráfico accesible mantiene texto legible, contraste, unidades y formas alternativas para distinguir grupos. Un diagrama de dispersión con superposición puede necesitar transparencia o jitter (pequeño desplazamiento visual para distinguir puntos superpuestos); no alterar medición guardada. En exportación elige resolución apropiada (PNG para imágenes de píxeles, PDF/SVG para gráficos vectoriales cuando permitido), no recortes etiquetas. Para reproducibilidad, guarda código, fuente y versión de datos; especifica la semilla de jitter si importa la posición.
 
+**Incertidumbre y niveles de observación.** Para observaciones independientes $x_i$ en una misma escala, la media es $\bar x$ y la desviación muestral es
+
+$$
+s=\sqrt{\frac{\sum_i(x_i-\bar x)^2}{n-1}}.
+$$
+
+La desviación describe heterogeneidad; bajo independencia e igual varianza, la varianza de la media es la varianza de una observación dividida por $n$, pues los términos de covarianza son cero. Si hay dependencia, se añaden covarianzas; con réplicas del mismo donante no se anulan necesariamente. Especifica si la barra representa $s$, $s/\sqrt{n}$ o un intervalo con método y nivel. Un intervalo de confianza no es el rango de las observaciones. En una simulación Bernoulli independiente, una barra puede representar error Monte Carlo y no incertidumbre sobre una población biológica.
+
 ## Nivel avanzado
 
 ### 7. Diagnóstico
@@ -97,6 +105,10 @@ En alta dimensión, PCA (análisis de componentes principales) de M05 resume var
 ### 8. Aplicación biológica
 
 Para datos sintéticos que simulan un experimento de respuesta inmunitaria *ex vivo* (en células extraídas de un organismo vivo y estudiadas fuera de él; véase [U02.L01](../U02/L01.qmd)), muestra valores de cada donante, no solo puntos de células mezclados. Por ejemplo, pueden simularse señales celulares en respuesta a un estímulo. Contar células del mismo donante como réplicas biológicas independientes puede introducir pseudorreplicación, es decir, aparentar más unidades independientes de las que realmente hay. Si se dibujan células, identifica donantes con paneles o agregación; los límites biológicos se discutirán en B01–B04. Una comparación visual debe indicar si los valores fueron normalizados.
+
+**Caso trabajado: señales emparejadas de tres donantes ficticios.** Antes del estímulo, señales (2,4,8) UA; después, (4,5,10) UA para los mismos donantes. Grafica cada par unido por línea y su diferencia (2,1,2); no conectes donantes entre sí. El cambio medio es $5/3$ UA, y la desviación muestral de cambios es $\sqrt{1/3}$ UA. El SE de la media de cambios es $1/3$ UA si los donantes son independientes bajo el modelo. Usar seis mediciones como si fueran seis donantes ignora el emparejamiento. Una barra de SD mostraría dispersión distinta de SE.
+
+Controla que al permutar el orden de filas se mantengan los pares por ID; si se pierde el emparejamiento, no usar una línea por donante. Una gráfica de cambio no atribuye al estímulo causalidad sin diseño y comparador, ni informa diagnóstico. En el [reto optativo de colisiones](../lab.qmd#colisiones-optativas), compara puntos de simulación y curva teórica con barras de incertidumbre, otra clase de pregunta: los ensayos independientes son repeticiones simuladas, no células.
 
 ### 9. Transferencia
 
@@ -128,6 +140,14 @@ Células de un mismo donante están relacionadas. El tamaño biológico es dos d
 
 
 **Transferencia:** Unidades y escala de ejes, definición de SD/SE/IC, número y naturaleza de unidades, fuente y transformación.
+
+</details>
+
+**Control adicional.** Si cada donante se mide dos veces exactamente igual, ¿qué debe cambiar en el gráfico?
+
+<details><summary>Solución razonada</summary>
+
+Puede mostrarse el conteo técnico y etiquetar el resumen por donante. La media y la dispersión entre las tres diferencias de donante no cambian; no se reduce el SE dividiendo por la raíz de seis. La duplicación artificial no aporta nueva información independiente.
 
 </details>
 

@@ -58,6 +58,38 @@ class TestM06Scientific(unittest.TestCase):
         self.assertAlmostEqual(faulty.value.mean(),28/3)
         with self.assertRaises(ValueError):m.join_metadata(a,corrupted)
         with self.assertRaises(ValueError):m.join_metadata(a,b.iloc[1:])
+    def test_collision_experiment(self):
+        m=self.m
+        from itertools import product
+        self.assertEqual(m.collision_probability(0,3),0)
+        self.assertEqual(m.collision_probability(1,3),0)
+        self.assertEqual(m.collision_probability(4,3),1)
+        self.assertAlmostEqual(m.collision_probability(2,3),1/3)
+        self.assertAlmostEqual(m.collision_probability(23),0.5072972343)
+        rows=m.np.array(list(product(range(3), repeat=2)))
+        self.assertEqual(m.collision_flags(rows).sum(),3)
+        self.assertEqual(m.collision_experiment(0,3,17)["hits"],0)
+        self.assertEqual(m.collision_experiment(4,3,17)["hits"],17)
+        a=m.collision_experiment(23,365,10000,131,42)
+        b=m.collision_experiment(23,365,10000,131,42,method="scalar")
+        self.assertEqual(a["hits"],b["hits"])
+        self.assertEqual(a,m.collision_experiment(23,365,10000,131,42))
+        self.assertLess(abs(a["estimate"]-a["exact"]),0.025)
+        self.assertEqual(a["array_bytes"],131*(16*23+23))
+        self.assertTrue(0<=a["lo"]<=a["estimate"]<=a["hi"]<=1)
+        with self.assertRaises(ValueError):m.collision_probability(-1,3)
+        with self.assertRaises(ValueError):m.collision_experiment(2,batch=0)
+    def test_quantitative_u03_u04(self):
+        m=self.m
+        A=m.np.array([[1.,1.],[1.,1.001]])
+        self.assertTrue(m.np.allclose(m.np.linalg.solve(A,[3,3.002]),[1,2]))
+        self.assertTrue(m.np.allclose(m.np.linalg.solve(A,[3,3.003]),[0,3]))
+        d=m.np.array([2,1,2])
+        self.assertAlmostEqual(d.mean(),5/3)
+        self.assertAlmostEqual(d.std(ddof=1)/m.np.sqrt(3),1/3)
+        S=m.csr_matrix([[0,2,0],[3,0,0],[1,0,4]])
+        self.assertEqual(S.sum(),10)
+        self.assertEqual(m.np.asarray(S.sum(axis=0)).ravel().tolist(),[4,2,4])
     def test_normalize(self):
         m=self.m;q=m.normalize_counts([[10,30],[20,60]])
         self.assertTrue(m.np.allclose(q.sum(axis=1),1e6));self.assertTrue(m.np.allclose(q[0],q[1]))

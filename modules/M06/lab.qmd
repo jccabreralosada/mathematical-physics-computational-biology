@@ -47,6 +47,91 @@ Solución exacta $x=(2,1)^T$, residuo numérico cercano a cero, integral de cuad
 
 Grafica los dos marcadores de donante por condición y lote; etiqueta unidades arbitrarias. Dos donantes tienen el segundo marcador completamente ausente; no se dibujan en una dispersión con ambos ejes. La normalización por total de (10,30) frente a (20,60) produce la misma proporción. Prueba fila de total cero: se debe rechazar. No imputes (estimes valores faltantes) antes del split (separación de entrenamiento y prueba).
 
+## Práctica complementaria: colisiones de identificadores {#colisiones-optativas}
+
+**Optativa: 90–120 min aparte de las 30 horas de M06.** No modifica el proyecto, puertas ni evaluación formal. Prerrequisitos: [M05.U03](../M05/U03/index.qmd) (eventos, independencia y conteo), M06.U01–U04 (contratos, arrays, tolerancias y gráficos). Usa sólo datos sintéticos, Python local con los requisitos del módulo o R base; código descargable en [model.py](../../labs/M06/model.py), [notebook](../../labs/M06/M06.ipynb) y [analysis.R](../../labs/M06/analysis.R).
+
+**Pregunta y predicción previa.** Si un laboratorio ficticio asignara a cada muestra una clave aleatoria de un catálogo de 365 posibilidades, ¿cuántas asignaciones harían probable que el sistema contuviera al menos una colisión? Anota tu predicción para 10, 23 y 50 claves antes de calcular. Es el modelo de la paradoja del cumpleaños, no un generador recomendado de identificadores ni un estudio de fechas reales.
+
+### Modelo y teoría
+
+Cada ensayo asigna $n$ enteros independientes uniformes entre 0 y $m-1$, con reemplazo. El evento de interés es encontrar alguna pareja igual en ese ensayo; una triple coincidencia cuenta como un ensayo con colisión, no tres ensayos. Para $0\le n\le m$, bajo ausencia de colisiones hasta la extracción $i$, se han ocupado $i-1$ posibilidades; la probabilidad de otra distinta es $(m-i+1)/m$. La regla del producto de probabilidades condicionadas da
+
+$$
+P(\text{sin colisión})=\prod_{j=0}^{n-1}\left(1-\frac{j}{m}\right).
+$$
+
+La probabilidad buscada es el complemento,
+
+$$
+p(n,m)=1-P(\text{sin colisión}).
+$$
+
+Con cero o una clave no hay colisión; si $n>m$, es segura por el principio del palomar. Con $n=2$ y $m=3$, de nueve pares ordenados tres tienen las dos claves iguales: probabilidad $1/3$. Para $m=365$ y $n=23$, el resultado exacto es aproximadamente 0,5073.
+
+La implementación usa sumas de logaritmos de los factores positivos (`log1p`) y `-expm1` para obtener el complemento de forma estable. No usa una aproximación exponencial como valor exacto. Si las probabilidades de las claves no son uniformes o hay dependencia entre asignaciones, esta fórmula deja de aplicarse; se estudiará la extensión en A02.
+
+### Experimento gradual
+
+1. Construye unas filas a mano: claves distintas, un par repetido, triple repetición. Una fila corresponde a un ensayo; el test por fila compara longitud con cardinalidad del conjunto. Enumera los nueve pares para el caso de 3 posibilidades.
+2. Implementa 10000 ensayos para 23 claves. Usa `default_rng(42)` y `integers(0,365)`, extremo superior excluido. Conserva semilla, versión, tamaño de lote y número de ensayos. No reinicies semilla por lote.
+3. Vectoriza: genera una matriz de tamaño (lote, n), ordena cada fila y compara vecinos mediante slicing; un duplicado existe si y sólo si dos vecinos ordenados son iguales. Reduce por fila con `any(axis=1)`, luego suma indicadores. No comparar claves de ensayos distintos. La versión escalar y la vectorizada usan las mismas muestras con igual configuración: los conteos deben coincidir.
+4. Escala a 1000000 ensayos para un valor de $n$ si el equipo lo permite; no almacenes todas las repeticiones. Cambia tamaño de lote para investigar costo; no exigir igualdad bit a bit entre bibliotecas o versiones. Usa R como réplica independiente del modelo, no de la secuencia RNG de Python.
+
+```python
+from model import (
+    collision_experiment, collision_curve,
+    plot_collision_curve,
+)
+from time import perf_counter
+for method in ("scalar", "vector"):
+    start = perf_counter()
+    result = collision_experiment(
+        23, repetitions=10000, batch=1000,
+        seed=42, method=method)
+    print(result, perf_counter()-start)
+table = collision_curve()
+fig = plot_collision_curve(table)
+fig.savefig("collision.png", dpi=140)
+```
+
+En R, después de ejecutar `analysis.R`, compara `collision_prob(23)` y `collision_mc(23)`. Puedes escribir una versión pequeña con `sample.int(m,n,replace=TRUE)` y `anyDuplicated`, repetir y promediar. El código en ambos lenguajes no consulta datos externos.
+
+### Incertidumbre y costo
+
+Sea $R$ el número de ensayos independientes e $I_r$ el indicador de colisión en el ensayo $r$. Su esperanza es $p$ y varianza $p(1-p)$. Con independencia,
+
+$$
+\hat p=\frac{1}{R}\sum_{r=1}^{R}I_r,\qquad
+\operatorname{Var}(\hat p)=\frac{p(1-p)}{R}.
+$$
+
+Sustituir $p$ por $\hat p$ permite estimar el error estándar Monte Carlo. Cuadruplicar $R$ reduce aproximadamente el SE a la mitad, no garantiza menor error observado en cada ejecución. El intervalo normal simétrico puede fallar cerca de cero o uno; usamos el intervalo aproximado de Wilson puntual al 95 % (NIST, [sección 7.2.4.1](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)), obtenido al resolver la desigualdad de puntuación:
+
+$$
+(\hat p-p)^2\le z^2\frac{p(1-p)}{R}.
+$$
+
+Aquí $z\approx1{,}96$; resolver la cuadrática en $p$ da los extremos del intervalo. Cada punto tiene su propio intervalo, no una banda simultánea de toda la curva. En límites demostrados analíticamente, no es necesario muestrear.
+
+Para lote de $b$ filas se estiman $8bn$ bytes del array int64 original, otros $8bn$ del ordenado y aproximadamente $bn$ de arrays booleanos; esto no incluye objetos Python, temporales de ordenación ni memoria del proceso. Mide tiempos con `perf_counter` varias veces, separa generación de la figura, reporta mediana y equipo; el perfil depende del entorno. Aumentar lote puede reducir sobrecarga de bucles a costa de memoria. En Linux, en un proceso Python independiente, puedes registrar `resource.getrusage(resource.RUSAGE_SELF).ru_maxrss` (KiB): incluye intérprete, bibliotecas y memoria máxima de todo el proceso, no sólo arrays. En otros sistemas la unidad puede cambiar; registra plataforma y unidad. En el proceso de referencia con un millón de ensayos se midieron 146816 KiB de RSS máximo; no equivale a los 782000 bytes de los arrays principales ni es un presupuesto universal.
+
+![Curva de probabilidad de colisión contra número de claves; teoría exacta y puntos de Monte Carlo con intervalos Wilson al 95 %.](../../assets/m06/u13.png){fig-alt="Curva ascendente calculada para 365 claves equiprobables. Puntos simulados con barras de incertidumbre próximas a la línea teórica; cerca de 23 claves la probabilidad vale 0,5."}
+
+La figura original se reproduce con el código anterior y configuración de la curva: 20000 ensayos por punto, lotes de 2000, semilla base 42 y corrientes derivadas independientes para cada tamaño. En el entorno de referencia, a 23 claves se obtuvieron 10120 colisiones de 20000 ensayos (0,5060, IC aproximado [0,4991; 0,5129]); el valor exacto es 0,5073. La proximidad es control de implementación, no prueba de que los identificadores reales tengan distribución uniforme.
+
+### Entrega, interpretación y transferencia
+
+Entrega predicción inicial, tabla con $n,m,R$, semilla, conteos, estimación, teoría, error absoluto e intervalo, gráfico con leyenda, pruebas de límites, tiempos y bytes de arrays. Repite con otra semilla y dos lotes; explica por qué una probabilidad por ensayo no equivale al número esperado de parejas. Desafío: para un catálogo de 1000 claves, estima el primer $n$ cuya probabilidad de colisión supera 0,5 y verifica tamaños inmediatamente anterior y posterior.
+
+<details><summary>Solución orientativa y controles (práctica, no evaluación)</summary>
+
+Para 365 claves, la teoría cruza 0,5 por primera vez en 23. Para 1000, evalúa los tamaños sucesivos mediante `collision_probability`; 37 todavía está por debajo y 38 supera el umbral. Un ensayo con múltiples parejas sigue contribuyendo uno al estimador. En 10000 ensayos con configuración de referencia, ambos métodos dieron 4991 colisiones (0,4991), con SE cercano a 0,005. El experimento de 1000000 dio 507690 (0,50769, SE cercano a 0,0005), con lotes de 2000 y máximo estimado de 782000 bytes en arrays principales; la memoria total es mayor. Con el caso de 3 claves, 2 extracciones, la enumeración exacta debe producir tres colisiones de nueve. Cero o una extracción devuelve cero y más extracciones que posibilidades devuelve uno. Si una simulación no concuerda, revisa si estás ordenando por columnas, si usas reemplazo y si reinicias semilla en cada lote.
+
+</details>
+
+Fuentes técnicas consultadas: [NumPy Generator.integers](https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.integers.html), [NumPy Generator](https://numpy.org/doc/stable/reference/random/generator.html), [Matplotlib errorbar](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.errorbar.html) y NIST citado arriba. Derivación y ejemplos originales.
+
 ## U05: contenedores y secuencias {#u05}
 
 Lee los dos registros artificiales. Compara GC conocida y límites para GGNN. Construye AnnData de dos muestras por tres genes; conserva conteos en una capa y selecciona S2, G3 y G1. El resultado es 5,4. En R, el assay de SummarizedExperiment tiene tres filas y dos columnas; selección equivalente, verificar etiquetas y resultado. Guarda y vuelve a leer H5AD temporalmente para comprobar invariantes.

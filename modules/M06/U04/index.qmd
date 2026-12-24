@@ -19,6 +19,8 @@ title: "Visualización, normalización y faltantes"
 
 Elegir representación según variable y estimando; Construir gráficos con ejes, escalas y unidades; Diagnosticar sesgo visual y pseudorreplicación; Distinguir normalización, transformación y estandarización; Derivar efectos de escala y ausencia sobre resúmenes; Elegir tratamiento sin fuga ni suposiciones ocultas. Resuelve las actividades y repite las pruebas con una entrada diferente. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
+[Reto optativo: colisiones, vectorización e incertidumbre](../lab.qmd#colisiones-optativas), fuera de horas obligatorias.
+
 <!-- study-navigation:start -->
 
 ::: {.study-navigation}
