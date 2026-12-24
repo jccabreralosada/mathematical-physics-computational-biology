@@ -12,16 +12,27 @@ execute:
 Can a simple classifier distinguish artificial conditions in new synthetic donors? This is a software demonstration, not clinical evidence.
 
 ```{python}
-from model import project, frame_hash
+from model import project, frame_hash, donor_leakage_demo
+import hashlib
+from pathlib import Path
 import platform
 import importlib.metadata as md
-donor, train, test, model, metrics = project(42)
+seed, confounded = 42, False
+donor, train, test, model, metrics = project(seed, confounded)
+print({"seed": seed, "confounded": confounded})
+print("Code SHA-256:", hashlib.sha256(Path("model.py").read_bytes()).hexdigest())
 print(metrics)
 print("Derived donor table SHA-256:", frame_hash(donor))
 print("Python", platform.python_version())
 for name in ["numpy","pandas","scipy","scikit-learn"]:
     print(name, md.version(name))
 assert set(train.donor).isdisjoint(test.donor)
+print("Condition by batch:")
+print(donor.groupby(["condition","batch"]).size())
+print("Constructed leakage control:", donor_leakage_demo())
+changed = donor.copy()
+changed.loc[0,"marker_a"] += 1
+assert frame_hash(changed) != frame_hash(donor)
 ```
 
 ## Visualization

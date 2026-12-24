@@ -1,5 +1,9 @@
 # Cambios
 
+## Auditoría transversal M06 U05–U06 (lote 3e)
+
+- Completa primera pasada de M06: GC agregada y contrato FASTA, alineación de ejes, fuga por donante y procedencia reproducible; cuatro figuras adaptadas, laboratorio, código, pruebas y evidencia individual. Sin cambio V3.1.
+
 ## Auditoría transversal M06 U03–U04 (lote 3d)
 
 - Amplía cuatro lecciones con casos cuantitativos, controles y límites; agrega reto optativo de colisiones de identificadores sintéticos (issue #39), teoría exacta, vectorización, incertidumbre y perfil reproducible.

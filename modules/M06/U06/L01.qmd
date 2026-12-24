@@ -2,7 +2,7 @@
 id: "M06.U06.L01"
 title: "scikit-learn, particiones y fuga de información"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -99,6 +99,22 @@ assert set(groups[i] for i in train).isdisjoint(
 ```
 La clase GroupShuffleSplit separa grupos, no garantiza balance de clases; comprobar ambas clases y tamaños. Para ajuste repetido, GroupKFold o estrategia estratificada por grupos si compatible y hay suficientes grupos. Cada fold (partición de validación en una ronda de validación cruzada) vuelve a ajustar preprocesamiento.
 
+**Por qué se ajusta dentro de cada partición.** Para rasgo escalar, una transformación global de todo el conjunto puede expresarse usando tamaños y medias de train y test. Sean $n_t,n_e$ sus tamaños, y $\mu_t,\mu_e$ sus medias. La media global es
+
+$$
+\mu=\frac{n_t\mu_t+n_e\mu_e}{n_t+n_e}.
+$$
+
+Incluso sin etiquetas de prueba, depende de $\mu_e$. Por ejemplo, train [0,2] y test [10,12] dan medias 1 y 11; la media global es 6. Escalar tras la partición con media y desviación del train (1 y 1) transforma train a [-1,1] y test a [9,11]. Centrar con media global altera los valores de train de acuerdo con individuos futuros. Este ejemplo revela fuga de preprocesamiento; no implica que una transformación global eleve siempre la exactitud.
+
+La pérdida logística para etiqueta $y_i$ en {0,1}, probabilidad $p_i$ y $n$ unidades es la entropía cruzada negativa media,
+
+$$
+\mathcal L=-\frac1n\sum_{i=1}^n[y_i\log p_i+(1-y_i)\log(1-p_i)].
+$$
+
+Se deriva de multiplicar probabilidades Bernoulli independientes y aplicar logaritmo negativo (M05). La regularización cuadrática añade un término proporcional a la suma de cuadrados de coeficientes, con convención específica del estimador. Minimizar pérdida de train no sustituye medir generalización. La exactitud depende del umbral; elegirlo en validación, no test.
+
 ## Nivel avanzado
 
 ### 7. Evaluación
@@ -108,6 +124,10 @@ Un baseline útil predice clase más frecuente del entrenamiento, nunca del test
 ### 8. Aplicación biológica
 
 En simulación de marcadores de células inmunitarias normales, etiqueta es condición artificial y la verdad se conoce. Un resultado alto en simulación solo comprueba que procedimiento recupera señal bajo ese generador. No afirmar detección de enfermedad, biomarcadores validados (características biológicas medibles con evidencia de utilidad para un propósito definido) o utilidad clínica.
+
+**Caso cuantitativo: señal de donante y prueba de fuga.** Cuatro donantes sintéticos D1–D4 tienen dos réplicas idénticas de un rasgo de fondo (UA): 0, 1, 10, 11, respectivamente, y condiciones 0, 1, 0, 1. Usa un vecino más cercano (elige etiqueta del punto de entrenamiento con menor distancia absoluta); este es un ejemplo de memorización, no un modelo recomendado. Si entrenas con primera réplica de cada donante y pruebas con segunda, todas las distancias a la propia réplica son cero y la exactitud es 4/4. Si entrenas sólo con D1,D4 y pruebas D2,D3, D2 se asigna a D1 (distancia 1 frente a 10) y D3 a D4 (1 frente a 10). Ambas etiquetas son incorrectas: 0/2 por donante. El baseline que predice cero acierta 1/2. El diseño usa ambas clases en ambos conjuntos.
+
+Concluye que 100 % sobre réplicas conocidas no demuestra predicción en nuevos donantes. La caída exacta depende de esta geometría construida, no es estimación del tamaño del efecto de fuga en datos reales. Como control negativo, verifica disjunción de IDs; si cambias el orden de filas, las predicciones sobre los mismos donantes no deben cambiar (sin empates). En el proyecto de 40 donantes, verifica además crosstab condición por lote, mediana y escalas ajustadas sólo en train, matriz de confusión y comparación con baseline. El generador balanceado permite una comparación; el escenario donde lote coincide con condición no separa ambos efectos.
 
 ### 9. Transferencia
 
@@ -141,6 +161,8 @@ Dividir por grupos primero; incluir StandardScaler en Pipeline y ajustar dentro 
 **Transferencia:** Examinar matriz de confusión, sensibilidad y especificidad con costos y objetivos definidos antes de test.
 
 </details>
+
+**Ejercicio adicional.** Si la prueba contiene seis negativos y seis positivos y el modelo acierta cinco de los seis negativos y cuatro de los seis positivos, su exactitud es 9/12; sensibilidad 4/6, especificidad 5/6. Un baseline siempre negativo acierta 6/12. Reportar denominadores y recordar que son pocos donantes.
 
 ### 13. Laboratorio
 

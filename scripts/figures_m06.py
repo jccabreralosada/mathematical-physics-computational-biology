@@ -53,19 +53,27 @@ for ax,data,title,ylab in [(axs[0],values,"Conteos originales","Conteos"),(axs[1
     ax.bar(x,data[:,1],bottom=data[:,0],label="Rasgo G2",color=gold,hatch="//")
     ax.set(xticks=x,xticklabels=["S1","S2"],title=title,ylabel=ylab)
 axs[0].legend(loc="upper left");fig.tight_layout();save(fig,4)
-fig,axs=plt.subplots(1,2,figsize=(8,3.7))
+fig,axs=plt.subplots(2,1,figsize=(4.2,6.4))
 X=np.array([[1,2,0],[4,0,5]])
-for ax,data,rows,cols,title in [(axs[0],X,["S1","S2"],["G1","G2","G3"],"AnnData: obs × var"),(axs[1],X.T,["G1","G2","G3"],["S1","S2"],"SummarizedExperiment: rasgos × muestras")]:
+for ax,data,rows,cols,title in [(axs[0],X,["S1","S2"],["G1","G2","G3"],"AnnData: obs × var"),(axs[1],X.T,["G1","G2","G3"],["S1","S2"],"SummarizedExperiment:\nrasgos × muestras")]:
     ax.imshow(data,cmap="Blues",vmin=0,vmax=7)
     ax.set(xticks=np.arange(len(cols)),xticklabels=cols,yticks=np.arange(len(rows)),yticklabels=rows,title=title)
-    ax.title.set_fontsize(11)
-    for i,j in np.ndindex(data.shape):ax.text(j,i,str(data[i,j]),ha="center",va="center")
-fig.tight_layout();save(fig,5)
-fig,ax=plt.subplots(figsize=(9,2.8))
-boxes(ax,["Donantes\nvalidar","Separar\ntrain / test","Ajustar\nsolo train","Evaluar\ntest fijo"],[.12,.37,.62,.87],ws=.16)
-ax.text(.62,.16,"Imputación + escalado + modelo",ha="center",color=teal,fontsize=11)
-ax.text(.5,.91,"Pipeline sin fuga: la prueba no modifica parámetros",ha="center",weight="bold")
-save(fig,6)
+    ax.title.set_fontsize(12)
+    for i,j in np.ndindex(data.shape):ax.text(j,i,str(data[i,j]),ha="center",va="center",fontsize=14)
+fig.tight_layout(pad=1.2);save(fig,5)
+def vertical_flow(items,title,footer,n):
+    fig,ax=plt.subplots(figsize=(4.2,5.4))
+    ys=[.79,.60,.41,.22]
+    for i,(label,y) in enumerate(zip(items,ys)):
+        ax.add_patch(FancyBboxPatch((.12,y-.06),.76,.12,boxstyle="round,pad=.015",fc="#eef5f5",ec=teal,lw=1.8))
+        ax.text(.5,y,label,ha="center",va="center",fontsize=12)
+        if i<len(items)-1:
+            ax.annotate("",xy=(.5,ys[i+1]+.08),xytext=(.5,y-.08),arrowprops={"arrowstyle":"->","lw":1.8,"color":navy})
+    ax.text(.5,.96,title,ha="center",va="top",weight="bold",fontsize=12)
+    ax.text(.5,.045,footer,ha="center",va="center",fontsize=11)
+    ax.set(xlim=(0,1),ylim=(0,1));ax.axis("off");save(fig,n)
+vertical_flow(["Validar donantes","Separar train / test","Ajustar sólo train","Evaluar test fijo"],
+              "Pipeline sin fuga","Imputación, escalado y modelo:\nla prueba no modifica parámetros.",6)
 # Lesson-specific additional figures.
 fig,ax=plt.subplots(figsize=(7,3))
 ax.imshow(np.array([[2,4,6],[1,3,5]]),cmap="Blues",vmin=0,vmax=8)
@@ -92,16 +100,15 @@ ax.text(1,.06,"Área 0,25",ha="center",color="white",weight="bold")
 ax.text(3.5,.12,"Área 0,75",ha="center",weight="bold")
 ax.set(xticks=[0,2,5],xlabel="Valor",ylabel="Densidad",title="Histograma con intervalos de diferente anchura",ylim=(0,.29))
 fig.tight_layout();save(fig,10)
-fig,ax=plt.subplots(figsize=(7,2.8));ax.axis("off")
-ax.text(.02,.82,"Secuencia 5′ → 3′",color=navy,weight="bold")
-ax.text(.02,.47,"Complementaria 3′ → 5′",color=teal,weight="bold")
+fig,ax=plt.subplots(figsize=(4.5,3.6));ax.axis("off")
+ax.text(.5,.90,"Secuencia 5′ → 3′",ha="center",color=navy,weight="bold")
+ax.text(.5,.38,"Complementaria 3′ → 5′",ha="center",color=teal,weight="bold")
 for j,(a,b) in enumerate(zip("ACGTAC","TGCATG")):
- x=.46+j*.095
- ax.text(x,.82,a,ha="center",fontsize=15);ax.text(x,.47,b,ha="center",fontsize=15)
- ax.plot([x,x],[.56,.72],color="#829ba2",ls=":")
-ax.text(.02,.14,"Reverso complementario 5′ → 3′: GTACGT",fontsize=13)
+    x=.16+j*.136
+    ax.text(x,.73,a,ha="center",fontsize=15);ax.text(x,.52,b,ha="center",fontsize=15)
+    ax.plot([x,x],[.58,.68],color="#829ba2",ls=":")
+ax.text(.5,.16,"Reverso complementario 5′ → 3′",ha="center",fontsize=12)
+ax.text(.5,.05,"GTACGT",ha="center",fontsize=15,weight="bold")
 ax.set(xlim=(0,1),ylim=(0,1));save(fig,11)
-fig,ax=plt.subplots(figsize=(9,2.8))
-boxes(ax,["Entradas\n+ hash","Código\n+ versión","Pruebas\n+ salida","Quarto\ninforme"],[.12,.37,.62,.87],ws=.16)
-ax.text(.5,.13,"Regenerar desde entradas identificadas; no editar resultados manualmente.",ha="center",fontsize=11)
-save(fig,12)
+vertical_flow(["Entradas + hash","Código + versión","Pruebas + salida","Quarto: informe"],
+              "Dependencias del informe","Regenerar entradas identificadas;\nno editar resultados manualmente.",12)

@@ -17,7 +17,7 @@ title: "Secuencias y contenedores de datos ómicos"
 
 ## Síntesis y transferencia
 
-Distinguir secuencia, registro y metadatos; Implementar lectura FASTA y resumen de composición; Verificar alfabetos, IDs y límites de interpretación; Identificar assays, observaciones y variables de contenedores; Construir y alinear contenedores con IDs y capas; Demostrar correspondencia por transposición y conservar esparsidad. Resuelve las actividades y repite las pruebas con una entrada diferente. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+Distinguir secuencia, registro y metadatos; Implementar lectura FASTA y resumen de composición; Verificar alfabetos, IDs y límites de interpretación; Identificar assays, observaciones y variables de contenedores; Construir y alinear contenedores con IDs y capas; Demostrar correspondencia por transposición y conservar esparsidad. Calcula el intervalo GC agregado y diferencia ponderación por bases de ponderación por registros. Verifica que un cambio de orden de metadatos no cambie el contraste por ID; la suma global no lo garantiza. Resuelve las actividades y repite las pruebas con una entrada diferente. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
 <!-- study-navigation:start -->
 

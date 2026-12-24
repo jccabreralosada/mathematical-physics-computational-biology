@@ -100,6 +100,29 @@ class TestM06Scientific(unittest.TestCase):
         self.assertEqual(m.gc_bounds("GGNN"),{"length":4,"known_fraction":1.,"lower":.5,"upper":1.})
         self.assertIsNone(m.gc_bounds("NN")["known_fraction"])
         with self.assertRaises(ValueError):m.gc_bounds("ABC")
+    def test_u05_u06_quantitative(self):
+        m=self.m
+        q=m.pooled_gc(["ACGTAC","GGNN"])
+        self.assertEqual(q, {"length":10,"gc":5,"unknown":2,
+                            "known_fraction":.625,"lower":.5,"upper":.7})
+        self.assertEqual(m.pooled_gc(["ACGTAC","GGAA"])["lower"],q["lower"])
+        self.assertEqual(m.pooled_gc(["ACGTAC","GGCC"])["upper"],q["upper"])
+        self.assertIsNone(m.pooled_gc(["NN"])["known_fraction"])
+        with self.assertRaises(ValueError):m.pooled_gc([])
+        meta=m.pd.DataFrame({"condition":[1,0]},index=["S2","S1"])
+        aligned=m.align_observations(["S1","S2"],meta)
+        self.assertEqual(aligned.condition.tolist(),[0,1])
+        self.assertTrue(aligned.equals(m.align_observations(["S1","S2"],meta.iloc[::-1])))
+        with self.assertRaises(ValueError):m.align_observations(["S1","S9"],meta)
+        with self.assertRaises(ValueError):m.align_observations(["S1","S2"],meta.iloc[[0,0]])
+        self.assertEqual(m.donor_leakage_demo(),{"row_accuracy":1.,"donor_accuracy":0.,
+                            "baseline":.5,"heldout_predictions":[0,1]})
+        donor=m.project()[0]
+        copy=donor.copy()
+        before=m.frame_hash(donor)
+        copy.loc[0,"marker_a"]+=1
+        self.assertNotEqual(before,m.frame_hash(copy))
+        self.assertEqual(before,m.frame_hash(donor))
     def test_project(self):
         m=self.m;d,tr,te,p,r=m.project()
         self.assertEqual((len(d),len(tr),len(te)),(40,28,12))
@@ -118,6 +141,9 @@ class TestM06Scientific(unittest.TestCase):
         self.assertEqual([r.id for r in records],["synthetic_a","synthetic_b"])
         self.assertEqual(str(records[0].seq.reverse_complement()),"GTACGT")
         self.assertEqual(records[0].seq.reverse_complement().reverse_complement(),records[0].seq)
+        with self.assertRaises(ValueError):self.m.bio_records(">x one\nAA\n>x two\nGC\n")
+        with self.assertRaises(ValueError):self.m.bio_records(">x\nAB\n")
+        with self.assertRaises(ValueError):self.m.bio_records("")
     @unittest.skipUnless(find_spec("anndata"),"AnnData in dedicated M06 CI")
     def test_anndata(self):
         import tempfile
@@ -130,3 +156,5 @@ class TestM06Scientific(unittest.TestCase):
             self.assertEqual(list(a.obs_names),list(b.obs_names))
             self.assertEqual(list(a.var_names),list(b.var_names))
             self.assertEqual((a.layers["counts"]!=b.layers["counts"]).nnz,0)
+            self.assertEqual((a.X!=b.X).nnz,0)
+            self.assertEqual(list(a.obs.batch),list(b.obs.batch))

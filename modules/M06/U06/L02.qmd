@@ -2,7 +2,7 @@
 id: "M06.U06.L02"
 title: "Quarto, reproducibilidad y entrega de investigación"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -54,7 +54,7 @@ Dos ejecuciones con mismas entradas y configuración deberían coincidir bajo to
 
 ### 3. Quarto y motores
 
-En terminal: `quarto check` inspecciona instalación y motores. `quarto render report.qmd` genera informe. Un bloque ejecutable tiene cabecera de lenguaje entre llaves, por ejemplo `{python}` o `{r}`, a diferencia de un bloque ilustrativo sin llaves. No mezclar motores en documento arbitrariamente: elige motor por documento, o configura integración explícita. Una política de caché (reutilización de cálculos almacenados) o freeze (conservación de resultados ejecutados para la compilación) puede reutilizar resultados; para validación final limpia, desactiva caché o recomputa y verifica entradas.
+En terminal: `quarto check` inspecciona instalación y motores. `quarto render report.qmd` genera informe. Un bloque ejecutable tiene cabecera de lenguaje entre llaves, por ejemplo `{python}` o `{r}`, a diferencia de un bloque ilustrativo sin llaves. No mezclar motores en documento arbitrariamente: elige motor por documento, o configura integración explícita. Una política de caché (reutilización de cálculos almacenados) o freeze (conservación de resultados ejecutados para la compilación) puede reutilizar resultados; para validación final limpia, desactiva caché y freeze o recomputa explícitamente y verifica entradas. Freeze auto puede detectar cambios de fuente sin detectar cambios de archivos externos; un .ipynb renderizado no necesariamente se ejecuta, utiliza ejecución explícita y kernel limpio.
 
 ### 4. Informe
 
@@ -77,6 +77,16 @@ Un checksum (huella digital) SHA-256, algoritmo de hash seguro de 256 bits, iden
 
 Los tests cubren invariantes: tabla de metadatos única por muestra, conteos no negativos, matriz con ejes coherentes, suma de proporciones, no fuga, resultado del baseline. Prueba fallos deliberados (duplicado, fila cero, falta completa, grupo solapado) y asegura error antes de continuar. Control de calidad debe bloquear resultado inválido, no ocultarlo con warning ignorado. En CI (integración continua, ejecución automatizada de controles ante cambios de código) ejecutar scripts desde entorno limpio, sin credenciales ni archivos personales.
 
+**Contrato de comparación numérica y grafo.** Para una salida escalar de referencia $r$ y una obtenida $v$, acepta sólo si ambos son finitos y
+
+$$
+|v-r|\le a+b|r|,
+$$
+
+con tolerancias absoluta $a$ y relativa $b$ no negativas fijadas antes de comparar. Para una proporción de referencia 0,5, con $a=10^{-8}$ y $b=10^{-6}$, el margen es $5{,}1\times10^{-7}$. Una diferencia de 0,00001 no cumple. Para conteos discretos e IDs exige igualdad exacta, no una tolerancia flotante. No emplees una tolerancia para ocultar cambios de estimando.
+
+El manifiesto distingue hash de bytes de archivo, digest de serialización acordada de una tabla y registro de configuración. El hash de tabla del laboratorio usa CSV, orden de filas, representación de faltantes y formato de diez cifras significativas; permite comprobar consistencia bajo ese contrato, no detecta toda perturbación subyacente ni sustituye hash de entrada original. Guarda por separado semilla, escenario, versión de código, versiones de librerías y criterios de aceptación. El hash no demuestra causalidad ni firma de autor.
+
 ## Nivel avanzado
 
 ### 7. Versiones
@@ -86,6 +96,12 @@ Dependencias Python: `python -m pip freeze` registra versiones instaladas, pero 
 ### 8. Proyecto integrador
 
 El proyecto integra muestras sintéticas con réplica técnica, metadatos lote/condición, dos señales y ausencia. Valida claves y faltantes, agrega a donante, divide por donante, ajusta pipeline y compara baseline. Genera resumen por condición y lote, gráfico de señales, objeto ómico de demostración y reporte con hashes. Es una simulación de ingeniería; no valida una prueba biológica.
+
+**Caso cuantitativo: informe reproducible de señales artificiales.** La pregunta es si una regla sencilla distingue condiciones simuladas en donantes nuevos. En la versión de referencia hay 120 mediciones (40 donantes con tres réplicas), dos donantes sin marcador B, 28 unidades de entrenamiento y 12 de prueba. Para semilla 42, el resultado de referencia del laboratorio es 12/12 aciertos, baseline 6/12 y matriz de confusión diagonal (6,6). El error observado es cero, pero son solamente doce donantes y el generador incorpora señal. No se interpreta como precisión diagnóstica.
+
+Construye un registro con hash de tabla derivada, configuración y métricas. Repite en otro proceso con la misma configuración y versiones: los 40 IDs, 28/12, conteos por condición, hash de la serialización y matriz deben concordar; los coeficientes pueden requerir tolerancia. Si cambias la semilla o el escenario, el resultado científico puede cambiar y el registro tiene que identificar esa decisión. Como control negativo, altera una señal en una copia de la tabla: hash debe variar para este cambio representable, sin modificar original; si mantienes informe congelado no hay correspondencia con entradas nuevas. Esto detecta incoherencia computacional, no valida el mecanismo generador.
+
+Registra resultados negativos y confusión por lote, incluido cuando los datos de prueba proceden del mismo protocolo. La reproducibilidad interna es necesaria pero no suficiente para generalizar a un laboratorio nuevo.
 
 ### 9. Transferencia
 
@@ -119,6 +135,8 @@ Clave única y cobertura completa de metadatos; disjunción de donantes de entre
 **Transferencia:** Comparar hashes, invalidar caché y regenerar con entorno identificado; comprobar salidas y pruebas.
 
 </details>
+
+**Práctica adicional.** Si cambias únicamente la etiqueta de una fila, la suma de todas las señales sigue igual; el hash y control de identidad deben detectar el cambio. Si el cambio era intencionado, registra versión y nueva configuración antes de regenerar. No edites manualmente las métricas del informe.
 
 ### 13. Laboratorio
 

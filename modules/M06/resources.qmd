@@ -61,6 +61,8 @@ Fuentes oficiales o abiertas consultadas para orientar los ejemplos originales; 
 - [anndata.AnnData API](https://anndata.scverse.org/en/stable/generated/anndata.AnnData.html): X, obs, var, layers, slicing.
 - [Sparse arrays](https://docs.scipy.org/doc/scipy/reference/sparse.html): CSR, CSC, operaciones.
 
+- [Biopython Sequence I/O](https://biopython.org/docs/latest/Tutorial/chapter_seqio.html), sección Parsing or Reading Sequences y parsers de bajo nivel; [AnnData, API](https://anndata.scverse.org/en/stable/generated/anndata.AnnData.html), Notes (subsetting/views) y atributos; [SummarizedExperiment](https://www.bioconductor.org/packages/release/bioc/vignettes/SummarizedExperiment/inst/doc/SummarizedExperiment.html), sección 5.1 (subsetting).
+
 ### U06 · Aprendizaje automático y proyecto reproducible
 
 - [Common pitfalls and recommended practices](https://scikit-learn.org/stable/common_pitfalls.html): Preprocesamiento, fuga y aleatoriedad.
@@ -69,6 +71,8 @@ Fuentes oficiales o abiertas consultadas para orientar los ejemplos originales; 
 - [Using Python](https://quarto.org/docs/computations/python): Bloques ejecutables, Jupyter, render.
 - [Project Jupyter Documentation](https://docs.jupyter.org/en/latest/): JupyterLab y notebooks.
 - [The Python Tutorial](https://docs.python.org/3/tutorial/): Funciones, estructuras, módulos, errores y entornos.
+
+- [scikit-learn Common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html), Data leakage; [GroupKFold](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html), grupos no solapados; [Quarto Managing Execution](https://quarto.org/docs/projects/code-execution.html), Freeze y caché; [Using Python](https://quarto.org/docs/computations/python.html), Workflow y Caching; [Python hashlib](https://docs.python.org/3/library/hashlib.html), Hash algorithms.
 
 ## Colección privada
 

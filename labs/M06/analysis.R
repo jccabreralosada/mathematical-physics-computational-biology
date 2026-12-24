@@ -127,3 +127,19 @@ collision_mc <- function(n,m=365,reps=10000,batch=1000,seed=42) {
 stopifnot(collision_prob(0,3)==0, collision_prob(4,3)==1,
           abs(collision_prob(2,3)-1/3)<1e-12)
 print(collision_mc(23))
+
+# U05/U06 quantitative comparisons (synthetic).
+meta_order <- data.frame(condition=c(1,0),row.names=c("S2","S1"))
+stopifnot(!anyDuplicated(rownames(meta_order)),
+          setequal(colnames(A),rownames(meta_order)))
+aligned <- meta_order[colnames(A),,drop=FALSE]
+# A was the labelled gene-by-sample assay above.
+stopifnot(identical(rownames(aligned),colnames(A)),
+          identical(aligned$condition,c(0,1)))
+stopifnot(A["G1","S2"]-A["G1","S1"]==3)
+x <- c(0,1,10,11); y <- c(0,1,0,1)
+predict_nearest <- function(train,test) {
+  vapply(test,function(i) y[train[which.min(abs(x[train]-x[i]))]],numeric(1))
+}
+stopifnot(mean(predict_nearest(1:4,1:4)==y)==1,
+          mean(predict_nearest(c(1,4),c(2,3))==y[c(2,3)])==0)
