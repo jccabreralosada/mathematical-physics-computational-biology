@@ -41,6 +41,8 @@ Fuentes oficiales o abiertas consultadas para orientar los ejemplos originales; 
 - [An Introduction to R](https://cran.r-project.org/doc/manuals/r-release/R-intro.html): Vectores, matrices, funciones y data frames.
 - [SciPy API reference](https://docs.scipy.org/doc/scipy/reference/): linalg, integrate, optimize.
 
+- [NumPy: Broadcasting](https://numpy.org/doc/stable/user/basics.broadcasting.html), [Generator](https://numpy.org/doc/stable/reference/random/generator.html) y [SciPy solve](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.solve.html), [quad](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html): formas, muestreo, solución y estimación de error. [SciPy Sparse Arrays User Guide](https://docs.scipy.org/doc/scipy/tutorial/sparse.html): almacenamiento, `nnz` y operaciones.
+
 ### U04 · Visualización, normalización y faltantes
 
 - [Matplotlib Tutorials](https://matplotlib.org/stable/tutorials/index.html): Pyplot, Figure y Axes.
@@ -48,6 +50,8 @@ Fuentes oficiales o abiertas consultadas para orientar los ejemplos originales; 
 - [R for Data Science (2e)](https://r4ds.hadley.nz/): Capítulos 2–7, 16, 18–19: flujo, tidy data, factores, faltantes y uniones.
 - [Working with missing data](https://pandas.pydata.org/docs/user_guide/missing_data.html): Sentinelas, isna, reducción.
 - [Common pitfalls and recommended practices](https://scikit-learn.org/stable/common_pitfalls.html): Preprocesamiento, fuga y aleatoriedad.
+
+- [Matplotlib errorbar](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.errorbar.html): barras asimétricas; [scikit-learn: errores comunes](https://scikit-learn.org/stable/common_pitfalls.html), [StandardScaler](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html) y ajuste sin fuga. [NIST, sección 7.2.4.1](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm): intervalo Wilson para proporción (reto optativo).
 
 ### U05 · Secuencias y contenedores de datos ómicos
 

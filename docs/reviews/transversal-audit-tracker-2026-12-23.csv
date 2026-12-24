@@ -59,10 +59,10 @@ M06.U01.L01,"Python, Jupyter y contratos de funciones",ok,ok,ampliacion_lote_3c,
 M06.U01.L02,"R, RStudio y semántica vectorial",ok,ok,ampliacion_lote_3c,cierre_academico_global_y_revision_integral_de_fuentes
 M06.U02.L01,"Datos ordenados, pandas y tidyverse",ok,ok,ampliacion_lote_3c,cierre_academico_global_y_revision_integral_de_fuentes
 M06.U02.L02,"Uniones, cardinalidad y control de calidad",ok,ok,ampliacion_lote_3c,cierre_academico_global_y_revision_integral_de_fuentes
-M06.U03.L01,"NumPy, matrices y representación dispersa",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M06.U03.L02,"SciPy, sistemas lineales y estabilidad numérica",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M06.U04.L01,Visualización científica con Matplotlib y ggplot2,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M06.U04.L02,"Normalización, escalado y datos faltantes",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
+M06.U03.L01,"NumPy, matrices y representación dispersa",ok,ok,ampliacion_lote_3d,cierre_academico_global_y_revision_integral_de_fuentes
+M06.U03.L02,"SciPy, sistemas lineales y estabilidad numérica",ok,ok,ampliacion_lote_3d,cierre_academico_global_y_revision_integral_de_fuentes
+M06.U04.L01,Visualización científica con Matplotlib y ggplot2,ok,ok,ampliacion_lote_3d,cierre_academico_global_y_revision_integral_de_fuentes
+M06.U04.L02,"Normalización, escalado y datos faltantes",ok,ok,ampliacion_lote_3d,cierre_academico_global_y_revision_integral_de_fuentes
 M06.U05.L01,"Biopython, formatos y control de secuencias",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
 M06.U05.L02,"Bioconductor, SummarizedExperiment y AnnData",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
 M06.U06.L01,"scikit-learn, particiones y fuga de información",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica

@@ -2,7 +2,7 @@
 id: "M06.U04.L02"
 title: "Normalización, escalado y datos faltantes"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -82,6 +82,16 @@ Un valor faltante se distingue de cero, cadena vacía y no aplicable. MCAR (miss
 
 Si valores verdaderos hipotéticos son 2,4,9 y falta 9, media observada es 3 mientras media completa sería 5. Imputar (sustituir faltantes por valores estimados) con cero da 2, introduce supuesto adicional; imputar media observada deja media 3 y puede reducir varianza artificialmente. Comparar estrategias y reportar denominadores. Para predicción, la mediana de entrenamiento puede ser imputación simple, pero estimar usando test filtra información. Para inferencia sobre efectos, considerar modelo de ausencia y análisis de sensibilidad; imputación simple no incorpora incertidumbre.
 
+**Derivación del cierre y sensibilidad a ausencias.** Si todos los conteos de la fila se multiplican por $a>0$, el total también se multiplica por $a$, por tanto la proporción no cambia. Si sólo sube una característica, las proporciones restantes pueden reducirse aunque sus conteos sean constantes. Con filas (10,30) y (20,30), el segundo rasgo sigue valiendo 30, pero su proporción pasa de 0,75 a 0,60. No interpretar el cambio relativo como reducción absoluta.
+
+Para $m$ valores observados y $k$ ausentes, sea $s$ la suma observada. Si cada faltante tiene un intervalo plausible entre $a$ y $b$, la media completa sólo puede acotarse por
+
+$$
+\frac{s+ka}{m+k}\le\bar x\le\frac{s+kb}{m+k}.
+$$
+
+La cota es un análisis de sensibilidad bajo un rango supuesto, no un intervalo de confianza. Imputar un valor único elige un punto sin incorporar incertidumbre. En predicción, ajusta media, mediana y desviación sólo con entrenamiento; la documentación de scikit-learn distingue fit y transform [@sklearn_docs].
+
 ## Nivel avanzado
 
 ### 7. Diagnóstico de faltantes
@@ -97,6 +107,10 @@ En R, `mean(c(2,4,NA),na.rm=TRUE)` produce 3. Si todos faltan, no hay una median
 ### 8. Aplicación biológica
 
 En mediciones sintéticas de proteínas, límites de detección (magnitud mínima distinguible de forma fiable bajo el método de medición) pueden dar ausencias no aleatorias. La normalización por composición puede alterar contraste global; métodos no deben interpretarse como mecanismo inflamatorio. Antes de inferencia clínica se requieren fisiología, mecanismos y validación.
+
+**Caso trabajado: señal limitada por detección.** En una medición proteica ficticia con límite de detección de 2 UA, tres donantes tienen observaciones 4 y 6 UA y una no detectada. Si se sabe por diseño que el valor faltante está en [0,2], la media completa se encuentra entre $10/3$ y $12/3$ UA, no en 5 UA (media de detectados). Imputar 1 UA da $11/3$ UA; es una hipótesis, no una medición recuperada. Si una falla de equipo puede ocultar valores superiores al límite, esa cota deja de ser justificada.
+
+En un grupo comparador con señales (3,4,5), la media es 4 UA. El contraste del primer grupo respecto del segundo queda en [−2/3,0] UA bajo aquel supuesto, mientras analizar detectados daría +1 UA. Documenta mecanismo de ausencia, denominadores, máscara, comparación con límites alternativos y lote del sensor. El resultado no caracteriza enfermedad ni efecto causal y el rango no representa incertidumbre muestral. En predicción repite el tratamiento exclusivamente dentro de cada partición de entrenamiento.
 
 ### 9. Transferencia
 
@@ -128,6 +142,14 @@ Mediana de entrenamiento 3. Incorporar 100 cambiaría mediana a 4 y filtraría i
 
 
 **Transferencia:** No; usa política de entrenamiento para constantes (eliminar o escala unitaria documentada), sin estimar parámetros con test.
+
+</details>
+
+**Control adicional.** Si la señal ausente pudiera estar entre 0 y 8 UA, ¿qué conclusiones cambia?
+
+<details><summary>Solución razonada</summary>
+
+La media completa estaría entre $10/3$ y 6 UA, y el contraste entre −2/3 y +2 UA. Ni siquiera su signo queda determinado. No ocultar ese supuesto al describir los resultados.
 
 </details>
 

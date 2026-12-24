@@ -1,4 +1,9 @@
 # Cambios
+
+## Auditoría transversal M06 U03–U04 (lote 3d)
+
+- Amplía cuatro lecciones con casos cuantitativos, controles y límites; agrega reto optativo de colisiones de identificadores sintéticos (issue #39), teoría exacta, vectorización, incertidumbre y perfil reproducible.
+- Actualiza laboratorio, repaso, referencias, notebook, código, pruebas y evidencia individual, sin alterar V3.1.
 ## Auditoría transversal de notación y materiales complementarios (M01–M05)
 
 - Normaliza expresiones compactas y cocientes inequívocos de los cinco módulos, incluidas soluciones, formularios y repaso.

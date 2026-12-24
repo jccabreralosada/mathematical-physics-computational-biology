@@ -2,7 +2,7 @@
 id: "M06.U03.L01"
 title: "NumPy, matrices y representación dispersa"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -98,6 +98,22 @@ assert np.allclose(np.asarray(S.sum(axis=1)).ravel(),[2,3])
 
 En R, el paquete Matrix permite `Matrix::Matrix(x, sparse=TRUE)`. En CSR el acceso por fila es directo usando los punteros; CSC (compressed sparse column, formato disperso comprimido por columnas) favorece acceso por columna. Una resta de medias no nulas a las columnas puede transformar ceros en no ceros: centrar puede destruir esparsidad. Evitar toarray en grandes datos y verificar tipo de salida. Ausencia de medición no es un cero estructural.
 
+**Reconstrucción de CSR.** Para la matriz
+
+$$
+S=\begin{pmatrix}0&2&0\\3&0&0\end{pmatrix},
+$$
+
+los valores almacenados son (2,3), las columnas (1,0) con índices desde cero y los punteros de fila (0,1,2). En la fila $i$ se recorren posiciones desde el puntero $i$ hasta el siguiente, sin incluir el último. Si $v=(1,2,4)^T$, el resultado es (4,3): cada valor almacenado multiplica la correspondiente coordenada de $v$. Un cero almacenado de forma explícita también ocupa memoria; `nnz` cuenta entradas almacenadas, no necesariamente no ceros matemáticos. Las entradas duplicadas pueden requerir consolidación.
+
+En el modelo de bytes anterior CSR ahorra memoria si
+
+$$
+s < \frac{8np-4(n+1)}{12}.
+$$
+
+No es una garantía de velocidad: irregularidad de los índices, caché y operación elegida también importan. Para un array de tipo fijo, las reducciones pueden promover tipo según biblioteca y operación; no confiar en una promoción implícita para todas las sumas y multiplicaciones. Verifica dtype y rango del resultado. La documentación [@numpy_docs] explica el broadcasting y [@scipy_sparse] los formatos dispersos.
+
 ## Nivel avanzado
 
 ### 7. Complejidad
@@ -107,6 +123,10 @@ Compara costo estimado con medición de memoria. En NumPy `X.nbytes` mide almace
 ### 8. Aplicación biológica
 
 En matrices de conteo de moléculas de célula individual (single-cell, mediciones separadas por célula en vez de una mezcla), muchos conteos cero pueden corresponder a expresión baja o no detección. No inferir ausencia biológica a partir de cero observado. Las herramientas deben conservar metadato y preservar los conteos antes de transformar.
+
+**Caso trabajado: agregación de conteos sintéticos.** En una matriz de 3 células por 3 genes, con filas (0,2,0), (3,0,0), (1,0,4), el vector de totales por gen es (4,2,4) y el de totales por célula (2,3,5). Ambos suman 10 conteos. Si se transpone sin actualizar etiquetas, una matriz cuadrada conserva forma pero invierte significado. Comprueba los totales de filas y columnas con etiquetas y una multiplicación por el vector de unos; en CSR se puede hacer sin densificar la entrada.
+
+Para la matriz de 10000 por 20000 del gráfico, compara densidad 0,5 % con 50 %. En el primer caso hay 1000000 entradas, 12,04 MB de buffers frente a 1600 MB densos; en el segundo 100000000 entradas y 1200,04 MB de buffers. El ahorro se reduce; perfila tiempo y memoria reales antes de elegir. La figura cruza dos representaciones bajo tipos fijos, no mide el rendimiento de ningún ensayo. Un cero de un rasgo puede reflejar proceso de muestreo o no detección; no lo sustituyas por ausencia clínica. La agregación por donante requiere una clave de donante válida, no sólo una matriz correcta.
 
 ### 9. Transferencia
 
@@ -138,6 +158,14 @@ Densa: 8000000 bytes. CSR: 120000 más 4004, total 124004 bytes idealizados. No 
 
 
 **Transferencia:** El vector coincide con último eje, por lo que se resta por columna. Comprueba medias de filas después de operar.
+
+</details>
+
+**Control adicional.** Para una matriz cuadrada con filas (1,2), (3,4), ¿qué ocurre al restar un vector de medias por fila sin mantener dimensiones?
+
+<details><summary>Solución razonada</summary>
+
+Las medias son 1,5 y 3,5. Por broadcasting se restan a las columnas y las filas resultantes son (−0,5; −1,5) y (1,5; 0,5), con medias −1 y 1. El centrado por fila correcto deja (−0,5; 0,5) en ambas filas. El control de medias detecta el error aunque ambas salidas tengan forma 2 por 2.
 
 </details>
 

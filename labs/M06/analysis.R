@@ -102,3 +102,28 @@ stopifnot(isTRUE(all.equal(unname(coef(lm(y ~ g2))),c(14,-4))))
 stopifnot(isTRUE(all.equal(fitted(fit),fitted(lm(y ~ g2)))))
 cells <- data.frame(donor=c(rep("D01",2),rep("D02",4)), value=c(1,3,4,4,6,6))
 stopifnot(mean(cells$value)==4, mean(tapply(cells$value,cells$donor,mean))==3.5)
+
+# Optional independent simulation: same model, not identical random streams to Python.
+collision_prob <- function(n, m=365) {
+  stopifnot(length(n)==1, length(m)==1, is.finite(n), is.finite(m),
+            n>=0, m>=1, n==floor(n), m==floor(m))
+  if (n<2) return(0)
+  if (n>m) return(1)
+  -expm1(sum(log1p(-(seq_len(n)-1)/m)))
+}
+collision_mc <- function(n,m=365,reps=10000,batch=1000,seed=42) {
+  stopifnot(reps>=1, batch>=1, reps==floor(reps), batch==floor(batch))
+  p <- collision_prob(n,m)
+  if (n<2 || n>m) return(p)
+  set.seed(seed)
+  k <- 0L
+  for (start in seq(1,reps,by=batch)) {
+    r <- min(batch,reps-start+1)
+    draws <- matrix(sample.int(m,r*n,replace=TRUE),nrow=r,byrow=TRUE)
+    k <- k + sum(apply(draws,1,function(x) anyDuplicated(x)>0))
+  }
+  k/reps
+}
+stopifnot(collision_prob(0,3)==0, collision_prob(4,3)==1,
+          abs(collision_prob(2,3)-1/3)<1e-12)
+print(collision_mc(23))

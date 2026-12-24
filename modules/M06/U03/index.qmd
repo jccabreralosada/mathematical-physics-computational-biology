@@ -19,6 +19,8 @@ title: "Álgebra computacional y cálculo numérico"
 
 Interpretar forma, eje, dtype y broadcasting; Derivar productos y costos de almacenamiento; Usar matrices dispersas sin densificar accidentalmente; Distinguir solución analítica y aproximación numérica; Resolver sistemas y verificar residuo y condicionamiento; Comparar métodos numéricos con tolerancias. Resuelve las actividades y repite las pruebas con una entrada diferente. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
+[Reto optativo: colisiones, vectorización e incertidumbre](../lab.qmd#colisiones-optativas), fuera de horas obligatorias.
+
 <!-- study-navigation:start -->
 
 ::: {.study-navigation}
