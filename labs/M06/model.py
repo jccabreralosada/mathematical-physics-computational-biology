@@ -2,7 +2,8 @@
 from __future__ import annotations
 import hashlib
 from io import StringIO
-from math import isfinite
+from math import isfinite, fsum
+from numbers import Real
 import numpy as np
 import pandas as pd
 from scipy.linalg import solve
@@ -20,9 +21,12 @@ FEATURES = ["marker_a", "marker_b"]
 FASTA = ">synthetic_a\nACGTAC\n>synthetic_b\nGGNN\n"
 
 def mean_signal(values):
-    if len(values) == 0 or not all(isfinite(v) for v in values):
-        raise ValueError("Expected nonempty finite values")
-    return sum(values) / len(values)
+    if len(values) == 0 or not all(isinstance(v, Real) and not isinstance(v, bool) and isfinite(v) for v in values):
+        raise ValueError("Expected nonempty finite real values")
+    try:
+        return fsum(values) / len(values)
+    except OverflowError as exc:
+        raise ValueError("Sum exceeds numerical range") from exc
 
 def join_metadata(measurements, metadata):
     if measurements["donor"].isna().any() or metadata["donor"].isna().any():

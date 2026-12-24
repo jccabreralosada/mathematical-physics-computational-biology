@@ -19,6 +19,8 @@ title: "Entornos y fundamentos de programación"
 
 Distinguir script, intérprete, kernel y entorno; Implementar funciones validadas con tipos y pruebas; Diagnosticar estado oculto y reproducibilidad; Distinguir lenguaje R, IDE y sesión; Construir vectores, funciones y data frames de R; Comparar indexación, coerción y valores ausentes. Resuelve las actividades y repite las pruebas con una entrada diferente. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
+Controla el significado de tipos y ejes mediante el ejemplo de señal neta y referencia categórica. Reiniciar el kernel no sustituye comprobar el dato original.
+
 <!-- study-navigation:start -->
 
 ::: {.study-navigation}

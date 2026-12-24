@@ -90,3 +90,15 @@ baseline <- as.integer(names(which.max(table(tr$condition))))
 print(table(actual=factor(te$condition,levels=0:1),pred=factor(pred,levels=0:1)))
 print(c(accuracy=mean(pred==te$condition),baseline=mean(te$condition==baseline)))
 cat("R donor-level project checks passed\n")
+
+# U01/U02 additional quantitative checks (synthetic).
+g <- factor(c("control","control","experimental","experimental"),
+            levels=c("control","experimental"))
+y <- c(8,12,12,16)
+fit <- lm(y ~ g)
+stopifnot(isTRUE(all.equal(unname(coef(fit)),c(10,4))))
+g2 <- relevel(g,ref="experimental")
+stopifnot(isTRUE(all.equal(unname(coef(lm(y ~ g2))),c(14,-4))))
+stopifnot(isTRUE(all.equal(fitted(fit),fitted(lm(y ~ g2)))))
+cells <- data.frame(donor=c(rep("D01",2),rep("D02",4)), value=c(1,3,4,4,6,6))
+stopifnot(mean(cells$value)==4, mean(tapply(cells$value,cells$donor,mean))==3.5)

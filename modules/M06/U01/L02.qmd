@@ -2,7 +2,7 @@
 id: "M06.U01.L02"
 title: "R, RStudio y semántica vectorial"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -80,6 +80,10 @@ Un data frame puede crearse con `data.frame(sample=c("S1","S2"), signal=c(2,4))`
 
 Instalación de paquetes mediante `install.packages("tidyverse")` en la consola R, no en cada análisis. `library(tidyverse)` carga el conjunto de paquetes; `sessionInfo()` registra R, sistema y paquetes adjuntos. `renv` puede crear un lockfile (archivo que fija versiones de dependencias) y restaurar versiones dentro de un proyecto; no confundir versión del IDE con versión del lenguaje. Ante conflictos de nombres, usa el prefijo `dplyr::filter`. Mantén código R y Python en archivos separados cuando los entornos no son compartidos.
 
+**Coerción y contrato de ejes.** En `c(2, "4")` el vector resultante es de caracteres, no de números; `as.numeric` sobre un factor devuelve sus códigos internos, no el valor textual de cada nivel. Si el dato representa una magnitud, primero valida su representación, unidad y rango, y reevalúa faltantes creados por conversión. `NA_real_` señala ausencia numérica; `NaN` señala resultado numérico indeterminado y también satisface `is.na`, mientras que `Inf` no es faltante pero no es finito.
+
+Para la matriz anterior, las medias por fila son (4,3) y por columna (1,5; 3,5; 5,5). La salida de `rowMeans(X)` tiene dos valores y la de `colMeans(X)` tres. En una suma de vectores de longitud $m$ y $n$, el reciclaje de R puede reutilizar cada elemento cuando $m$ divide a $n$; no indica correspondencia de identificadores. Por ejemplo `c(10,20,30,40)+c(1,2)` devuelve 11,22,31,42. Si los dos incrementos pertenecen a D01 y D02, y las cuatro lecturas están ordenadas por donante en pares, la corrección correcta sería 11,21,32,42. Usa nombres o una unión explícita por ID y prueba orden permutado. [@r_intro], secciones 2.2, 2.5, 4 y 5.4.
+
 ## Nivel avanzado
 
 ### 7. Costo y memoria
@@ -90,13 +94,17 @@ Las funciones vectoriales pueden ser más legibles que ciclos, pero generar copi
 
 En datos sintéticos que simulan citometría (medición de propiedades de células individuales, por ejemplo mediante fluorescencia), nombres de marcador como CD3 son cadenas y no implican diagnóstico. CD3 (cluster of differentiation 3) designa un complejo de proteínas asociado al receptor de los linfocitos T; su detección se usa para identificar dichas células, no para diagnosticar por sí sola una enfermedad. Los niveles de un factor pueden representar grupo normal de referencia y condición experimental. Documenta el orden de niveles al ajustar modelos: cambiar el nivel de referencia puede cambiar el significado de coeficientes sin cambiar valores predichos.
 
+**Caso trabajado: codificación de una condición.** Imagina cuatro señales CD3 sintéticas (UA): grupo control, 8 y 12; grupo experimental, 12 y 16. Si representamos el grupo mediante $z=0$ para control y $z=1$ para experimental, una regresión de medias $y=\beta_0+\beta_1z+e$ tiene intercepto 10 UA y diferencia de medias 4 UA: las predicciones son 10 y 14. Si invertimos la referencia, intercepto 14 UA y coeficiente −4 UA; las predicciones siguen siendo las mismas por grupo.
+
+En R fija `factor(group, levels=c("control","experimental"))` y comprueba los niveles antes de `lm`. Inspecciona `model.matrix` y confirma que la variable binaria corresponde a la etiqueta, no a códigos arbitrarios. Permuta filas como control; introduce una señal faltante y reporta el denominador efectivo. Es un contraste descriptivo de valores simulados: medir CD3 no establece por sí solo actividad de una célula ni enfermedad; los supuestos de independencia y medición deben verificarse en el diseño.
+
 ### 9. Transferencia
 
 Reproduce media y conteo de U01.L01 en R y Python. Comprueba que el dato ausente no se convierta en cero al importar. Las dos herramientas son complementarias: ecosistema Bioconductor para contenedores ómicos (estructuras para mediciones simultáneas de muchas características biológicas, como genes o proteínas), NumPy y SciPy para cálculo y scikit-learn para aprendizaje, sin exclusividad por lenguaje.
 
 ### 10. Lecturas y evidencia
 
-[@r_intro]: Vectores, matrices, funciones y data frames; [@r4ds]: Capítulos 1–7, datos ordenados, joins, faltantes; [@rstudio_docs]: IDE y edición gratuita. Las figuras, ejemplos y ejercicios son originales.
+[@r_intro]: Vectores, matrices, funciones y data frames; [@r4ds]: Capítulos 2–7, 16, 18 y 19: flujo, datos ordenados, factores, faltantes y uniones; [@rstudio_docs]: IDE y edición gratuita. Las figuras, ejemplos y ejercicios son originales.
 
 ## Práctica y cierre
 
@@ -120,6 +128,14 @@ R propaga NA por defecto. Con na.rm=TRUE se obtiene 4 sobre dos observados; regi
 
 
 **Transferencia:** is.finite detecta Inf; cero es finito y válido si el contrato no exige positividad.
+
+</details>
+
+**Control adicional.** Para `factor(c("20","10"))`, ¿qué devuelve `as.numeric` y cómo recuperar 20 y 10 si los textos fueran magnitudes?
+
+<details><summary>Solución razonada</summary>
+
+Por defecto los niveles se ordenan como 10,20 y los códigos son 2,1. Convertir primero a carácter y después a número recupera 20,10, comprobando explícitamente que las unidades y el rango son válidos y que no aparecen ausencias nuevas.
 
 </details>
 

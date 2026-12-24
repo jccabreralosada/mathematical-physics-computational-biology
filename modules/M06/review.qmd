@@ -23,6 +23,13 @@ title: "Repaso y formulario M06"
 | U05 | $f_{GC}=\frac{n_G+n_C}{n_A+n_C+n_G+n_T}$; $A=X^T$ | Bases conocidas; ejes etiquetados |
 | U06 | Exactitud = fracción de predicciones correctas | Test separado, comparar baseline |
 
+### Identidades y contratos adicionales U01/U02
+
+- Media global: suma las señales y divide por el total observado, o pondera medias por sus conteos válidos; no confundas unidades.
+- Unión completa: pares de coincidencia más filas huérfanas de cada lado, bajo clave no nula. Verifica IDs además de conteo.
+- Pivote reversible: clave de celda única, máscara de presencia si existen combinaciones no registradas, tipos y etiquetas conservados.
+- R: el reciclaje de vectores no verifica IDs; los códigos de un factor no son magnitudes. En Python la anotación de tipo no sustituye validación.
+
 ## Recuperación activa
 
 - U01: distingue entorno, intérprete, kernel e IDE. ¿Qué prueba descubre estado oculto?

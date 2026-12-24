@@ -38,6 +38,26 @@ class TestM06Scientific(unittest.TestCase):
         with self.assertRaises(ValueError):m.join_metadata(a,b.iloc[1:])
         with self.assertRaises(ValueError):m.aggregate(m.pd.concat([a,a.iloc[:1]]),b)
         self.assertEqual(len(m.aggregate(a,b)),40)
+    def test_depth_units_and_reconciliation(self):
+        m=self.m
+        x=[12,16]
+        self.assertEqual(m.mean_signal([v-2 for v in x]),12)
+        self.assertEqual(x,[12,16])
+        for bad in ([True],["12"],[float("inf")],[1e308,1e308]):
+            with self.assertRaises(ValueError):m.mean_signal(bad)
+        cells=m.pd.DataFrame({"donor":["D01"]*2+["D02"]*4,
+                              "value":[1,3,4,4,6,6]})
+        self.assertEqual(cells.value.mean(),4)
+        self.assertEqual(cells.groupby("donor").value.mean().mean(),3.5)
+        a=m.pd.DataFrame({"donor":["D01","D02","D03"],"value":[2,4,12]})
+        b=m.pd.DataFrame({"donor":["D01","D02","D03"],"batch":["B1","B2","B1"]})
+        self.assertEqual(m.join_metadata(a,b.iloc[::-1]).value.mean(),6)
+        corrupted=m.pd.concat([b.iloc[1:],b.iloc[2:]])
+        faulty=a.merge(corrupted,on="donor")
+        self.assertEqual(len(faulty),len(a))
+        self.assertAlmostEqual(faulty.value.mean(),28/3)
+        with self.assertRaises(ValueError):m.join_metadata(a,corrupted)
+        with self.assertRaises(ValueError):m.join_metadata(a,b.iloc[1:])
     def test_normalize(self):
         m=self.m;q=m.normalize_counts([[10,30],[20,60]])
         self.assertTrue(m.np.allclose(q.sum(axis=1),1e6));self.assertTrue(m.np.allclose(q[0],q[1]))
