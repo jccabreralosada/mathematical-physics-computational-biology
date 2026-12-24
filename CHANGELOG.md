@@ -1,5 +1,9 @@
 # Cambios
 
+## Auditoría transversal M05 U03/U07 (lote 4a)
+
+- Revisa cuatro lecciones: condicionales y colisiones, indicadores y momentos, diseño y potencia. Reto optativo de cumpleaños, Monte Carlo, teoría y controles (issue #39); fuente privada focalizada, código, notebook, figura, recursos y pruebas. Sin alterar V3.1.
+
 ## Auditoría transversal M06 U05–U06 (lote 3e)
 
 - Completa primera pasada de M06: GC agregada y contrato FASTA, alineación de ejes, fuga por donante y procedencia reproducible; cuatro figuras adaptadas, laboratorio, código, pruebas y evidencia individual. Sin cambio V3.1.

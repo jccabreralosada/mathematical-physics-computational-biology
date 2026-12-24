@@ -15,6 +15,8 @@ title: "Fundamentos de probabilidad"
 - [Axiomas, independencia y Bayes](L01.qmd) (180 min)
 - [Variables aleatorias, esperanza y varianza](L02.qmd) (180 min)
 
+[Reto optativo U03/U07: colisiones de identificadores sintéticos](../lab.qmd#colisiones-optativas) (horas adicionales, no evaluación).
+
 Reconstruye las demostraciones sin apuntes, resuelve los ejercicios y realiza la práctica correspondiente. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
 <!-- study-navigation:start -->

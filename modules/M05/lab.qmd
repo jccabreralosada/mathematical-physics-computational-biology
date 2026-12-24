@@ -89,6 +89,92 @@ Balance permite comparar dentro del lote; confusión $T=B$ impide separar coefic
 
 </details>
 
+## Reto optativo U03/U07: paradoja del cumpleaños y colisiones {#colisiones-optativas}
+
+**90–120 min optativos, adicionales a las horas obligatorias.** No cambia el proyecto ni la evaluación. Prerrequisitos: U03 (regla del producto e indicadores), U05 (intervalo Wilson) y U07 (Monte Carlo). En U03 puedes empezar con la teoría y enumeración; en U07 completa la simulación y sus controles.
+
+**Pregunta abierta.** Un sistema ficticio de laboratorio asigna códigos uniformes al azar sin verificar unicidad. ¿Cuántas muestras bastan para que la probabilidad de al menos un código repetido supere 0,5? Es equivalente a la pregunta ideal de cumpleaños con 365 días equiprobables. Antes de calcular, predice para 5, 23, 50 etiquetas y escribe si crees que se necesitan 183. No son identificadores reales y el método de asignación no se recomienda para datos de pacientes ni para claves de producción.
+
+### Teoría y controles analíticos
+
+Si cada ensayo tiene $n$ extracciones independientes con reemplazo de $m$ códigos equiprobables, el espacio ordenado tiene $m^n$ resultados igualmente probables. El número sin colisión es $m(m-1)\cdots(m-n+1)$ para $n\le m$. Dividir y tomar complemento (también obtenido por probabilidad condicionada en [U03.L01](U03/L01.qmd)) da
+
+$$
+p(n,m)=1-\prod_{k=0}^{n-1}\left(1-\frac{k}{m}\right).
+$$
+
+Para n=0,1 es cero; para $n>m$ vale uno. Para $m=3,n=2$, tres de nueve pares ordenados coinciden. Sin reemplazo, la probabilidad es cero siempre que $n\le m$. Independencia de extracciones no implica independencia mutua de todas las coincidencias entre parejas.
+
+Para calcular con estabilidad cuando la colisión es rara, suma logaritmos de los factores mediante `log1p`, y evalúa su complemento con `-expm1`. El código no resta dos números casi iguales. La aproximación de primer orden $\log(1-x)\approx-x$ para x pequeño conduce a
+
+$$
+p(n,m)\approx 1-\exp\left(-\frac{n(n-1)}{2m}\right).
+$$
+
+Es una aproximación, no fórmula exacta. Su exponente surge de sumar k; si n se acerca a m, no es apropiada. Los términos omitidos tienen tamaño de orden $n^3/m^2$ cuando $n/m$ es pequeño. Predice el umbral aproximado y luego usa la fórmula exacta para verificarlo. El conteo de parejas repetidas W tiene esperanza $\binom n2/m$ (ver [U03.L02](U03/L02.qmd)); no lo confundas con p, que está acotada por uno.
+
+### De la enumeración a la simulación
+
+1. Enumera los pares pequeños con `itertools.product`; comprueba casos de una sola etiqueta y más etiquetas que códigos.
+2. Crea el generador una sola vez con `random.Random(seed)` y guárdalo como `rng`. En cada ensayo genera códigos con `rng.randrange(m)`. Mantén un conjunto de códigos ya vistos; si el nuevo está en el conjunto, devuelve 1 y termina el ensayo. Si acabas, devuelve cero. No reinicies generador por ensayo ni por lote.
+3. Acumula los indicadores, no guardes todas las muestras. Empieza con 1000 ensayos, sigue con 10000 y, si conviene, un millón en lotes. `collision_mc` devuelve n, m, repeticiones, hits, semilla, tamaño de lote, teoría, estimación y Wilson.
+4. Construye la curva con n=0,5,10,15,20,23,30,40,50,60. Cada punto tiene semilla 2026+i para i=0,...,9. Descarga el [código estándar](../../labs/M05/model.py) o el [notebook autocontenido](../../labs/M05/M05.ipynb).
+
+~~~python
+from model import collision_mc, collision_curve
+print(collision_mc(23, reps=10000, seed=2026, batch=1000))
+table = collision_curve()
+for r in table:
+    print(r["n"], r["exact"], r["estimate"], r["lo"], r["hi"])
+# opcional: collision_mc(23, reps=1_000_000, batch=2000)
+~~~
+
+En R base, genera las etiquetas y comprueba repeticiones en dos pasos:
+
+~~~r
+codes <- sample.int(m, n, replace = TRUE)
+anyDuplicated(codes) > 0
+~~~
+
+Promedia indicadores independientes con `replicate`. Establece una semilla una sola vez y registra la versión. La práctica avanzada [M06](../M06/lab.qmd#colisiones-optativas) contiene la implementación R descargable y probada en CI, y comparación con Python vectorizado por lotes; no exige que sus corrientes pseudoaleatorias coincidan con Python estándar. No es necesario instalar dependencias para el cálculo central de M05.
+
+### Incertidumbre y comparación con teoría
+
+La unidad Monte Carlo es el ensayo de n etiquetas, no cada etiqueta ni cada pareja. Para B ensayos independientes con indicador de colisión $I_b$, usa
+
+$$
+\hat p=\frac{1}{B}\sum_b I_b,
+\qquad
+\operatorname{Var}(\hat p)=\frac{p(1-p)}{B}.
+$$
+
+Su error estándar estimado sustituye p por su estimación; la cota $1/(2\sqrt B)$ ayuda a decidir repeticiones. Wilson (U05, [NIST §7.2.4.1](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)) evita degenerar a intervalo cero cuando no observamos hits. Cada intervalo de la curva es puntual al 95 %, no simultáneo.
+
+![Curva exacta y Monte Carlo, 10000 ensayos por punto; puntos con intervalos Wilson al 95 %.](../../assets/m05/collisions.png){fig-alt="Probabilidad de al menos una colisión con 365 códigos; curva creciente, puntos simulados y barras de error; cerca de 23 códigos la probabilidad es 0,5."}
+
+| n | Exacta | Hits de 10000 | Estimación |
+|---:|---:|---:|---:|
+| 5 | 0,02714 | 251 | 0,0251 |
+| 15 | 0,25290 | 2441 | 0,2441 |
+| 23 | 0,50730 | 5089 | 0,5089 |
+| 50 | 0,97037 | 9680 | 0,9680 |
+
+A n=23 la estimación tiene SE 0,0050 y Wilson [0,49910;0,51869]. Nótese que para n=15 el valor exacto está ligeramente por encima del extremo superior del intervalo puntual (0,25262). No es motivo para cambiar semilla: un intervalo aproximado del 95 % no cubre siempre y se evalúan varios puntos. En la ejecución con un millón, semilla 2026, lotes de 2000, se observaron 507393 colisiones, estimación 0,507393, SE 0,00049995, Wilson [0,506413;0,508373]. Repetir no prueba la teoría, y la reducción de SE no garantiza menor error observado cada vez.
+
+### Entrega, solución y extensión
+
+Entrega predicción inicial, hipótesis, derivación, tabla con n,m,B, semilla, hits, teoría, intervalo y error absoluto, gráfico con ejes y leyenda (puedes exportar CSV y graficar en una hoja gratuita, o usar la figura generada por el repositorio), controles de borde e interpretación. Repite en dos semillas y dos tamaños de lote; con el mismo generador escalar y semilla cambiar sólo el lote preserva la secuencia. Explica que un código repetido no identifica a una persona ni a una unidad biológica.
+
+<details>
+<summary>Solución orientativa de práctica</summary>
+
+Con 365 códigos, n=22 da 0,475695 y n=23 da 0,507297: primer n que supera 0,5. Más pares posibles al añadir una muestra explica por qué la mitad de los códigos no es necesaria. Con m=3,n=2, las parejas (0,0),(1,1),(2,2) son las únicas colisiones, probabilidad 1/3. Con n=m+1, no queda asignación inyectiva. Para un millón de ensayos, comprobar el orden de magnitud de SE con la cota 0,0005 y no exigir coincidencia exacta de estimación y teoría.
+
+**Desafío de transferencia:** cambia a 1000 códigos. Los tamaños 37 y 38 delimitan el cruce de 0,5, verifícalos con el complemento y simulación. ¿Qué ocurre al garantizar IDs únicos sin reemplazo? En A02 se generalizará la distribución no uniforme; aquí no se aplica la fórmula uniforme a códigos sesgados, fechas de nacimiento reales ni dependencias entre asignaciones.
+
+</details>
+
+
 ## U08. PCA y clustering
 
 Para mismas filas U02, extrae scores y reconstruye usando solo PC1; verifica error cero. Ejecuta kmeans con puntos (0),(1),(5),(6) y centros (0),(6); comprueba objetivo y repite con otros centros. Si queda vacío, el código devuelve error explícito; elige otra inicialización y documenta.

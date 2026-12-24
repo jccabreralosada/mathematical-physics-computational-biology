@@ -2,7 +2,7 @@
 id: "M05.U07.L02"
 title: "Simulación, calibración y potencia empírica"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -92,6 +92,8 @@ $$
 
 Para FDP acotado en $[0,1]$, estima FDR por media de FDP y SE por $\frac{s_{\mathrm{FDP}}}{\sqrt B}$. Potencia por repetición es $\frac{S}{m_1}$ si $m_1>0$, promediar entre réplicas y SE de esas fracciones. Si $m_1=0$, potencia no definida, no cero. En nulos globales FDR=FWER. Estimación cero no implica probabilidad cero: intervalo Wilson (U05). No confundir incertidumbre Monte Carlo con incertidumbre estadística del estudio.
 
+**Tamaño de simulación.** Para indicador Bernoulli, $\pi(1-\pi)\le 1/4$ porque $1/4-\pi(1-\pi)=(\pi-1/2)^2$. Por ello $\mathrm{SE}_{\mathrm{MC}}\le 1/(2\sqrt B)$; para margen de un SE de 0,005 se requieren al menos 10000 repeticiones, y para 0,0005, un millón. Esta es una cota del error estándar, no del error absoluto de cada ejecución. Para estimación cercana a cero, cero eventos observados no identifica $\pi=0$; usa intervalo Wilson y considera si B alcanza resolución útil. En el reto de colisiones se compara la estimación de Monte Carlo con el resultado exacto y su intervalo Wilson (puntual, no una banda simultánea de toda la curva).
+
 ### 5. Comparación metodológica
 Aplicar a mismas simulaciones: sin ajustar α por gen; Bonferroni α/G; BH q. Comparación pareada entre métodos reduce ruido Monte Carlo; si se quiere SE de diferencia, usar SD de diferencias por repetición. En nulo global independiente, $\mathrm{FWER}=1-(1-\alpha)^G$ sin ajuste, Bonferroni ≤α, BH ≤q. En mezclas, FDR $BH\le\frac{m_{0}q}{G}$. En diseño confundido, p bajo nulo biológico de δ no válido: el contraste mide δ+γ. No reportar como violación de teorema BH sino fallo de hipótesis del análisis.
 
@@ -105,6 +107,10 @@ Para simular dependencia entre genes, usa $\varepsilon_{ig}=\sigma(\sqrt\rho\,U_
 
 ### 8. Aplicación
 La simulación permite preguntar cuántos donantes, cuánto error y efectos de lote comprometen conclusiones. Para cáncer, infección y autoinmunidad, parámetros se justificarán con fisiología, estudios reales y mecanismos; aquí no se pretende cuantificar ninguna enfermedad. Síntesis de datos no sustituye evidencia externa.
+
+**Caso de simulación cuantitativa.** Para una señal de log-intensidad artificial con $\sigma=1$, efecto $\delta=0,5$ y 16 donantes por grupo, el desplazamiento bajo alternativa es 1,4142 unidades de error estándar. La potencia bilateral individual a nivel 0,05 es aproximadamente 0,293. Con 64 donantes es 0,807: cuadruplicar n reduce SE a la mitad y duplica el desplazamiento, no cuadruplica potencia. Si $\delta=0$ y el lote agrega 0,7 confundido con condición, el desplazamiento es 1,9799 para n=16 y la probabilidad de rechazo de diferencia total es aproximadamente 0,508. No es una prueba válida del nulo de efecto de condición. En balance el mismo efecto aditivo de lote se cancela y el rechazo esperado para $\delta=0$ es 0,05. El control se verifica con función `power` y generador de diferencias. Si suposiciones de gaussianidad, independencia o varianza conocida fallan, estos números no predicen el experimento biológico. Con multiplicidad, la potencia de un gen sin ajuste no equivale a la potencia promedio de BH y FDR se estima por repetición.
+
+Para planear el ensayo artificial, contrasta tamaño, efecto, nulidad y lote antes de mirar resultados; repite con otra semilla y comunica incertidumbre Monte Carlo. No confundir un error de contraste por confusión con una falla de implementación ni usar simulaciones como datos observacionales.
 
 ### 9. Transferencia
 Simular sensibilidad de detectores físicos y políticas económicas exige definir generador y estimando; un resultado robusto en simulación solo se refiere a escenarios ensayados.

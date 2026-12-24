@@ -2,7 +2,7 @@
 id: "M05.U07.L01"
 title: "Unidad experimental, lote y aleatorización"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -121,6 +121,8 @@ $$
 
 Si $m\to\infty$, queda $\frac{\sigma_u^2}{n}$. Efecto de diseño $1+(m-1)\mathrm{ICC}$ respecto a independencia falsa. Base de modelos mixtos (A03), no sustituye ajuste de donante.
 
+**Control numérico y costo de pseudorreplicación.** Para 8 donantes independientes con 20 células cada uno y componentes de varianza 3 y 1 (unidades de señal al cuadrado), la media de 160 células tiene varianza $3/8+1/160=0,38125$. La independencia falsa daría 4/160=0,025. El efecto de diseño es 15,25; el error estándar real bajo el modelo es aproximadamente 0,6175 frente a 0,1581. Si el presupuesto permite 160 mediciones, un diseño de 16 donantes por 10 células tendría varianza $3/16+1/160=0,19375$ bajo mismos componentes y costo por medición; no contempla costo adicional de reclutamiento. Control límite $m=1$ recupera varianza 4 por unidad, e ICC cero recupera el modelo independiente. La unidad de asignación y el modelo de dependencia, no el número de filas, determinan precisión.
+
 ### 6. Plan de análisis y trazabilidad
 Preespecificar estimando, tamaño de muestra y efecto relevante, exclusiones, calidad, lotes, aleatorización, faltantes, familia de pruebas, análisis primario y sensibilidad. Identificar diccionario: `sample_id` único, `donor_id`, condition, batch, time, measurement, unit. Registrar semilla y versión de código, no nombres personales. Dividir validación por unidad independiente. Un análisis exploratorio puede generar hipótesis, etiquetarlo como tal. 
 
@@ -132,6 +134,10 @@ En observacional, ajuste por confusores presupone intercambiabilidad condicional
 ### 8. Aplicación
 En estudios de cáncer, infección y autoinmunidad, factores como composición, estado fisiológico, terapia y tiempo condicionan medición. Primero comprender biología normal y fisiopatología B01–B03; M05 usa diseño ficticio sin pacientes. No confundir diagnóstico, pronóstico, respuesta a intervención y mecanismo: estimandos diferentes.
 
+**Caso: medidas de una señal inmune normal en un sistema ficticio.** Dos lotes de procesamiento de alícuotas sintéticas A y B con medias de señal (UA) de control 10 y 15, condición 12 y 17. El efecto de interés es la diferencia de medias en una condición de observación, fijada antes de simular; 8 donantes por condición, 4 de cada condición en cada lote (diseño de la figura). Diferencia estratificada: (12−10+17−15)/2 = 2 UA; contraste confuso si A sólo control y B sólo condición: 7 UA. Si las medias de condición en B se elevan a 20, el contraste dentro B pasa a 5 UA y la diferencia de diferencias es 3 UA. No puede asumirse que el lote sea sólo aditivo.
+
+Control positivo: ambas condiciones dentro de cada lote, orden aleatorizado, réplicas de donantes independientes y señal conocida para calibrar instrumento. Control de trazabilidad: validar unicidad del ID de muestra, no confundir correspondencia fortuita de etiqueta con una réplica verdadera. El reto de colisiones usa etiquetas ficticias para mostrar ese riesgo. Los números son ilustrativos; en diseño real estimar incertidumbre, efectos de preparación, faltantes y representatividad. No inferir mecanismo inmunológico, diagnóstico o efecto clínico a partir de esta simulación.
+
 ### 9. Transferencia
 En física se bloquea por instrumento/día; en economía se aleatoriza por conglomerado si hay interacción entre agentes. La unidad define independencia.
 
@@ -141,7 +147,7 @@ En física se bloquea por instrumento/día; en economía se aleatoriza por congl
 Lote A control 10, condición 12; lote B control 15, condición 17 (medias ilustrativas). Diferencias dentro lotes 2 y 2, promedio 2. Si solo observamos control $A=10$ y condición $B=17$, diferencia $7=2$ de efecto +5 de lote. No podemos separar sin datos cruzados o supuestos externos.
 
 ### 11. Ejercicios independientes
-1. Medias de tabla $00=4,10=5,01=7,11=10$: efectos principales en $B=\frac{0}{T}=0$ e interacción.
+1. Medias de tabla $00=4,10=5,01=7,11=10$: efecto de T cuando $B=0$, efecto de B cuando $T=0$ e interacción.
 2. $\sigma_u^2=3$, $\sigma_e^2=1$, $m=20$: ICC y varianza media donante.
 3. 2 donantes por grupo con 500 células cada uno; identifica n experimental y riesgo de dividir células al azar para validación.
 

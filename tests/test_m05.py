@@ -46,3 +46,33 @@ class TestM05(unittest.TestCase):
         self.assertEqual(a,m.simulate(m=20,m1=0,reps=600,seed=11))
         self.assertGreater(m.power(64,1),m.power(8,1))
         rows=m.realization();self.assertEqual(sum(t==1 and b==1 for t,b,_ in rows),8)
+    def test_collisions(self):
+        from itertools import product
+        for n,mcode in [(0,3),(1,3),(2,3),(3,3),(4,3)]:
+            worlds=list(product(range(mcode),repeat=n))
+            exact=sum(len(set(w))<len(w) for w in worlds)/len(worlds)
+            self.assertAlmostEqual(m.collision_probability(n,mcode),exact)
+        self.assertAlmostEqual(m.collision_probability(23),.5072972343239854)
+        self.assertLess(m.collision_probability(22),.5)
+        self.assertGreater(m.collision_probability(23),.5)
+        a=m.collision_mc(23,reps=10000,seed=2026,batch=131)
+        b=m.collision_mc(23,reps=10000,seed=2026,batch=1000)
+        self.assertEqual(a["hits"],b["hits"])
+        self.assertLess(abs(a["estimate"]-a["exact"]),.025)
+        self.assertTrue(a["lo"]<=a["estimate"]<=a["hi"])
+        self.assertEqual(m.collision_mc(0,3,17)["hits"],0)
+        self.assertEqual(m.collision_mc(4,3,17)["hits"],17)
+        for n,mcode in [(-1,365),(1,0),(True,2)]:
+            with self.assertRaises(ValueError):m.collision_probability(n,mcode)
+        with self.assertRaises(ValueError):m.collision_mc(2,batch=0)
+        w=[sum(a==b for a,b in __import__("itertools").combinations(row,2))
+           for row in product(range(3),repeat=3)]
+        self.assertAlmostEqual(st.mean(w),1)
+        self.assertAlmostEqual(st.pvariance(w),2/3)
+    def test_u03_u07_controls(self):
+        self.assertAlmostEqual(m.bayes(.1,.9,.05),2/3)
+        self.assertEqual(st.pvariance([1,3,5,7]),5)
+        self.assertAlmostEqual(m.power(16,.5),.29298893644798724)
+        self.assertAlmostEqual(m.power(64,.5),.807430419432557)
+        self.assertAlmostEqual(m.power(16,.7),.5079931528290483)
+        self.assertAlmostEqual(3/8+1/160,.38125)
