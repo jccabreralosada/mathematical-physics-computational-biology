@@ -19,6 +19,8 @@ title: "Tablas, claves y transformación de datos"
 
 Definir filas, columnas, variables y unidades; Transformar tablas con filtros, agrupaciones y pivotes; Verificar cardinalidad y trazabilidad de una tabla tidy; Distinguir unión interna, izquierda y completa; Derivar cardinalidad de una unión por clave; Detectar duplicados, huérfanos y confusión por lote. Resuelve las actividades y repite las pruebas con una entrada diferente. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
+Reconcilia sumas, conteos válidos y claves; distingue media celular de media por donante. El mismo conteo antes y después de unir no demuestra integridad.
+
 <!-- study-navigation:start -->
 
 ::: {.study-navigation}

@@ -28,6 +28,10 @@ Ejecuta las primeras celdas, comprueba versión, media de 2,4,6 y función que f
 
 Genera 40 donantes, 3 réplicas técnicas (mediciones repetidas de cada donante, no nuevos donantes) cada uno; 120 filas de medición. Metadatos tienen una fila por donante. Comprueba cardinalidad y duplicados. Agrega por donante conservando condición y lote; deben quedar 40 filas. Introduce un duplicado en metadatos y comprueba que se rechaza en vez de replicar. Muestra tabla cruzada de lote y condición; debe estar balanceada en el caso base. R reproduce un join pequeño, pivote y controles.
 
+### Controles de sensibilidad U01/U02
+
+En Python o R reproduce los ejemplos de señal neta y grupos de tamaños desiguales. Comprueba que la media por célula sea 4 UA y la media por donante 3,5 UA. Registra conteo de filas y de unidades biológicas. Con tres señales (2,4,12), duplica D03 en metadatos y elimina D01: un join interno sin controles conserva tres filas pero la media cambia de 6 a 28/3 UA. Verifica que la función `join_metadata` rechaza ambos defectos por separado. Repite con los IDs permutados.
+
 ## U03: cálculo y dispersión {#u03}
 
 Repite solución del sistema, cuadratura y producto matriz-vector.

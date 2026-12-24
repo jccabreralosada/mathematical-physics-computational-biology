@@ -2,7 +2,7 @@
 id: "M06.U02.L01"
 title: "Datos ordenados, pandas y tidyverse"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -90,6 +90,17 @@ Filtra valores mediante predicados; selecciona columnas necesarias; ordena expl�
 
 La lectura CSV (comma-separated values, texto tabular de valores delimitados) es un acto de interpretación: separador decimal, codificación, cabecera y tipos. Usa `pd.read_csv(path, dtype={"sample":"string"})` y en readr `col_types` para preservar identificadores. En ambos, comprueba número de filas, esquema y rango de valores. CSV no fija los tipos por sí mismo y puede perder unidades; acompáñalo de diccionario de datos. Parquet es columnar y permite tipos, pero necesita dependencias; no es requisito del laboratorio.
 
+**Reconciliación explícita.** Sea $n_g$ el número de observaciones válidas del grupo $g$, $s_g$ la suma y $n=\sum_g n_g$. Si los grupos son disjuntos y cubren las observaciones, la media global se reconstruye así:
+
+$$
+\bar x=\frac{\sum_g s_g}{n}
+=\frac{\sum_g n_g\bar x_g}{\sum_g n_g}.
+$$
+
+La media sin ponderar de medias de grupo representa otra población objetivo. Cuando hay faltantes, calcula conteo de filas y conteo válido por separado. `groupby.size()` cuenta filas y `count()` omite faltantes de la columna. En R, `n()` cuenta filas y `sum(!is.na(value))` mide observados. Un grupo sin observados carece de media; no convertirlo a cero.
+
+Un pivote puede crear una celda ausente que estaba implícita. Para distinguir una fila explícita con valor faltante de una combinación nunca registrada, conserva una columna indicadora de presencia antes de pivotar. Al volver a formato largo, reconstruye filas usando esa máscara, no filtrando solamente valores finitos. El capítulo 5 de [@r4ds] explica el cambio de formas; esta máscara hace explícita la condición de reversibilidad.
+
 ## Nivel avanzado
 
 ### 7. Invariantes
@@ -100,13 +111,17 @@ Una agrupación queda determinada por la clave seleccionada; si se incluye lote 
 
 En un ejemplo sintético que simula una medición *ex vivo* (células o tejidos extraídos de un organismo vivo y estudiados fuera de él), una muestra de donante puede contribuir distinto número de células. A diferencia de *in vivo* (dentro del organismo), *ex vivo* conserva material biológico extraído; *in vitro* se refiere al estudio en un entorno artificial de laboratorio y puede solaparse con *ex vivo*. Aquí no se realizan experimentos reales. Media por célula y media por donante responden preguntas diferentes: la primera pondera por cantidad de células. La tabla debe conservar id de donante, muestra y célula si el diseño los diferencia; usar resultados únicamente para probar código.
 
+**Caso trabajado: donantes con distinta cantidad de células.** En una colección ficticia ex vivo, D01 aporta dos células con señales 1,3 UA y D02 aporta cuatro con señales 4,4,6,6 UA. Pregunta: ¿cuál es la señal promedio de un donante típico en esta colección? Las medias por donante son 2 y 5 UA; al dar el mismo peso a cada uno se obtiene 3,5 UA. La media celular es $24/6=4$ UA, porque D02 contribuye más células.
+
+Al agrupar conserva ID, conteo total, conteo observado y suma; pivota sólo después de establecer la clave (donante, célula, marcador). Si una célula de D02 tiene señal ausente, el conteo observado baja y se debe informar el cambio de denominador. Controla que una permutación de filas no cambie los resúmenes y que la suma por grupos recupere la suma de valores originales. Ninguna de las dos medias es incorrecta como resumen: describen estimandos distintos. Una comparación de condiciones necesita donantes independientes y un modelo que respete la dependencia entre células del mismo donante, no seis réplicas biológicas.
+
 ### 9. Transferencia
 
 Transfiere entre formato ancho y largo y compara conteos, sumas y pares de identificadores. Después de transformar guarda una tabla nueva e inmutable para conservar la evidencia original. En U05 estas reglas sustentan el alineamiento de los objetos ómicos.
 
 ### 10. Lecturas y evidencia
 
-[@r4ds]: Capítulos 1–7, datos ordenados, joins, faltantes; [@pyds]: Jupyter, NumPy, pandas, visualización y aprendizaje; [@pandas_merge]: Cardinalidad, validate, indicator. Las figuras, ejemplos y ejercicios son originales.
+[@r4ds]: Capítulos 2–7, 16, 18 y 19: flujo, datos ordenados, factores, faltantes y uniones; [@pyds]: Jupyter, NumPy, pandas, visualización y aprendizaje; [@pandas_merge]: Cardinalidad, validate, indicator. Las figuras, ejemplos y ejercicios son originales.
 
 ## Práctica y cierre
 
@@ -130,6 +145,14 @@ La clave deja de ser única. Averigua si es réplica o error; introduce id de r�
 
 
 **Transferencia:** Media por fila: (4+56)/10=6; media de grupos: (2+7)/2=4,5. Diferente ponderación.
+
+</details>
+
+**Control adicional.** Una tabla contiene D01,G1,NA pero no contiene D01,G2. ¿Puede el pivote reconstruir ambas situaciones a partir de las señales solamente?
+
+<details><summary>Solución razonada</summary>
+
+No: ambas celdas anchas pueden contener NA. La máscara de presencia distingue registro existente sin valor de registro inexistente. Conserva también tipos, nombres y el orden de claves al comparar la tabla reconstruida.
 
 </details>
 

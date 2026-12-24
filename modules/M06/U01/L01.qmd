@@ -2,7 +2,7 @@
 id: "M06.U01.L01"
 title: "Python, Jupyter y contratos de funciones"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -42,7 +42,7 @@ La fluorescencia (emisión de luz tras la excitación de una molécula) puede ut
 
 ### 2. Tipos, operaciones y algoritmo
 
-Un algoritmo es una secuencia finita de operaciones que resuelve un problema bajo un contrato (condiciones que deben cumplir la entrada y la salida). Para una lista de señales positivas, definimos media aritmética para $n>0$:
+Un algoritmo es una secuencia finita de operaciones que resuelve un problema bajo un contrato (condiciones que deben cumplir la entrada y la salida). Para una lista de señales finitas, definimos media aritmética para $n>0$:
 
 $$
 \bar x=\frac{1}{n}\sum_{i=1}^n x_i.
@@ -50,12 +50,19 @@ $$
 
 Calcular suma recorriendo una vez y dividir una vez requiere tiempo proporcional a $n$ y memoria auxiliar constante si se acumula sin copiar. La lista de entrada ocupa memoria propia. Usar función con nombre, argumentos, valor retornado y error explícito. Las pruebas verifican casos típicos y límites, no demuestran ausencia de errores.
 ```python
-from math import isfinite
+from math import isfinite, fsum
+from numbers import Real
 
 def mean_signal(values):
-    if not values or not all(isfinite(v) for v in values):
-        raise ValueError("Expected nonempty finite values")
-    return sum(values) / len(values)
+    if len(values) == 0 or not all(
+        isinstance(v, Real) and not isinstance(v, bool)
+        and isfinite(v) for v in values
+    ):
+        raise ValueError("Expected finite real values")
+    try:
+        return fsum(values) / len(values)
+    except OverflowError as exc:
+        raise ValueError("Sum exceeds numerical range") from exc
 
 assert mean_signal([2, 4, 6]) == 4
 assert mean_signal([0]) == 0
@@ -83,6 +90,12 @@ Los flotantes representan magnitudes con precisión finita; $0{,}1+0{,}2$ no tie
 
 Procedimiento: escribir primero un contrato, implementar, comprobar casos, guardar versión. En Python, `assert` es útil para pruebas pero se puede deshabilitar al optimizar; las validaciones de entrada en producción deben usar excepciones. Prueba valores vacíos, no finitos, repetidos y un único valor. No conviertas silenciosamente cadenas de identificador en números. Un traceback indica la secuencia de llamadas que llevó al fallo: lee primero el tipo de error y la última ubicación pertinente, y luego reproduce con entrada mínima.
 
+**Un contrato comprobable.** Una anotación de tipo como `list[float]` describe lo que espera una función, pero Python no la hace cumplir automáticamente. Para este ejemplo acepta una secuencia finita de números reales (no booleanos, que en Python son subtipos de enteros) y excluye cadenas, entradas vacías y no finitas. Devuelve una media finita o falla explícitamente. El promedio de números finitos también puede desbordar durante una suma; separar limitaciones numéricas de validación del dato.
+
+Para la lista plana, verifica la invariante de no modificación: compara una copia de la entrada antes y después; prueba además permutaciones, que no cambian la media matemática, y una traslación $x_i+c$, cuya media es $\bar x+c$ por distributividad. La comparación flotante se hace con tolerancia absoluta cerca de cero y relativa lejos de cero. La documentación de Python distingue estos efectos de precisión de los errores del algoritmo [@python_docs].
+
+El costo proporcional a $n$ incluye una pasada de validación y otra de suma. Registrar tiempo y memoria por separado; una copia de $n$ elementos deja de tener costo auxiliar constante. Reiniciar y ejecutar el archivo completo permite comprobar que las entradas se construyen antes del cálculo; no demuestra que el diseño del estudio sea correcto.
+
 ## Nivel avanzado
 
 ### 7. Reproducibilidad
@@ -92,6 +105,10 @@ Un notebook con celdas ejecutadas en orden 1, 3, 2 puede mostrar una media disti
 ### 8. Aplicación biológica
 
 En experimentos inmunológicos, dos registros con valores iguales pueden pertenecer a donantes diferentes; identificador y unidad experimental gobiernan la agregación. La unidad experimental es la entidad a la que se asigna independientemente una condición; por ejemplo, un donante cuando la condición se asigna a cada donante. Agregar significa reunir mediciones de una misma unidad en un resumen. Las funciones deben recibir una colección con significado explícito. Un experimento normal sintético facilita revisar código antes de interpretar datos biológicos; no representa diagnóstico.
+
+**Caso trabajado: señal neta de dos donantes.** Se quiere comprobar si una rutina de reducción conserva la unidad y no mezcla mediciones técnicas. El instrumento ficticio devuelve señales en unidades arbitrarias (UA); supón fondo aditivo de 2 UA medido en un control blanco por corrida. Donante D01 tiene lecturas 12 y 16 UA; D02, 8 y 10 UA. Restar el blanco a cada lectura da (10,14) y (6,8); sus medias netas son 12 y 7 UA. La diferencia descriptiva es 5 UA, no una prueba de significación.
+
+Registra IDs como cadenas, entrada original, operación y unidad de salida. Una prueba negativa sustituye una lectura por un valor ausente: debe fallar, no producir cero. Si el blanco cambia a 3 UA en ambas corridas, las medias pasan a 11 y 6 UA y la diferencia se conserva; si cambia sólo la segunda, la diferencia cambia. Una función de media no puede distinguir señal de fondo ni validar una calibración; se necesita un blanco representativo, trazabilidad de corrida y réplicas independientes antes de inferir diferencias biológicas.
 
 ### 9. Transferencia
 
@@ -123,6 +140,14 @@ Después de copiar con copy, añadir a la copia no cambia el original plano. Usa
 
 
 **Transferencia:** El kernel conserva estado; ejecutar desde cero en orden detecta la dependencia. Registra también el ejecutable y versiones.
+
+</details>
+
+**Control adicional.** ¿Qué pasa si ambos donantes tienen el mismo ID debido a conversión de texto, o si una lectura es `True`?
+
+<details><summary>Solución razonada</summary>
+
+Debe rechazarse la colisión de identificadores cuando la llave del donante debía ser única. El booleano no representa una medición pese a que Python lo admite en operaciones numéricas. Una validación de dominio debe rechazarlo explícitamente; no basta comprobar finitud.
 
 </details>
 

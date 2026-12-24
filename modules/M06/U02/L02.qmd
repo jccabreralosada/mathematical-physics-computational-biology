@@ -2,7 +2,7 @@
 id: "M06.U02.L02"
 title: "Uniones, cardinalidad y control de calidad"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -94,6 +94,17 @@ Antes de unir, haz perfil por clave: tamaños, tipos, nulos, unicidad, duplicado
 
 Un lote (batch) es un conjunto de muestras procesadas bajo condiciones técnicas compartidas, no un grupo biológico. Un efecto de lote es una diferencia sistemática asociada a ese procesamiento. Construye tabla cruzada de condición y lote. Si condición coincide exactamente con lote, efectos de ambos no son identificables mediante ajustes estadísticos ordinarios (M05.U07). La unión correcta no remedia confusión. Detectar un lote faltante tampoco permite inventarlo de los valores de expresión. Registrar porcentajes de ausencia y cambios de conteo por grupo.
 
+**Unión completa y reconciliación.** Para cada clave presente en al menos una tabla, la unión completa aporta $a_k b_k$ si ambos conteos son positivos; cuando falta un lado aporta $a_k+b_k$. Es decir, después de separar esas dos situaciones, la suma de contribuciones es
+
+$$
+N_{\mathrm{outer}}=
+N_{\mathrm{inner}}+
+\sum_{k:b_k=0}a_k+
+\sum_{k:a_k=0}b_k.
+$$
+
+Esto supone claves no nulas y correspondencia por igualdad. Un control de cobertura debe hallar los dos conjuntos de claves huérfanas; una igualdad de conteo puede ocultar pérdidas y duplicaciones que se cancelen. La documentación de pandas advierte sobre correspondencia de nulos y permite validar multiplicidad; en dplyr declara `relationship` y controla no coincidencias por separado [@pandas_merge; @r4ds].
+
 ## Nivel avanzado
 
 ### 7. Calidad y trazabilidad
@@ -104,13 +115,17 @@ La calidad se define mediante reglas comprobables: integridad de clave, dominio,
 
 En un experimento sintético de células T (linfocitos de la inmunidad adaptativa), agrupación de células por donante puede unir rasgos de cada célula con edad u otra característica de donante. Ese join no aumenta el número de donantes. Análisis posterior debe respetar la jerarquía: replicar el atributo de donante en mil filas no produce mil observaciones independientes.
 
+**Caso trabajado: sesgo por duplicar metadatos.** Tres donantes ficticios D01,D02,D03 tienen una señal por donante de 2,4,12 UA. La media por donante es 6 UA. Un duplicado de D03 en metadatos conserva ambos registros al unir y cambia la media a $(2+4+12+12)/4=7,5$ UA, aun cuando ninguna medición cambió. Si además falta D01 y usamos inner join, sobreviven tres filas (4,12,12), exactamente el conteo inicial, pero su media aumenta a $28/3$ UA.
+
+Comprueba claves de ambos lados, multiplicidad, huérfanos y correspondencia de identificadores, no sólo conteos. Contrasta tabla de IDs antes/después y conserva el listado de descartes. Controla que el join por ID deje invariante el resultado si los metadatos se reordenan, y verifica que una clave ausente o duplicada detenga el proceso. Si los tres donantes pertenecen a condiciones diferentes, el mismo error puede alterar también proporciones por grupo. No resuelvas metadatos contradictorios eligiendo una fila arbitraria: consulta la fuente del registro. El caso ilustra integridad de datos, no una conclusión inmunológica.
+
 ### 9. Transferencia
 
 Transfiere a unión de anotaciones génicas: un gen puede tener múltiples transcritos (moléculas de ARN producidas a partir del gen, que pueden diferir por procesamiento). Unir por gen a anotación de transcrito es uno-a-muchos, adecuado si el nuevo objetivo es transcrito e inadecuado si la salida debe conservar una fila por gen. El contrato depende del estimando y de la versión de anotación.
 
 ### 10. Lecturas y evidencia
 
-[@pandas_merge]: Cardinalidad, validate, indicator; [@r4ds]: Capítulos 1–7, datos ordenados, joins, faltantes. Las figuras, ejemplos y ejercicios son originales.
+[@pandas_merge]: Cardinalidad, validate, indicator; [@r4ds]: Capítulos 2–7, 16, 18 y 19: flujo, datos ordenados, factores, faltantes y uniones. Las figuras, ejemplos y ejercicios son originales.
 
 ## Práctica y cierre
 
@@ -134,6 +149,14 @@ Inner descarta S3, left conserva una fila con metadato ausente. Si la cobertura 
 
 
 **Transferencia:** Interno: 0+8=8; izquierdo: 3+8=11. La clave sin correspondencia se conserva en left.
+
+</details>
+
+**Control adicional.** Si la izquierda tiene D01 dos veces, D02 una vez y la derecha D01 tres veces y D03 una vez, ¿cuántas filas produce outer?
+
+<details><summary>Solución razonada</summary>
+
+Seis pares de D01 más una fila izquierda de D02 y una derecha de D03: ocho. Si se esperaba metadata única y completa, este resultado no debe aceptarse.
 
 </details>
 
