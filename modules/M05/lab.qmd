@@ -116,7 +116,7 @@ Es una aproximación, no fórmula exacta. Su exponente surge de sumar k; si n se
 ### De la enumeración a la simulación
 
 1. Enumera los pares pequeños con `itertools.product`; comprueba casos de una sola etiqueta y más etiquetas que códigos.
-2. En cada ensayo genera códigos con `random.Random(seed).randrange(m)`. Mantén un conjunto de códigos ya vistos; si el nuevo está en el conjunto, devuelve 1 y termina el ensayo. Si acabas, devuelve cero. No reinicies generador por ensayo ni por lote.
+2. Crea el generador una sola vez con `random.Random(seed)` y guárdalo como `rng`. En cada ensayo genera códigos con `rng.randrange(m)`. Mantén un conjunto de códigos ya vistos; si el nuevo está en el conjunto, devuelve 1 y termina el ensayo. Si acabas, devuelve cero. No reinicies generador por ensayo ni por lote.
 3. Acumula los indicadores, no guardes todas las muestras. Empieza con 1000 ensayos, sigue con 10000 y, si conviene, un millón en lotes. `collision_mc` devuelve n, m, repeticiones, hits, semilla, tamaño de lote, teoría, estimación y Wilson.
 4. Construye la curva con n=0,5,10,15,20,23,30,40,50,60. Cada punto tiene semilla 2026+i para i=0,...,9. Descarga el [código estándar](../../labs/M05/model.py) o el [notebook autocontenido](../../labs/M05/M05.ipynb).
 
@@ -129,7 +129,14 @@ for r in table:
 # opcional: collision_mc(23, reps=1_000_000, batch=2000)
 ~~~
 
-En R base, la versión gradual para un ensayo es `anyDuplicated(sample.int(m,n,replace=TRUE)) > 0`; promedia indicadores independientes con `replicate`. Establece una semilla una sola vez y registra la versión. La práctica avanzada [M06](../M06/lab.qmd#colisiones-optativas) contiene la implementación R descargable y probada en CI, y comparación con Python vectorizado por lotes; no exige que sus corrientes pseudoaleatorias coincidan con Python estándar. No es necesario instalar dependencias para el cálculo central de M05.
+En R base, genera las etiquetas y comprueba repeticiones en dos pasos:
+
+~~~r
+codes <- sample.int(m, n, replace = TRUE)
+anyDuplicated(codes) > 0
+~~~
+
+Promedia indicadores independientes con `replicate`. Establece una semilla una sola vez y registra la versión. La práctica avanzada [M06](../M06/lab.qmd#colisiones-optativas) contiene la implementación R descargable y probada en CI, y comparación con Python vectorizado por lotes; no exige que sus corrientes pseudoaleatorias coincidan con Python estándar. No es necesario instalar dependencias para el cálculo central de M05.
 
 ### Incertidumbre y comparación con teoría
 
