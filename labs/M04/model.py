@@ -153,3 +153,42 @@ def euler(e0,rate,h,steps):
 # Accessed 2026-12-21, terms https://www.uniprot.org/help/license .
 HUMAN = "MGKVKVGVNG FGRIGRLVTR AAFNSGKVDI VAINDPFIDL NYMVYMFQYD STHGKFHGTV KAENGKLVIN GNPITIFQER DPSKIKWGDA GAEYVVESTG VFTTMEKAGA HLQGGAKRVI ISAPSADAPM FVMGVNHEKY DNSLKIISNA SCTTNCLAPL AKVIHDNFGI VEGLMTTVHA ITATQKTVDG PSGKLWRDGR GALQNIIPAS TGAAKAVGKV IPELNGKLTG MAFRVPTANV SVVDLTCRLE KPAKYDDIKK VVKQASEGPL KGILGYTEHQ VVSSDFNSDT HSSTFDAGAG IALNDHFVKL ISWYDNEFGY SNRVVDLMAH MASKE".replace(" ","")
 MOUSE = "MVKVGVNGFG RIGRLVTRAA ICSGKVEIVA INDPFIDLNY MVYMFQYDST HGKFNGTVKA ENGKLVINGK PITIFQERDP TNIKWGEAGA EYVVESTGVF TTMEKAGAHL KGGAKRVIIS APSADAPMFV MGVNHEKYDN SLKIVSNASC TTNCLAPLAK VIHDNFGIVE GLMTTVHAIT ATQKTVDGPS GKLWRDGRGA AQNIIPASTG AAKAVGKVIP ELNGKLTGMA FRVPTPNVSV VDLTCRLEKP AKYDDIKKVV KQASEGPLKG ILGYTEDQVV SCDFNSNSHS STFDAGAGIA LNDNFVKLIS WYDNEYGYSN RVVDLMAYMA SKE".replace(" ","")
+
+def hardy_conditional(n, k):
+    """Exact H distribution conditional on k copies of A in n diploids."""
+    from math import comb
+    from fractions import Fraction
+    if type(n) is not int or type(k) is not int or n <= 0 or not 0 <= k <= 2*n:
+        raise ValueError("Positive integer n and 0 <= k <= 2*n")
+    return {
+        h: Fraction(comb(n, h)*comb(n-h, (k-h)//2)*2**h, comb(2*n, k))
+        for h in range(k % 2, min(k, 2*n-k)+1, 2)
+    }
+
+def drift_distribution(p, N, steps):
+    """Finite neutral transition distribution, for tiny teaching populations."""
+    from math import comb
+    if type(N) is not int or N <= 0 or type(steps) is not int or steps < 0:
+        raise ValueError("Positive integer N and nonnegative integer steps")
+    copies = 2*N
+    p = prob(p)
+    if p*copies != round(p*copies):
+        raise ValueError("Initial p must lie on the finite state grid")
+    distribution = [0.]*(copies+1)
+    distribution[round(p*copies)] = 1.
+    for _ in range(steps):
+        distribution = [
+            sum(w*comb(copies, k)*(i/copies)**k*(1-i/copies)**(copies-k)
+                for i, w in enumerate(distribution) if w)
+            for k in range(copies+1)
+        ]
+    return distribution
+
+def flower_overlap(a, b):
+    """Overlap of two probability vectors on the same time bins."""
+    if not a or len(a) != len(b):
+        raise ValueError("Equal nonempty vectors")
+    for x in (a, b):
+        if any(not isfinite(v) or not 0 <= v <= 1 for v in x) or abs(sum(x)-1) > 1e-10:
+            raise ValueError("Normalized probabilities required")
+    return sum(min(x, y) for x, y in zip(a, b))

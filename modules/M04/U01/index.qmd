@@ -15,6 +15,8 @@ title: "Genética de poblaciones y selección"
 - [Frecuencias alélicas y equilibrio de Hardy–Weinberg](L01.qmd) (120 min)
 - [Selección natural y evolución molecular](L02.qmd) (120 min)
 
+Distingue conteo de copias, distribución exacta condicionada, sesgo de genotipado y contribución diferencial por supervivencia.
+
 Reconstruye definiciones y derivaciones sin apuntes, completa ejercicios y contrasta resultados. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
 <!-- study-navigation:start -->

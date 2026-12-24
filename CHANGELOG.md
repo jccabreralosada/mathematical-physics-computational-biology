@@ -1,5 +1,9 @@
 # Cambios
 
+## Auditoría transversal M04 U01–U02 (lote 5a)
+
+- Amplía genética de poblaciones, selección, deriva y especiación con prueba exacta, sesgo de genotipado, selección por supervivencia, absorción, incertidumbre Monte Carlo y fenología; laboratorio, notebook, figuras y evidencia individual. Sin alterar V3.1.
+
 ## Auditoría transversal M05 U06/U08 (lote 4d)
 
 - Completa primera pasada de M05: regresión y GLM, control de multiplicidad y dependencia, PCA y clustering con casos cuantitativos, pruebas de rango, sensibilidad y verdad sintética. Laboratorio, notebook, figuras, repaso y evidencia por lección; sin modificar V3.1.

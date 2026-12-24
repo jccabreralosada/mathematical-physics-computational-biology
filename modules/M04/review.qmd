@@ -23,9 +23,12 @@ title: "Repaso y formulario M04"
 ## Formulario
 
 - Frecuencia A: $p=\frac{2n_{AA}+n_{Aa}}{2N}$; Hardy–Weinberg: $p^2,2pq,q^2$, $q=1-p$.
+- Heterocigosis potencial: $H=2pq$; si $H>0$, déficit relativo $1-H_{obs}/H$. Para prueba exacta, condicionar $K=2n_{AA}+n_{Aa}$ y contar las asignaciones de las copias entre $2N$ posiciones; no confundir el valor p de prueba con frecuencia alélica.
 - Selección: $\bar w=p^2w_{AA}+2pqw_{Aa}+q^2w_{aa}$; $p'=\frac{p^2w_{AA}+pqw_{Aa}}{\bar w}$.
 - Mutación: $p'=p(1-u)+(1-p)v$; equilibrio $\frac{v}{u+v}$.
 - Wright–Fisher: $K\mid p\sim\mathrm{Bin}(2N,p)$; $p'=\frac{K}{2N}$; varianza $\frac{pq}{2N}$; $E[H_t]=H_0(1-\frac{1}{2N})^t$.
+- Varianza entre trayectorias neutrales: $\operatorname{Var}(p_t)=p_0(1-p_0)-E[H_t]/2$. Distinguir absorción a tiempo finito y fijación eventual.
+- Solapamiento de distribuciones normalizadas: $O=\sum_i\min(a_i,b_i)$; no es una probabilidad de cruzamiento.
 - Flujo: $p'=(1-m)p+mp_m$; intercambio simétrico $D'=(1-2m)D$.
 - Estructura: $F_{ST}=\frac{H_T-H_S}{H_T}$ para definición ideal y $H_T>0$.
 - Hamming: $d_H=\sum I(x_i\ne y_i)$; p-distancia $\frac{d_H}{L}$; Jukes–Cantor $d=\frac{-3\ln(1-\frac{4p}{3})}{4}$ con $p<0,75$.
