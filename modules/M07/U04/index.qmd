@@ -17,7 +17,7 @@ title: "Alineamiento exacto por programación dinámica"
 
 ## Síntesis y transferencia
 
-Definir un alineamiento y su puntuación; Demostrar y calcular la recurrencia global; Reconstruir una solución y reconocer empates; Distinguir puntuación local y global; Derivar reinicio a cero y traceback; Comparar cobertura, identidad y similitud. Verifica los ejercicios y realiza la práctica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+Definir un alineamiento y su puntuación; Demostrar y calcular la recurrencia global; Reconstruir una solución y reconocer empates; Distinguir puntuación local y global; Derivar reinicio a cero y traceback; Comparar cobertura, identidad y similitud. Contrasta score lineal y costos por bloque, verifica cobertura y traceback con regiones completas y parciales. Verifica los ejercicios y realiza la práctica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
 <!-- study-navigation:start -->
 

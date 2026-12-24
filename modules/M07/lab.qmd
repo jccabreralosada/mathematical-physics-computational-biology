@@ -36,13 +36,19 @@ Usa los seis registros de U03.L01 con `retain_mapping` para reproducir 1/2 y 2/3
 
 Ejecuta `align("AC","AG")` (score 1) y `align("TAC","ACG",local=True)` (score 4). Reconstruye las matrices a mano; comprueba score y los intervalos devueltos. Para AAAA frente a CCCC, local vale cero, global −4. Cambia el costo del hueco y repite. Indica el sistema de puntuación.
 
+Comprueba los amplicones de U04.L01: score 6 para ATGTTT y 14 para ATGACTTT frente a ATGAACTTT; al invertir entradas se conserva score. Para ACGTACGT, compara ACGT y ACGTTCGT: local 8 y 13, identidad por columnas 1 y 0,875, cobertura query 0,5 y 1. Indica empates y no infieras función del score.
+
 ## U05: búsqueda y MSA {#u05}
 
 Con BLAST (consulta pública opcional) usa exclusivamente secuencias sintéticas o públicas, conserva programa, base y fecha. El filtro local de palabras exactas del notebook es una analogía de semilla, **no BLAST**, y no asigna E-values calibrados. Calcula SP para `ACGT`, `AC-T` y `ATGT`: score 10. Reporta entropía y cobertura de cada columna. Comprueba que k=3 en filtro puede excluir un candidato con score local positivo.
 
+Calcula E para 20, 30 y 40 bits con m=100, n=100 000 mediante `evalue_example`; multiplica n por diez, comprueba sensibilidad del umbral 0,01. Usa `p_distance` sobre el MSA: pares comparables 3,4,3 con 0,1,1 diferencias. Cambia política de huecos, duplica una fila y comenta el sesgo.
+
 ## U06: motivos y HMM {#u06}
 
 Construye PSSM con A,A,C, pseudoconteo 1 y fondo uniforme. Comprueba los pesos en bits y que al convertir a probabilidades se obtiene suma uno. Escanea una cadena sintética; no convertir puntajes en evidencia funcional. En HMM de dos estados para AG, verifica forward 0,20625 y Viterbi 0,075 con camino R,R. Enumera los cuatro caminos y explica por qué el máximo no supera la marginal.
+
+Con ACT, AGT y CCT, pseudoconteo 1, enumera 64 cadenas y usa `scan_profile`; a 2,5 bits solo ACT pasa, a 2 bits pasan ACT, AGT y CCT. Calcula el número esperado de ventanas por fondo uniforme. Ejecuta `scaled_forward("AG")` y exponencia su log-verosimilitud: 0,20625. La probabilidad posterior final de P es 0,591, distinta del mejor camino RR. Prueba 2000 símbolos y una cadena de probabilidad cero en modelo degenerado.
 
 ## U07: estructura y proyecto {#u07}
 
@@ -62,6 +68,10 @@ Parámetros: coincidencia +2, discrepancia −1, hueco −2; palabra de longitud
 | control | −3 | 2 | 100 % | 16,7 % | 16,7 % |
 
 El control comparte una sola base local en el alineamiento óptimo, sin semilla de tres letras: identidad de 100 % tiene cobertura pequeña. El modelo confirma la diferencia entre filtro y óptimo exacto, no la ausencia de homología. Pruebas exhaustivas de cadenas pequeñas comparan programación dinámica con enumeración independiente.
+
+### Sensibilidad y geometría
+
+Con score local ≥ 8, semilla k=3 recupera tres de los tres candidatos relevantes por ese criterio; k=5 recupera 1/3. Declara que la relevancia se define por score, no homología. Con k=3 y criterio ≥ 2, recupera tres de cuatro. Comprueba el control negativo AAAA/CCCC por separado. Compara RMSD crudo y `centered_rmsd` para los dos puntos: 0,707 y 0,5 Å; traslación pura tiene RMSD centrado 0. No se optimizó la rotación.
 
 ### Entregables y límites
 

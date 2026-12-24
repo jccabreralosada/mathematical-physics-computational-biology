@@ -177,3 +177,7 @@
 ## 2026-12-23 — auditoría transversal, etapa 2: lote 3a M07.U01–U03
 - Amplía seis lecciones de archivos, catálogos, calidad, coordenadas, alineamientos y formatos especializados con aplicaciones cuantitativas, controles e interpretación.
 - Complementos, notebook, pruebas, fuentes y dos diagramas adaptados a lectura estrecha; conserva V3.1, IDs, objetivos, horas, puertas, proyecto y estados.
+
+## 2026-12-23 — auditoría transversal, etapa 2: lote 3b M07.U04–U07
+- Amplía ocho lecciones de alineamiento, búsqueda, MSA, PSSM, HMM, geometría y proyecto con derivaciones, ejemplos cuantitativos, sensibilidad y límites.
+- Actualiza materiales complementarios, dos figuras, notebook y pruebas. M07 completo en primera pasada al publicar, no cierre académico; conserva V3.1, objetivos, IDs, horas, puertas, fixture y estados.

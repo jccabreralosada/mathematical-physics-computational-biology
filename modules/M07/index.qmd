@@ -27,6 +27,8 @@ Material en desarrollo. No habilita el inicio formal del programa ni sustituye l
 - [Perfiles, motivos y modelos ocultos de Markov](U06/index.qmd) — 5 h
 - [Estructura molecular y comparación reproducible](U07/index.qmd) — 5 h
 
+La ruta integra procedencia, control de calidad, alineamientos exactos y heurísticos, perfiles estadísticos y geometría estructural en un benchmark sintético. El proyecto conserva denominadores, controles y sensibilidad; no permite inferir función ni diagnóstico por similitud.
+
 ## Material de estudio
 
 - [Laboratorio y proyecto](lab.qmd): comparación de secuencias artificiales.

@@ -137,6 +137,7 @@
     "biopython_docs",
     "blast_faq",
     "blast_glossary",
+    "ebi_af_validation",
     "ebi_hmm",
     "ebi_msa",
     "ebi_pairwise",
@@ -146,6 +147,7 @@
     "fastq_paper",
     "gff_specs",
     "hts_specs",
+    "karlin1990",
     "martens2011mzml",
     "mzml_specs",
     "newick_specs",
@@ -415,5 +417,5 @@
     }
   ],
   "status": "in_review",
-  "content_version": "0.2.0"
+  "content_version": "0.3.0"
 }

@@ -2,7 +2,7 @@
 id: "M07.U05.L02"
 title: "Alineamiento múltiple, conservación y árboles"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -77,6 +77,16 @@ El laboratorio recibe un MSA artificial ya alineado y comprueba longitudes igual
 
 ## Nivel avanzado
 
+Para calcular SP: con $k$ filas, cada columna tiene $k(k-1)/2$ pares; cualquier permutación de filas conserva SP si la función de score es simétrica. Si una columna consta íntegramente de huecos, se elimina sin perder información de residuos (el score de hueco con hueco es cero). La entropía se calcula con residuos observados; una columna completamente vacía no tiene distribución empírica.
+
+Para un MSA de longitudes individuales $n_1,\dots,n_k$, cada estado de la programación dinámica exacta representa prefijos. Se evalúan hasta $2^k-1$ movimientos por estado (al menos una fila consume letra); cada movimiento añade una columna sin huecos en todas las filas. Si calcular SP por movimiento requiere $O(k^2)$, el costo directo crece como
+
+$$
+O\left(k^2(2^k-1)\prod_{i=1}^k(n_i+1)\right).
+$$
+
+La estrategia progresiva evita ese costo, pero depende del orden y distancias de guía y de alineamientos tempranos.
+
 ### 7. Árbol y distancia
 
 Distancia p es proporción de diferencias entre sitios comparables de dos secuencias. Puede subestimar sustituciones múltiples y variar al excluir huecos. Un árbol guía organiza el proceso de alineamiento; no constituye por sí mismo inferencia filogenética robusta. Un árbol evolutivo requiere modelo, evidencia de soporte y comprobación de adecuación.
@@ -84,6 +94,18 @@ Distancia p es proporción de diferencias entre sitios comparables de dos secuen
 ### 8. Aplicación biológica
 
 En proteínas de familias relacionadas con el sistema inmune, un sitio conservado puede motivar estudio funcional, pero no demuestra que todas las proteínas compartan ligando. Alineación de regiones no homólogas genera perfiles engañosos.
+
+En el MSA artificial de la sección 2, calcula comparaciones excluyendo posiciones con hueco en cualquiera de las dos secuencias:
+
+| Par | Diferencias / sitios comparables | Distancia p |
+|---|---|---:|
+| S1–S2 | 0 de 3 | 0 |
+| S1–S3 | 1 de 4 | 0,25 |
+| S2–S3 | 1 de 3 | 0,333 |
+
+Parecería que S1 y S2 son más próximas; la eliminación de huecos oculta precisamente la posición 3, por lo que deben declararse los denominadores. Si el hueco representa diferencia y se lo cuenta, S1–S2 cambia a 1/4. Compara además qué ocurre al duplicar S1: en columna 2 el consenso C pasa de 2/3 a 3/4 sin recolectar nueva evidencia independiente. Un peso por clúster de similitud o un muestreo equilibrado puede mitigar redundancia; no basta añadir más secuencias idénticas.
+
+Para una hipotética familia de moléculas inmunitarias, se podría priorizar una posición conservada para un ensayo de mutagénesis con comparador sin mutación y control estructural. Antes habría que verificar homología de columnas, calidad de alineamiento, cobertura y representatividad. El MSA de juguete no es evidencia de un epítopo ni justifica un árbol de especies.
 
 ### 9. Transferencia
 
@@ -107,6 +129,15 @@ Para la matriz de tres secuencias de la sección 2, comprueba SP=10 con el scrip
 <summary>Solución razonada</summary>
 
 Ambas tienen entropía cero para residuos observados, pero coberturas 1 y 1/3. Reporta frecuencias, número de residuos y cobertura; no interpretes igual confianza.
+
+</details>
+
+**Control adicional.** En una columna C,C,T, añade una fila idéntica a la primera. ¿Qué cambia?
+
+<details>
+<summary>Solución razonada</summary>
+
+C sube de 2/3 a 3/4; la entropía cae de 0,637 a 0,562 nats, sin nueva evidencia independiente.
 
 </details>
 

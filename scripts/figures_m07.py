@@ -66,13 +66,16 @@ save(f,6)
 for n,x,y,local in [(7,'AC','AG',False),(8,'TAC','ACG',True)]:
     a=m.align(x,y,local);f,ax=fig(n,6,4.5);F=np.array(a.matrix)
     ax.imshow(F,cmap='Blues',aspect='equal')
-    for i,j in np.ndindex(F.shape):ax.text(j,i,str(F[i,j]),ha='center',va='center',color='white' if F[i,j]>F.max()*.65 else INK,weight='bold' if F[i,j]==F.max() else 'normal')
+    for i,j in np.ndindex(F.shape):ax.text(j,i,str(F[i,j]),ha='center',va='center',color='white' if (F[i,j]-F.min())/(F.max()-F.min())>.55 else INK,weight='bold' if F[i,j]==F.max() else 'normal')
     ax.set(xticks=range(len(y)+1),xticklabels=['∅',*y],yticks=range(len(x)+1),yticklabels=['∅',*x],xlabel='Prefijo de y',ylabel='Prefijo de x',title=('Local' if local else 'Global')+f': score óptimo {a.score}')
     # traceback path including endpoints
     i,j=a.x_span[0],a.y_span[0];px=[j];py=[i]
     for aa,bb in zip(a.x,a.y):
         i+=aa!='-';j+=bb!='-';px.append(j);py.append(i)
-    ax.plot(px,py,color=GOLD,lw=2,alpha=.8,marker='o',markersize=4);save(f,n)
+    for col,row in zip(px,py):
+        ax.add_patch(Rectangle((col-.43,row-.43),.86,.86,fill=False,ec=GOLD,lw=2.6))
+    ax.text(.5,-.17,'Celdas del traceback en marco ocre',transform=ax.transAxes,ha='center',fontsize=10)
+    save(f,n)
 f,ax=fig(9);b=np.arange(10,61)
 for n,c in [(1e6,TEAL),(1e7,BLUE)]:ax.semilogy(b,100*n*2.**(-b),label=f'Base efectiva {n:,.0f}',color=c)
 ax.set(xlabel='Bit score',ylabel='E-value aproximado',title='Consulta efectiva de 100 residuos');ax.legend();ax.grid(alpha=.2);save(f,9)

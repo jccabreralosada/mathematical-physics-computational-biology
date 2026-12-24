@@ -17,7 +17,7 @@ title: "Búsqueda de similitud y alineamiento múltiple"
 
 ## Síntesis y transferencia
 
-Explicar búsqueda semilla-extensión y programas BLAST; Interpretar E-value, bit score, identidad y cobertura; Comparar búsqueda exacta y heurística sin inferir función; Interpretar columnas de MSA y conservación; Calcular score por pares y explicar complejidad; Distinguir árbol guía de hipótesis filogenética. Verifica los ejercicios y realiza la práctica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+Explicar búsqueda semilla-extensión y programas BLAST; Interpretar E-value, bit score, identidad y cobertura; Comparar búsqueda exacta y heurística sin inferir función; Interpretar columnas de MSA y conservación; Calcular score por pares y explicar complejidad; Distinguir árbol guía de hipótesis filogenética. Calcula sensibilidad de semillas frente a referencia exhaustiva, distingue E-value de probabilidad y conserva denominadores del MSA. Verifica los ejercicios y realiza la práctica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
 <!-- study-navigation:start -->
 

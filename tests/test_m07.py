@@ -1,6 +1,6 @@
 import unittest
 from itertools import product
-from math import prod
+from math import prod, exp, isfinite
 from pathlib import Path
 import json
 from labs.M07 import model as m
@@ -72,6 +72,33 @@ class M07Tests(unittest.TestCase):
                 self.assertAlmostEqual(v,next(p for p,w in paths if w==z))
         self.assertAlmostEqual(m.hmm('AG')[0],.20625)
         self.assertAlmostEqual(m.rmsd([(0,0,0),(2,0,0)],[(0,0,0),(3,0,0)]),2**-.5)
+    def test_scientific_extensions(self):
+        for x,y,score in [('ATGAACTTT','ATGTTT',6),('ATGAACTTT','ATGACTTT',14)]:
+            self.assertEqual(m.align(x,y).score,score)
+            self.assertEqual(m.align(y,x).score,score)
+        for s,score in [('ACGT',8),('ACGTTCGT',13)]:
+            self.assertEqual(m.align('ACGTACGT',s,True).score,score)
+        self.assertEqual(m.p_distance('ACGT','AC-T'),(0,3))
+        self.assertEqual(m.p_distance('ACGT','AC-T',True),(1,4))
+        self.assertEqual(m.p_distance('AC-T','ATGT'),(1,3))
+        self.assertEqual(m.p_distance('----','----'),(0,0))
+        p=m.pssm(['ACT','AGT','CCT'])
+        for threshold,expected in [(2.5,{'ACT'}),(2,{'ACT','AGT','CCT'})]:
+            found={s for cs in product('ACGT',repeat=3)
+                   if m.scan_profile(p,s:=''.join(cs))[0][1]>=threshold}
+            self.assertEqual(found,expected)
+        f,post=m.scaled_forward('AG')
+        self.assertAlmostEqual(exp(f),.20625)
+        self.assertAlmostEqual(post[1],.121875/.20625)
+        self.assertTrue(isfinite(m.scaled_forward('AG'*1000)[0]))
+        self.assertEqual(m.scaled_forward('G',pi=(1,),trans=((1,),),emit=({'A':1,'G':0},)),(float('-inf'),None))
+        self.assertAlmostEqual(m.centered_rmsd([(0,0,0),(2,0,0)],[(0,0,0),(3,0,0)]),.5)
+        self.assertAlmostEqual(m.centered_rmsd([(0,0,0),(2,0,0)],[(2,3,4),(4,3,4)]),0)
+        for k,expected in [(3,3),(5,1)]:
+            rows=m.project(k=k)['results']
+            relevant=[r for r in rows if r['local_score']>=8]
+            self.assertEqual(sum(bool(r['seeds']) for r in relevant),expected)
+
     def test_project(self):
         r=m.project()['results'];self.assertEqual(r[0]['global_score'],12);self.assertEqual(r[1]['global_score'],8)
         self.assertEqual(m.align('AAAA','CCCC',True).score,0)

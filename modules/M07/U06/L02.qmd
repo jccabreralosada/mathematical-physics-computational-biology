@@ -2,7 +2,7 @@
 id: "M07.U06.L02"
 title: "HMM: modelos ocultos de Markov"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -74,13 +74,28 @@ Se guardan argumentos del máximo para reconstruir estados. El mejor camino no e
 
 ### 5. Ejemplo
 
-Estados R y P, observaciones A y G. Inicial $(0{,}5,0{,}5)$, transiciones $\begin{pmatrix}0{,}8&0{,}2\\0{,}3&0{,}7\end{pmatrix}$, emisiones de A $(0{,}75,0{,}25)$ y de G sus complementos. Para AG, forward primer paso $(0{,}375,0{,}125)$; segundo $(0{,}084375,0{,}121875)$, total 0,20625. Enumerar los cuatro caminos confirma: RR 0,075; RP 0,05625; PR 0,009375; PP 0,065625. Mejor camino RR, aunque al final P tiene mayor masa marginal.
+Estados R y P, observaciones A y G. Inicial $(0{,}5,0{,}5)$, emisiones de A $(0{,}75,0{,}25)$ y de G sus complementos. La matriz de transición, filas origen R,P y columnas destino R,P, es
+
+$$
+A=\begin{pmatrix}0{,}8&0{,}2\\0{,}3&0{,}7\end{pmatrix}.
+$$ Para AG, forward primer paso $(0{,}375,0{,}125)$; segundo $(0{,}084375,0{,}121875)$, total 0,20625. Enumerar los cuatro caminos confirma: RR 0,075; RP 0,05625; PR 0,009375; PP 0,065625. Mejor camino RR, aunque al final P tiene mayor masa marginal.
 
 ### 6. Cómputo estable
 
 Multiplicar muchas probabilidades pequeñas produce subdesbordamiento (underflow). En forward se pueden escalar vectores y acumular logaritmos de factores de escala; en log-espacio usar log-sum-exp. Viterbi puede usar logaritmos con suma y máximo; probabilidad cero corresponde a menos infinito. El laboratorio calcula ejemplos cortos con números ordinarios y verifica contra enumeración. No usar ese método sin estabilizar para cadenas largas.
 
 ## Nivel avanzado
+
+Una versión escalada del forward usa $u_1(j)=\pi_j b_j(x_1)$, $c_1=\sum_j u_1(j)$, $f_1=u_1/c_1$. Después calcula
+
+$$
+\begin{aligned}
+u_t(j)&=b_j(x_t)\sum_i f_{t-1}(i)a_{ij},\\
+c_t&=\sum_j u_t(j),\qquad f_t(j)=\frac{u_t(j)}{c_t}.
+\end{aligned}
+$$
+
+Por inducción $\alpha_t(j)=f_t(j)\prod_{s\le t}c_s$; al sumar sobre j se obtiene $\log P(x)=\sum_t\log c_t$. Si algún factor es cero, la cadena es imposible según el modelo y el logaritmo es $-\infty$. Normalizar no cambia el criterio, conserva la probabilidad mediante los factores. Para AG, $c_1=0,5$, $c_2=0,4125$ y su producto 0,20625.
 
 ### 7. HMM de perfil
 
@@ -89,6 +104,10 @@ Un perfil con estados M (match, emisión de una posición conservada), I (insert
 ### 8. Aplicación biológica
 
 Los HMM de perfil se utilizan para detectar dominios proteicos y relaciones lejanas. Detectar un dominio estadísticamente compatible no prueba estructura plegada, ligando o función clínica. En particular, un perfil no es un modelo mecanicista de activación inmune.
+
+Considera una región sintética de dos símbolos A/G bajo el modelo R/P de la figura (R enriquecido en A, P en G). Los cuatro caminos para AG tienen las probabilidades ya calculadas. La probabilidad posterior del camino RR, dado AG, es $0,075/0,20625\approx0,364$; el resto de caminos en conjunto pesa más. Para el último estado, la posterior de P es $0,121875/0,20625\approx0,591$. Así, el camino máximo termina en R mientras el estado final marginal más probable es P. Esto no es contradicción: un máximo conjunto no maximiza necesariamente cada marginal.
+
+Compara con fondo independiente A/G equiprobable, que asigna a AG probabilidad 0,25. La razón de verosimilitudes 0,825 favorece ligeramente el fondo frente a este HMM, aunque haya un camino óptimo. Para una secuencia con 2000 símbolos se usa log-forward escalado; el producto ordinario puede quedar en cero por precisión finita. Un modelo real de dominio necesita estados de perfil, entrenamiento, fondo y calibración de score con datos independientes. No interpretar estado R/P como estado celular o funcional demostrado.
 
 ### 9. Transferencia
 
@@ -112,6 +131,15 @@ Calcula las cuatro probabilidades conjuntas para AG; su suma coincide con forwar
 <summary>Solución razonada</summary>
 
 No: la marginal suma probabilidades no negativas de todos los caminos e incluye la del camino máximo. Igualdad solo si todos los otros caminos tienen probabilidad cero.
+
+</details>
+
+**Control adicional.** ¿Qué posterior tiene camino RP para AG?
+
+<details>
+<summary>Solución razonada</summary>
+
+0,05625/0,20625 ≈ 0,273. Que P sea más probable como último estado no significa que RP sea el camino máximo.
 
 </details>
 
