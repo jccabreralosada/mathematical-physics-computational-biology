@@ -15,6 +15,8 @@ title: "Inferencia estadística"
 - [Estimación, verosimilitud y leyes límite](L01.qmd) (180 min)
 - [Intervalos, contrastes y potencia](L02.qmd) (180 min)
 
+Pregunta conductora: ¿qué parámetro estima el procedimiento y con qué incertidumbre? Controla exposición, cobertura real y unidad experimental; compara el contraste de media con la aleatorización por par.
+
 Reconstruye las demostraciones sin apuntes, resuelve los ejercicios y realiza la práctica correspondiente. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
 <!-- study-navigation:start -->

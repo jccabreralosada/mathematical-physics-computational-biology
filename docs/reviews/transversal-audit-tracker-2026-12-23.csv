@@ -45,10 +45,10 @@ M05.U02.L01,Autovalores y teorema espectral,ok,ok,ampliacion_lote_4b,cierre_acad
 M05.U02.L02,"Medición, descripción y covarianza",ok,ok,ampliacion_lote_4b,cierre_academico_global_y_revision_integral_de_fuentes
 M05.U03.L01,"Axiomas, independencia y Bayes",ok,ok,ampliacion_lote_4a,cierre_academico_global_y_revision_integral_de_fuentes
 M05.U03.L02,"Variables aleatorias, esperanza y varianza",ok,ok,ampliacion_lote_4a,cierre_academico_global_y_revision_integral_de_fuentes
-M05.U04.L01,"Bernoulli, binomial, Poisson y binomial negativa",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M05.U04.L02,Distribución normal y teorema central del límite,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M05.U05.L01,"Estimación, verosimilitud y leyes límite",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M05.U05.L02,"Intervalos, contrastes y potencia",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
+M05.U04.L01,"Bernoulli, binomial, Poisson y binomial negativa",ok,ok,ampliacion_lote_4c,cierre_academico_global_y_revision_integral_de_fuentes
+M05.U04.L02,Distribución normal y teorema central del límite,ok,ok,ampliacion_lote_4c,cierre_academico_global_y_revision_integral_de_fuentes
+M05.U05.L01,"Estimación, verosimilitud y leyes límite",ok,ok,ampliacion_lote_4c,cierre_academico_global_y_revision_integral_de_fuentes
+M05.U05.L02,"Intervalos, contrastes y potencia",ok,ok,ampliacion_lote_4c,cierre_academico_global_y_revision_integral_de_fuentes
 M05.U06.L01,Regresión lineal y fundamentos de GLM,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
 M05.U06.L02,"Pruebas múltiples, FWER y FDR",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
 M05.U07.L01,"Unidad experimental, lote y aleatorización",ok,ok,ampliacion_lote_4a,cierre_academico_global_y_revision_integral_de_fuentes
