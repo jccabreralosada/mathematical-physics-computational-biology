@@ -1,5 +1,9 @@
 # Cambios
 
+## Auditoría transversal M04 U05 (lote 5c)
+
+- Completa primera pasada de M04 con diversidad efectiva, sesgos de composición, identificación de tasas de recambio, Euler implícito y controles; laboratorio, notebook, figuras y evidencia individual sin modificar V3.1.
+
 ## Auditoría transversal M04 U03–U04 (lote 5b)
 
 - Amplía filogenética y microbiología: sensibilidad de distancias, GAPDH, bootstrap cuantitativo, medición saturada y calibración imperfecta con incertidumbre. Laboratorio, código, notebook, figuras y evidencia individual; sin cambiar V3.1.

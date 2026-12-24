@@ -240,3 +240,43 @@ def detector_ceiling(value, ceiling):
     if not isfinite(value) or not isfinite(ceiling) or value < 0 or ceiling <= 0:
         raise ValueError("Nonnegative input and positive finite ceiling")
     return min(value, ceiling)
+
+def weighted_composition(counts, efficiencies):
+    """Ideal relative readings with positive, taxon-specific response."""
+    if not counts or len(counts) != len(efficiencies):
+        raise ValueError("Comparable nonempty vectors required")
+    if any(not isfinite(x) or x < 0 for x in counts) or any(not isfinite(b) or b <= 0 for b in efficiencies):
+        raise ValueError("Finite nonnegative counts, positive efficiencies")
+    return composition([x*b for x,b in zip(counts,efficiencies)])
+
+def corrected_composition(readings, efficiencies):
+    """Known-response correction; not an estimate of absolute total."""
+    if not readings or len(readings) != len(efficiencies):
+        raise ValueError("Comparable nonempty vectors required")
+    if any(not isfinite(x) or x < 0 for x in readings) or any(not isfinite(b) or b <= 0 for b in efficiencies):
+        raise ValueError("Finite nonnegative readings, positive efficiencies")
+    return composition([x/b for x,b in zip(readings,efficiencies)])
+
+def zero_detection(q,n):
+    """Probability of no hits under independent constant-probability draws."""
+    prob(q)
+    if type(n) is not int or n <= 0:
+        raise ValueError("Positive integer number of draws")
+    return (1-q)**n
+
+def inferred_relaxation_rate(x0,xt,xstar,t):
+    """Exact scalar model inversion when the stationary reference is known."""
+    if any(not isfinite(v) for v in (x0,xt,xstar,t)) or t<=0 or x0==xstar:
+        raise ValueError("Finite nonstationary initial state and positive time")
+    ratio=(xt-xstar)/(x0-xstar)
+    if not 0<ratio<1:
+        raise ValueError("Not consistent with strict finite-time relaxation")
+    return -log(ratio)/t
+
+def backward_euler(e0,rate,h,steps):
+    if not isfinite(e0) or not isfinite(rate) or not isfinite(h) or rate<=0 or h<=0 or type(steps) is not int or steps<0:
+        raise ValueError("Finite state, positive rate and step, nonnegative integer steps")
+    vals=[e0]
+    for _ in range(steps):
+        vals.append(vals[-1]/(1+rate*h))
+    return vals

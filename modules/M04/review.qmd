@@ -38,6 +38,8 @@ title: "Repaso y formulario M04"
 - Medición: $r=v+(u-v)f$; identificabilidad si $u\ne v$.
 - Error estándar de fracción corregida con calibración fija: $\frac{\sqrt{r(1-r)/n}}{|u-v|}$. La estimación de u,v añade incertidumbre; saturación instrumental no implica equilibrio de población.
 - Composición: $p_i=\frac{x_i}{\sum x_j}$; Shannon $H=-\sum p_i\ln p_i$; Simpson concentración $\sum p_i^2$; Bray–Curtis $B=\frac{\sum_i|x_i-y_i|}{\sum_i(x_i+y_i)}$.
+- Diversidad efectiva: $\exp(H)$ y $1/\sum_i p_i^2$; sus unidades son número efectivo de categorías. No detección: $(1-q)^n$ bajo extracciones independientes. Composición observada $q_i=\frac{b_i x_i}{\sum_j b_j x_j}$, con eficiencias positivas; corregir normalizando $q_i/b_i$ no recupera carga absoluta.
+- Euler implícito para $\dot e=-\lambda e$: $e_{n+1}=\frac{e_n}{1+h\lambda}$; estabilidad no equivale a exactitud. En relajación transitoria $k=-\frac{1}{t}\ln\frac{x(t)-x_*}{x_0-x_*}$, si el cociente está entre cero y uno; no identificable en equilibrio.
 - Balance: $\dot x=J-kx$; $x_*=\frac{J}{k}$ y $x(t)=x_*+(x_0-x_*)e^{-kt}$; $\tau =\frac{1}{k}$. Euler estable en relajación si $0<hk<2$.
 
 ## Repaso activo
