@@ -2,13 +2,13 @@
 id: "M07.U07.L01"
 title: "Estructura de proteínas y evidencia estructural"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M07.U06.L02"]
 objectives: [{"id": "M07.U07.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir niveles de estructura y tipos de datos"}, {"id": "M07.U07.L01.O02", "level": "rigorous", "critical": true, "description": "Calcular distancia y RMSD bajo correspondencia"}, {"id": "M07.U07.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar predicción y evidencia sin atribuir función automáticamente"}]
-sources: ["xiong2006", "pdb101", "alphafold_docs"]
+sources: ["xiong2006", "pdb101", "alphafold_docs", "ebi_af_validation"]
 assets: ["assets/m07/l13.png"]
 labs: ["M07.LAB07"]
 disease_gates: []
@@ -76,6 +76,21 @@ AlphaFold produce predicciones con métricas de confianza. pLDDT (predicted Loca
 
 ## Nivel avanzado
 
+Dada correspondencia fija y rotación $R$ ortogonal con determinante +1, la función a minimizar es
+
+$$
+J(t)=\sum_i\|Rr_i+t-s_i\|^2.
+$$
+
+Escribe $r_i=\bar r+\tilde r_i$ y $s_i=\bar s+\tilde s_i$, donde barra indica centroide. El término cruzado desaparece porque los puntos centrados suman cero:
+
+$$
+J(t)=\sum_i\|R\tilde r_i-\tilde s_i\|^2
++N\|R\bar r+t-\bar s\|^2.
+$$
+
+Para una rotación dada, el único mínimo en traslación es $t=\bar s-R\bar r$. Aún falta minimizar en R, no realizado por la función docente. Para los dos pares de ejemplo, centrar ambos reduce RMSD de $\sqrt{1/2}$ a 0,5 Å; no los hace idénticos, porque la separación interna es distinta (2 y 3 Å).
+
 ### 7. Control de datos
 
 En una superposición estructural, comprobar residuos correspondientes, cadenas, inserciones, átomos faltantes y unidades. No rellenar coordenadas ausentes con cero. Un RMSD pequeño sobre tres residuos no demuestra igualdad de dominios; reportar cobertura y distribución local de diferencias.
@@ -84,13 +99,17 @@ En una superposición estructural, comprobar residuos correspondientes, cadenas,
 
 Un esquema de proteína inmunitaria puede mostrar regiones de contacto hipotéticas, pero una estructura estática o modelo predicho no prueba interacción, especificidad ni efecto de una variante. M12 profundizará estructura y proteómica; B04 interpretación inmunitaria.
 
+Imagina que se compara una proteína señalizadora inmune en dos conformaciones predichas y una referencia estructural sintética. Para cinco Cα correspondientes, las distancias después de una superposición fija son 0, 0, 1, 1 y 4 Å. RMSD es $\sqrt{18/5}\approx1,897$ Å con cobertura completa de esos cinco residuos; si se elimina a posteriori el residuo de 4 Å, RMSD baja a $\sqrt{2/4}\approx0,707$ Å, pero cobertura 4/5. Reporta ambas y el motivo de exclusión; un promedio más bajo no garantiza estructura mejor.
+
+Si los dominios presentan pLDDT 90 y 92 pero PAE entre ellos 25 Å, alta confianza local no asegura orientación relativa, mucho menos el contacto entre dominios. PAE representa un error alineado predicho, no distancia física entre átomos. Para comprobar interacción se necesitaría evidencia experimental de conformación, interfaz y unión en condiciones pertinentes; una predicción aislada no añade evidencia de afinidad. El ejemplo no corresponde a una proteína real ni a un efecto clínico.
+
 ### 9. Transferencia
 
 El proyecto compara alineamientos y motivos de secuencias artificiales y explica qué evidencia estructural sería necesaria para avanzar. No genera una estructura real a partir de una simple cadena de ADN.
 
 ### 10. Lecturas y evidencia
 
-[@xiong2006] · [@pdb101] · [@alphafold_docs]. Ejemplos y figuras originales; las referencias fundamentan y permiten ampliar el tema.
+[@xiong2006] · [@pdb101] · [@alphafold_docs] · [@ebi_af_validation]. Ejemplos y figuras originales; las referencias fundamentan y permiten ampliar el tema.
 
 ## Práctica y cierre
 
@@ -106,6 +125,15 @@ Un modelo se desplaza 10 Å en x sin rotar. ¿Qué ocurre con RMSD crudo y con R
 <summary>Solución razonada</summary>
 
 Crudo 10 Å si todos los pares corresponden; tras centrar debería ser cero si solo hay traslación y no error. No inferir diferencia de forma por posición arbitraria.
+
+</details>
+
+**Control adicional.** Si tres pares se desplazan simultáneamente (0,0,2) Å, calcula RMSD crudo y centrado.
+
+<details>
+<summary>Solución razonada</summary>
+
+Crudo 2 Å; centrado 0 Å si se mantiene correspondencia y solo hay traslación.
 
 </details>
 

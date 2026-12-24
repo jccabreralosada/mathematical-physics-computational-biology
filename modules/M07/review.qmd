@@ -31,6 +31,8 @@ $$
 F_{ij}=\max\{F_{i-1,j-1}+s(x_i,y_j),F_{i-1,j}+g,F_{i,j-1}+g\}.
 $$
 
+Con huecos afines, $g(k)=o+(k-1)e$; usa estados de última columna y bordes imposibles. Cobertura de consulta y sujeto tienen denominadores propios. Para distancia p por pares, reporta discrepancias y sitios comparables (si no hay sitios, no hay estimación). Para PSSM, cuenta ventanas que pasan el umbral frente al fondo; no es posterior de función.
+
 Local: la misma recurrencia con cero incluido, bordes cero y máximo en toda la matriz. Global: bordes acumulados y extremo final. Para HMM:
 
 $$
@@ -40,7 +42,7 @@ v_t(j)&=b_j(x_t)\max_i[v_{t-1}(i)a_{ij}].
 \end{aligned}
 $$
 
-Forward suma caminos; Viterbi reconstruye máximo. No olvidar la distribución inicial ni estados silenciosos en perfiles reales.
+Forward suma caminos; Viterbi reconstruye máximo. Si se escala cada vector forward por su suma $c_t$, el logaritmo de verosimilitud es $\sum_t\log c_t$; no eliminar los factores. La posterior del estado final es el vector normalizado y no el camino Viterbi. RMSD tras centrar elimina traslación, pero no optimiza rotación. No olvidar la distribución inicial ni estados silenciosos en perfiles reales.
 
 ## Vocabulario por unidad
 

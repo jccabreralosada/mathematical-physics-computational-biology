@@ -17,7 +17,7 @@ title: "Estructura molecular y comparación reproducible"
 
 ## Síntesis y transferencia
 
-Distinguir niveles de estructura y tipos de datos; Calcular distancia y RMSD bajo correspondencia; Interpretar predicción y evidencia sin atribuir función automáticamente; Diseñar una comparación reproducible con controles; Integrar formatos, búsqueda y alineamientos exactos; Interpretar evidencia, límites y resultados comparativos. Verifica los ejercicios y realiza la práctica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+Distinguir niveles de estructura y tipos de datos; Calcular distancia y RMSD bajo correspondencia; Interpretar predicción y evidencia sin atribuir función automáticamente; Diseñar una comparación reproducible con controles; Integrar formatos, búsqueda y alineamientos exactos; Interpretar evidencia, límites y resultados comparativos. Controla superposición, cobertura y confianza estructural; integra métricas y preserva candidatos descartados. Verifica los ejercicios y realiza la práctica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
 <!-- study-navigation:start -->
 

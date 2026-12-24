@@ -73,14 +73,14 @@ M07.U02.L01,"FASTA, FASTQ y calidad de bases",ok,ok,ampliacion_lote_3a,cierre_ac
 M07.U02.L02,"BED, GFF y GTF: coordenadas y anotaciones",ok,ok,ampliacion_lote_3a,cierre_academico_global_y_revision_integral_de_fuentes
 M07.U03.L01,"SAM, BAM, CRAM y VCF",ok,ok,ampliacion_lote_3a,cierre_academico_global_y_revision_integral_de_fuentes
 M07.U03.L02,"mzML, H5AD y Newick: datos más allá de secuencias",ok,ok,ampliacion_lote_3a,cierre_academico_global_y_revision_integral_de_fuentes
-M07.U04.L01,Needleman–Wunsch: alineamiento global,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M07.U04.L02,Smith–Waterman: alineamiento local y medidas,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M07.U05.L01,"BLAST, puntuaciones y significación estadística",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M07.U05.L02,"Alineamiento múltiple, conservación y árboles",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M07.U06.L01,"Motivos, PSSM y perfiles estadísticos",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M07.U06.L02,HMM: modelos ocultos de Markov,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M07.U07.L01,Estructura de proteínas y evidencia estructural,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M07.U07.L02,Proyecto integrador: comparación de secuencias,ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
+M07.U04.L01,Needleman–Wunsch: alineamiento global,ok,ok,ampliacion_lote_3b,cierre_academico_global_y_revision_integral_de_fuentes
+M07.U04.L02,Smith–Waterman: alineamiento local y medidas,ok,ok,ampliacion_lote_3b,cierre_academico_global_y_revision_integral_de_fuentes
+M07.U05.L01,"BLAST, puntuaciones y significación estadística",ok,ok,ampliacion_lote_3b,cierre_academico_global_y_revision_integral_de_fuentes
+M07.U05.L02,"Alineamiento múltiple, conservación y árboles",ok,ok,ampliacion_lote_3b,cierre_academico_global_y_revision_integral_de_fuentes
+M07.U06.L01,"Motivos, PSSM y perfiles estadísticos",ok,ok,ampliacion_lote_3b,cierre_academico_global_y_revision_integral_de_fuentes
+M07.U06.L02,HMM: modelos ocultos de Markov,ok,ok,ampliacion_lote_3b,cierre_academico_global_y_revision_integral_de_fuentes
+M07.U07.L01,Estructura de proteínas y evidencia estructural,ok,ok,ampliacion_lote_3b,cierre_academico_global_y_revision_integral_de_fuentes
+M07.U07.L02,Proyecto integrador: comparación de secuencias,ok,ok,ampliacion_lote_3b,cierre_academico_global_y_revision_integral_de_fuentes
 M08.U01.L01,"Extracción, bibliotecas y procedencia",ok,ok,ampliacion_lote_2a,cierre_academico_global_y_revision_integral_de_fuentes
 M08.U01.L02,"Sanger, NGS, Illumina, PacBio y Nanopore",ok,ok,ampliacion_lote_2a,cierre_academico_global_y_revision_integral_de_fuentes
 M08.U02.L01,Geometría de lecturas y pares,ok,ok,ampliacion_lote_2a,cierre_academico_global_y_revision_integral_de_fuentes

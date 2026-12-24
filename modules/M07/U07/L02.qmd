@@ -2,7 +2,7 @@
 id: "M07.U07.L02"
 title: "Proyecto integrador: comparación de secuencias"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -74,9 +74,17 @@ En una carpeta con model.py y notebook M07, ejecuta `python model.py`; entrega J
 
 Compara penalización de hueco −1 frente a −3 y longitud de semilla dos frente a tres. Un filtro de palabras pequeñas encuentra más coincidencias casuales. Evalúa contra todos los alineamientos exactos, especificando qué score define candidato relevante; no selecciones umbral únicamente para que el ejemplo parezca perfecto.
 
+Con criterio docente predefinido de relevancia score local ≥ 2, los cuatro candidatos cumplen; la semilla de longitud 3 recupera tres de cuatro (75 %) y omite el control con una única letra compartida. Con criterio ≥ 8, hay tres relevantes y la semilla 3 los recupera todos. El criterio se elige antes de analizar; esta comparación no es sensibilidad de BLAST. Para criterio ≥ 8 y semilla 5, solo pasa el candidato idéntico. Por tanto, recuperación 1/3 y dos falsos negativos respecto al criterio de score, no respecto a homología.
+
+Usa una consulta de control AAAA contra CCCC, score local 0. Si se evalúa un filtro en una colección de control, declara TP (relevantes recuperados), FP (no relevantes recuperados), FN (relevantes omitidos) y TN (no relevantes excluidos). Sensibilidad se define $TP/(TP+FN)$ cuando el denominador es positivo; especificidad $TN/(TN+FP)$ cuando hay negativos. La colección pequeña y fabricada no ofrece estimación generalizable.
+
 ### 8. Aplicación y límites
 
 En comparación de genes y proteínas reales, base de datos, isoformas, ortología, anotación, repetición, calidad y referencia afectan los resultados. No inferir diagnóstico, causalidad, especificidad de receptor ni función clínica. Este módulo prepara el procesamiento de lecturas de M08 y la genómica de M09, no sustituye las puertas biomédicas.
+
+Aplicación hipotética: seleccionar fragmentos para un estudio de conservación en una familia de proteínas de señalización. El candidato de segmento local (score 8, identidad 100 %, cobertura consulta 66,7 %, sujeto 50 %) y el de deleción (score 8, identidad 83,3 %, coberturas 100 %) empatan por score pero aportan preguntas distintas: dominio compartido frente a región completa con hueco. El control genera score 2 con identidad 100 % sobre una sola base, ilustrando por qué no se prioriza identidad sin cobertura.
+
+La tabla del laboratorio conserva los cuatro candidatos, incluso descartados por la heurística. Para cada unión entre fuentes registra versión y clave (U01), verifica orientación y coordenadas (U02–U03), compara exacto y heurístico, y solo después decide si incorporar alineamiento múltiple y perfil. Exige evidencia estadística de fondo y evidencia estructural/funcional independiente; no realices diagnóstico ni clasificación de antígenos. Los resultados son un benchmark didáctico artificial, no una búsqueda sobre genes reales.
 
 ### 9. Transferencia
 
@@ -100,6 +108,15 @@ Introduce una cadena que no comparte ninguna letra con la consulta AAAA y compar
 <summary>Solución razonada</summary>
 
 Con CCCC, global cuatro discrepancias da −4, local vacío da 0. Verifica parámetros y salida. El resultado demuestra cómo responde el algoritmo al control artificial; no demuestra ausencia de relación biológica en datos reales.
+
+</details>
+
+**Control adicional.** Para score local ≥ 8 y semilla de longitud 5, indica qué se recupera y qué se pierde.
+
+<details>
+<summary>Solución razonada</summary>
+
+Solo identidad; se omiten deleción y segmento local. Sensibilidad respecto a criterio artificial 1/3; no es una tasa de homología.
 
 </details>
 

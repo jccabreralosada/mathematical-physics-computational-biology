@@ -2,7 +2,7 @@
 id: "M07.U04.L02"
 title: "Smith–Waterman: alineamiento local y medidas"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -42,7 +42,7 @@ Una proteína puede compartir un dominio (región estructural o funcional) con o
 
 El alineamiento local permite prefijos y sufijos no alineados sin penalización. Si todos los pares y huecos empeoran el score, el óptimo puede ser vacío con valor cero. No confundir esto con igualdad biológica ni ausencia demostrada de homología.
 
-![Matriz de Smith–Waterman para TAC frente a ACG, resaltando reinicio y máximo.](../../../assets/m07/l08.png){fig-alt="Matriz de Smith–Waterman para TAC frente a ACG, resaltando reinicio y máximo."}
+![Matriz de Smith–Waterman para TAC frente a ACG, con celdas del traceback enmarcadas, desde el reinicio hasta el máximo.](../../../assets/m07/l08.png){fig-alt="Matriz de Smith–Waterman para TAC frente a ACG, con celdas del traceback enmarcadas, desde el reinicio hasta el máximo."}
 
 ## Nivel riguroso
 
@@ -81,6 +81,10 @@ Si el alineamiento tiene $k$ columnas y $c$ coincidencias exactas, identidad seg
 
 ## Nivel avanzado
 
+Otra convención posible calcula identidad excluyendo columnas con hueco: si hay cuatro coincidencias, una discrepancia y dos huecos, identidad por todas las siete columnas es $4/7$, mientras por cinco pares de letras es $4/5$. No son resultados contradictorios, sino denominadores diferentes. Reportar también coordenadas y longitudes originales.
+
+El espacio de soluciones locales contiene el alineamiento global completo si se puntúa con el mismo criterio lineal; por eso score local ≥ score global, no al revés. La cobertura local puede ser menor. Con puntuación negativa para huecos, no mejora un óptimo local empezar ni terminar con hueco; entre regiones positivas sí se pueden tolerar huecos.
+
 ### 7. Comparación de puntuaciones
 
 Una matriz de sustitución como BLOSUM asigna puntuaciones dependientes de pares de aminoácidos observados en familias conservadas. PAM y BLOSUM tienen construcciones distintas. No comparar scores crudos obtenidos con parámetros diferentes. Para DNA puede bastar un esquema simple de ejemplo. Alineamiento local sigue teniendo costo cuadrático para longitudes similares; grandes bases necesitan heurísticas.
@@ -88,6 +92,10 @@ Una matriz de sustitución como BLOSUM asigna puntuaciones dependientes de pares
 ### 8. Aplicación biológica
 
 Una región corta idéntica en secuencias artificiales de receptores inmunitarios no permite inferir reconocimiento del mismo antígeno. Longitud, contexto estructural, evidencia funcional y diversidad importan; B04 estudia repertorios.
+
+Para practicar selección de candidatos, toma consulta artificial ACGTACGT (8 nt). Dos fragmentos ilustrativos son ACGT (4 nt) y ACGTTCGT (8 nt). El modelo local, con +2, −1, −2, obtiene 8 para el primero (4/4 coincidencias, cobertura consulta 4/8 y sujeto 4/4) y 13 para el segundo (7/8 coincidencias y cobertura 1 en ambos). Un ranking por porcentaje de identidad prefiere el primero, pero un ranking por cobertura y score prefiere el segundo.
+
+El primero puede empatar en más de una ubicación (motivo repetido); no se asigna lugar único basándose en ese traceback. Una cadena sin letras compartidas con consulta AAAA, por ejemplo CCCC, da score local cero. La inversión de consulta/sujeto conserva score en este esquema, aunque cambia referencia de intervalos. Para inferir similitud de dominios se necesitan secuencias proteicas, matrices apropiadas, fondo estadístico y verificación independiente; estas cadenas son ADN sintético y no reproducen un receptor.
 
 ### 9. Transferencia
 
@@ -111,6 +119,15 @@ Si query tiene 100 bases y el segmento local de 10 bases tiene 10 coincidencias 
 <summary>Solución razonada</summary>
 
 Identidad local 100 % sobre 10 columnas, cobertura query 10 %. Faltan cobertura de subject, score, parámetros y evidencia estadística; no afirmar identidad completa.
+
+</details>
+
+**Control adicional.** Si un hit de 20 letras cubre una consulta de 80 y un sujeto de 40, ¿qué coberturas tiene sin huecos?
+
+<details>
+<summary>Solución razonada</summary>
+
+20/80=25 % y 20/40=50 %. Sin identidad, parámetros y fondo no se puede juzgar relevancia.
 
 </details>
 

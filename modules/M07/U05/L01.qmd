@@ -2,13 +2,13 @@
 id: "M07.U05.L01"
 title: "BLAST, puntuaciones y significación estadística"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M07.U04.L02"]
 objectives: [{"id": "M07.U05.L01.O01", "level": "fundamental", "critical": true, "description": "Explicar búsqueda semilla-extensión y programas BLAST"}, {"id": "M07.U05.L01.O02", "level": "rigorous", "critical": true, "description": "Interpretar E-value, bit score, identidad y cobertura"}, {"id": "M07.U05.L01.O03", "level": "advanced", "critical": false, "description": "Comparar búsqueda exacta y heurística sin inferir función"}]
-sources: ["blast_glossary", "blast_faq", "xiong2006"]
+sources: ["blast_glossary", "blast_faq", "karlin1990", "xiong2006"]
 assets: ["assets/m07/l09.png"]
 labs: ["M07.LAB05"]
 disease_gates: []
@@ -48,7 +48,7 @@ blastn compara nucleótidos con nucleótidos, blastp proteína con proteína; bl
 
 ### 3. Estadística de alineamientos
 
-En el modelo clásico de puntuaciones locales bajo fondo aleatorio, la cantidad esperada de segmentos con puntuación al menos $S$ se aproxima por
+En el modelo clásico de puntuaciones locales sin huecos bajo fondo aleatorio, la cantidad esperada de segmentos con puntuación al menos $S$ se aproxima por
 
 $$
 E\approx Kmn\exp(-\lambda S),
@@ -76,6 +76,10 @@ El laboratorio compara un query artificial con una base de tres cadenas mediante
 
 ## Nivel avanzado
 
+La aproximación de Karlin–Altschul supone secuencias aleatorias con distribución especificada, puntuación media negativa de pares aleatorios y posibilidad de score positivo. Las constantes dependen de ese sistema; para el caso con huecos requieren calibración. Por ejemplo, fondo uniforme de cuatro letras, +2/−1: el score medio de un par independiente es $2/4-3/4=-0,25$. Cambiar composición puede invalidar el fondo. La figura ilustra cómo una base diez veces mayor desplaza E una década; no muestra resultados de un servidor real.
+
+Si se dispone de E, no es necesario aproximar la probabilidad con E cuando éste es grande: para E=1 se obtiene $1-e^{-1}\approx0,632$ bajo Poisson; E puede superar 1, una probabilidad no. Un umbral por búsqueda no controla por sí solo la multiplicidad entre consultas. Para 100 búsquedas con E=0,001 en cada una, el número esperado total de coincidencias fortuitas es 0,1 bajo los supuestos, sin necesidad de independencia entre las búsquedas para sumar esperanzas.
+
 ### 7. Lectura de resultados
 
 Una tabla de hits debe distinguir acceso, score crudo, bit score, E, identidad, longitud alineada y cobertura. Una coincidencia en una región repetitiva puede no ser específica. Ordenar solo por identidad ignora longitud, y elegir por E no demuestra función. Verificar alineamiento y anotación del sujeto; no confundir percent identity con porcentaje de homología.
@@ -84,13 +88,25 @@ Una tabla de hits debe distinguir acceso, score crudo, bit score, E, identidad, 
 
 Una secuencia sintética similar a un motivo no identifica antígeno, enfermedad ni mecanismo. Los datos artificiales permiten evaluar algoritmo sin autorización de uso de datos clínicos.
 
+En un catálogo ficticio de fragmentos asociados a familias de proteínas, se desea priorizar candidatos para revisar, no determinar su función. Considera scores normalizados ilustrativos (no producidos por BLAST), consulta efectiva 100 y base efectiva 100 000:
+
+| Candidato | Bits | E aproximado |
+|---|---:|---:|
+| X | 20 | 9,54 |
+| Y | 30 | 0,00931 |
+| Z | 40 | 0,00000909 |
+
+Con criterio ilustrativo E ≤ 0,01 se revisan Y y Z. Si la base se hace diez veces mayor, Y pasa a 0,0931 y no supera el criterio, mientras Z sí. El tamaño de la base afecta prioridad aunque la puntuación del alineamiento no cambie. Este cálculo supone longitudes efectivas fijas y los bits dados; no predice resultados de búsqueda.
+
+Como control algorítmico, el query ACGTAC del proyecto y el candidato TTTTTT no comparten palabra exacta de longitud 3 pero el score local es 2. Evalúa el filtro pedagógico frente al óptimo exacto y usa secuencias idénticas como control positivo. No extrapolar a sensibilidad de BLAST real ni a anotación funcional.
+
 ### 9. Transferencia
 
 Buscar múltiples secuencias relacionadas es un paso previo posible a MSA; la selección de hits condiciona perfiles, filogenia y anotación. Registra criterios de inclusión y evita muestreo excesivo de una familia.
 
 ### 10. Lecturas y evidencia
 
-[@blast_glossary] · [@blast_faq] · [@xiong2006]. Ejemplos y figuras originales; las referencias fundamentan y permiten ampliar el tema.
+[@blast_glossary] · [@blast_faq] · [@karlin1990] · [@xiong2006]. Ejemplos y figuras originales; las referencias fundamentan y permiten ampliar el tema.
 
 ## Práctica y cierre
 
@@ -106,6 +122,15 @@ Con mismo score y base diez veces mayor, ¿qué cambia en E? ¿Por qué una coin
 <summary>Solución razonada</summary>
 
 E aumenta aproximadamente diez veces. Una coincidencia corta puede ocurrir por azar más a menudo; considerar longitud, cobertura, composición y estadística.
+
+</details>
+
+**Control adicional.** ¿Qué E se obtiene a 30 bits, m=100 y n=1 000 000?
+
+<details>
+<summary>Solución razonada</summary>
+
+100 millones dividido por dos elevado a 30, aproximadamente 0,0931. No es probabilidad de resultado falso.
 
 </details>
 

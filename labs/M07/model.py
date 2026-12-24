@@ -189,6 +189,15 @@ def column_stats(col):
     cnt=Counter(c for c in col if c!='-');n=sum(cnt.values())
     return {'coverage':n/len(col),'entropy':-sum((v/n)*log(v/n) for v in cnt.values()) if n else None}
 
+def p_distance(x,y,include_gaps=False):
+    """Pairwise p-distance on an already aligned canonical DNA + gap pair."""
+    x,y=sequence(x,True),sequence(y,True)
+    if len(x)!=len(y) or 'N' in x+y:
+        raise ValueError("Aligned canonical DNA required")
+    pairs=[(a,b) for a,b in zip(x,y) if (a,b)!=('-','-')
+           and (include_gaps or '-' not in (a,b))]
+    return (sum(a!=b for a,b in pairs),len(pairs))
+
 def pssm(msa,alpha=1):
     if alpha<=0: raise ValueError("Positive pseudocount")
     out=[]
@@ -208,13 +217,17 @@ def scan_profile(motif,s):
 PI=(.5,.5)
 TRANS=((.8,.2),(.3,.7))
 EMIT=({'A':.75,'G':.25},{'A':.25,'G':.75})
-def hmm(obs,pi=PI,trans=TRANS,emit=EMIT):
-    """Short HMM; ordinary probabilities, no scaling; all states emit."""
+def _validate_hmm(obs,pi,trans,emit):
     k=len(pi)
     if not obs or len(trans)!=k or len(emit)!=k or any(len(r)!=k for r in trans): raise ValueError("Dimensions")
     rows=[pi,*trans,*(tuple(r.values()) for r in emit)]
     if any(any(not 0<=v<=1 for v in row) or abs(sum(row)-1)>1e-10 for row in rows): raise ValueError("Probability rows")
     if any(c not in r for c in obs for r in emit): raise ValueError("Unknown observation")
+    return k
+
+def hmm(obs,pi=PI,trans=TRANS,emit=EMIT):
+    """Short HMM; ordinary probabilities, no scaling; all states emit."""
+    k=_validate_hmm(obs,pi,trans,emit)
     f=[pi[j]*emit[j][obs[0]] for j in range(k)];v=f[:];parents=[]
     for c in obs[1:]:
         f=[emit[j][c]*sum(f[i]*trans[i][j] for i in range(k)) for j in range(k)]
@@ -225,9 +238,32 @@ def hmm(obs,pi=PI,trans=TRANS,emit=EMIT):
     for bp in reversed(parents): path.append(bp[path[-1]])
     return sum(f),v[end],tuple(reversed(path))
 
+def scaled_forward(obs,pi=PI,trans=TRANS,emit=EMIT):
+    """Log likelihood and final filtering probabilities; no silent states."""
+    k=_validate_hmm(obs,pi,trans,emit)
+    f=[pi[j]*emit[j][obs[0]] for j in range(k)]
+    score=0.0
+    for t,c in enumerate(obs):
+        if t:
+            f=[emit[j][c]*sum(f[i]*trans[i][j] for i in range(k)) for j in range(k)]
+        factor=sum(f)
+        if factor==0:
+            return float('-inf'),None
+        score+=log(factor)
+        f=[v/factor for v in f]
+    return score,tuple(f)
+
 def rmsd(a,b):
     if not a or len(a)!=len(b) or any(len(x)!=3 for x in [*a,*b]): raise ValueError("3D correspondence required")
     return sqrt(sum(sum((x-y)**2 for x,y in zip(r,s)) for r,s in zip(a,b))/len(a))
+
+def centered_rmsd(a,b):
+    """Translation-only optimal RMSD with correspondence fixed."""
+    rmsd(a,b)  # validate shape
+    def center(points):
+        mean=[sum(r[j] for r in points)/len(points) for j in range(3)]
+        return [tuple(v-c for v,c in zip(r,mean)) for r in points]
+    return rmsd(center(a),center(b))
 
 FASTA=">query\nACGTAC\n>identical\nACGTAC\n>deletion\nACGAC\n>local\nTTACGTGG\n>control\nTTTTTT\n"
 def project(gap=-2,k=3):

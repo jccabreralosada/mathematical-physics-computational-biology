@@ -17,7 +17,7 @@ title: "Perfiles, motivos y modelos ocultos de Markov"
 
 ## Síntesis y transferencia
 
-Distinguir motivo, dominio y familia; Derivar puntuación log-odds con pseudoconteos; Evaluar un motivo frente a fondo e interpretar límites; Formular estados, transiciones y emisiones; Derivar algoritmos forward y Viterbi; Interpretar un HMM de perfil y distinguir inferencia. Verifica los ejercicios y realiza la práctica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+Distinguir motivo, dominio y familia; Derivar puntuación log-odds con pseudoconteos; Evaluar un motivo frente a fondo e interpretar límites; Formular estados, transiciones y emisiones; Derivar algoritmos forward y Viterbi; Interpretar un HMM de perfil y distinguir inferencia. Calibra el perfil sobre ventanas de fondo, separa probabilidad marginal, camino máximo y estados posteriores. Verifica los ejercicios y realiza la práctica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
 <!-- study-navigation:start -->
 

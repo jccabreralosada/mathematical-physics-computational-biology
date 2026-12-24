@@ -2,7 +2,7 @@
 id: "M07.U04.L01"
 title: "Needleman–Wunsch: alineamiento global"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -42,7 +42,7 @@ Alinear es establecer correspondencias entre posiciones de dos secuencias permit
 
 Sean $x=x_1\ldots x_m$, $y=y_1\ldots y_n$. Cada columna recibe $s(a,b)$ para dos residuos o penalización $g<0$ para un hueco. No se admite hueco con hueco. Ejemplo con coincidencia +2, discrepancia −1 y hueco −2: AC frente a A– suma cero. La identidad es fracción de coincidencias exactas; similitud puede incluir sustituciones favorables. Definir denominador (columnas alineadas o posiciones comparables).
 
-![Matriz de Needleman–Wunsch para AC frente a AG, con trayectoria óptima.](../../../assets/m07/l07.png){fig-alt="Matriz de Needleman–Wunsch para AC frente a AG, con trayectoria óptima."}
+![Matriz de Needleman–Wunsch para AC frente a AG, con celdas de una trayectoria óptima enmarcadas.](../../../assets/m07/l07.png){fig-alt="Matriz de Needleman–Wunsch para AC frente a AG, con celdas de una trayectoria óptima enmarcadas."}
 
 ## Nivel riguroso
 
@@ -84,9 +84,34 @@ En el laboratorio, `align('AC','AG')` devuelve score, alineamientos y matriz. Re
 
 Huecos largos pueden representar un evento de inserción/deleción, no varios independientes. Una penalización afín distingue apertura y extensión: para longitud k, costo negativo de apertura más (k−1) extensiones. Se necesitan estados separados para terminar en par de letras, hueco en x o en y y transiciones coherentes. El modelo lineal de esta práctica no implementa afín; la elección de costo cambia el óptimo. Para obtener solo el score, bastan dos filas; reconstruir la trayectoria requiere estrategia adicional.
 
+Para huecos lineales, la longitud $k$ cuesta $kg$. Con apertura $o<0$ y extensión $e<0$, el costo afín es $o+(k-1)e$. Por ejemplo, con $o=-4,e=-1$, tres huecos contiguos cuestan −6, frente a −12 para tres huecos separados. Eso penaliza el número de bloques sin afirmar que éstos correspondan a hechos evolutivos.
+
+Una variante afín (sin transición directa de hueco en x a hueco en y) usa $M$ para última columna de dos letras, $D$ para letra de x frente a hueco de y, $I$ para el caso opuesto:
+
+$$
+\begin{aligned}
+M_{ij}&=s(x_i,y_j)+\max(M_{i-1,j-1},D_{i-1,j-1},I_{i-1,j-1}),\\
+D_{ij}&=\max(M_{i-1,j}+o,D_{i-1,j}+e),\\
+I_{ij}&=\max(M_{i,j-1}+o,I_{i,j-1}+e).
+\end{aligned}
+$$
+
+Inicializa $M_{00}=0$, $D_{i0}=o+(i-1)e$ para $i>0$, $I_{0j}=o+(j-1)e$ para $j>0$, y los demás estados de borde en $-\infty$. El máximo de los tres estados finales es el score. Se demuestra por inducción clasificando la última columna y si abre o prolonga un bloque. Con estos estados se excluyen huecos opuestos consecutivos; otros esquemas pueden permitirlos. Esta variante no está implementada en el notebook: se evalúan alineamientos lineales y se calcula el costo afín de bloques como contraste, no como óptimo afín.
+
 ### 8. Aplicación biológica
 
 Dos fragmentos sintéticos de una región codificante pueden compararse globalmente. Un hueco de longitud no múltiplo de tres puede ser incompatible con una traducción alineada sin desplazamiento de marco; un alineamiento de nucleótidos no prueba que ese hueco exista biológicamente.
+
+Supón dos amplicones artificiales de la misma región exónica, en orientación y marco conocidos: referencia ATGAACTTT y candidato ATGTTT. Con +2, −1, −2, una reconstrucción óptima es:
+
+```text
+ATGAACTTT
+ATG---TTT
+```
+
+Seis coincidencias, tres huecos, score 6; identidad por columna $6/9$ y cobertura de ambas secuencias 1 (los extremos se incluyen). Aquí el segmento AAC ausente corresponde a un codón completo, por lo que la traducción hipotética pasa de M-N-F a M-F sin cambiar marco. Si el segundo amplicón fuese ATGACTTT, se obtiene un hueco y ocho coincidencias, score 14; una deleción de una base, si fuera real, alteraría la lectura por tripletes a partir del evento. El score mayor del segundo no significa efecto biológico menor.
+
+Controles: invertir las dos entradas conserva score con puntuación simétrica; una secuencia idéntica de longitud 9 da 18. Comprueba orientación, coordenadas, calidad y traducción en marco; una repetición puede ofrecer varios huecos equivalentes. No se han obtenido ni analizado lecturas de individuos ni se infiere una variante patógena.
 
 ### 9. Transferencia
 
@@ -110,6 +135,15 @@ Calcula la matriz para AG frente a G con +2, −1, −2 y reconstruye un alineam
 <summary>Solución razonada</summary>
 
 Primera fila 0,−2; segunda −2,−1; tercera −4,0. Alineamiento AG/–G puntúa 0. Quitar huecos recupera AG y G.
+
+</details>
+
+**Control adicional.** Con apertura −4 y extensión −1, compara un bloque de cuatro huecos frente a dos bloques de dos.
+
+<details>
+<summary>Solución razonada</summary>
+
+Un bloque cuesta −7, dos cuestan −10. El costo depende de continuidad, no solo del número de posiciones.
 
 </details>
 

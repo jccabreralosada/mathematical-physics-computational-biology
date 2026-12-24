@@ -13,7 +13,7 @@ bibliography: "../../references/references.bib"
 
 ## Lectura principal
 
-- Xiong, *Essential Bioinformatics* (2006), capítulo 2 (pp. 14–18: archivos, anotación y propagación de errores), capítulos 3–7 y 12: alineamiento, búsqueda, perfiles, motivos, estructura [@xiong2006]. Es un texto histórico; la sintaxis de formatos y herramientas se comprueba en especificaciones actuales.
+- Xiong, *Essential Bioinformatics* (2006), capítulo 2 (pp. 14–18: archivos, anotación y propagación de errores), cap. 3 pp. 34–40 (alineamiento y programación dinámica), cap. 4 pp. 52–56 (búsqueda), cap. 5 pp. 63–68 (MSA), cap. 6 pp. 75–82 (perfiles y HMM), cap. 7 pp. 86–88 (motivos), cap. 12 pp. 173–177 y 181–183 (estructura y métodos) [@xiong2006]. Es un texto histórico; la sintaxis de formatos y herramientas se comprueba en especificaciones actuales.
 - Ramsden, Rosalind, Compeau/Pevzner y materiales de Buffalo se mantienen como lectura complementaria curricular; no son requisito de acceso ni se afirma cotejo completo.
 
 ## Fuentes abiertas y localizadores
@@ -35,11 +35,13 @@ bibliography: "../../references/references.bib"
 - [Pairwise sequence alignment](https://www.ebi.ac.uk/training/online/courses/guide-to-sequence-analysis-tools/sequence-alignment/pairwise-sequence-alignment/): consulta por tema y especificación [@ebi_pairwise].
 - [A general method applicable to the search for similarities in the amino acid sequence of two proteins (1970)](https://doi.org/10.1016/0022-2836(70)90057-4): consulta por tema y especificación [@nw1970].
 - [Identification of common molecular subsequences (1981)](https://doi.org/10.1016/0022-2836(81)90087-5): consulta por tema y especificación [@sw1981].
+- Karlin y Altschul (1990), modelo de puntuaciones y significación [@karlin1990].
 - [BLAST Glossary](https://www.ncbi.nlm.nih.gov/books/NBK62051/): consulta por tema y especificación [@blast_glossary].
 - [BLAST Frequently Asked Questions](https://blast.ncbi.nlm.nih.gov/doc/blast-help/FAQ.html): consulta por tema y especificación [@blast_faq].
 - [Multiple sequence alignment](https://www.ebi.ac.uk/training/online/courses/guide-to-sequence-analysis-tools/sequence-alignment/multiple-sequence-alignment/): consulta por tema y especificación [@ebi_msa].
 - [What are HMMs? Protein classification](https://www.ebi.ac.uk/training/online/courses/protein-classification-intro-ebi-resources/what-are-protein-signatures/signature-types/what-are-hmms/): consulta por tema y especificación [@ebi_hmm].
 - [Guide to Understanding PDB Data: PDBx/mmCIF](https://pdb101.rcsb.org/learn/guide-to-understanding-pdb-data/): consulta por tema y especificación [@pdb101].
+- [EMBL-EBI: validación de modelos AlphaFold](https://www.ebi.ac.uk/training/online/courses/analysing-evaluating-macromolecular-models/global-quality-assessment/key-global-validation-metrics/metrics-based-on-experimental-data-fit/key-things-alphafold/): pLDDT, PAE y ausencia de ajuste experimental directo [@ebi_af_validation].
 - [AlphaFold Protein Structure Database FAQ](https://www.alphafold.ebi.ac.uk/faq): consulta por tema y especificación [@alphafold_docs].
 
 ## Referencias

@@ -2,7 +2,7 @@
 id: "M07.U06.L01"
 title: "Motivos, PSSM y perfiles estadísticos"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -76,6 +76,10 @@ Desplaza una ventana de longitud del motivo y calcula score; conserva posición,
 
 ## Nivel avanzado
 
+La probabilidad de fondo debe declarar composición. Para el patrón A[CG]T con probabilidades $q_A=q_T=0,1$, $q_C=q_G=0,4$, la probabilidad de una ventana es $0,1\times0,8\times0,1=0,008$, frente a 0,03125 con fondo uniforme. En 98 ventanas se esperan 0,784 frente a 3,0625 coincidencias. Contar ventanas no equivale a calcular la probabilidad de al menos una: solapamiento genera dependencia.
+
+El PSSM de las tres secuencias ACT, AGT y CCT, suavizado con 1, da en segunda posición C,C,G, peso de C 0,778; en tercera T,T,T, peso de T $\log_2(16/7)\approx 1,193$. La puntuación de ACT es suma de los tres pesos, aproximadamente 2,748 bits. En la figura cada casilla contribuye una sola vez por posición; el color no es una probabilidad.
+
 ### 7. Limitación de independencia
 
 Un perfil de emisión por posición fija no representa dependencia entre posiciones ni huecos variables. Un HMM de perfil puede modelar coincidencia, inserción y deleción mediante estados. Un logo de secuencia visualiza frecuencias/información, no reemplaza el modelo estadístico ni demuestra causalidad.
@@ -83,6 +87,10 @@ Un perfil de emisión por posición fija no representa dependencia entre posicio
 ### 8. Aplicación biológica
 
 Los motivos de proteína pueden ser compatibles con unión o localización, pero suelen necesitar contexto estructural y evidencia funcional. Un motivo en una secuencia sintética no demuestra especificidad inmunitaria. Bases de firmas como InterPro y Pfam organizan evidencia de familias y dominios.
+
+Para evaluar un perfil sintético de una familia de fragmentos reguladores, toma el PSSM anterior (ACT, AGT, CCT). El score de ACT es aproximadamente 2,748, de AGT 2,163 y de TTT −0,422. Umbral ilustrativo de 2,5: ACT pasa, AGT no, TTT no. AGT formó parte del entrenamiento; que se descarte evidencia el compromiso entre cobertura y especificidad, no estima sensibilidad externa.
+
+Enumera las $4^3=64$ ventanas distintas bajo fondo uniforme e independiente. Calcula cuántas pasan el umbral; el resultado es 1 de 64 (ACT). La fracción 0,015625 da un número esperado de 1,53125 ventanas en 98 posiciones bajo dicho fondo. El control no mide probabilidad de función; para evaluar un motivo real se requiere fondo comparable, secuencias fuera del entrenamiento y ensayo de unión/regulación. En ADN considera la hebra inversa sin duplicar palíndromos. Si cambia el fondo o pseudoconteo, recalibra el umbral.
 
 ### 9. Transferencia
 
@@ -106,6 +114,15 @@ Con la columna A,A,C y pseudoconteo 1, verifica que 3/7+2/7+1/7+1/7=1 y que A pe
 <summary>Solución razonada</summary>
 
 Con cero, las demás letras tienen probabilidad cero y log-odds menos infinito. Con 1, G=5/8 y cada otra=1/8; las probabilidades son finitas. El ajuste depende de datos y supuesto de fondo.
+
+</details>
+
+**Control adicional.** Si se baja el umbral de 2,5 a 2 bits, ¿qué sucede al ejemplo AGT?
+
+<details>
+<summary>Solución razonada</summary>
+
+Pasa porque 2,163 ≥ 2. Debe recalcularse también la tasa de fondo: más señales pueden ser falsas coincidencias.
 
 </details>
 
