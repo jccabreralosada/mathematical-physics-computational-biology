@@ -25,14 +25,32 @@ $p=\frac{72+48}{200}=0,6$. Esperados 36,48,16. Para selección $q=0,6$: contribu
 
 </details>
 
+**Controles cuantitativos U01.** Con `hardy_conditional(4,2)` reconstruye las masas exactas de cero y dos heterocigotos; compara con el resultado asintótico sin usar éste para muestras pequeñas. Recalcula p y H para 25/50/25 frente a 30/40/30 y comprueba que sesgo de llamada puede preservar p. Con los supervivientes 40/90/30 calcula p de gametos y compara con el control 40/80/40.
+
+<details>
+<summary>Solución y criterio</summary>
+
+Masas 1/7 y 6/7, suma uno. En el sesgo de llamada p=0,5, H pasa de 0,5 a 0,4, F=0,2; en supervivencia p pasa de 0,5 a 0,53125, control neutro 0,5. El cambio de H no es cambio obligatorio de p. El caso de selección presupone igual contribución de cada superviviente. Comprueba con la recurrencia y registra incertidumbre y alternativas.
+
+</details>
+
 ## Práctica 2. Deriva y flujo
 
-Simula 200 trayectorias con $p0=0,5$, $N=20$, 20 generaciones, semillas 0–199. La semilla es la entrada inicial del generador pseudoaleatorio. Calcula media p y H en generación 20 y contrasta con 0,5 y 0,5·(1−1/40)²⁰. Cada trayectoria es réplica computacional independiente por semilla; no paciente ni población observada. Repite $N=200$. Para $p=0,2$, fuente 0,8, $m=0,1$, calcula p1.
+Simula 200 trayectorias con $p_0=0,5$, $N=20$, 20 generaciones, semillas 0–199. La semilla es la entrada inicial del generador pseudoaleatorio. Calcula media p y H en generación 20 y contrasta con 0,5 y 0,5·(1−1/40)²⁰. Cada trayectoria es réplica computacional independiente por semilla; no paciente ni población observada. Repite $N=200$. Para $p=0,2$, fuente 0,8, $m=0,1$, calcula p1.
 
 <details>
 <summary>Comprobación</summary>
 
-$p1=(1-0,1)\cdot 0,2+0,1\cdot 0,8=0,26$. Al simular, la media de p se aproxima a 0,5 pero no es exactamente 0,5. H esperado es 0,3013 para $N=20$ y 0,4756 para $N=200$; diferencia estocástica esperable. Semillas distintas cambian realizaciones. En extremos $p=0$ o 1 no hay fluctuación.
+$p_1=(1-0,1)\cdot 0,2+0,1\cdot 0,8=0,26$. Al simular, la media de p se aproxima a 0,5 pero no es exactamente 0,5. H esperado es 0,3013 para $N=20$ y 0,4756 para $N=200$; diferencia estocástica esperable. Semillas distintas cambian realizaciones. En extremos $p=0$ o 1 no hay fluctuación.
+
+</details>
+
+**Controles cuantitativos U02.** Calcula con `drift_distribution(.5,2,2)` la absorción exacta, verifica conservación de masa y simetría. Para los 200 sorteos por tamaño, calcula el error estándar de H y compara con la esperanza. Con `flower_overlap`, analiza las distribuciones de campo y ambiente común de U02.L02, incluyendo controles idéntico y disjunto. Calcula el índice de estructura de los dos loci ficticios.
+
+<details>
+<summary>Solución y criterio</summary>
+
+Absorción a dos pasos 0,33203125, no probabilidad eventual de fijación. N=20: H=0,31210, EE=0,01349; N=200: H=0,47502, EE=0,00241, diferencias respecto a teoría menores que un EE. Solapamientos 0,2 y 0,9; extremos 1 y 0. Los dos loci dan índices 0,04 y 0,64. Ni fenología ni diferenciación de un único locus prueban aislamiento reproductivo; especifica datos independientes requeridos.
 
 </details>
 

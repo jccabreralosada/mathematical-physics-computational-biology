@@ -70,6 +70,15 @@ El paréntesis equivale a $\sum_i w_i(p_i-\bar p)^2$, no negativo. Se prueba el 
 ### 5. Discrepancia entre modelo y observación
 La discrepancia de Pearson suma $\frac{(O-E)^2}{E}$ por categoría con esperado positivo. Para 45,30,25 frente a 36,48,16: $81/36+324/48+81/16=14,0625$. No es probabilidad ni diagnóstico. Bajo muestreo independiente, esperados suficientemente grandes y nulo correcto, la referencia asintótica para dos alelos con p estimado tiene un grado de libertad: tres conteos menos una restricción de suma y un parámetro ajustado. La justificación asintótica se reserva a M05/A02; en variantes raras conviene un método exacto. Datos faltantes, errores de genotipado y parentesco alteran interpretación.
 
+**Prueba exacta condicionada al número de copias.** Bajo unión aleatoria y muestreo independiente de $N$ diploides, condicionar al total $K$ de copias A hace equiprobables las $\binom{2N}{K}$ asignaciones de A a las posiciones de los cromosomas. Sea $h$ el número de heterocigotos, $a=(K-h)/2$ y $b=N-a-h$ los números de AA y aa. Los valores admisibles de $h$ tienen la misma paridad que $K$, satisfacen $0\le h\le\min(K,2N-K)$ y producen enteros no negativos. Hay $N!/(a!h!b!)$ formas de distribuir genotipos y dos órdenes para cada heterocigoto, de donde
+
+$$
+P(H=h\mid K)=
+\frac{N!\,2^h}{a!h!b!\binom{2N}{K}}.
+$$
+
+Para cuatro plantas y dos copias A, $h=0$ tiene 4 asignaciones y $h=2$ tiene 24; el denominador es 28. Si observamos cero heterocigotos, el valor p exacto bilateral por orden de probabilidad suma las masas no mayores que la observada: $1/7$, no una aproximación chi-cuadrado. Esta convención no es idéntica a duplicar una cola. Con alelo monomórfico la distribución está concentrada en cero. La prueba evalúa el modelo de un locus: no separa error técnico, apareamiento, estructura o selección. El método exacto se desarrolla en [Wigginton et al. (2005)](https://csg.sph.umich.edu/abecasis/publications/pdf/Am.J.Hum.Genet.vol.76-pp.887.pdf).
+
 ### 6. Implementación y controles
 El algoritmo toma tres enteros no negativos, valida N positivo, calcula p y el vector de esperados. No redondear antes de calcular discrepancia. Si $p=0$ y solo hay aa, esperados AA/Aa son cero: no dividir por cero. Complejidad constante por locus. Comprueba que esperados suman N y que p reconstruida coincide con la original.
 
@@ -80,6 +89,10 @@ Un modelo con F (exceso de homocigosis respecto al modelo nulo) define $f_{AA}=p
 
 ### 8. Aplicación ómica y puente inmunitario
 Contar reads alternativas (VAF de M03) no equivale a contar alelos de individuos. Para estimar p se requieren llamadas genotípicas y muestras definidas; cobertura, calidad, ploidía y parentesco afectan el modelo de medición. Un filtro que excluye heterocigotos puede crear déficit. En B02 se estudiará cómo loci inmunitarios con muchos alelos requieren vocabulario y métodos adicionales; no inferimos mecanismo clínico desde una frecuencia.
+
+**Caso desarrollado: medir variantes en plantas (datos sintéticos).** Partimos de 100 plantas sin parentesco, conteos genotípicos de referencia 25, 50, 25. La frecuencia de A es 0,5. Un clasificador que confunde diez heterocigotos (cinco con cada homocigoto) produce 30, 40, 30: conserva p, pero $H_{obs}=0,40$ frente a $H_{esp}=0,50$. El exceso aparente de homocigosis, $1-H_{obs}/H_{esp}$, es 0,20 y Pearson suma $25/25+100/50+25/25=4$. Si en lugar de reclasificar se excluyen esos diez registros, N baja a 90 y la heterocigosis observada es $40/90$. No es evidencia de selección; el error depende del verdadero genotipo.
+
+En un ejemplo distinto, tres plantas AA, Aa y aa aportan respectivamente 100, 10 y 10 lecturas; la heterocigota aporta cinco lecturas A. El cociente de lecturas A es $105/120=0,875$, pero el recuento de cromosomas da $3/6=0,5$. Con igual profundidad por planta y lectura equilibrada de las copias, ambos cocientes coinciden en este ejemplo; no en general. Controles: un conjunto ciego de genotipos de referencia para estimar confusión; sensibilidad a cobertura y balance alélico; comparar tasas de exclusión por genotipo y estratificar por población. El denominador depende del estimando y no se puede recuperar información individual descartada a partir del agregado. No son datos experimentales.
 
 ### 9. Transferencia
 Un modelo nulo de independencia también es útil en física o en mezcla de grupos en economía, pero ni los agentes económicos ni los espines son gametos. Una discrepancia no identifica por sí sola cuál hipótesis falla.
@@ -117,6 +130,8 @@ Glosario: gene pool, allele frequency, genotype frequency, heterozygosity, rando
 
 
 ## Referencias
+
+Lectura abierta complementaria: [OpenStax, Biology 2e, §19.1](https://openstax.org/books/biology-2e/pages/19-1-population-evolution) (modelo y frecuencias).
 
 Fuentes de fundamentación: [@bio2] [@klug2006] [@berkeley_evo]. Las lecturas específicas se encuentran en [Bibliografía y recursos](../resources.qmd).
 

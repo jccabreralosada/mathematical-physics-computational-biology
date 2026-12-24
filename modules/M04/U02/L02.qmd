@@ -45,10 +45,18 @@ En especiación alopátrica una barrera espacial reduce intercambio; dos poblaci
 ## Nivel riguroso
 
 ### 3. Modelo mínimo de divergencia y mezcla
-Dos poblaciones con diferencias de frecuencia, p1 y p2, intercambian fracción m simétricamente. Como en U02.L01, $D=p_1-p_2$, $D'=(1-2m)D$. Si $m=0$ D se mantiene bajo mezcla aislada, no implica que deriva y selección se anulen. Para $0<m<1$ magnitud tiende a cero si no aparecen diferencias nuevas. Añadimos un modelo fenomenológico lineal en que después de mezcla ocurren cambios opuestos de magnitud a: $D_{t+1}=(1-2m)D_t+2a$. No es un modelo exacto de selección; vale localmente mientras p1,p2 permanezcan en [0,1]. Para $m>0$, equilibrio $D_*=\frac{a}{m}$. Restar equilibrio: $D_{t+1}-D_*=(1-2m)(D_t-D_*)$. La solución es $D_t=D_*+(D_0-D_*)(1-2m)^t$. Para $0<m<1$ es estable; si a/m supera uno, el equilibrio es incompatible con frecuencias y falla modelo. Por ello, no toda diferencia entre grupos se puede explicar por migración constante.
+Dos poblaciones con diferencias de frecuencia, $p_1$ y $p_2$, intercambian fracción m simétricamente. Como en U02.L01, $D=p_1-p_2$, $D'=(1-2m)D$. Si $m=0$ D se mantiene bajo mezcla aislada, no implica que deriva y selección se anulen. Para $0<m<1$ magnitud tiende a cero si no aparecen diferencias nuevas. Añadimos un modelo fenomenológico lineal en que después de mezcla ocurren cambios opuestos de magnitud a: $D_{t+1}=(1-2m)D_t+2a$. No es un modelo exacto de selección; vale localmente mientras $p_1,p_2$ permanezcan en [0,1]. Para $m>0$, equilibrio $D_*=\frac{a}{m}$. Restar equilibrio: $D_{t+1}-D_*=(1-2m)(D_t-D_*)$. La solución es $D_t=D_*+(D_0-D_*)(1-2m)^t$. Para $0<m<1$ es estable; la media $\bar p=(p_1+p_2)/2$ permanece fija, por lo que reconstruir $p_1=\bar p+D/2$, $p_2=\bar p-D/2$ exige $|D|\le2\min(\bar p,1-\bar p)$ en cada paso, incluido el equilibrio. Si $m=1$, la diferencia respecto del punto fijo oscila y no converge salvo que parta del propio equilibrio. Fuera del intervalo admisible falla la aproximación local. Por ello, no toda diferencia entre grupos se puede explicar por migración constante.
 
 ### 4. Evidencia de aislamiento reproductivo
 En un sistema de plantas hipotético comparamos floración en dos poblaciones. La mera separación de fechas observadas no prueba barrera genética: temperatura y disponibilidad de recursos pueden cambiar fechas. Un jardín común (concepto de diseño comparativo) permite examinar si diferencias persisten en ambiente compartido; progenie y datos de cruzamiento permiten plantear separación heredable. No toda diferencia genética produce aislamiento. Barrera geográfica puede desaparecer y restablecerse flujo.
+
+**Caso desarrollado: fenología como barrera parcial (sintético).** En tres intervalos sucesivos, fracciones de flores abiertas A=(0,7; 0,3; 0), B=(0; 0,2; 0,8). El solapamiento temporal, para distribuciones normalizadas $a_i,b_i$, es
+
+$$
+O=\sum_i\min(a_i,b_i)=1-\frac12\sum_i|a_i-b_i|.
+$$
+
+La identidad resulta de $2\min(a,b)=a+b-|a-b|$ y cada suma es uno. En campo $O=0,2$. En ambiente común hipotético A=(0,2; 0,6; 0,2) y B=(0,2; 0,5; 0,3) dan $O=0,9$. Los controles idéntico y disjunto dan uno y cero. La diferencia apoya una hipótesis ambiental, pero todavía no identifica la fracción heredable ni mide la probabilidad de reproducción: la abundancia de polinizadores y compatibilidad importan. Comparar replicaciones, dispersión individual, supervivencia/fertilidad de descendencia y marcadores independientes; no se propone ni ejecuta un experimento real.
 
 ### 5. Diversidad dentro y entre poblaciones
 Definimos $H_S=\sum_i w_i2p_i(1-p_i)$ y $H_T=2\bar p(1-\bar p)$; cuando $H_T>0$, índice ilustrativo $F_{ST}=\frac{H_T-H_S}{H_T}$. Por prueba de U01, numerador=2 varianza de p; por no negatividad de $H_S$, $0\le F_{ST}\le1$ en esta definición ideal. Grupos iguales $p=0,2$ y 0,8: $H_S=0{,}32$, $H_T=0{,}5$, $F_{ST}=\frac{0{,}18}{0{,}5}=0{,}36$. Es medida relativa de estructura en un locus, no tasa directa de cruzamiento ni umbral de especie. Estimadores reales deben corregir tamaños y muestreo.
@@ -58,8 +66,12 @@ Una región puede tener historia distinta a otra por recombinación, selección 
 
 ## Nivel avanzado
 
+Para dos grupos del mismo tamaño, dos loci sintéticos con frecuencias (0,6; 0,4) y (0,9; 0,1) tienen $H_T=0,5$ cada uno y $F_{ST}=0,04$ y 0,64 respectivamente. Un locus diferenciado no identifica aislamiento de todo el genoma. Algunos estimadores muestrales de estructura pueden incluso resultar negativos aunque el parámetro ideal no lo sea. Véase [Holsinger y Weir (2009)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4687486/), que distingue parámetros y estimadores de diferenciación.
+
 ### 7. Divergencia molecular y tiempo
 Una distancia genética puede aumentar por acumulación de sustituciones, pero tasa varía entre loci, especies y ramas. Si dos linajes divergen hace t unidades de tiempo y ambos tienen tasa constante r por sitio y tiempo, esperanza de sustituciones por sitio es $d=rt+rt=2rt$, en un modelo aditivo de ramas. Despejar $t=\frac{d}{2r}$ exige tasa calibrada y distancia corregida. Si d es fracción de sitios distintos, no coincide en general con sustituciones acumuladas: cambios repetidos se ocultan. Sin calibración no hay tiempo absoluto identificable.
+
+Si $d=0,04$ sustituciones por sitio (distancia corregida) y cada rama tiene tasa hipotética $10^{-8}$ sustituciones por sitio y año, el tiempo esperado sería dos millones de años. Si la segunda tasa fuese $3\cdot10^{-8}$, manteniendo la primera y la misma distancia, $t=d/(r_1+r_2)$ sería un millón de años. Son escenarios didácticos, no estimaciones de divergencia de especies reales. El reloj no se valida por ajustar una sola distancia; requiere calibración independiente y contraste de tasas.
 
 ### 8. Aplicación al estudio comparado
 Modelos animales y humanos comparten ascendencia y vías conservadas, pero diferencias de secuencia, regulación y contexto tisular pueden cambiar función. Especiación no implica que todos los genes tengan divergencia equivalente. Para investigación biomédica, separar similitud molecular, conservación funcional, fisiología y validez de transferencia. No convertir divergencia en jerarquías de especies o poblaciones humanas.
@@ -100,6 +112,8 @@ Glosario: speciation, reproductive isolation, allopatry, sympatry, introgression
 
 
 ## Referencias
+
+Lectura abierta complementaria: [OpenStax, Biology 2e, §18.2](https://openstax.org/books/biology-2e/pages/18-2-formation-of-new-species).
 
 Fuentes de fundamentación: [@bio2] [@klug2006] [@berkeley_evo]. Las lecturas específicas se encuentran en [Bibliografía y recursos](../resources.qmd).
 

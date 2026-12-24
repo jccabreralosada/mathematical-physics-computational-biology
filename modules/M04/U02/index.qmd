@@ -15,6 +15,8 @@ title: "Deriva, flujo génico y especiación"
 - [Deriva genética y flujo génico](L01.qmd) (120 min)
 - [Especiación y diferenciación](L02.qmd) (120 min)
 
+Contrasta distribución finita y simulación neutral con controles, incertidumbre Monte Carlo, fenología y diferenciación genética.
+
 Reconstruye definiciones y derivaciones sin apuntes, completa ejercicios y contrasta resultados. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
 <!-- study-navigation:start -->

@@ -50,25 +50,42 @@ $$P(K=k\mid p_t)=\binom{2N}{k}p_t^k(1-p_t)^{2N-k}.$$
 Cada patrón con k unos tiene probabilidad $p_t^k(1-p_t)^{2N-k}$ y hay $\binom{2N}{k}$ patrones. $p_{t+1}=\frac{K}{2N}$. Como $E[X_i]=p_t$ y $E[X_i^2]=p_t$, varianza de indicador=$p_t(1-p_t)$. Independencia implica covarianzas cero; sumar y escalar da
 
 $$E[p_{t+1}\mid p_t]=p_t,$$
-$$\mathrm{\operatorname{Var}}(p_{t+1}\mid p_t)=\frac{p_t(1-p_t)}{2N}.$$
+$$\operatorname{Var}(p_{t+1}\mid p_t)=\frac{p_t(1-p_t)}{2N}.$$
 
 Es promedio sobre trayectorias posibles, no conservación exacta en una. Desviación típica $p=0,5$ $N=20$ es $\sqrt{0,25/40}=0,0791$; $N=200$ es 0,025. Tamaño efectivo $N_e$ resume intensidad de deriva bajo un modelo; varía con desigualdad reproductiva, estructura e historia y no necesariamente igual a censo.
 
 ![Seis trayectorias simuladas por panel, semillas 20–25; cada color una realización; N=20 frente a N=200.](../../../assets/m04/drift.png){fig-alt="Seis trayectorias simuladas por panel, semillas 20–25; cada color una realización; N=20 frente a N=200."}
 
 ### 4. Pérdida esperada de diversidad
-Heterocigosis potencial $H_t=2p_t(1-p_t)$ es probabilidad de dos copias independientes distintas. Condicionando en p y usando $E[p_{t+1}^2]=\mathrm{\operatorname{Var}}(p_{t+1})+p_t^2$,
+Heterocigosis potencial $H_t=2p_t(1-p_t)$ es probabilidad de dos copias independientes distintas. Condicionando en p y usando $E[p_{t+1}^2]=\operatorname{Var}(p_{t+1})+p_t^2$,
 
 $$E[H_{t+1}\mid p_t]=2[p_t-p_t^2-p_t(1-p_t)/(2N)]$$
 $$=H_t(1-1/(2N)).$$
 
-Promediando y repitiendo, $E[H_t]=H_0(1-1/(2N))^t$ para N constante. $N=20$ $p0=0,5$, 20 generaciones: $0,5\cdot 0,975^{20}\approx 0,301$. $N=200$ da 0,476. Dos genes del mismo linaje pueden compartir historia; sitios no siempre independientes.
+Promediando y repitiendo, $E[H_t]=H_0(1-1/(2N))^t$ para N constante. $N=20$ $p_0=0,5$, 20 generaciones: $0,5\cdot 0,975^{20}\approx 0,301$. $N=200$ da 0,476. Dos genes del mismo linaje pueden compartir historia; sitios no siempre independientes.
+
+La heterocigosis potencial no equivale necesariamente a la proporción observada de heterocigotos en individuos: requiere el supuesto de unión aleatoria; la extracción de dos copias sin reemplazo también tendría un denominador diferente. De $E[p_t]=p_0$ y $H_t=2(p_t-p_t^2)$ se obtiene
+
+$$
+\operatorname{Var}(p_t)=p_0(1-p_0)-\frac{E[H_t]}{2}.
+$$
+
+Así, la varianza entre poblaciones aumenta mientras cae en promedio la diversidad dentro de cada población. No hay pérdida de la frecuencia media global por deriva neutral.
 
 ### 5. Fijación y pérdida
 Estados 0 y 1 son absorbentes: no pueden abandonarse en este modelo. Para estado interior, probabilidad de saltar a extremo en un paso es $p^{2N}+(1-p)^{2N}>0$. Como estados finitos, mínimo c positivo. Probabilidad de seguir interior tras t pasos ≤$(1-c)^t$, que tiende a cero. Se alcanza extremo casi seguramente. Por iteración de esperanza condicional $E[p_t]=p_0$. Como $p_t$ acotado converge a indicador de fijación, su esperanza límite es probabilidad de fijación (resultado de convergencia acotada que se formaliza en A02). Luego $P(\text{fijación})=p_0$. No implica ventaja.
 
+**Cálculo exacto finito.** Con $N=2$ y $p_0=1/2$, el conteo de A tiene masas $(1,4,6,4,1)/16$ sobre $k=0,1,2,3,4$. La probabilidad de alcanzar un extremo en una generación es $2/16$. En los estados $k=1$ y 3, el próximo salto a cualquiera de los extremos tiene probabilidad $(1^4+3^4)/4^4=82/256$; en $k=2$ vuelve a ser $2/16$. Sumando por probabilidad total, la absorción al segundo paso vale
+
+$$
+\frac{2}{16}+\frac{8}{16}\frac{82}{256}
++\frac{6}{16}\frac{2}{16}=0,33203125.
+$$
+
+Absorción comprende tanto pérdida como fijación. Por simetría la mitad corresponde a fijación en este ejemplo; no confundir la probabilidad a tiempo finito con la eventual (0,5).
+
 ### 6. Migración y solución
-Fracción m de copias de fuente con frecuencia $p_m$. Por probabilidad total $p'=(1-m)p+mp_m$. Restar equilibrio $p_m$: $p'-p_m=(1-m)(p-p_m)$; iterar $p_t=p_m+(p_0-p_m)(1-m)^t$. Con $m=0$ se conserva p; $m=1$ reemplaza todo; $m=0,1$, $p0=0,2$, fuente 0,8, $p1=0,26$. Dos poblaciones intercambian fracción m simétricamente: $p_1'=(1-m)p_1+mp_2$, análogo para 2. Diferencia resulta $(1-2m)(p_1-p_2)$ y media se conserva. $m=1$ intercambia frecuencias completas: la diferencia cambia signo sin disminuir.
+Fracción m de copias de fuente con frecuencia $p_m$. Por probabilidad total $p'=(1-m)p+mp_m$. Restar equilibrio $p_m$: $p'-p_m=(1-m)(p-p_m)$; iterar $p_t=p_m+(p_0-p_m)(1-m)^t$. Con $m=0$ se conserva p; $m=1$ reemplaza todo; $m=0,1$, $p_0=0,2$, fuente 0,8, $p_1=0,26$. Dos poblaciones intercambian fracción m simétricamente: $p_1'=(1-m)p_1+mp_2$, análogo para 2. Diferencia resulta $(1-2m)(p_1-p_2)$ y media se conserva. $m=1$ intercambia frecuencias completas: la diferencia cambia signo sin disminuir.
 
 ## Nivel avanzado
 
@@ -77,6 +94,15 @@ Dado K inicial, repetir 2N sorteos Bernoulli con probabilidad K/(2N), escalar co
 
 ### 8. Interpretación biológica
 Poca diversidad puede deberse a cuello de botella, selección, flujo génico, muestreo, región genómica o ligamiento. Comparar múltiples loci y estructura antes de inferir mecanismo. En datos médicos, muestra sesgada por centro o ascendencia no permite generalizar frecuencia. No inferir función inmune o enfermedad desde fluctuación neutral.
+
+**Caso desarrollado: fragmentación de hábitat de plantas, modelo neutral.** Dos tamaños ideales 20 y 200 diploides, $p_0=0,5$, 20 generaciones y 200 trayectorias por tamaño (semillas 0–199, sorteos independientes por trayectoria). Resultados reproducibles:
+
+| N | Media de p | Media de H | H teórica | EE de media H |
+|---:|---:|---:|---:|---:|
+| 20 | 0,48900 | 0,31210 | 0,30134 | 0,01349 |
+| 200 | 0,49485 | 0,47502 | 0,47558 | 0,00241 |
+
+EE es el error estándar Monte Carlo: desviación típica muestral de los 200 valores finales de H dividida por $\sqrt{200}$. La diferencia respecto de la curva teórica es menor que un EE en ambos casos; no es igualdad exacta. Control: p inicial 0 o 1 permanece constante; la esperanza para t=0 es 0,5; repetir con otras semillas reduce dependencia de una realización. Comparar un flujo $m=0,1$ desde fuente con $p_m=0,8$: si una población local tiene p=0,2, el paso determinista de mezcla da 0,26 antes de muestreo. El modelo ilustra una hipótesis de fragmentación; no permite estimar tamaño efectivo, selección, migración o causa de pérdida de diversidad en poblaciones observadas sin datos adicionales.
 
 ### 9. Analogía física
 La caminata aleatoria M02 comparte eventos aleatorios y varianza, pero posición no acotada en modelo elemental. En deriva p está acotada [0,1] y amplitud depende de p. No hay fuerza mecánica de deriva.
@@ -89,14 +115,14 @@ $N=2$, $p=0,5$. K cuatro ensayos. $P(K=2)=\frac{6}{16}=0,375$; $K=0$ o 4 tiene 1
 ### 11. Ejercicios independientes
 1. $N=50$ $p=0,2$: desviación típica.
 2. $H0=0,4$ $N=10$: esperanza tras dos generaciones.
-3. $p0=0,8$, fuente 0,2, $m=0,25$: p1 y p2.
+3. $p_0=0,8$, fuente 0,2, $m=0,25$: p1 y p2.
 
 <details>
 <summary>Soluciones paso a paso</summary>
 
 1. Varianza=0,2·0,8/100=0,0016; raíz=0,04.
 2. Factor $1-1/20=0,95$; esperanza=0,4·0,95²=0,361.
-3. $p1=0,75\cdot 0,8+0,25\cdot 0,2=0,65$. $p2=0,75\cdot 0,65+0,05=0,5375$. También 0,2+0,6·0,75².
+3. $p_1=0,75\cdot 0,8+0,25\cdot 0,2=0,65$. $p_2=0,75\cdot 0,65+0,05=0,5375$. También 0,2+0,6·0,75².
 
 </details>
 
@@ -114,6 +140,8 @@ Glosario: drift, fixation, bottleneck, founder effect, gene flow, effective popu
 
 
 ## Referencias
+
+Lectura complementaria: [MIT OCW HST.508, lecture 1](https://ocw.mit.edu/courses/hst-508-quantitative-genomics-fall-2005/aad420032640a927d69dc1a8b2a08750_hst508lecture1.pdf), modelo binomial y heterocigosis.
 
 Fuentes de fundamentación: [@bio2] [@klug2006] [@berkeley_evo]. Las lecturas específicas se encuentran en [Bibliografía y recursos](../resources.qmd).
 

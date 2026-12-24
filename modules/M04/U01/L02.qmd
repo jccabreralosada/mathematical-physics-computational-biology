@@ -35,7 +35,7 @@ bibliography: "../../../references/references.bib"
 ## Nivel fundamental
 
 ### 1. Motivación: selección no es intención
-Selección natural es cambio de contribución heredable a generaciones futuras debido a diferencias de éxito reproductivo asociadas con variantes. Un organismo no cambia deliberadamente su ADN para adaptarse. Variantes preexistentes y nuevas, ambiente y desarrollo generan diferencias fenotípicas; si parte de ellas es heredable y modifica reproducción, cambia composición poblacional. Aptitud (fitness) es contribución reproductiva esperada relativa en un contexto definido, no fuerza física ni valor individual. Una planta que deja más descendientes viables en un suelo seco puede perder ventaja en otro. Supervivencia y reproducción son componentes distintos.
+Selección natural es la contribución diferencial a generaciones futuras asociada con características fenotípicas en un ambiente; cuando parte de la variación es heredable, puede cambiar la composición genética de la población. Un organismo no cambia deliberadamente su ADN para adaptarse. Variantes preexistentes y nuevas, ambiente y desarrollo generan diferencias fenotípicas; si parte de ellas es heredable y modifica reproducción, cambia composición poblacional. Aptitud (fitness) es contribución reproductiva esperada relativa en un contexto definido, no fuerza física ni valor individual. Una planta que deja más descendientes viables en un suelo seco puede perder ventaja en otro. Supervivencia y reproducción son componentes distintos.
 
 ### 2. Tipos de selección y evidencia
 Selección direccional favorece un extremo del rasgo; estabilizadora favorece intermedios; disruptiva favorece extremos frente a intermedios. Describen relación entre rasgo y aptitud, no garantizan una distribución final. Selección purificadora reduce variantes que perjudican una función; positiva aumenta variantes ventajosas; balanceadora puede mantener diversidad por ventaja del heterocigoto o dependencia de frecuencia. Adaptación es un rasgo heredable cuya historia se explica por selección; utilidad actual no prueba historia. Convergencia es similitud evolucionada independientemente; homología significa ascendencia común, no necesariamente función igual.
@@ -59,8 +59,10 @@ Si todas w son iguales el corchete se anula. Si $p=0$ o 1 no aparecen nuevos ale
 
 ![Curvas calculadas con wAA=0,9, wAa=1, waa=0,7; horizontal discontinua: equilibrio 0,75.](../../../assets/m04/selection.png){fig-alt="Curvas calculadas con wAA=0,9, wAa=1, waa=0,7; horizontal discontinua: equilibrio 0,75."}
 
+El momento de medida importa. Si las aptitudes son probabilidades de sobrevivir hasta la reproducción y todos los supervivientes aportan gametos por igual, el modelo describe la frecuencia de esos gametos. Si son contribuciones reproductivas esperadas, incluyen además fecundidad. Los adultos seleccionados no tienen por qué conservar proporciones Hardy–Weinberg; los cigotos sí las recuperan en expectativa por unión aleatoria con frecuencias iguales en ambos conjuntos de gametos.
+
 ### 4. Ejemplo y equilibrio balanceado
-Con $p=0,4$, wAA=1,2, wAa=1,1, waa=1: contribuciones 0,192; 0,528; 0,36, total 1,08. $p'=\frac{0,192+0,264}{1,08}=0,42222$. Si ventaja del heterocigoto, wAA=1−s, wAa=1, waa=1−t, s,t positivos menores que uno. El corchete es $-ps+qt=t-p(s+t)$. Se anula en $p_*=\frac{t}{s+t}$. Para p menor, cambio positivo; para p mayor, negativo. Demostramos convergencia sin salto: $p'-p_*=(p-p_*)[1-pq(s+t)/\bar w]$. El factor es positivo, pues $\bar w-pq(s+t)=1-sp-tq>0$, y menor que uno en interior. La sucesión se acerca monótonamente al único punto fijo interior. En extremos el sistema queda fijo. Selección puede mantener diversidad.
+Con $p=0,4$, $w_{AA}=1,2$, $w_{Aa}=1,1$, $w_{aa}=1$: contribuciones 0,192; 0,528; 0,36, total 1,08. $p'=\frac{0,192+0,264}{1,08}=0,42222$. Si ventaja del heterocigoto, $w_{AA}=1-s$, $w_{Aa}=1$, $w_{aa}=1-t$, s,t positivos menores que uno. El corchete es $-ps+qt=t-p(s+t)$. Se anula en $p_*=\frac{t}{s+t}$. Para p menor, cambio positivo; para p mayor, negativo. Demostramos convergencia sin salto: $p'-p_*=(p-p_*)[1-pq(s+t)/\bar w]$. El factor es positivo, pues $\bar w-pq(s+t)=1-sp-tq>0$, y menor que uno en interior. La sucesión se acerca monótonamente al único punto fijo interior. En extremos el sistema queda fijo. Selección puede mantener diversidad.
 
 ### 5. Caso haploide y solución exacta
 Si cada organismo posee una copia, con aptitud $w_A$ y $w_a$ positivas, $p'=\frac{pw_A}{[pw_A+(1-p)w_a]}$. Para $0<p<1$, razón $R=\frac{p}{1-p}$ satisface $R'=R(w_A/w_a)$ al sustituir ambas frecuencias. Por inducción $R_n=R_0(w_A/w_a)^n$, despejando $p_n=\frac{R_n}{1+R_n}$. Con razón uno se conserva frecuencia; mayor que uno tiende a uno; menor tiende a cero. Idealización determinista, no modelo universal de microorganismos.
@@ -73,8 +75,18 @@ Sea u probabilidad A→a, v probabilidad a→A por generación. Por probabilidad
 ### 7. Evolución molecular
 Sustitución es cambio establecido al comparar linajes; mutación es evento que introduce variante. Cambios sinónimos no alteran aminoácido codificado; no sinónimos sí. Comparar tasas por sitio sinónimo y no sinónimo (dN/dS) permite formular hipótesis sobre restricción y selección, con modelos de codones que se desarrollarán posteriormente. No dividir conteos sin corregir oportunidades, historia y saturación. Cociente cercano a uno puede mezclar regímenes opuestos; no prueba ausencia de efectos.
 
+Como cálculo exploratorio de baja divergencia, supón tres sustituciones no sinónimas entre 300 oportunidades y dos sinónimas entre 100. Las tasas crudas por oportunidad son 0,01 y 0,02; su cociente es 0,5. Si fueran dos y dos, el cociente no sería 1 sino $1/3$. Es una aproximación pedagógica: las oportunidades dependen del código y del modelo, hay incertidumbre de conteo, múltiples sustituciones y heterogeneidad entre sitios. Si no hay cambios sinónimos observados, ese cociente crudo queda indefinido; no sustituir cero por una evidencia automática de selección positiva. Para la definición por sitio, véase [Coop, cap. 5](https://bio.libretexts.org/Bookshelves/Genetics/Population_and_Quantitative_Genetics_(Coop)/05%3A_The_Population_Genetics_of_Divergence_and_Molecular_Substitution). Véase [OpenStax, §19.3](https://openstax.org/books/biology-2e/pages/19-3-adaptive-evolution) para diferenciación entre modalidades de selección.
+
 ### 8. Del mecanismo al dato
 Una tendencia longitudinal de frecuencia puede ser selección, deriva, migración o sesgo de muestreo. Hace falta comparar muestras equivalentes, incertidumbre, medidas reproductivas o funcionales, alternativas. Variantes de reconocimiento inmune pueden afectar aptitud en contextos ambientales; no se atribuye enfermedad a una frecuencia sin fisiología e inmunología B01–B03.
+
+**Caso desarrollado: supervivencia diferencial en plantas (sintético).** Sembramos 200 individuos de un locus bialélico: 50 AA, 100 Aa, 50 aa. En un ambiente hipotético sobreviven 40, 90 y 30. Las supervivencias relativas al grupo inicial son 0,8, 0,9 y 0,6. La supervivencia total es $160/200=0,8$ y, si la contribución gamética de cada superviviente es igual, se obtiene
+
+$$
+p'=\frac{2(40)+90}{2(160)}=0,53125.
+$$
+
+La heterocigosis observada entre supervivientes es $90/160=0,5625$; la esperada en los cigotos de la siguiente generación tras unión aleatoria es $2(0,53125)(0,46875)\approx0,49805$. No confundir ambas fases. Control con supervivencia igual (40, 80, 40): $p'=0,5$. Si después de selección se introduce una mutación hipotética con $u=0,01$ y $v=0,02$, el nuevo p es 0,5353125; cambiar el orden de los procesos exige una recurrencia distinta. Para datos reales comparar cohortes replicadas, medir fertilidad además de supervivencia, aleatorizar ambientes, incluir incertidumbre y descartar diferencias iniciales, parentesco y errores. Una sola realización no demuestra adaptación.
 
 ### 9. Comparación interdisciplinaria
 Normalización por aptitud se parece a actualización de proporciones de estrategias con retorno relativo (dinámica replicadora). Compartir forma matemática no equivale a copiar genes o adoptar estrategias sociales; no implica determinismo genético de conducta.
@@ -94,7 +106,7 @@ $p=0,2$ y $\frac{wA}{wa}=1,5$. $R0=\frac{0,2}{0,8}=0,25$. Tras tres generaciones
 
 1. $q=0,5$; contribuciones 0,25,0,6,0,2; suma=1,05. $A=0,25+0,6/2=0,55$. $p'=\frac{0,55}{1,05}\approx 0,52381$.
 2. p*=0,3/0,4=0,75; corchete a $p=0,5$: $0,3-0,5\cdot 0,4=0,1$ positivo. pq y aptitud media positivos, p aumenta.
-3. Equilibrio=0,01/0,03=1/3. $p1=0,8\cdot 0,98+0,2\cdot 0,01=0,786$. Verifica con recurrencia.
+3. Equilibrio=0,01/0,03=1/3. $p_1=0,8\cdot 0,98+0,2\cdot 0,01=0,786$. Verifica con recurrencia.
 
 </details>
 
