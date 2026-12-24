@@ -17,7 +17,7 @@ title: "Aprendizaje automático y proyecto reproducible"
 
 ## Síntesis y transferencia
 
-Distinguir entrenamiento, validación y prueba; Construir pipeline de imputación, escalado y modelo; Evaluar por donante con baseline y métricas; Distinguir código, dependencias y artefactos; Construir pipeline verificable con pruebas e informe; Defender decisiones, limitaciones y procedencia. Resuelve las actividades y repite las pruebas con una entrada diferente. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+Distinguir entrenamiento, validación y prueba; Construir pipeline de imputación, escalado y modelo; Evaluar por donante con baseline y métricas; Distinguir código, dependencias y artefactos; Construir pipeline verificable con pruebas e informe; Defender decisiones, limitaciones y procedencia. Compara partición por réplica y por donante con el caso construido, y evalúa baseline, matriz de confusión y lote. Repite el informe y modifica deliberadamente una entrada para controlar procedencia y tolerancias. Resuelve las actividades y repite las pruebas con una entrada diferente. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
 <!-- study-navigation:start -->
 

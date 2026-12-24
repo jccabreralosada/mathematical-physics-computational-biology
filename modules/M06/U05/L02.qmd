@@ -2,7 +2,7 @@
 id: "M06.U05.L02"
 title: "Bioconductor, SummarizedExperiment y AnnData"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -101,6 +101,14 @@ Alinear no es solo comparar dimensión. Si metadatos S2,S1 se pasan posicionalme
 
 Los conteos originales deben conservarse. Crea capa transformada o un nuevo objeto, no reemplaces counts sin documentación. En AnnData raw tiene semántica propia y no significa automáticamente conteos; configura explícitamente. En R, matrices dispersas Matrix o almacenamiento diferido pueden conservar memoria. Serialización (conversión de un objeto a una representación almacenable): RDS local y H5AD son distintos formatos; convertir no garantiza preservación de tipos, nombres, categorías, metadatos o capas.
 
+**Correspondencia por clave.** Sea $P$ una matriz de permutación de observaciones (cada fila y columna contiene un único uno), y $Q$ la de genes. Si reordenamos ambos ejes en AnnData, $X'=PXQ^T$. Entonces
+
+$$
+(X')^T=QX^TP^T.
+$$
+
+La identidad se obtiene al invertir el orden de factores al transponer; muestra que las mismas permutaciones actúan sobre ejes opuestos en SummarizedExperiment. Las etiquetas deben acompañar cada factor. El total de conteos se conserva bajo permutación, aunque eso no prueba identidad: la matriz con filas intercambiadas tiene idéntico total, pero asignación diferente. Para detectar corrupción se contrasta por coordenadas etiquetadas, no sólo por suma. Las capas se reordenan con los mismos índices; las representaciones de dimensión reducida por observación no son capas de conteos.
+
 ## Nivel avanzado
 
 ### 7. Validación y memoria
@@ -110,6 +118,12 @@ Valida antes y después de serializar: forma, IDs, orden, nombre de capas, sumas
 ### 8. Aplicación biológica
 
 En análisis inmunogenómico sintético (simulación de datos que relacionan características genómicas o de expresión génica con el sistema inmunitario), muestra y célula no son sinónimos. obs puede representar células y colData también puede representar células; en ambos debe existir columna donante si el diseño lo requiere. Un objeto bien alineado no garantiza independencia, ausencia de confusión ni relevancia clínica.
+
+**Caso cuantitativo: respuesta artificial de un marcador.** Considera S1 control, S2 estímulo, con la matriz de 2 muestras y 3 genes de la sección 2, medidas de conteo sintéticas. Los metadatos llegan en orden S2, S1; si se asignan por posición a X, se invierten condiciones sin alterar forma ni suma (12 conteos).
+
+Para G1, el contraste descriptivo estímulo menos control es $4-1=3$ conteos con IDs correctos. Si se asignan por posición, vale $1-4=-3$; un cambio de signo artefactual. Para G3 el contraste correcto es $5-0=5$ y el incorrecto -5. En AnnData, al elegir S2 y G3,G1, esperamos 5,4; en SummarizedExperiment esperamos estos mismos valores como columna. Antes de construir, comprueba duplicados, faltantes y sobrantes; reindexa la tabla por el eje de muestras. Prueba de permutación: invierte filas de metadatos y exige el mismo contraste tras realinear. Prueba negativa: cambia S2 a S9 y rechaza el objeto. Tras guardar y recuperar, comprueba también capa de conteos y etiquetas.
+
+Son dos muestras ilustrativas, no evidencia de diferencias entre poblaciones. La suma de conteos por muestra cambia de 3 a 9; distinto tamaño de biblioteca puede confundir el contraste bruto. Para inferencia necesitaríamos réplicas biológicas, diseño, normalización adecuada y modelo de conteos (M10); el contenedor no resuelve ninguno por sí mismo.
 
 ### 9. Transferencia
 
@@ -143,6 +157,8 @@ Comprobar unicidad, conjuntos iguales y orden idéntico; reordenar metadatos por
 **Transferencia:** No como layer. Una representación por observación con otra dimensión corresponde a obsm; preservar alineación de filas.
 
 </details>
+
+**Control ampliado.** Si seleccionas G3 antes que G1 y luego vuelves a G1,G3 mediante IDs, recuperas 4,5 para S2. Si asignas esos mismos números a G3,G1 en vez de reordenarlos realmente, la etiqueta G3 queda corrupta aunque el total 9 persista.
 
 ### 13. Laboratorio
 

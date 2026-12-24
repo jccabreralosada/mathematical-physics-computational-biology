@@ -2,7 +2,7 @@
 id: "M06.U05.L01"
 title: "Biopython, formatos y control de secuencias"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
@@ -77,6 +77,15 @@ Una secuencia puede tener minúsculas y símbolos IUPAC (International Union of 
 
 Para un cálculo de composición sobre longitud total $L$, si $g$ bases conocidas son G o C y $u$ ambiguas N, la fracción de GC está entre $g/L$ y $(g+u)/L$ para $L>0$. Se logra extremo inferior si todas ambiguas son A/T, superior si todas son G/C. Para GGNN, intervalo [0,5;1]; sobre conocidas, fracción 1. No son la misma cantidad. Si todas ambiguas, fracción conocida indefinida.
 
+**De registros a un resumen.** Para registros de longitudes $L_i$, el intervalo de GC sobre todas las bases es
+
+$$
+\left[\frac{\sum_i g_i}{\sum_i L_i},
+\frac{\sum_i(g_i+u_i)}{\sum_i L_i}\right].
+$$
+
+Aquí $g_i$ cuenta GC observado y $u_i$ cuenta N. Se pueden alcanzar los extremos simultáneamente porque cada N es libre dentro del contrato. Una media de las fracciones por registro da el mismo peso a cada registro, mientras que el cociente de sumas pondera por longitud. No son estimandos intercambiables. En una lectura de archivo procesa un registro a la vez y acumula conteos y longitudes, conservando el conjunto de IDs si deben ser únicos; la memoria de este conjunto crece con el número de registros.
+
 ## Nivel avanzado
 
 ### 7. Procedencia
@@ -86,6 +95,16 @@ Formatos y versiones forman parte de la procedencia. Registra nombre de fuente, 
 ### 8. Aplicación biológica
 
 Un rasgo de composición no identifica gen, organismo ni función. Dos secuencias con GC igual pueden diferir por orden y longitud; buscar correspondencia requiere modelo de alineamiento y anotación M07. No infieras antígeno o enfermedad a partir del ejemplo.
+
+**Caso cuantitativo: control de composición previo a anotación.** Imagina dos fragmentos sintéticos de una biblioteca de ADN, no obtenidos de pacientes. El primero ACGTAC mide 6 bases, 3 GC, sin N; el segundo GGNN mide 4 bases, 2 GC y 2 N. Si la pregunta es composición de la biblioteca contando bases, hay 10 bases y 5 GC conocidas; su fracción posible es 0,50–0,70. Entre las ocho bases conocidas es 5/8 = 0,625; la cobertura conocida es 0,8. El promedio de fracciones condicionales por fragmento (0,5 y 1) es 0,75, que describe un fragmento elegido uniformemente, no una base elegida uniformemente.
+
+| Fragmento | Longitud | GC conocida | N |
+|---|---:|---:|---:|
+| a | 6 | 3 | 0 |
+| b | 4 | 2 | 2 |
+| Total | 10 | 5 | 2 |
+
+Como control positivo, reemplaza NN por AA: la GC de la biblioteca sería 0,50; por CC: 0,70. Como control de trazabilidad, crea dos encabezados con primer token igual y exige rechazo. Compara también el reverso complementario de ambos registros: no altera longitud, conteos GC ni ambigüedad. El intervalo representa asignaciones posibles de bases desconocidas, no un intervalo estadístico de confianza; no permite atribuir sesgo de secuenciación a un mecanismo específico sin calidad, protocolo y referencia. Para una muestra real se necesitaría controlar origen, profundidad, contaminación y validez del alfabeto.
 
 ### 9. Transferencia
 
@@ -119,6 +138,8 @@ Intervalo de 2/4 a 4/4; fracción entre bases conocidas 2/2=1. No reportar 1 com
 **Transferencia:** Unicidad del ID parseado; resolver identidad o cambiar contrato sin perder encabezados originales.
 
 </details>
+
+**Transferencia adicional.** Si agregas un tercer fragmento de 2 bases AA, recalcula el intervalo de biblioteca: 5/12 a 7/12. El número de registros aumenta, pero la incertidumbre debida a N sigue siendo dos bases; no se ha aprendido su identidad.
 
 ### 13. Laboratorio
 

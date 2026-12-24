@@ -63,10 +63,10 @@ M06.U03.L01,"NumPy, matrices y representación dispersa",ok,ok,ampliacion_lote_3
 M06.U03.L02,"SciPy, sistemas lineales y estabilidad numérica",ok,ok,ampliacion_lote_3d,cierre_academico_global_y_revision_integral_de_fuentes
 M06.U04.L01,Visualización científica con Matplotlib y ggplot2,ok,ok,ampliacion_lote_3d,cierre_academico_global_y_revision_integral_de_fuentes
 M06.U04.L02,"Normalización, escalado y datos faltantes",ok,ok,ampliacion_lote_3d,cierre_academico_global_y_revision_integral_de_fuentes
-M06.U05.L01,"Biopython, formatos y control de secuencias",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M06.U05.L02,"Bioconductor, SummarizedExperiment y AnnData",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M06.U06.L01,"scikit-learn, particiones y fuga de información",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
-M06.U06.L02,"Quarto, reproducibilidad y entrega de investigación",ok,ok,pendiente_revision_cualitativa,profundidad_autosuficiencia_fuentes_figuras_practicas_y_revision_academica
+M06.U05.L01,"Biopython, formatos y control de secuencias",ok,ok,ampliacion_lote_3e,cierre_academico_global_y_revision_integral_de_fuentes
+M06.U05.L02,"Bioconductor, SummarizedExperiment y AnnData",ok,ok,ampliacion_lote_3e,cierre_academico_global_y_revision_integral_de_fuentes
+M06.U06.L01,"scikit-learn, particiones y fuga de información",ok,ok,ampliacion_lote_3e,cierre_academico_global_y_revision_integral_de_fuentes
+M06.U06.L02,"Quarto, reproducibilidad y entrega de investigación",ok,ok,ampliacion_lote_3e,cierre_academico_global_y_revision_integral_de_fuentes
 M07.U01.L01,"Bash, archivos y flujos verificables",ok,ok,ampliacion_lote_3a,cierre_academico_global_y_revision_integral_de_fuentes
 M07.U01.L02,"Bases de datos, accesiones y evidencia",ok,ok,ampliacion_lote_3a,cierre_academico_global_y_revision_integral_de_fuentes
 M07.U02.L01,"FASTA, FASTQ y calidad de bases",ok,ok,ampliacion_lote_3a,cierre_academico_global_y_revision_integral_de_fuentes

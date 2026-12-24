@@ -58,21 +58,64 @@ def gc_bounds(seq):
     return {"length":len(seq), "known_fraction":gc/known if known else None,
             "lower":gc/len(seq), "upper":(gc+unknown)/len(seq)}
 
-def bio_records():
+def bio_records(fasta=FASTA):
     from Bio import SeqIO
-    records = list(SeqIO.parse(StringIO(FASTA), "fasta"))
+    records = list(SeqIO.parse(StringIO(fasta), "fasta"))
+    if not records:
+        raise ValueError("No sequence records")
     if len({r.id for r in records}) != len(records):
         raise ValueError("Duplicate sequence identifiers")
     for r in records:
         gc_bounds(str(r.seq))
     return records
 
+def pooled_gc(sequences):
+    """Composition per base, not per record; all sequences use ACGTN contract."""
+    total = gc = unknown = 0
+    for seq in sequences:
+        gc_bounds(seq)
+        seq = seq.upper()
+        total += len(seq)
+        gc += seq.count("G") + seq.count("C")
+        unknown += seq.count("N")
+    if total == 0:
+        raise ValueError("No bases")
+    return {"length":total, "gc":gc, "unknown":unknown,
+            "known_fraction":gc/(total-unknown) if total>unknown else None,
+            "lower":gc/total, "upper":(gc+unknown)/total}
+
+
+def align_observations(ids, metadata):
+    """Reject incomplete or duplicate IDs; align exact observation keys."""
+    ids = pd.Index(ids)
+    if (not ids.is_unique or ids.hasnans or
+            not metadata.index.is_unique or metadata.index.hasnans or
+            set(ids) != set(metadata.index)):
+        raise ValueError("Observation IDs must match uniquely")
+    return metadata.reindex(ids).copy()
+
+
+def donor_leakage_demo():
+    """Constructed nearest-neighbor example; no estimate of real leakage."""
+    from sklearn.neighbors import KNeighborsClassifier
+    x = np.array([[0.], [1.], [10.], [11.]])
+    y = np.array([0, 1, 0, 1])
+    # Each donor has two identical technical replicates.
+    memorized = KNeighborsClassifier(n_neighbors=1).fit(x, y).predict(x.copy())
+    train, test = [0, 3], [1, 2]
+    heldout = KNeighborsClassifier(n_neighbors=1).fit(x[train], y[train]).predict(x[test])
+    return {"row_accuracy":float(np.mean(memorized == y)),
+            "donor_accuracy":float(np.mean(heldout == y[test])),
+            "baseline":float(np.mean(y[test] == 0)),
+            "heldout_predictions":heldout.tolist()}
+
+
 def make_anndata():
     import anndata as ad
     counts = csr_matrix([[1,2,0],[4,0,5]])
     obs = pd.DataFrame({"batch":["B1","B2"]},index=["S1","S2"])
     var = pd.DataFrame(index=["G1","G2","G3"])
-    obj = ad.AnnData(X=counts, obs=obs, var=var)
+    obj = ad.AnnData(X=counts, obs=align_observations(["S1","S2"], obs), var=var)
     obj.layers["counts"] = obj.X.copy()
     return obj
 

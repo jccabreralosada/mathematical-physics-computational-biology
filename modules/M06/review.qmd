@@ -38,6 +38,13 @@ title: "Repaso y formulario M06"
 - Ausencias: distinguir valor censurado por detección de falla técnica; acotar la media bajo supuestos y declarar que no es intervalo de confianza.
 - [Reto optativo](lab.qmd#colisiones-optativas): error Monte Carlo, semillas y memoria por lote, no incertidumbre clínica.
 
+### Controles adicionales U05/U06
+
+- GC agregada por base: $\left[\frac{\sum_i g_i}{\sum_i L_i},\frac{\sum_i(g_i+u_i)}{\sum_i L_i}\right]$; bases conocidas, N y longitud total deben registrarse.
+- Permutación y transposición: $(PXQ^T)^T=QX^TP^T$. Identidad de eje y capa, no sólo forma o suma.
+- Prueba de fuga: separación por donante, ajuste de parámetros dentro de cada fold, baseline y matriz de confusión; equilibrio de condición/lote no se deduce de exactitud.
+- Reproducibilidad: $|v-r|\le a+b|r|$ para números finitos y tolerancias fijadas; IDs y conteos exactos. Hash de bytes no es hash semántico ni validación clínica.
+
 ## Recuperación activa
 
 - U01: distingue entorno, intérprete, kernel e IDE. ¿Qué prueba descubre estado oculto?

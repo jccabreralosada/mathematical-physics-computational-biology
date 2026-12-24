@@ -136,6 +136,8 @@ Fuentes técnicas consultadas: [NumPy Generator.integers](https://numpy.org/doc/
 
 Lee los dos registros artificiales. Compara GC conocida y límites para GGNN. Construye AnnData de dos muestras por tres genes; conserva conteos en una capa y selecciona S2, G3 y G1. El resultado es 5,4. En R, el assay de SummarizedExperiment tiene tres filas y dos columnas; selección equivalente, verificar etiquetas y resultado. Guarda y vuelve a leer H5AD temporalmente para comprobar invariantes.
 
+**Controles cuantitativos U05.** Ejecuta `pooled_gc(["ACGTAC","GGNN"])`: 10 bases, 5 GC conocidas, 2 N; intervalo total [0,50; 0,70] y fracción condicional 0,625. No promediar fracciones si buscas composición por base. Sustituye NN por AA y por CC y comprueba extremos. `bio_records` acepta texto FASTA para ensayar IDs parseados duplicados, alfabeto no permitido y ausencia de registros. En contenedores, usa `align_observations` con metadatos S2,S1 para obtener S1,S2; altera S2 por S9 y exige rechazo. El contraste descriptivo S2−S1 en G1 es 3 conteos; la asignación posicional equivocada lo invierte. Conserva capas y ejes en el round-trip (guardar y recargar).
+
 ## U06: proyecto integrador {#u06}
 
 **Pregunta:** ¿un modelo sencillo distingue dos condiciones sintéticas en donantes no usados durante entrenamiento? No se trata de una enfermedad. El generador combina señal de condición, lote balanceado, efecto aleatorio de donante y ruido técnico; dos marcadores y ausencias intencionales. Se agrega réplicas a donante antes de separar 28 de entrenamiento y 12 de prueba, estratificados por condición. La mediana y escala son estimadas solo en entrenamiento. Regresión logística regularizada y baseline (referencia sencilla) de clase más frecuente se evalúan sobre mismos 12 donantes.
@@ -157,7 +159,9 @@ $$
 \begin{pmatrix}6&0\\0&6\end{pmatrix}.
 $$
 
-Es un resultado pequeño y dependiente del generador, no garantiza exactitud en nuevos estudios. No seleccionar modelo usando este test. El informe ejecutable Quarto constituye una plantilla de entrega reproducible, no valida inferencia clínica.
+Es un resultado pequeño y dependiente del generador, no garantiza exactitud en nuevos estudios.
+
+**Controles cuantitativos U06.** Ejecuta `donor_leakage_demo()`: exactitud 1,0 al dividir las réplicas idénticas de cuatro donantes, 0,0 al separar D1,D4 de D2,D3 y baseline 0,5 en los dos últimos. El caso construido demuestra posibilidad de memorización, no estima magnitud real de fuga. En el proyecto reproduce la semilla 42, luego cambia sólo el diseño a lote confundido sin elegir de nuevo el modelo ni la partición. En la ejecución de referencia ambos dieron 1,0: la exactitud no detecta por sí sola confusión, revisa la tabla condición por lote (balanceado: 10 por celda; confundido: 20 en diagonal y cero fuera). Con semilla 43 se observó igualmente 1,0 en ambas configuraciones. Reporta estos resultados aunque no coincidan con la predicción de una caída de exactitud. Contrasta hashes derivados, configuración y conteos, y modifica una señal de la copia para verificar cambio de hash. El informe Quarto registra semilla/configuración, digest de código y tabla serializada; no equivale a una reproducción independiente de evidencia biológica. No seleccionar modelo usando este test. El informe ejecutable Quarto constituye una plantilla de entrega reproducible, no valida inferencia clínica.
 
 ### Entregables y criterios
 
