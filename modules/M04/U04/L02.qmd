@@ -44,14 +44,23 @@ Cápside protege genoma y tiene organización molecular; envoltura de algunos vi
 
 ## Nivel riguroso
 
-### 3. Host, reconocimiento y evidencia
+### 3. Huésped, reconocimiento y evidencia
 La interacción de una entidad con una célula requiere compatibilidad de estructuras y ambiente. No basta observar unión molecular para concluir entrada, producción de progenie o enfermedad. Tropismo significa preferencia por tipos de células o tejidos bajo condiciones biológicas, determinada por numerosos factores y no solo receptor. Una infección productiva, persistencia y latencia son estados diferentes; latencia no es simple ausencia de moléculas. En bacteriófagos hay estrategias líticas y temperadas, con historias distintas de asociación con huésped; no todos siguen el mismo ciclo. Esquemas de etapas son abstracciones y no especifican procedimientos de propagación.
 
 ### 4. Modelo de medición: muestreo de partículas
-Considera un conjunto abstracto de M objetos, fracción f portadora de una etiqueta, muestreo independiente con reemplazo ideal. Para n observaciones, indicador $Xi=1$ si etiqueta presente. Estimador $\hat f=\frac{\sum X_i}{n}$. Como E(Xi)=f, por linealidad $E[\hat f]=f$. $\operatorname{Var}(Xi)=f(1-f)$; por independencia $\mathrm{\operatorname{Var}}(\hat f)=\frac{f(1-f)}{n}$. Es el mismo formalismo de Bernoulli de genética de poblaciones, pero aquí mide etiqueta de objetos, no herencia. Si $f=0,2$, $n=100$, desviación típica $\sqrt{0,16/100}=0,04$. Si cuatro lecturas son duplicados del mismo objeto, independencia no vale: profundidad de lectura no equivale a n independiente.
+Considera un conjunto abstracto de M objetos, fracción f portadora de una etiqueta, muestreo independiente con reemplazo ideal. Para n observaciones, indicador $X_i=1$ si etiqueta presente. Estimador $\hat f=\frac{\sum X_i}{n}$. Como $E[X_i]=f$, por linealidad $E[\hat f]=f$. $\operatorname{Var}(X_i)=f(1-f)$; por independencia $\operatorname{Var}(\hat f)=\frac{f(1-f)}{n}$. Es el mismo formalismo de Bernoulli de genética de poblaciones, pero aquí mide etiqueta de objetos, no herencia. Si $f=0,2$, $n=100$, desviación típica $\sqrt{0,16/100}=0,04$. Si cuatro lecturas son duplicados del mismo objeto, independencia no vale: profundidad de lectura no equivale a n independiente.
 
 ### 5. Observación imperfecta
 Sea f proporción verdadera de objetos etiquetados; método detecta etiqueta con probabilidad u si presente y reporta etiqueta por error con probabilidad v si ausente. Probabilidad total da $r=uf+v(1-f)=v+(u-v)f$. Si $u\ne v$, despejando $f=\frac{r-v}{u-v}$. Si $u=v$, señal independiente de estado; f no identificable. Valores fuera de [0,1] indican error muestral, calibración incompatible o modelo inadecuado; no redondear para ocultar. Ejemplo de instrumento ficticio $u=0,9$, $v=0,1$, $r=0,42$: $f=\frac{0,42-0,1}{0,8}=0,4$. Sin conocer u,v, mismo r admite muchas f. No es un modelo de diagnóstico clínico.
+
+Con u,v conocidos y $n$ objetos independientes, si la probabilidad observada es r, la fracción corregida es estimador afín insesgado bajo el modelo:
+
+$$
+\operatorname{Var}(\hat f)=
+\frac{r(1-r)}{n(u-v)^2}.
+$$
+
+Si u,v también son estimados, la transformación ya no es afín en los tres argumentos. La sensibilidad local es $\partial f/\partial u=-f/(u-v)$, $\partial f/\partial v=-(1-f)/(u-v)$. Para estimaciones independientes, la aproximación de primer orden suma la varianza debida a las tres fuentes. Si son dependientes, hay términos de covarianza. Cuando u≈v el problema es mal condicionado: incluso una calibración aparentemente precisa puede no permitir estimar f. No recortar ni extrapolar un resultado fuera del intervalo sin declarar la decisión y revisar modelo/calibración.
 
 ### 6. Diversidad genética y evidencia molecular
 Genomas virales evolucionan mediante mutación, selección, deriva y en algunos casos recombinación o intercambio de segmentos. Tasas varían por linaje y contexto; no todos virus de ARN tienen idéntica tasa. Reconstruir relaciones con secuencias exige descartar regiones no comparables y revisar recombinación. Un hallazgo en una secuencia no establece función, fenotipo ni capacidad infecciosa. No se abordan optimización, protocolos o diseño de organismos. El laboratorio usa etiquetas abstractas sin secuencias virales.
@@ -63,6 +72,10 @@ Barrera física normal de epitelio, moco y dinámica de recambio limita contacto
 
 ### 8. Datos y observables
 Para secuenciación de material biológico, distinguir molécula (ADN/ARN), objeto físico, célula y organismo. Una señal de ARN no garantiza partícula viable; datos de expresión del huésped miden otra variable. Calidad de extracción, contaminación, profundidad y anotación pueden explicar discrepancias. En una investigación se requiere definir comparador, unidad biológica y evidencia independiente; las puertas B01–B03 preceden modelos de enfermedad.
+
+**Caso desarrollado: etiquetas artificiales en partículas de referencia.** No se usan muestras virales ni clínicas. De 100 objetos desconocidos se reportan 42 positivos (r=0,42); controles independientes de 100 objetos conocidos de cada clase arrojan 90 positivos entre etiquetados y 10 entre no etiquetados (u=0,9, v=0,1). Se obtiene f=0,40. Con calibración fija, EE=0,0617; incorporando la incertidumbre de ambos controles, el EE aproximado es 0,0674: las varianzas binomiales son 0,002436 para r y 0,0009 para cada parámetro de calibración.
+
+Para comparar identificabilidad, si un detector alternativo tiene u=0,55 y v=0,45, la misma fracción verdadera produciría r=0,49. Con 100 observaciones el EE por muestreo solo sería aproximadamente 0,50. Con u=v, cualquier f produce la misma r y el modelo no identifica la fracción. Controles adicionales: referencia sin etiqueta, con etiqueta, duplicados del mismo objeto (no réplicas independientes) y comparación con una técnica que mida el estado deseado, no otro marcador. La discrepancia entre conteo de objeto y lectura de molécula no establece funcionalidad ni respuesta inmune. [OpenStax Microbiology §6.1](https://openstax.org/books/microbiology/pages/6-1-viruses) describe las estructuras virales; el ajuste de proporciones por observación imperfecta tiene antecedente general en el [resumen de Rogan y Gladen (1978)](https://pubmed.ncbi.nlm.nih.gov/623091/), no se adapta aquí a uso clínico.
 
 ### 9. Límites interdisciplinarios
 Clasificar por características de información tiene analogías informáticas, pero un virus informático no es partícula biológica ni usa metabolismo. No se deriva causalidad epidemiológica de una curva abstracta de medición; epidemiología tendrá fundamentos separados.

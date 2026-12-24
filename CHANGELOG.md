@@ -1,5 +1,9 @@
 # Cambios
 
+## Auditoría transversal M04 U03–U04 (lote 5b)
+
+- Amplía filogenética y microbiología: sensibilidad de distancias, GAPDH, bootstrap cuantitativo, medición saturada y calibración imperfecta con incertidumbre. Laboratorio, código, notebook, figuras y evidencia individual; sin cambiar V3.1.
+
 ## Auditoría transversal M04 U01–U02 (lote 5a)
 
 - Amplía genética de poblaciones, selección, deriva y especiación con prueba exacta, sesgo de genotipado, selección por supervivencia, absorción, incertidumbre Monte Carlo y fenología; laboratorio, notebook, figuras y evidencia individual. Sin alterar V3.1.

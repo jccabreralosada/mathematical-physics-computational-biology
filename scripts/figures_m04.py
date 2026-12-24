@@ -50,36 +50,54 @@ box(a,.15,1.05,2.35,.8,"Linaje A");box(a,3.5,1.05,2.35,.8,"Linaje B")
 arrow(a,1.33,3.45,1.33,1.91);arrow(a,4.67,3.45,4.67,1.91)
 a.text(3,.33,"Divergencia ≠ especiación",ha="center",fontsize=11)
 save(f,"speciation")
-f,a=canvas("Árbol génico: duplicación y especiación")
-a.plot([.8,2],[2.5,2.5],color=B,lw=2);a.plot([2,2],[1.05,3.95],color=B,lw=2)
-for y,tag in [(3.95,"Gen X"),(1.05,"Gen Y")]:
-    a.plot([2,4.8],[y,y],color=B,lw=2);a.plot([4.8,4.8],[y-.55,y+.55],color=C,lw=2)
-    for dy,s in [(.55,"especie A"),(-.55,"especie B")]:
-        a.plot([4.8,7.2],[y+dy,y+dy],color=C,lw=2);a.text(7.35,y+dy,f"{tag} · {s}",va="center")
-a.text(1.05,2.71,"Duplicación",ha="center",fontsize=10);a.text(4.8,2.5,"Especiaciones",ha="center");save(f,"homology")
-f,a=plot("UPGMA: árbol ultramétrico del ejemplo","Altura desde la raíz (unidades)","")
-a.set(xlim=(-.15,4.5),ylim=(-.6,3.6),yticks=[0,1,2,3],yticklabels=["D","C","B","A"])
-for y,x in [(3,3),(2,3),(1,2),(0,2)]:a.plot([x,4],[y,y],color=C,lw=2)
+f,a=plt.subplots(figsize=(4.8,4.3),layout="constrained");a.set(xlim=(0,6),ylim=(0,5.6));a.axis("off")
+a.set_title("Duplicación y especiación",weight="bold")
+a.plot([.3,1.4],[2.8,2.8],color=B,lw=2);a.plot([1.4,1.4],[1.2,4.4],color=B,lw=2)
+for y,tag in [(4.4,"X"),(1.2,"Y")]:
+    a.plot([1.4,3.2],[y,y],color=B,lw=2);a.plot([3.2,3.2],[y-.55,y+.55],color=C,lw=2)
+    for dy,species in [(.55,"A"),(-.55,"B")]:
+        a.plot([3.2,4.35],[y+dy,y+dy],color=C,lw=2)
+        a.text(4.48,y+dy,f"Gen {tag} · {species}",va="center")
+a.text(.85,3.1,"Duplicación",ha="center",fontsize=10);a.text(3.2,2.8,"Especiación\nen cada copia",ha="center",va="center",fontsize=10)
+save(f,"homology")
+f,a=plt.subplots(figsize=(4.7,3.7),layout="constrained")
+a.set(title="UPGMA: ejemplo AB/CD",xlabel="Distancia desde la raíz",xlim=(-.15,4.5),ylim=(-.6,3.6),yticks=[0,1,2,3],yticklabels=["D","C","B","A"])
+a.grid(axis="x",alpha=.2)
+for y,x in [(3,3),(2,3),(1,2),(0,2)]:
+    a.plot([x,4],[y,y],color=C,lw=2)
+    a.text((x+4)/2,y+.12,str(4-x),ha="center",fontsize=10)
 for x,y0,y1 in [(3,2,3),(2,0,1),(0,.5,2.5)]:a.plot([x,x],[y0,y1],color=B,lw=2)
 a.plot([0,3],[2.5,2.5],color=B,lw=2);a.plot([0,2],[.5,.5],color=B,lw=2)
+a.text(1.5,2.63,"3",ha="center",fontsize=10);a.text(1,.63,"2",ha="center",fontsize=10)
 save(f,"tree")
-f,a=canvas("Envolturas bacterianas: cortes esquemáticos")
-for x,typ in [(2.5,"Grampositiva típica"),(7.5,"Gramnegativa típica")]:
-    a.text(x,4.55,typ,ha="center",weight="bold")
-    # layers drawn as horizontal strips, outside top
-    for y,h,c,label in ([(2.6,.95,O,"Peptidoglucano grueso"),(1.8,.36,C,"Membrana interna")] if x<5 else [(3.35,.36,B,"Membrana externa"),(2.64,.24,O,""),(1.8,.36,C,"Membrana interna")]):
-        a.add_patch(plt.Rectangle((x-1.85,y),3.7,h,color=c,alpha=.8));a.text(x,y+h/2,label,ha="center",va="center",fontsize=9,color="white" if h>.3 else "white")
-    a.text(x,1.18,"Citoplasma",ha="center");a.text(x,4,"Exterior",ha="center")
-    if x>5:a.text(x,2.36,"Peptidoglucano fino",ha="center",fontsize=9)
-a.text(5,.35,"Colores = capas distintas; espesor ilustrativo, no a escala",ha="center",fontsize=10)
+f,axs=plt.subplots(2,1,figsize=(4.7,5.8),layout="constrained")
+for a,gram in zip(axs,["Grampositiva típica","Gramnegativa típica"]):
+    a.set(xlim=(0,8),ylim=(0,4));a.axis("off");a.set_title(gram,weight="bold")
+    a.text(4,3.7,"Exterior",ha="center")
+    a.text(4,.28,"Citoplasma",ha="center")
+    a.add_patch(plt.Rectangle((.5,.7),7,.48,fc=C))
+    a.text(4,.94,"Membrana citoplasmática",ha="center",va="center",color="white",fontsize=10)
+    if gram.startswith("Grampositiva"):
+        a.add_patch(plt.Rectangle((.5,1.65),7,1.45,fc=O))
+        a.text(4,2.37,"Peptidoglucano grueso",ha="center",va="center",color="white",fontsize=10)
+    else:
+        a.add_patch(plt.Rectangle((.5,1.25),7,1.35,fc="#e6edf1",ec="none"))
+        a.add_patch(plt.Rectangle((.5,2.6),7,.48,fc=B))
+        a.text(4,2.84,"Membrana externa",ha="center",va="center",color="white",fontsize=10)
+        a.add_patch(plt.Rectangle((.5,1.84),7,.25,fc=O))
+        a.text(4,2.22,"Peptidoglucano fino",ha="center",fontsize=10)
+        a.text(4,1.43,"Periplasma",ha="center",fontsize=9)
 save(f,"microbes")
-f,a=canvas("Virión: organización estructural (no a escala)")
-for x,env in [(2.5,False),(7.5,True)]:
-    if env:a.add_patch(Circle((x,2.5),1.65,fc="#d9e8ec",ec=B,lw=2))
-    a.add_patch(Circle((x,2.5),1.16,fc="#d9eeee",ec=C,lw=2))
-    t=np.linspace(-.8,.8,80);a.plot(x+t,2.5+.3*np.sin(t*10),color=O,lw=2.8)
-    a.text(x,.53,"Con envoltura" if env else "Sin envoltura",ha="center",weight="bold")
-a.text(5,4.63,"Azul oscuro: envoltura · verde azulado: cápside · naranja: genoma",ha="center",fontsize=10)
+f,axs=plt.subplots(2,1,figsize=(4.5,6.4),layout="constrained")
+for a,env in zip(axs,[False,True]):
+    a.set(xlim=(-3.5,3.5),ylim=(-1.9,1.9),aspect="equal");a.axis("off")
+    a.set_title("Con envoltura" if env else "Sin envoltura",weight="bold")
+    if env:a.add_patch(Circle((-1.3,0),1.5,fc="#d9e8ec",ec=B,lw=2))
+    a.add_patch(Circle((-1.3,0),1.05,fc="#d9eeee",ec=C,lw=2))
+    t=np.linspace(-.7,.7,80);a.plot(-1.3+t,.28*np.sin(t*10),color=O,lw=2.8)
+    for y,label,xy,col in [(0.8,"Envoltura",(0.04,.7),B),(.12,"Cápside",(-.27,.23),C),(-.65,"Genoma",(-.9,-.2),O)]:
+        if label=="Envoltura" and not env:continue
+        a.annotate(label,xy=xy,xytext=(.55,y),fontsize=10,ha="left",va="center",arrowprops=dict(arrowstyle="-",color=col,lw=1.5))
 save(f,"virus")
 f,axs=plt.subplots(1,2,figsize=(7.7,3.5),layout="constrained")
 for ax,ys,title,ylab in [(axs[0],[[100,100],[100,300]],"Cantidades absolutas","Unidades"),(axs[1],[[.5,.5],[.25,.75]],"Composición","Fracción")]:

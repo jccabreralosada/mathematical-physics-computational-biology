@@ -1,0 +1,25 @@
+# Auditoría transversal — lote 5b, M04 U03–U04 (2026-12-24)
+
+Base main squash PR #47 8b51135acea45530f9c8f51054c61fab60edc00b; workflow main 51658647601, siete jobs satisfactorios incluido deploy. HTTP 200 del laboratorio M04 publicado con títulos Controles cuantitativos U01/U02 y resultados 0,53125, 0,33203125 y 0,47502. Clon de main exacto, sin PR abierto al comenzar. Se consultaron gobierno e informe transversal. No se añade requisito obligatorio ni punto específico de M04 en issue #39.
+
+## Evidencia por lección
+
+| ID | Rigor, autosuficiencia, aplicación y controles |
+|---|---|
+| M04.U03.L01 | Conserva prueba métrica, modelo Jukes–Cantor y recurrencia de alineación global con prueba de optimalidad. Corrige denominador del dominio, demuestra contraejemplo para borrado por pares (0,0,1), deriva sensibilidad y EE aproximados a p=0,1 y 0,7 (0,0346 y 0,6874). Desarrolla GAPDH con secuencias de referencia incluidas: 335 columnas, 314 iguales, 19 distintas, dos huecos, puntuación 291, identidad 93,73 % o 94,29 % dependiendo del denominador. Autocomparación 335, simetría del score, distinguir proteína/ADN y homología/identidad. |
+| M04.U03.L02 | Conserva derivación ponderada de UPGMA, geometría de árbol y contraejemplo ultramétrico. Añade cuatro cadenas sintéticas con patrones discordantes AB/CD vs AC/BD: soporte exacto 0,68256, 1000 remuestreos y semilla 2026 dan 0,696 y 0,304, EE MC 0,0147. Reconstruye matrices y árboles por réplica, control concordante e inversión de etiquetas; aclara supuestos, no probabilidad posterior ni árbol real. Aclara que proteínas están incluidas en el proyecto. |
+| M04.U04.L01 | Conserva estructura celular, ejes metabólicos, ecuación exponencial/logística, equilibrio y tasa máxima. Explicita logaritmos adimensionales, diferencia entre señales de referencia y dinámica latente. Caso abstracto: a t=10 modelos 738,91 vs 324,39 ambos registrados como 300 por saturación; controles 100→100 y 350/450→300, no identificabilidad de K sin contraste independiente. No es cultivo ni parámetro de un microorganismo real. |
+| M04.U04.L02 | Conserva distinción de arquitectura, huésped, medición, reconocimiento y límites. Deriva varianza de estimación afín con u,v fijos y derivadas respecto de calibración, distingue independencia/covarianza. Caso etiquetas ficticias f=0,40: EE 0,0617 fijo y 0,0674 incorporando calibración, 0,4999 para baja separación, error si u=v. Controles objeto/lecturas, positivo/negativo y evidencia independiente. Sin secuencias virales, procedimientos, diagnóstico ni interpretación clínica. |
+
+Conservados objetivos, prerrequisitos, horas, pruebas de derivaciones, ejercicios, puertas, proyecto y evaluación. Índices U03/U04, laboratorio, formulario, notebook, código y expediente se amplían; no se altera material publicado correcto.
+
+## Cotejo de fuentes y figuras
+
+- Fuentes privadas autorizadas, consultadas pasajes efectivamente extraídos de manual de bioinformática: programación dinámica de alineación global, corrección Jukes–Cantor y límite, promedio de grupos/reloj y remuestreo de sitios. Manual de genética: conceptos de cromosoma circular, conjugación, transferencia mediada por bacteriófagos y dependencia del huésped. No reproducimos protocolos, diagramas ni ejercicios, ni publicamos metadatos/localizadores privados adicionales. Cotejo focalizado, no ediciones ni catálogo completos.
+- Fuentes públicas focalizadas: OpenStax Microbiology §§3.3, 8.1, 6.1 (estructura/procariontes, ejes energéticos y arquitectura viral); Biology 2e §45.3 para dinámica de población; resúmenes PubMed de Felsenstein (remuestreo de caracteres) y Rogan–Gladen (ajuste de proporciones observadas), no textos completos. NCBI Gene humano y registro PubChem de Gene murino contrastados para identidad y función del locus; secuencias incorporadas y checksums verificados localmente, sin afirmar descarga nueva de UniProt (páginas de entrada no presentaron secuencia legible). Se mantiene atribución y procedencia anterior.
+- Figuras originales homology, tree, microbes y virus regeneradas: ramas rotuladas, escala, capas separadas, periplasma y flechas de identificación; inspección aislada a 310 px (rótulos y geometría visibles). No equivale a inspección visual manual del sitio completo. Todos los casos añadidos son cálculos originales sobre referencias públicas o cantidades sintéticas no operativas.
+
+## Controles y pendientes
+
+- 122 pruebas locales: 120 pasan, 2 omitidas por dependencias ajenas al lote. Todas las celdas de código del notebook ejecutadas secuencialmente en Python (no kernel Jupyter), outputs almacenados. Fuente, seguridad, navegación, diff y conversión preliminar Pandoc HTML5/MathJax de ocho páginas. Quarto no disponible localmente, CI/render a 360/390/768/1280 pendientes.
+- Tras publicación: 110/142 primeras ampliaciones; 32 restantes (dos M04 y treinta M01–M03). Aún no cierre académico: revisión integral de fuentes, evaluación científica y visual de todas las páginas, materiales complementarios y puntos issue #39 aplicables pendientes. Sin cambio de V3.1, horas, objetivos, puertas, evaluación, progreso, licencias, proyectos obligatorios ni M13/M14.

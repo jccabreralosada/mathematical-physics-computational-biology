@@ -47,12 +47,22 @@ Homología significa ascendencia común. Dos genes ortólogos divergen por espec
 ### 3. Distancia de Hamming y prueba métrica
 Para cadenas x,y de igual longitud $L>0$ sobre un alfabeto, definimos $d_H(x,y)=\sum_{i=1}^L I(x_i\ne y_i)$, donde $I=1$ si condición cierta. No negativo, cero si y solo si todas las posiciones coinciden, simétrico porque desigualdad es simétrica. Para una tercera cadena z, si $x_i\ne z_i$, al menos $x_i\ne y_i$ o $y_i\ne z_i$, pues de lo contrario $x_i=y_i=z_i$. Si $x_i=z_i$, el indicador izquierdo es cero. En ambos casos $I(x_i\ne z_i)\le I(x_i\ne y_i)+I(y_i\ne z_i)$. Sumar prueba desigualdad triangular. Por tanto es una métrica para cadenas de longitud fija. Dividir por L preserva propiedades; llamamos p-distancia. Si se excluyen sitios faltantes por pares con denominadores diferentes, la desigualdad triangular puede fallar.
 
+**Contraejemplo con faltantes.** Cadenas alineadas AA?, A?A y ?CA (el signo ? significa dato faltante). Si se descartan faltantes por pareja, los pares primero-segundo y segundo-tercero tienen distancia 0 (coincidencia en el primer y tercer sitio respectivamente), mientras primero-tercero tiene distancia 1 (A frente a C en el segundo sitio). El sitio evaluado cambia en cada comparación y falla la desigualdad triangular. Registrar máscara y denominadores; si se exige una máscara común, en este ejemplo no queda ningún sitio utilizable.
+
 ### 4. Ejemplo de comparación y corrección de saturación
 Cadenas ficticias A=ACGTACGT, B=ACGTTCGT, C=TTGTTCGA. A/B difieren en posición 5: $\frac{1}{8}=0,125$; B/C difieren en 1,2,8: $\frac{3}{8}=0,375$; A/C en 1,2,5,8: $\frac{4}{8}=0,5$. La p-distancia no cuenta sustituciones ocultas. Consideremos un modelo ideal Jukes–Cantor: cada estado cambia a cada uno de los otros tres con tasa α por unidad de tiempo. Si S(t) es probabilidad de seguir en estado inicial (incluye retornos), flujo de salida=3αS y entrada=α(1−S). Entonces $\dot S=\alpha-4\alpha S$. Con $S(0)=1$, solución $S(t)=1/4+(3/4)e^{-4\alpha t}$. Se verifica derivando y sustituyendo. La probabilidad de diferencia $p=1-S=(3/4)(1-e^{-4\alpha t})$. Número esperado de sustituciones $d=3\alpha t$. Despejando:
 
-$$d=-\tfrac34\ln(1-\tfrac43p),\quad 0\le p<\frac{3}{4.}$$
+$$d=-\tfrac34\ln(1-\tfrac43p),\quad 0\le p<\frac{3}{4}.$$
 
 Cuando $p\approx 0$, expansión $\ln(1-x)=-x+O(x^2)$ da $d\approx p$; cuando p→3/4, d diverge. Si $p\ge\frac{3}{4}$ en muestra finita, fórmula no produce un valor finito real: no truncar arbitrariamente. Es modelo de tasas iguales y sitios homogéneos, no universal.
+
+La derivada de la distancia corregida respecto de la p-distancia es
+
+$$
+\frac{dd}{dp}=\frac{1}{1-4p/3}.
+$$
+
+Vale 1 cuando p=0, y 15 cuando p=0,70. Si 70 de 100 sitios independientes difieren, el error estándar binomial de p es aproximadamente 0,0458 y la aproximación diferencial para d es 0,687 sustituciones/sitio. Cerca de saturación esta aproximación puede fallar (parte de la distribución alcanza 0,75 o más); no construir intervalos ingenuos que crucen el dominio del logaritmo. Con p=0,10, el error estándar aproximado de d es 0,0346. La resolución depende de longitud, dependencia de columnas y modelo, no solo del valor puntual.
 
 ### 5. Alineación global: recurrencia elemental
 Para x de longitud m, y de longitud n, puntuar coincidencia +1, diferencia −1, hueco −2 (regla didáctica). F(i,j) máxima puntuación de alineación de prefijos de longitudes i,j. Base $F(0,0)=0$, $F(i,0)=-2i$, $F(0,j)=-2j$. La última columna puede alinear dos letras, una letra x con hueco o hueco con y. Entonces
@@ -75,6 +85,8 @@ Duplicación antes de especiación puede llevar un parálogo de una especie a pa
 
 ### 8. Comparación de genes en biomedicina
 La proteína GAPDH participa en glucólisis estudiada en M01. NCBI registra GAPDH humano (Gene ID 2597) y Gapdh de ratón (14433). Comparar anotaciones exige identificar especie, transcrito, versión, producto y pseudogenes. La presencia de un gen similar no prueba que sea referencia de expresión estable en todos los tejidos. La conservación puede orientar hipótesis funcionales, no sustituye mediciones.
+
+**Aplicación desarrollada: comparación de proteína GAPDH de humano y ratón.** El proyecto del módulo incorpora dos secuencias canónicas públicas, longitudes 335 y 333 aminoácidos. El algoritmo elemental de alineación global con coste lineal produce 335 columnas: 314 coincidencias, 19 pares de residuos distintos y dos huecos. La puntuación es $314-19-2\cdot2=291$. Identidad incluyendo huecos $314/335=93,73\%$ y excluyéndolos $314/333=94,29\%$. Ambas son correctas bajo sus definiciones, pero no intercambiables. Control idéntico (humano contra sí mismo): 335 coincidencias, puntuación 335; invertir orden mantiene puntuación, aunque el desempate puede cambiar la alineación. Control de procedencia: cotejar IDs de [NCBI Gene humano](https://www.ncbi.nlm.nih.gov/gene/2597) y [ratón](https://pubchem.ncbi.nlm.nih.gov/gene/14433); la función glucolítica anotada y los pseudogenes hacen importante distinguir loci y producto. La comparación apoya una hipótesis de conservación molecular, no equivalencia de actividad, expresión ni estabilidad como control. El Jukes–Cantor de cuatro nucleótidos no se aplica a esta proteína; verificar ortología con evidencia de ascendencia y comparar familias/regiones, no solo un porcentaje.
 
 ### 9. Límite interdisciplinario
 Distancias discretas también comparan cadenas de símbolos en informática o textos. Hamming no establece historia causal ni parentesco cultural. Un árbol de agrupamiento no siempre es filogenia.
