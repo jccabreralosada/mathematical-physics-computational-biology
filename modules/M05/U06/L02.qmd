@@ -2,7 +2,7 @@
 id: "M05.U06.L02"
 title: "Pruebas múltiples, FWER y FDR"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
@@ -36,7 +36,7 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: miles de hipótesis
 
-En genómica miles de genes se contrastan. Un valor p válido bajo nulo satisface $P(p\le u)\le u$ para u∈[0,1] (superuniformidad; uniformidad bajo nulo continuo exacto). En m nulos independientes, $P(\text{al menos un }p\le\alpha)=1-(1-\alpha)^m$: con $m=20$ y 0,05 ≈0,6415. Esperanza de falsos positivos mα para p uniformes por linealidad, incluso sin independencia. No basta reportar $p<0,05$ por gen.
+En genómica miles de genes se contrastan. Un valor p válido bajo nulo satisface $P(p\le u)\le u$ para u∈[0,1] (superuniformidad; uniformidad bajo nulo continuo exacto). En m nulos independientes, $P(\text{al menos un }p\le\alpha)=1-(1-\alpha)^m$: con $m=20$ y 0,05 ≈0,6415. La esperanza de falsos positivos es mα si los m nulos son verdaderos y sus p uniformes; para nulos verdaderos superuniformes es a lo sumo m₀α por linealidad, incluso sin independencia. No basta reportar $p<0,05$ por gen.
 
 ### 2. Definiciones de error
 $m=m_{0}+m_{1}$ nulos verdaderos y falsos (desconocidos en datos reales). V=falsos rechazos, R=rechazos totales, $S=R-V$ verdaderos descubrimientos. FWER=P(V≥1). FDP=V/max(R,1), convenir cero si $R=0$. FDR=E[FDP], no es E[V]/E[R] en general ni probabilidad de que un gen específico sea falso. Cuando todos nulos ciertos, $V=R$ y FDP=1 si $R>0$, así FDR=FWER.
@@ -96,7 +96,7 @@ $$
 \operatorname{FDR}\le\frac{m_0q}{m}\le q.
 $$
 
-No se ha demostrado control bajo dependencia arbitraria. BH vale también en ciertas dependencias positivas (PRDS, fuera de esta prueba); Benjamini–Yekutieli usa $\frac{q}{H_m}$, con $H_m=\sum_{j=1}^m\frac1j$, para dependencia general bajo condiciones de p válidos.
+No se ha demostrado control bajo dependencia arbitraria. Por ejemplo, con dos nulos verdaderos y q=0,05, supón tres resultados mutuamente excluyentes, cada uno con probabilidad 0,025: (0,025;1), (1;0,025), (0,05;0,05). En el resto ambos p son 1. Cada p es superuniforme (CDF 0,025 en 0,025 y 0,05 en 0,05), pero BH rechaza en los tres resultados, de modo que FDR=FWER=0,075. Es un contraejemplo matemático, no un modelo de genes. BH vale también en ciertas dependencias positivas (PRDS, dependencia positiva de regresión sobre el conjunto de nulos verdaderos, fuera de esta prueba); Benjamini–Yekutieli usa $\frac{q}{H_m}$, con $H_m=\sum_{j=1}^m\frac1j$, para dependencia general bajo condiciones de p válidos.
 
 ### 6. Procedimiento computacional
 Validar p finitos en [0,1], ordenar con índice original, calcular máximo índice admisible, ajustar por mínimo acumulado desde final. Complejidad O(m log m) por ordenación. Empates conservan resultados coherentes. No filtrar genes por p inicial y después usar m reducido sin justificar filtro independiente bajo nulo; una familia se define previo al análisis. Reportar p original, ajustado, efecto, IC y criterio.
@@ -107,7 +107,24 @@ Validar p finitos en [0,1], ordenar con índice original, calcular máximo índi
 Un conjunto con FDR objetivo 5% puede contener cero falsos en una realización y muchos en otra; control es promedio bajo repeticiones. Si nulos mal calibrados, p no superuniformes y prueba deja de garantizar. Correlación entre genes, muestras y composición puede cambiar comportamiento; simular dependencia relevante, usar diseño y modelos adecuados. Control de p no sustituye validación independiente, magnitud biológica ni mecanismos.
 
 ### 8. Aplicación
-En RNA-seq un resultado de expresión diferencial debe indicar número de tests, normalización, dispersión, covariables y criterio BH. Enfermedades inflamatorias y cáncer pueden tener señales de composición celular, tratamiento o lote. No interpretar lista de genes como diagnóstico ni evidencia causal sin fisiopatología y controles.
+**Pregunta:** ¿qué candidatos priorizar para validar un cambio de expresión en cultivos sintéticos? Se define antes del análisis una familia de ocho genes ficticios, con p bilaterales procedentes de un modelo ajustado por profundidad y lote. Suponemos p calibrados; la tabla no proviene de datos reales. Los efectos en escala log2 se muestran para no confundir importancia con significación.
+
+| Gen | p | Efecto log2 |
+|---|---:|---:|
+| G1 | 0,0005 | 0,3 |
+| G2 | 0,003 | −1,1 |
+| G3 | 0,011 | 0,8 |
+| G4 | 0,019 | −0,2 |
+| G5 | 0,041 | 1,5 |
+| G6 | 0,08 | 0,4 |
+| G7 | 0,32 | −0,3 |
+| G8 | 0,8 | 0,1 |
+
+A q=0,05, los umbrales BH son 0,00625; 0,0125; 0,01875; 0,025; 0,03125; 0,0375; 0,04375; 0,05. El mayor rango admisible es 4. Los p ajustados de G1–G4 son 0,004; 0,012; 0,02933 y 0,038. Bonferroni a α=0,05 y Holm seleccionan G1/G2; BY a q=0,05 también, pues $H_8\approx2,718$. El objetivo de FWER es proteger contra cualquier falso rechazo, distinto del objetivo FDR. El ejemplo muestra una posible diferencia, no que BH siempre produzca más descubrimientos ni que los seleccionados tengan una probabilidad individual de falsedad de 5 %.
+
+G5 tiene mayor efecto estimado que G1, pero p mayor; puede tener peor precisión. Solicitar intervalos, replicación biológica y control de calidad. La tabla no contiene la verdad de los nulos; no se puede calcular el FDP observado. Si filtras sólo G1–G4 porque sus p son pequeños y reajustas con m=4, ya cambiaste la familia después del resultado. No conservas la justificación original de control. En simulación puedes conocer los nulos y estimar FDP medio y FWER con incertidumbre (U07). En datos reales, distinguir filtro previo por expresión y selección dependiente del resultado.
+
+Consulta [MSMB, §6.9.2 y §6.11](https://web.stanford.edu/class/bios221/book/06-chap.html) y [p.adjust de R](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html) para procedimientos y supuestos. Las enfermedades inflamatorias y cáncer pueden tener señales de composición, tratamiento o lote: nunca convertir esta lista ficticia en diagnóstico ni interpretación causal sin fisiopatología, diseño y puertas pertinentes.
 
 ### 9. Transferencia
 En física, búsqueda de señales en muchos canales y en economía selección de factores requieren controlar multiplicidad; determinar qué familia y error importan científicamente.

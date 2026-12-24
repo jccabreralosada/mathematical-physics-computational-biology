@@ -42,6 +42,13 @@ Este formulario no sustituye las demostraciones. Para cada resultado, reconstruy
 - MV Poisson con exposiciones conocidas y tasa común: suma de conteos dividida por suma de exposiciones; la incertidumbre asume independencia y modelo Poisson. IC t: usa cuantil con n−1 grados de libertad para varianza desconocida y muestra normal independiente.
 - Wilson nominal no es cobertura garantizada; sumar las masas de los resultados cuyos intervalos contienen el p verdadero permite verificar cobertura exacta del procedimiento. Contraste por pares: respetar asignación y unidad de aleatorización. [Controles U04/U05](lab.qmd#controles-cuantitativos-u04).
 
+### Regresión, multiplicidad y representación
+
+- Con rango completo y errores gaussianos independientes de varianza constante, t de un coeficiente usa n−p grados de libertad; un intervalo predictivo individual añade varianza de error a la de estimar la media. Ajustar por lote no arregla colinealidad perfecta.
+- BH busca el mayor rango admisible y rechaza hasta ese rango; Holm se detiene en el primer fallo. Dependencia arbitraria puede invalidar BH; BY divide q por la suma armónica. FDR es propiedad del procedimiento, no de un gen. [Controles U06](lab.qmd#controles-cuantitativos-u06).
+- PCA con n>1: los valores singulares al cuadrado divididos por n−1 son los autovalores de covarianza. Error mínimo de rango k: (n−1) por la suma de autovalores omitidos. Fracción explicada no asegura conservación de contraste biológico.
+- k-means minimiza SSE euclidiana dentro de grupos; Ward minimiza su incremento al fusionar. Trasladar datos conserva distancias, reescalar una coordenada puede cambiar la partición. Silhouette mide separación geométrica, no identidad. [Controles U08](lab.qmd#controles-cuantitativos-u08).
+
 ### Colisiones, dependencia y diseño
 
 - Para n extracciones independientes uniformes con reemplazo, probabilidad de al menos una colisión $1-\prod_{k=0}^{n-1}(1-\frac{k}{m})$ si $n\le m$, uno si $n>m$; la esperanza del número de parejas es $\frac{\binom n2}{m}$, no la probabilidad.

@@ -120,3 +120,31 @@ class TestM05(unittest.TestCase):
         self.assertEqual(m.paired_randomization_p([-1,-2,0,-3,-2,-4]),(4,64,.0625))
         self.assertEqual(m.paired_randomization_p([0,0]),(4,4,1))
         with self.assertRaises(ValueError):m.paired_randomization_p([])
+
+    def test_u06_u08_quantitative_controls(self):
+        y=[9,10,11,12,16,17,18,19];t=[0,0,0,1,0,1,1,1];b=[0]*4+[1]*4
+        self.assertAlmostEqual(m.ols(t,y)[1],5)
+        a,dt,db,sse,se=m.binary_adjusted_ols(y,t,b)
+        self.assertEqual((a,dt,db,sse),(10,2,6,4))
+        self.assertAlmostEqual(se,math.sqrt(.8/1.5))
+        self.assertAlmostEqual(m.binary_adjusted_ols([v+3*w for v,w in zip(y,b)],t,b)[2],9)
+        with self.assertRaises(ValueError):m.binary_adjusted_ols(y,t,t)
+        self.assertEqual(m.multiplicity([.0005,.003,.011,.019,.041,.08,.32,.8]),
+                         {"bonferroni":[0,1],"holm":[0,1],"bh":[0,1,2,3],"by":[0,1]})
+        # Superuniform dependent pair: all 3 rare worlds reject, remaining world does not.
+        self.assertTrue(all(any(m.bh(p)[1]) for p in [(.025,1),(1,.025),(.05,.05)]))
+        self.assertFalse(any(m.bh((1,1))[1]))
+        rows=[(-3,1),(-2,-2),(-1,1),(1,1),(2,-2),(3,1)]
+        means,ev,axes,score=m.pca2(rows)
+        self.assertEqual(means,(0,0))
+        self.assertAlmostEqual(ev[0],5.6)
+        self.assertAlmostEqual(ev[1],2.4)
+        self.assertAlmostEqual(sum(v[1]**2 for v in score),12)
+        z=[(x/math.sqrt(5.6),y/math.sqrt(2.4)) for x,y in rows]
+        _,ev,_,_=m.pca2(z)
+        self.assertAlmostEqual(ev[0],1)
+        self.assertAlmostEqual(ev[1],1)
+        points=[(0,0),(0,10),(2,0),(2,10)]
+        self.assertEqual(m.bipartition_optimum(points),(4.,(0,1,0,1)))
+        self.assertEqual(m.bipartition_optimum([(x,y/10) for x,y in points]),(1.,(0,0,1,1)))
+        self.assertEqual(m.bipartition_optimum([(x+8,y-3) for x,y in points]),(4.,(0,1,0,1)))

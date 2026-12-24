@@ -2,7 +2,7 @@
 id: "M05.U08.L01"
 title: "PCA: geometría, espectro y reconstrucción"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 120
 levels: ["fundamental", "rigorous", "advanced"]
@@ -48,7 +48,7 @@ Z_{ij}&=x_{ij}-\hat\mu_j.
 \end{aligned}
 $$
 
-La covarianza $C=\frac{Z^TZ}{n-1}$ es simétrica semidefinida positiva (U02). Si se estandariza, dividir cada entrada centrada por $s_j>0$, obteniendo $Z_s$ y la correlación
+Para $n>1$, la covarianza $C=\frac{Z^TZ}{n-1}$ es simétrica semidefinida positiva (U02). Si se estandariza, dividir cada entrada centrada por $s_j>0$, obteniendo $Z_s$ y la correlación
 
 $$
 C_s=\frac{Z_s^TZ_s}{n-1}.
@@ -153,7 +153,14 @@ $$
 Ahora el autovalor principal es 2, y la dirección principal es proporcional a $(1,1)^T$. El cambio de escala modifica la métrica; no equivale a una simple rotación.
 
 ### 6. Cómputo y control
-SVD de $Z=U\Sigma V^T$ da direcciones $V$ y scores $U\Sigma$; $\lambda_i=\frac{s_i^2}{n-1}$. Para p≫n conviene SVD delgada sin construir p×p. Rango ≤min(n−1,p) porque columnas centradas. Comprobar centrado, norma, covarianza de scores diagonal y reconstrucción. Si uso predictivo, ajustar medias, escalas y PCA solo en entrenamiento, aplicar al test sin recalcular (evitar fuga). Número componentes mediante gráfico scree, error de reconstrucción y validación; porcentaje fijo no garantiza señal de interés.
+Con rango r, la descomposición en valores singulares (SVD delgada) es $Z=U\Sigma V^T$, donde U y V poseen r columnas ortonormales y $\Sigma$ es diagonal con valores singulares positivos $s_i$. Sustituyendo en la covarianza,
+
+$$
+C=\frac{V\Sigma U^TU\Sigma V^T}{n-1}
+=V\frac{\Sigma^2}{n-1}V^T.
+$$
+
+Así las columnas de V son direcciones de varianza positiva, los scores $ZV=U\Sigma$ y los autovalores $\lambda_i=s_i^2/(n-1)$. El complemento ortogonal tiene varianza cero. Si r=0, los datos centrados son cero y la fracción de varianza explicada no se define. Véase [MSMB, §7.6.3–7.6.4](https://web.stanford.edu/class/bios221/book/07-chap.html). Para p≫n conviene SVD delgada sin construir p×p. Rango ≤min(n−1,p) porque columnas centradas. Comprobar centrado, norma, covarianza de scores diagonal y reconstrucción. Si uso predictivo, ajustar medias, escalas y PCA solo en entrenamiento, aplicar al test sin recalcular (evitar fuga). Número componentes mediante gráfico scree, error de reconstrucción y validación; porcentaje fijo no garantiza señal de interés.
 
 ## Nivel avanzado
 
@@ -161,7 +168,20 @@ SVD de $Z=U\Sigma V^T$ da direcciones $V$ y scores $U\Sigma$; $\lambda_i=\frac{s
 Con λ₁ cercana a λ₂, pequeñas perturbaciones de C pueden rotar autovectores; interpretar subespacio más que componente individual. Si p≫n, direcciones de muestra pueden ser ruidosas y correlaciones espurias. Validar estabilidad por remuestreo de donantes, comparación de subespacios y replicación externa. PCA robusta/no lineal y operadores espectrales serán objeto de A08/A13. No elegir automáticamente componente de mayor varianza como señal biológica.
 
 ### 8. Aplicación
-En ómicas, colorear scores por lote, profundidad, donante y condición previamente conocida; observar separación no prueba efecto causal. Si PC1 domina por lote, investigar diseño, no borrar componente indiscriminadamente (puede contener señal real confundida). Una carga (loading) puede referirse a $q_j$ o a correlación variable-score según software; documentar convención y signo.
+**Pregunta:** ¿retener una sola componente preserva una señal específica? Seis cultivos sintéticos medidos en dos características logarítmicas centradas:
+
+| Cultivo | Rasgo X | Rasgo Y | Condición |
+|---|---:|---:|---|
+| 1 | −3 | 1 | referencia |
+| 2 | −2 | −2 | alterada |
+| 3 | −1 | 1 | referencia |
+| 4 | 1 | 1 | referencia |
+| 5 | 2 | −2 | alterada |
+| 6 | 3 | 1 | referencia |
+
+El objetivo es explorar la variación, no ajustar con las etiquetas. Las sumas de ambas columnas y de productos cruzados son cero. La suma de cuadrados X es 28, la de Y es 12, y la covarianza es diagonal (5,6; 2,4). PC1 tiene dirección (1,0), explica 70 % y omite SSE=12; PC2 (0,1) explica 30 %. La media de los scores PC1 en cada condición es cero; PC2 separa las condiciones en esta construcción. Por tanto, retener PC1 por varianza no preserva automáticamente un contraste relevante. La reconstrucción de Y con PC1 es cero para todas las filas. Control: retener ambas reconstruye exactamente, cambiar signo de una dirección y sus scores conserva reconstrucción. Dividir ambas columnas por sus desviaciones estándar da covarianza identidad: ahora cualquier dirección unitaria es principal, de modo que escoger PC1 no es estable ante pequeñas perturbaciones.
+
+En datos ómicos reales, colorear scores por lote, profundidad, donante y condición. Si PC1 domina por lote, investigar diseño; borrarla puede eliminar señal real confundida. No concluir causalidad de la separación; el ejemplo es sintético y condicionado a la representación. Una carga (loading) puede referirse al coeficiente del vector propio o a correlación variable-score; para datos centrados no degenerados, esta última vale $q_{jk}\sqrt{\lambda_k}/s_j$, con $s_j$ desviación de la variable. Se obtiene de la covarianza entre Z columna j y score k: $[Cq_k]_j=\lambda_kq_{jk}$. Documentar convención y signo. Validar el resultado en otros donantes sin reajustar el preprocesamiento con los datos de prueba.
 
 ### 9. Transferencia
 Modos de fluctuación en física y factores de covarianza económica comparten técnica; las componentes maximizan varianza de datos, no son modos dinámicos salvo hipótesis adicionales.
