@@ -15,6 +15,8 @@ title: "Funciones y álgebra lineal"
 - [Funciones, logaritmos y sensibilidad](L01.qmd) (180 min)
 - [Vectores, matrices y proyecciones](L02.qmd) (180 min)
 
+Pregunta conductora: ¿qué cantidad recupera una calibración y cuándo una mezcla tiene coeficientes identificables? Controla el dominio de la inversa, la sensibilidad, la dimensión y la ortogonalidad del residuo antes de usar una estimación.
+
 Reconstruye las demostraciones sin apuntes, resuelve los ejercicios y realiza la práctica correspondiente. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
 <!-- study-navigation:start -->

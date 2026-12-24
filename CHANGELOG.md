@@ -198,3 +198,7 @@
 ## 2026-12-23 — auditoría transversal, etapa 2: lote 3c M06.U01–U02
 - Amplía cuatro lecciones con contratos, coerción, ejes, estimandos y reconciliación de claves; ejemplos cuantitativos, controles y limitaciones.
 - Mejora tres diagramas para ancho estrecho; amplía notebook, R, pruebas, índices, laboratorio, repaso y recursos. Conserva currículo y fixture. Cierre científico, visual y bibliográfico integral pendiente.
+
+## 2026-12-24 — auditoría transversal, lote 4b M05 U01–U02
+- Cuatro lecciones: dominio y sensibilidad, proyecciones, teorema espectral y estadística descriptiva; casos cuantitativos de profundidad, mezcla de firmas, lote y composición/ponderación.
+- Controles guiados y ejecutados, cuatro figuras originales compactadas, índices, formulario, tracker y evidencia por lección. Sin cambio curricular ni de progreso; validación completa y cotejo privado todavía pendientes.

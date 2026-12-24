@@ -2,7 +2,7 @@
 id: "M05.U01.L02"
 title: "Vectores, matrices y proyecciones"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
@@ -60,7 +60,25 @@ Se suma componente a componente y se multiplica por un escalar en cada coordenad
 
 ### 2. Geometría y matrices
 
-Producto escalar $u^Tv=\sum_i u_iv_i$; norma euclidiana $\|v\|=\sqrt{v^Tv}$, distancia $\|u-v\|$. Para vectores no nulos, el coseno del ángulo es uᵀv/(||u||||v||). Se demuestra Cauchy–Schwarz considerando $\|u-tv\|^2=\|u\|^2-2t u^Tv+t^2\|v\|^2\ge0$: elegir $t=u^{T}v/$||v||² da (uᵀv)²≤||u||²||v||²; igualdad si colineales. Ortogonalidad significa producto cero. Una matriz A de m×n representa aplicación lineal $\mathbb R^n\to\mathbb R^m$. El producto $Ax$ es combinación de columnas con coeficientes $x$. Por ejemplo,
+Producto escalar $u^Tv=\sum_i u_iv_i$; norma euclidiana $\|v\|=\sqrt{v^Tv}$, distancia $\|u-v\|$. Para vectores no nulos, el coseno del ángulo es
+
+$$
+\cos\theta=\frac{u^Tv}{\|u\|\|v\|}.
+$$
+
+**Demostración de Cauchy–Schwarz.** Para cualquier número real $t$,
+
+$$
+\|u-tv\|^2=\|u\|^2-2t u^Tv+t^2\|v\|^2\ge0.
+$$
+
+Si $v\ne0$, sustituimos el mínimo de ese polinomio, $t=\frac{u^Tv}{\|v\|^2}$, y queda
+
+$$
+0\le \|u\|^2-\frac{(u^Tv)^2}{\|v\|^2}.
+$$
+
+Multiplicar por $\|v\|^2$ prueba $(u^Tv)^2\le\|u\|^2\|v\|^2$. Si $v=0$ la desigualdad es trivial. La igualdad ocurre exactamente cuando los vectores son linealmente dependientes, incluyendo el caso cero. Ortogonalidad significa producto cero. Una matriz A de m×n representa aplicación lineal $\mathbb R^n\to\mathbb R^m$. El producto $Ax$ es combinación de columnas con coeficientes $x$. Por ejemplo,
 
 $$
 \begin{pmatrix}2&1\\3&4\end{pmatrix}
@@ -125,11 +143,17 @@ a=\frac{v^Tx}{v^Tv},\qquad
 P=\frac{vv^T}{v^Tv}.
 $$
 
-Aquí $a$ es un escalar y $P$ una matriz. La segunda derivada $2v^{T}v>0$ garantiza mínimo único. Residuo $e=x-av$ cumple $v^{T}e=0$. El proyector $P$ satisface $P^{2}=P$ y Pᵀ=P. Para varias columnas independientes X, minimizar ||y−Xβ||² da ecuaciones normales $X^{T}X\beta =X^{T}y$, porque derivada en dirección h es −2hᵀXᵀ(y−Xβ). XᵀX positiva definida: zᵀXᵀXz=||Xz||$^{2}>0$ para $z\ne 0$. Proyección única; si columnas dependientes, predicción puede ser única sin coeficientes únicos. U06 desarrolla inferencia.
+Aquí $a$ es un escalar y $P$ una matriz. La segunda derivada $2v^{T}v>0$ garantiza mínimo único. Residuo $e=x-av$ cumple $v^{T}e=0$. El proyector $P$ satisface $P^{2}=P$ y Pᵀ=P. Para varias columnas de una matriz $X\in\mathbb R^{m\times p}$ y vector $y\in\mathbb R^m$, minimizar $\|y-X\beta\|^2$ da ecuaciones normales $X^{T}X\beta =X^{T}y$, porque derivada en dirección h es −2hᵀXᵀ(y−Xβ). Si sus columnas son independientes, para $z\ne0$ se tiene
+
+$$
+z^TX^TXz=\|Xz\|^2>0.
+$$
+
+Así $X^TX$ es definida positiva e invertible. La proyección sobre el espacio columna es $P_X=X(X^TX)^{-1}X^T$; la ecuación normal exige $X^T(y-X\hat\beta)=0$. Esto verifica que el residuo es perpendicular a cada columna. La fórmula es una identidad teórica, no una recomendación de invertir una matriz numéricamente. Proyección única; si columnas dependientes, predicción puede ser única sin coeficientes únicos. U06 desarrolla inferencia.
 
 ### 6. Cálculo reproducible
 
-No formar la inversa explícita para resolver grandes sistemas: factorización QR o SVD evita agravar condicionamiento de ecuaciones normales. Consideremos
+No formar la inversa explícita para resolver grandes sistemas. Para mínimos cuadrados, QR o SVD trabajan directamente con la matriz de diseño en vez de formar sus ecuaciones normales. Un sistema cuadrado general admite eliminación con pivoteo. La SVD se introduce en U02. Consideremos
 
 $$
 A=\begin{pmatrix}1&1\\1&1{,}0001\end{pmatrix},
@@ -149,11 +173,36 @@ Pequeña perturbación, gran cambio de coeficientes. Comprueba residuo y no conf
 
 ### 7. Espacios y bases físicas
 
-Un cambio ortonormal de coordenadas Q con $Q^{T}Q=I$ preserva norma: ||Qv||$^{2}=v^{T}Q^{T}Qv=$||v||². La transformación no altera distancias; escalar columnas sí. En medicina computacional combinar variables con unidades diferentes sin normalización impone pesos arbitrarios.
+Un cambio ortonormal de coordenadas Q con $Q^{T}Q=I$ preserva norma: $\|Qv\|^2=v^TQ^TQv=\|v\|^2$. La transformación no altera distancias; escalar columnas sí. En medicina computacional combinar variables con unidades diferentes sin normalización impone pesos arbitrarios.
 
-### 8. Aplicación ómica
+### 8. Aplicación ómica: separar señales superpuestas
 
-Sea matriz de 4 muestras × 10.000 genes centrada por columna: la suma de filas es cero y rango ≤3. No hay 10.000 direcciones de variabilidad independientes observables. En regresión con más predictores que sujetos, hay núcleo no trivial y múltiples coeficientes compatibles. Regularización introduce supuestos adicionales, no crea información.
+En una mezcla de dos estándares sintéticos se han medido tres canales de fluorescencia con igual escala de ruido. Cada unidad de estándar 1 produce la firma $(1,0,1)^T$; la firma de estándar 2 es $(0,1,1)^T$. Bajo aditividad y sin saturación, pretendemos recuperar sus cantidades. Las firmas son columnas y los canales son filas:
+
+$$
+X=\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix},
+\qquad
+y=\begin{pmatrix}2\\1\\4\end{pmatrix}.
+$$
+
+Si no hubiera error, el tercer canal sería suma de los dos primeros: aquí 4 difiere de 3. Hallamos la mejor aproximación en norma euclidiana mediante
+
+$$
+X^TX=\begin{pmatrix}2&1\\1&2\end{pmatrix},
+\qquad X^Ty=\begin{pmatrix}6\\5\end{pmatrix}.
+$$
+
+Las ecuaciones son $2\beta_1+\beta_2=6$ y $\beta_1+2\beta_2=5$. Sustituir da
+
+$$
+\hat\beta=\begin{pmatrix}\frac73\\[2pt]\frac43\end{pmatrix},
+\qquad
+e=y-X\hat\beta=\frac13\begin{pmatrix}-1\\-1\\1\end{pmatrix}.
+$$
+
+Ambos productos columna-residuo valen cero; $\|e\|^2=1/3$. La solución distribuye la discrepancia entre los tres canales, no fuerza un ajuste perfecto. Control positivo: con $y=(2,1,3)^T$ recupera exactamente $(2,1)^T$. Si dos firmas son idénticas, sólo su suma se identifica: los coeficientes pueden variar en el núcleo. Si el ruido difiere por canal, la norma sin ponderar cambia el estimando; un modelo de medición debe justificar pesos, fondo, saturación y restricciones de no negatividad. No es una deconvolución validada para tejidos.
+
+Para una matriz centrada por columna de 4 muestras × 10 000 genes, cada columna pertenece al subespacio de vectores de cuatro entradas cuya suma es cero, que tiene dimensión 3 (se fija la última por las tres primeras). Su rango es a lo sumo 3. No hay 10 000 direcciones independientes observables; regularizar coeficientes introduce supuestos adicionales, no crea información. Véase [MIT 18.06SC, proyecciones y mínimos cuadrados](https://live.ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/198bde3a6536b62989b6cc09495575c1_MIT18_06SCF11_Ses2.3sum.pdf).
 
 ### 9. Transferencia
 Una matriz de conectividad en física o una tabla de transiciones económicas puede multiplicar un estado; interpretar linealidad, unidades, conservación y si la matriz resulta simétrica antes de aplicar métodos espectrales.

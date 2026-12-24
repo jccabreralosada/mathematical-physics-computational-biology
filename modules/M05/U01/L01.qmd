@@ -2,7 +2,7 @@
 id: "M05.U01.L01"
 title: "Funciones, logaritmos y sensibilidad"
 curriculum_version: "3.1"
-content_version: "0.1.0"
+content_version: "0.2.0"
 status: "in_review"
 study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
@@ -36,7 +36,7 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: de la medición a la relación matemática
 
-Un instrumento produce números: intensidad fluorescente, concentración, número de moléculas o tiempo. Un modelo describe cómo se relacionan esas cantidades, no necesariamente cómo funciona la célula. Una función asigna a cada elemento del dominio exactamente un elemento del codominio. Por ejemplo, si una señal ideal es proporcional a concentración c, f(c)=kc; k tiene unidades de señal por concentración. Dos concentraciones pueden producir la misma señal si el detector satura: la función sigue bien definida, pero recuperar c puede ser imposible. Dominio, codominio e imagen son diferentes: la imagen contiene únicamente resultados alcanzados. Un conjunto es una colección de elementos; la notación x∈D afirma pertenencia. En los reales, intervalos abiertos excluyen extremos y cerrados los incluyen. Las variables pueden representar valores negativos matemáticamente aunque la magnitud física no los admita.
+Un instrumento produce números: intensidad fluorescente, concentración, número de moléculas o tiempo. Un modelo describe cómo se relacionan esas cantidades, no necesariamente cómo funciona la célula. Una función asigna a cada elemento del dominio exactamente un elemento del codominio. Por ejemplo, si una señal ideal es proporcional a concentración c, f(c)=kc; k tiene unidades de señal por concentración. Dos concentraciones pueden producir la misma señal si el detector satura: la función sigue bien definida, pero recuperar c puede ser imposible. Una función es inyectiva si entradas distintas tienen salidas distintas; sólo entonces existe inversa sobre su imagen. Para que exista inversa sobre todo el codominio además debe ser sobreyectiva. Por ejemplo $x\mapsto x^2$ no es inyectiva en los reales, pero sí en $[0,\infty)$. Dominio, codominio e imagen son diferentes: la imagen contiene únicamente resultados alcanzados. Un conjunto es una colección de elementos; la notación x∈D afirma pertenencia. En los reales, intervalos abiertos excluyen extremos y cerrados los incluyen. Las variables pueden representar valores negativos matemáticamente aunque la magnitud física no los admita.
 
 ### 2. Operaciones, escalas y gráficas
 
@@ -101,7 +101,7 @@ $$
 \lim_{h\to0}\frac{e^h-1}{h}=1.
 $$
 
-Puede obtenerse de su serie de potencias: tras dividir por $h$, queda $1+h/2!+\cdots$, cuyo límite es 1. Por tanto,
+Usando la definición de la exponencial por la serie convergente $e^h=1+h+h^2/2!+\cdots$ (donde $k!=1\cdot 2\cdots k$), el resultado se obtiene directamente: tras dividir por $h$, queda $1+h/2!+\cdots$, cuyo límite es 1. Por tanto,
 
 $$
 \begin{aligned}
@@ -111,16 +111,16 @@ $$
 \end{aligned}
 $$
 
-La regla de la cadena dice que $(g\circ f)'(x)=g'(f(x))f'(x)$. En efecto, si ambas son diferenciables, el incremento interior satisface $\Delta f=f'(x)h+o(h)$, y el exterior satisface $\Delta g=g'(f(x))\Delta f+o(\Delta f)$. Como $\Delta f=O(h)$, dividir el incremento exterior por $h$ y tomar el límite produce la regla, incluso si algún incremento interior vale cero.
+La regla de la cadena dice que $(g\circ f)'(x)=g'(f(x))f'(x)$. En efecto, si ambas son diferenciables, el incremento interior satisface $\Delta f=f'(x)h+o(h)$, y el exterior satisface $\Delta g=g'(f(x))\Delta f+o(\Delta f)$. Aquí $o(h)$ significa un resto cuyo cociente por $h$ tiende a cero; $O(h)$ significa que la razón de magnitudes permanece acotada cerca de cero. Como $\Delta f=O(h)$, dividir el incremento exterior por $h$ y tomar el límite produce la regla, incluso si algún incremento interior vale cero.
 
-Derivar $e^{\ln x}=x$ para $x>0$ da $e^{\ln x}(\ln x)'=1$, luego
+Por el teorema de derivación de la inversa, la exponencial diferenciable y con derivada estrictamente positiva tiene inversa diferenciable en su imagen ([OpenStax, §3.7](https://openstax.org/books/calculus-volume-1/pages/3-7-derivatives-of-inverse-functions)). Derivar $e^{\ln x}=x$ para $x>0$ da $e^{\ln x}(\ln x)'=1$, luego
 
 $$
 \frac{d}{dx}\ln x=\frac{1}{x},\qquad
 \frac{d}{dx}\log_2 x=\frac{1}{x\ln 2}.
 $$
 
-La integral de una tasa acumula cambio: por ejemplo, $\int_0^t k\,ds=kt$ si $k$ es constante. Se profundizará en análisis y ecuaciones diferenciales en la formación avanzada.
+[OpenStax, §3.9](https://openstax.org/books/calculus-volume-1/pages/3-9-derivatives-of-exponential-and-logarithmic-functions) desarrolla estas reglas y sus hipótesis. La integral de una tasa acumula cambio: por ejemplo, $\int_0^t k\,ds=kt$ si $k$ es constante. Se profundizará en análisis y ecuaciones diferenciales en la formación avanzada.
 
 ### 4. Modelo exponencial y saturación
 
@@ -198,9 +198,28 @@ $$
 
 Diverge al acercarse a saturación. Pequeña incertidumbre en $y$ se convierte en gran incertidumbre en $c$. Esta condición no se corrige agregando cifras decimales. En física es un problema inverso mal condicionado; en datos ómicos, una señal cercana a límite instrumental no es abundancia precisa. Si el instrumento solo registra por encima de un umbral, distinguir censura de cero.
 
-### 8. Aplicación biológica
+### 8. Aplicación biológica: profundidad y señal relativa
 
-La expresión molecular sigue un proceso de síntesis y degradación (M03); el número de reads es una observación con eficiencia y profundidad variables. Si una muestra tiene 200 reads y otra 100, pero secuenciadas a profundidades 20.000 y 10.000, ambas tienen 1% de reads del gen. El log-ratio bruto es 1, el relativo 0. No confundir transformación con normalización ni abundancia relativa con cantidad absoluta. M10 desarrollará modelos apropiados.
+La expresión molecular sigue un proceso de síntesis y degradación (M03), pero una lectura alineada es una observación del proceso de secuenciación, no el número de moléculas dentro de la célula. Considera dos bibliotecas sintéticas de ARN, A y B, de experimentos comparables. Queremos saber si un gen ocupa mayor fracción entre las lecturas de B. Sea $g_A,g_B$ su conteo y $L_A,L_B$ el total de lecturas de cada biblioteca en el mismo universo de filtrado.
+
+| Biblioteca | Lecturas del gen | Lecturas totales |
+|---|---:|---:|
+| A | 100 | 10 000 |
+| B | 200 | 20 000 |
+
+El cambio bruto es $\log_2(200/100)=1$. En cambio, $g_A/L_A=g_B/L_B=0{,}01$. Dividir por la profundidad y después obtener el logaritmo de la razón conduce a
+
+$$
+\begin{aligned}
+\Delta&=\log_2\left(\frac{g_B/L_B}{g_A/L_A}\right)\\
+&=\log_2(g_B/g_A)-\log_2(L_B/L_A)\\
+&=1-1=0 .
+\end{aligned}
+$$
+
+Por tanto duplicar lecturas de toda la biblioteca no cambia la fracción. Si B tuviera 300 lecturas con el mismo total, la razón de fracciones sería 1,5 y su logaritmo 0,585. Si sólo un gen extremadamente abundante cambia la composición, esas fracciones podrían variar para otros genes aunque sus cantidades absolutas no lo hagan. Para un control negativo por construcción, multiplica todos los conteos y el total por dos; verifica invariancia. Repite con un gen de conteo cero: el log-ratio deja de estar definido, no prueba ausencia.
+
+La normalización por total es un modelo didáctico, no método universal de expresión diferencial. El diseño necesita réplicas biológicas, calidad de bibliotecas, composición y posible calibración externa; no se deduce regulación ni significación de dos cuentas. M10 desarrolla esos modelos. La transformación logarítmica cambia escala y sensibilidad, no corrige por sí misma profundidad, eficiencia, composición o saturación. [MSMB, §8.3.1 y §8.4.2](https://web.stanford.edu/class/bios221/book/08-chap.html).
 
 ### 9. Transferencia
 
@@ -232,7 +251,14 @@ $$
 \delta c\approx\frac{0{,}2}{4/9}=0{,}45.
 $$
 
-En cambio, para $y=11$, $c=33$ y la derivada inversa vale 36; el mismo error implica aproximadamente 7,2 unidades de concentración. El modelo se vuelve inestable cerca de 12.
+En cambio, para $y=11$, $c=33$ y la derivada inversa vale 36; el mismo error implica aproximadamente 7,2 unidades de concentración. Para comparar con la aproximación, evalúa la inversa en los extremos de la señal:
+
+| Señal central | Intervalo de señal | Intervalo exacto de concentración |
+|---:|---:|---:|
+| 8 | 7,8–8,2 | 5,571–6,474 |
+| 11 | 10,8–11,2 | 27–42 |
+
+Los extremos son asimétricos porque la inversa es convexa; no se trata de intervalos de confianza, sino de la propagación de una cota de error determinista suponiendo $K,V$ exactos. Si un extremo alcanza 12, deja de haber cota superior finita bajo el modelo. En un instrumento real, diluye en un factor documentado, mide de nuevo en el rango calibrado y comprueba concordancia antes de recuperar concentración.
 
 ### 11. Ejercicios independientes
 
