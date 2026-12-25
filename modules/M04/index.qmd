@@ -25,6 +25,8 @@ Material de referencia en desarrollo. No habilita el inicio formal del programa 
 - [Microbiología y virus](U04/index.qmd) — 4 h
 - [Microbiota, homeostasis y sistemas](U05/index.qmd) — 4 h
 
+En U05, compara abundancias absolutas y relativas con controles de calibración, y usa observaciones transitorias para distinguir tasas de recambio que comparten estado estacionario.
+
 ## Material de estudio
 
 - [Laboratorio y proyecto comparativo](lab.qmd).

@@ -4,3 +4,5 @@ Python 3, standard library. Open M04.ipynb locally or upload manually to free Go
 U01–U02: exact conditional genotype distribution, synthetic misclassification and differential survival, finite drift distribution and Monte Carlo standard errors, phenology overlap and locus differentiation. Controls and interpretations in the module lab. All added cases are hypothetical.
 
 U03–U04: JC distance sensitivity, bootstrap of a clade with synthetic aligned columns, GAPDH self-alignment control, abstract counter saturation and delta-method error propagation for independent fictional labels. No biological protocols or patient data.
+
+U05: effective diversity, synthetic weighted composition and correction, independent-category non-detection, inferred relaxation rates and backward Euler. Compare controls and distinguish stability from accuracy and relative from absolute measurements.

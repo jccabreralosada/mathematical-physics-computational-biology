@@ -15,7 +15,7 @@ title: "Microbiota, homeostasis y sistemas"
 - [Microbiota y ecología de comunidades](L01.qmd) (120 min)
 - [Homeostasis, retroalimentación y estabilidad](L02.qmd) (120 min)
 
-Reconstruye definiciones y derivaciones sin apuntes, completa ejercicios y contrasta resultados. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+Distingue composición de cantidad absoluta, evalúa sesgo de medición y probabilidad de no detección; contrasta un balance estacionario con observaciones transitorias y estabilidad numérica. Reconstruye definiciones y derivaciones sin apuntes, completa ejercicios y contrasta resultados. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
 <!-- study-navigation:start -->
 
