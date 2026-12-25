@@ -1,5 +1,5 @@
 """Modelos didácticos, secuencias ficticias y anotación pública; no protocolos."""
-from math import exp, expm1, log1p, comb, isclose
+from math import exp, expm1, log1p, comb, isclose, sqrt, isfinite
 
 def dna(s):
     s = s.upper()
@@ -27,6 +27,40 @@ def overlap(x, y):
 
 _CODE = dict(zip((a+b+c for a in "TCAG" for b in "TCAG" for c in "TCAG"),
                  "FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG"))
+
+def duplex_fraction(association, concentration):
+    """Equimolar distinct strands, ideal association, M^-1 and M."""
+    if not (isfinite(association) and isfinite(concentration)) or association < 0 or concentration <= 0:
+        raise ValueError("Parámetros inválidos")
+    q = association * concentration
+    if not isfinite(q):
+        raise ValueError("Producto fuera del rango numérico")
+    # Divide by q for large products to avoid overflowing 2*q or 4*q.
+    if q > 1:
+        inv = 1/q
+        return 2 / (inv + 2 + sqrt(inv*inv + 4*inv))
+    return 2*q / (1 + 2*q + sqrt(1 + 4*q))
+
+def calibrated_concentration(signal, blank, slope, interference=0):
+    """Synthetic additive detector; slope per concentration unit."""
+    if not all(isfinite(v) for v in (signal, blank, slope, interference)):
+        raise ValueError("Parámetros no finitos")
+    if slope <= 0 or min(signal, blank, interference) < 0 or signal < blank + interference:
+        raise ValueError("Señal o calibración inválida")
+    return (signal - blank - interference) / slope
+
+def exonic_overlap(exons, query):
+    """Disjoint, ordered, half-open exons of one isoform on a common reference."""
+    if not (0 <= query[0] <= query[1]) or any(not 0 <= a < b for a, b in exons):
+        raise ValueError("Intervalo inválido")
+    if any(left[1] > right[0] for left, right in zip(exons, exons[1:])):
+        raise ValueError("Exones solapados o desordenados")
+    return sum(overlap(e, query) for e in exons)
+
+def counts_per_million(count, total):
+    if total <= 0 or not 0 <= count <= total:
+        raise ValueError("Conteos inválidos")
+    return 1e6 * count / total
 
 def translate(s, frame=0):
     """Traducción de marco dado, código estándar; termina en primer stop."""
