@@ -13,6 +13,28 @@ class M03Tests(unittest.TestCase):
         with self.assertRaises(ValueError): translate("AT")
         self.assertEqual(interval(101,106),(100,106))
         self.assertEqual(overlap((100,106),(103,110)),3)
+    def test_u01_quantitative_controls(self):
+        for c in (1e-6, 2e-6, 1e-5):
+            f = duplex_fraction(1e6, c)
+            self.assertAlmostEqual(f / (c*(1-f)**2), 1e6, places=7)
+        self.assertEqual(duplex_fraction(0, 1e-6), 0)
+        self.assertAlmostEqual(duplex_fraction(1e6, 2e-6), .5)
+        self.assertAlmostEqual(duplex_fraction(1e6, 1e-5), .729843788)
+        self.assertAlmostEqual(duplex_fraction(1e300, 1), 1)
+        with self.assertRaises(ValueError): duplex_fraction(1, 0)
+        self.assertAlmostEqual(calibrated_concentration(.42, .02, .02), 20)
+        self.assertAlmostEqual(calibrated_concentration(.12, .02, .02), 5)
+        self.assertAlmostEqual(calibrated_concentration(.42, .02, .02, .12), 14)
+        with self.assertRaises(ValueError): calibrated_concentration(.42, .02, 0)
+        exons = [(100,160), (220,280), (400,490)]
+        self.assertEqual(exonic_overlap(exons,(145,245)), 40)
+        self.assertEqual(exonic_overlap(exons[::2],(145,245)), 15)
+        self.assertEqual(exonic_overlap(exons,(160,220)), 0)
+        self.assertEqual(interval(5284832,5286439), (5284831,5286439))
+        with self.assertRaises(ValueError): exonic_overlap([(0,5),(4,7)],(0,7))
+        self.assertEqual([counts_per_million(n,t) for n,t in [(120,1000000),(240,2000000),(360,2000000)]],[120,120,180])
+        self.assertEqual(counts_per_million(0,20), 0)
+        with self.assertRaises(ValueError): counts_per_million(0,0)
     def test_replication(self):
         self.assertEqual([hybrid(n) for n in range(1,4)],[1,.5,.25])
         self.assertAlmostEqual(error_probability(1000,.0001),1-.9999**1000)
