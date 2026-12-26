@@ -33,6 +33,15 @@ title: "Laboratorio y proyecto M03"
 
 </details>
 
+**Controles cuantitativos U01.** Predice la fracción asociada para $K_c=10^6$ L/mol y concentraciones por tipo de hebra de 1, 2 y 10 µmol/L con `duplex_fraction`. Comprueba el balance y reconstruye la constante con el cociente de concentraciones; prueba asociación nula, y explica por qué concentración total cero no define una fracción. Para `calibrated_concentration` usa blanco 0,02, pendiente 0,02 por µg/mL, señal 0,42 y control de dilución 0,12; vuelve a calcular el primer caso con interferencia de 0,12. En el gen sintético, comprueba solapamiento de [145,245) con las isoformas E1/E2/E3 y E1/E3, y control [160,220). Contrasta 120, 240 y 360 inserciones de las bibliotecas A, B y C con sus denominadores; prueba conteo cero y biblioteca total cero.
+
+<details>
+<summary>Comprobación razonada</summary>
+
+Fracciones 0,381966; 0,5 y 0,729844, y constante reconstruida $10^6$ L/mol. El caso de asociación nula da cero; la fracción no se define en ausencia total. El detector devuelve 20, 5 y 14 µg/mL respectivamente; una dilución proporcional no detecta por sí sola interferencias de otro absorbente. Solapamientos 40, 15 y cero bp. CPM 120, 120 y 180; sólo hay 1,5 veces mayor CPM para C frente a A, no prueba de regulación. Con conteo cero y denominador positivo CPM=0; con denominador cero se rechaza. Para la referencia alternativa T2T-CHM13v2.0, [5284832,5286439] cerrado se transforma en [5284831,5286439) de igual longitud 1608 bp, sin equiparar coordenadas de ensamblajes distintos.
+
+</details>
+
 ## Proyecto integrador: anotación de un gen humano de referencia
 
 Consulta [NCBI Gene HBB, ID 3043](https://www.ncbi.nlm.nih.gov/gene/3043). Registra referencia GRCh38.p14, cromosoma 11, `NC_000011.10`, intervalo 5225464–5227071 y hebra negativa; comprueba la versión vigente. Calcula longitud 1608 bases, convierte a intervalo 0-based [5225463,5227071). Distingue longitud genómica, longitud de transcrito y CDS; identifica los tres exones anotados y documenta qué anotación específica estás leyendo. No descargues datos de pacientes. Explica la función normal de beta globina en hemoglobina y por qué orientación, isoformas y procesamiento importan para medir expresión. No interpretes variantes clínicas.

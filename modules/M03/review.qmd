@@ -22,7 +22,10 @@ title: "Repaso y formulario M03"
 ## Formulario razonado
 
 - Contenido GC: $\frac{N_G+N_C}{N}$, fracción de bases, no contenido de genes.
+- Asociación de hebras distintas equimolares: $K_c=x/(c_0-x)^2$ en concentración ideal, $f=x/c_0$, $q=K_c c_0$, $f=\frac{2q}{1+2q+\sqrt{1+4q}}$. Media unión exige $q=2$. No identifica por sí sola la temperatura de fusión real.
+- Absorbancia $A=\epsilon cz$ bajo Beer–Lambert; restar blanco y calibrar. Linealidad no implica especificidad si varios componentes absorben.
 - Intervalo cerrado 1-based $[a,b]$ tiene $b-a+1$ bases; representación 0-based semiabierta $[a-1,b)$.
+- Solapamiento semiabierto: $\max(0,\min(b,d)-\max(a,c))$; sumar exones disjuntos de una isoforma y no duplicar regiones compartidas. Inserciones por millón $10^6 n/N$ con $N>0$; profundidad no es replicación.
 - Replicación ideal: fracción híbrida $2^{1-n}$ para $n\ge1$ generaciones con cambio de marcador; probabilidad de al menos un error independiente $1-(1-p)^N$.
 - Fracción alélica ideal: $\frac{\sum_i w_i A_i}{\sum_i w_i C_i}$; $A_i$ copias alternativas y $C_i$ copias totales.
 - ARN: $\dot m=\alpha-\gamma m$, $m_*=\frac{\alpha}{\gamma}$; $m(t)=m_*+(m_0-m_*)e^{-\gamma t}$. Proteína: $\dot P=\beta m-\delta P$, $P_*=\frac{\beta m_*}{\delta}$.

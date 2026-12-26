@@ -25,6 +25,8 @@ Material de referencia en desarrollo. No habilita el inicio formal del programa 
 - [Herencia mendeliana y genética humana](U05/index.qmd) — 7 h
 - [Herramientas moleculares y proyecto integrador](U06/index.qmd) — 6 h
 
+En U01, usa equilibrios ideales y señales calibradas para distinguir cantidad de especificidad; compara coordenadas versionadas e intervalos de distintas isoformas y normaliza conteos sintéticos.
+
 ## Material de estudio
 
 - [Laboratorio y proyecto de anotación de un gen](lab.qmd).

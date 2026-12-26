@@ -42,14 +42,14 @@ El nucleótido se compone de una base nitrogenada, azúcar pentosa y fosfato. Si
 
 La doble hélice B de ADN (una conformación habitual, no única) contiene dos cadenas antiparalelas. A se aparea con T, G con C, por geometría compatible y puentes de hidrógeno. Las bases quedan apiladas en el interior; el esqueleto fosfato-azúcar cargado negativamente está hacia el exterior. El apilamiento, el medio iónico y la hidratación también determinan la estabilidad. No es correcto atribuir toda la estabilidad al número de puentes de hidrógeno. El surco mayor y menor surgen de la geometría de unión de bases al esqueleto y permiten reconocimiento de información por proteínas.
 
-![Cadenas antiparalelas, pares de bases y orientación 5′/3′. Las líneas cortas unen pares complementarios; no son enlaces fosfodiéster.](../../../assets/m03/dna.png){fig-alt="Esquema de dos cadenas de ADN antiparalelas; A frente a T y G frente a C."}
+![Cadenas antiparalelas, pares de bases y orientación 5′/3′. Las líneas punteadas representan dos o tres puentes de hidrógeno; las conexiones continuas representan el esqueleto, no los puentes.](../../../assets/m03/dna.png){fig-alt="Dos cadenas de ADN antiparalelas: A frente a T con dos puentes y G frente a C con tres; esqueleto continuo."}
 
 El ARN puede ser monocatenario y formar hélices locales con apareamiento intramolecular, estructuras como tallos, bucles y motivos terciarios. El OH 2′ facilita reacciones y contribuye a la menor estabilidad química de ciertos ARN en condiciones alcalinas. ARN no significa solamente mensajero: ARNr y ARNt intervienen en traducción, ARN pequeños en regulación y otros en procesamiento o actividad catalítica.
 
 ## Nivel riguroso
 
 ### 3. Evidencia experimental del material hereditario
-Griffith observó transformación bacteriana: un carácter podía transmitirse entre preparaciones de células. Avery, MacLeod y McCarty emplearon fracciones y degradación selectiva: destruir ADN eliminaba la actividad transformante bajo sus condiciones, proporcionando evidencia de su papel. Hershey y Chase distinguieron experimentalmente entrada de material marcado asociado a ADN frente a proteína en un sistema de bacteriófagos. No basta uno de estos experimentos para generalizar a toda biología; hay virus con genoma de ARN. La relación de Chargaff entre abundancias de bases y datos de difracción de rayos X permitieron contrastar modelos moleculares: la geometría helicoidal y pares predicen complementariedad y proporcionan una hipótesis de copia. La historia ilustra triangulación entre métodos que observan propiedades diferentes.
+Griffith observó transformación bacteriana: un carácter podía transmitirse entre preparaciones de células. Avery, MacLeod y McCarty emplearon fracciones y degradación selectiva: destruir ADN eliminaba la actividad transformante bajo sus condiciones, proporcionando evidencia de su papel. Hershey y Chase distinguieron experimentalmente entrada de material marcado asociado a ADN frente a proteína en un sistema de bacteriófagos. No basta uno de estos experimentos para generalizar a toda biología; hay virus con genoma de ARN. Los patrones de abundancia de bases medidos por Chargaff y la difracción de rayos X, incluidos los datos de Rosalind Franklin y Raymond Gosling, restringieron modelos moleculares: la geometría helicoidal y pares predicen complementariedad y proporcionan una hipótesis de copia. La historia ilustra triangulación entre métodos que observan propiedades diferentes.
 
 ### 4. Conteo y complementariedad: deducción
 Sea una molécula bicatenaria con $L$ pares de bases sin modificaciones. Hay $2L$ nucleótidos. Cada par AT contribuye una A y una T, cada GC una G y una C. Si $x$ es cantidad de pares AT y $y$ de pares GC, $x+y=L$. Así, en el dúplex completo $N_A=N_T=x$ y $N_G=N_C=y$. Por definición $f_{GC}=\frac{N_G+N_C}{2L}=\frac{y}{L}$. Si se da $f_A=0,30$, entonces $f_T=0,30$, $f_G+f_C=0,40$ y $f_G=f_C=0,20$. La igualdad no tiene por qué cumplirse en una cadena individual. Para escribir la complementaria en sentido convencional, se sustituye cada base por su pareja y se invierte el orden: complemento inverso. Si secuencia 5′-AGTCC-3′, la pareja alineada es 3′-TCAGG-5′; en 5′→3′ es GGACT.
@@ -57,10 +57,30 @@ Sea una molécula bicatenaria con $L$ pares de bases sin modificaciones. Hay $2L
 ### 5. Energía libre, equilibrio y temperatura
 La separación de cadenas se estudia como transición entre estados. Para asociación idealizada $A+B\rightleftharpoons AB$, con actividades adimensionales $a$, $K=\frac{a_{AB}}{a_Aa_B}$. Usando $\mu_i=\mu_i^\circ+RT\ln a_i$ y equilibrio $\mu_{AB}-\mu_A-\mu_B=0$, resulta $\Delta G^\circ=-RT\ln K$. Si suponemos $\Delta H^\circ,\Delta S^\circ$ constantes, $\Delta G^\circ=\Delta H^\circ-T\Delta S^\circ$. Una entalpía de asociación negativa favorece unión; disminución de entropía penaliza asociación, y aumentar T puede favorecer disociación. El punto donde $\Delta G^\circ=0$ no es en general la temperatura de fusión de una muestra: la concentración, estequiometría, sal, estructura secundaria y secuencia afectan el equilibrio. Para mezclas definidas, se mide curva de absorbancia a 260 nm: el ADN desnaturalizado suele aumentar absorbancia por efecto hipercrómico. Temperatura de fusión se refiere a una transición operacional, cuya interpretación requiere un modelo.
 
-### 6. Escalas y composición
-La longitud de contorno aproximada de ADN B es 0,34 nm por par. Un fragmento de 2 000 bp extendido tendría $680$ nm, es decir 0,68 µm. El volumen y radio de una conformación real dependen de plegamiento y solvente; no se usa esta longitud para inferir automáticamente diámetro nuclear. La masa molar aproximada de ADN bicatenario es 660 g/mol por par (varía con composición y sales). Un fragmento de 1000 bp tiene masa molar aproximada $6,6\times10^5$ g/mol. Con $m=1$ ng, $\frac{m}{M}=1,52\times10^{-15}$ mol, y $N_A\simeq6,022\times10^{23}$ moléculas/mol, unas $9,12\times10^8$ moléculas, bajo pureza y tamaño homogéneos.
+**Equilibrio con concentración finita.** Para dos hebras complementarias distintas, sin estructuras alternativas, en disolución ideal a temperatura fija, sea $c_0$ la concentración total de cada tipo de hebra (mol/L) y $x$ la concentración de dúplex. El balance da concentraciones libres $c_0-x$ para ambos tipos. La constante de asociación expresada en concentraciones, $K_c$ (L/mol), cumple:
 
-**Deducción de una señal de absorbancia.** Considérese una lámina de espesor diferencial dz de un líquido homogéneo, con intensidad I y densidad de absorbentes constante. Si cada lámina retira una fracción proporcional a su espesor, $\frac{dI}{dz}=-\kappa I$ para κ positivo. Separando variables, $I(z)=I0$ exp(−κz). La absorbancia decimal $A=-\log_{10}(I/I0)=\frac{\kappa z}{\ln 10}$. Si κ es proporcional a concentración c en un régimen diluido, se obtiene $A=\epsilon cz$, ley de Beer–Lambert. Con ε en L mol⁻¹ cm⁻¹, c en mol/L y z en cm, A es adimensional. Si la absorbancia de una muestra se duplica a igual trayectoria indica concentración doble solo bajo esas hipótesis. Ácidos nucleicos, proteínas y otras sustancias pueden contribuir a absorbancia; dispersión, blanco y concentración elevada pueden violar el modelo. Un cociente de absorbancias no proporciona secuencia ni pureza perfecta. Esta derivación muestra por qué se necesita calibración específica de instrumento y muestra.
+$$
+K_c=\frac{x}{(c_0-x)^2}.
+$$
+
+No confundir $K_c$ con el $K$ adimensional definido mediante actividades: en el límite ideal $K=K_c c^\circ$, donde $c^\circ=1$ mol/L. Denota por $f=x/c_0$ la fracción asociada de cada clase de hebra, y por $q=K_c c_0$ el producto adimensional. Entonces
+
+$$
+f=q(1-f)^2.
+$$
+
+Desarrollando $qf^2-(2q+1)f+q=0$, el discriminante es $(2q+1)^2-4q^2=1+4q$. Para q positivo se escoge el signo menos (la raíz que pertenece a [0,1]); al multiplicar numerador y denominador por el conjugado $1+2q+\sqrt{1+4q}$, resulta
+
+$$
+f=\frac{2q}{1+2q+\sqrt{1+4q}}.
+$$
+
+Esta forma racionalizada evita restar números casi iguales cuando q es pequeño. Para q=0 no hay unión; al aumentar q sin límite, f tiende a 1. La otra raíz excede 1 para q positivo. Media asociación ($f=1/2$) exige $q=2$, no $\Delta G^\circ=0$. Estas condiciones no se trasladan sin modificación a hebras autocomplementarias, mezclas de secuencias, estados intermedios ni concentraciones no ideales.
+
+### 6. Escalas y composición
+La longitud de contorno aproximada de ADN B es 0,34 nm por par. Un fragmento de 2 000 bp extendido tendría $680$ nm, es decir 0,68 µm. El volumen y radio de una conformación real dependen de plegamiento y solvente; no se usa esta longitud para inferir automáticamente diámetro nuclear. La masa molar aproximada de ADN bicatenario es 660 g/mol por par (varía con composición y sales). Un fragmento de 1000 bp tiene masa molar aproximada $6,6\times10^5$ g/mol. Con $m=1$ ng, $\frac{m}{M}=1,52\times10^{-15}$ mol, y la constante de Avogadro $N_{\mathrm{Av}}\simeq6,022\times10^{23}$ moléculas/mol, unas $9,12\times10^8$ moléculas, bajo pureza y tamaño homogéneos.
+
+**Deducción de una señal de absorbancia.** Considérese una lámina de espesor diferencial dz de un líquido homogéneo, con intensidad I y densidad de absorbentes constante. Si cada lámina retira una fracción proporcional a su espesor, $\frac{dI}{dz}=-\kappa I$ para κ positivo. Separando variables, $I(z)=I_0e^{-\kappa z}$. La absorbancia decimal $A=-\log_{10}\frac{I}{I_0}=\frac{\kappa z}{\ln 10}$. Si κ es proporcional a concentración c en un régimen diluido, se obtiene $A=\epsilon cz$, ley de Beer–Lambert. Con ε en L mol⁻¹ cm⁻¹, c en mol/L y z en cm, A es adimensional. Si la absorbancia de una muestra se duplica a igual trayectoria indica concentración doble solo bajo esas hipótesis. Ácidos nucleicos, proteínas y otras sustancias pueden contribuir a absorbancia; dispersión, blanco y concentración elevada pueden violar el modelo. Un cociente de absorbancias no proporciona secuencia ni pureza perfecta. Esta derivación muestra por qué se necesita calibración específica de instrumento y muestra.
 
 ## Nivel avanzado
 
@@ -68,7 +88,13 @@ La longitud de contorno aproximada de ADN B es 0,34 nm por par. Un fragmento de 
 Hay $4^L$ secuencias de una cadena de longitud L si todas las posiciones admiten cuatro bases. Para $L=10$ hay 1 048 576 posibilidades. Si se define información para resultados equiprobables por $-\log_2 p$, con $p=4^{-L}$ resulta $2L$ bits. Esta es capacidad de un alfabeto ideal, no información funcional de un gen; repeticiones, sesgos y selección generan dependencias. Una cadena complementaria determinada por la primera no duplica grados de libertad. Si $p_A=0,4$ y otras bases no equiprobables, no se puede inferir 2 bits por posición de un sistema observado; profundizaremos en teoría de información en módulos posteriores.
 
 ### 8. Aplicaciones y observables
-Absorbancia UV y fluorescencia estiman cantidad bajo calibración; secuenciación estima orden de bases con errores; difracción y técnicas estructurales informan geometría. La misma concentración de ADN puede corresponder a tamaños y secuencias diferentes. En perfiles ómicos se distinguirá ADN de ARN, copia y expresión. Un conteo de ARN no equivale a copia de ADN ni cantidad de proteína; cada nivel tiene procesos de producción, degradación y medición.
+Absorbancia UV y fluorescencia estiman cantidad bajo calibración; secuenciación estima orden de bases con errores; difracción y técnicas estructurales informan geometría. La misma concentración de ADN puede corresponder a tamaños y secuencias diferentes.
+
+**Caso científico desarrollado: distinguir unión, cantidad y especificidad de señal.** Considera dos hebras cortas ficticias sin secuencia asociada a ningún organismo. En el modelo ideal anterior, fija $K_c=10^6$ L/mol a una temperatura dada. A 1 µmol/L por tipo, q=1 y f=0,381966; a 10 µmol/L, q=10 y f=0,729844. La concentración asociada es 0,382 y 7,298 µmol/L respectivamente. Diluir cambia el equilibrio aunque la secuencia y temperatura sean idénticas. Comprueba que libre + asociada recupera la concentración total y que el cociente reconstruye el mismo $K_c$. A concentración total de 2 µmol/L por tipo, el modelo predice exactamente media asociación. El resultado no estima una temperatura de fusión real ni sirve para seleccionar condiciones experimentales.
+
+Un segundo observable es la absorbancia. Supón un detector matemático con blanco 0,02, pendiente de calibración ficticia 0,02 por µg/mL y absorbancia total 0,42. Restar blanco y dividir por pendiente da 20 µg/mL de ADN **sólo si** el ADN es el único absorbente. Una cuarta parte de aquella concentración predice absorbancia total 0,12. Si otra sustancia aporta 0,12 de absorbancia en la muestra original, el ADN aporta 0,28 y su concentración real en el modelo es 14 µg/mL. Una dilución proporcional de ambos componentes conserva la aparente linealidad: control de linealidad no es control de especificidad. Haría falta una medición independiente selectiva, con su propia calibración, para distinguir explicaciones. No hay muestras ni protocolos experimentales.
+
+Las bases estructurales e históricas se contrastan con [OpenStax Biology 2e, síntesis del capítulo 14](https://openstax.org/books/biology-2e/pages/14-chapter-summary) y [§14.2](https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing); la distinción de medidas por absorbancia y fluorescencia se consulta en [DNA and RNA Quantification](https://www.merckmillipore.com/ER/en/technical-documents/technical-article/genomics/dna-and-rna-purification/dna-rna-quantification). Los valores y cálculos anteriores son originales y sintéticos. En perfiles ómicos se distinguirá ADN de ARN, copia y expresión. Un conteo de ARN no equivale a copia de ADN ni cantidad de proteína; cada nivel tiene procesos de producción, degradación y medición.
 
 ### 9. Límites y errores
 Una secuencia puede estar escrita por hebra de referencia, codificante o molde; no conviertas T en U sin determinar la hebra. GC elevado no basta para predecir fusión exacta: orden de vecinos, concentración y entorno importan. Una molécula aislada no predice por sí sola función celular. Las fórmulas idealizadas se contrastan con evidencia y unidades.
@@ -98,17 +124,19 @@ Se mide 1 ng de ADN, se asume que todo son fragmentos 500 bp, y otro investigado
 <details>
 <summary>Solución razonada</summary>
 
-Masas molares aproximadas $330000$ y $660000$ g/mol. A igual masa, $N=\frac{mN_A}{M}$; la primera estimación es doble: $1,82\times10^9$ frente a $9,12\times10^8$. Sin conocer tamaños y pureza no podemos decidir cuál representa la muestra.
+Masas molares aproximadas $330000$ y $660000$ g/mol. A igual masa, $N=\frac{mN_{\mathrm{Av}}}{M}$; la primera estimación es doble: $1,82\times10^9$ frente a $9,12\times10^8$. Sin conocer tamaños y pureza no podemos decidir cuál representa la muestra.
 </details>
 
 ### 13. Laboratorio
-Usa el [notebook](../lab.qmd) para calcular GC, complemento inverso y longitud. Comprueba que aplicar dos veces complemento inverso reproduce exactamente el ADN de entrada.
+Usa el [notebook](../lab.qmd) para calcular GC, complemento inverso y longitud. Comprueba que aplicar dos veces complemento inverso reproduce exactamente el ADN de entrada. Reconstruye la constante desde la fracción asociada y contrasta el detector de absorbancia con y sin componente interferente.
 
 ### 14. Evaluación
 Explica la evidencia de herencia y el vínculo entre estructura y copia; calcula composición y orientación e identifica supuestos de un modelo físico.
 
 ### 15. Cierre
 *DNA strand, nucleotide, base pair, reverse complement, melting, genotype*. Continúa con arquitectura cromosómica.
+
+Las ampliaciones cuantitativas de esta revisión son deducciones y ejemplos originales; los enlaces públicos de las secciones anteriores sustentan el contexto.
 
 Fuentes de fundamentación: [@bio2] [@klug2006] [@alberts6].
 

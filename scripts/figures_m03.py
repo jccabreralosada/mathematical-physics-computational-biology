@@ -25,26 +25,50 @@ def chart(name,x,curves,xlab,ylab,title,logx=False,logy=False):
     if logx:ax.set_xscale('log')
     if logy:ax.set_yscale('log')
     ax.set(xlabel=xlab,ylabel=ylab,title=title);ax.grid(alpha=.18);ax.legend(frameon=False,fontsize=11);fig.tight_layout();finish(fig,name)
-# DNA antiparallel
-fig,ax=canvas(9,4)
-xs=[2.2,3.6,5,6.4,7.8]
-ax.plot([1.65,8.35],[3.55,3.55],color=TEAL,lw=3);ax.plot([1.65,8.35],[1.45,1.45],color=BLUE,lw=3)
+# DNA antiparallel, explicitly connect bases to backbones.
+fig,ax=canvas(6.2,4.1)
+xs=[2.1,3.55,5,6.45,7.9]
+ax.plot([1.45,8.55],[3.65,3.65],color=TEAL,lw=3);ax.plot([1.45,8.55],[1.35,1.35],color=BLUE,lw=3)
 for x,a,b in zip(xs,'AGTCC','TCAGG'):
-    box(ax,x-.27,2.9,.54,.55,a,TEAL)
-    box(ax,x-.27,1.55,.54,.55,b,BLUE)
-    ax.plot([x,x],[2.15,2.85],color=GOLD,lw=2,ls=':')
-ax.text(1.15,3.55,'5′',ha='center');ax.text(8.85,3.55,'3′',ha='center')
-ax.text(1.15,1.45,'3′',ha='center');ax.text(8.85,1.45,'5′',ha='center')
-ax.text(5,4.2,'Esqueleto fosfato–azúcar',ha='center');ax.text(5,.65,'Pares complementarios · los enlaces punteados no son fosfodiéster',ha='center',fontsize=11)
+    ax.plot([x,x],[3.65,3.48],color=TEAL,lw=2)
+    ax.plot([x,x],[1.35,1.52],color=BLUE,lw=2)
+    box(ax,x-.36,2.93,.72,.55,a,TEAL,15)
+    box(ax,x-.36,1.52,.72,.55,b,BLUE,15)
+    for offset in ([-.10,.10] if a in "AT" else [-.16,0,.16]):
+        ax.plot([x+offset,x+offset],[2.1,2.9],color=GOLD,lw=1.7,ls=':')
+ax.text(.9,3.65,'5′',ha='center',fontsize=15);ax.text(9.1,3.65,'3′',ha='center',fontsize=15)
+ax.text(.9,1.35,'3′',ha='center',fontsize=15);ax.text(9.1,1.35,'5′',ha='center',fontsize=15)
+ax.text(5,4.45,'Esqueleto fosfato–azúcar',ha='center',weight='bold',fontsize=14)
+ax.text(5,.68,'Punteado: 2 puentes A–T, 3 G–C',ha='center',fontsize=13)
+ax.text(5,.18,'Esquema no a escala',ha='center',fontsize=12)
 finish(fig,'dna')
-# chromatin levels
-fig,ax=canvas(10,4)
-labels=['ADN dúplex','Nucleosomas','Cromatina','Cromosoma']
-for x,l in zip([.15,2.75,5.35,7.95],labels):
-    box(ax,x,1.85,1.9,1.0,l,TEAL,12)
-for a,b in [(2.1,2.7),(4.7,5.3),(7.3,7.9)]:arrow(ax,(a,2.35),(b,2.35))
-ax.text(5,3.5,'Niveles de organización, no una ruta única',ha='center',weight='bold')
-ax.text(5,1,'≈147 bp por núcleo de nucleosoma · plegamiento variable',ha='center',fontsize=12)
+# Chromatin: single nucleosome core and continuous linker, with separate
+# schematic levels to avoid implying a compulsory regular fibre.
+fig,ax=canvas(5.4,6.4)
+ax.text(5,4.75,'Niveles de organización',ha='center',weight='bold',fontsize=14)
+ax.plot([2.45,7.55],[4.36,4.36],color=TEAL,lw=2)
+ax.plot([2.45,7.55],[4.22,4.22],color=BLUE,lw=2)
+ax.text(5,4.02,'ADN dúplex',ha='center',fontsize=12)
+arrow(ax,(5,3.88),(5,3.55))
+ax.plot([1,2.45],[3.05,3.05],lw=2,color=TEAL)
+ax.plot([7.55,9],[3.05,3.05],lw=2,color=TEAL)
+for x in [3.15,5,6.85]:
+    ax.add_patch(Circle((x,3.06),.55,ec=GOLD,fc='#f4e4c9',lw=2))
+    t=np.linspace(-np.pi,2.4*np.pi,200)
+    xx=x+.66*np.cos(t); yy=3.06+.47*np.sin(t)
+    ax.plot(xx,yy,color=TEAL,lw=2)
+ax.plot([3.81,4.34],[3.05,3.05],lw=2,color=TEAL)
+ax.plot([5.66,6.19],[3.05,3.05],lw=2,color=TEAL)
+ax.text(5,2.38,'Nucleosomas (≈147 bp de ADN central)',ha='center',fontsize=12)
+arrow(ax,(5,2.18),(5,1.9))
+t=np.linspace(0,5*np.pi,400)
+ax.plot(5+2.2*np.cos(t)*(1+.16*np.sin(2*t)),1.47+.27*np.sin(1.5*t),lw=2.2,color=TEAL)
+ax.text(5,.97,'Cromatina: plegamiento variable',ha='center',fontsize=12)
+arrow(ax,(5,.82),(5,.54))
+ax.plot([4.25,5.75],[.47,.17],lw=9,solid_capstyle='round',color=BLUE)
+ax.plot([5.75,4.25],[.47,.17],lw=9,solid_capstyle='round',color=BLUE)
+ax.text(8.1,.32,'Cromosoma\nduplicado',ha='center',va='center',fontsize=12)
+ax.text(5,-.10,'Esquema no a escala; no implica una fibra regular.',ha='center',fontsize=11)
 finish(fig,'chromatin')
 # replication: fork right, strands behind separate. labels outside, new arrows distinct
 fig,ax=canvas(10,5)

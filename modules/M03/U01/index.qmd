@@ -15,7 +15,7 @@ title: "Información hereditaria y arquitectura del genoma"
 - [ADN, ARN y evidencia de la información genética](L01.qmd) (180 min)
 - [Cromosomas, cromatina y organización de genes](L02.qmd) (180 min)
 
-Reconstruye mecanismos, deducciones y controles sin apuntes; contrasta las limitaciones.
+Reconstruye complementariedad y asociación a concentración finita; distingue una medida de cantidad de una señal específica. Contrasta dos ensamblajes, solapamiento de isoformas y conteos normalizados de accesibilidad; comprueba fronteras, unidades e hipótesis.
 
 [Resumen](../review.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
 
