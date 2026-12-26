@@ -27,6 +27,7 @@ title: "Repaso y formulario M03"
 - Intervalo cerrado 1-based $[a,b]$ tiene $b-a+1$ bases; representación 0-based semiabierta $[a-1,b)$.
 - Solapamiento semiabierto: $\max(0,\min(b,d)-\max(a,c))$; sumar exones disjuntos de una isoforma y no duplicar regiones compartidas. Inserciones por millón $10^6 n/N$ con $N>0$; profundidad no es replicación.
 - Replicación ideal: fracción híbrida $2^{1-n}$ para $n\ge1$ generaciones con cambio de marcador; probabilidad de al menos un error independiente $1-(1-p)^N$.
+- Detector binario: $r=sp+a(1-p)$ con sensibilidad s y falso positivo a; inversión $p=\frac{r-a}{s-a}$ sólo con parámetros calibrados y $s>a$. Precisión positiva $\frac{sp}{r}$ si $r>0$; no es sensibilidad. Error Monte Carlo de la frecuencia $\sqrt{r(1-r)/n}$ con sitios independientes.
 - Fracción alélica ideal: $\frac{\sum_i w_i A_i}{\sum_i w_i C_i}$; $A_i$ copias alternativas y $C_i$ copias totales.
 - ARN: $\dot m=\alpha-\gamma m$, $m_*=\frac{\alpha}{\gamma}$; $m(t)=m_*+(m_0-m_*)e^{-\gamma t}$. Proteína: $\dot P=\beta m-\delta P$, $P_*=\frac{\beta m_*}{\delta}$.
 - Ocupación tipo Hill: $\theta=\frac{L^h}{K^h+L^h}$; $h$ fenomenológico.

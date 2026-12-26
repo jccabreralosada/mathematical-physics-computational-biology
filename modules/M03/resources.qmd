@@ -25,6 +25,8 @@ Las páginas de Klug corresponden a la paginación impresa de *Conceptos de gen�
 
 **Texto complementario:** Alberts et al., *Essential Cell Biology*, 6.ª edición, secciones de ADN, expresión y control génico; consultar [índice editorial](https://seagull.wwnorton.com/essentialcellbiology/toc). No se afirma acceso al texto completo. No es obligatorio adquirirlo.
 
+**Cotejo focalizado U02 (26-12-2026).** [OpenStax 14.3](https://openstax.org/books/biology-2e/pages/14-3-basics-of-dna-replication) para predicciones de densidad, [14.5](https://openstax.org/books/biology-2e/pages/14-5-dna-replication-in-eukaryotes) para coordinación de complejos y extremos, [14.6](https://openstax.org/books/biology-2e/pages/14-6-dna-repair) para reparación, y [NHGRI SNP](https://www.genome.gov/genetics-glossary/Single-Nucleotide-Polymorphisms-SNPs) para terminología. Los casos cuantitativos son cálculos originales. Los artículos completos con barrera de acceso y los localizadores de libros privados no se han recotejado en este lote; no son evidencia nueva de su revisión integral.
+
 ## Artículo y recursos multimedia
 
 - Meselson y Stahl (1958), [The replication of DNA in Escherichia coli](https://pmc.ncbi.nlm.nih.gov/articles/PMC528642/). Reconstruye las predicciones de los modelos conservativo, dispersivo y semiconservativo; examina cómo las observaciones discriminan entre hipótesis. No es una guía experimental.

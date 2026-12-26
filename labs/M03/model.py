@@ -1,5 +1,6 @@
 """Modelos didácticos, secuencias ficticias y anotación pública; no protocolos."""
 from math import exp, expm1, log1p, comb, isclose, sqrt, isfinite
+from random import Random
 
 def dna(s):
     s = s.upper()
@@ -78,6 +79,40 @@ def error_probability(n, p):
     if n < 0 or int(n) != n or not 0 <= p <= 1:
         raise ValueError("Parámetros inválidos")
     return 0.0 if n == 0 else 1.0 if p == 1 else -expm1(n*log1p(-p))
+
+def positive_rate(p, sensitivity, false_positive):
+    """Probability of a positive call in an abstract binary measurement model."""
+    if not all(0 <= v <= 1 for v in (p, sensitivity, false_positive)):
+        raise ValueError("Probabilidades inválidas")
+    return sensitivity*p + false_positive*(1-p)
+
+def recover_rate(observed, sensitivity, false_positive):
+    """Invert the expected rate only for an informative calibrated detector."""
+    positive_rate(observed, sensitivity, false_positive)
+    if sensitivity <= false_positive or not false_positive <= observed <= sensitivity:
+        raise ValueError("Tasa no identificable o fuera del modelo")
+    return (observed-false_positive)/(sensitivity-false_positive)
+
+def synthetic_variant_calls(n, p, sensitivity, false_positive, seed):
+    """Independent symbolic sites; no real sequence, fixed seed, constant memory."""
+    positive_rate(p, sensitivity, false_positive)
+    if not isinstance(n, int) or n <= 0:
+        raise ValueError("Número de sitios entero positivo")
+    rng = Random(seed)
+    tp = fn = fp = tn = 0
+    for _ in range(n):
+        truth = rng.random() < p
+        called = rng.random() < (sensitivity if truth else false_positive)
+        if truth:
+            if called:
+                tp += 1
+            else:
+                fn += 1
+        elif called:
+            fp += 1
+        else:
+            tn += 1
+    return {"TP": tp, "FN": fn, "FP": fp, "TN": tn}
 
 def vaf(weights, alternatives, copies):
     if not (len(weights)==len(alternatives)==len(copies)) or not isclose(sum(weights),1):
