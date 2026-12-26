@@ -42,6 +42,32 @@ Fracciones 0,381966; 0,5 y 0,729844, y constante reconstruida $10^6$ L/mol. El c
 
 </details>
 
+## Práctica complementaria U02 {#practica-complementaria-u02}
+
+**Reto optativo (45–60 min adicionales; no forma parte de las 40 h obligatorias ni de la evaluación formal).** ¿Cómo cambia la proporción de llamadas incorrectas cuando las diferencias respecto de una referencia se hacen raras? Prerrequisitos: U02 L01–L02, conteos y proporciones. Predice antes de ejecutar si el porcentaje de llamados y la fracción verdadera serán iguales. Justifica el modelo de dos decisiones por sitio: primero una variable binaria de verdad con probabilidad $p$ de diferencia, después un detector con sensibilidad $s$ y probabilidad $a$ de falso positivo. No representamos un gen real, mutagénesis experimental ni un algoritmo clínico; el estado binario es el resultado de una diferencia hipotética, no necesariamente una nueva mutación biológica.
+
+**Implementación gradual.** Usa Python 3 (biblioteca estándar) y abre el [notebook descargable](../../labs/M03/M03.ipynb). Antes de usar la función, escribe en papel el pseudocódigo: repetir n veces, sortear verdad, sortear llamada según la verdad, sumar una de cuatro celdas TP/FN/FP/TN. Este esquema requiere tiempo proporcional a n y memoria constante; no almacena secuencias. Corre `synthetic_variant_calls(n,p,.8,.01,20261226)` para n=1000 y 100 000, p=0, 0,001, 0,01 y 0,05. Verifica que las cuatro celdas suman n; calcula frecuencia positiva y precisión empírica (si hay llamados). Contrasta con $r=sp+a(1-p)$; la desviación Monte Carlo teórica de la frecuencia es $\sqrt{r(1-r)/n}$ porque cada llamada es una Bernoulli independiente con probabilidad r. La independencia es una hipótesis del generador, no una propiedad garantizada de los datos reales.
+
+| Diferentes (%) | Llamados teóricos (%) | Llamados simulados (%) |
+|---|---:|---:|
+| 0 | 1,000 | 1,037 |
+| 0,1 | 1,079 | 1,109 |
+| 1 | 1,790 | 1,866 |
+| 5 | 4,950 | 5,048 |
+
+![Comparación de teoría y simulación, n=100 000 sitios por punto, semilla 20261226. Barras: dos errores estándar teóricos, no intervalos garantizados; línea punteada: detector perfecto.](../../assets/m03/variant_calls.png){fig-alt="Frecuencia porcentual de llamados positivos frente a posiciones diferentes: curva teórica y cuatro puntos con error Monte Carlo; comparación con diagonal sin error."}
+
+<details>
+<summary>Solución de práctica y comprobaciones</summary>
+
+Para p=0,01, la salida de esta semilla es TP=841, FN=185, FP=1025, TN=97949. La frecuencia positiva vale 1866/100000, 0,01866. La esperanza de la frecuencia es 0,0179, su error estándar es aproximadamente 0,0004193, de modo que la diferencia es 1,81 errores estándar. La precisión empírica es 841/1866, aproximadamente 0,451, frente a la precisión teórica 0,008/0,0179≈0,447. La fracción verdadera realizada, 1026/100000, tampoco tiene que igualar exactamente el parámetro 0,01. Con p=0 sólo aparecen TN y FP; con detector perfecto la frecuencia positiva coincide exactamente con la fracción verdadera realizada; con todas las diferencias y sensibilidad cero se obtienen solamente FN. Comprueba estos extremos antes de interpretar resultados. Si se mantiene n y cambia la semilla, cambia la realización; no fuerces un resultado para acercarlo a la teoría.
+
+Para un detector calibrado, recupera $p=\frac{r-a}{s-a}$ usando la tasa teórica. Si la tasa realizada cae fuera del rango físico del modelo, no hay inversión exacta válida: la incertidumbre de muestreo debe modelarse, no corregirse ocultando el problema. Con $s=a$ no hay identificación.
+
+</details>
+
+**Entrega y transferencia.** Guarda semilla, versión de Python, tabla de cuatro celdas, gráfico con eje horizontal de fracción verdadera en porcentaje, vertical de frecuencia positiva y barras de error, y un párrafo interpretativo. Cambia la semilla (p. ej. 20261227) para replicar el experimento; aumenta n hasta 1 000 000 en bloques independientes si tiene sentido y acumula las celdas, sin guardar cada sitio. Predice cuánto disminuye el error estándar al cuadruplicar n. Explica por qué la tasa de falsos positivos puede dominar un evento raro y qué información adicional exigirías ante sitios correlacionados o cobertura variable. El reto posterior de alineamiento y cobertura usa otras observaciones: no se sustituye por esta simulación de verdad binaria.
+
 ## Proyecto integrador: anotación de un gen humano de referencia
 
 Consulta [NCBI Gene HBB, ID 3043](https://www.ncbi.nlm.nih.gov/gene/3043). Registra referencia GRCh38.p14, cromosoma 11, `NC_000011.10`, intervalo 5225464–5227071 y hebra negativa; comprueba la versión vigente. Calcula longitud 1608 bases, convierte a intervalo 0-based [5225463,5227071). Distingue longitud genómica, longitud de transcrito y CDS; identifica los tres exones anotados y documenta qué anotación específica estás leyendo. No descargues datos de pacientes. Explica la función normal de beta globina en hemoglobina y por qué orientación, isoformas y procesamiento importan para medir expresión. No interpretes variantes clínicas.

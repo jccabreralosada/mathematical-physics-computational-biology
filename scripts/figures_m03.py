@@ -70,26 +70,56 @@ ax.plot([5.75,4.25],[.47,.17],lw=9,solid_capstyle='round',color=BLUE)
 ax.text(8.1,.32,'Cromosoma\nduplicado',ha='center',va='center',fontsize=12)
 ax.text(5,-.10,'Esquema no a escala; no implica una fibra regular.',ha='center',fontsize=11)
 finish(fig,'chromatin')
-# replication: fork right, strands behind separate. labels outside, new arrows distinct
-fig,ax=canvas(10,5)
-ax.plot([.8,6,9.25],[3.85,3.85,2.75],color=INK,lw=2.4)
-ax.plot([.8,6,9.25],[1.15,1.15,2.25],color=INK,lw=2.4)
-for x,y,t in [(.45,3.85,'3′'),(.45,1.15,'5′'),(9.65,2.75,'5′'),(9.65,2.25,'3′')]:ax.text(x,y,t,ha='center',va='center')
-arrow(ax,(1.25,3.37),(5.7,3.37),TEAL)
-for a,b in [(5.65,4.2),(3.85,2.5),(2.15,.9)]:arrow(ax,(a,1.65),(b,1.65),BLUE)
-ax.text(3.5,3.05,'Conductora 5′ → 3′',ha='center',color=TEAL)
-ax.text(3.4,1.99,'Retardada 3′ ← 5′ (fragmentos)',ha='center',color=BLUE)
-arrow(ax,(6.15,4.35),(8.4,4.35));ax.text(7.25,4.65,'Avance de horquilla',ha='center',fontsize=12)
-ax.text(4.8,.4,'Oscuro: moldes  ·  verde/azul: cadenas nuevas',ha='center',fontsize=12)
+# replication: explicit orientation of templates and each new strand.
+fig,ax=canvas(6.3,4.0)
+ax.plot([.85,6,9.1],[3.85,3.85,2.75],color=INK,lw=2.4)
+ax.plot([.85,6,9.1],[1.15,1.15,2.25],color=INK,lw=2.4)
+for x,y,t in [(.45,3.85,'3′'),(.45,1.15,'5′'),(9.6,2.75,'5′'),(9.6,2.25,'3′')]:
+    ax.text(x,y,t,ha='center',va='center',fontsize=14)
+arrow(ax,(1.1,3.12),(5.7,3.12),TEAL)
+ax.text(.95,3.12,'5′',ha='right',va='center',color=TEAL)
+ax.text(5.85,3.12,'3′',ha='left',va='center',color=TEAL)
+for a,b in [(5.6,4.7),(3.95,3.05),(2.3,1.4)]:
+    arrow(ax,(a,1.88),(b,1.88),BLUE)
+    ax.text(a+.04,1.88,'5′',ha='left',va='center',color=BLUE,fontsize=11)
+    ax.text(b-.04,1.88,'3′',ha='right',va='center',color=BLUE,fontsize=11)
+ax.text(3.5,2.68,'Conductora',ha='center',color=TEAL,fontsize=13)
+ax.text(3.5,2.3,'Retardada',ha='center',color=BLUE,fontsize=13)
+arrow(ax,(6.15,4.35),(8.4,4.35));ax.text(7.25,4.7,'Avance',ha='center',fontsize=13)
+ax.text(5,.55,'Oscuro: moldes',ha='center',fontsize=12)
+ax.text(5,.16,'Color: cadenas nuevas · no a escala',ha='center',fontsize=12)
 finish(fig,'replication')
-# repair
-fig,ax=canvas(10,5.5)
-rows=[('Base alterada','BER'),('Distorsión local','NER'),('Mal apareamiento','MMR'),('Rotura de doble cadena','HR / NHEJ')]
+# repair: short, stacked labels; arrows indicate association, not causation.
+fig,ax=canvas(6.0,4.9)
+rows=[('Base\nalterada','BER'),('Distorsión o\nbloqueo','NER'),('Mal\napareamiento','MMR'),('Rotura de\ndoble cadena','HR / NHEJ')]
 for i,(a,b) in enumerate(rows):
-    y=4.05-i*1.03
-    box(ax,.4,y,3.7,.69,a,BLUE,12);box(ax,5.8,y,3.6,.69,b,TEAL,12);arrow(ax,(4.17,y+.345),(5.73,y+.345))
-ax.text(5,.2,'Asociaciones típicas, no exclusivas · reparación no siempre exacta',ha='center',fontsize=11)
+    y=3.95-i*.99
+    box(ax,.45,y,4.1,.81,a,BLUE,14)
+    box(ax,6.15,y,3.4,.81,b,TEAL,14)
+    arrow(ax,(4.6,y+.405),(6.1,y+.405))
+ax.text(5,.51,'Asociaciones típicas, no exclusivas',ha='center',fontsize=12)
+ax.text(5,.13,'Reparación no siempre exacta',ha='center',fontsize=12)
 finish(fig,'repair')
+# Independent binary synthetic truth and hypothetical measurement: theory and simulation.
+from sys import path as syspath
+syspath.insert(0,str(Path(__file__).resolve().parents[1]))
+from labs.M03.model import positive_rate, synthetic_variant_calls
+from math import sqrt
+pvalues=[0,.001,.01,.05]
+n=100000
+theory=[positive_rate(p,.8,.01) for p in pvalues]
+calls=[synthetic_variant_calls(n,p,.8,.01,20261226) for p in pvalues]
+obs=[(c["TP"]+c["FP"])/n for c in calls]
+fig,ax=plt.subplots(figsize=(5.7,4.5))
+xx=np.linspace(0,.05,101)
+ax.plot(xx*100,[100*positive_rate(p,.8,.01) for p in xx],color=TEAL,lw=2.3,label='Teoría')
+ax.plot(xx*100,xx*100,color=INK,ls=':',lw=1.7,label='Sin error')
+ax.errorbar(np.array(pvalues)*100,np.array(obs)*100,
+            yerr=[200*sqrt(r*(1-r)/n) for r in theory],fmt='o',color=RED,
+            capsize=3,label='Simulación ± 2 EE')
+ax.set(xlabel='Posiciones diferentes (%)',ylabel='Llamados positivos (%)',xlim=(-.2,5.2),ylim=(0,5.6))
+ax.legend(frameon=False,fontsize=11,loc='upper left');ax.grid(alpha=.16)
+fig.tight_layout();finish(fig,'variant_calls')
 # transcription
 fig,ax=canvas(10,5)
 def gene(ax,y,spliced=False):

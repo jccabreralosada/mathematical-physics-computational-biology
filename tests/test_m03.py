@@ -40,6 +40,26 @@ class M03Tests(unittest.TestCase):
         self.assertAlmostEqual(error_probability(1000,.0001),1-.9999**1000)
         self.assertEqual(error_probability(0,1),0)
         self.assertAlmostEqual(vaf([.4,.6],[1,0],[3,2]),1/6)
+    def test_u02_measurement_and_simulation(self):
+        r=positive_rate(1e-5,.8,2e-6)
+        self.assertAlmostEqual(r,9.99998e-6)
+        self.assertAlmostEqual(recover_rate(r,.8,2e-6),1e-5)
+        self.assertEqual(positive_rate(0,.8,.01),.01)
+        self.assertEqual(positive_rate(1,.8,.01),.8)
+        with self.assertRaises(ValueError): recover_rate(.1,.5,.5)
+        with self.assertRaises(ValueError): recover_rate(.001,.8,.01)
+        with self.assertRaises(ValueError): synthetic_variant_calls(0,.1,.8,.01,1)
+        self.assertEqual(synthetic_variant_calls(30,0,1,0,1),{"TP":0,"FN":0,"FP":0,"TN":30})
+        self.assertEqual(synthetic_variant_calls(30,1,0,1,1),{"TP":0,"FN":30,"FP":0,"TN":0})
+        self.assertEqual(synthetic_variant_calls(30,1,1,0,1),{"TP":30,"FN":0,"FP":0,"TN":0})
+        for p in (0,.001,.01,.05):
+            n=100000
+            d=synthetic_variant_calls(n,p,.8,.01,20261226)
+            self.assertEqual(d,synthetic_variant_calls(n,p,.8,.01,20261226))
+            self.assertEqual(sum(d.values()),n)
+            theory=positive_rate(p,.8,.01)
+            estimate=(d["TP"]+d["FP"])/n
+            self.assertLess(abs(estimate-theory),4*sqrt(theory*(1-theory)/n))
     def test_expression(self):
         self.assertEqual(relaxation(0,6,.3,0),0)
         self.assertAlmostEqual(relaxation(0,6,.3,100),20)

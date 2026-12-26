@@ -44,6 +44,10 @@ Una horquilla es la región donde se separan cadenas parentales y se sintetizan 
 
 En bacterias suele haber replicación desde origen de un cromosoma circular (hay excepciones); en eucariotas múltiples orígenes permiten replicar cromosomas lineales. La iniciación se regula para que un segmento no se replique repetidamente durante S. El acortamiento potencial en extremos lineales implica un problema de terminación; telomerasa, un complejo con ARN molde y actividad de transcriptasa inversa, ayuda a extender telómeros en determinados tipos celulares. Su actividad varía; mantenimiento telomérico no es el único factor de proliferación.
 
+**Recuperación de prerrequisitos.** Vuelve a la orientación de cadenas y a la complementariedad de [U01](../U01/L01.qmd): si el molde se lee hacia la derecha de 3′ a 5′, su complementaria nueva crece hacia la derecha de 5′ a 3′. Para el molde opuesto, el extremo 3′ está hacia la izquierda y la síntesis ocurre en esa dirección. Al moverse la horquilla se van exponiendo nuevas regiones del molde retardado; un fragmento ya terminado no puede prolongarse hacia la derecha desde su extremo 5′. El cebador inicia una nueva cadena y la ligasa no añade una nueva base complementaria. Esta distinción explica la discontinuidad sin invocar dos sentidos químicos de polimerización.
+
+En el modelo eucariota, varios complejos coordinan apertura, síntesis y restitución de cromatina. Una abrazadera deslizante favorece que la polimerasa permanezca asociada al ADN. La síntesis del cebador y la elongación son funciones diferentes (aunque los complejos cooperen). Los orígenes se licencian antes de la fase S y su activación durante S debe estar regulada: una región ya copiada no debe volver a iniciar una ronda antes de la siguiente división. No todo origen potencial se activa. Para distinguir estos niveles, consulta [OpenStax Biology 2e, sección 14.5](https://openstax.org/books/biology-2e/pages/14-5-dna-replication-in-eukaryotes); el diagrama es propio, no una representación de todas las proteínas.
+
 ## Nivel riguroso
 
 ### 3. Evidencia de copia semiconservativa
@@ -51,6 +55,17 @@ Meselson y Stahl distinguieron ADN de densidad diferente al cambiar el medio iso
 
 ### 4. Modelo de fracción marcada
 Sean $N_0$ moléculas con dos cadenas pesadas. Tras n rondas ideales de duplicación completa, $N_n=N_0 2^n$ por recurrencia $N_{n+1}=2N_n$. Para $n\ge1$, cada una de las $2N_0$ cadenas originales está en un dúplex diferente con una cadena nueva ligera. El número híbrido permanece $2N_0$, así que fracción híbrida $\frac{2N_0}{N_0 2^n}=2^{1-n}$. Fracción ligera $1-2^{1-n}$. En $n=4$ es 1/8 híbrida. El modelo supone ausencia de recambio o pérdida, sincronía y que no se incorporan nuevas etiquetas pesadas. La etiqueta sigue cadenas, no genes.
+
+**Predicciones cuantitativas de densidad (modelo ideal).** Define H como una hebra con marca inicial, L como hebra nueva sin esa marca. Cuenta primero moléculas, no átomos. Para una molécula inicial y dos rondas:
+
+| Ronda | HH | HL | LL |
+|---|---:|---:|---:|
+| 0 | 1 | 0 | 0 |
+| 1 | 0 | 2 | 0 |
+| 2 | 0 | 2 | 2 |
+| 3 | 0 | 2 | 6 |
+
+Una copia conservativa mantendría una HH y produciría LL; en la segunda ronda de ese modelo habría una HH y tres LL. En una dispersión ideal uniforme la cantidad media de marcador por molécula se divide por dos en cada ronda, pero no aparecen necesariamente dos poblaciones discretas. Medir sólo la media de marcador no discrimina: en los tres modelos se conserva el material marcado inicial, si no hay pérdidas. La distribución entre moléculas es la observación decisiva. Ver [OpenStax Biology 2e, sección 14.3](https://openstax.org/books/biology-2e/pages/14-3-basics-of-dna-replication). La tabla es un conteo derivado, no intensidades de bandas experimentales.
 
 ### 5. Velocidad, orígenes y tiempo
 Una región ideal de longitud L, replicada desde un origen central con dos horquillas de velocidad v, completa cuando cada recorre L/2: $T=\frac{L}{2v}$. Si $L=120$ kb y $v=1000$ bp/min, $T=60$ min. Para m regiones idénticas de longitud L/m iniciadas simultáneamente, $T=\frac{L}{2mv}$ si no hay sobreposición ni parada. En realidad cada origen puede activarse a distinta hora, las horquillas cambian de velocidad y se encuentran; duración no obtenible por dividir todo el ADN por la suma de velocidades instantáneas. Si una horquilla se detiene, la otra puede avanzar más, pero el tiempo dependerá de reinicio y orígenes vecinos. Una medición de tasa promedio no es tasa local universal.
@@ -67,6 +82,24 @@ Si el error inicial ocurre con probabilidad q, probabilidad de escapar a proofre
 
 ### 8. Relación con datos
 Marcación de ADN recién sintetizado y técnicas de fibras de ADN permiten inferir avance y distribución de orígenes; medidas de contenido nuclear ayudan a situar fase S. Cobertura de secuencia cambia con ploidía, replicación y sesgos técnicos; en poblaciones no sincronizadas puede variar por composición. Una lectura discordante puede reflejar artefacto o variante, no necesariamente error de polimerasa. Se requieren controles de calidad y, cuando proceda, mediciones independientes.
+
+**Caso desarrollado: ¿menos diferencias implica más fidelidad?** Una simulación abstracta representa dos lotes de copia de moléculas ficticias, con 20 y 10 millones de oportunidades de copia respectivamente. Ambos comparten probabilidad residual por oportunidad de 0,00001. Por linealidad, se esperan 200 y 100 diferencias persistentes. Supón que un detector ideal artificial reconoce el 80 % de esas diferencias y declara erróneamente positivos 0,000002 de los sitios sin diferencia. Sean $N$ oportunidades, $p$ probabilidad residual, $s$ sensibilidad y $a$ probabilidad de falso positivo. Aplicando la ley de probabilidad total (se desarrolla formalmente en M05),
+
+$$
+r=sp+a(1-p).
+$$
+
+La tasa de positivos esperada es 0,00000999998; se esperan prácticamente 200 y 100 señales positivas, aunque sólo 160 y 80 serían verdaderas detecciones. El falso positivo compensa accidentalmente parte de los falsos negativos. El cociente de conteos brutos entre lotes es 2, y el de tasas por oportunidad es 1, sin cambio de fidelidad. No se infiere una mejora de reparación a partir de ese contraste.
+
+Si los dos parámetros de medición son conocidos e invariantes y $s>a$, despejando la ecuación se obtiene
+
+$$
+p=\frac{r-a}{s-a}.
+$$
+
+Este despeje identifica el parámetro del modelo, no una causa biológica. Con $s=a$ la tasa observada es independiente de $p$; no es estimable por el detector. Si se desconoce $s$ o $a$, hay combinaciones distintas compatibles con la misma tasa. Dividir por oportunidades independientes, utilizar controles sintéticos con verdad conocida, replicar lotes y conservar la incertidumbre antes de comparar. La unidad de análisis del llamado positivo es el sitio; una comparación biológica requiere muestras o linajes independientes, no tratar sitios correlacionados como réplicas. La pérdida selectiva de moléculas o diferencias de cobertura también cambiarían el resultado.
+
+Un control adicional: si no hay error residual, todavía se espera una tasa $a$; si la detección es perfecta y sin falsos positivos, $r=p$. La corrección de señal debe contrastarse con estos casos límite. En M07–M09 se estudiarán por separado cobertura, calidad y concordancia con una referencia; aquí los parámetros son exclusivamente hipotéticos.
 
 ### 9. Límites
 La replicación no garantiza identidad perfecta ni preserva por sí sola todos los estados epigenéticos. Las tasas son contextuales, no una constante del universo. El modelo de horquilla es local; no fija organización de todo cromosoma. Telomerasa no prueba capacidad ilimitada de una célula. 
@@ -100,7 +133,7 @@ No. Menos copias pueden generar menos errores aunque probabilidad por base sea i
 </details>
 
 ### 13. Laboratorio
-Estudia fracciones marcadas y probabilidad de error con el [notebook](../lab.qmd); compara aproximación y expresión exacta.
+Estudia fracciones marcadas y probabilidad de error con el [notebook](../lab.qmd); compara aproximación y expresión exacta, y recupera la tasa residual desde positivos sintéticos con controles de detección.
 
 ### 14. Evaluación
 Dibuja orientación de cada cadena, identifica funciones moleculares y deriva fracción marcada, tiempo de copia y probabilidad de error.

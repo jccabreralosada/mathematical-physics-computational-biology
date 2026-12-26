@@ -9,7 +9,7 @@ levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M03.U02.L01"]
 objectives: [{"id": "M03.U02.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir daño, mutación, SNV, indel y CNV"}, {"id": "M03.U02.L02.O02", "level": "rigorous", "critical": false, "description": "Calcular consecuencias de longitud y modelos de señal"}, {"id": "M03.U02.L02.O03", "level": "advanced", "critical": false, "description": "Relacionar rutas de reparación con observables"}]
 sources: ["bio2", "klug2006", "dna_repair", "nhgri_glossary"]
-assets: ["assets/m03/repair.png"]
+assets: ["assets/m03/repair.png", "assets/m03/variant_calls.png"]
 labs: ["M03.LAB01"]
 disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
@@ -44,10 +44,14 @@ En una CDS, sustitución puede ser sinónima, missense (otro aminoácido), nonse
 
 ![Rutas principales de reparación en un modelo esquemático. Las flechas indican asociaciones típicas entre lesión y respuesta, no exclusividad ni eficacia garantizada.](../../../assets/m03/repair.png){fig-alt="Cuatro pares de recuadros que relacionan lesiones de bases, distorsión, apareamiento erróneo y rotura de doble cadena con BER, NER, MMR y HR/NHEJ."}
 
+**Tres niveles de evidencia.** En una molécula ficticia, una base química alterada podría cambiar una señal sin que cambie la letra registrada en una copia; un apareamiento incorrecto puede corregirse y no persistir; una diferencia de secuencia respecto de la referencia puede quedar fijada sin conservar información sobre su origen. Un archivo de variantes es una representación del último nivel (más errores de medida), no un inventario de lesiones químicas. El [glosario NHGRI de SNP](https://www.genome.gov/genetics-glossary/Single-Nucleotide-Polymorphisms-SNPs) permite contrastar la terminología: SNP denomina una variante en una posición; no impongas un umbral de frecuencia sin definir la fuente o la convención usada.
+
 ## Nivel riguroso
 
 ### 3. Mecanismos de daño y reparación
 Cambios espontáneos incluyen desaminación, pérdida de bases y errores de replicación. Agentes físicos o químicos pueden generar otras lesiones. BER (reparación por escisión de base) reconoce ciertas bases anómalas mediante glucosilasas, remueve la base, procesa el sitio abásico, repone nucleótido y sella. NER (escisión de nucleótidos) reconoce lesiones que distorsionan hélice u obstaculizan transcripción, retira un tramo y resintetiza usando la otra cadena. MMR reconoce apareamientos incorrectos o pequeños lazos tras replicación y dirige eliminación de tramo de cadena recién sintetizada mediante señales dependientes del organismo. Reparación directa puede revertir ciertas modificaciones sin cortar tramo. DSB, rotura de doble cadena, puede repararse por unión de extremos (NHEJ, que puede ser precisa o presentar indels) o recombinación homóloga (HR) usando molde homólogo, típicamente cromátida hermana en S/G2. Estas rutas no son equivalentes; disponibilidad de molde, fase, cromatina y tipo de lesión influyen. Una ruta no garantiza resultado exacto.
+
+**Distinguir mecanismo y producto.** BER y NER eliminan material dañado y necesitan reconstruir información a partir del molde complementario; MMR resuelve incompatibilidades de apareamiento después de la copia. A diferencia de ellas, la unión de extremos puede resolver discontinuidad sin usar un molde homólogo, mientras HR se apoya en homología. La pérdida del marcador de una lesión es compatible tanto con reparación como con pérdida de las moléculas marcadas. Un control de cantidad total diferencia esas explicaciones. La disponibilidad de cromátida hermana cambia con el ciclo celular visto en M02, de modo que la proporción observada de productos no basta para medir actividad intrínseca de cada ruta. Consulta [OpenStax, sección 14.6](https://openstax.org/books/biology-2e/pages/14-6-dna-repair) para contrastar revisión de copia, MMR y escisión. No se pretende reproducir un protocolo ni deducir una enfermedad.
 
 ### 4. Marco de lectura y longitud
 Sea una secuencia codificante organizada en tripletes desde un origen fijo. Después de insertar k bases antes de una posición, el índice de las bases subsiguientes aumenta k. Los límites de codón se mantienen relativos a las bases originales si $k\equiv0\pmod3$; por división euclídea $k=3q+r$ con $r=0,1,2$, solo $r=0$ preserva fase. Deleción tiene efecto de desplazamiento −k. Esto no significa que una inserción múltiplo de tres sea inofensiva: puede cambiar aminoácidos en unión, introducir parada o alterar motivos. En región no codificante se evalúan otros mecanismos. Un indel en mitad de codón puede cambiar codones cercanos incluso si preserva fase global. 
@@ -69,6 +73,25 @@ Una prueba de reparación puede medir disminución temporal de lesiones, frecuen
 
 ### 8. Incertidumbre de muestreo
 Si n lecturas idealmente independientes cubren un sitio con fracción verdadera v, número K de alternativas tiene expectativa nv y varianza nv(1−v), porque K suma n indicadores de Bernoulli. Proporción K/n tiene varianza $\frac{v(1-v)}{n}$. Para $v=0,2$ y $n=100$, desviación estándar 0,04. No es un intervalo clínico ni contempla errores y duplicados; dos lecturas derivadas de la misma molécula no son observaciones independientes. Los módulos de secuenciación y estadística desarrollarán modelos de error, calidad e inferencia. 
+
+**Caso científico desarrollado: detección con verdad sintética.** Considera 10 000 posiciones independientes de cadenas simbólicas, sin función biológica, y fija 100 posiciones diferentes de una referencia ficticia. Un algoritmo de comparación hipotético devuelve 80 verdaderos positivos y 20 falsos negativos; de los 9900 sitios restantes devuelve 99 falsos positivos y 9801 verdaderos negativos.
+
+| Verdad | Llamado variante | Llamado normal |
+|---|---:|---:|
+| Diferente | 80 | 20 |
+| Igual | 99 | 9801 |
+
+La sensibilidad es $80/100=0,80$, la especificidad es $9801/9900=0,99$ y la precisión de los llamados positivos es $80/179\approx0,447$. Sólo 1 % de los sitios era diferente, pero el algoritmo informó 1,79 %. La exactitud global es 98,81 %, un número alto que oculta que más de la mitad de los positivos son falsos. La pregunta es estimar posiciones distintas de referencia, no la probabilidad de mutación por generación ni la eficacia de reparación.
+
+Sea $p$ fracción verdadera, $s$ sensibilidad, $a$ probabilidad de falso positivo. La frecuencia positiva esperada es $r=sp+a(1-p)$; con los valores anteriores $r=0,0179$. Si se reduce $p$ a 0,001 manteniendo el detector,
+
+$$
+P(\text{diferente}\mid +)
+=\frac{sp}{sp+a(1-p)}
+\approx 0,0741.
+$$
+
+La deducción divide la probabilidad conjunta de diferencia y positivo por la suma de las dos vías de producir un positivo. El deterioro de precisión no implica que la sensibilidad haya cambiado. Comprueba que si $a=0$ y hay positivos, todos son verdaderos; si $p=0$ no hay verdaderos positivos y no se define sensibilidad empírica porque el denominador es cero. En el [miniproyecto optativo y su gráfico](../lab.qmd#practica-complementaria-u02) se contrastan ambas tasas con simulación reproducible, error Monte Carlo y verdad conocida. Es un modelo de medición ideal, sin secuencias biológicas ni predicción clínica; en la realidad el contexto, el alineamiento, las duplicaciones de lecturas y la dependencia entre posiciones pueden romper las hipótesis.
 
 ### 9. Límites y errores
 No asumas que una diferencia respecto a referencia es patogénica. Un CNV no implica cambio proporcional en expresión. Los reordenamientos pueden tener efectos sin variar cantidad. Las lesiones pueden afectar medición sin generar variante; mutación fija no informa por sí sola ruta fallida. Los modelos de fracción alélica no sustituyen revisión de calidad, contexto biológico y validación.
@@ -102,7 +125,7 @@ En un modelo diploide puro sería compatible con una copia. Pero lecturas ambigu
 </details>
 
 ### 13. Laboratorio
-El [notebook](../lab.qmd) calcula fracciones alélicas y dosis de mezclas; modifica proporciones y prueba casos de ploidía.
+El [notebook](../lab.qmd) calcula fracciones alélicas y dosis de mezclas; modifica proporciones y prueba casos de ploidía. Opcionalmente, contrasta detección de variantes simuladas con verdad conocida, incluidos falsos positivos y negativos.
 
 ### 14. Evaluación
 Distingue variantes y lesiones, reconstruye rutas de reparación y deriva modelos de señal con limitaciones.
