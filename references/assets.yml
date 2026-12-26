@@ -135,6 +135,10 @@ assets:
     lesson: M03.U03.L02
     source: original, generado mediante scripts/figures_m03.py
     license: pendiente de definición
+  - path: assets/m03/expression_step.png
+    lesson: M03.U03.L02
+    source: original, generado mediante scripts/figures_m03.py
+    license: pendiente de definición
   - path: assets/m03/regulation.png
     lesson: M03.U04.L01
     source: original, generado mediante scripts/figures_m03.py

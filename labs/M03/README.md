@@ -4,3 +4,5 @@ Python 3, biblioteca estándar. Abre M03.ipynb en Jupyter local o súbelo manual
 U01: ideal equimolar duplex association, synthetic calibrated measurement with interference, isoform overlap, reference coordinate conversion and counts per million. Reconstruct balances, check zero and boundary cases, and distinguish observation from mechanism. No experimental protocol.
 
 U02: synthetic binary variant calls with ground truth, calibrated detector, four confusion counts and Monte Carlo standard error. Optional challenge, Python standard library, constant memory and explicit seed. No biological sequence or clinical prediction.
+
+U03: processing equilibrium and flux conservation, two-isoform calibrated signals, coupled RNA–protein response with equal/near-equal rates, independent quadrature test, and ideal completed translation flux. All numerical inputs are synthetic.

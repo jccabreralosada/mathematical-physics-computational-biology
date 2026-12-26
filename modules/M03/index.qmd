@@ -29,6 +29,8 @@ En U01, usa equilibrios ideales y señales calibradas para distinguir cantidad d
 
 En U02, contrasta predicciones semiconservativas y fidelidad con detectores sintéticos: distingue la verdad de referencia de las llamadas observadas; explora la práctica complementaria sin cambiar las horas obligatorias.
 
+En U03, distingue producción, degradación y procesamiento de ARN, reconstruye isoformas con medidas calibradas y contrasta el desfase ARN–proteína y la ocupación frente al flujo de traducción.
+
 ## Material de estudio
 
 - [Laboratorio y proyecto de anotación de un gen](lab.qmd).

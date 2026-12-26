@@ -9,7 +9,7 @@ levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M03.U03.L01"]
 objectives: [{"id": "M03.U03.L02.O01", "level": "fundamental", "critical": true, "description": "Traducir una secuencia con marco y código explícitos"}, {"id": "M03.U03.L02.O02", "level": "rigorous", "critical": false, "description": "Derivar balance de proteína y energía de traducción"}, {"id": "M03.U03.L02.O03", "level": "advanced", "critical": false, "description": "Relacionar variantes con función sin inferencia automática"}]
 sources: ["bio2", "klug2006", "alberts6"]
-assets: ["assets/m03/translation.png"]
+assets: ["assets/m03/translation.png", "assets/m03/expression_step.png"]
 labs: ["M03.LAB01"]
 disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
@@ -44,6 +44,23 @@ Con cuatro bases y tripletes existen 64 codones. En el código nuclear estándar
 
 En inicio eucariota típico se reúne subunidad pequeña, factores e ARNt iniciador, se reconoce región de inicio y se asocia subunidad grande. En elongación el sitio A recibe aminoacil-ARNt, P sostiene cadena peptídica, E permite salida de ARNt descargado. Formación peptídica transfiere cadena al aminoácido en A y translocación avanza un codón; cadena crece de extremo N a C. Factores de liberación reconocen parada, promueven hidrólisis del enlace al ARNt y liberan cadena. Bacterias tienen diferencias en inicio y composición ribosomal. Polisomas son múltiples ribosomas leyendo el mismo ARNm; no duplican el ARN.
 
+**Tabla de lectura y contexto.** La asignación de aminoácidos debe poder comprobarse sin memorizar los 64 codones. La tabla siguiente resume el subconjunto empleado aquí, siempre leído en ARNm de 5′ a 3′.
+
+| Codón | Aminoácido |
+|---|---|
+| AUG | Met (M) |
+| GAA, GAG | Glu (E) |
+| GUA | Val (V) |
+| AAG | Lys (K) |
+| GCU, GCA | Ala (A) |
+| UCU | Ser (S) |
+| UUU | Phe (F) |
+| GGC | Gly (G) |
+| UGG | Trp (W) |
+| UAA, UAG, UGA | Parada (código estándar) |
+
+El [catálogo de códigos del NCBI](https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi) usa T en lugar de U por convenio de GenBank: tabla 1 es estándar, tabla 2 es el código mitocondrial de vertebrados. TGA, por ejemplo, corresponde a terminación en tabla 1 y Trp en tabla 2; no apliques la tabla estándar automáticamente. Una secuencia de nueve bases AUG UGA UAA se detendría tras M en la lectura estándar, pero M W y parada con la tabla 2 si ese marco está efectivamente traducido. La comparación comprueba la convención, no atribuye función ni origen mitocondrial a la secuencia ficticia. Un codón de inicio y un codón interno pueden tener funciones distintas. [OpenStax 15.5](https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis) ofrece contexto de ensamblaje, sitios del ribosoma y etapas de elongación.
+
 ## Nivel riguroso
 
 ### 3. Combinatoria del código y marco
@@ -57,6 +74,19 @@ Sea m ARN constante y p cantidad de proteína. Si cada ARN produce en media k pr
 $$\frac{dp}{dt}=km-\delta p.$$
 Estacionario $p_*=\frac{km}{\delta}$. Solución por variable centrada $p(t)=p_*+(p_0-p_*)e^{-\delta t}$. Para $m=20$, $k=0,5$ min⁻¹ y delta=0,1 min⁻¹: producción 10/min, p*=100, desde cero $p(10)=100(1-e^{-1})=63,21$. Si m varía, p responde con desfase: multiplicando ecuación por $e^{\delta t}$, $(e^{\delta t}p)'=ke^{\delta t}m(t)$, luego $p(t)=p_0e^{-\delta t}+k\int_0^t e^{-\delta(t-u)}m(u)du$. Esto es un promedio temporal ponderado de entrada, no relación instantánea. La derivación integra un modelo lineal sin saturación; se retomará con sistemas dinámicos.
 
+**Respuesta escalonada de ARN y proteína.** Desde $m(0)=p(0)=0$, aplica una producción constante de ARN con pérdida $\gamma$ y equilibrio $m_*=\alpha/\gamma$. Sustituye $m(u)=m_*(1-e^{-\gamma u})$ en la integral de proteína. Para $\delta\ne\gamma$ se separa en dos integrales elementales:
+
+$$
+p(t)=k m_*\left[\frac{1-e^{-\delta t}}{\delta}
+-\frac{e^{-\gamma t}-e^{-\delta t}}{\delta-\gamma}\right].
+$$
+
+Cuando $\delta=\gamma$, el integrando del segundo término después de extraer $e^{-\delta t}$ es constante, así que el cociente se sustituye por $t e^{-\delta t}$. No hay singularidad física en la coincidencia de tasas. Cada término interior tiene unidades de min y $km_*$ tiene moléculas/min. En t=0 ambos términos se anulan; a tiempo grande (tasas positivas) converge a $p_*=km_*/\delta$. Para tiempos pequeños, $m(t)\approx\alpha t$, por lo que la producción inicial de proteína es proporcional a t y $p(t)\approx k\alpha t^2/2$. No hay salto inmediato de proteína ni derivada inicial positiva si el ARN parte de cero.
+
+Con $\alpha=8$, $\gamma=0,2$, $k=0,5$ y $\delta=0,1$ (tasas por min y producción en moléculas/min), $m_*=40$, $p_*=200$. A t=10 min, ARN 34,59 (86,47 % de su equilibrio), proteína 79,92 (39,96 %). Si pérdida de proteína coincide con gamma=0,2 min⁻¹, $p_*=100$ y $p(10)=59,40$. Un desfase temporal puede explicar diferencias RNA–proteína sin invocar regulación adicional. Es un sistema lineal determinista e ideal; no modela saturación ni la variabilidad entre células.
+
+![Respuesta calculada tras iniciar producción de ARN, con alfa=8 moléculas/min, gamma=0,2, k=0,5 y delta=0,1 min⁻¹. Cada curva se divide por su propio equilibrio (40 ARN y 200 proteínas); no implica igual abundancia absoluta. La línea vertical marca 10 min.](../../../assets/m03/expression_step.png){fig-alt="Curvas normalizadas: ARN alcanza 86,47 % y proteína 39,96 % a diez minutos; ambas se acercan a sus equilibrios."}
+
 ### 6. Plegamiento, localización y modificaciones
 Secuencia determina interacciones posibles; plegamiento depende de entorno, chaperonas, condiciones redox, ligandos y ensamblaje. Una señal peptídica puede dirigir transporte (M02) y ser cortada, de modo que proteína madura difiere de cadena inicial. Fosforilación, glicosilación o proteólisis cambian propiedades sin alterar ADN. Proteostasis incluye síntesis, plegamiento, reparación de daños y degradación por rutas como proteasoma y lisosoma. Un aumento de p no equivale a aumento de actividad si fracción activa cambia. Niveles de ARN y proteína miden capas complementarias y no necesariamente proporcionales.
 
@@ -69,6 +99,17 @@ GAA→GAG conserva glutamato en código estándar; GAA→GUA da valina; GAA→UA
 
 ### 8. Medición molecular
 Perfilado ribosomal detecta fragmentos de ARN protegidos por ribosomas y ofrece evidencia de ocupación y marcos, no tasa de síntesis exacta sin análisis de pausas y sesgos. Proteómica por espectrometría identifica péptidos y estima abundancia; péptidos compartidos por isoformas no permiten distinguirlas automáticamente. Ensayo de actividad mide función específica en condiciones dadas. Integrar evidencias de secuencia, traducción, abundancia y actividad es tema de M12 y M19.
+
+**Caso desarrollado: ocupación ribosomal no es flujo.** Un estudio ficticio mide ocupación media normalizada por ARNm, y estima tiempo de residencia medio mediante una observación independiente. Sea J el número medio de cadenas que terminan por minuto y por ARN y $\tau$ el tiempo medio de tránsito en minutos. En un modelo estacionario con síntesis completada, sin abandonos y conteo uniforme, la ocupación media R satisface $R=J\tau$. Se justifica sumando los tiempos de ocupación durante una ventana larga: cada cadena contribuye aproximadamente su tiempo de tránsito, y al dividir por la ventana se obtiene el número medio de ribosomas simultáneos. Se desprecia el efecto de bordes en el promedio a largo plazo.
+
+| Escenario sintético | R por ARN | Tiempo (min) | J por min |
+|---|---:|---:|---:|
+| A | 6 | 2 | 3 |
+| B | 6 | 4 | 1,5 |
+
+La ocupación es idéntica, pero el flujo de cadenas completadas de B es la mitad de A. Con igual cantidad de ARN, igual pérdida proteica y estacionario, la cantidad de proteína predicha también es la mitad. Una ocupación más alta tampoco implica necesariamente mayor flujo: si R=9 y el tiempo de residencia se triplica respecto a A (6 min), J sigue siendo 1,5. No se deduce el tiempo de residencia de R sola. Si además una medición de actividad funcional es proporcional sólo a proteína activa, se requiere la fracción activa: a igual abundancia total de 100 moléculas, fracciones de 0,8 frente a 0,4 corresponden a 80 frente a 40 moléculas activas, sin cambiar abundancia.
+
+El [trabajo de Ingolia et al. (2009)](https://pubmed.ncbi.nlm.nih.gov/19213877/) fundamenta que el perfilado informa posiciones de ribosomas a partir de fragmentos protegidos; el cálculo de R y J anterior es propio, no datos del artículo. Una huella observada no mide directamente un ribosoma por ARN: requiere una normalización que considere ARN y tamaño de biblioteca, mapeo, calidad y sesgos de captura. Abandono de traducción, colas de ribosomas, cambios de inicio o selección alteran la interpretación. Control límite: R=0 y tiempo positivo implican J=0 en este modelo; tiempo cero no define un flujo. Para distinguir producción, degradación y actividad hacen falta observaciones independientes, réplicas biológicas y controles por muestra. La medición proteómica y la interpretación de actividad se desarrollan en M12 y posteriores, sin inferir enfermedad.
 
 ### 9. Límites
 No traduzcas gen genómico intrónico como si fuera CDS. No asumas código estándar para cualquier orgánulo o especie. La primera metionina puede retirarse; stop no es aminoácido. La relación proteína-ARN depende de tasas y degradación; no extrapolar modelos a tejido sin evidencia.
@@ -102,7 +143,7 @@ En estacionario p*=km/delta, puede reducirse k a mitad o duplicarse delta. Si no
 </details>
 
 ### 13. Laboratorio
-Traduce secuencias sintéticas con tabla estándar en el [notebook](../lab.qmd). Compara cambios de marco, parada y efecto de variaciones de tasas.
+Traduce secuencias sintéticas con tabla estándar en el [notebook](../lab.qmd). Compara cambios de marco, parada, la solución acoplada y el caso de tasas iguales; comprueba ocupación frente a flujo.
 
 ### 14. Evaluación
 Explica maquinaria, calcula el producto a partir de CDS orientada, deriva balance y distingue expresión de función.

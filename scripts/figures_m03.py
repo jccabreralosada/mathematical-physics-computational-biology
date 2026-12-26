@@ -120,31 +120,57 @@ ax.errorbar(np.array(pvalues)*100,np.array(obs)*100,
 ax.set(xlabel='Posiciones diferentes (%)',ylabel='Llamados positivos (%)',xlim=(-.2,5.2),ylim=(0,5.6))
 ax.legend(frameon=False,fontsize=11,loc='upper left');ax.grid(alpha=.16)
 fig.tight_layout();finish(fig,'variant_calls')
-# transcription
-fig,ax=canvas(10,5)
-def gene(ax,y,spliced=False):
-    if spliced:
-        for x,label in [(3.2,'E1'),(4.4,'E2'),(5.6,'E3')]:
-            box(ax,x,y,1.15,.65,label,TEAL)
-    else:
-        ax.plot([2.1,7.8],[y+.325,y+.325],color=GOLD,lw=3)
-        for x,l in [(2.1,'E1'),(4.4,'E2'),(6.65,'E3')]:box(ax,x,y,1.15,.65,l,TEAL)
-for y,t in [(3.95,'ADN'),(2.5,'pre-ARN'),(.85,'ARN maduro')]:
-    ax.text(.55,y+.33,t,ha='left',va='center',fontsize=12)
-    gene(ax,y,y<1)
-arrow(ax,(8.3,3.93),(8.3,3.2));ax.text(8.45,3.56,'Transcripción',ha='left',va='center',fontsize=10)
-arrow(ax,(8.3,2.47),(8.3,1.56));ax.text(8.45,2.03,'Splicing',ha='left',va='center',fontsize=10)
-ax.text(5.1,.3,'E: exón · segmentos ocres: intrones · cap y poli(A) omitidos',ha='center',fontsize=11)
+# Transcription & alternative splicing, separate schematic rows.
+fig,ax=canvas(6.1,6.0)
+def exon_row(y,xs,labels,connected=False):
+    if connected:
+        ax.plot([xs[0],xs[-1]+1.18],[y+.26,y+.26],color=GOLD,lw=2.8)
+    for x,l in zip(xs,labels):
+        box(ax,x,y,1.18,.53,l,TEAL,14)
+ax.text(5,4.82,'Región transcrita de ADN',ha='center',fontsize=13,weight='bold')
+ax.plot([2.0,8.0],[4.07,4.07],color=INK,lw=1.7)
+exon_row(4.12,[2.05,4.4,6.75],['E1','E2','E3'],True)
+ax.text(1.65,4.38,'5′',ha='center');ax.text(8.36,4.38,'3′',ha='center')
+ax.text(1.65,4.07,'3′',ha='center');ax.text(8.36,4.07,'5′',ha='center')
+arrow(ax,(5,3.95),(5,3.63));ax.text(5.25,3.78,'Transcripción',fontsize=12,va='center')
+ax.text(5,3.46,'Pre-ARN',ha='center',fontsize=13,weight='bold')
+exon_row(2.86,[2.05,4.4,6.75],['E1','E2','E3'],True)
+ax.text(1.65,3.12,'5′',ha='center');ax.text(8.36,3.12,'3′',ha='center')
+arrow(ax,(4.7,2.71),(2.55,2.13));arrow(ax,(5.3,2.71),(7.45,2.13))
+ax.text(5,2.29,'Procesamiento',ha='center',fontsize=11)
+ax.text(2.5,1.92,'T1',ha='center',weight='bold')
+ax.text(7.5,1.92,'T2',ha='center',weight='bold')
+exon_row(1.22,[.75,1.93,3.11],['E1','E2','E3'])
+exon_row(1.22,[6.32,7.50],['E1','E3'])
+ax.text(2.5,.95,'Incluye E2',ha='center',fontsize=12)
+ax.text(7.5,.95,'Omite E2',ha='center',fontsize=12)
+ax.text(5,.53,'Ocres: intrones; recuadros: exones',ha='center',fontsize=12)
+ax.text(5,.13,'Cap y poli(A) omitidos; no a escala',ha='center',fontsize=12)
 finish(fig,'transcription')
-# translation
-fig,ax=canvas(10,4.2)
-for x,c,a in zip([.4,2.3,4.2,6.1,8],['AUG','GAA','UUU','GGC','UAA'],['Met (M)','Glu (E)','Phe (F)','Gly (G)','STOP']):
-    box(ax,x,2.9,1.55,.72,c,BLUE)
-    arrow(ax,(x+.775,2.82),(x+.775,1.85),TEAL if a!='STOP' else RED)
-    box(ax,x,1.05,1.55,.72,a,TEAL if a!='STOP' else RED,12)
-arrow(ax,(.3,4.15),(9.7,4.15));ax.text(5,4.55,'Lectura del ARNm de 5′ a 3′',ha='center')
-ax.text(5,.4,'STOP termina: no representa ningún aminoácido',ha='center',fontsize=12)
+# Translation: individual codons aligned to amino acids.
+fig,ax=canvas(6.2,4.4)
+for x,c,a in zip([.48,2.36,4.24,6.12,8],['AUG','GAA','UUU','GGC','UAA'],['Met\nM','Glu\nE','Phe\nF','Gly\nG','STOP']):
+    box(ax,x,3.03,1.52,.78,c,BLUE,14)
+    arrow(ax,(x+.76,2.96),(x+.76,2.08),TEAL if a!='STOP' else RED)
+    box(ax,x,1.17,1.52,.85,a,TEAL if a!='STOP' else RED,14)
+for i in range(3):
+    ax.plot([2.0+1.88*i,2.36+1.88*i],[1.595,1.595],lw=2,color=TEAL)
+arrow(ax,(.55,4.32),(9.45,4.32));ax.text(5,4.65,'Lectura del ARNm',ha='center',fontsize=13)
+ax.text(.2,4.32,'5′',ha='center',va='center');ax.text(9.8,4.32,'3′',ha='center',va='center')
+ax.text(5,.68,'STOP no añade un aminoácido',ha='center',fontsize=12)
+ax.text(5,.19,'Cadena inicial: M–E–F–G',ha='center',fontsize=12)
 finish(fig,'translation')
+# Calculated step response in fraction of each equilibrium.
+from labs.M03.model import coupled_step
+ts=np.linspace(0,50,201)
+r=[coupled_step(8,.2,.5,.1,float(t)) for t in ts]
+fig,ax=plt.subplots(figsize=(5.8,4.5))
+ax.plot(ts,[100*a/40 for a,b in r],color=TEAL,lw=2.5,label='ARN (equil. 40)')
+ax.plot(ts,[100*b/200 for a,b in r],color=BLUE,lw=2.5,ls='--',label='Proteína (equil. 200)')
+ax.axvline(10,color=GOLD,ls=':',lw=1.3)
+ax.scatter([10,10],[100*coupled_step(8,.2,.5,.1,10)[0]/40,100*coupled_step(8,.2,.5,.1,10)[1]/200],color=[TEAL,BLUE],zorder=3)
+ax.set(xlabel='Tiempo (min)',ylabel='Fracción del equilibrio (%)',ylim=(0,105),xlim=(0,50))
+ax.legend(loc='lower right',frameon=False,fontsize=11);ax.grid(alpha=.17);fig.tight_layout();finish(fig,'expression_step')
 x=np.logspace(-2,3,400)
 chart('regulation',x,[(x/(5+x),'KD = 5 nM',TEAL),(x/(20+x),'KD = 20 nM',BLUE)],'Factor libre (nM)','Ocupación θ','Ocupación ideal de un sitio',logx=True)
 # Epigenetic marks inside each card, no overlaps, both strands explicitly stacked.

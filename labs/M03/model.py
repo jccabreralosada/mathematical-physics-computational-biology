@@ -130,6 +130,43 @@ def relaxation(x0, production, decay, t):
     eq = production/decay
     return eq+(x0-eq)*exp(-decay*t)
 
+def processing_equilibrium(alpha, k, loss_pre, loss_mature):
+    """Steady precursor, mature count and fluxes; rates per unit time."""
+    if not all(isfinite(v) and v >= 0 for v in (alpha,k,loss_pre,loss_mature)):
+        raise ValueError("Parámetros inválidos")
+    if k+loss_pre <= 0 or loss_mature <= 0:
+        raise ValueError("No hay equilibrio único con estos parámetros")
+    pre=alpha/(k+loss_pre)
+    flux=k*pre
+    return pre, flux/loss_mature, flux, loss_pre*pre
+
+def calibrated_isoforms(shared, unique):
+    """Two isoforms and unit calibrated response; reject incompatible data."""
+    if not (isfinite(shared) and isfinite(unique) and 0 <= unique <= shared):
+        raise ValueError("Medidas incompatibles con el modelo")
+    return unique, shared-unique
+
+def coupled_step(alpha,gamma,k,delta,t):
+    """RNA and protein after a constant input, both initially zero."""
+    if not all(isfinite(v) for v in (alpha,gamma,k,delta,t)) or min(alpha,k,t)<0 or min(gamma,delta)<=0:
+        raise ValueError("Parámetros inválidos")
+    rna=alpha/gamma*(-expm1(-gamma*t))
+    # Series avoids loss of precision when both rate*time products are small.
+    if max(gamma,delta)*t < 1e-4:
+        g,d=gamma*t,delta*t
+        protein=k*alpha*t*t*(.5-(g+d)/6+(g*g+g*d+d*d)/24)
+    else:
+        gap=abs(delta-gamma)
+        cross=t*exp(-delta*t) if gap==0 else exp(-min(delta,gamma)*t)*(-expm1(-gap*t))/gap
+        protein=k*alpha/gamma*((-expm1(-delta*t))/delta-cross)
+    return rna,protein
+
+def completed_flux(occupancy,residence):
+    """Steady ideal flux, no aborted chains, residence in time units."""
+    if not (isfinite(occupancy) and isfinite(residence) and occupancy >= 0 and residence > 0):
+        raise ValueError("Parámetros inválidos")
+    return occupancy/residence
+
 def hill(L,K,h=1):
     if L<0 or K<=0 or h<=0:
         raise ValueError("Parámetros inválidos")
