@@ -65,6 +65,37 @@ class M03Tests(unittest.TestCase):
         self.assertAlmostEqual(relaxation(0,6,.3,100),20)
         self.assertEqual(hill(2,2,3),.5)
         self.assertAlmostEqual(methylation(.2,.3,.1,100),.75)
+    def test_u03_processing_identifiability_and_flux(self):
+        for k,pre,mature in ((.5,10,50),(1.5,5,75)):
+            p,m,flux,loss=processing_equilibrium(10,k,.5,.1)
+            self.assertEqual(p,pre)
+            self.assertEqual(m,mature)
+            self.assertAlmostEqual(flux+loss,10)
+            self.assertAlmostEqual(flux,.1*m)
+        self.assertEqual(processing_equilibrium(10,0,.5,.1)[1],0)
+        self.assertEqual(processing_equilibrium(10,.5,0,.1)[1],100)
+        with self.assertRaises(ValueError): processing_equilibrium(10,0,0,.1)
+        self.assertEqual(calibrated_isoforms(100,70),(70,30))
+        self.assertEqual(calibrated_isoforms(100,25),(25,75))
+        self.assertEqual(calibrated_isoforms(0,0),(0,0))
+        with self.assertRaises(ValueError): calibrated_isoforms(100,110)
+        for d,expected in ((.1,79.9152801787456),(.2,59.39941502901618)):
+            m,p=coupled_step(8,.2,.5,d,10)
+            self.assertAlmostEqual(m,40*(1-exp(-2)))
+            self.assertAlmostEqual(p,expected)
+            # Independent numerical midpoint quadrature of the convolution.
+            h=10/10000
+            q=.5*h*sum(exp(-d*(10-(i+.5)*h))*40*(-expm1(-.2*(i+.5)*h)) for i in range(10000))
+            self.assertAlmostEqual(q,p,places=5)
+            self.assertEqual(coupled_step(8,.2,.5,d,0),(0,0))
+            self.assertAlmostEqual(coupled_step(8,.2,.5,d,1000)[1],20/d)
+        self.assertAlmostEqual(coupled_step(8,.2,.5,.2+1e-12,10)[1],59.39941502901618,places=8)
+        t=1e-8
+        self.assertAlmostEqual(coupled_step(8,.2,.5,.1,t)[1]/(2*t*t),1,places=7)
+        self.assertEqual(completed_flux(6,2),3)
+        self.assertEqual(completed_flux(6,4),1.5)
+        self.assertEqual(completed_flux(0,2),0)
+        with self.assertRaises(ValueError): completed_flux(1,0)
     def test_genetics(self):
         self.assertEqual(cross("Aa","Aa"),{"AA":.25,"Aa":.5,"aa":.25})
         self.assertEqual(linkage(.1)["AB"],.45)

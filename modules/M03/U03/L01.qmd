@@ -38,11 +38,15 @@ bibliography: "../../../references/references.bib"
 Tener el mismo ADN no implica fabricar los mismos productos. Transcripción es síntesis de ARN a partir de un molde de ADN. La regulación y el procesamiento explican por qué células de un organismo expresan genes diferentes. El flujo ADN→ARN→proteína describe una ruta frecuente, no que todos los ARN se traduzcan. La retrotranscripción ARN→ADN ocurre en determinados sistemas; la replicación de ARN ocurre en algunos virus. El principio general de transferencia de información de secuencia no implica que una proteína determine de vuelta la secuencia de un ácido nucleico.
 
 ### 2. Mecanismo de transcripción
-Una ARN polimerasa utiliza ribonucleótidos trifosfato y agrega al 3′ del ARN; la síntesis es 5′→3′ y recorre el molde 3′→5′. La hebra codificante, en un gen de proteína, comparte secuencia con el ARN primario salvo U en lugar de T. A diferencia de ADN polimerasa replicativa, ARN polimerasa inicia sin cebador preexistente. Promotor es una región que contribuye a reclutamiento e inicio, sitio de inicio es posición donde comienza ARN, y terminación implica cese y liberación o procesamiento según sistema. En bacterias factores sigma ayudan a iniciar y traducción puede acoplarse a transcripción; en eucariotas núcleo separa espacialmente estos procesos. ARN pol I sintetiza gran parte de ARNr; pol II transcribe ARN mensajeros y muchos ARN no codificantes; pol III tRNA y otros ARN pequeños. Hay particularidades según especie.
+Una ARN polimerasa utiliza ribonucleótidos trifosfato y agrega al 3′ del ARN; la síntesis es 5′→3′ y recorre el molde 3′→5′. Para la región transcrita de un gen codificante, la hebra no molde (codificante) comparte la secuencia de bases del transcrito inicial, salvo U en lugar de T, antes de modificaciones o edición del ARN. A diferencia de ADN polimerasa replicativa, ARN polimerasa inicia sin cebador preexistente. Promotor es una región que contribuye a reclutamiento e inicio, sitio de inicio es posición donde comienza ARN, y terminación implica cese y liberación o procesamiento según sistema. En bacterias factores sigma ayudan a iniciar y traducción puede acoplarse a transcripción; en eucariotas núcleo separa espacialmente estos procesos. ARN pol I sintetiza gran parte de ARNr; pol II transcribe ARN mensajeros y muchos ARN no codificantes; pol III tRNA y otros ARN pequeños. Hay particularidades según especie.
 
-![Transcripción de ADN bicatenario y procesamiento del ARN. Las flechas indican síntesis y transformación, no transporte físico entre cajas.](../../../assets/m03/transcription.png){fig-alt="Gen con tres exones, intrones, pre-ARN con las regiones transcritas y ARN maduro tras eliminación de intrones."}
+![Transcripción de una región de ADN y dos resultados ilustrativos de procesamiento. Se omiten caperuza y cola poli(A); las flechas indican transformaciones.](../../../assets/m03/transcription.png){fig-alt="Gen sintético: tres exones separados por intrones, pre-ARN con los mismos segmentos, dos ARN maduros con E1-E2-E3 o E1-E3."}
 
 En mamíferos los pre-ARNm de pol II típicamente reciben caperuza 5′ de guanosina modificada, se procesan por splicing y se escinde extremo 3′ seguido de poliadenilación de muchos transcritos. El espliceosoma, un complejo de ARN y proteínas, reconoce señales de intrón y cataliza dos transesterificaciones que forman lazo intrónico y unen exones. Splicing alternativo produce isoformas; la selección de exones depende de señales cis y factores trans. Las modificaciones afectan estabilidad, exportación y traducción. Existen ARN sin poli(A) típica, intrones retenidos y transcritos que sufren degradación; no se aplica una regla única. 
+
+**Jerarquía de productos.** Recupera de [U01](../U01/L02.qmd) la orientación y las coordenadas de un gen. El promotor contribuye a elegir el sitio de inicio de transcripción, que no tiene por qué coincidir con el inicio de traducción. Regiones no traducidas (UTR, untranslated regions) de un ARN maduro forman parte de exones aunque estén fuera de la CDS (coding sequence). Tras el corte de intrones, los exones del ARN se unen; un exón no equivale necesariamente a una unidad de tres bases o a un dominio de proteína. En el esquema, E2 se conserva en una isoforma y se omite en otra, mientras E1 y E3 son comunes. No toda combinación arbitraria de exones constituye una molécula viable. Dependiendo de la longitud y posición de la CDS, omitir un segmento puede cambiar el marco, eliminar una región traducida o afectar sólo una UTR. Sin anotación de inicio y final no se infiere el producto proteico.
+
+Las polimerasas nucleares se distinguen por productos y complejos de reconocimiento, no por tres sentidos de síntesis. Por ejemplo, el ARNr 5S se transcribe principalmente por la pol III, mientras que otros ARNr citosólicos proceden de un precursor de pol I. Los ARN no codificantes también pueden requerir procesamiento para adquirir función. En pol II, maduración y transcripción se coordinan a menudo durante la propia síntesis; el dibujo separa etapas para hacer visibles los productos, no impone una secuencia temporal estricta. Consulta [OpenStax Biology 2e 15.3](https://openstax.org/books/biology-2e/pages/15-3-eukaryotic-transcription) y [15.4](https://openstax.org/books/biology-2e/pages/15-4-rna-processing-in-eukaryotes) para contrastar la organización y el procesamiento.
 
 ## Nivel riguroso
 
@@ -62,6 +66,14 @@ $$\frac{dp}{dt}=\alpha-(k+\delta_p)p,$$
 $$\frac{dm}{dt}=kp-\delta_m m.$$
 El flujo kp sale de pre-ARN y entra en maduro; sumando se cancela, prueba contable. Para tasas positivas, $p_*=\frac{\alpha}{k+\delta_p}$, $m_*=\frac{\alpha k}{[(k+\delta_p)\delta_m]}$. Si $\delta_p=0$, a equilibrio todo flujo alfa alcanza maduro aunque k cambie, por lo que $m_*=\frac{\alpha}{\delta_m}$. Con $\delta_p>0$ aumentar k puede aumentar producción madura competitivamente. Modelo ignora splicing alternativo, transporte y saturación, útil para separar hipótesis.
 
+**Contabilidad del flujo.** En el modelo anterior, $p$ y $m$ son cantidades (moléculas esperadas), $k$, $\delta_p$ y $\delta_m$ son tasas en min⁻¹. Si k aumenta de 0,5 a 1,5 min⁻¹, manteniendo $\alpha=10$ moléculas/min, $\delta_p=0,5$ y $\delta_m=0,1$ min⁻¹, el precursor estacionario disminuye de 10 a 5 moléculas. El flujo hacia ARN maduro aumenta de 5 a 7,5 moléculas/min y el maduro de 50 a 75 moléculas. El precursor cae a la mitad mientras el ARN maduro aumenta 50 %, sin cambio de producción de precursor. Los flujos de pérdida de precursor son 5 y 2,5 moléculas/min; en ambos casos se cumple producción = pérdida de precursor + pérdida de ARN maduro. El rendimiento de maduración en este modelo es
+
+$$
+\eta=\frac{k}{k+\delta_p}.
+$$
+
+Se obtiene dividiendo el flujo de maduración estacionario $kp_*$ por $\alpha$ (con producción positiva). Para k=0 el flujo maduro es cero; si $\delta_p=0$ y k es positiva, el rendimiento vale uno, pero el tiempo transitorio y la cantidad de precursor aún dependen de k. Si ambas tasas son cero, no hay equilibrio finito del precursor con producción positiva. Estas comprobaciones delimitan el modelo y distinguen flujo de abundancia.
+
 ### 6. Evidencia y medición
 Ensayos de ARN naciente pueden estimar actividad de síntesis; qPCR con retrotranscripción estima abundancia de un transcrito objetivo en condiciones controladas; RNA-seq recupera fragmentos de ARN preparados en bibliotecas. Lecturas en exón compartido no identifican una isoforma; uniones específicas proporcionan evidencia adicional. Un conteo por gen se afecta por profundidad, longitud, composición, captura y normalización. Una medición puntual no separa producción y degradación. Para distinguirlas se requieren datos temporales o ensayos independientes, sin asumir que inhibir un proceso deja los demás iguales.
 
@@ -80,6 +92,21 @@ Dos condiciones con m*=100 pueden tener (alfa,gamma)=(10,0,1) o (20,0,2) en unid
 
 ### 8. Aplicación a expresión génica
 M10 estudiará RNA-seq y GLM; aquí se distingue qué cantidad intenta medir. Si hay dos isoformas con x1,x2 y una lectura solo cae en exón común, contribuye a suma ponderada de abundancias; no resuelve x1 y x2 si toda evidencia es compartida. Una lectura de unión única aporta observación diferencial. La asignación estadística incorpora ambigüedad, no recupera información inexistente sin hipótesis. Una célula puede responder a estímulos modificando transcripción, estabilidad o procesamiento.
+
+**Caso desarrollado: misma abundancia de gen, cambio de isoforma.** En el esquema anterior imagina dos transcritos ficticios T1=E1-E2-E3 y T2=E1-E3. Se dispone de dos medidas calibradas en unidades de molécula equivalente, no de conteos RNA-seq brutos: señal común S de E1 y señal específica U de la unión E1-E2 (que sólo tiene T1). Supón igual respuesta unitaria por molécula para esta medición ideal, sin fondo ni pérdidas.
+
+$$
+S=x_1+x_2,\qquad U=x_1.
+$$
+
+| Muestra sintética | S | U | T1 | T2 |
+|---|---:|---:|---:|---:|
+| A | 100 | 70 | 70 | 30 |
+| B | 100 | 25 | 25 | 75 |
+
+El despeje es $x_1=U$ y $x_2=S-U$. T1 disminuye a 25/70≈0,357 de su abundancia inicial; T2 aumenta 2,5 veces. La fracción T1 cambia de 0,70 a 0,25 (−45 puntos porcentuales); el total permanece 100. Si sólo S está disponible, cada pareja no negativa cuya suma vale 100 es compatible; no se puede identificar una isoforma por aumentar la profundidad de lecturas compartidas. Incluso una señal específica de otro segmento de T2 sería redundante si no aporta información independiente; para las dos isoformas, una señal específica de T2 permite comprobar $U+V=S$ bajo la misma calibración.
+
+Control negativo: con S=100 y U=110 el modelo da $x_2=-10$, imposible; no se debe recortar a cero sin revisar fondo, calibración, anotación o error de medición. S=0 obliga a ambas cantidades a ser cero, pero no define una proporción. La medida de unión requiere distinguir la posición de unión y las isoformas candidatas, y depende de longitud, fragmentación, mapeo y preparación de biblioteca; ni S ni U son directamente moléculas en RNA-seq habitual. La [revisión de métodos para diversidad de transcritos](https://academic.oup.com/bfg/article/23/2/83/7178017) distingue evidencia por exón y por unión. La unidad de comparación biológica es cada muestra independiente; aquí sólo hay dos ejemplos deterministas, no prueba inferencial ni mecanismo causal de cambio de splicing. Para inferir regulación habría que medir más muestras, síntesis y estabilidad, y validar uniones (M08–M10).
 
 ### 9. Límites
 ARN mensajero maduro no es traducción ni proteína activa. No toda región de ARN está codificada literalmente en ADN: modificaciones y poli(A) pueden cambiar secuencia. Modelos continuos no describen fluctuaciones de pocas moléculas; la producción puede ocurrir en ráfagas y degradación no ser exponencial. Especifica escala, especie y ensayo.
@@ -113,7 +140,7 @@ En estacionario alfa/gamma se duplica si producción duplica a gamma fija o si g
 </details>
 
 ### 13. Laboratorio
-Simula el balance de ARN en el [notebook](../lab.qmd); verifica m(0), estacionario y semivida.
+Simula balances de ARN y precursor en el [notebook](../lab.qmd); verifica m(0), estacionario, conservación de flujos y semivida. Reconstruye las dos isoformas con señales calibradas e identifica un control incompatible.
 
 ### 14. Evaluación
 Reconstruye transcripción, procesamiento y orientación; deriva balances y explica qué medición distingue hipótesis.

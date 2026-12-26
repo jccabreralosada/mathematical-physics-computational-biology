@@ -30,6 +30,8 @@ title: "Repaso y formulario M03"
 - Detector binario: $r=sp+a(1-p)$ con sensibilidad s y falso positivo a; inversión $p=\frac{r-a}{s-a}$ sólo con parámetros calibrados y $s>a$. Precisión positiva $\frac{sp}{r}$ si $r>0$; no es sensibilidad. Error Monte Carlo de la frecuencia $\sqrt{r(1-r)/n}$ con sitios independientes.
 - Fracción alélica ideal: $\frac{\sum_i w_i A_i}{\sum_i w_i C_i}$; $A_i$ copias alternativas y $C_i$ copias totales.
 - ARN: $\dot m=\alpha-\gamma m$, $m_*=\frac{\alpha}{\gamma}$; $m(t)=m_*+(m_0-m_*)e^{-\gamma t}$. Proteína: $\dot P=\beta m-\delta P$, $P_*=\frac{\beta m_*}{\delta}$.
+- Procesamiento: $p_*=\frac{\alpha}{k+\delta_p}$, $m_*=\frac{kp_*}{\delta_m}$ y rendimiento $\frac{k}{k+\delta_p}$; conserva flujos. Dos isoformas de respuesta unitaria: $S=x_1+x_2$, $U=x_1$ y $x_2=S-U$, con $0\le U\le S$. No igualar señal calibrada con lecturas brutas.
+- Proteína bajo entrada variable: $p(t)=p_0e^{-\delta t}+k\int_0^t e^{-\delta(t-u)}m(u)du$. Desde cero y producción de ARN constante, usa la expresión de L02; con tasas iguales el término de diferencia de exponenciales se convierte en $te^{-\delta t}$. Ocupación ideal $R=J\tau$; sin aborto y en estacionario, $J=\frac{R}{\tau}$.
 - Ocupación tipo Hill: $\theta=\frac{L^h}{K^h+L^h}$; $h$ fenomenológico.
 - Metilación poblacional ideal: $\dot x=k_+(1-x)-k_-x$, equilibrio $\frac{k_+}{k_++k_-}$.
 - Ligamiento: haplotipos parentales $\frac{1-r}{2}$, recombinantes $\frac{r}{2}$, $0\le r\le\frac{1}{2}$.
