@@ -9,7 +9,7 @@ levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M02.U04.L02"]
 objectives: [{"id": "M02.U05.L01.O01", "level": "fundamental", "critical": true, "description": "Explicar potencia, autorrenovación y diferenciación"}, {"id": "M02.U05.L01.O02", "level": "rigorous", "critical": false, "description": "Derivar modelo de recambio y transición celular"}, {"id": "M02.U05.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar heterogeneidad y datos de célula única"}]
 sources: ["bio2", "alberts6", "nih_stem"]
-assets: ["assets/m02/differentiation.png"]
+assets: ["assets/m02/differentiation.png", "assets/m02/clone_extinction.png"]
 labs: ["M02.LAB01"]
 disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
@@ -80,6 +80,23 @@ Se puede representar una célula por vector de abundancias $(x_1,\ldots,x_G)$ de
 ### 8. Mezclas y aplicaciones
 En una muestra agregada, si un gen tiene expresión media $x_S$ en madres y $x_D$ en diferenciadas y se supone igual contribución total de ARN por célula, el promedio es $\bar x=f x_S+(1-f)x_D$. Si $x_S=10$, $x_D=2$ y $f$ pasa de 0,1 a 0,3, la media pasa de $1+1,8=2,8$ a $3+1,4=4,4$ sin cambiar expresión dentro de tipo. El supuesto de igual ARN total importa: bibliotecas reales se ponderan de otra manera. Cambios de composición y cambios intracelulares pueden coexistir. En estudios inmunológicos se aplica el mismo cuidado a estados de células inmunes, que se estudiarán después de sus funciones normales; aquí no se interpretan datos de lupus o tumores.
 
+**Caso aplicado: identidad del tejido frente a identidad de un clon.** En el seguimiento de linaje de un epitelio, interesa no sólo saber cuántas células madre existen, sino si las descendientes de una madre marcada mantienen su presencia. Un modelo discreto complementario (no el proceso continuo de la sección 3) supone generaciones sincronizadas, sin pérdidas adicionales, con resultados independientes por madre. Sea $K$ la cantidad de hijas madre, con probabilidades $p_0,p_1,p_2$ para 0, 1, 2. Entonces
+
+$$\mathbb E[K]=p_1+2p_2,$$
+$$\mathbb E[K^2]=p_1+4p_2.$$
+
+La varianza es la segunda esperanza menos el cuadrado de la primera. Si $p_0=p_2=0,25$ y $p_1=0,5$, la media es 1 y la varianza 0,5. En una generación de 100 madres independientes, la media del nuevo total es 100, pero la varianza es $100(0,5)=50$ y la desviación típica 7,07 células. En el control determinista $p_1=1$, la media sigue siendo 100 y la varianza es cero. Igual balance medio no significa igual dispersión.
+
+Para un clon de una madre marcada, llamemos $e_j$ a la probabilidad de no tener madres marcadas después de $j$ generaciones. Al principio $e_0=0$. Condicionando por el número de hijas madre y usando independencia de sus destinos futuros:
+
+$$e_{j+1}=p_0+p_1 e_j+p_2 e_j^2.$$
+
+Con las tasas de destino anteriores, $e_1=0,25$ y $e_2=0,25+0,5(0,25)+0,25(0,25)^2=0,390625$. En cambio, para $p_1=1$, $e_j=0$ para todo j. Extinción aquí significa ausencia de células madre marcadas, no ausencia de toda la descendencia diferenciada ni desaparición del tejido.
+
+![Probabilidad calculada de extinción del compartimento madre de un clon, para dos modelos con igual media de hijas madre.](../../../assets/m02/clone_extinction.png){fig-alt="Probabilidad de extinción desde una madre marcada, partiendo de cero, alcanza 0,25 en la primera generación y 0,390625 en la segunda; el control asimétrico permanece en cero."}
+
+**Evidencia y controles.** Etiquetar clones de manera heredable, registrar identidad y posición inicial, seguir varios tiempos, contar clones que desaparecen y los que persisten, y comprobar si el marcador afecta división o supervivencia. Contrastar la identidad madre mediante función, localización y marcadores combinados, y mantener separados animales/cultivos independientes de células hermanas. Un clon no detectado podría haber perdido el marcador o estar fuera del campo de imagen. El modelo no incluye competencia por espacio, retroalimentación, división asincrónica o regulación de nicho; por ello no predice supervivencia clonal real. La revisión [Clone wars](https://pmc.ncbi.nlm.nih.gov/articles/PMC9534868/) describe el uso de trazado de linaje y modelos cuantitativos para estudiar el recambio de células madre intestinales. Los valores de este caso son originales y sintéticos; no se atribuyen a un experimento publicado.
+
 ### 9. Límites
 La respuesta de tejido puede involucrar retroalimentación del tamaño, señales inflamatorias, metabolismo y múltiples etapas de progenitores. El balance lineal no identifica cada tasa a partir de $D_*$; medir 500 solo restringe $\frac{q}{\mu_D}$. Si se conoce el tiempo de relajación puede estimarse $\mu_D$ en el modelo, pero esta identificación falla si la entrada cambia. Un modelo de estados continuos tampoco captura necesariamente los eventos aleatorios importantes cuando hay pocas células.
 
@@ -113,7 +130,7 @@ Entradas 50 y 100 células/día. Ambos tienen déficit inicial 250; después de 
 </details>
 
 ### 13. Laboratorio
-En el [laboratorio](../lab.qmd), modifica pérdida y producción manteniendo el mismo equilibrio; compara las curvas de recuperación y describe qué observación distinguiría los casos.
+En el [laboratorio](../lab.qmd), modifica pérdida y producción manteniendo el mismo equilibrio; compara curvas de recuperación. Después reproduce los controles U05 de destinos y extinción clonal, y explica por qué la media de células madre no basta para describir linajes.
 
 ### 14. Evaluación
 Diferencia potencia y autorrenovación, deduce balances, verifica estabilidad bajo supuestos y distingue perfil molecular de seguimiento de linaje.

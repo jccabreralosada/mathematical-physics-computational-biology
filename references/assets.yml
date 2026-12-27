@@ -127,6 +127,14 @@ assets:
     lesson: M02.U04.L02
     source: original, generado mediante scripts/figures_m02.py
     license: pendiente de definición
+  - path: assets/m02/clone_extinction.png
+    lesson: M02.U05.L01
+    source: original, generado mediante scripts/figures_m02.py
+    license: pendiente de definición
+  - path: assets/m02/turnover_events.png
+    lesson: M02.U05.L02
+    source: original, generado mediante scripts/figures_m02.py
+    license: pendiente de definición
   - path: assets/m02/differentiation.png
     lesson: M02.U05.L01
     source: original, generado mediante scripts/figures_m02.py

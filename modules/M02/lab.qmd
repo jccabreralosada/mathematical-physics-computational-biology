@@ -59,6 +59,13 @@ title: "Laboratorio y proyecto M02"
 2. Usa `tetrad_counts` con 80 meiosis sin intercambio y 20 con uno; orden AB, ab, Ab, aB: 180, 180, 20, 20. Suma 400; ambos alelos de cada marcador suman 200. Con `tetrad_uncertainty` compara 0,02 frente a 0,015 de desviación típica del modelo agrupado y el erróneo independiente. En 100 meiosis sin intercambio r=0 y con un intercambio en todas r=0,5, la desviación agrupada en ambos límites es cero. No atribuyas esos resultados a cualquier especie.
 3. Compara simulación reproducible de tetradas con semilla fija y predicción analítica (m=100, q=0,2). Discute por qué la unidad experimental es la meiosis y qué controles exigir ante tetradas incompletas o conversión génica.
 
+**Controles cuantitativos U05.** Datos sintéticos, Python estándar.
+
+1. Usa `stem_offspring` con probabilidades 0,25/0,5/0,25 para 0, 1 y 2 hijas madre: media 1 y varianza 0,5; compara 0/1/0 (media 1 y varianza cero). Usa `clone_extinction` para generaciones 0, 1, 2 y verifica 0, 0,25, 0,390625. Control de asimetría determinista sin extinción. Contrasta 10 000 repeticiones simuladas con semilla fija: proporción de extinción a generación 2 cercana a 0,390625. No confundir extinción de identidad madre con muerte.
+2. Usa `turnover_events` con 1000 células iniciales, cuatro días y tasas A 0,4/0,3 y B 0,15/0,05 por día. En ambos N=1491,8 y H=4918,25 células·día; eventos 1967,3/1475,5 frente a 737,7/245,9. Comprueba N−N inicial = divisiones−pérdidas; para b=d=0,2 y N inicial 1000, H=4000 y ambos flujos 800.
+3. Usa `marker_ratio` con tasa de pérdida y tasa neta de cada condición y ventana 0,5 días. Verifica 0,1463 y 0,0244 como razón marcada/viable; convierte la primera en fracción incluyendo marcadas (0,1276). Prueba ventana cero y tasa neta cero. Discute límites de detección y por qué no son parámetros clínicos.
+4. Compara perfiles de [L01](U05/L01.qmd) y [L02](U05/L02.qmd); propone controles independientes de identidad, número, tiempo, destino y efecto del marcador.
+
 ## Proyecto integrador · mapa celular comparado
 
 Selecciona dos tipos celulares normales (por ejemplo, epitelial intestinal y neurona). Construye fichas con origen e identidad, barreras, organelos, organización espacial, mecanismo de transporte, señalización, división y recambio. Utiliza imágenes de referencia del [Human Protein Atlas](https://www.proteinatlas.org/humanproteome/subcellular) como consulta, cita tejido, método y proteína; no copies imágenes sin verificar autorización. Explica qué se observa directamente y qué se infiere, y propone controles para al menos dos mediciones. Modela una magnitud con unidades y datos explícitamente sintéticos. Compara predicciones y explica límites; no diagnostiques ni simules un paciente.
