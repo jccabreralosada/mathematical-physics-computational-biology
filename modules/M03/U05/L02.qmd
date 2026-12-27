@@ -45,20 +45,41 @@ Un pedigree representa individuos y relaciones familiares: convencionalmente cua
 ## Nivel riguroso
 
 ### 3. Condicionamiento desde conteos
-Para dos padres Aa, distribución $AA=1/4,Aa=1/2,aa=\frac{1}{4}$. Si fenotipo recesivo se presenta exactamente en aa y observamos que descendiente no lo tiene, el espacio compatible tiene peso 3/4. P(Aa|no fenotipo)=(1/2)/(3/4)=2/3, no 1/2. La regla general $P(A|B)=\frac{P(A\cap B)}{P(B)}$ si $P(B)>0$ surge de restringir espacio al evento B y renormalizar. La probabilidad cambia por información observada, no por modificación biológica del genotipo. Si fenotipo no se detecta perfectamente, se modifica la evidencia. 
+Para dos padres Aa, distribución $AA=1/4,Aa=1/2,aa=\frac{1}{4}$. Si fenotipo recesivo se presenta exactamente en aa y observamos que descendiente no lo tiene, el espacio compatible tiene peso 3/4. P(Aa|no fenotipo)=(1/2)/(3/4)=2/3, no 1/2. La regla general $P(A\mid B)=\frac{P(A\cap B)}{P(B)}$ si $P(B)>0$ surge de restringir espacio al evento B y renormalizar. La probabilidad cambia por información observada, no por modificación biológica del genotipo. Si fenotipo no se detecta perfectamente, se modifica la evidencia.
 
 ### 4. Penetrancia y Bayes
 Sea G un genotipo de interés con frecuencia previa p en un escenario ficticio; P(F|G)=s y P(F|no G)=q para fenotipo F. Por partición, $P(F)=sp+q(1-p)$. Bayes resulta de escribir conjunta de dos modos:
 $$P(G|F)=\frac{sp}{sp+q(1-p)}.$$
-Para $p=0,10,s=0,8,q=0,2$, numerador 0,08, denominador $0,08+0,18=0,26$; posterior 0,3077. No es 80 %. Igual penetrancia puede dar distinto posterior si p cambia. Un fenotipo común por múltiples causas reduce poder informativo. Este cálculo es ilustrativo y no utiliza frecuencias humanas reales; parámetros dependen de definición, población y edad. No equivaler penetrancia a sensibilidad diagnóstica sin especificar observación.
+Para $p=0,10,s=0,8,q=0,2$, numerador 0,08, denominador $0,08+0,18=0,26$; posterior 0,3077. No es 80 %. Igual penetrancia puede dar distinto posterior si p cambia. Un fenotipo común por múltiples causas reduce poder informativo. Este cálculo es ilustrativo y no utiliza frecuencias humanas reales; parámetros dependen de definición, población y edad. No equiparar penetrancia con sensibilidad diagnóstica sin especificar observación.
+
+**Aplicación: actualizar los tres genotipos, no solo dos clases.** Un estudio didáctico de una familia ficticia Aa×Aa usa un rasgo binario F. Sean las penetrancias de AA, Aa y aa respectivamente 0,05, 0,10 y 0,80 en un contexto fijo. El modelo asigna a cada genotipo un peso anterior y una probabilidad de F observado:
+
+| Genotipo | Previa | Peso con F | Peso sin F |
+|---|---:|---:|---:|
+| AA | 0,25 | 0,0125 | 0,2375 |
+| Aa | 0,50 | 0,0500 | 0,4500 |
+| aa | 0,25 | 0,2000 | 0,0500 |
+| Total | 1 | 0,2625 | 0,7375 |
+
+Para cada genotipo $g$, define $p_g=P(G=g)$ y $s_g=P(F\mid G=g)$. La regla de la probabilidad total y Bayes dan:
+
+$$P(G=g\mid F)=\frac{p_gs_g}{\sum_h p_hs_h}.$$
+
+Para la ausencia de F se reemplaza cada $s_g$ por $1-s_g$. Los posteriores de aa son 0,7619 con F y 0,0678 sin F. Los tres posteriores con F suman uno; sin F también. En particular, la ausencia de F no demuestra ausencia del genotipo aa.
+
+Si el detector registra un estado $D$ con sensibilidad 0,90 para F y tasa de falso positivo 0,05 para la ausencia de F, independientes de G condicionado a F, entonces $P(D\mid G=g)=0,90s_g+0,05(1-s_g)$. Para aa vale 0,73 en lugar de 0,80. Para AA y Aa vale 0,0925 y 0,135; el posterior de aa dado D resulta
+
+$$\frac{0,25(0,73)}{0,25(0,0925)+0,50(0,135)+0,25(0,73)}\approx0,6682.$$
+
+Control: con detector perfecto se recupera 0,7619; si sensibilidad y falso positivo son iguales y positivos, D no informa sobre G y vuelve la previa 0,25. Para distinguir error de observación y penetrancia hacen falta mediciones calibradas independientes y definición del rasgo. Estos son valores enteramente inventados, no estimaciones humanas ni interpretación de pruebas. Consulta la distinción entre penetrancia y expresividad en [MedlinePlus Genetics](https://medlineplus.gov/genetics/understanding/inheritance/penetranceexpressivity/).
 
 ### 5. Transmisión ligada al X: caso ideal
 Madre heterocigota $X^AX^a$ y padre $X^AY$. Supón fenotipo recesivo únicamente cuando no hay A, igual transmisión de cromosomas sexuales y sin variantes adicionales. Condicionando en hijo XY, $P(X^aY)=\frac12$; condicionando en hija XX, $P(X^AX^a)=\frac12$, $P(X^aX^a)=0$. Si se pregunta probabilidad conjunta de XY y $X^a$, sería $1/2\times 1/2=\frac{1}{4}$, bajo proporción XY 1/2. El denominador cambia entre «de los hijos XY» y «de toda la descendencia». En sistemas reales penetrancia y mosaicismo pueden apartarse del esquema. No se extrapolan riesgos a personas.
 
 ### 6. Rasgos multifactoriales y varianza
 Una representación cuantitativa simple $Y=\mu+G+E$, con G efecto genético agregado y E resto, da
-$$\mathrm{\operatorname{Var}}(Y)=\mathrm{\operatorname{Var}}(G)+\mathrm{\operatorname{Var}}(E)+2\mathrm{\operatorname{Cov}}(G,E).$$
-Se deriva expandiendo cuadrado de desviación del promedio: $\mathrm{\operatorname{Var}}(G+E)=\mathbb E[((G-\mathbb E[G])+(E-\mathbb E[E]))^2]$, términos cruzados dos covarianzas (aquí E como variable ambiental y esperanza se distinguen por notación). Si $\operatorname{Cov}=0$ y var(G)=4,var(E)=6, var(Y)=10. En un modelo con independencia y definición genética apropiada, fracción $\frac{4}{10}=0,4$ es una proporción de varianza de población, no «40 % de un individuo». Heredabilidad en sentido amplio o estrecho depende de componentes genéticos definidos, ambiente y población. Interacción G×E añade términos; no se concluye determinismo. M04 y módulos de estadística desarrollarán estos modelos.
+$$\operatorname{Var}(Y)=\operatorname{Var}(G)+\operatorname{Var}(E)+2\operatorname{Cov}(G,E).$$
+Se deriva expandiendo cuadrado de desviación del promedio: $\operatorname{Var}(G+E)=\mathbb E[((G-\mathbb E[G])+(E-\mathbb E[E]))^2]$, términos cruzados dos covarianzas (aquí E como variable ambiental y esperanza se distinguen por notación). Si $\operatorname{Cov}=0$ y $\operatorname{Var}(G)=4$, $\operatorname{Var}(E)=6$, $\operatorname{Var}(Y)=10$. En un modelo con independencia y definición genética apropiada, fracción $\frac{4}{10}=0,4$ es una proporción de varianza de población, no «40 % de un individuo». Heredabilidad en sentido amplio o estrecho depende de componentes genéticos definidos, ambiente y población. En cambio, si las varianzas marginales permanecen en 4 y 6 y la covarianza es 1,5, la varianza total resulta $4+6+2(1,5)=13$ unidades cuadradas. Es compatible con una correlación positiva (la covarianza es menor que $\sqrt{24}$). No basta dividir 4 entre 13 para interpretar una contribución genética independiente: hay un término compartido. Como control, sumar una constante al ambiente desplaza la media pero no las varianzas ni la covarianza. Interacción G×E añade términos; no se concluye determinismo. M04 y módulos de estadística desarrollarán estos modelos.
 
 **Población, penetrancia y selección de muestras.** Si P(F|G)=0,8 se estima a partir de familias seleccionadas por un fenotipo, puede no representar la penetrancia de portadores no seleccionados. Una muestra basada en casos tiene proporciones definidas por diseño; frecuencia de genotipo extraída directamente de ella no equivale a previa de población. Para $p=0,5$, $s=0,8$, $q=0,2$, posterior P(G|F)=0,8. Con $p=0,01$, mismos s,q, posterior $\frac{0,008}{0,008+0,198}=0,0388$. El contraste aclara cuánto importa el contexto poblacional aun con igual mecanismo condicional. De modo similar, una heredabilidad elevada en una población no prueba imposibilidad de modificar el rasgo mediante ambiente: si un ambiente cambia uniformemente puede desplazar media sin cambiar varianza. Estudios humanos incorporan parentesco, estructura poblacional y limitaciones de medición; las simplificaciones de esta unidad no autorizan evaluaciones individuales.
 
@@ -68,7 +89,7 @@ Se deriva expandiendo cuadrado de desviación del promedio: $\mathrm{\operatorna
 Una asociación con rasgo no identifica mecanismo. Una variante puede ser causal, marcador en desequilibrio de ligamiento, artefacto o coincidente. Frecuencia en población, segregación familiar, evidencia computacional, expresión y experimentos funcionales aportan información distinta. Las bases tienen anotaciones de distinta calidad y fecha; una clasificación en una base no debe usarse como diagnóstico autónomo. El acceso a genomas humanos individuales implica privacidad y consentimiento, incluso si se elimina nombre. Aquí solo se consultan anotaciones públicas no personales.
 
 ### 8. Ejemplo de anotación pública: HBB
-HBB codifica beta-globina, subunidad de hemoglobina adulta. En M01, estructura de proteínas y equilibrio de unión fueron fundamentales; en fisiología posterior se estudiará transporte de gases. Un producto codificante puede poseer varias secuencias de referencia según transcrito y versión. La relación entre variantes de HBB y fenotipos tiene respaldo molecular, pero en este módulo la tarea es documentar gen normal, CDS, producto, región y evidencia, no analizar variantes de pacientes. Identificador NCBI Gene 3043, símbolo HBB, cromosoma 11; registrar versión de ADN, ARN y proteína al citar. La numeración del residuo puede depender de inclusión de metionina inicial o maduración; por ello se especifica referencia.
+HBB codifica beta-globina, subunidad de la hemoglobina adulta predominante (dos cadenas alfa y dos beta; véase [función normal en MedlinePlus Genetics](https://medlineplus.gov/genetics/gene/hbb/)). En M01, estructura de proteínas y equilibrio de unión fueron fundamentales; en fisiología posterior se estudiará transporte de gases. Un producto codificante puede poseer varias secuencias de referencia según transcrito y versión. La relación entre variantes de HBB y fenotipos tiene respaldo molecular, pero en este módulo la tarea es documentar gen normal, CDS, producto, región y evidencia, no analizar variantes de pacientes. Identificador NCBI Gene 3043, símbolo HBB, cromosoma 11; registrar versión de ADN, ARN y proteína al citar. La numeración del residuo puede depender de inclusión de metionina inicial o maduración; por ello se especifica referencia.
 
 ### 9. Límites
 Fenotipo ausente no excluye genotipo si penetrancia incompleta, y fenotipo presente no demuestra genotipo. No deducir sexo, identidad, ascendencia o enfermedad a partir de un marcador aislado. Las probabilidades condicionales requieren hipótesis explícitas y contextos comparables. Los modelos simples no sustituyen evaluación profesional ni puertas biomédicas.
@@ -102,7 +123,7 @@ No: ambiente compartido, múltiples variantes, penetrancia variable, distintos p
 </details>
 
 ### 13. Laboratorio
-Utiliza las funciones de Bayes, penetrancia y cruces sintéticos del [notebook](../lab.qmd). Varía p y q manteniendo s y describe efecto.
+Utiliza las funciones de Bayes, penetrancia y cruces sintéticos del [notebook](../lab.qmd). Varía p y q manteniendo s, reconstruye los tres posteriores y contrasta penetrancia con error de observación.
 
 ### 14. Evaluación
 Justifica patrones, condicionamiento, varianza y límites; documenta gen normal con identificadores reproducibles.

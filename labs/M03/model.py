@@ -1,5 +1,5 @@
 """Modelos didácticos, secuencias ficticias y anotación pública; no protocolos."""
-from math import exp, expm1, log1p, comb, isclose, sqrt, isfinite
+from math import log, exp, expm1, log1p, comb, isclose, sqrt, isfinite
 from random import Random
 
 def dna(s):
@@ -223,6 +223,34 @@ def linkage(r, coupling=True):
         raise ValueError("Fracción inválida")
     return {k: (1-r)/2 if ((k in ("AB","ab"))==coupling) else r/2
             for k in ("AB","Ab","aB","ab")}
+
+def linkage_loglik(recombinants, total, r):
+    """Log likelihood up to an additive constant, independent testcross."""
+    if not isinstance(total,int) or not isinstance(recombinants,int) or not 0 <= recombinants <= total or total <= 0 or not 0 <= r <= .5:
+        raise ValueError("Conteos o fracción inválidos")
+    if r == 0 and recombinants:
+        return -float("inf")
+    return (recombinants*log(r) if recombinants else 0) + (total-recombinants)*log1p(-r)
+
+def observed_recombination(r, recombinant_recovery, parental_recovery):
+    """Expected recombinant fraction conditional on recovery."""
+    linkage(r)
+    if not all(0 <= x <= 1 for x in (recombinant_recovery,parental_recovery)):
+        raise ValueError("Recuperación inválida")
+    a,b=r*recombinant_recovery,(1-r)*parental_recovery
+    if a+b == 0:
+        raise ValueError("Sin observaciones")
+    return a/(a+b)
+
+def phenotype_posterior(priors, penetrances, present=True):
+    """Posterior over an exhaustive mutually exclusive genotype partition."""
+    if not priors or len(priors)!=len(penetrances) or not isclose(sum(priors),1) or not all(0 <= x <= 1 for x in (*priors,*penetrances)):
+        raise ValueError("Probabilidades inválidas")
+    weights=[p*(s if present else 1-s) for p,s in zip(priors,penetrances)]
+    total=sum(weights)
+    if total == 0:
+        raise ValueError("Evidencia imposible")
+    return [w/total for w in weights]
 
 def bayes(prior, likelihood, other):
     if any(not 0<=x<=1 for x in (prior,likelihood,other)):

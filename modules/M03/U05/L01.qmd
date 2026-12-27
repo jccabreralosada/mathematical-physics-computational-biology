@@ -9,7 +9,7 @@ levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M03.U04.L02"]
 objectives: [{"id": "M03.U05.L01.O01", "level": "fundamental", "critical": true, "description": "Relacionar meiosis con segregación y fenotipo"}, {"id": "M03.U05.L01.O02", "level": "rigorous", "critical": false, "description": "Derivar probabilidades mendelianas y recombinación"}, {"id": "M03.U05.L01.O03", "level": "advanced", "critical": false, "description": "Evaluar hipótesis de independencia y desviaciones"}]
 sources: ["bio2", "klug2006"]
-assets: ["assets/m03/mendel.png"]
+assets: ["assets/m03/mendel.png", "assets/m03/linkage_likelihood.png"]
 labs: ["M03.LAB01"]
 disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
@@ -66,12 +66,34 @@ $$
 Suman 1. Este 9:3:3:1 requiere dominancia completa en ambos loci y ausencia de epistasis y selección. Para cruzamiento triple independiente, $P(aabbcc)=\left(\frac14\right)^3=\frac1{64}$ bajo heterocigotos en ambos padres. La independencia se justifica por orientación independiente de cromosomas distintos y transmisión sin sesgo (o aproximación de loci muy separados), no por mera presencia de genes diferentes.
 
 ### 5. Número de descendientes de cierto fenotipo
-Con probabilidad p constante e independencia de n descendientes, la probabilidad de exactamente k es $\binom nk p^k(1-p)^{n-k}$. La derivación cuenta secuencias de k éxitos: elegir k posiciones entre n, cada patrón tiene probabilidad producto. $\binom nk=\frac{n!}{[k!(n-k)!]}$ porque permutaciones de k éxitos y n−k fracasos no distinguen patrón. Para $n=4$, $p=\frac{1}{4}$, exactamente uno: $4(1/4)(3/4)^3=\frac{27}{64}\approx 0,422$. Al menos uno: complemento de ninguno $1-(3/4)^4=\frac{175}{256≈0,684}$. La expectativa $np=1$ no implica que el valor más probable sea cierto. En casos humanos reales, se requieren datos genéticos, supuestos y contexto; no se usan ejemplos para asesoramiento.
+Con probabilidad p constante e independencia de n descendientes, la probabilidad de exactamente k es $\binom nk p^k(1-p)^{n-k}$. La derivación cuenta secuencias de k éxitos: elegir k posiciones entre n, cada patrón tiene probabilidad producto. $\binom nk=\frac{n!}{[k!(n-k)!]}$ porque permutaciones de k éxitos y n−k fracasos no distinguen patrón. Para $n=4$, $p=\frac{1}{4}$, exactamente uno: $4(1/4)(3/4)^3=\frac{27}{64}\approx 0,422$. Al menos uno: complemento de ninguno $1-(3/4)^4=\frac{175}{256}\approx0,684$. La expectativa $np=1$ no implica que el valor más probable sea cierto. En casos humanos reales, se requieren datos genéticos, supuestos y contexto; no se usan ejemplos para asesoramiento.
 
 ### 6. Ligamiento y recombinación
-Si dos loci están en el mismo cromosoma, haplotipos corresponden a variantes de una misma copia; genotipo AaBb no especifica fase AB/ab o Ab/aB. En heterocigoto AB/ab, si fracción de gametos recombinantes r, sin selección ni sesgo, AB y ab cada (1−r)/2; Ab y aB cada r/2. En testcross ideal con ab/ab, genotipos descendientes informan gametos del heterocigoto. Para 82 AB,78 ab,20 Ab,20 aB, total 200; $r̂=\frac{40}{200}=0,20$. En intervalo corto, 100r aproxima distancia en centimorgan; múltiples intercambios pueden restaurar combinación parental, subestimando eventos. r esperado no supera 0,5 en modelo clásico de segregación aleatoria; observaciones finitas pueden exceder por azar o diseño. Distancia genética no equivale a distancia física.
+Si dos loci están en el mismo cromosoma, haplotipos corresponden a variantes de una misma copia; genotipo AaBb no especifica fase AB/ab o Ab/aB. En heterocigoto AB/ab, si fracción de gametos recombinantes r, sin selección ni sesgo, AB y ab cada (1−r)/2; Ab y aB cada r/2. En testcross ideal con ab/ab, genotipos descendientes informan gametos del heterocigoto. Para 82 AB,78 ab,20 Ab,20 aB, total 200; $\hat r=\frac{40}{200}=0,20$. En intervalo corto, 100r aproxima distancia en centimorgan; múltiples intercambios pueden restaurar combinación parental, subestimando eventos. r esperado no supera 0,5 en modelo clásico de segregación aleatoria; observaciones finitas pueden exceder por azar o diseño. Distancia genética no equivale a distancia física.
 
-**Cruce de prueba y fase.** Supón que los dos tipos más abundantes en descendencia de testcross son Ab y aB, con números 45 y 47, mientras AB y ab son 4 y 4. Bajo modelo sin selección y recombinación inferior a 0,5, la fase parental más compatible es Ab/aB, y $r̂=\frac{8}{100}=0,08$. Con esa fase, las probabilidades esperadas para Ab y aB serían 0,46 cada una, y para AB y ab 0,04 cada una. No se puede identificar fase si las cuatro combinaciones son aproximadamente equiprobables sin información adicional. Recombinar no cambia la secuencia de cada alelo en el modelo, solo la asociación de variantes. Cuando se usan marcadores moleculares, errores de genotipado, parentesco, interferencia y selección pueden alterar frecuencias observadas. En un doble intercambio entre marcadores extremos, las combinaciones externas pueden parecer parentales; por eso distancias genéticas grandes no se estiman linealmente a partir de fracción de gametos recombinantes.
+**Cruce de prueba y fase.** Supón que los dos tipos más abundantes en descendencia de testcross son Ab y aB, con números 45 y 47, mientras AB y ab son 4 y 4. Bajo modelo sin selección y recombinación inferior a 0,5, la fase parental más compatible es Ab/aB, y $\hat r=\frac{8}{100}=0,08$. Con esa fase, las probabilidades esperadas para Ab y aB serían 0,46 cada una, y para AB y ab 0,04 cada una. No se puede identificar fase si las cuatro combinaciones son aproximadamente equiprobables sin información adicional. Recombinar no cambia la secuencia de cada alelo en el modelo, solo la asociación de variantes. Cuando se usan marcadores moleculares, errores de genotipado, parentesco, interferencia y selección pueden alterar frecuencias observadas. En un doble intercambio entre marcadores extremos, las combinaciones externas pueden parecer parentales; por eso distancias genéticas grandes no se estiman linealmente a partir de fracción de gametos recombinantes.
+
+**Aplicación cuantitativa: mapa genético de dos marcadores.** Un equipo estudia dos marcadores en un organismo modelo ficticio mediante el cruce de prueba de fase conocida AB/ab. Si se registra un descendiente por evento independiente y los cuatro genotipos son igualmente detectables, el número $R$ de recombinantes entre $N$ descendientes sigue una binomial. La función de verosimilitud (probabilidad de los datos considerados como función de r) es proporcional a
+
+$$L(r)\propto r^R(1-r)^{N-R}.$$
+
+Para $0<R<N$ y $0<r<0,5$, al derivar el logaritmo natural,
+
+$$\frac{d\log L}{dr}=\frac{R}{r}-\frac{N-R}{1-r}=0,$$
+
+se obtiene $\hat r=R/N$. La segunda derivada es negativa, por lo que es un máximo; bajo la restricción biológica el máximo está en 0 si R=0 y en 0,5 si R/N supera 0,5. Para los conteos de arriba, N=200, R=40 y $\hat r=0,20$. La desviación típica aproximada de la proporción estimada, bajo el modelo independiente, es $\sqrt{0,20(0,80)/200}\approx0,0283$ (véase M05 para inferencia, no es un intervalo de confianza). Comparar la verosimilitud con r=0,5 produce
+
+$$\log\frac{L(0,20)}{L(0,50)}=40\log(0,4)+160\log(1,6)\approx38,55.$$
+
+La hipótesis de asociación parental explica mucho mejor estos datos sintéticos que la equiprobabilidad. No es una probabilidad posterior ni un valor p.
+
+![Verosimilitud relativa para R=40 y N=200 con fase conocida. La curva tiene máximo en 0,20; no es una densidad posterior.](../../../assets/m03/linkage_likelihood.png){fig-alt="Curva de verosimilitud relativa frente a r de 0 a 0,5; máximo uno en 0,20, cerca de cero en ambos extremos."}
+
+Ahora controla un sesgo: si la recombinación real es 0,20, pero solo la mitad de los recombinantes sobrevive hasta el conteo, frente a todos los parentales, la fracción observada será
+
+$$r_{\rm obs}=\frac{0,20(0,5)}{0,20(0,5)+0,80(1)}\approx0,1111.$$
+
+El denominador condiciona en supervivencia. En ese escenario la estimación ingenua subestima r. El control es comprobar viabilidad y recuperación de cada clase, replicar cruces y verificar fase con marcadores informativos; si las tasas de recuperación son desconocidas no se identifican conjuntamente con r mediante un conteo final. En r=0,5, la fase no se distingue por los conteos esperados. Para el fundamento de independencia y ligamiento consulta [OpenStax 12.3](https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance) y [13.1](https://openstax.org/books/biology-2e/pages/13-1-chromosomal-theory-and-genetic-linkage).
 
 ## Nivel avanzado
 
@@ -97,11 +119,13 @@ Locus A Aa×Aa: $P(aa)=\frac{1}{4}$, $P(A\_)=\frac34$. Locus B Bb×bb: $P(Bb)=\f
 ### 11. Ejercicios independientes
 1. En Aa×Aa, probabilidad de cero aa en tres descendientes independientes.
 2. Testcross AB/ab con $r=0,10$: proporción de cuatro haplotipos.
+3. Con r=0,20 y recuperación igual de 0,5 en ambas clases, ¿qué fracción se observa?
 <details>
 <summary>Soluciones</summary>
 
-1. $(3/4)^3=\frac{27}{64≈0,422}$.
+1. $(3/4)^3=\frac{27}{64}\approx0,422$.
 2. AB,ab 0,45 cada; Ab,aB 0,05 cada; suma uno.
+3. 0,20: la pérdida común se cancela al condicionar, aunque disminuye el número de observaciones.
 </details>
 
 ### 12. Integración
@@ -113,7 +137,7 @@ Es compatible con un modelo donde aa enmascara B, pero también clasificación, 
 </details>
 
 ### 13. Laboratorio
-Enumera gametos y productos de cruces, y modifica r en el [notebook](../lab.qmd). Comprueba normalización y diferencia entre fase acoplada y repulsión.
+Enumera gametos y productos de cruces, y modifica r en el [notebook](../lab.qmd). Comprueba normalización, fase acoplada y repulsión, máximo de verosimilitud y sesgo de recuperación.
 
 ### 14. Evaluación
 Deriva probabilidades desde meiosis, relaciona segregación con fenotipo y explica límites de ligamiento.

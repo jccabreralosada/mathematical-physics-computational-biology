@@ -8,3 +8,5 @@ U02: synthetic binary variant calls with ground truth, calibrated detector, four
 U03: processing equilibrium and flux conservation, two-isoform calibrated signals, coupled RNA–protein response with equal/near-equal rates, independent quadrature test, and ideal completed translation flux. All numerical inputs are synthetic.
 
 U04: finite-factor 1:1 binding balance, exclusive states, passive dilution, zero-rate memory control, synthetic C/T calibration and molecular mixture. No biological measurements or clinical interpretation.
+
+U05: independent testcross likelihood, differential recovery, three-genotype posterior and binary observation calibration; all examples synthetic, no clinical interpretation.

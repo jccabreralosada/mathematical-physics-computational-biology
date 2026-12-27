@@ -15,7 +15,7 @@ title: "Herencia mendeliana y genética humana"
 - [Mendel, segregación, ligamiento y extensiones](L01.qmd) (210 min)
 - [Genética humana, genealogías y complejidad](L02.qmd) (210 min)
 
-Reconstruye mecanismos, deducciones y controles sin apuntes; contrasta las limitaciones.
+Contrasta verosimilitud de ligamiento, sesgo de recuperación, penetrancia, error de observación y covarianza mediante casos ficticios. Reconstruye mecanismos, deducciones y controles sin apuntes; contrasta las limitaciones.
 
 [Resumen](../review.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
 
