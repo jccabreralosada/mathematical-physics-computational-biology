@@ -143,7 +143,15 @@ assets:
     lesson: M03.U04.L01
     source: original, generado mediante scripts/figures_m03.py
     license: pendiente de definición
+  - path: assets/m03/finite_binding.png
+    lesson: M03.U04.L01
+    source: original, generado mediante scripts/figures_m03.py
+    license: pendiente de definición
   - path: assets/m03/epigenetics.png
+    lesson: M03.U04.L02
+    source: original, generado mediante scripts/figures_m03.py
+    license: pendiente de definición
+  - path: assets/m03/methylation_dilution.png
     lesson: M03.U04.L02
     source: original, generado mediante scripts/figures_m03.py
     license: pendiente de definición

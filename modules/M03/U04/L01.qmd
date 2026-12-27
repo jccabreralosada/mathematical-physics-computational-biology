@@ -9,7 +9,7 @@ levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M03.U03.L02"]
 objectives: [{"id": "M03.U04.L01.O01", "level": "fundamental", "critical": true, "description": "Explicar controles transcripcionales y postranscripcionales"}, {"id": "M03.U04.L01.O02", "level": "rigorous", "critical": false, "description": "Derivar ocupación y curvas reguladoras"}, {"id": "M03.U04.L01.O03", "level": "advanced", "critical": false, "description": "Distinguir mecanismo de correlación de expresión"}]
 sources: ["bio2", "klug2006", "alberts6"]
-assets: ["assets/m03/regulation.png"]
+assets: ["assets/m03/regulation.png", "assets/m03/finite_binding.png"]
 labs: ["M03.LAB01"]
 disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
@@ -38,11 +38,17 @@ bibliography: "../../../references/references.bib"
 Una célula responde a nutrición, señales y diferenciación cambiando productos que sintetiza. Regulación génica significa modificar la cantidad, momento, lugar o forma de un producto génico. Puede actuar antes de transcripción (accesibilidad), durante iniciación o elongación, procesamiento, estabilidad de ARN, traducción o recambio proteico. La especificidad surge de interacciones entre información de secuencia, proteínas, ARN, cromatina y entorno.
 
 ### 2. Elementos cis y factores trans
-Un elemento cis actúa sobre la misma molécula o región de ADN, como promotor, operador o potenciador; un factor trans es un producto difusible capaz de actuar sobre varias copias genómicas según unión y contexto. Represores reducen actividad, activadores la favorecen. En bacterias un operón puede agrupar genes transcritos en ARN policistrónico con control común. El ejemplo lac ilustra dos tipos de señal: en ausencia de lactosa, represor LacI puede ocupar operador y disminuir transcripción; con disponibilidad de lactosa se produce alolactosa, que reduce afinidad funcional del represor por operador. Si glucosa es escasa, niveles de cAMP pueden aumentar y CAP/CRP unido a cAMP favorece reclutamiento. La expresión alta del operón requiere combinación favorable, no solo presencia de lactosa. Este es un modelo de referencia bacteriano; metabolismo y transporte introducen dinámica adicional. 
+Un elemento cis actúa sobre la misma molécula o región de ADN, como promotor, operador o potenciador; un factor trans es un producto difusible capaz de actuar sobre varias copias genómicas según unión y contexto. Represores reducen actividad, activadores la favorecen. En bacterias un operón puede agrupar genes transcritos en ARN policistrónico con control común. El ejemplo lac ilustra dos tipos de señal: en ausencia de lactosa, represor LacI puede ocupar operador y disminuir transcripción; con disponibilidad de lactosa se produce alolactosa, que reduce afinidad funcional del represor por operador. Si glucosa es escasa, niveles de cAMP pueden aumentar y CAP/CRP unido a cAMP favorece reclutamiento. En este contexto, la expresión alta del operón requiere una combinación favorable, no solo presencia de lactosa. Este es un modelo de referencia bacteriano; metabolismo y transporte introducen dinámica adicional.
 
-En eucariotas, factores generales e específicos, remodeladores de cromatina, coactivadores y mediadores contribuyen a la iniciación. Potenciadores pueden contactar promotores a distancia en un contexto celular; no siempre están antes del gen. Silenciadores, aisladores y redes regulatorias modulan respuesta. En el ARN, unión de proteínas o pequeños ARN reguladores puede alterar estabilidad o traducción. MicroARN típicamente participan con complejos Argonauta en represión postranscripcional; complementariedad y contexto importan. 
+En eucariotas, factores generales y específicos, remodeladores de cromatina, coactivadores y mediadores contribuyen a la iniciación. Potenciadores pueden contactar promotores a distancia en un contexto celular; no siempre están antes del gen. Silenciadores, aisladores y redes regulatorias modulan respuesta. En el ARN, unión de proteínas o pequeños ARN reguladores puede alterar estabilidad o traducción. MicroARN típicamente participan con complejos Argonauta en represión postranscripcional; complementariedad y contexto importan.
 
 ![Respuesta de ocupación para un sitio regulador ideal y dos afinidades. Líneas calculadas, no expresión experimental.](../../../assets/m03/regulation.png){fig-alt="Curvas de ocupación en función de concentración del factor libre, con valores de KD diferentes."}
+
+**Del sitio regulador al producto.** Una secuencia de operador forma parte de la molécula regulada: si dos copias de un gen tienen operadores diferentes, un mismo factor difusible puede afectar a cada una de manera diferente. Una alteración en la cantidad de ese factor, por el contrario, puede modificar la ocupación de muchas copias. En un operón, los productos de una misma región transcrita pueden tener funciones diferentes; no se deduce que se acumulen en idéntica cantidad. La región reguladora de un gen eucariota puede integrar múltiples interacciones de cromatina y factores; el contacto físico de un potenciador con un promotor no garantiza que el contacto sea funcional.
+
+> Recupera de [U03](../U03/L01.qmd) el balance de ARN. Un regulador que aumenta iniciación modifica la producción; un regulador del recambio modifica la pérdida. Ambos pueden cambiar la abundancia estacionaria, pero sus observaciones y experimentos de control no son los mismos.
+
+Contrasta el ejemplo bacteriano con [OpenStax Biology 2e, sección 16.2](https://openstax.org/books/biology-2e/pages/16-2-prokaryotic-gene-regulation), y la organización de niveles eucariotas con [sección 16.4](https://openstax.org/books/biology-2e/pages/16-4-eukaryotic-transcription-gene-regulation). Las curvas que siguen son modelos matemáticos idealizados, no mediciones de LacI o de un factor humano.
 
 ## Nivel riguroso
 
@@ -51,14 +57,40 @@ Para unión reversible $R+D\rightleftharpoons RD$, R factor libre, D sitio libre
 $$\theta=\frac{[RD]}{D_T}=\frac{[R]}{K_D+[R]}.$$
 Para $R=0$ la ocupación es cero por continuidad. KD tiene unidades concentración, no tiempo, ni tasa de transcripción. Con $R=10$ nM, $KD=5$ nM, theta=2/3. Para activador con producción basal a0 y aporte a1 cuando unido, $\alpha=a_0+a_1\theta$. Con $a0=2$, $a1=9$ moléculas/min, alfa=8. Para represor excluyendo actividad inducible, $\alpha=a_0+a_1(1-\theta)$; a igual ocupación alfa=5. Modelos requieren equilibrio rápido de unión, sitio único, concentración libre conocida y promedio sobre estados.
 
+**Cuando el factor es escaso: balances exactos.** Denota por $R_T$ y $D_T$ las concentraciones totales de factor y sitios, y por c la concentración del complejo. Entonces $[R]=R_T-c$, $[D]=D_T-c$ y
+
+$$
+K_Dc=(R_T-c)(D_T-c).
+$$
+
+Expandiendo se llega a $c^2-S c+R_TD_T=0$ con $S=K_D+R_T+D_T$. La raíz menor es la física: debe cumplir $0\le c\le\min(R_T,D_T)$. Racionalizando la resta de raíces,
+
+$$
+c=\frac{2R_TD_T}{S+\sqrt{S^2-4R_TD_T}}.
+$$
+
+Se recupera $\theta=c/D_T$ para $D_T>0$. Si $R_T=10$, $D_T=12$ y $K_D=4$ nM, S=26 nM, el discriminante es 196 nM² y c=6 nM. Se conservan 4 nM de factor libre, 6 nM de sitio libre y $\theta=0,5$. Sustituir incorrectamente 10 nM totales por factor libre en la fórmula anterior habría dado 0,7143. Si $D_T$ se hace despreciable frente a $R_T$, el factor libre se aproxima al total y vuelve la fórmula sencilla. Para factor total cero no hay complejo; si no hay sitios, c=0 pero la fracción ocupada no está definida. Verifica dimensionalidad: la raíz es concentración, no número de moléculas.
+
+![Ocupación calculada con KD=4 nM y 12 nM de sitios: el factor total no es necesariamente el factor libre. Puntos en 10 nM totales: 0,5 frente a 0,7143.](../../../assets/m03/finite_binding.png){fig-alt="Curva de balance por debajo de la aproximación que usa factor total; ambos modelos convergen hacia ocupación uno."}
+
 ### 4. Cooperatividad efectiva
 Si se aproxima la transición entre sitio libre y complejo de h ligandos unidos simultáneamente, equilibrio efectivo $K^h=\frac{[R]^h[D]}{[DR_h]}$; fracción $\theta=\frac{[R]^h}{K^h+[R]^h}$. También se usa como curva empírica de Hill con h real positivo. Para $h=1$ y $K=10$ nM, $R=5$ theta=1/3; $h=2$ theta=25/(100+25)=0,2. En $R=20$, $h=1$ theta=2/3; $h=2$ theta=0,8. A $R=K$ ambas 0,5. La pendiente aumenta alrededor de transición; h empírico no demuestra número exacto de sitios ni unión cooperativa molecular. Especificar si el observable es ocupación, actividad o expresión.
 
 ### 5. Regulación por dos señales
 En un modelo ideal independiente, probabilidad de activador unido y represor ausente es $\theta_A(1-\theta_R)$, producto por independencia de estados. Para 0,8 y 0,25, condición favorable $0,8\times 0,75=0,60$. Si ambos compiten por sitio o se cooperan, producto deja de ser válido. Producción $\alpha=a_0+a_1\theta_A(1-\theta_R)$; con $a0=1,a1=9$, alfa=6,4. El operón lac no se reduce a dos sitios independientes universales; este cálculo es puente hacia redes regulatorias. Para m estacionario del modelo U03, $m_*=\frac{\alpha}{\gamma}$, si gamma constante. Si señal cambia gamma también, puede obtenerse la misma respuesta con otro mecanismo.
 
+**Estados mutuamente excluyentes.** Supón, como otro modelo, que un sitio puede estar vacío, unido a A o unido a R, pero nunca a los dos. Escribe a y r para las razones sin unidades $[A]/K_A$ y $[R]/K_R$. En equilibrio ideal, la concentración del estado A es la del vacío multiplicada por a y la del estado R es la del vacío multiplicada por r. Al normalizar por todos los estados,
+
+$$
+P(0)=\frac{1}{1+a+r},
+\quad P(A)=\frac{a}{1+a+r},
+\quad P(R)=\frac{r}{1+a+r}.
+$$
+
+Suman uno. Con a=4 y r=1, la fracción A unida es 4/6≈0,6667. Dos sitios independientes con las mismas razones habrían dado $0,8(1-0,5)=0,4$ para el estado A unido y R ausente; el modelo de estados no es intercambiable. Cuando r=0 ambos resultados coinciden; con r creciendo sin límite la ocupación A competitiva tiende a cero. La diferencia puede verificarse por ensayos de unión o mediante datos de perturbaciones con contexto conocido, no sólo ajustando una función sigmoide.
+
 ### 6. Retroalimentación y respuesta no lineal
-Un producto que reprime su propia producción genera retroalimentación negativa. Modelo $\dot x=a/(1+(x/K)^h)-\gamma x$ para $x\ge 0$, a, K, gamma positivos. Equilibrio donde producción=degradación. Para $h=1$, $\gamma x(1+x/K)=a$; multiplicar por K y dividir por gamma: $x^2+Kx-aK/\gamma=0$. Raíz positiva $x_*=\frac{[-K+\sqrt{K^2+4aK/\gamma}]}{2}$. Con $K=10$, $a=4\,\mathrm{min}^{-1}$ y gamma=0,2/min en unidades de cantidad coherentes, $\frac{aK}{\gamma}=200$, raíz $\frac{-10+\sqrt{900}}{2}=10$. La otra raíz negativa no física. Si x sube, producción cae y pérdida crece: tendencia local restauradora. Retardos y ruido pueden cambiar comportamiento; no demuestra estabilidad universal para redes reales.
+Un producto que reprime su propia producción genera retroalimentación negativa. Modelo $\dot x=a/(1+(x/K)^h)-\gamma x$ para $x\ge 0$, a, K, gamma positivos. Equilibrio donde producción=degradación. Para $h=1$, $\gamma x(1+x/K)=a$; multiplicar por K y dividir por gamma: $x^2+Kx-aK/\gamma=0$. Raíz positiva $x_*=\frac{[-K+\sqrt{K^2+4aK/\gamma}]}{2}$. Con $K=10$, a=4 unidades de cantidad/min y gamma=0,2/min en unidades de cantidad coherentes, $\frac{aK}{\gamma}=200$, raíz $\frac{-10+\sqrt{900}}{2}=10$. La otra raíz negativa no física. Si x sube, producción cae y pérdida crece: tendencia local restauradora. Retardos y ruido pueden cambiar comportamiento; no demuestra estabilidad universal para redes reales.
 
 **Ejemplo de interpretación de una tabla de estados lac.** Para una simplificación cualitativa, considera lactosa ausente/presente y glucosa abundante/escasa. Con lactosa ausente la represión suele predominar aunque exista señal de activación; con lactosa presente y glucosa abundante, el represor se reduce pero activación puede ser baja; con lactosa presente y glucosa escasa se favorece expresión alta por ambas señales. No es una tabla de ceros y unos exacta: expresión basal, dinámica de transporte y metabolismo impiden una equivalencia digital perfecta. El estado del complejo CAP-cAMP depende de metabolismo y no de que glucosa se una directamente al operador. En eucariotas se combinan señales por mecanismos más diversos, incluyendo reguladores que interactúan a distancia. La notación de una puerta AND es útil como abstracción, pero su verdad lógica no demuestra mecanismo físico: se necesita evidencia de unión, interacción y perturbación y cuantificar respuesta.
 
@@ -69,6 +101,17 @@ ChIP-seq (M15) registra enriquecimiento de ADN asociado a proteína o marca bajo
 
 ### 8. Conexión con física y redes
 La ocupación proviene de equilibrio de unión, mientras el proceso de expresión consume energía y funciona fuera de equilibrio. Las curvas de regulación son funciones fenomenológicas si no se miden parámetros moleculares independientemente. En redes futuras, nodo puede ser gen o producto, arista influencia positiva o negativa, con signo dependiente de contexto. En economía o redes sociales aparecen modelos de respuesta sigmoide análogos formalmente, sin afirmar equivalencia biológica. En biomedicina importan tipo celular y estado fisiológico; inmunología estudiará señalización y control antes de patologías.
+
+**Caso científico desarrollado: unión, producción y abundancia.** Un regulador activador ficticio tiene $K_D=4$ nM. En la muestra A hay 10 nM totales de factor y 12 nM de sitios, las mismas condiciones del balance anterior. Por tanto la fracción ocupada es 0,5; con producción basal 2 y adicional 8 moléculas/min, la producción esperada es 6 moléculas/min, no 7,71 (valor que resultaría de usar factor total). La pérdida de ARN es 0,2 min⁻¹ y el equilibrio esperado, 30 moléculas. En la muestra B la misma ocupación y producción se acompañan de pérdida de 0,1 min⁻¹: el ARN esperado sube a 60 sin más activación.
+
+| Medida ideal | A | B |
+|---|---:|---:|
+| Ocupación | 0,5 | 0,5 |
+| Producción (moléculas/min) | 6 | 6 |
+| Pérdida (min⁻¹) | 0,2 | 0,1 |
+| ARN esperado | 30 | 60 |
+
+Aquí la producción se expresa como número esperado de moléculas por minuto, no cantidad de sustancia en moles. Si sólo conocemos una medida puntual de ARN, el cambio de 30 a 60 podría explicarse alternativamente por duplicación de producción con pérdida constante. La hipótesis de degradación predice semividas 3,47 y 6,93 min; la hipótesis de síntesis con pérdida constante no cambia ese tiempo. Se necesita medir por separado síntesis, recambio y ocupación con calibración, además de considerar variación entre muestras independientes y estado celular. La ocupación física no es una señal ChIP-seq bruta, ni esta simulación un experimento causal, ni una predicción de respuesta clínica.
 
 ### 9. Límites
 Concentración total no siempre aproxima concentración libre; el número de sitios puede agotar ligando. Curva saturante puede surgir de mecanismo diferente a unión simple. Regulación no siempre tiene equilibrio, ni respuesta monotónica. La presencia de motivo de secuencia no prueba unión efectiva.
@@ -102,7 +145,7 @@ No. La unión puede no ser funcional, o ambos estados responder a otra causa. Co
 </details>
 
 ### 13. Laboratorio
-Explora curvas de ocupación y Hill del [notebook](../lab.qmd). Compara K, h y basal; reporta qué parámetros no se identifican al medir solo ARN estacionario.
+Explora curvas de ocupación y Hill del [notebook](../lab.qmd). Contrasta balance con factor total, competición frente a independencia y síntesis frente a recambio; reporta parámetros no identificables.
 
 ### 14. Evaluación
 Distingue controles, deriva ocupación y balance, interpreta datos y límites de una hipótesis regulatoria.

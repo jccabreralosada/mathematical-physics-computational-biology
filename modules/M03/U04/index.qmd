@@ -15,7 +15,7 @@ title: "Regulación de genes y epigenética"
 - [Regulación génica en procariotas y eucariotas](L01.qmd) (210 min)
 - [Epigenética, cromatina y memoria celular](L02.qmd) (210 min)
 
-Reconstruye mecanismos, deducciones y controles sin apuntes; contrasta las limitaciones.
+Reconstruye control cis/trans, balances de factor, competición de estados y regulación frente a abundancia. Compara dilución por división con recambio continuo, calibración C/T y sesgo de composición.
 
 [Resumen](../review.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
 
