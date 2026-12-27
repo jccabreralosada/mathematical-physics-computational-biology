@@ -28,6 +28,8 @@ En U01, compara capacidad de intercambio y demanda volumétrica, y calibra segme
 
 En U02, comprueba conservación y positividad de difusión discreta, volumen osmóticamente activo y equilibrio de corrientes en un circuito RC de dos ramas.
 
+En U03, contrasta destinos endosomales conservando la cohorte y explica por qué la misma afinidad puede corresponder a cinéticas diferentes.
+
 ## Material de estudio
 - [Laboratorio y mapa celular](lab.qmd).
 - [Repaso y formulario](review.qmd).

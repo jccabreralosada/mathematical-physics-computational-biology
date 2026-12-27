@@ -1,5 +1,5 @@
 """Synthetic models for M02; standard library, no clinical data."""
-from math import pi, exp, log, sqrt, isfinite
+from math import pi, exp, expm1, log, sqrt, isfinite
 from itertools import product
 from random import Random
 
@@ -107,3 +107,34 @@ def orientations(n):
     return list(product((0,1),repeat=n))
 def renewal(t,initial,production,loss):
     return signal(t,production,loss,initial)
+
+def endosomal_fates(t, initial, recycling, degradation):
+    """Closed labeled cohort; accumulated first-exit destinations."""
+    if not all(isfinite(x) and x>=0 for x in (t,initial,recycling,degradation)):
+        raise ValueError("invalid domain")
+    total=recycling+degradation
+    if total==0:
+        return initial,0.,0.
+    remaining=initial*exp(-total*t)
+    lost=-initial*expm1(-total*t)
+    return remaining,lost*(recycling/total),lost*(degradation/total)
+
+def binding_kinetics(t, ligand, kon, koff, initial=0.):
+    """Exact single-site occupancy with constant free ligand."""
+    if not all(isfinite(x) and x>=0 for x in (t,ligand,kon,koff,initial)) or initial>1:
+        raise ValueError("invalid domain")
+    rate=kon*ligand+koff
+    if rate==0:
+        return initial
+    target=kon*ligand/rate
+    return initial+(target-initial)*(-expm1(-rate*t))
+
+def finite_binding(receptor, ligand, kd):
+    """Reversible one-site complex concentration for finite totals."""
+    if not all(isfinite(x) and x>=0 for x in (receptor,ligand,kd)) or kd==0:
+        raise ValueError("invalid domain")
+    # Scale to avoid unnecessary overflow; stable discriminant near equality.
+    scale=max(receptor,ligand,kd)
+    r,l,k=receptor/scale,ligand/scale,kd/scale
+    b=r+l+k
+    return min(receptor,ligand)*(2*max(r,l)/(b+sqrt((r-l)**2+2*k*(r+l)+k*k)))

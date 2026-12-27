@@ -9,7 +9,7 @@ levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M02.U03.L01"]
 objectives: [{"id": "M02.U03.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir señales, receptores y respuestas"}, {"id": "M02.U03.L02.O02", "level": "rigorous", "critical": false, "description": "Derivar unión receptor-ligando y dinámica de señal simple"}, {"id": "M02.U03.L02.O03", "level": "advanced", "critical": false, "description": "Analizar especificidad, regulación y datos de señalización"}]
 sources: ["bio2", "alberts6"]
-assets: ["assets/m02/signaling.png", "assets/m02/occupancy.png"]
+assets: ["assets/m02/signaling.png", "assets/m02/occupancy.png", "assets/m02/binding_pulse.png"]
 labs: ["M02.LAB01"]
 disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
@@ -48,7 +48,7 @@ Un segundo mensajero es una molécula o ion intracelular que transmite informaci
 
 La fosforilación es modificación covalente de un sustrato por quinasa con transferencia de fosforilo, frecuentemente desde ATP. Fosfatasas eliminan fosfato mediante química diferente. Una fosforilación puede activar o inhibir según posición, proteína y contexto. Las cascadas se organizan con adaptadores y andamiajes que localizan componentes. Una señal puede amplificarse (un receptor activo afecta varias moléculas), integrarse con otras, retroalimentarse, apagarse o adaptarse. La duración y frecuencia pueden importar tanto como amplitud. [@bio2, cap. 9].
 
-![Diagrama de señalización: ligando, receptor, transducción y respuesta. Flechas sólidas indican secuencia de influencia; símbolo de bloqueo indica retroalimentación negativa esquemática.](../../../assets/m02/signaling.png){fig-alt="Señal extracelular se une a receptor de membrana; cadena hacia mensajero y efector conduce a respuesta. Una flecha de retorno con barra indica inhibición representativa."}
+![Diagrama de señalización: ligando, receptor, transducción y respuesta. Flechas sólidas indican secuencia de influencia; símbolo de bloqueo indica retroalimentación negativa esquemática.](../../../assets/m02/signaling.png){fig-alt="Cadena vertical de ligando, receptor, mensajero, efector y respuesta; una línea de retorno con barra indica inhibición representativa del receptor."}
 
 ## Nivel riguroso
 
@@ -58,13 +58,13 @@ Modelo de un receptor R y ligando libre L, unión reversible $R+L\rightleftharpo
 
 $$K_D[RL]=(R_T-[RL])[L],$$
 $$[RL](K_D+[L])=R_T[L],$$
-$$\theta=\frac{[RL]}{R_T}=\frac{[L]}{(K_D+[L]).}$$
+$$\theta=\frac{[RL]}{R_T}=\frac{[L]}{K_D+[L]}.$$
 
 θ es fracción de receptores ocupada, no probabilidad de expresar un gen. Si $L=KD$, $\theta =\frac{1}{2}$, si L→0, θ→0 y si L→∞, θ→1. Un KD menor implica ocupación mayor a igual L libre bajo este modelo. Si conocemos ligando total pero unión consume fracción considerable, no debe confundirse L libre con total. Con $L_T=L+[RL]$ y $x=[RL]$, el equilibrio da $K_D x=(R_T-x)(L_T-x)$. Expandir:
 $$x^2-(R_T+L_T+K_D)x+R_TL_T=0.$$
 La raíz físicamente admisible está entre cero y min(RT,LT); la menor de las raíces positivas es la que cumple el balance para $KD>0$. En exceso de ligando, L libre se aproxima a LT y se recupera hipérbola. M05 y A11 introducirán estimación de parámetros; no ajustar con una sola concentración.
 
-Con cooperatividad, la ecuación empírica de Hill $\theta=\frac{L^h}{K_{1/2}^h+L^h}$ describe curvas sigmoides si $h>1$. No es una derivación general de número de sitios ni h equivale necesariamente al número real de ligandos. Si $L=\frac{K1}{2}$, $\theta =\frac{1}{2}$; para $h=1$ recupera hipérbola. Si una respuesta tiene amplificación, su EC50 (concentración para mitad del efecto en una definición dada) no tiene que ser igual a KD. Medición de unión y respuesta son observables distintos.
+Con cooperatividad, la ecuación empírica de Hill $\theta=\frac{L^h}{K_{1/2}^h+L^h}$ describe curvas sigmoides si $h>1$. No es una derivación general de número de sitios ni h equivale necesariamente al número real de ligandos. Si $L=K_{1/2}$, $\theta =\frac{1}{2}$; para $h=1$ recupera hipérbola. Si una respuesta tiene amplificación, su EC50 (concentración para mitad del efecto en una definición dada) no tiene que ser igual a KD. Medición de unión y respuesta son observables distintos.
 
 ![Ocupación modelo para receptor con KD=1 y 10 nM. La línea vertical en cada mitad corresponde a su KD; curvas calculadas, no ensayos reales.](../../../assets/m02/occupancy.png){fig-alt="Dos curvas de ocupación que saturan cerca de uno, una alcanza mitad a 1 nM y otra a 10 nM."}
 
@@ -78,7 +78,7 @@ Una retroalimentación negativa consiste en que respuesta inhibe una etapa que c
 
 ### 5. Ejemplos analíticos
 
-$R_T=2$ nM, $KD=5$ nM, L libre=20 nM en exceso: $\theta =\frac{20}{25}=0,8$; $RL\approx 1,6$ nM. Si $L_T=2$ nM, utilizar L libre=2 sin balance sobreestima ocupación. Con $RT=LT=2$ y $KD=5$: coeficiente de x es −9, constante 4; raíz menor $\frac{9-\sqrt{81-16}}{2}=\frac{9-\sqrt{65}}{2≈0,469}$ nM. $\theta =0,2345$. Comprobación: quedan 1,531 nM libres de cada especie y su producto dividido por $0,469\approx 5$ nM. La aproximación $LT=2$ daría 0,286.
+$R_T=2$ nM, $KD=5$ nM, L libre=20 nM en exceso: $\theta =\frac{20}{25}=0,8$; $RL\approx 1,6$ nM. Si $L_T=2$ nM, utilizar L libre=2 sin balance sobreestima ocupación. Con $RT=LT=2$ y $KD=5$: coeficiente de x es −9, constante 4; raíz menor $\frac{9-\sqrt{81-16}}{2}=\frac{9-\sqrt{65}}{2}\approx0,469$ nM. $\theta =0,2345$. Comprobación: quedan 1,531 nM libres de cada especie y su producto dividido por $0,469\approx 5$ nM. La aproximación $LT=2$ daría 0,286.
 
 Para señal $u0=3$ µM/min y $k=0,5$ min⁻¹, M*=6 µM. Partiendo de cero, $M(2)=6(1-e^{-1})=3,79$ µM. Si se apaga en $t=2$, a $t=4$ $M=3,79e^{-1}=1,39$ µM. El tiempo característico 2 min permite predecir duración. Una medición a 2 y otra a 4 podrían diferir por tiempo, no por dosis.
 
@@ -96,9 +96,32 @@ Un grafo dirigido puede representar ligando→receptor→quinasa→proteína dia
 
 En un linfocito normal, interacción de receptores con ligandos y moléculas de coestimulación puede desencadenar cascadas con fosforilaciones, adaptación y regulación transcripcional. Diferentes señales y estado previo del linfocito determinan activación, tolerancia o diferenciación. No se deduce autoinmunidad porque un gen de señalización esté sobreexpresado. Una firma de interferón puede reflejar heterogeneidad celular, estado temporal y contexto; antes de interpretar datos de lupus o infección se estudian fisiología, inmunología, criterios clínicos y diseño. B02 y B03 desarrollarán mecanismos y comparadores; aquí se fundamenta comunicación normal.
 
+**Caso aplicado: misma afinidad, distinto tiempo de respuesta de unión.** Consideremos un receptor de superficie de una célula normal que encuentra un pulso de ligando soluble. Si el medio mantiene concentración libre $L$ constante durante el pulso, y el número total de sitios no cambia, podemos dividir la ley de acción de masas por $R_T$. Con ocupación inicial $\theta_0$:
+
+$$\frac{d\theta}{dt}=k_{\mathrm{on}}L(1-\theta)-k_{\mathrm{off}}\theta.$$
+
+La tasa aparente es $\lambda=k_{\mathrm{on}}L+k_{\mathrm{off}}$ (min⁻¹). Restar el estacionario $\theta_*=k_{\mathrm{on}}L/\lambda$ y separar variables da
+
+$$\theta(t)=\theta_*+(\theta_0-\theta_*)e^{-\lambda t}.$$
+
+Durante un lavado ideal ($L=0$ sin re-unión), $\theta(t)=\theta_0e^{-k_{\mathrm{off}}t}$. Se distingue así la afinidad de equilibrio de la cinética de ocupación. Una asociación a concentración conocida y un lavado permiten, bajo estas hipótesis, estimar $k_{\mathrm{off}}$ del descenso y $k_{\mathrm{on}}=(\lambda-k_{\mathrm{off}})/L$ de la subida.
+
+Dos receptores modelo tienen estas tasas:
+
+| Modelo | $k_{\mathrm{on}}$ (nM⁻¹ min⁻¹) | $k_{\mathrm{off}}$ (min⁻¹) |
+|---|---:|---:|
+| A | 0,10 | 0,20 |
+| B | 0,02 | 0,04 |
+
+Ambos tienen $K_D=2$ nM. A 2 nM libres ambos alcanzarían ocupación 0,5 en equilibrio; pero con pulso de 2 min desde cero, A tiene tasa aparente 0,4 min⁻¹ y ocupación $0,5(1-e^{-0,8})=0,2753$. B tiene 0,08 min⁻¹ y ocupación $0,5(1-e^{-0,16})=0,0739$. Dos minutos después del lavado, quedan 0,1846 y 0,0682, respectivamente. El receptor A asocia y disocia más rápido. No basta medir un único tiempo ni confundir ocupación con actividad de una quinasa.
+
+![Curvas calculadas de ocupación con pulso hasta 2 minutos, lavado ideal posterior; ambos modelos tienen KD igual a 2 nM.](../../../assets/m02/binding_pulse.png){fig-alt="A crece más rápidamente antes del lavado y desciende más rápido después; B tiene ocupación menor a dos minutos y decae lentamente. Línea vertical a dos minutos."}
+
+**Diseño e interpretación.** Usar medición directa de unión, varios tiempos y concentraciones, fondo sin ligando y control de unión no específica, normalizar por receptor total y confirmar eliminación del ligando libre. Medir un segundo mensajero o fosfoproteína junto a proteína total en muestras independientes permite contrastar si la ocupación se traduce en respuesta; no se asume proporcionalidad. Una señal persistente puede deberse a re-unión, internalización o a transducción posterior. El modelo omite esos mecanismos, heterogeneidad, cooperatividad y depleción de ligando. Los números no son mediciones de receptores inmunitarios ni parámetros de intervención clínica. La revisión [Ligand binding assays at equilibrium: validation and interpretation](https://pmc.ncbi.nlm.nih.gov/articles/PMC3000649/) desarrolla condiciones de equilibrio y cinética.
+
 ### 9. Aplicación interdisciplinaria
 
-Un sistema de control de producción o una red económica puede responder de modo saturable y presentar retroalimentación. El formalismo de ecuaciones dinámicas se transfiere si variables y escalas son explícitas. Una curva sigmoide social no es evidencia de receptores cooperativos.
+Un sistema de control de producción o una red económica puede responder de modo saturable y presentar retroalimentación. El formalismo de ecuaciones dinámicas se transfiere si variables y escalas son explícitas. Una curva sigmoide social no es evidencia de receptores cooperativos. Dos sensores con igual curva estacionaria pero tiempos de relajación 2,5 y 12,5 min responden de modo distinto a un pulso de duración 2 min; calibrar sólo con mediciones estacionarias deja sin determinar el transitorio. Esa conclusión matemática se transfiere a sensores lineales de primer orden, no a cualquier red social.
 
 ### 10. Lecturas
 
@@ -129,7 +152,7 @@ Ligando libre 3 nM, KD 1 nM: $\theta =\frac{3}{1+3}=0,75$. Si $RT=8$ nM, $RL=6$ 
 
 ### 13. Laboratorio
 
-Actividad 8: unión exacta y aproximada, saturación y pulso. Interpreta respuesta y límites.
+Actividad 8: unión exacta y aproximada, saturación y pulso. Ejecuta los controles U03 del [laboratorio](../lab.qmd) para contrastar afinidad, cinética y lavado. Interpreta respuesta y límites.
 
 ### 14. Evaluación formal
 
