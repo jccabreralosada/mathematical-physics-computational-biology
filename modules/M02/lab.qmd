@@ -33,6 +33,12 @@ title: "Laboratorio y proyecto M02"
 
 </details>
 
+**Controles cuantitativos U01.** Datos sintéticos, Python estándar.
+
+1. En el notebook, usa `flux_capacity` para radios 3, 6, 9 µm; capacidad superficial 12 moléculas/(µm²·s) y demanda 6 moléculas/(µm³·s). Verifica capacidad por volumen 12, 6, 4 y razón 2, 1, 2/3. Duplica demanda y explica por qué el radio de igualdad se reduce a 3 µm. Interpreta el resultado como capacidad máxima, no viabilidad.
+2. Usa `mask_metrics` sobre la imagen y referencia de [L02](U01/L02.qmd), tamaño de píxel 0,25 µm y umbrales 2, 5, 7. Reconstruye las cuatro clases y comprueba área estimada 0,50, 0,25, 0,125 µm² e IoU 0,5, 1, 0,5. Con referencia y máscara vacías, IoU no se define.
+3. Control de transferencia: introduce un FP y un FN en una máscara inicialmente correcta; puede conservar área y perder coincidencia espacial. Distingue resolución óptica, píxel calibrado y contorno medido; no extrapoles el umbral a otras imágenes.
+
 ## Proyecto integrador · mapa celular comparado
 
 Selecciona dos tipos celulares normales (por ejemplo, epitelial intestinal y neurona). Construye fichas con origen e identidad, barreras, organelos, organización espacial, mecanismo de transporte, señalización, división y recambio. Utiliza imágenes de referencia del [Human Protein Atlas](https://www.proteinatlas.org/humanproteome/subcellular) como consulta, cita tejido, método y proteína; no copies imágenes sin verificar autorización. Explica qué se observa directamente y qué se infiere, y propone controles para al menos dos mediciones. Modela una magnitud con unidades y datos explícitamente sintéticos. Compara predicciones y explica límites; no diagnostiques ni simules un paciente.

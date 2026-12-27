@@ -9,7 +9,7 @@ levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M01.U04.L02"]
 objectives: [{"id": "M02.U01.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir propiedades de la vida y evidencias de su origen"}, {"id": "M02.U01.L01.O02", "level": "rigorous", "critical": false, "description": "Explicar hipótesis de protocélulas y escala superficie-volumen"}, {"id": "M02.U01.L01.O03", "level": "advanced", "critical": false, "description": "Distinguir evidencias, hipótesis y límites de medición"}]
 sources: ["bio2", "szostak2001", "alberts6"]
-assets: ["assets/m02/scale.png"]
+assets: ["assets/m02/scale.png", "assets/m02/flux_capacity.png"]
 labs: ["M02.LAB01"]
 disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
@@ -43,10 +43,10 @@ La microscopía permitió pasar de mirar un organismo entero a observar unidades
 ### 2. Fundamentos: organización, información y evolución
 
 ::: {.definition-block}
-Una célula es una unidad organizada delimitada por una membrana, que contiene un sistema de información genética y maquinaria molecular, con procesos de intercambio, metabolismo y mantenimiento. En los organismos actuales las células se originan de células anteriores. La capacidad de dividirse no es requisito de cada célula individual durante toda su vida.
+Una célula es una unidad organizada delimitada por una membrana, que en su organización típica contiene un sistema de información genética y maquinaria molecular, con procesos de intercambio, metabolismo y mantenimiento. En los organismos actuales las células se originan de células anteriores. La capacidad de dividirse no es requisito de cada célula individual durante toda su vida.
 :::
 
-Una organización viva no es meramente compleja. Los cristales pueden crecer y ordenarse sin tener una red de metabolismo ni un sistema de información heredable como el celular. Un eritrocito maduro humano carece de núcleo y no se divide, pero pertenece a un linaje celular y conserva membrana, metabolismo y funciones. Los virus contienen información genética y evolucionan, pero dependen de maquinaria de células huésped para replicarse; no se clasifican como células. Estos ejemplos impiden usar una sola propiedad como criterio absoluto.
+Una organización viva no es meramente compleja. Los cristales pueden crecer y ordenarse sin tener una red de metabolismo ni un sistema de información heredable como el celular. Un eritrocito maduro humano carece de núcleo, genoma nuclear y ribosomas funcionales y no se divide, pero pertenece a un linaje celular y conserva membrana, metabolismo y funciones. Los virus contienen información genética y evolucionan, pero dependen de maquinaria de células huésped para replicarse; no se clasifican como células. Estos ejemplos impiden usar una sola propiedad como criterio absoluto.
 
 La membrana establece un **interior** y un **exterior**. No equivale a una pared hermética: el intercambio controlado permite conseguir nutrientes, expulsar productos y mantener gradientes. El citoplasma es el contenido celular fuera del núcleo en las células que lo poseen; el citosol es la fase acuosa donde se encuentran solutos y macromoléculas, no toda la célula. El genoma proporciona información que puede copiarse y expresarse. Ribosomas generan cadenas polipeptídicas a partir de información de ARN en células con maquinaria de traducción; las proteínas y ARN desempeñan funciones estructurales y catalíticas.
 
@@ -67,7 +67,7 @@ El último ancestro común universal (LUCA) es un ancestro inferido de los linaj
 
 ### 3. Formulación matemática: geometría y disponibilidad de materia
 
-Una esfera de radio positivo r tiene área superficial $A=4\pi r^2$ y volumen $V=\frac{4\pi r^3}{3}$. La superficie se obtiene integrando circunferencias elementales con factor geométrico; el volumen puede deducirse sumando capas esféricas de grosor diferencial:
+Una esfera de radio positivo r tiene área superficial $A=4\pi r^2$ y volumen $V=\frac{4\pi r^3}{3}$. Un anillo superficial a ángulo polar $\theta$ tiene circunferencia $2\pi r\sin\theta$ y ancho meridional diferencial $r\,d\theta$. Integrando de 0 a $\pi$ se obtiene $A=2\pi r^2\int_0^\pi\sin\theta\,d\theta=4\pi r^2$; el volumen puede deducirse sumando capas esféricas de grosor diferencial:
 
 $$V(r)=\int_0^r 4\pi s^2\,ds=\frac{4\pi r^3}{3}.$$
 
@@ -77,7 +77,7 @@ $$\frac{A}{V}=\frac{4\pi r^2}{4\pi r^3/3}=\frac{3}{r}.$$
 
 Tiene dimensión longitud inversa. Si la entrada total de nutriente se aproxima como $jA$ (j: mol por área y tiempo), y consumo homogéneo como $qV$ (q: mol por volumen y tiempo), el balance es $\frac{dn}{dt}=jA-qV$. En estado estacionario ideal se requiere $jA=qV$, o $q=\frac{3j}{r}$. Si se mantiene j, aumentar r reduce la capacidad de entrada por volumen. Esto no demuestra un radio universal de células: geometría, transporte, reservas, demanda y estructuras internas cambian j y q. Es un argumento físico de escala, no una ley biológica sin excepciones.
 
-![Relación superficie/volumen para esferas, calculada con 3/r. Una célula más grande tiene menos área por unidad de volumen; no se representan datos experimentales.](../../../assets/m02/scale.png){fig-alt="Gráfico decreciente de área dividida por volumen frente al radio en micrómetros; la curva se reduce a la mitad al duplicar el radio."}
+![Relación superficie/volumen para esferas, calculada con 3/r. Una esfera más grande tiene menos área por unidad de volumen; no se representan datos experimentales.](../../../assets/m02/scale.png){fig-alt="Gráfico decreciente de área dividida por volumen frente al radio en micrómetros; la curva se reduce a la mitad al duplicar el radio."}
 
 ### 4. Interpretación física: una membrana y un interior organizado
 
@@ -94,6 +94,18 @@ El volumen de una vesícula de 1 µm de radio es unos 4,19 µm³. Un micrómetro
 ### 6. Método numérico y controles
 
 En el laboratorio se varía r y se calculan A, V y A/V; prueba $r=1$, 2, 4 y verifica que duplicar multiplica A por 4, V por 8 y divide A/V por 2. Rechaza radio cero o negativo como entrada. Para un caso no esférico no reutilices fórmula: para cubo de arista a, seis caras de área a² dan $\frac{A}{V}=\frac{6}{a}$. A igual volumen, la forma modifica superficie. No todos los problemas requieren simulación: aquí la fórmula exacta sirve de referencia computacional.
+
+**Aplicación cuantitativa: capacidad de intercambio de un compartimento modelo.** En una vesícula esférica ficticia de volumen fijo, pregunta si el flujo máximo de un nutriente basta para una demanda volumétrica constante. Usa una capacidad superficial $j_{\max}=12$ moléculas/(µm²·s) y demanda $q=6$ moléculas/(µm³·s). La tasa máxima por volumen es $3j_{\max}/r$. La razón adimensional de capacidad sobre demanda vale
+
+$$\rho=\frac{j_{\max}A}{qV}=\frac{3j_{\max}}{qr}.$$
+
+- Radio 3 µm: capacidad 12 moléculas/(µm³·s), $\rho=2$; el intercambio máximo supera la demanda.
+- Radio 6 µm: capacidad 6, $\rho=1$; ambas tasas se igualan sin margen.
+- Radio 9 µm: capacidad 4, $\rho=2/3$; déficit volumétrico de 2 moléculas/(µm³·s).
+
+El radio de igualdad es $r_c=3j_{\max}/q=6$ µm bajo esos parámetros. Si la demanda se duplica, ese radio se reduce a 3 µm; si se duplica capacidad y demanda a la vez, no cambia. No es un radio máximo universal ni un criterio de viabilidad: la entrada real puede estar por debajo del máximo. Para un intervalo corto con flujo real igual al máximo y concentración inicial de 20 moléculas/µm³, el modelo del radio 9 predice 10 moléculas/µm³ tras 5 s. No debe extrapolarse a concentración negativa: antes de agotar el contenido cambian el consumo, el flujo u otros mecanismos. El control consiste en medir entrada, demanda y volumen separadamente, y distinguir transporte por unidad de área de cantidad total. Una alternativa de transporte dependiente de concentración se desarrollará en [U02](../U02/index.qmd).
+
+![Capacidad por volumen calculada para j máximo de 12 y demanda volumétrica 6; se cruzan a radio 6 µm.](../../../assets/m02/flux_capacity.png){fig-alt="Curva decreciente de capacidad máxima y línea horizontal de demanda; igualdad en 6 micrómetros, déficit a radios mayores."}
 
 ## Nivel avanzado
 
@@ -127,6 +139,7 @@ Una esfera de $r=3$ µm tiene $A=36\pi$ µm² y $V=36\pi$ µm³. Dividiendo $\fr
 2. ¿Un liposoma con ARN que no se replica demuestra un sistema vivo? Justifica.
 3. En volumen 2 µm³ y concentración 10 nM, calcula número medio de moléculas.
 4. Propón cómo distinguir fuga de contenido de fotoblanqueo en un ensayo fluorescente.
+5. Con capacidad superficial 12 y demanda 3 en las unidades de la aplicación, ¿qué radio resulta de igualdad? ¿Basta para inferir viabilidad?
 
 <details>
 <summary>Solución razonada</summary>
@@ -135,12 +148,13 @@ Una esfera de $r=3$ µm tiene $A=36\pi$ µm² y $V=36\pi$ µm³. Dividiendo $\fr
 2. No. Presenta frontera e información potencial, pero no se ha demostrado replicación, mantenimiento metabólico, herencia o crecimiento acoplado. Es un componente de hipótesis de protocélula.
 3. $2\mu m^3=2\times10^{-15}$ L; $10$ nM=$10^{-8}$ mol/L. Producto $2\times10^{-23}$ mol; multiplicar por Avogadro = 12,04 moléculas de promedio. Cada compartimento concreto tiene número entero.
 4. Mantén vesículas comparables sin exposición repetida para estimar pérdida asociada a iluminación; mide fluorescencia del exterior, controles de fondo y calibración. Una señal que cae dentro y aumenta fuera sería compatible con fuga, pero también verifica destrucción de fluoróforo y cambio de volumen.
+5. El radio es 12 µm, pero sólo compara capacidad máxima con demanda; no garantiza transporte real ni viabilidad.
 
 </details>
 
 ### 13. Laboratorio
 
-Actividad 1 del [laboratorio](../lab.qmd): escala y cantidad molecular. Compara el modelo de esfera con una célula de forma irregular.
+Actividad 1 y controles U01 del [laboratorio](../lab.qmd): escala, cantidad molecular y balance de capacidad. Compara el modelo de esfera con una célula de forma irregular.
 
 ### 14. Evaluación formal
 

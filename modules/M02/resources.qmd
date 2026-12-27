@@ -20,6 +20,8 @@ title: "Bibliografía y recursos M02"
 
 OpenStax y los recursos educativos enlazados permiten estudiar sin coste. Essential Cell Biology se referencia por edición e índice editorial; no se afirma acceso al texto completo. Klug pertenece a la bibliografía de consulta privada y no se redistribuye. Las lecciones, ejercicios y figuras son desarrollos originales; todas las curvas son ilustrativas o calculadas. El artículo de Nature puede tener restricciones de acceso.
 
+**Cotejo focalizado U01 (27-12-2026).** [OpenStax 4.1](https://openstax.org/books/biology-2e/pages/4-1-studying-cells), [4.2](https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells), [4.3](https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells) y [23.1](https://openstax.org/books/biology-2e/pages/23-1-eukaryotic-origins), teoría, geometría, arquitectura y endosimbiosis; [Szostak et al. (2001)](https://www.nature.com/articles/35053176), resumen de perspectiva (no artículo íntegro); [MicroscopyU, resolución](https://www.microscopyu.com/techniques/fluorescence/optical-system-and-detector-requirements), criterio lateral; [Human Protein Atlas, método de imagen](https://www.proteinatlas.org/humanproteome/subcellular/method/imaging), perfiles de localización y líneas celulares. No se recuperaron capítulos privados de Klug y Essential Cell Biology. Las deducciones y matrices son originales, sin datos biológicos experimentales.
+
 ## Estrategia
 
 Reconstruye primero el mecanismo y sus magnitudes; lee las secciones correspondientes para contrastar; después resuelve los ejercicios sin desplegar las soluciones y documenta dudas. Para imágenes externas registra fuente, licencia, método y condiciones de adquisición.

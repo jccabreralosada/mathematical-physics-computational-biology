@@ -47,7 +47,15 @@ assets:
     lesson: M02.U01.L01
     source: original, generado mediante scripts/figures_m02.py
     license: pendiente de definición
+  - path: assets/m02/flux_capacity.png
+    lesson: M02.U01.L01
+    source: original, generado mediante scripts/figures_m02.py
+    license: pendiente de definición
   - path: assets/m02/cell_types.png
+    lesson: M02.U01.L02
+    source: original, generado mediante scripts/figures_m02.py
+    license: pendiente de definición
+  - path: assets/m02/segmentation.png
     lesson: M02.U01.L02
     source: original, generado mediante scripts/figures_m02.py
     license: pendiente de definición

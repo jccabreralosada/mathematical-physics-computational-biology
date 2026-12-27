@@ -1,5 +1,5 @@
 """Synthetic models for M02; standard library, no clinical data."""
-from math import pi, exp, log, sqrt
+from math import pi, exp, log, sqrt, isfinite
 from itertools import product
 from random import Random
 
@@ -8,6 +8,33 @@ F=96485.33212
 def sphere(radius):
     if radius<=0: raise ValueError("radius must be positive")
     return 4*pi*radius**2, 4*pi*radius**3/3, 3/radius
+def flux_capacity(radius, surface_flux, demand):
+    """Spherical capacity per volume and dimensionless capacity/demand."""
+    if not all(isfinite(x) for x in (radius,surface_flux,demand)) or radius<=0 or surface_flux<0 or demand<=0:
+        raise ValueError("invalid domain")
+    capacity=3*surface_flux/radius
+    return capacity, capacity/demand
+
+def mask_metrics(image, truth, threshold, pixel_size):
+    """Rectangular synthetic intensity and binary reference matrices."""
+    if not image or not image[0] or len(image)!=len(truth) or not isfinite(threshold) or not isfinite(pixel_size) or pixel_size<=0:
+        raise ValueError("invalid input")
+    cols=len(image[0])
+    tp=fp=fn=tn=0
+    for row,ref in zip(image,truth):
+        if len(row)!=cols or len(ref)!=cols:
+            raise ValueError("shape mismatch")
+        for value,actual in zip(row,ref):
+            if not isfinite(value) or actual not in (0,1):
+                raise ValueError("invalid pixel or reference")
+            predicted=value>=threshold
+            if predicted and actual: tp+=1
+            elif predicted: fp+=1
+            elif actual: fn+=1
+            else: tn+=1
+    union=tp+fp+fn
+    return (tp,fp,fn,tn),(tp+fp)*pixel_size**2,tp/union if union else None
+
 def relaxation(t, radius, permeability, initial=0., external=1.):
     if t<0 or radius<=0 or permeability<0: raise ValueError("invalid domain")
     return external+(initial-external)*exp(-3*permeability*t/radius)
