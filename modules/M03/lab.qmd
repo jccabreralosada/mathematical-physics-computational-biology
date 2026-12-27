@@ -112,8 +112,8 @@ Para un detector calibrado, recupera $p=\frac{r-a}{s-a}$ usando la tasa teórica
 
 **Controles cuantitativos U06.** Sólo análisis de números ficticios, no procedimientos experimentales.
 
-1. Usa `relative_cq_calibrated(3,1,.8,.95)` para contrastes de objetivo y referencia; verifica 2,9908 frente a 4 bajo duplicación ideal. Iguala los factores y los contrastes para recuperar Q=1. Explica el efecto de una referencia inestable.
-2. Usa `classification_bounds(25,15,100)` y `classification_bounds(30,5,100)`. Comprueba intervalos [0,25; 0,40] y [0,30; 0,35]. Resta extremo inferior del segundo menos superior del primero y viceversa: [−0,10; 0,10]. No se identifica el signo de la diferencia. Contrasta ninguna observación incierta y todas inciertas.
+1. Usa `relative_cq_calibrated` con contrastes 3 y 1, eficiencias 0,8 y 0,95 (en ese orden); verifica 2,9908 frente a 4 bajo duplicación ideal. Iguala los factores y los contrastes para recuperar Q=1. Explica el efecto de una referencia inestable.
+2. Usa `classification_bounds` con b=25, u=15, n=100 y luego b=30, u=5, n=100. Comprueba intervalos [0,25; 0,40] y [0,30; 0,35]. Resta extremo inferior del segundo menos superior del primero y viceversa: [−0,10; 0,10]. No se identifica el signo de la diferencia. Contrasta ninguna observación incierta y todas inciertas.
 3. Relaciona el control de medición con la ficha pública de HBB: ensamblaje y referencia deben coincidir antes de interpretar cualquier anotación; distingue variables agregadas de moléculas o células independientes. No utilices una secuencia biológica para diseñar intervenciones.
 
 ## Proyecto integrador: anotación de un gen humano de referencia
