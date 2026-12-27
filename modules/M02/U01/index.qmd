@@ -15,7 +15,7 @@ title: "La vida y la organización celular"
 - [Origen de la vida y teoría celular](L01.qmd) (150 min)
 - [Procariotas, eucariotas y microscopía](L02.qmd) (150 min)
 
-Al finalizar, reconstruye el mecanismo y los balances sin apuntes; explica qué medición permitiría contrastarlos.
+Compara capacidad superficial y demanda volumétrica; distingue estructura, imagen digital y métricas de segmentación. Al finalizar, reconstruye el mecanismo y los balances sin apuntes; explica qué medición permitiría contrastarlos.
 
 [Resumen](../review.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
 

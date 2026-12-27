@@ -9,7 +9,7 @@ levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M02.U01.L01"]
 objectives: [{"id": "M02.U01.L02.O01", "level": "fundamental", "critical": true, "description": "Comparar procariotas y eucariotas y su organización"}, {"id": "M02.U01.L02.O02", "level": "rigorous", "critical": false, "description": "Interpretar resolución, escala y endosimbiosis"}, {"id": "M02.U01.L02.O03", "level": "advanced", "critical": false, "description": "Vincular estructura con observables celulares"}]
 sources: ["bio2", "klug2006", "hpa_cell"]
-assets: ["assets/m02/cell_types.png"]
+assets: ["assets/m02/cell_types.png", "assets/m02/segmentation.png"]
 labs: ["M02.LAB01"]
 disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
@@ -40,7 +40,7 @@ Comprender una célula requiere saber qué puede observarse, cómo está distrib
 
 ### 2. Fundamentos de arquitectura y diversidad
 
-Los tres dominios celulares son Bacteria, Archaea y Eukarya. Bacterias y arqueas suelen denominarse procariotas porque no poseen un núcleo delimitado por envoltura nuclear. No son un único linaje monofilético equivalente a un dominio. Arqueas tienen diferencias en lípidos de membrana, pared cuando existe y maquinaria de procesamiento de información; muchas no habitan ambientes extremos.
+En la clasificación clásica de tres dominios, los grupos celulares son Bacteria, Archaea y Eukarya. La relación evolutiva de eucariotas y arqueas se estudia con evidencia filogenética, no por una escala de complejidad. Bacterias y arqueas suelen denominarse procariotas porque no poseen un núcleo delimitado por envoltura nuclear. No son un único linaje monofilético equivalente a un dominio. Arqueas tienen diferencias en lípidos de membrana, pared cuando existe y maquinaria de procesamiento de información; muchas no habitan ambientes extremos.
 
 En una bacteria típica, el ADN cromosómico ocupa una región denominada nucleoide. Un cromosoma bacteriano suele ser circular, aunque existen excepciones; plásmidos son replicones adicionales. La membrana lleva sistemas de transporte y reacciones energéticas; la pared bacteriana frecuentemente contiene peptidoglucano, no es universal en procariotas. En bacterias Gram negativas hay además membrana externa, espacio periplásmico y capa de peptidoglucano relativamente fina; Gram positivas suelen tener una capa más gruesa y carecer de esa membrana externa típica. Algunas poseen cápsula, flagelos o pili, con funciones diferentes. No todas las estructuras aparecen en todos los organismos. Ribosomas bacterianos y arqueanos tienen características distintas de los ribosomas citosólicos eucariotas; las etiquetas 70S y 80S son coeficientes de sedimentación, no masas sumables.
 
@@ -64,7 +64,7 @@ La teoría endosimbiótica propone que mitocondrias y plastidios derivan de inco
 
 Magnificación M es razón tamaño imagen/tamaño objeto, expresada sin unidad si ambas longitudes tienen la misma unidad. Si objeto 10 µm e imagen 5 mm, convertir 5 mm a 5000 µm y $M=500$. La magnificación sólo agranda información disponible. Resolución es capacidad de distinguir detalles cercanos; un sistema óptico con apertura finita produce patrones de difracción, por lo que dos puntos no aparecen como puntos matemáticos.
 
-Para un sistema óptico circular ideal, el criterio de Rayleigh da una escala lateral $d\simeq\frac{0{,}61\lambda}{NA}$, con longitud de onda en vacío $\lambda$ y apertura numérica $NA=n\sin\theta$ (n índice del medio, θ semiángulo de colección). Se obtiene a partir de la primera posición nula de la figura de Airy de una apertura circular: para ángulos pequeños, $\sin\alpha\simeq\frac{1{,}22\lambda}{D}$, donde D es diámetro de apertura en el modelo de Fraunhofer. En el plano de imagen del sistema adecuado, la relación entre semiángulo, diámetro y focal lleva al factor 0,61; la derivación ondulatoria completa requiere transformada de la apertura y se tratará con herramientas físicas posteriores. Aquí se usa como resultado citado con hipótesis (puntos incoherentes, óptica ideal, longitud de onda y criterio convencionales). Microscopías de superresolución usan otros mecanismos/supuestos y no quedan limitadas exactamente por ese criterio convencional.
+Para un sistema óptico circular ideal, el criterio de Rayleigh da una escala lateral $d\simeq\frac{0{,}61\lambda}{NA}$, con longitud de onda en vacío $\lambda$ y apertura numérica $NA=n\sin\theta$ (n índice del medio, θ semiángulo de colección). Se obtiene a partir de la primera posición nula de la figura de Airy de una apertura circular: para ángulos pequeños, $\sin\alpha\simeq\frac{1{,}22\lambda}{D}$, donde D es diámetro de apertura en el modelo de Fraunhofer. En el plano de imagen del sistema adecuado, la relación entre semiángulo, diámetro y focal lleva al factor 0,61; la derivación ondulatoria completa requiere transformada de la apertura y se tratará con herramientas físicas posteriores. Aquí se usa como resultado citado ([MicroscopyU, resolución y apertura numérica](https://www.microscopyu.com/techniques/fluorescence/optical-system-and-detector-requirements)) con hipótesis (puntos incoherentes, óptica ideal, longitud de onda y criterio convencionales). Microscopías de superresolución usan otros mecanismos/supuestos y no quedan limitadas exactamente por ese criterio convencional.
 
 Para $\lambda=550$ nm y $NA=1,4$, $d\approx 240$ nm. Una membrana de pocos nm no se separa en dos bordes en microscopía óptica convencional, aunque una señal fluorescente localizada puede indicar presencia cercana a membrana. Localizar una señal puntual con precisión estadística no equivale a resolver dos estructuras próximas. Resolución axial varía según configuración, no necesariamente igual a lateral.
 
@@ -84,11 +84,43 @@ Si barra de 5 µm ocupa 100 píxeles, escala 0,05 µm/píxel. Una célula de 220
 
 Una imagen digital es una matriz de intensidades. Segmentar significa asignar píxeles a objetos/fondo; un umbral simple etiqueta intensidad mayor o igual a T. Si objeto oscuro, podría usar condición inversa. Con tamaño de píxel d, área de máscara de N píxeles es $Nd^2$ si píxeles cuadrados y calibrados; no es volumen celular. En un objeto con 400 píxeles y $d=0,25$ µm, área=25 µm². El diámetro equivalente circular $2\sqrt{A/\pi}\simeq5,64$ µm se deriva igualando A a πr² y despejando r; no presupone que la célula sea circular. Píxeles contiguos pueden pertenecer a dos células y un umbral puede fusionarlas. La práctica usa matrices sintéticas y muestra sensibilidad a umbral sin necesidad de software pago.
 
+**Aplicación cuantitativa: segmentar una imagen sintética de una célula.** Una imagen de 4×4 píxeles (intensidad en unidades arbitrarias), con una máscara de referencia conocida $M$ que delimita cuatro píxeles interiores, permite comprobar el umbral sin datos reales:
+
+$$I=\begin{pmatrix}
+1&1&2&1\\
+1&8&6&2\\
+2&5&7&1\\
+1&2&1&1
+\end{pmatrix}$$
+
+$$M=\begin{pmatrix}
+0&0&0&0\\
+0&1&1&0\\
+0&1&1&0\\
+0&0&0&0
+\end{pmatrix}.$$
+
+Se define la máscara estimada $\hat M_{ij}=1$ si $I_{ij}\ge T$, y cero en caso contrario. Cada píxel pertenece a una de cuatro clases mutuamente excluyentes: verdadero positivo (TP, objeto en ambas máscaras), falso positivo (FP, sólo máscara estimada), falso negativo (FN, sólo referencia) y verdadero negativo (TN, fondo en ambas). Al variar T:
+
+| T | TP | FP | FN | TN | Área estimada (µm²) |
+|---:|---:|---:|---:|---:|---:|
+| 2 | 4 | 4 | 0 | 8 | 0,50 |
+| 5 | 4 | 0 | 0 | 12 | 0,25 |
+| 7 | 2 | 0 | 2 | 12 | 0,125 |
+
+La calibración es 0,25 µm/píxel y el área de referencia 4(0,25)²=0,25 µm². Para T=2 se incluye fondo; para T=7 se pierde parte del objeto. La exactitud de área no prueba coincidencia espacial: errores FP y FN pueden cancelarse. Una métrica espacial es la fracción de intersección sobre unión (IoU):
+
+$$\mathrm{IoU}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}+\mathrm{FN}}.$$
+
+Las tres IoU son respectivamente 0,5; 1; 0,5. Si ambas máscaras están vacías, la unión es cero y se declara métrica no definida, no un éxito de detección. La tabla es reproducible con un algoritmo que recorre los píxeles una vez; el tiempo es proporcional a filas por columnas. En imágenes reales, la verdad de referencia es una anotación con incertidumbre; se necesita inspección de contornos, calibración y validación en imágenes independientes. Un umbral perfecto para este juguete no se transfiere automáticamente a otras condiciones; ninguna de estas cuentas estima volumen o número de células.
+
+![Matriz de intensidades con referencia y las máscaras de umbral 2, 5 y 7.](../../../assets/m02/segmentation.png){fig-alt="Panel superior con las intensidades de 4 por 4 y máscara de referencia; tres ejemplos de umbral muestran exceso de fondo, coincidencia y pérdida de objeto."}
+
 ## Nivel avanzado
 
 ### 7. Implementación y medición
 
-El [Human Protein Atlas](https://www.proteinatlas.org/humanproteome/subcellular) presenta perfiles de localización subcelular por inmunofluorescencia en líneas celulares, con información metodológica y de confianza. Entra a la ficha de una proteína (p. ej. histona o tubulina), identifica tipo celular, método, patrón y anotación. No importes imágenes ni datos al sitio sin revisar licencias y versión. Una observación de una línea celular no generaliza automáticamente a tejidos humanos ni a todas las condiciones. Una proteína puede localizarse en varios compartimentos y cambiar durante el ciclo.
+El [Human Protein Atlas](https://www.proteinatlas.org/humanproteome/subcellular) presenta perfiles de localización subcelular por inmunofluorescencia en líneas celulares, con información metodológica y de confianza. Entra a la ficha de una proteína (p. ej. histona o tubulina), identifica tipo celular, método, patrón y anotación. Consulta también su [resumen metodológico de imagen y anotación](https://www.proteinatlas.org/humanproteome/subcellular/method/imaging). No importes imágenes ni datos al sitio sin revisar licencias y versión. Una observación de una línea celular no generaliza automáticamente a tejidos humanos ni a todas las condiciones. Una proteína puede localizarse en varios compartimentos y cambiar durante el ciclo.
 
 ### 8. Aplicación biomédica: tipos celulares y muestras
 
@@ -116,6 +148,7 @@ Una barra de 2 µm ocupa 40 píxeles y una estructura de 80 píxeles: $d=\frac{2
 2. Calcula resolución para 600 nm y NA 1,2. ¿Se resuelven 100 nm con ese criterio?
 3. Una máscara con 100 píxeles y calibración 0,4 µm/píxel: calcula área y diámetro equivalente.
 4. Explica qué evidencia adicional necesitarías para concluir que dos proteínas colocalizadas interaccionan.
+5. Si una máscara tiene TP=8, FP=2, FN=2, ¿coincide su área con la referencia y cuál es su IoU?
 
 <details>
 <summary>Soluciones paso a paso</summary>
@@ -124,12 +157,13 @@ Una barra de 2 µm ocupa 40 píxeles y una estructura de 80 píxeles: $d=\frac{2
 2. $d=\frac{0,61(600)}{1,2}=305$ nm; 100 nm está por debajo. No se distinguen dos puntos ideales por ese criterio sin otra técnica.
 3. Área por píxel $(0,4)^2=0,16$ µm²; área total 16 µm². De $A=\pi r^2$ se despeja diámetro $2\sqrt{16/\pi}=4,51$ µm. No equivale necesariamente a máxima longitud.
 4. Control de especificidad y resolución; una técnica complementaria de proximidad/interacción, perturbación y controles negativos. Colocalización aparente no prueba contacto directo.
+5. Ambas áreas cuentan 10 píxeles, pero la IoU es 8/12≈0,6667. El área es insuficiente para validar contornos.
 
 </details>
 
 ### 13. Laboratorio
 
-Actividad 2 del [laboratorio](../lab.qmd): calibración, máscara sintética, sensibilidad al umbral y mapa celular.
+Controles U01 del [laboratorio](../lab.qmd): calibración, máscara sintética, sensibilidad al umbral y mapa celular.
 
 ### 14. Evaluación formal
 

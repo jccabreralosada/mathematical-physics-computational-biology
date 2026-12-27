@@ -4,6 +4,21 @@ class TestM02(unittest.TestCase):
     def test_geometry(self):
         a,v,r=m.sphere(5);self.assertAlmostEqual(a/v,r);self.assertEqual(r,.6)
         self.assertGreater(m.relaxation(30,5,.1),m.relaxation(30,15,.1))
+    def test_u01_capacity_and_segmentation(self):
+        self.assertEqual(m.flux_capacity(3,12,6),(12,2))
+        self.assertEqual(m.flux_capacity(6,12,6),(6,1))
+        self.assertEqual(m.flux_capacity(9,12,6),(4,2/3))
+        self.assertEqual(m.flux_capacity(3,12,12),(12,1))
+        self.assertEqual(m.flux_capacity(3,0,6),(0,0))
+        with self.assertRaises(ValueError): m.flux_capacity(0,12,6)
+        image=[[1,1,2,1],[1,8,6,2],[2,5,7,1],[1,2,1,1]]
+        ref=[[0,0,0,0],[0,1,1,0],[0,1,1,0],[0,0,0,0]]
+        for t,expected in ((2,((4,4,0,8),.5,.5)),(5,((4,0,0,12),.25,1)),(7,((2,0,2,12),.125,.5))):
+            self.assertEqual(m.mask_metrics(image,ref,t,.25),expected)
+        self.assertEqual(m.mask_metrics([[0]],[[0]],1,.25),((0,0,0,1),0,None))
+        self.assertEqual(m.mask_metrics([[1,0]],[[0,1]],1,.25),((0,1,1,0),.0625,0))
+        with self.assertRaises(ValueError): m.mask_metrics([[1]],[[1,0]],1,.25)
+        with self.assertRaises(ValueError): m.mask_metrics([[1]],[[2]],1,.25)
     def test_nernst(self):
         e=m.nernst(145,12,1)
         self.assertAlmostEqual(m.electrochemical(145,12,1,e),0)

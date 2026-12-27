@@ -1,0 +1,17 @@
+# Auditoría transversal — lote 7a, M02 U01 (2026-12-27)
+
+Base main: PR #55 squash 59e7ee621eac7cc064b457d58d213fb827fd9be8. Workflow 52066778044, siete jobs satisfactorios incluido deploy. Pages HTTP 200 en laboratorio M03, encabezado Controles cuantitativos U06 y valores 2,9908/0,35. Sin PR abierto al inicio. Se siguen gobierno y criterios de revisión transversal del 23-12; issue #39 no asigna reto nuevo a M02.U01.
+
+## Evidencia individual
+
+| ID | Revisión, aplicación y controles |
+|---|---|
+| M02.U01.L01 | Conserva historia, teoría celular, hipótesis del origen, LUCA, termodinámica, ejemplos de cantidades y escala geométrica. Precisa definición típica frente a eritrocito maduro y deriva A mediante anillos superficiales, además del volumen previamente demostrado. Aplicación de capacidad máxima por área vs demanda volumétrica, razón adimensional 2, 1, 2/3 para radios 3, 6, 9 µm, radio de igualdad 6 µm, demanda doble y capacidad/demanda dobles; déficit de 2 unidades por volumen y tiempo, concentración 20 a 10 en 5 s bajo flujo máximo. No confundir capacidad con viabilidad ni extrapolar a números negativos. Figura nueva basada en ecuación, práctica original con transferencia. |
+| M02.U01.L02 | Conserva comparación de arquitecturas, endosimbiosis, teoría de difracción citada, calibración, método, incertidumbre y proyección. Precisa clasificación clásica; referencia óptica específica del criterio. Completa segmentación anunciada pero antes ausente en el notebook: matrices 4×4, máscara conocida, cuatro categorías exhaustivas, áreas 0,50/0,25/0,125 µm² e IoU 0,5/1/0,5; caso de unión vacía no definido y FP/FN iguales (área correcta con contorno erróneo). Complejidad por número de píxeles, verdad de referencia y no generalización de umbral. Figura de arquitecturas reordenada verticalmente; visual de máscara calculada original. |
+
+## Materiales y fuentes
+
+- Índices, resumen, formulario, laboratorio, README, notebook, código, pruebas, tracker y registro de activos (dos nuevas figuras y una regenerada; convención de licencia previa). Inspección aislada local a 310 px de cuatro imágenes de U01; no equivale a revisión visual integral.
+- Cotejo focalizado de OpenStax Biology 2e §§4.1/4.2/4.3/23.1: organización celular, escala, diversidad y endosimbiosis. Szostak, Bartel y Luisi (2001), resumen de perspectiva sobre síntesis de vida (no lectura íntegra); Royal Society of Chemistry Education, artículo The origin of life, y National Academies, Genesis, capítulo de mundo ARN (extractos indexados sobre química prebiótica y ribozimas). MicroscopyU, Optical System and Detector Requirements: fórmula de Rayleigh, apertura numérica. Human Protein Atlas, página subcelular y resumen metodológico de imagen (información indexada sobre líneas celulares y localización, no fichas individuales). No se recuperaron Klug y Essential Cell Biology privados; queda cotejo de capítulos y bibliografía íntegra. Ejemplos originales, sin imágenes externas ni resultados experimentales.
+- 130 pruebas locales: 128 correctas, dos omitidas por dependencias ajenas al lote. Fuente, seguridad, navegación, diff, Pandoc HTML5/MathJax siete páginas sin delimitadores literales. Seis celdas ejecutadas secuencialmente (no kernel Jupyter). Quarto y Chromium 360/390/768/1280 pendientes de CI.
+- Tras publicación: 126/142 primeras ampliaciones; 16 restantes (ocho M02 y ocho M01). No es cierre académico global. V3.1, IDs, horas, objetivos, puertas, proyectos, evaluación, licencias y progreso intactos; M13/M14 no iniciados.

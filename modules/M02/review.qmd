@@ -20,7 +20,8 @@ title: "Repaso y formulario M02"
 
 ## Formulario con convenciones
 
-- Esfera: $\frac{A}{V}=\frac{3}{r}$.
+- Esfera: $\frac{A}{V}=\frac{3}{r}$. Capacidad volumétrica máxima $3j_{\max}/r$; razón capacidad/demanda $\rho=\frac{3j_{\max}}{qr}$ con q positivo. No es un criterio suficiente de viabilidad.
+- Microscopia: escala de Rayleigh lateral $d\simeq\frac{0,61\lambda}{NA}$ en modelo ideal; calibración geométrica por barra. Área de máscara $Nd^2$ con d tamaño de píxel (no resolución óptica); $\mathrm{IoU}=\frac{TP}{TP+FP+FN}$ si unión positiva.
 - Difusión unidimensional: $J=\frac{-D\partial c}{\partial x}$; $\langle x^2\rangle=2Dt$ para desplazamiento desde origen.
 - Relajación esférica: $c_i=c_o+(c_{i,0}-c_o)e^{-\frac{3Pt}{r}}$ para exterior fijo.
 - Ósmosis ideal: $\Delta\Pi=RT\Delta c$ con concentración osmóticamente activa.

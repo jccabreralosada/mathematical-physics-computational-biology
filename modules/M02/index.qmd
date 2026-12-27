@@ -24,6 +24,8 @@ Material de referencia en desarrollo. No habilita el inicio formal del programa 
 - [Reproducción y transmisión cromosómica](U04/index.qmd) — 5 h
 - [Identidad, muerte y desregulación](U05/index.qmd) — 5 h
 
+En U01, compara capacidad de intercambio y demanda volumétrica, y calibra segmentación sintética con una referencia conocida.
+
 ## Material de estudio
 - [Laboratorio y mapa celular](lab.qmd).
 - [Repaso y formulario](review.qmd).
