@@ -32,6 +32,8 @@ En U03, contrasta destinos endosomales conservando la cohorte y explica por qué
 
 En U04, interpreta citometría mediante un modelo de edades y conserva la identidad de cada meiosis al contar recombinantes.
 
+En U05, compara destino clonal y balance del tejido, y mide flujos de proliferación/pérdida con ventanas de detección explícitas.
+
 ## Material de estudio
 - [Laboratorio y mapa celular](lab.qmd).
 - [Repaso y formulario](review.qmd).

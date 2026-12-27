@@ -8,3 +8,5 @@ U02: conservative finite-cell diffusion with reflecting boundaries, osmotic acti
 U03: conservative endosomal first-exit cohort, exact binding kinetics for a pulse and washout, and finite-total equilibrium checked against mass action. All values synthetic.
 
 U04: inverse age distribution of a balanced deterministic cell cycle; complete tetrad counts and grouped-versus-independent uncertainty, with seeded simulation. Synthetic examples only.
+
+U05: discrete stem-daughter fate variance, clone extinction recursion and seeded simulation; integrated viable-cell exposure, event counts and ideal detection-window ratio. Synthetic models; not calibrated to tissues or patients.

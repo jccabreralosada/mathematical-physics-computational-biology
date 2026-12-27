@@ -170,3 +170,47 @@ def simulate_tetrads(m,q,repeats=2000,seed=42):
     tetrad_uncertainty(m,q)
     rng=Random(seed)
     return [sum(rng.random()<q for _ in range(m))/(2*m) for _ in range(repeats)]
+
+def stem_offspring(p0,p1,p2):
+    """Mean and variance of number of stem daughters."""
+    if not all(0<=p<=1 for p in (p0,p1,p2)) or abs(p0+p1+p2-1)>1e-12:
+        raise ValueError("invalid probabilities")
+    expectation=p1+2*p2
+    return expectation,max(0.,p1+4*p2-expectation**2)
+
+def clone_extinction(generations,p0,p1,p2):
+    stem_offspring(p0,p1,p2)
+    if type(generations) is not int or generations<0:
+        raise ValueError("invalid generations")
+    e=0.
+    for _ in range(generations):
+        e=p0+p1*e+p2*e**2
+    return e
+
+def simulate_clone_extinction(generations,p0,p1,p2,repeats=10000,seed=42):
+    stem_offspring(p0,p1,p2)
+    if type(generations) is not int or not 0<=generations<=15 or type(repeats) is not int or repeats<=0:
+        raise ValueError("invalid simulation size")
+    rng=Random(seed)
+    extinct=0
+    for _ in range(repeats):
+        size=1
+        for _ in range(generations):
+            draws=(rng.random() for _ in range(size))
+            size=sum(0 if x<p0 else 1 if x<p0+p1 else 2 for x in draws)
+        extinct+=size==0
+    return extinct/repeats
+
+def turnover_events(t,initial,birth,death):
+    """Viable expectation, exposure, cumulative divisions and losses."""
+    if not all(isfinite(x) and x>=0 for x in (t,initial,birth,death)):
+        raise ValueError("invalid domain")
+    r=birth-death
+    exposure=initial*t if r==0 else initial*expm1(r*t)/r
+    return initial*exp(r*t),exposure,birth*exposure,death*exposure
+
+def marker_ratio(death,net,window):
+    """Ideal marked/viable ratio for a fixed full detection window."""
+    if not all(isfinite(x) for x in (death,net,window)) or min(death,window)<0 or net+death<0:
+        raise ValueError("invalid domain")
+    return death*window if net==0 else -death*expm1(-net*window)/net

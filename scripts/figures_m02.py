@@ -185,27 +185,30 @@ ax.text(5,2.5,'Meiosis II',ha='center',fontsize=11)
 ax.text(5,.65,'n, 1C (cada núcleo)',ha='center',fontsize=11)
 ax.text(5,.13,'Un par · sin recombinación',ha='center',fontsize=10)
 finish(fig,'meiosis')
-fig,ax=canvas()
-# Explicit daughter-cell outcomes rather than a self-loop on the stem-cell compartment.
-box(ax,3.65,3.8,2.7,.73,'1 célula madre (S)')
-for x,c,l in [(.25,TEAL,'2 S'),(3.65,BLUE,'1 S + 1 D'),(7.05,GOLD,'2 D')]:
-    box(ax,x,1.62,2.7,.77,l,c)
-for a,b,c in [((4.1,3.72),(1.6,2.47),TEAL),((5,3.72),(5,2.47),BLUE),((5.9,3.72),(8.4,2.47),GOLD)]:
-    arrow(ax,a,b,c)
-ax.text(2.25,3.25,'p₂',color=TEAL,ha='center',weight='bold')
-ax.text(5.18,3.1,'p₁',color=BLUE,ha='left',weight='bold')
-ax.text(7.75,3.25,'p₀',color=GOLD,ha='center',weight='bold')
-for x,l in [(1.6,'Simétrica: autorrenovación'),(5,'Asimétrica'),(8.4,'Simétrica: diferenciación')]:
-    ax.text(x,1.28,l,ha='center',fontsize=10)
-for x,l in [(1.6,'ΔS = +1 · ΔD = 0'),(5,'ΔS = 0 · ΔD = +1'),(8.4,'ΔS = −1 · ΔD = +2')]:
-    ax.text(x,.88,l,ha='center',fontsize=11)
-ax.text(5,.35,'S: madre  ·  D: diferenciada (destino idealizado)  ·  p₂ + p₁ + p₀ = 1',ha='center',fontsize=11)
+# Daughter-cell outcomes: each arrow is an alternative, not a temporal chain.
+fig,ax=canvas(5.6,6.0);ax.set_ylim(0,7)
+box(ax,.3,3.1,2.4,.8,'1 madre (S)')
+for y,c,lab,prob,change in [(5.4,TEAL,'2 S','p₂','ΔS = +1; ΔD = 0'),(3.1,BLUE,'1 S + 1 D','p₁','ΔS = 0; ΔD = +1'),(.8,GOLD,'2 D','p₀','ΔS = −1; ΔD = +2')]:
+    box(ax,6.0,y,3.6,.8,lab,c)
+    arrow(ax,(2.77,3.5),(5.93,y+.4),c)
+    ax.text(4.1,(3.5+y+.4)/2+.38,prob,ha='center',color=c,fontsize=13,weight='bold')
+    ax.text(7.8,y-.30,change,ha='center',fontsize=10)
+ax.text(5,6.7,'Resultados alternativos de una división',ha='center',fontsize=12)
+ax.text(5,.15,'S: madre · D: diferenciada · p₂ + p₁ + p₀ = 1',ha='center',fontsize=10)
 finish(fig,'differentiation')
-fig,ax=canvas(11,6)
-for x,y,w,l,c in [(.3,4,4.3,'Daño / pérdida de soporte',TEAL),(5.4,4,4.3,'Receptor de muerte',BLUE),(.3,2.95,4.3,'BAX/BAK · MOMP · citocromo c',TEAL),(5.4,2.95,4.3,'FADD · caspasa 8',BLUE),(.3,1.9,4.3,'Apoptosoma · caspasa 9',TEAL),(3.2,.6,3.6,'Caspasas efectoras 3/7',RED)]:box(ax,x,y,w,.65,l,c)
-for a,b in [((2.45,3.95),(2.45,3.65)),((2.45,2.9),(2.45,2.6)),((7.55,3.95),(7.55,3.65)),((2.45,1.85),(4,1.3)),((7.55,2.9),(6,1.3))]:arrow(ax,a,b)
-ax.text(5,.15,'Convergencia esquemática · no todas las conexiones',ha='center');finish(fig,'apoptosis')
-t=np.linspace(0,10,250);chart('growth',t,[(np.exp(.1*t),'b−d = 0,1/día',TEAL),(np.ones_like(t),'b−d = 0',BLUE),(np.exp(-.1*t),'b−d = −0,1/día',RED)],'Días','N/N₀','Balance ideal de población')
+fig,ax=canvas(5.8,6.7);ax.set_ylim(0,7.5)
+ax.text(2.5,7.2,'Intrínseca',ha='center',weight='bold',fontsize=13,color=TEAL)
+ax.text(7.5,7.2,'Extrínseca',ha='center',weight='bold',fontsize=13,color=BLUE)
+for x,y,w,l,c in [(.2,6,4.6,'Daño / pérdida\n de soporte',TEAL),(5.2,6,4.6,'Receptor\nde muerte',BLUE),(.2,4.5,4.6,'BAX/BAK · MOMP',TEAL),(5.2,4.5,4.6,'FADD · caspasa 8',BLUE),(.2,3,4.6,'Citocromo c\nApoptosoma',TEAL),(.2,1.5,4.6,'Caspasa 9',TEAL),(5.2,1.5,4.6,'Caspasas\nefectoras 3/7',RED)]:
+    box(ax,x,y,w,.85,l,c)
+for a,b in [((2.5,5.92),(2.5,5.43)),((2.5,4.42),(2.5,3.93)),((2.5,2.92),(2.5,2.43)),((7.5,5.92),(7.5,5.43)),((7.5,4.42),(7.5,2.43)),((4.88,1.93),(5.12,1.93))]:arrow(ax,a,b)
+ax.text(5,.66,'Convergencia simplificada',ha='center',fontsize=11)
+ax.text(5,.30,'No se muestran todas las conexiones',ha='center',fontsize=10)
+finish(fig,'apoptosis')
+t=np.linspace(0,10,250);fig,ax=plt.subplots(figsize=(5.3,4.2))
+for y,label,c,ls in [(np.exp(.1*t),'b−d = 0,1/día',TEAL,'-'),(np.ones_like(t),'b−d = 0',BLUE,'--'),(np.exp(-.1*t),'b−d = −0,1/día',RED,':')]:
+    ax.plot(t,y,label=label,color=c,ls=ls,lw=2.5)
+ax.set(xlabel='Días',ylabel='N/N₀');ax.legend(frameon=False,fontsize=11);ax.grid(alpha=.18);fig.tight_layout();finish(fig,'growth')
 # Synthetic first-exit cohort and association/washout; not measurements.
 t=np.linspace(0,30,301)
 e=1000*np.exp(-.2*t)
@@ -247,3 +250,23 @@ for y,title,haps in [(3.0,'Sin intercambio',['AB','AB','ab','ab']),(0.8,'Un inte
         if h in ('Ab','aB'):ax.text(x+.975,y-.34,'Recomb.',ha='center',fontsize=10,color=RED)
 ax.text(5,.08,'Cuatro productos de cada meiosis',ha='center',fontsize=11)
 finish(fig,'tetrads')
+
+# Discrete independent clone branching, analytic extinction recursion.
+g=np.arange(0,11);e=[0.]
+for _ in g[1:]:e.append(.25+.5*e[-1]+.25*e[-1]**2)
+fig,ax=plt.subplots(figsize=(5.3,4.2))
+ax.plot(g,e,color=TEAL,marker='o',label='p₀ = p₂ = 0,25',lw=2)
+ax.plot(g,np.zeros_like(g),color=BLUE,marker='s',ls='--',label='p₁ = 1')
+ax.set(xlabel='Generaciones',ylabel='Probabilidad de extinción',ylim=(-.04,1),xticks=range(0,11,2))
+ax.legend(frameon=False,fontsize=11);ax.grid(alpha=.18);fig.tight_layout();finish(fig,'clone_extinction')
+# Same net growth, distinct cumulative birth/death fluxes.
+t=np.linspace(0,4,201);h=1000*np.expm1(.1*t)/.1
+fig,(ax1,ax2)=plt.subplots(2,1,figsize=(5.3,6.6),sharex=True)
+ax1.plot(t,1000*np.exp(.1*t),color=INK,lw=2.4,label='A y B (coinciden)')
+ax1.set(ylabel='Viables (media)',ylim=(950,1550));ax1.legend(frameon=False,fontsize=10)
+for b,d,c,l in [(.4,.3,TEAL,'A'),(.15,.05,BLUE,'B')]:
+    ax2.plot(t,b*h,color=c,lw=2.3,label=f'{l}: divisiones')
+    ax2.plot(t,d*h,color=c,lw=2.3,ls='--',label=f'{l}: pérdidas')
+ax2.set(xlabel='Tiempo (días)',ylabel='Eventos acumulados');ax2.legend(frameon=False,fontsize=10)
+for ax in (ax1,ax2):ax.grid(alpha=.18)
+fig.tight_layout();finish(fig,'turnover_events')

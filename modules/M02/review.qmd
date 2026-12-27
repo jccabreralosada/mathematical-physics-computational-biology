@@ -43,6 +43,9 @@ title: "Repaso y formulario M02"
 
 - Homeostasis diferenciadas: $D_*=\frac{q}{\mu_D}$ con entrada constante.
 
+- Destinos discretos de madres: $\mathbb E[K]=p_1+2p_2$, $\mathrm{Var}(K)=p_1+4p_2-\mathbb E[K]^2$. Extinción clonal ideal: $e_{j+1}=p_0+p_1e_j+p_2e_j^2$, $e_0=0$.
+- Exposición celular: $H=N_0(e^{rt}-1)/r$ si $r\ne0$, $H=N_0t$ si $r=0$. Divisiones $bH$, pérdidas $dH$. Con ventana ideal de T días, razón marcada/viable $d(1-e^{-rT})/r$ (límite $dT$). No confundir con fracción incluyendo marcadas en denominador.
+
 ## Repaso activo
 
 Explica por qué mayor superficie por volumen favorece intercambio; deriva Nernst sin memorizar signo; diferencia ligando libre y total; reconstruye 2n/2C → 2n/4C → n/2C → n/1C; distingue expresión de marcadores y evidencia de destino. Para cada tema revisa las pruebas y problemas resueltos en las lecciones correspondientes. Repasa las limitaciones antes de aplicar a datos ómicos.
