@@ -63,21 +63,25 @@ for x in np.linspace(.85,7.8,14):
 a.text(9,2.5,'Interior\napolar',ha='center',va='center',fontsize=11,zorder=4)
 a.add_patch(Circle((2.0,-.15),.15,color=TEAL));a.text(2.25,-.15,'Cabezas polares',va='center',fontsize=11)
 a.plot([6.0,6.13,6.02],[.04,-.15,-.34],color=GOLD,lw=2);a.text(6.3,-.15,'Colas apolares',va='center',fontsize=11);save(f,'bilayer')
-f,a=diagram('building_blocks',(8,4));a.set_aspect('equal')
-center=np.array([2.4,2.65]);radius=.39;w=1.05;h=.66
-for x,y,label in [(2.4,4.05,'H'),(.85,2.65,'H₃N⁺'),(4.0,2.65,'COO⁻'),(2.4,1.25,'R')]:
+# Stacked panels, with larger labels for narrow study pages.
+f,(a,b)=plt.subplots(2,1,figsize=(4.6,5.4))
+for ax in (a,b):
+    ax.set_xlim(0,5);ax.set_ylim(0,4.4);ax.set_aspect('equal');ax.axis('off')
+center=np.array([2.5,2.1]);radius=.39;w=1.15;h=.68
+for x,y,label in [(2.5,3.5,'H'),(.85,2.1,'H₃N⁺'),(4.15,2.1,'COO⁻'),(2.5,.7,'R')]:
     target=np.array([x,y]);direction=(target-center)/np.linalg.norm(target-center)
     start=center+radius*direction
     end=target-direction*(w/2 if direction[0] else h/2)
     a.plot([start[0],end[0]],[start[1],end[1]],color=INK,lw=2,zorder=2,solid_capstyle='butt')
-    box(a,x-w/2,y-h/2,w,h,label,fs=11)
+    box(a,x-w/2,y-h/2,w,h,label,fs=12)
 atom(a,*center,'Cα',TEAL,radius)
-a.text(2.4,.45,'Aminoácido (forma zwitteriónica)',ha='center',fontsize=10)
-box(a,5.25,2.35,1.3,.8,'Fosfato');box(a,7.05,2.35,1.3,.8,'Pentosa');box(a,7.05,3.7,1.3,.8,'Base',GOLD)
-a.plot([6.55,7.05],[2.75,2.75],lw=2,color=INK,zorder=2,solid_capstyle='butt')
-a.plot([7.7,7.7],[3.15,3.7],lw=2,color=INK,zorder=2,solid_capstyle='butt')
-a.text(7.1,.45,'Nucleótido (esquema no estructural)',ha='center',fontsize=10);save(f,'building_blocks')
-f,a=plt.subplots(figsize=(7,3.6));s=np.linspace(0,16,300);a.plot(s,12*s/(2+s),lw=3,color=TEAL,label='Modelo Km=2 mM');a.plot(s,12*s/(4+s),lw=2,color=GOLD,ls='--',label='Competitivo ideal, Km aparente=4 mM');a.axhline(12,lw=1,ls=':',color=INK,label='Vmax = 12 µM/min');a.scatter([2],[6],color=INK,zorder=4);a.annotate('Km, Vmax/2',(2,6),xytext=(4,4.5),arrowprops={'arrowstyle':'->'});a.set(xlabel='[S] (mM)',ylabel='v (µM/min)',ylim=(0,13));a.legend(fontsize=9);a.grid(alpha=.18);save(f,'kinetics')
+a.text(2.5,4.15,'Aminoácido (zwitterión)',ha='center',fontsize=13,weight='bold')
+b.text(2.5,4.15,'Nucleótido (esquema)',ha='center',fontsize=13,weight='bold')
+box(b,.55,1.1,1.55,.95,'Fosfato',fs=12);box(b,2.8,1.1,1.55,.95,'Pentosa',fs=12);box(b,2.8,2.75,1.55,.95,'Base',GOLD,12)
+b.plot([2.1,2.8],[1.575,1.575],lw=2,color=INK,zorder=2)
+b.plot([3.575,3.575],[2.05,2.75],lw=2,color=INK,zorder=2)
+f.tight_layout(pad=.3);save(f,'building_blocks')
+f,a=plt.subplots(figsize=(5.1,4.1));s=np.linspace(0,16,300);a.plot(s,12*s/(2+s),lw=2.8,color=TEAL,label='Basal: Km = 2 mM');a.plot(s,12*s/(4+s),lw=2.2,color=GOLD,ls='--',label='Competitiva: Km ap. = 4');a.axhline(12,lw=1,ls=':',color=INK,label='Vmax = 12 µM/min');a.scatter([2],[6],color=INK,zorder=4);a.annotate('Km, Vmax/2',(2,6),xytext=(4,4.5),arrowprops={'arrowstyle':'->'});a.set(xlabel='[S] (mM)',ylabel='v (µM/min)',ylim=(0,13));a.legend(fontsize=10,loc='lower right',frameon=False);a.grid(alpha=.18);save(f,'kinetics')
 f,a=diagram('glycolysis',(9,3.6));box(a,.35,2,2,1,'Glucosa\n6 C');box(a,3.8,2,2.4,1,'2 × triosa\n3 C cada una');box(a,7.65,2,2,1,'2 × piruvato\n3 C cada uno');arrow(a,2.4,2.5,3.7,2.5);arrow(a,6.25,2.5,7.55,2.5);a.text(3.1,3.55,'−2 ATP',ha='center',color=RED,weight='bold');a.text(6.9,3.65,'+4 ATP\n+2 NADH',ha='center',color=TEAL,weight='bold');a.text(5,.7,'Balance neto: 2 ATP + 2 NADH; no libera CO₂',ha='center');save(f,'glycolysis')
 f,a=diagram('respiration',(10,6.1));a.set_ylim(-1.6,5)
 a.axhspan(2.0,3.0,color='#dce9e8',zorder=0);a.text(5,4.8,'Espacio intermembrana (+ H⁺)',ha='center')

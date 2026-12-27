@@ -9,7 +9,7 @@ levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M01.U02.L02"]
 objectives: [{"id": "M01.U03.L01.O01", "level": "fundamental", "critical": true, "description": "Explicar enlace peptídico, niveles y estructura"}, {"id": "M01.U03.L01.O02", "level": "rigorous", "critical": false, "description": "Distinguir nucleótidos, ADN y ARN"}, {"id": "M01.U03.L01.O03", "level": "advanced", "critical": false, "description": "Relacionar secuencia con evidencia estructural"}]
 sources: ["bio2", "klug2006", "vega2020"]
-assets: ["assets/m01/building_blocks.png", "assets/m01/amino_speciation.png"]
+assets: ["assets/m01/building_blocks.png", "assets/m01/amino_speciation.png", "assets/m01/peptide_charge.png"]
 labs: ["M01.LAB01"]
 disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
@@ -70,7 +70,7 @@ En una doble hebra de ADN, el azúcar-fosfato constituye el esqueleto y las base
 ### 3. Carga y conteo
 Para aminoácido sin grupos laterales ionizables y con dos disociaciones del sistema diprótico, a pH bajo predomina la forma de carga +1, a pH intermedio la forma de carga neta 0 y a pH alto la de carga −1. Denotamos C⁺ (amonio y carboxilo protonado), Z (zwitterión) y A⁻ (amino y carboxilato); suponemos una disolución ideal diluida. En punto isoeléctrico (idealizado) carga neta media cero: concentraciones de formas + y − iguales. Sean $K_1=\frac{[H^+][Z]}{[C^+]}$ y $K_2=\frac{[H^+][A^-]}{[Z]}$. Multiplicar: $K_1K_2=\frac{[H^+]^2[A^-]}{[C^+]}$. Si $[A^-]=[C^+]$, $[H^+]^2=K_1K_2$. Tomar raíz positiva y después logaritmo negativo de base 10, usando la convención de concentraciones referidas a 1 mol/L:
 
-$$pI=\frac{pK_1+pK_2}{2.}$$
+$$pI=\frac{pK_1+pK_2}{2}.$$
 
 Esta derivación no se aplica sin cambios a cadenas laterales ionizables ni a proteínas con múltiples grupos. Carga neta cero no significa ausencia de cargas locales.
 
@@ -120,6 +120,31 @@ Una misma región codificante puede generar transcritos distintos, que pueden tr
 
 En la inmunidad normal, anticuerpos presentan regiones de unión variables y regiones constantes con otras funciones. Dos secuencias parecidas pueden mostrar afinidades distintas; la afinidad requiere un ensayo y un modelo que tenga en cuenta la forma de unión. No utilizar diversidad de secuencias como diagnóstico automático. B02 desarrollará recombinación, reconocimiento y tolerancia; aquí se prepara la base estructural.
 
+#### Caso trabajado: separar péptidos por carga
+
+Queremos decidir qué fracción de un extracto de péptidos sintéticos conviene analizar primero en una separación por intercambio iónico. No tenemos medidas de afinidad ni datos clínicos. El intercambio aniónico utiliza una fase estacionaria positiva para retener aniones; el catiónico utiliza una fase negativa para retener cationes.
+
+Para un grupo básico $BH^+\rightleftharpoons B+H^+$, su contribución media es $+1/(1+10^{\mathrm{pH}-\mathrm{p}K_a})$. Para un grupo ácido $HA\rightleftharpoons A^-+H^+$, es $-1/(1+10^{\mathrm{p}K_a-\mathrm{pH}})$. Se derivan de las proporciones de equilibrio de U02. Cuando los sitios se tratan como independientes, la esperanza de la carga total es la suma de esas contribuciones:
+
+$$\bar z=\sum_{i\in B}\frac{1}{1+10^{\mathrm{pH}-pK_i}}
+-\sum_{j\in A}\frac{1}{1+10^{pK_j-\mathrm{pH}}}.$$
+
+Aquí B es el conjunto de grupos protonados positivos y A el de grupos desprotonados negativos; hay un término por grupo titulable, no por cada residuo arbitrariamente. Cada sumando decrece al aumentar pH, por lo que, con ambos tipos de grupo, la carga media desciende desde un valor positivo a uno negativo y se puede calcular el pI por bisección del cero. Los pKa son valores didácticos fijos, no ajustados a medidas.
+
+Consideramos tres tripéptidos con extremos libres N (pKa 8,0) y C (3,1). Las cadenas laterales de D (aspartato) y K (lisina) aportan pKa 3,9 y 10,5, respectivamente. A (alanina) no aporta otro sitio en el modelo.
+
+| Péptido | Carga a pH 7 | pI ideal |
+|---|---:|---:|
+| DDA | −2,089 | 3,289 |
+| KKA | +1,909 | 10,503 |
+| AAA | −0,091 | 5,550 |
+
+Por ejemplo, DDA tiene una contribución N terminal +0,9091, una C terminal −0,9999 y dos laterales de D de −0,9992 cada una: total −2,089. Por signo, a pH 7 DDA es candidato a retención aniónica y KKA a retención catiónica; AAA está relativamente poco cargado. No invertir los nombres de las resinas: designan el ion retenido, no el signo de la fase.
+
+![Curvas calculadas de carga media de DDA, KKA y AAA con grupos independientes. La línea vertical marca pH 7 y la horizontal carga cero.](../../../assets/m01/peptide_charge.png){fig-alt="DDA tiene carga negativa, KKA positiva y AAA próxima a cero a pH 7. Los tres cruzan el cero a diferentes pH."}
+
+**Controles e interpretación.** Verifica con `peptide_charge` y `peptide_pi` que cada carga es prácticamente cero en su pI; a pH muy bajo y alto recupera los límites por número de sitios. El control AAA ayuda a distinguir el aporte de las cadenas laterales. Para un ensayo de separación, usa estándares conocidos, blanco de columna, pH y conductividad controlados, registra recuperación y comprueba identidad de fracciones por una técnica independiente. Mayor carga ideal no garantiza mayor retención: importan carga superficial accesible, conformación, sal, composición de resina, modificaciones y estabilidad. Un péptido cercano a pI no es automáticamente insoluble ni incapaz de interactuar. El [EMBL Protein Expression and Purification Core Facility](https://www.embl.org/groups/protein-expression-purification/services/protein-purification/ion-exchange-chromatography/) describe el principio experimental. Este cálculo plantea una hipótesis de separación; la curva no es un cromatograma.
+
 ### 9. Aplicación comparativa
 Una cadena puede representarse por un grafo; contactos espaciales forman otro grafo. Los nodos y aristas dependen del modelo. No confundir interacción entre proteínas de distintas células con contacto atómico.
 
@@ -154,7 +179,7 @@ Para aminoácido ideal pKa 3 y 9, calcula pI y fracciones a pH 6. Después disti
 <details>
 <summary>Solución razonada del problema de integración</summary>
 
-$pI=\frac{3+9}{2}=6$. Con $h=10^{-6}$, $K1=10^{-3}$ y $K2=10^{-9}$, los términos de D son 10⁻¹², 10⁻⁹ y 10⁻¹². Dividir por 10⁻⁹ da $0,001+1+0,001=1,002$. $f+=f-=\frac{0,001}{1,002}=0,000998$; $f0=\frac{1}{1,002}=0,998004$. La suma es uno y carga media cero. Sustituir A→T, C→G, G→C, T→A en la secuencia da 3'–TTGCA–5'; invirtiendo el orden resulta 5'–ACGTT–3'. Aclarar orientación evita confundir las dos representaciones.
+$pI=\frac{3+9}{2}=6$. Con $h=10^{-6}$, $K1=10^{-3}$ y $K2=10^{-9}$, los términos de D son 10⁻¹², 10⁻⁹ y 10⁻¹². Dividir por 10⁻⁹ da $0,001+1+0,001=1,002$. $f_+=f_-=\frac{0,001}{1,002}=0,000998$; $f_0=\frac{1}{1,002}=0,998004$. La suma es uno y carga media cero. Sustituir A→T, C→G, G→C, T→A en la secuencia da 3'–TTGCA–5'; invirtiendo el orden resulta 5'–ACGTT–3'. Aclarar orientación evita confundir las dos representaciones.
 
 </details>
 

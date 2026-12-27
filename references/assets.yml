@@ -27,6 +27,14 @@ assets:
     lesson: M01.U02.L02
     source: original, generado mediante scripts/figures_m01.py
     license: pendiente de definición
+  - path: assets/m01/peptide_charge.png
+    lesson: M01.U03.L01
+    source: original, generado mediante scripts/figures_m01_depth.py
+    license: pendiente de definición
+  - path: assets/m01/assay_progress.png
+    lesson: M01.U03.L02
+    source: original, generado mediante scripts/figures_m01_depth.py
+    license: pendiente de definición
   - path: assets/m01/building_blocks.png
     lesson: M01.U03.L01
     source: original, generado mediante scripts/figures_m01.py

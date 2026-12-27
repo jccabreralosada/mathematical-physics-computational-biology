@@ -23,6 +23,8 @@ Para el ácido monoprótico sin sales, resuelve $h-K_w/h-CK_a/(K_a+h)=0$ con $h>
 ## U03
 Enlace peptídico, plegamiento, nucleótido y enlace fosfodiéster. Proteína no equivale a transcrito. Para estado cuasiestacionario y velocidad inicial, $v=\frac{V_{\max}[S]}{K_m+[S]}$, $K_m=\frac{k_{-1}+k_{cat}}{k_1}$. Comprueba $v(0)=0$, $v(K_m)=\frac{V_{\max}}{2}$ y saturación.
 
+Para sitios titulables independientes, suma fracciones protonadas positivas y resta desprotonadas negativas; el pI es el cero de la carga media, no la ausencia de cargas locales. La selección de resina por signo es una hipótesis de separación. En ensayo óptico lineal, $v=m/c_A$ con $m$ pendiente del blanco sustraído, $c_A$ pendiente de calibración; revisa linealidad y agotamiento antes de interpretar una curva de Michaelis–Menten.
+
 ## U04
 $\Delta G=\Delta H-T\Delta S$ a temperatura fija; $\Delta G=\Delta G^\circ+RT\ln Q$ bajo convenciones consistentes. La glucólisis conserva carbono de una glucosa en 2 piruvatos: 2 ATP netos y 2 NADH. Oxidación completa: 6 CO₂, 10 NADH, 2 equivalentes FAD y 4 ATP/GTP netos antes de cadena. Estimaciones 30–32 ATP según lanzadera y supuestos. Gradiente de protones: $\Delta\mu=-RT\ln(10)\Delta \mathrm{pH}+F\Delta\psi$. Estado estacionario no es necesariamente equilibrio; igual abundancia no prueba igual flujo.
 

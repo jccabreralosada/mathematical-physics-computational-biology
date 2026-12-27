@@ -19,12 +19,12 @@ xlocal=np.linspace(.78,1.23,70);a.plot(xlocal,-1+9*(xlocal-1)**2,"--",color="#b7
 a.scatter([1],[-1],color="#173746",zorder=4);a.set(xlabel="Separación relativa r/r₀", ylabel="Energía relativa U/D",ylim=(-1.15,2.3));a.axhline(0,color="#999",ls=":");a.legend(fontsize=10)
 save(f,"energy_well")
 # Diprotic fractions with pKa 2 and 10.
-f,a=plot();p=np.linspace(0,14,400);h=10**(-p);k1=1e-2;k2=1e-10;d=h*h+k1*h+k1*k2
+f,a=plt.subplots(figsize=(5.1,4.1));a.grid(alpha=.18);p=np.linspace(0,14,400);h=10**(-p);k1=1e-2;k2=1e-10;d=h*h+k1*h+k1*k2
 for y,c,l,ls in [(h*h/d,"#bb493e","C⁺","-"),(k1*h/d,"#176d73","Z (neto 0)","--"),(k1*k2/d,"#3176af","A⁻",":")]: a.plot(p,y,color=c,label=l,ls=ls,lw=2.5)
 a.axvline(6,color="#777",ls=":");a.text(6.2,.48,"pI = 6",fontsize=11);a.set(xlabel="pH",ylabel="Fracción de moléculas",ylim=(-.03,1.05));a.legend(loc="center right",fontsize=10)
 save(f,"amino_speciation")
 # Kinetic identifiability
-f,a=plot();s=np.linspace(0,18,300)
+f,a=plt.subplots(figsize=(5.1,4.1));a.grid(alpha=.18);s=np.linspace(0,18,300)
 a.plot(s,10*s/(2+s),color="#176d73",lw=2.5,label="V = 10, Km = 2")
 a.plot(s,20*s/(4+s),color="#bb493e",ls="--",lw=2.5,label="V = 20, Km = 4")
 a.set(xlabel="Sustrato (mM)",ylabel="Velocidad (μM/min)");a.legend(loc="lower right",fontsize=10);a.axvspan(0,.5,color="#b77b20",alpha=.14)
@@ -80,3 +80,18 @@ for i,pair in enumerate(pc_chain_pairs(34,1)):
 a.text(.77,.61,f"PC 34:1\n{pc_mass(34,1)[1]:.4f}\nm/z (+1)",ha="center",va="center",fontsize=13,bbox={"boxstyle":"round,pad=.45","fc":"#e8f5f4","ec":"#176d73"})
 a.text(.5,.12,"Misma masa, distinta composición de cadenas",ha="center",fontsize=11)
 save(f,"pc_ambiguity")
+
+# Independent-site mean charge, not measured electrophoretic mobility.
+from model import peptide_charge
+f,a=plt.subplots(figsize=(5.1,4.1));ph=np.linspace(1,13,300)
+for label,b,c,col,ls in [('DDA',(8,),(3.1,3.9,3.9),'#bb493e','-'),('KKA',(8,10.5,10.5),(3.1,),'#176d73','--'),('AAA',(8,),(3.1,),'#3176af',':')]:
+    a.plot(ph,[peptide_charge(v,b,c) for v in ph],color=col,ls=ls,lw=2.5,label=label)
+a.axhline(0,color='#555',lw=1);a.axvline(7,color='#777',ls=':',lw=1)
+a.set(xlabel='pH',ylabel='Carga media (unidades e)',ylim=(-3.2,3.2))
+a.grid(alpha=.15);a.legend(frameon=False,fontsize=10);save(f,'peptide_charge')
+# Synthetic measured signals and paired blank subtraction.
+f,a=plt.subplots(figsize=(5.1,4.1));t=np.array([0,1,2]);sample=.2+.025*t;blank=.1+.005*t
+for y,col,ls,m,label in [(sample,'#176d73','-','o','Muestra'),(blank,'#bb493e','--','s','Blanco'),(sample-blank,'#3176af',':','^','Neta')]:
+    a.plot(t,y,color=col,ls=ls,lw=2.2,marker=m,label=label)
+a.set(xlabel='Tiempo (min)',ylabel='Absorbancia (u. a.)',xticks=t,ylim=(.085,.275))
+a.grid(alpha=.15);a.legend(frameon=False,fontsize=10);save(f,'assay_progress')
