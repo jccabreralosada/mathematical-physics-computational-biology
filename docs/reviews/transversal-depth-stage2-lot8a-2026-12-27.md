@@ -1,0 +1,17 @@
+# Auditoría transversal — lote 8a, M01 U01 (2026-12-27)
+
+Base main: PR #60 squash 0f87b5bbe0d2658fc3cc034f44c4bbce7beff4e0; workflow 52135096691 siete jobs satisfactorios incluido deploy. Pages HTTP 200 en laboratorio M02, encabezado Controles cuantitativos U05, 0,390625 y clone_extinction verificados. Sin PR abierto. M02–M12: primeras ampliaciones publicadas; este lote inicia M01 sin sustituir explicaciones ya desarrolladas. Issue #39 no asigna reto adicional a M01.
+
+## Evidencia individual
+
+| ID | Revisión, aplicación y controles |
+|---|---|
+| M01.U01.L01 | Conserva estructura atómica, orbitales, isótopos, carga, mol, concentración, derivación de dilución y estequiometría con avance, sensibilidad m/V, espectrometría y problemas integradores. Precisa unidad de N_A y coteja masa exacta y masa molar de glucosa. Completa ejemplo de adición estándar a volumen final constante (2 mL en 10 mL), tres señales 130/190/250, blanco 10, pendiente 120 y concentración original 5 mM; externo 200 da 3 mM (−40 %), balance de cantidad, verificación de punto medio, blanco incorrecto y pendiente inválida; controles de matriz, recuperación, linealidad, identidad y réplicas. Curva original y función reproducible. |
+| M01.U01.L02 | Conserva Lewis/carga formal, VSEPR, derivaciones Coulomb, dipolo y simetría, aproximación armónica, hidratación y ejemplos. Complementa caso de selectividad con derivación de trabajo de carga de esfera y contribución de Born al transferirla entre medios: ε 80→4 y radios 0,10/0,14 nm, 164,99/117,85 kJ/mol, dependencia inversa de radio y cuadrática de carga; medios iguales, inversión y carga cero. No confunde polarización con energía total o permeabilidad ni asigna radios a especies reales; controles de estructura, cantidad de canales, voltaje y medición. Curva original, polaridad y potencial redimensionados para móvil. |
+
+## Materiales y fuentes
+
+- Índices, formulario, laboratorio, README, notebook, código, pruebas, tracker y datos de activos; dos figuras calculadas nuevas y dos regeneradas, convención de licencia intacta. Inspección aislada de cuatro figuras a 310 px, no equivalente al navegador del sitio.
+- Cotejo focalizado de OpenStax Chemistry 2e §§2.3, 3.3, 4.1, 7.6; Biology 2e §2.2, extractos isótopos, soluciones, balance, geometría y agua. PubChem CID 5793, propiedades calculadas 180,16 g/mol y 180,06338810 Da. Harvey Analytical Chemistry 2.1 §5.3, extracto adición estándar; Tokmakoff Concepts in Biophysical Chemistry §6.3, extracto trabajo de carga/transferencia de Born. Se conserva el cotejo previo documentado de los capítulos privados de Vega Castro/Reyes Montaño y Klug; no se recuperaron capítulos privados para repetirlo en este lote. No se atribuye lectura íntegra. Modelos y curvas originales, sin datos experimentales.
+- 135 pruebas locales, 133 satisfactorias y dos omitidas por dependencias ajenas al lote. Se detectó un fallo de separación de encabezados del índice M01 y se corrigió sin modificar tests. Nueve celdas ejecutadas secuencialmente (no kernel Jupyter). Validación fuente, seguridad, navegación, diff y Pandoc HTML5/MathJax de siete páginas sin delimitadores literales. Quarto y navegador 360/390/768/1280 pendientes de CI.
+- Tras publicación: 136/142 primeras ampliaciones, seis restantes M01 U02–U04. No es cierre académico global ni revisión independiente. V3.1, IDs, horas, objetivos, puertas, evaluación, proyectos, licencias y progreso intactos; M13/M14 no iniciados.
