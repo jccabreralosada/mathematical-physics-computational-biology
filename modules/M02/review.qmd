@@ -38,6 +38,9 @@ title: "Repaso y formulario M02"
 
 - Crecimiento: $N=N_0e^{(b-d)t}$, duplicación $\frac{\ln 2}{b-d}$ si tasa positiva.
 - Meiosis ideal: $2^n$ combinaciones de origen sin recombinación.
+- Ciclo determinista balanceado: $r=\ln 2/T$, densidad de edades $2r e^{-ra}$ y frontera $a=-\ln(1-F/2)/r$ para fracción acumulada F. No confundir proporción de eventos y duración.
+- Tetradas completas, cero o un intercambio entre marcadores: $\hat r=\hat q/2$; varianza $q(1-q)/(4m)$ para m meiosis independientes. No tratar cuatro productos de una meiosis como cuatro réplicas.
+
 - Homeostasis diferenciadas: $D_*=\frac{q}{\mu_D}$ con entrada constante.
 
 ## Repaso activo

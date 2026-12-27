@@ -9,7 +9,7 @@ levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M02.U04.L01"]
 objectives: [{"id": "M02.U04.L02.O01", "level": "fundamental", "critical": true, "description": "Explicar homologación, recombinación y meiosis I/II"}, {"id": "M02.U04.L02.O02", "level": "rigorous", "critical": false, "description": "Demostrar conteos y combinatoria de segregación ideal"}, {"id": "M02.U04.L02.O03", "level": "advanced", "critical": false, "description": "Distinguir diversidad, no disyunción y evidencia genética"}]
 sources: ["bio2", "klug2006"]
-assets: ["assets/m02/meiosis.png"]
+assets: ["assets/m02/meiosis.png", "assets/m02/tetrads.png"]
 labs: ["M02.LAB01"]
 disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
@@ -62,7 +62,7 @@ En ausencia de pérdida de ADN, al final los cuatro núcleos contienen en conjun
 Para $n$ pares de homólogos, imaginemos que cada par se orienta de dos maneras posibles en metafase I; que cada orientación es equiprobable e independiente de las restantes y que ignoramos recombinación. El primer par aporta 2 opciones; para cada opción hay dos del siguiente: 4 combinaciones. Si $N_k=2^k$, añadir un par da $N_{k+1}=2N_k=2^{k+1}$. Por inducción hay $2^n$ combinaciones posibles de cromosomas parentales en un gameto. Cada combinación tiene probabilidad $(1/2)^n$ bajo los supuestos. Humanos típicamente $n=23$, por lo que $2^{23}=8\,388\,608$ combinaciones de origen cromosómico, no de secuencia completa. La unión de dos gametos independientes sería $2^{46}$ combinaciones idealizadas. Cuatro productos de una misma meiosis no son independientes, y recombinación vastamente incrementa las combinaciones posibles de segmentos.
 
 ### 5. Ejemplo con loci
-Si un heterocigoto para dos loci en cromosomas distintos es $AaBb$, la orientación aleatoria da $P(A)=P(a)=\frac{1}{2}$ y $P(B)=P(b)=\frac{1}{2}$. La independencia implica $P(AB)=P(A)P(B)=\frac{1}{4}$ y simétricamente para $Ab,aB,ab$. Para loci cercanos en el mismo cromosoma, las combinaciones no son necesariamente equiprobables. Si los haplotipos son $\frac{AB}{ab}$ y la fracción de gametos recombinantes es $r$, en el modelo simétrico $P(Ab)=P(aB)=\frac{r}{2}$ y $P(AB)=P(ab)=\frac{1-r}{2}$. Con $r=0,1$, los dos parentales tienen probabilidad 0,45 y cada recombinante 0,05. La suma $0,45+0,45+0,05+0,05=1$ sirve como control. La fracción de recombinación entre dos marcadores no cuenta directamente todos los eventos de entrecruzamiento: intercambios múltiples pueden restaurar las configuraciones parentales.
+Si un heterocigoto para dos loci en cromosomas distintos es $AaBb$, la orientación aleatoria da $P(A)=P(a)=\frac{1}{2}$ y $P(B)=P(b)=\frac{1}{2}$. La independencia implica $P(AB)=P(A)P(B)=\frac{1}{4}$ y simétricamente para $Ab,aB,ab$. Para loci cercanos en el mismo cromosoma, las combinaciones no son necesariamente equiprobables. Si los haplotipos son $AB/ab$ y la fracción de gametos recombinantes es $r$, en el modelo simétrico $P(Ab)=P(aB)=\frac{r}{2}$ y $P(AB)=P(ab)=\frac{1-r}{2}$. Con $r=0,1$, los dos parentales tienen probabilidad 0,45 y cada recombinante 0,05. La suma $0,45+0,45+0,05+0,05=1$ sirve como control. La fracción de recombinación entre dos marcadores no cuenta directamente todos los eventos de entrecruzamiento: intercambios múltiples pueden restaurar las configuraciones parentales.
 
 ### 6. Error de segregación
 La no disyunción es la falta de separación correcta de cromosomas. Para un par, si ambos homólogos se desplazan al mismo polo en meiosis I y II procede normalmente, se obtienen dos productos $n+1$ y dos $n-1$. Si la meiosis I es normal pero en una célula falla la separación de cromátidas en II, se obtienen un $n+1$, un $n-1$ y dos $n$. Contar el par afectado (dos, cero o una copia) y añadir los restantes $n-1$ cromosomas da estos resultados. Son modelos de una sola no disyunción, sin rescate, selección ni otros fallos; no predicen viabilidad.
@@ -74,6 +74,26 @@ Microscopía de cromosomas marcados permite seguir asociación y segregación. L
 
 ### 8. Aplicaciones y conexiones
 Los estudios de ligamiento conectan co-segregación de variantes con regiones de interés; estudiar genomas requiere distinguir cromosoma, locus, alelo y haplotipo. Secuenciar una mezcla de células o tejido puede mostrar cambios en dosis aparente, pero cobertura desigual, composición, ploidía y errores de lectura deben controlarse. En investigación biomédica una ganancia o pérdida cromosómica no dice automáticamente cómo ocurrió ni constituye diagnóstico en aislamiento. En cáncer pueden aparecer errores somáticos de segregación mitótica, distintos del ejemplo meiótico de la línea germinal.
+
+**Caso aplicado: tetradas completas y estimación de recombinación.** En una especie modelo donde se recuperan los cuatro productos de una meiosis (por ejemplo, un hongo con esporas haploides), tomamos dos marcadores ligados en un individuo heterocigoto con fase $AB/ab$. Una tetrada sin entrecruzamiento entre los marcadores contiene dos AB y dos ab. Un solo entrecruzamiento recíproco entre dos cromátidas no hermanas en ese intervalo deja dos cromátidas parentales y dos recombinantes; el producto final será AB, ab, Ab y aB. Esto describe un modelo restringido a cero o un evento, sin conversión génica, distorsión ni pérdida.
+
+Si de 100 meiosis independientes 20 tienen un intercambio y 80 ninguno, contamos:
+
+| Tipo | AB | ab | Ab | aB |
+|---|---:|---:|---:|---:|
+| 80 sin intercambio | 160 | 160 | 0 | 0 |
+| 20 con intercambio | 20 | 20 | 20 | 20 |
+| Total | 180 | 180 | 20 | 20 |
+
+Hay 40 recombinantes de 400 productos: $\hat r=0,10$, mientras la proporción de meiosis con intercambio es 0,20. No son el mismo observable. Sea $X_i=1$ si la meiosis $i$ tiene intercambio, cero si no; si la probabilidad es $q$, la fracción recombinante de esa tetrada es $X_i/2$. Como $X_i^2=X_i$, su varianza es $q(1-q)$. En $m$ meiosis independientes, la varianza de la media de las fracciones es
+
+$$\mathrm{Var}(\hat r)=\frac{q(1-q)}{4m}.$$
+
+Sustituyendo $q=0,20$ y $m=100$, resulta desviación típica estimada 0,02. Tratar erróneamente 400 productos como Bernoulli independientes daría $\sqrt{0,1\cdot0,9/400}=0,015$. Los productos de una tetrada están relacionados; la incertidumbre depende del diseño. Si hubiera intercambio en cada meiosis, todas las tetradas tendrían exactamente dos recombinantes: la media sería 0,5 sin variabilidad en este modelo, aunque un gameto aislado no es determinista.
+
+![Dos resultados del modelo de tetradas: sin intercambio entre marcadores, dos AB y dos ab; con un intercambio, los cuatro haplotipos distintos.](../../../assets/m02/tetrads.png){fig-alt="Dos filas de cuatro productos haploides. Sin intercambio: AB, AB, ab, ab. Con intercambio único: AB, ab, Ab, aB. Los recombinantes están señalados."}
+
+**Controles.** Confirmar los marcadores y la fase parental, recuperar los cuatro productos por meiosis, mantener su identificador común y comprobar segregación 2:2 de cada alelo por tetrada. Con recombinación múltiple, conversión génica, errores de genotipado o viabilidad diferencial, el modelo falla; no descartar tetradas incompletas sin cuantificar su frecuencia y posible sesgo. Comparar con marcadores de cromosomas distintos y con regiones de referencia; para investigar mecanismos de segregación se necesitan además observaciones citológicas. La asociación de variantes no demuestra por sí sola causalidad de fenotipo ni diagnóstico. Los números son sintéticos; no son medidas de la recombinación de una especie dada.
 
 ### 9. Límites del modelo
 La recombinación varía a lo largo del genoma, entre especies y contextos. No siempre hay independencia de eventos de entrecruzamiento (interferencia) ni simetría de transmisión. El modelo de segregación ideal no permite concluir que todos los productos sobreviven por igual. La expresión génica y el fenotipo necesitan mecanismos posteriores; heredar una variante no demuestra que cause una enfermedad.
@@ -89,7 +109,7 @@ $n=4$. Tras S: 8 cromosomas, 16 cromátidas y 24 pg ($4C$). Tras división I: 4 
 </details>
 
 ### 11. Ejercicios independientes
-1. Para haplotipos $\frac{AB}{ab}$ y $r=0,24$, calcula las cuatro probabilidades.
+1. Para haplotipos $AB/ab$ y $r=0,24$, calcula las cuatro probabilidades.
 2. Para $n=5$, compara una no disyunción única en I con una en II.
 
 <details>
@@ -108,7 +128,7 @@ Recombinantes $8+7=15$, total 100, $\hat r=0,15$. El modelo simétrico esperarí
 </details>
 
 ### 13. Laboratorio
-Enumera las orientaciones de un organismo con tres pares mediante el [laboratorio](../lab.qmd). Verifica que ocho combinaciones aparecen una vez y compara con productos de una meiosis concreta.
+Enumera las orientaciones de un organismo con tres pares mediante el [laboratorio](../lab.qmd). Verifica que ocho combinaciones aparecen una vez y compara con productos de una meiosis concreta. Reproduce además los recuentos y la incertidumbre del modelo de tetradas; contrasta tasas extremas y muestreo independiente incorrecto.
 
 ### 14. Evaluación
 Reconstruye la secuencia de segregación, identifica qué se separa, explica qué hipótesis requiere la combinación de cromosomas y calcula límites de interpretación de una frecuencia observada.

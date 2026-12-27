@@ -9,7 +9,7 @@ levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M02.U03.L02"]
 objectives: [{"id": "M02.U04.L01.O01", "level": "fundamental", "critical": true, "description": "Explicar fases, checkpoints y división mitótica"}, {"id": "M02.U04.L01.O02", "level": "rigorous", "critical": false, "description": "Verificar contabilidad cromosómica y dinámica de crecimiento"}, {"id": "M02.U04.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar datos de ciclo y limitaciones"}]
 sources: ["bio2", "klug2006", "hhmi_cycle"]
-assets: ["assets/m02/cycle.png", "assets/m02/dna_content.png"]
+assets: ["assets/m02/cycle.png", "assets/m02/dna_content.png", "assets/m02/cycle_age.png"]
 labs: ["M02.LAB01"]
 disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
@@ -60,9 +60,9 @@ El huso no es un conjunto de cuerdas rígidas: los microtúbulos crecen y decrec
 ## Nivel riguroso
 
 ### 3. Regulación: lógica molecular
-Las quinasas dependientes de ciclinas (CDK) transfieren fosfato a sustratos y cambian su actividad. Las concentraciones de ciclinas y el estado de fosforilación de las CDK varían durante el ciclo. Como ejemplo de mamíferos, señales mitogénicas favorecen actividad ciclina D/CDK4-6; la fosforilación de RB facilita actividad de factores E2F y expresión de genes de fase S. No equivale a que una ciclina sea suficiente por sí sola para producir división. Daño en ADN puede activar respuestas que incluyen p53 y expresión de p21, inhibidor de CDK; la transición se retarda si se mantienen señales de daño.
+Las quinasas dependientes de ciclinas (CDK) transfieren fosfato a sustratos y cambian su actividad. Las concentraciones de ciclinas y el estado de fosforilación de las CDK varían durante el ciclo. Como ejemplo de mamíferos, señales mitogénicas favorecen actividad ciclina D/CDK4/6; la fosforilación de RB facilita actividad de factores E2F y expresión de genes de fase S. No equivale a que una ciclina sea suficiente por sí sola para producir división. Daño en ADN puede activar respuestas que incluyen p53 y expresión de p21, inhibidor de CDK; la transición se retarda si se mantienen señales de daño.
 
-El punto de control del ensamblaje del huso retrasa la anafase ante cinetocoros que no están debidamente unidos. Cuando desaparece la inhibición apropiada, APC/C ubiquitina reguladores: la degradación de securina permite a separasa cortar cohesina; la degradación de ciclinas mitóticas contribuye a la salida de mitosis. La irreversibilidad práctica de ciertos pasos emerge de la destrucción de proteínas y de circuitos de realimentación; no es simplemente un reloj.
+El punto de control del ensamblaje del huso retrasa la anafase ante cinetocoros que no están debidamente unidos. Cuando desaparece la inhibición apropiada, el complejo promotor de la anafase/ciclosoma (APC/C), una ubiquitina ligasa, marca reguladores: la degradación de securina permite a separasa cortar cohesina; la degradación de ciclinas mitóticas contribuye a la salida de mitosis. La irreversibilidad práctica de ciertos pasos emerge de la destrucción de proteínas y de circuitos de realimentación; no es simplemente un reloj.
 
 ### 4. Contabilidad cromosómica
 Definimos $n$ como número de cromosomas de un juego haploide y $C$ como cantidad de ADN nuclear de ese juego sin replicar. Para un organismo modelo con $2n=6$, en G1 hay seis cromosomas, seis cromátidas y $2C$ de ADN. Si cada cromosoma replica su ADN se forman dos cromátidas por cromosoma pero los homólogos siguen siendo dos juegos: G2 tiene seis cromosomas, doce cromátidas, $4C$. Cada cromátida separada se cuenta como un cromosoma en anafase; transitoriamente se cuentan doce cromosomas en la célula aún no dividida, seis destinados a cada polo. Tras citocinesis cada hija tiene seis cromosomas y $2C$. No digas que S duplica ploidía.
@@ -70,7 +70,7 @@ Definimos $n$ como número de cromosomas de un juego haploide y $C$ como cantida
 ![Contenido relativo de ADN en fases del ciclo.](../../../assets/m02/dna_content.png){fig-alt="Histograma sintético con picos 2C y 4C y una distribución intermedia S; no corresponde a datos experimentales."}
 
 ### 5. Ejemplo cuantitativo: crecimiento
-Si una población homogénea no pierde células y cada célula tiene una tasa constante de división efectiva, se propone $\frac{dN}{dt}=rN$. Separando variables para $N>0$, $\frac{dN}{N}=r\,dt$ e integrando entre 0 y $t$,
+Si una población homogénea no pierde células y la tasa de incremento por célula es constante, se propone $\frac{dN}{dt}=rN$. Separando variables para $N>0$, $\frac{dN}{N}=r\,dt$ e integrando entre 0 y $t$,
 
 $$\ln[N(t)/N_0]=rt,\qquad N(t)=N_0e^{rt}.$$
 
@@ -84,8 +84,24 @@ Citometría de flujo de ADN: un fluoróforo que se une al ADN genera señal apro
 ### 7. Lectura de evidencia
 En cultivo asincrónico, 60 % de eventos 2C, 25 % intermedios y 15 % 4C no prueban duraciones de 60 %, 25 %, 15 % del ciclo. En una población que crece exponencialmente, las células recién nacidas son más abundantes que las de edad próxima a división. Para un ciclo determinista de duración $T$, la densidad normalizada de edades $a$ es proporcional a $e^{-ra}$, con $r=\frac{\ln2}{T}$; al integrar de 0 a $T$ el factor de normalización resulta $2r$. La fracción acumulada hasta edad $a$ es $2(1-e^{-ra})$. Para un 60 % acumulado, $e^{-ra}=0,7$ y $\frac{a}{T}=\frac{-\ln(0{,}7)}{\ln2}\simeq0{,}515$. Esta relación depende de estabilidad, ausencia de muerte, ciclo determinista y clasificación exacta; no debe aplicarse a muestras arbitrarias.
 
+**Derivación de la distribución de edades.** En crecimiento balanceado, la tasa de nacimientos es proporcional a $e^{rt}$; las células de edad $a$ observadas en $t$ nacieron en $t-a$. Si ninguna muere ni se divide antes de la edad $T$, el número por intervalo de edad es proporcional a $e^{r(t-a)}$. Al normalizar en una fotografía a tiempo fijo desaparece $e^{rt}$. La integral de $e^{-ra}$ entre cero y $T$ es $(1-e^{-rT})/r=1/(2r)$ porque cada división duplica la línea y $e^{-rT}=1/2$. Así obtenemos una densidad con unidades h⁻¹:
+
+$$p(a)=2r e^{-ra},\quad 0\le a\le T.$$
+
+Integrar entre edades $a_1$ y $a_2$ da la fracción de células en esa fase. Para una fracción acumulada $F$ entre 0 y 1, despejamos:
+
+$$a(F)=-\frac{\ln(1-F/2)}{r}.$$
+
+En los límites $F=0$ y $F=1$ resulta edad cero y $T$. Una fase de la misma duración en edades tempranas ocupa una proporción mayor de la población que una fase tardía.
+
 ### 8. Conexiones y aplicación
 Tanto transcripción de genes del ciclo como marcadores proteicos y contenido de ADN aportan capas complementarias. Un aumento de expresión de genes de S en una muestra mezclada puede representar un cambio en proporción de células, no una regulación dentro de cada célula. Más adelante M03 estudiará replicación; los módulos ómicos distinguirán composición, ruido y señal. Antes de interpretar alteraciones en cáncer se necesita dominar fisiología del tejido, controles de medición y contexto patológico.
+
+**Caso aplicado: recambio de un epitelio en cultivo.** Consideremos 1000 singletes válidos de una población proliferante normal; conteos sintéticos 600 con ADN 2C, 250 con ADN intermedio y 150 con ADN 4C. Por seguimiento de linajes suponemos ciclo determinista de 24 h, sin muerte, G0 ni divisiones asimétricas. Estimamos fronteras de G1/S y S/G2 con fracciones acumuladas 0,60 y 0,85. El modelo de edades da 12,35 y 19,16 h, de modo que G1 dura 12,35 h, S 6,81 h y G2/M 4,84 h (redondeo). La regla ingenua de multiplicar cada fracción por 24 daría 14,4, 6,0 y 3,6 h. Ambas suman 24 h, pero sólo la primera corrige el exceso de células jóvenes del modelo. No separa G2 de M.
+
+![Distribución de edades calculada y densidad uniforme de referencia. La densidad de edades disminuye y las fronteras de fase se deducen de las áreas acumuladas, no de alturas.](../../../assets/m02/cycle_age.png){fig-alt="Densidad exponencial decreciente desde el nacimiento hasta 24 horas; línea uniforme y fronteras a 12,35 y 19,16 horas. Las áreas por fase son 0,60, 0,25 y 0,15."}
+
+Si 50 de los 150 eventos interpretados como 4C fueran pares de células G1, al excluir esos eventos restaríamos 50 del denominador: quedarían 950 singletes y 100 eventos 4C, es decir 10,5 %, no 15 %. Este cálculo ilustra un artefacto de adquisición; no reconstruye la muestra original de células. Un control de dispersión y geometría del pulso, referencia de ADN, fondo y señal de viabilidad deben preceder al recuento. Verificar mediante EdU (análogo de nucleósido incorporado durante síntesis de ADN) y marcadores mitóticos, repetir en cultivos independientes, y usar seguimiento temporal para contrastar el tiempo de ciclo supuesto. Un epitelio real puede tener células diferenciadas, quiescentes, muerte y tiempos de ciclo variables. La distribución estática de ADN no distingue esas alternativas ni permite extrapolar a un tejido enfermo.
 
 ### 9. Límites y errores
 No se identifica una célula diploide solo por el pico 2C sin una referencia de ploidía. No se confunde una célula tetraploide con una célula diploide en G2; ambas pueden tener cantidad de ADN similar. Las divisiones de células diferenciadas y las de microorganismos tienen particularidades; el esquema describe principalmente células eucariotas animales típicas. Las fases y proteínas concretas no son universales en todos los organismos.
@@ -120,7 +136,7 @@ El cociente es 1,5 y $r_{\mathrm{net}}=\frac{\ln(1{,}5)}{24}=0{,}0169$ h$^{-1}$ 
 </details>
 
 ### 13. Laboratorio
-Explora el modelo de crecimiento en el [laboratorio](../lab.qmd) variando el tiempo y la tasa neta; comprueba unidades y compara con un modelo de división discreta.
+Explora el modelo de crecimiento y los controles U04 en el [laboratorio](../lab.qmd): invierte fracciones acumuladas, reconstruye las fracciones con las fronteras obtenidas y contrasta un perfil con dobles.
 
 ### 14. Evaluación
 Explica el orden causal de las transiciones, realiza conteos sin confundir ploidía y contenido de ADN y justifica al menos un control experimental.

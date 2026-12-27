@@ -53,6 +53,12 @@ title: "Laboratorio y proyecto M02"
 3. Resuelve la unión con agotamiento mediante `finite_binding`: receptor total 2 nM, ligando total 2 nM, KD 5 nM. Verifica 0,469 nM de complejo (no fracción) y balance de masas. Con alguno de los totales cero, el complejo es cero. Explica por qué la cinética de ligando libre fijo no se aplica automáticamente al sistema cerrado.
 4. Para interpretar, propone mediciones independientes de destino y ocupación, controles de fondo y tiempos; distingue marcador, complejo y respuesta celular.
 
+**Controles cuantitativos U04.** Conteos sintéticos; ninguna muestra clínica.
+
+1. Usa `cycle_age_boundary` con ciclo de 24 h y acumulados 0,60 y 0,85, verifica fronteras 12,35 h y 19,16 h. Resta edades consecutivas para hallar duraciones y verifica suma 24. Usa `cycle_age_fraction` para recuperar 0,60 y 0,85; contrasta edades 0 y 24. Recalcula porcentajes excluyendo 50 dobles de los 150 eventos 4C (100/950).
+2. Usa `tetrad_counts` con 80 meiosis sin intercambio y 20 con uno; orden AB, ab, Ab, aB: 180, 180, 20, 20. Suma 400; ambos alelos de cada marcador suman 200. Con `tetrad_uncertainty` compara 0,02 frente a 0,015 de desviación típica del modelo agrupado y el erróneo independiente. En 100 meiosis sin intercambio r=0 y con un intercambio en todas r=0,5, la desviación agrupada en ambos límites es cero. No atribuyas esos resultados a cualquier especie.
+3. Compara simulación reproducible de tetradas con semilla fija y predicción analítica (m=100, q=0,2). Discute por qué la unidad experimental es la meiosis y qué controles exigir ante tetradas incompletas o conversión génica.
+
 ## Proyecto integrador · mapa celular comparado
 
 Selecciona dos tipos celulares normales (por ejemplo, epitelial intestinal y neurona). Construye fichas con origen e identidad, barreras, organelos, organización espacial, mecanismo de transporte, señalización, división y recambio. Utiliza imágenes de referencia del [Human Protein Atlas](https://www.proteinatlas.org/humanproteome/subcellular) como consulta, cita tejido, método y proteína; no copies imágenes sin verificar autorización. Explica qué se observa directamente y qué se infiere, y propone controles para al menos dos mediciones. Modela una magnitud con unidades y datos explícitamente sintéticos. Compara predicciones y explica límites; no diagnostiques ni simules un paciente.
