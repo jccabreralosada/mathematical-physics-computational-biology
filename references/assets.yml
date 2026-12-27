@@ -11,6 +11,14 @@ assets:
     lesson: M01.U01.L02
     source: original, generado mediante scripts/figures_m01.py
     license: pendiente de definición
+  - path: assets/m01/acid_water.png
+    lesson: M01.U02.L01
+    source: original, generado mediante scripts/figures_m01_depth.py
+    license: pendiente de definición
+  - path: assets/m01/pc_ambiguity.png
+    lesson: M01.U02.L02
+    source: original, generado mediante scripts/figures_m01_depth.py
+    license: pendiente de definición
   - path: assets/m01/buffer.png
     lesson: M01.U02.L01
     source: original, generado mediante scripts/figures_m01.py

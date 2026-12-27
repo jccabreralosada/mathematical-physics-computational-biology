@@ -54,3 +54,18 @@ class M01Tests(unittest.TestCase):
         self.assertEqual(m.born_transfer(1,.1,80,80),0)
         self.assertAlmostEqual(m.born_transfer(1,.1,4,80),-x)
         with self.assertRaises(ValueError):m.born_transfer(1,0,80,4)
+    def test_u02_water_and_pc(self):
+        ka,kw=1e-5,1e-14
+        for c,expected in [(.01,3.50686649),(1e-6,6.03336882),(1e-8,6.97851982),(0,7)]:
+            h=m.weak_acid_with_water(ka,c,kw)
+            a=c/(1+h/ka)
+            self.assertAlmostEqual(-math.log10(h),expected,places=7)
+            self.assertAlmostEqual((h-kw/h-a)/h,0,places=10)
+            self.assertGreaterEqual(c-a,0)
+        self.assertGreater(-math.log10(m.weak_acid(ka,1e-8)),7)
+        self.assertEqual(m.pc_chain_pairs(34,1),[((14,0),(20,1)),((14,1),(20,0)),((16,0),(18,1)),((16,1),(18,0))])
+        self.assertAlmostEqual(m.pc_mass(34,1)[0],759.5778056,places=6)
+        self.assertAlmostEqual(m.pc_mass(34,1)[1],760.5850821,places=6)
+        self.assertAlmostEqual(m.pc_mass(34,1)[1]-m.pc_mass(34,2)[1],2.01565006446)
+        for fn,args in [(m.weak_acid_with_water,(ka,-1)),(m.pc_mass,(34,-1)),(m.pc_chain_pairs,(34,1.2))]:
+            with self.assertRaises(ValueError):fn(*args)

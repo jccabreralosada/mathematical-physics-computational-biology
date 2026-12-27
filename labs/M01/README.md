@@ -2,3 +2,5 @@
 Datos sintéticos, no pacientes. Python 3.11+; model.py depende sólo de biblioteca estándar. Descargar carpeta o notebook autocontenido. Para ejecutar notebook con Jupyter local, instalar Jupyter en un entorno gratuito, abrir M01.ipynb y Run All. Colab gratuito opcional con carga del archivo; no requiere cuentas de pago. 
 
 U01 controls: synthetic standard addition with matched dilution and known background; ideal Born electrostatic transfer across uniform media. No instrument or real biology data needed.
+
+U02 controls: ideal monoprotic acid charge balance including water; enumerate candidate diacyl phosphatidylcholines and calculate neutral monoisotopic mass and protonated m/z. Synthetic examples only.

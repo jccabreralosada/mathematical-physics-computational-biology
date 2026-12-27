@@ -9,7 +9,7 @@ levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M01.U01.L02"]
 objectives: [{"id": "M01.U02.L01.O01", "level": "fundamental", "critical": true, "description": "Derivar Henderson–Hasselbalch y calcular pH"}, {"id": "M01.U02.L01.O02", "level": "rigorous", "critical": false, "description": "Distinguir equilibrio, actividad y capacidad"}, {"id": "M01.U02.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar aproximaciones con controles"}]
 sources: ["chem2"]
-assets: ["assets/m01/buffer.png"]
+assets: ["assets/m01/buffer.png", "assets/m01/acid_water.png"]
 labs: ["M01.LAB01"]
 disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
@@ -78,6 +78,14 @@ $$h^3+K_a h^2-(K_a C+K_w)h-K_a K_w=0.$$
 
 Se requiere una raíz positiva que haga todas las concentraciones no negativas. Si $h^2\gg K_w$ podemos ignorar la contribución de hidróxido y recuperar $K_a\simeq\frac{h^2}{C-h}$. Este argumento explica por qué la aproximación falla en soluciones extremadamente diluidas. Si $C=0$, el equilibrio correcto es $h=\sqrt{K_w}$; el modelo sin agua predice cero y un logaritmo indefinido. No necesitamos resolver el cúbico a mano; la conservación y el criterio físico son más importantes que una fórmula cerrada.
 
+#### Solución numérica del equilibrio completo
+
+En lugar de resolver el polinomio, despeja la especie conjugada del balance de materia y de la ley de acción de masas: $[A^-]=\frac{CK_a}{K_a+h}$ y $[HA]=C-[A^-]$. Introduce esas expresiones en el balance de carga. La raíz de
+
+$$g(h)=h-\frac{K_w}{h}-\frac{CK_a}{K_a+h}=0$$
+
+es única para $h>0$: $g'(h)=1+K_w/h^2+CK_a/(K_a+h)^2>0$. El intervalo $[\sqrt{K_w},\sqrt{K_w}+C]$ encierra la raíz: en el extremo inferior $g\leq0$; en el superior $h-K_w/h\ge C$ y $[A^-]\le C$. Si $C=0$, ambos extremos coinciden. Biseca el intervalo, conserva el subintervalo con cambio de signo y repite hasta alcanzar precisión numérica. Comprueba masa, carga, especies no negativas y la recuperación de la neutralidad al diluir.
+
 #### Capacidad amortiguadora diferencial
 
 Para un tampón ideal de concentración total $C_T=[HA]+[A^-]$, la cantidad desprotonada por litro es $C_T f$, con $f=\frac{r}{1+r}$ y $r=10^{\mathrm{pH}-\mathrm{p}K_{a}}$. Al añadir pequeñas cantidades de base y mantener volumen y total constantes, el incremento de base consumida por el par es $C_T df$. Por regla de la cadena, $\frac{dr}{dpH}=(\ln10)r$ y $\frac{df}{dr}=\frac{1}{(1+r)^2}$; por tanto la contribución del par ideal a capacidad tampón es
@@ -115,6 +123,23 @@ El equilibrio bicarbonato/CO2 es parte de la homeostasis ácido-base normal; un 
 El CO₂ generado metabólicamente se hidrata y participa en equilibrios con ácido carbónico y bicarbonato; anhidrasa carbónica acelera la interconversión, no desplaza por sí sola el equilibrio químico. En un organismo, el intercambio gaseoso y la regulación renal hacen que el sistema no sea un recipiente cerrado. Por eso, medir pH no distingue por sí solo entre un cambio en CO₂, un cambio en bicarbonato o cambios coexistentes. Se requieren variables adicionales, contexto y mecanismos de fisiología normal antes de interpretar alteraciones (B01). No se establecen aquí umbrales clínicos.
 
 Para un experimento de actividad enzimática, si se cambia el pH puede cambiar simultáneamente protonación del sitio activo y del sustrato. Para atribuir un efecto a pH, mantén comparables temperatura, composición salina, tiempo y concentración; diferentes sistemas tampón pueden interactuar con la enzima. Se necesita curva de velocidad y controles, no un único punto. El pH medido de un tejido homogenizado tampoco representa cada compartimento intracelular. La diferenciación entre variable controlada, mecanismo e indicador será esencial en el estudio de datos biomédicos.
+
+#### Caso trabajado: blanco de un ensayo acuoso muy diluido
+
+Supón que se evalúa el arrastre de un reactivo ácido monoprótico en agua ideal, sin otros solutos ni intercambio gaseoso, a 25 °C. Usamos $K_a=10^{-5}$ y $K_w=10^{-14}$ (valores numéricos referidos a 1 M), no una muestra de paciente. Al preparar una serie de diluciones se quiere saber si la cuadrática de ácido débil es suficiente para interpretar la señal de pH.
+
+| $C$ (M) | pH con agua | pH sin agua |
+|---:|---:|---:|
+| $10^{-2}$ | 3,507 | 3,507 |
+| $10^{-6}$ | 6,033 | 6,038 |
+| $10^{-8}$ | 6,979 | 8,000 |
+| 0 | 7,000 | indefinido |
+
+En la tercera fila $h\approx1,051\times10^{-7}$ M; la especie conjugada es $9,896\times10^{-9}$ M y $[OH^-]\approx9,517\times10^{-8}$ M. Su suma recupera $h$. El ácido no vuelve básica el agua al diluirse: el valor 8,000 es un artefacto al omitir autoionización. El blanco es el control $C=0$. La diferencia entre curvas cuantifica el error de modelo, no la precisión del instrumento.
+
+![Cálculo de pH frente a concentración formal del ácido. La cuadrática sin agua supera pH 7 en dilución extrema; la solución completa se aproxima a 7 desde abajo.](../../../assets/m01/acid_water.png){fig-alt="Dos curvas de pH contra concentración logarítmica; divergen por debajo de aproximadamente 10^-7 M."}
+
+En un ensayo real de actividad enzimática se mediría el blanco del medio, mantendrían temperatura e ionicidad constantes, calibraría el electrodo y controlaría el intercambio de CO₂; una concentración nanomolar de ácido no permite predecir el pH de un tampón, medio de cultivo ni líquido biológico. Reproduce la tabla con `weak_acid_with_water` en el [laboratorio](../lab.qmd), cambia $K_a$ y comprueba nuevamente la carga. Contrasta el origen de $K_w$ y $K_a$ en [OpenStax §14.2](https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh) y [§14.3](https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases).
 
 ### 9. Aplicación comparativa
 Una escala logarítmica convierte razones multiplicativas en diferencias aditivas, como en transformaciones de concentraciones o precios. Esto no implica que el mecanismo de un precio sea químico.

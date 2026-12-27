@@ -9,7 +9,7 @@ levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M01.U02.L01"]
 objectives: [{"id": "M01.U02.L02.O01", "level": "fundamental", "critical": true, "description": "Identificar grupos funcionales y estereoquímica"}, {"id": "M01.U02.L02.O02", "level": "rigorous", "critical": false, "description": "Relacionar carbohidratos y lípidos con función"}, {"id": "M01.U02.L02.O03", "level": "advanced", "critical": false, "description": "Distinguir identificación química de señal"}]
 sources: ["bio2", "pubchemglucose"]
-assets: ["assets/m01/bilayer.png"]
+assets: ["assets/m01/bilayer.png", "assets/m01/pc_ambiguity.png"]
 labs: ["M01.LAB01"]
 disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
@@ -111,6 +111,29 @@ Glucoconjugados de membranas normales participan en reconocimiento y adhesión. 
 Glicoproteínas y glicolípidos presentan cadenas de azúcares que pueden participar en reconocimiento, adhesión y tráfico celular. Un glicano puede tener ramificaciones, enlaces y modificaciones distintas con la misma composición nominal. En espectrometría, una asignación de masa compatible con cierto número de monosacáridos no establece por sí sola estructura completa ni lugar de unión a proteína. Combinar fragmentación, técnicas de separación y conocimiento de biosíntesis permite restringir posibilidades. Para evaluar un cambio en glicoproteínas entre muestras deben distinguirse variación de abundancia de la proteína, ocupación de sitio y cambio de composición del glicano.
 
 En lipidómica, el número total de carbonos y dobles enlaces de las cadenas no identifica necesariamente posiciones ni isomería. Dos lípidos con la misma fórmula pueden tener distinta localización de dobles enlaces. Se reporta el nivel de identificación que permiten los datos, no un nombre excesivamente preciso. Para una célula inmune normal, la membrana contiene lípidos y proteínas que permiten interacción y señalización; la presencia de un lípido en una muestra no demuestra activación de una vía. La inmunología molecular posterior examinará receptores y mecanismos con controles apropiados.
+
+#### Caso trabajado: una señal de fosfatidilcolina, varias estructuras
+
+En un extracto lipídico hipotético de membranas normales se detecta un ion positivo compatible con una fosfatidilcolina diacilo. Aísla el problema de identificación antes de comparar condiciones. PC es la clase fosfatidilcolina; el nivel PC 34:1 suma 34 carbonos y un equivalente de insaturación de las cadenas (en este ejemplo, un C=C, sin anillos ni enlaces éter).
+
+Partimos de glicerofosfocolina, $C_8H_{20}NO_6P$, y dos ácidos grasos acíclicos. Un ácido monocarboxílico de $n$ carbonos y $d$ dobles enlaces de cadena tiene fórmula $C_nH_{2n-2d}O_2$. Dos cadenas suman $C_{34}H_{66}O_4$. En una contabilidad formal se pierden dos aguas al formar dos ésteres; no implica que la célula utilice esa ruta directa de síntesis.
+
+$$C_8H_{20}NO_6P+C_{34}H_{66}O_4-2H_2O=C_{42}H_{82}NO_8P.$$
+
+Con masas monoisotópicas C 12, H 1,007825, N 14,003074, O 15,994915, P 30,973762 Da, resulta 759,577806 Da. Para el ion protonado de carga +1, se suma 1,007276 Da (masa del protón, no del átomo neutro de H): $m/z=760,585082$. Es un valor calculado, no un espectro adquirido. [PubChem CID 5497103](https://pubchem.ncbi.nlm.nih.gov/compound/5497103) confirma la fórmula de un candidato concreto.
+
+Si restringimos la búsqueda didáctica a cadenas de 14, 16, 18 y 20 carbonos y un único doble enlace, las cuatro combinaciones no ordenadas son:
+
+- 14:0 y 20:1;
+- 14:1 y 20:0;
+- 16:0 y 18:1;
+- 16:1 y 18:0.
+
+![Cuatro pares de cadenas compatibles con la misma composición y masa de PC 34:1; la masa no determina posiciones ni geometría.](../../../assets/m01/pc_ambiguity.png){fig-alt="Cuatro pares distintos convergen en la misma anotación y m/z calculado 760,5851."}
+
+El cálculo con `pc_chain_pairs` y `pc_mass` del [laboratorio](../lab.qmd) encuentra las cuatro combinaciones. PC 34:2 tiene dos H menos y m/z calculado 758,5694: diferencia 2,0157. Controla que cambiar la distribución de un doble enlace entre cadenas no cambia la masa. La lista no agota todas las estructuras: el universo se restringió a ciertas longitudes pares y especies diacilo no modificadas.
+
+**Interpretación de datos.** Si solo hay masa y evidencia de clase, informa PC 34:1, no PC 16:0/18:1. Si fragmentación aporta evidencia de ambas cadenas pero no distingue posiciones *sn* (numeración estereoespecífica del glicerol), informa `PC 16:0_18:1`; la barra indica posiciones respaldadas por evidencia, y la localización y geometría del doble enlace requieren pruebas adicionales. La intensidad depende de ionización y matriz; compara blancos, réplicas, estándares internos apropiados, señales de aductos e isótopos, separación y fragmentación. Ni masa exacta ni una diferencia de intensidad establece un mecanismo de membrana o una enfermedad. Véase el estándar de anotación [Liebisch et al. (2020)](https://doi.org/10.1194/jlr.S120001025).
 
 ### 9. Comparación interdisciplinaria
 En física estadística, autoorganización de moléculas anfifílicas corresponde a competencia energética y entrópica; el modelo de Ising no describe directamente una bicapa sin especificar grados de libertad y parámetros. En economía, analogías de agregación no implican interacciones moleculares.

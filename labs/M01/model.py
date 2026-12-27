@@ -126,3 +126,38 @@ def born_transfer(z,radius_nm,eps_from,eps_to):
     e=1.602176634e-19
     avogadro=6.02214076e23
     return k*(z*e)**2*avogadro/(2*radius_nm*1e-9*1000)*(1/eps_to-1/eps_from)
+
+def weak_acid_with_water(ka,c,kw=1e-14):
+    """Ideal monoprotic acid in pure water, concentrations in mol/L."""
+    finite(ka,c,kw)
+    if ka<=0 or c<0 or kw<=0: raise ValueError('invalid equilibrium parameters')
+    lo=math.sqrt(kw)
+    hi=lo+c
+    for _ in range(100):
+        h=lo+(hi-lo)/2
+        if h==lo or h==hi: break
+        g=h-kw/h-c/(1+h/ka)
+        if g>0: hi=h
+        else: lo=h
+    return lo+(hi-lo)/2
+
+def pc_chain_pairs(total_c,total_db,chain_lengths=(14,16,18,20)):
+    """Unordered candidate acyl pairs in a deliberately restricted search space."""
+    if not all(type(x) is int for x in (total_c,total_db,*chain_lengths)) or total_c<4 or total_db<0 or any(x<2 for x in chain_lengths):
+        raise ValueError('invalid chain counts')
+    pairs=set()
+    for a in set(chain_lengths):
+        b=total_c-a
+        if b not in chain_lengths: continue
+        for d in range(total_db+1):
+            e=total_db-d
+            if d<=a-2 and e<=b-2: pairs.add(tuple(sorted(((a,d),(b,e)))))
+    return sorted(pairs)
+
+def pc_mass(total_c,total_db):
+    """Neutral diacyl PC monoisotopic mass and protonated m/z (no ethers/rings)."""
+    if type(total_c) is not int or type(total_db) is not int or total_c<4 or not 0<=total_db<=total_c-4:
+        raise ValueError('invalid acyl counts')
+    h=16+2*total_c-2*total_db
+    neutral=12*(total_c+8)+1.00782503223*h+14.00307400443+8*15.99491461957+30.97376199842
+    return neutral,neutral+1.00727646662
