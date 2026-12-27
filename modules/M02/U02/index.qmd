@@ -15,7 +15,7 @@ title: "Membrana y biofísica del transporte"
 - [Membrana, difusión y ósmosis](L01.qmd) (150 min)
 - [Potencial electroquímico y transporte activo](L02.qmd) (150 min)
 
-Al finalizar, reconstruye el mecanismo y los balances sin apuntes; explica qué medición permitiría contrastarlos.
+Contrasta balances de difusión con fronteras impermeables y corrientes de membrana con soluciones exactas y numéricas. Al finalizar, reconstruye el mecanismo y los balances sin apuntes; explica qué medición permitiría contrastarlos.
 
 [Resumen](../review.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
 

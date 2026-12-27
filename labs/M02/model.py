@@ -38,6 +38,43 @@ def mask_metrics(image, truth, threshold, pixel_size):
 def relaxation(t, radius, permeability, initial=0., external=1.):
     if t<0 or radius<=0 or permeability<0: raise ValueError("invalid domain")
     return external+(initial-external)*exp(-3*permeability*t/radius)
+def closed_diffusion_step(concentrations, alpha):
+    """Equal-volume finite cells with zero exterior flux."""
+    if not concentrations or not all(isfinite(c) and c>=0 for c in concentrations) or not 0<=alpha<=.5:
+        raise ValueError("invalid domain or unstable explicit step")
+    out=list(concentrations)
+    for i in range(len(out)-1):
+        f=alpha*(concentrations[i]-concentrations[i+1])
+        out[i]-=f
+        out[i+1]+=f
+    return out
+
+def osmotic_volume_ratio(initial, external, inactive=0):
+    """Ideal relative volume, fixed impermeant solute in active volume."""
+    if not all(isfinite(x) for x in (initial,external,inactive)) or min(initial,external)<=0 or not 0<=inactive<1:
+        raise ValueError("invalid domain")
+    return inactive+(1-inactive)*initial/external
+
+def parallel_rc(t, initial, capacitance, conductances, reversals):
+    """Fixed reversal potentials, no imposed current, units consistent."""
+    if not conductances or len(conductances)!=len(reversals) or not all(isfinite(x) for x in (t,initial,capacitance,*conductances,*reversals)) or t<0 or capacitance<=0 or min(conductances)<0:
+        raise ValueError("invalid domain")
+    total=sum(conductances)
+    if total==0:
+        return initial,None,None
+    equilibrium=sum(g*e for g,e in zip(conductances,reversals))/total
+    tau=capacitance/total
+    return equilibrium+(initial-equilibrium)*exp(-t/tau),equilibrium,tau
+
+def rc_euler(initial, equilibrium, tau, dt, steps):
+    """Linear RC Euler demonstrator; unstable inputs allowed for comparison."""
+    if not all(isfinite(x) for x in (initial,equilibrium,tau,dt)) or tau<=0 or dt<=0 or type(steps) is not int or steps<0:
+        raise ValueError("invalid domain")
+    v=initial
+    for _ in range(steps):
+        v-=dt/tau*(v-equilibrium)
+    return v
+
 def nernst(outside, inside, z, temperature=310.):
     if min(outside,inside,temperature)<=0 or not z: raise ValueError("invalid domain")
     return R*temperature/(z*F)*log(outside/inside)

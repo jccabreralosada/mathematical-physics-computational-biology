@@ -9,7 +9,7 @@ levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M02.U02.L01"]
 objectives: [{"id": "M02.U02.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir canales, transportadores, bombas y vesículas"}, {"id": "M02.U02.L02.O02", "level": "rigorous", "critical": false, "description": "Derivar Nernst, energía de transporte acoplado y capacitancia"}, {"id": "M02.U02.L02.O03", "level": "advanced", "critical": false, "description": "Interpretar gradientes y límites de inferencia"}]
 sources: ["bio2", "alberts6"]
-assets: ["assets/m02/transport.png", "assets/m02/nernst.png"]
+assets: ["assets/m02/transport.png", "assets/m02/nernst.png", "assets/m02/parallel_rc.png"]
 labs: ["M02.LAB01"]
 disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
@@ -72,11 +72,11 @@ Una bicapa separa cargas como dieléctrico. En aproximación de placas paralelas
 
 $$C\frac{dV_m}{dt}=-\sum_z I_z+I_{in}.$$
 
-Iin representa corriente impuesta hacia dentro. Para un canal de fuga único con E constante, Iin=0, modelo lineal: $C\,d(V_m-E)/dt=-g(V_m-E)$. Integrando,
+$I_{in}$ representa corriente impuesta hacia dentro. Para un canal de fuga único con E constante, $I_{in}=0$, modelo lineal: $C\,d(V_m-E)/dt=-g(V_m-E)$. Integrando,
 
-$$V_m(t)=E+[V_m(0)-E]e^{-t/\tau},\quad \tau=\frac{C}{g.}$$
+$$V_m(t)=E+[V_m(0)-E]e^{-t/\tau},\quad \tau=\frac{C}{g}.$$
 
-Unidades $\frac{F}{S}=s$. Es un modelo RC de célula isopotencial sin cambios de concentraciones, regulación ni conductancias dependientes de tiempo; no predice potenciales de acción. En una célula real, cargas superficiales muy pequeñas respecto de iones totales bastan para modificar el potencial. Electronegatividad global de soluciones a granel y separación de carga cerca de membrana son compatibles.
+Unidades $\frac{F}{S}=s$. Es un modelo RC de célula isopotencial sin cambios de concentraciones, regulación ni conductancias dependientes de tiempo; no predice potenciales de acción. En una célula real, cargas superficiales muy pequeñas respecto de iones totales bastan para modificar el potencial. Electroneutralidad aproximada de soluciones a granel y separación de carga cerca de membrana son compatibles.
 
 ![Potenciales de equilibrio calculados a 310 K como función de actividad exterior/interior. Signos opuestos para z=+1 y z=−1.](../../../assets/m02/nernst.png){fig-alt="Dos rectas opuestas en eje horizontal logaritmo base diez de razón exterior/interior y eje vertical mV; ambas pasan por cero en razón uno."}
 
@@ -84,7 +84,7 @@ Unidades $\frac{F}{S}=s$. Es un modelo RC de célula isopotencial sin cambios de
 
 Para simporte ideal con estequiometría m iones Na por glucosa neutra, ambos exterior→interior, energía molar de un ciclo es $m\Delta\tilde\mu_{Na}+\Delta\mu_G$. Si glucosa se acumula dentro, $\Delta\mu_G=RT\ln(a_{G,i}/a_{G,o})$ es positiva. En equilibrio reversible de ciclo acoplado, suma cero; despejar:
 
-$$\ln(a_{G,i}/a_{G,o})=\frac{-m\Delta\tilde\mu_{Na}}{RT.}$$
+$$\ln(a_{G,i}/a_{G,o})=\frac{-m\Delta\tilde\mu_{Na}}{RT}.$$
 
 Representa una cota termodinámica ideal si acoplamiento estricto y gradientes externos sostenidos. Fugas, reacciones metabólicas, transportadores alternativos y cinética cambian el valor real. Para bomba Na/K, sumar tres transferencias Na interior→exterior y dos K exterior→interior y $\Delta G$ de hidrólisis de ATP en las mismas condiciones y estequiometría. El ciclo es favorable si suma negativa, no porque "ATP siempre empuja" cualquier gradiente.
 
@@ -92,11 +92,34 @@ Representa una cota termodinámica ideal si acoplamiento estricto y gradientes e
 
 Con K exterior 5 mM, interior 140 mM, a 310 K: $E_K=26,7\ln(5/140)$ mV ≈−89,0 mV. Si $V_m=-60$ mV, $V_m-E=+29$ mV, favorece salida de K⁺; a −100 mV, entrada. Para Na exterior 145, interior 15, $E\approx +60,6$ mV; $V_m=-60$ hace Δμ negativa: $\frac{96485(-0,1206)}{1000}=-11,64$ kJ/mol. Dos Na que entran aportarían −23,3 kJ/mol en este ejemplo ideal. Si una glucosa neutra entra contra gradiente de diez veces, coste $RT\ln10\simeq5,94$ kJ/mol a 310 K. La suma es favorable, pero no afirma que cualquier transportador use dos Na ni que las concentraciones sean las de una célula específica.
 
-Para $C=20$ pF y $g=2$ nS, $\tau =\frac{20\times 10^{-12}}{2\times 10^{-9}}=0,010$ s. Si $E=-80$ mV y $V0=-40$, a 10 ms $V=-80+40e^{-1}\approx -65,3$ mV. A $t=0$ se recupera −40 y a infinito −80.
+Para $C=20$ pF y $g=2$ nS, $\tau =\frac{20\times 10^{-12}}{2\times 10^{-9}}=0,010$ s. Si $E=-80$ mV y $V_0=-40$, a 10 ms $V=-80+40e^{-1}\approx -65,3$ mV. A $t=0$ se recupera −40 y a infinito −80.
 
 ### 6. Método numérico
 
-Euler para fuga: $V_{n+1}=V_n-(\Delta t/\tau)(V_n-E)$. La desviación se multiplica por $(1-\Delta t/\tau)$. Para convergencia requiere módulo menor a uno, es decir $0<dt<2\tau$. Para acercamiento monótono sin cambio de signo, $dt\le \tau$; para precisión normalmente dt mucho menor. Contrasta con solución exacta en notebook. Un $dt=3\tau$ produce factor −2 y divergencia, una falla numérica no inestabilidad física del modelo.
+Euler para fuga: $V_{n+1}=V_n-(\Delta t/\tau)(V_n-E)$. La desviación se multiplica por $(1-\Delta t/\tau)$. Para convergencia requiere módulo menor a uno, es decir $0<dt<2\tau$. Para acercamiento monótono sin cambio de signo, $dt\le \tau$; para precisión normalmente dt mucho menor. Contrasta con solución exacta en notebook.
+
+**Aplicación cuantitativa: dos conductancias en paralelo.** Una membrana modelo tiene dos clases de canales, cada uno representado por una conductancia constante y potencial de reversión. El balance sin corriente impuesta es
+
+$$C\frac{dV_m}{dt}=-\sum_j g_j(V_m-E_j).$$
+
+Definiendo $G=\sum_j g_j>0$, se reagrupa como
+
+$$
+\begin{aligned}
+C\frac{dV_m}{dt}&=-G(V_m-V_*),\\
+V_*&=\frac{\sum_j g_j E_j}{G}.
+\end{aligned}
+$$
+
+La solución es la misma relajación RC anterior con $\tau=C/G$ y equilibrio $V_*$. La media ponderada se deriva de la cancelación de corrientes, no de promediar concentraciones. Véase [guía de Cornell sobre circuitos de membrana y conductancias en paralelo](https://courses.cit.cornell.edu/bionb4910/labresources/AxonGuideCh01.pdf).
+
+Caso sintético: dos ramas de K y Na con $E_K=-90$ mV, $E_{Na}=60$ mV, $g_K=3$ nS, $g_{Na}=1$ nS, $C=20$ pF. Así $G=4$ nS, $V_*=-52,5$ mV y $\tau=5$ ms. En ese punto $I_K=3(37,5)=112,5$ pA hacia fuera y $I_{Na}=1(-112,5)=-112,5$ pA: corriente total nula pero cada rama transporta carga. Se asume que mecanismos externos al circuito mantienen fijos los gradientes en la escala temporal del modelo. No es equilibrio termodinámico de cada ion.
+
+A partir de −20 mV, tras 5 ms se obtiene $-52,5+32,5e^{-1}\approx-40,54$ mV. Para comparar, si sólo $g_{Na}$ se reduce a 0,5 nS, $G=3,5$ nS, $V_*\approx-68,57$ mV y $\tau\approx5,714$ ms. Son dos parámetros distintos: punto de relajación y velocidad. Si se multiplican **ambas** conductancias por dos, el punto fijo no cambia y el tiempo se reduce a la mitad. Si no hay canales abiertos, G=0: no existe punto fijo único y, sin corriente impuesta, V se mantiene.
+
+![Relajación exacta para las dos conductancias sintéticas, con referencia a los puntos fijos.](../../../assets/m02/parallel_rc.png){fig-alt="Dos curvas desde menos 20 mV, que se aproximan respectivamente a menos 52,5 y menos 68,57 mV; el segundo caso tiene menor conductancia de sodio."}
+
+La aproximación de conductancias constantes no modela potenciales de acción ni cambios de gradientes, y no identifica número de canales, estado de apertura o transporte activo por separado. Para evaluar una medición requiere registrar corriente y potencial y controlar composición iónica, área y estado biológico. Los parámetros son ficticios y no representan una indicación fisiológica o clínica. Un $dt=3\tau$ produce factor −2 y divergencia, una falla numérica no inestabilidad física del modelo.
 
 ## Nivel avanzado
 
@@ -126,22 +149,24 @@ Cl⁻ con $\frac{a_o}{a_i}=10$, $z=-1$, a 310 K: $E=-61,5$ mV. A $V=-80$, $\Delt
 
 1. Na con $\frac{a_o}{a_i}=5$ a 310 K, calcula E y energía de entrada a −70 mV.
 2. Calcula carga neta trasladada hacia fuera por 1000 ciclos de Na/K.
-3. $C=10$ pF, $g=1$ nS, $E=-70$ mV, $V0=-30$ mV: V a 20 ms. Comprueba con límite.
+3. $C=10$ pF, $g=1$ nS, $E=-70$ mV, $V_0=-30$ mV: V a 20 ms. Comprueba con límite.
 4. Explica por qué bloquear ATPasa no implica desaparición instantánea de gradientes.
+5. En el ejemplo de dos ramas, ¿qué ocurre con V y τ si ambas conductancias se duplican sin alterar C o los potenciales?
 
 <details>
 <summary>Soluciones paso a paso</summary>
 
 1. $E=26,7$ $\ln 5=42,98$ mV. $\Delta \mu =F(-0,070-0,04298)\approx -10,90$ kJ/mol, entrada favorable.
 2. Por ciclo salen 3 cargas positivas y entran 2, neto +e hacia fuera. $1000e\approx 1,602\times 10^{-16}$ C. No es un cálculo de potencial sin C y otras corrientes.
-3. $\tau =10$ pF/1 $nS=10$ ms. $\frac{t}{\tau}=2$; $V=-70+40e^{-2}\approx -64,59$ mV. Entre V0 y E, decrece hacia E.
+3. $\tau =10$ pF/1 $nS=10$ ms. $\frac{t}{\tau}=2$; $V=-70+40e^{-2}\approx -64,59$ mV. Entre $V_0$ y E, decrece hacia E.
 4. Las concentraciones son reservorios con cantidades finitas. Al bloquear una contribución activa, otros flujos cambian gradientes en el tiempo; no hay salto instantáneo de todos los moles. El potencial puede cambiar en escala distinta.
+5. El punto fijo se conserva en −52,5 mV y el tiempo característico pasa a 2,5 ms. En el punto fijo cada corriente se duplica y la suma sigue siendo cero.
 
 </details>
 
 ### 13. Laboratorio
 
-Actividades 5 y 6 del [laboratorio](../lab.qmd): Nernst, simporte, capacitor y relajación.
+Controles U02 del [laboratorio](../lab.qmd): Nernst, simporte, capacitor y relajación.
 
 ### 14. Evaluación formal
 

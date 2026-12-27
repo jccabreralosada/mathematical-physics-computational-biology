@@ -67,11 +67,19 @@ assets:
     lesson: M02.U02.L01
     source: original, generado mediante scripts/figures_m02.py
     license: pendiente de definición
+  - path: assets/m02/diffusion_closed.png
+    lesson: M02.U02.L01
+    source: original, generado mediante scripts/figures_m02.py
+    license: pendiente de definición
   - path: assets/m02/transport.png
     lesson: M02.U02.L02
     source: original, generado mediante scripts/figures_m02.py
     license: pendiente de definición
   - path: assets/m02/nernst.png
+    lesson: M02.U02.L02
+    source: original, generado mediante scripts/figures_m02.py
+    license: pendiente de definición
+  - path: assets/m02/parallel_rc.png
     lesson: M02.U02.L02
     source: original, generado mediante scripts/figures_m02.py
     license: pendiente de definición
