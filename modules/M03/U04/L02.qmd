@@ -9,7 +9,7 @@ levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M03.U04.L01"]
 objectives: [{"id": "M03.U04.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir secuencia, estado epigenético y regulación"}, {"id": "M03.U04.L02.O02", "level": "rigorous", "critical": false, "description": "Calcular proporciones de metilación y modelos de recambio"}, {"id": "M03.U04.L02.O03", "level": "advanced", "critical": false, "description": "Interpretar mediciones y confusores"}]
 sources: ["bio2", "klug2006", "nhgri_epigenetics"]
-assets: ["assets/m03/epigenetics.png"]
+assets: ["assets/m03/epigenetics.png", "assets/m03/methylation_dilution.png"]
 labs: ["M03.LAB01"]
 disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
@@ -42,20 +42,36 @@ En mamíferos, metilación del ADN ocurre principalmente en citosinas de dinucle
 
 Histonas pueden modificarse en residuos: acetilación de lisinas neutraliza carga positiva y crea sitios reconocidos por proteínas, modificando interacciones; metilación puede asociarse a estados diferentes según residuo y contexto (por ejemplo H3K4me3 suele asociarse a promotores activos; H3K27me3 a represión Polycomb). No existe equivalencia universal de «metilación = apagado». Complejos escritores, borradores y lectores depositan, retiran o reconocen modificaciones; remodeladores dependientes de ATP alteran posición o composición de nucleosomas. ARN no codificante puede contribuir a reclutamiento de complejos. El estado aparece por interacción entre señales, secuencia y ambiente.
 
-![Esquema de mantenimiento de metilación tras replicación y alternativa de pérdida pasiva. Los puntos representan marcas químicas, no cambios de base.](../../../assets/m03/epigenetics.png){fig-alt="ADN marcado en ambas hebras, tras replicación hemimetilado, y resultados alternativos de mantenimiento o dilución."}
+![Un CpG simétricamente marcado, una de las dos moléculas hijas hemimetiladas y dos caminos alternativos: mantenimiento o una nueva división sin mantenimiento. Los puntos son marcas químicas, no mutaciones.](../../../assets/m03/epigenetics.png){fig-alt="Dúplex con dos marcas, una molécula hija con una marca; sin mantenimiento, la siguiente división produce una hija con una marca y otra sin marca; con mantenimiento, dos marcas se restauran antes de la siguiente copia."}
 
 Impronta genómica implica expresión dependiente de origen parental en ciertos loci, asociada a marcas establecidas durante formación de gametos; no es una ley general para todos los genes. Inactivación del X es un mecanismo de compensación de dosis en muchos mamíferos; elección, propagación y mantenimiento son complejos, algunos genes escapan y no todos los contextos siguen la misma regla. Reprogramación en gametogénesis y desarrollo puede borrar muchas marcas; memoria celular no es lo mismo que transmisión transgeneracional.
+
+**Unidad de observación.** Un CpG simétrico en ADN bicatenario representa dos citosinas en hebras opuestas, cada una emparejada con una guanina, no dos marcas sobre la misma citosina. Si ambas estaban marcadas y se duplica ADN sin mantenimiento, cada uno de los dos dúplex hijos conserva una hebra antigua marcada y posee una nueva sin marca. Tras otra ronda sin mantenimiento, de cada dúplex hemimarcado surgirá un hemimarcado y uno sin marca. Por ello la fracción marcada por citosina no equivale al porcentaje de dúplex que contienen al menos una marca. Esta distinción importa al hablar de memoria molecular, y se conecta con replicación semiconservativa de [U02](../U02/L01.qmd). En la figura se sigue una rama de linaje representativa, no todas las moléculas de la población.
+
+La modificación química y la accesibilidad se relacionan con el contexto, no son sinónimos; una marca puede contribuir a un estado o ser consecuencia de la ocupación de un complejo. Las [secciones de epigenética de OpenStax](https://openstax.org/books/biology-2e/pages/16-3-eukaryotic-epigenetic-gene-regulation) y la [ficha de epigenómica de NHGRI](https://www.genome.gov/about-genomics/fact-sheets/Epigenomics-Fact-Sheet) ofrecen contexto para distinguir secuencia, regulación y transmisión.
 
 ## Nivel riguroso
 
 ### 3. Modelo de dilución pasiva
 Define $f_n$ como fracción de citosinas relevantes marcadas después de n rondas, contadas sobre ambas hebras. Si ADN duplica, cada citosina antigua persiste y nueva complementaria nace sin marca. Sin mantenimiento, nueva cantidad de sitios es doble y marcas se conservan: $f_{n+1}=\frac{f_n}{2}$. Por inducción $f_n=\frac{f_0}{2^n}$. Con $f_0=0,8$ y $n=3$, $f_3=0{,}10$. Si cada nueva citosina frente a marcada recibe marca con probabilidad m (mantenimiento ideal) y no hay otros procesos, marcas esperadas se multiplican por 1+m; sitios por 2, luego $f_{n+1}=\frac{(1+m)f_n}{2}$. Para $m=0,9$, cada ronda conserva 0,95 de fracción; tras tres, $0,8\times 0,95^{3}\approx 0,686$. No representa patrón individual ni corrección de sitios no marcados. Este modelo exige división sincronizada y ausencia de establecimiento y pérdidas adicionales.
 
+![Fracción esperada tras rondas de división con f0=0,8 y probabilidades de mantenimiento m=0, 0,9 y 1. Curvas calculadas, no datos experimentales.](../../../assets/m03/methylation_dilution.png){fig-alt="Dilución pasiva cae rápidamente, mantenimiento 0,9 cae más lentamente y mantenimiento perfecto conserva 0,8."}
+
 ### 4. Modelo de transición continuo
 Sea f fracción marcada de sitios comparables, tasa de adquisición a por sitio no marcado y pérdida b por marcado. En dt, incremento esperado a(1−f)dt y decremento bfdt, entonces $\dot f=a-(a+b)f$. Para $a+b>0$, $f_*=\frac{a}{a+b}$. Definiendo u=f−f*, $\dot u=-(a+b)u$, solución $f(t)=f_*+(f_0-f_*)e^{-(a+b)t}$. Si $a=0,03$ y $b=0,01$ h⁻¹, f*=0,75 y tiempo característico 25 h. Desde 0,25 a 50 h, $0,75-0,5e^{-2}=0,6823$. Para $0\le f_0\le 1$, solución convexa entre $f_0$ y $f_*$, por lo que se conserva intervalo físico. Si ambas tasas cero, f constante; no usar fórmula de equilibrio dividiendo por cero. No equivale al modelo discreto de división, pues resume transiciones sin distinguir ciclo.
 
 ### 5. Estimación de metilación
 Un ensayo de bisulfito clásico convierte muchas citosinas no metiladas en una forma leída como T, mientras 5mC permanece como C; otros estados como 5hmC pueden no distinguirse sin variantes del método. Con 80 lecturas C y 20 T en un sitio, estimación ideal $\hat\beta=\frac{80}{80+20}=0{,}8$ tras calidad y conversión adecuadas. Si n lecturas son independientes, desviación estándar binomial aproximada $\sqrt{0,8(0,2)/100}=0,04$. Cobertura baja, conversión incompleta, sesgos y heterogeneidad entre moléculas afectan. Esta proporción no identifica qué células portan marcas. Una variante genética que elimina CpG puede alterar lectura y comparabilidad; se requiere contexto.
+
+**Calibración de la lectura C/T.** Retoma el modelo de detector binario de U02. Sea f la fracción de citosinas en el estado protegido que queremos medir, s la probabilidad de observar C en una marcada, a la probabilidad de observar C en una no marcada (por ejemplo, conversión incompleta). La probabilidad observada es
+
+$$
+q=sf+a(1-f),\qquad f=\frac{q-a}{s-a}.
+$$
+
+El despeje exige calibración conocida y $s>a$; si $q$ está fuera del intervalo $[a,s]$, la inversión exacta no corresponde a una fracción física. En un ejemplo completamente sintético, s=0,95, a=0,05, 590 lecturas C de 1000 dan $\hat q=0,59$ y $\hat f=0,60$. Bajo lecturas independientes y tasas fijas, el error estándar de la frecuencia de C es $\sqrt{q(1-q)/n}$ y el de la fracción invertida es esa cantidad dividida por $s-a$, aproximadamente 0,0173 para estos valores. Si s=a, no hay información sobre f en la frecuencia observada; si s=1 y a=0 se recupera la proporción bruta. La incertidumbre en s y a también se propaga en datos reales.
+
+La [revisión sobre análisis de metilación mediante secuenciación](https://pmc.ncbi.nlm.nih.gov/articles/PMC3960863/) describe la ambigüedad por conversión incompleta. Estos parámetros son hipotéticos, no condiciones experimentales ni umbrales de calidad. En el ensayo bisulfito convencional la señal protegida puede incluir 5hmC; incluso una conversión perfectamente calibrada no identifica específicamente 5mC sin información adicional.
 
 ### 6. Mezclas y heterogeneidad
 Para dos poblaciones con proporción q y metilaciones $f_1,f_2$ y contribución molecular igual, medida agregada $\bar f=q f_1+(1-q)f_2$. Si $f_1=0,9,f_2=0,1$; q de 0,2 a 0,6, media pasa de 0,26 a 0,58 sin cambio de estado dentro de población. En datos de tejidos, cambios de composición, estado y dosis pueden coexistir. La misma ecuación de mezcla conecta M02 y futuro M15; deconvolución requiere información adicional. No se debe etiquetar toda diferencia epigenética como efecto causal.
@@ -69,6 +85,16 @@ Accesibilidad, modificación de histonas, metilación y contacto de cromatina so
 
 ### 8. Aplicaciones y conexión con memoria
 Una marca persistente puede contribuir a mantener un estado regulatorio, pero también ser resultado de actividad transcripcional. Modelo lineal tiene un equilibrio único; para explicar memoria de dos estados estables se necesitaría realimentación no lineal o mecanismos adicionales. Por ejemplo, si f* idéntico para $f_0$ distintos, las soluciones convergen y pierden diferencia exponencialmente, de modo que este modelo no produce memoria indefinida. La identidad depende de redes, nicho y cromatina, como en M02. No se interpretan perfiles de enfermedad hasta fisiología, inmunología y diseño.
+
+**Caso científico desarrollado: composición frente a cambio de estado.** Considera un tejido sintético de dos poblaciones con fracciones protegidas f1=0,9 y f2=0,1 constantes. La fracción de contribución molecular de la primera población es inicialmente 0,2 y luego 0,6. La mezcla pasa de 0,26 a 0,58; con s=0,95 y a=0,05 iguales en ambas muestras, las señales de C esperadas son 0,284 y 0,572. Una diferencia de 28,8 puntos porcentuales en la lectura puede surgir sin cambio en las fracciones dentro de ningún tipo celular. Calibración y ajuste de composición responden problemas distintos. Si se usa una muestra puramente de población 1 como control, la señal esperada es 0,86 antes y después; esta predicción ayuda a distinguir hipótesis. Si las poblaciones aportan distinto número de copias o moléculas recuperables, el peso de mezcla debe ser ponderación por contribución molecular, no por mero número de células.
+
+Para memoria, compara dos cohortes con f(0)=0,2 y 0,8 en el mismo modelo continuo con a=0,03 y b=0,01 h⁻¹. Su diferencia inicial es 0,6. Restando sus soluciones, el equilibrio se cancela:
+
+$$
+\Delta f(t)=0,6e^{-0,04t}.
+$$
+
+Tras 50 h es 0,0812, no cero exacto, pero disminuye hacia cero. No existe memoria indefinida de dos estados con las mismas tasas. Contrastar permanencia temporal, composición y herencia entre divisiones exige observaciones de linajes y poblaciones independientes. La figura de dilución de la sección 3 compara el modelo discreto; el continuo mide otra escala (tiempo), por lo que no se superponen sin definir duración de ronda y agregación. No se infiere enfermedad ni transmisión transgeneracional de estas cantidades ficticias.
 
 ### 9. Límites
 No se deduce herencia de marcas a través de generaciones por observar estabilidad en un cultivo. No todo cambio de acetilación causa transcripción. La relación marca-función es dependiente del locus y tipo celular. Las fracciones agregadas no identifican distribución dentro de células.
@@ -102,7 +128,7 @@ No. Si $f_1=0,8,f_2=0,2$, q inicial=(0,3−0,2)/0,6=1/6 y final=(0,6−0,2)/0,6=
 </details>
 
 ### 13. Laboratorio
-Simula dilución y transición continua con el [notebook](../lab.qmd). Distingue parámetros de división y tasas por tiempo.
+Simula dilución y transición continua con el [notebook](../lab.qmd). Distingue división y tasas por tiempo, calcula calibración de una señal y demuestra cómo una mezcla puede cambiar sin modificación intracelular.
 
 ### 14. Evaluación
 Explica mecanismos de marcas, deriva balances y diferencia memoria, composición y causalidad.

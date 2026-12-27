@@ -172,10 +172,42 @@ def hill(L,K,h=1):
         raise ValueError("Parámetros inválidos")
     return L**h/(K**h+L**h)
 
-def methylation(x0, gain, loss, t):
-    if not 0<=x0<=1 or min(gain,loss,t)<0 or gain+loss==0:
+def finite_site_complex(total_factor,total_sites,kd):
+    """Concentration of 1:1 complex; all values in the same concentration units."""
+    if not all(isfinite(v) for v in (total_factor,total_sites,kd)) or min(total_factor,total_sites)<0 or kd<=0:
+        raise ValueError("Concentraciones inválidas")
+    # Scaling and the rationalized root avoid cancellation in the weak-binding limit.
+    scale=max(total_factor,total_sites,kd)
+    r,d,k=total_factor/scale,total_sites/scale,kd/scale
+    disc=(r-d)**2+k*(2*(r+d)+k)
+    return scale*(2*r*d/(r+d+k+sqrt(disc)))
+
+def competitive_states(a,r):
+    """Empty, activator-bound, repressor-bound; weights are nonnegative ratios."""
+    if not all(isfinite(v) and v>=0 for v in (a,r)):
+        raise ValueError("Pesos inválidos")
+    scale=max(1,a,r)
+    z=1/scale+a/scale+r/scale
+    return (1/scale/z,a/scale/z,r/scale/z)
+
+def methylation_dilution(initial,maintenance,rounds):
+    """Expected marked fraction, with divisions but no gain outside maintenance."""
+    if not (0<=initial<=1 and 0<=maintenance<=1 and isinstance(rounds,int) and rounds>=0):
         raise ValueError("Parámetros inválidos")
+    return initial*((1+maintenance)/2)**rounds
+
+def methylation(x0, gain, loss, t):
+    if not 0<=x0<=1 or not all(isfinite(v) and v>=0 for v in (gain,loss,t)):
+        raise ValueError("Parámetros inválidos")
+    if gain==loss==0:
+        return x0
     return relaxation(x0,gain,gain+loss,t)
+
+def methylation_mixture(weight, first, second):
+    """Molecular contribution weight, not necessarily cell fraction."""
+    if not all(0<=v<=1 for v in (weight,first,second)):
+        raise ValueError("Fracciones inválidas")
+    return weight*first+(1-weight)*second
 
 def cross(a,b):
     if len(a)!=2 or len(b)!=2 or set(a+b)-set("Aa"):

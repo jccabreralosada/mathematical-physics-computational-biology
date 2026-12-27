@@ -33,6 +33,8 @@ title: "Repaso y formulario M03"
 - Procesamiento: $p_*=\frac{\alpha}{k+\delta_p}$, $m_*=\frac{kp_*}{\delta_m}$ y rendimiento $\frac{k}{k+\delta_p}$; conserva flujos. Dos isoformas de respuesta unitaria: $S=x_1+x_2$, $U=x_1$ y $x_2=S-U$, con $0\le U\le S$. No igualar señal calibrada con lecturas brutas.
 - Proteína bajo entrada variable: $p(t)=p_0e^{-\delta t}+k\int_0^t e^{-\delta(t-u)}m(u)du$. Desde cero y producción de ARN constante, usa la expresión de L02; con tasas iguales el término de diferencia de exponenciales se convierte en $te^{-\delta t}$. Ocupación ideal $R=J\tau$; sin aborto y en estacionario, $J=\frac{R}{\tau}$.
 - Ocupación tipo Hill: $\theta=\frac{L^h}{K^h+L^h}$; $h$ fenomenológico.
+- Unión finita: $K_Dc=(R_T-c)(D_T-c)$; raíz física racionalizada $c=\frac{2R_TD_T}{S+\sqrt{S^2-4R_TD_T}}$, $S=K_D+R_T+D_T$. Si $D_T>0$, ocupación $c/D_T$. Estados exclusivos: pesos $1,a,r$ normalizados por su suma.
+- Dilución: $f_n=f_0[(1+m)/2]^n$, m probabilidad de mantenimiento. Calibración C/T: $q=sf+a(1-f)$, fracción invertida $\frac{q-a}{s-a}$ si $s>a$ y q compatible; mezcla molecular $w f_1+(1-w)f_2$.
 - Metilación poblacional ideal: $\dot x=k_+(1-x)-k_-x$, equilibrio $\frac{k_+}{k_++k_-}$.
 - Ligamiento: haplotipos parentales $\frac{1-r}{2}$, recombinantes $\frac{r}{2}$, $0\le r\le\frac{1}{2}$.
 - Bayes: $P(G\mid E)=\frac{P(E\mid G)P(G)}{P(E)}$.
