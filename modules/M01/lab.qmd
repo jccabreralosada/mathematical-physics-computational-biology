@@ -45,6 +45,11 @@ Cada actividad tiene una celda ejecutable y salidas de control en el notebook. L
 1. Con `peptide_charge` y `peptide_pi`, calcula DDA, KKA y AAA con los pKa de la lección U03.L01. Comprueba cargas −2,089; +1,909; −0,091 a pH 7 y cero en cada pI. Selecciona signo de la fase estacionaria; explica por qué no se predice recuperación.
 2. Con `assay_rate`, usa tiempos 0, 1, 2 min; señal 0,200, 0,225, 0,250; blanco 0,100, 0,105, 0,110; calibración 0,005 por μM. Recupera 4 μM/min, frente a 5 si ignoras deriva. Extrapola sólo el modelo a 20 mM: competitiva 10,00 y acompetitiva 5,71 μM/min. Perturba el punto final y observa el residuo; interpreta alcance del control y qué evidencia falta.
 
+**Controles cuantitativos U04.**
+
+1. Usa `tracer_fraction` con P=10 μmol, enriquecimiento 0,8 y flujos 1 y 5 μmol/min. A 2 min calcula 0,1450 y 0,5057; con `tracer_flux` recupera ambos flujos. Prueba entrada cero, tiempos largos y enriquecimiento exacto (la inversión no está definida). Discute el supuesto de reservorio único y por qué no hay identificación de glucólisis real.
+2. Usa `respiration_metrics` para series (100,40,150,15) y (100,70,120,15) en pmol O₂/min por unidad normalizada. Recupera basal mitocondrial 85, asociados a ATP 60/30, fuga 25/55, máximos 135/105 y reservas 50/20. Verifica el balance basal y la fracción operacional 0,706/0,353; no confundir OCR con tasa de síntesis de ATP. Explica controles y dependencia del diseño del ensayo.
+
 Entrega posterior: notebook ejecutado, cálculos con unidades, comprobaciones y limitaciones. No constituye evaluación formal. Contrasta estructuras en [PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/5793) y rutas en [Reactome](https://reactome.org/content/detail/R-HSA-71403); las observaciones del laboratorio son sintéticas.
 
 [Módulo](index.qmd)

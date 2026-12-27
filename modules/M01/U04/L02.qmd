@@ -9,7 +9,7 @@ levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M01.U04.L01"]
 objectives: [{"id": "M01.U04.L02.O01", "level": "fundamental", "critical": true, "description": "Cerrar balances de TCA y respiración"}, {"id": "M01.U04.L02.O02", "level": "rigorous", "critical": false, "description": "Calcular energía de gradiente y rendimiento"}, {"id": "M01.U04.L02.O03", "level": "advanced", "critical": false, "description": "Interpretar regulación y flujo sin inferencia clínica"}]
 sources: ["bio2", "reactometca", "reactomeresp", "khanresp"]
-assets: ["assets/m01/respiration.png", "assets/m01/proton_energy.png"]
+assets: ["assets/m01/respiration.png", "assets/m01/proton_energy.png", "assets/m01/ocr_partition.png"]
 labs: ["M01.LAB01"]
 disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
@@ -93,7 +93,7 @@ $$\Delta\tilde\mu_H=-RT\ln10\,\Delta \mathrm{pH}+F\Delta\psi.$$
 
 Entrada a matriz más alcalina y eléctricamente negativa tiene $Δ\mathrm{pH}>0$, $Δ\psi<0$: ambos aportes favorecen entrada. ATP sintasa aprovecha esa entrada mediante rotación acoplada y cambios conformacionales para sintetizar ATP. No todos los protones bombeados producen ATP útil: transportes y fugas consumen potencial. Validar signos según convención destino-origen. Esta expresión no deriva de mecánica cuántica; es termodinámica electroquímica, profundizada en A06–A07.
 
-![Cadena respiratoria esquemática y ATP sintasa. Flechas rojas: desplazamiento de H⁺ al espacio intermembrana; oscuras: transferencia de electrones; verdes: retorno de H⁺ a la matriz. Q: ubiquinona; c: citocromo c.](../../../assets/m01/respiration.png){fig-alt="En membrana interna, flechas rojas indican traslado de H⁺ por I, III y IV hacia espacio intermembrana; flechas oscuras conectan I y II con ubiquinona, III, citocromo c y IV. II no bombea protones. Flechas verdes indican retorno de protones a matriz por ATP sintasa."}
+![Cadena respiratoria y ATP sintasa en dos paneles: flujo electrónico y transporte de protones por membrana interna. Q: ubiquinona; c: citocromo c. Las cantidades de H⁺ son por par de electrones.](../../../assets/m01/respiration.png){fig-alt="Arriba, NADH por I y succinato por II convergen en Q, luego III, citocromo c e IV hacia oxígeno. Abajo, I, III y IV trasladan 4, 4 y 2 protones al espacio intermembrana; ATP sintasa permite retorno a matriz."}
 
 #### Cómo se transforma un potencial redox en un gradiente
 
@@ -167,6 +167,36 @@ Células normales ajustan uso de sustratos a demanda y función; linfocitos acti
 Consumo de oxígeno por unidad de tiempo aporta información sobre respiración, pero procesos no mitocondriales también pueden consumirlo. Acidificación del medio puede resultar de CO₂ y otras fuentes además de lactato. Medir potencial de membrana con una sonda depende de carga, distribución, volumen y calibración. Medir ATP total no informa por sí solo cuánto se sintetiza por glucólisis o respiración. Para distinguir mecanismos se necesitan ensayos complementarios, controles, normalización a células o proteína y un diseño temporal apropiado.
 
 En inmunidad normal, activación y diferenciación de poblaciones celulares pueden modificar demandas de ATP, carbono y precursores; no todas las poblaciones tienen mismo metabolismo ni se alteran de igual forma. Para comparar datos de tejidos, separar composición celular de cambios dentro de cada población; una diferencia en concentración media puede aparecer por cambio de proporciones. El programa abordará fisiología, regulación inmune y patología antes de aplicar modelos a cáncer, lupus y vasculitis. El propósito aquí es comprender el sistema normal y formular hipótesis medibles, no usar una ruta metabólica como diagnóstico.
+
+#### Caso trabajado: separar contribuciones del consumo de oxígeno
+
+Imagina dos cultivos celulares con la misma tasa basal de consumo de oxígeno (OCR, *oxygen consumption rate*), medida por unidad de muestra normalizada. No podemos concluir que producen la misma cantidad de ATP. En un ensayo de control respiratorio, la respuesta al bloqueo de ATP sintasa, al desacoplamiento y al bloqueo de transporte electrónico permite definir componentes operacionales. El desacoplador disipa gradiente; no induce una producción máxima de ATP. Usaremos valores sintéticos, no indicadores clínicos ni instrucciones para realizar el ensayo.
+
+| Estado del ensayo | A | B |
+|---|---:|---:|
+| Basal | 100 | 100 |
+| ATP sintasa bloqueada | 40 | 70 |
+| Desacoplado | 150 | 120 |
+| Cadena bloqueada | 15 | 15 |
+
+Las tasas están en pmol O₂/min por unidad normalizada. Denota los cuatro valores $B_0$, $O$, $M$ y $N$, respectivamente. En un modelo operacional, N estima contribución no mitocondrial (se supone constante entre estados); $B_0-N$ es consumo basal mitocondrial. La disminución $B_0-O$ es consumo sensible al bloqueo de ATP sintasa, no ATP medido. El consumo residual tras ese bloqueo, $O-N$, es respiración asociada a fuga y otras conductancias. El máximo observado desacoplado es $M-N$ y la reserva aparente $(M-N)-(B_0-N)=M-B_0$. Se define fracción asociada a ATP:
+
+$$\eta_{OCR}=\frac{B_0-O}{B_0-N}.$$
+
+| Resultado | A | B |
+|---|---:|---:|
+| Basal mitocondrial | 85 | 85 |
+| Asociado a ATP | 60 | 30 |
+| Asociado a fuga | 25 | 55 |
+| Máximo desacoplado | 135 | 105 |
+| Reserva | 50 | 20 |
+| Fracción asociada a ATP | 70,6 % | 35,3 % |
+
+![Consumo basal sintético descompuesto en contribución asociada a ATP, asociada a fuga y residual no mitocondrial, y comparación de máximos totales.](../../../assets/m01/ocr_partition.png){fig-alt="Dos barras basales de 100, con composiciones 60+25+15 y 30+55+15; los máximos totales son 150 y 120."}
+
+En A la resta $100-40=60$, $40-15=25$ y $60+25=85$ recupera exactamente el basal mitocondrial. En B, aunque el basal coincide, la fracción asociada a ATP es menor y el margen de respuesta a demanda aparente es menor. No concluyas que B tiene exactamente la mitad de producción real de ATP, ni que la causa sea una lesión molecular: faltan P/O, sustratos, actividad no mitocondrial y producción glucolítica.
+
+**Controles e interpretación.** Reproduce `respiration_metrics`; comprueba que las dos contribuciones basales suman el basal mitocondrial y que una muestra sin consumo basal mitocondrial no tiene cociente definido. En un ensayo real, verifica fondo sin células, calidad de normalización (número viable y/o proteína), respuesta temporal, estabilidad tras perturbaciones, cantidad de sustrato, temperatura, oxígeno disponible y réplicas biológicas. El consumo en la fase de bloqueo de ATP sintasa se mide bajo condiciones diferentes de potencial y puede sobreestimar la fuga basal; el máximo desacoplado depende de condiciones y puede ser menor que el basal si el ensayo falla o no hay reserva. No obligues a los datos a ajustarse a un patrón ideal. En células inmunes puede haber consumo no mitocondrial importante. Véase [Brand y Nicholls (2011)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3076726/), sección sobre control respiratorio celular. Son estimaciones operacionales, no una medida directa de acoplamiento termodinámico, producción de ATP o diagnóstico.
 
 ### 9. Comparación interdisciplinaria
 Sistemas de no equilibrio, motores moleculares y redes de flujos son problemas físicos y matemáticos. Un modelo económico de transferencias puede compartir balances pero no la fuerza protón-motriz ni la segunda ley como mecanismo directo.
