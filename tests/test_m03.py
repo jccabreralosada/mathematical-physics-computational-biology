@@ -126,6 +126,26 @@ class M03Tests(unittest.TestCase):
         self.assertAlmostEqual(sum(linkage(.2).values()),1)
         self.assertAlmostEqual(bayes(.1,.8,.2),4/13)
         self.assertAlmostEqual(binomial(4,2,.25),.2109375)
+    def test_u05_linkage_and_penetrance(self):
+        peak=linkage_loglik(40,200,.2)
+        self.assertAlmostEqual(peak-linkage_loglik(40,200,.5),38.5489514043515)
+        for r in (.01,.1,.19,.21,.3,.5):
+            self.assertLess(linkage_loglik(40,200,r),peak)
+        self.assertEqual(linkage_loglik(0,200,0),0)
+        self.assertEqual(linkage_loglik(1,200,0),-float("inf"))
+        self.assertAlmostEqual(observed_recombination(.2,.5,1),1/9)
+        self.assertAlmostEqual(observed_recombination(.2,.5,.5),.2)
+        with self.assertRaises(ValueError): observed_recombination(.2,0,0)
+        with self.assertRaises(ValueError): linkage_loglik(201,200,.2)
+        p=[.25,.5,.25]; s=[.05,.1,.8]
+        for present,a in ((True,.2/.2625),(False,.05/.7375)):
+            post=phenotype_posterior(p,s,present)
+            self.assertAlmostEqual(sum(post),1)
+            self.assertAlmostEqual(post[-1],a)
+        self.assertAlmostEqual(phenotype_posterior(p,[positive_rate(x,.9,.05) for x in s])[-1],.6681922196796338)
+        self.assertEqual(phenotype_posterior(p,[.5]*3),p)
+        with self.assertRaises(ValueError): phenotype_posterior(p,[0]*3)
+        with self.assertRaises(ValueError): phenotype_posterior([.4,.4],[.5,.5])
     def test_measurement(self):
         self.assertEqual(amplification(100,1,5),3200)
         self.assertEqual(relative_cq(-2),4)

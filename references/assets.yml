@@ -159,6 +159,10 @@ assets:
     lesson: M03.U05.L01
     source: original, generado mediante scripts/figures_m03.py
     license: pendiente de definición
+  - path: assets/m03/linkage_likelihood.png
+    lesson: M03.U05.L01
+    source: original, generado mediante scripts/figures_m03.py
+    license: pendiente de definición
   - path: assets/m03/pedigree.png
     lesson: M03.U05.L02
     source: original, generado mediante scripts/figures_m03.py

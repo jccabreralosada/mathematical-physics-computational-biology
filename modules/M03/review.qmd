@@ -37,6 +37,9 @@ title: "Repaso y formulario M03"
 - Dilución: $f_n=f_0[(1+m)/2]^n$, m probabilidad de mantenimiento. Calibración C/T: $q=sf+a(1-f)$, fracción invertida $\frac{q-a}{s-a}$ si $s>a$ y q compatible; mezcla molecular $w f_1+(1-w)f_2$.
 - Metilación poblacional ideal: $\dot x=k_+(1-x)-k_-x$, equilibrio $\frac{k_+}{k_++k_-}$.
 - Ligamiento: haplotipos parentales $\frac{1-r}{2}$, recombinantes $\frac{r}{2}$, $0\le r\le\frac{1}{2}$.
+- Testcross independiente: $L(r)\propto r^R(1-r)^{N-R}$; estimación $\hat r=R/N$ restringida a $[0;0,5]$. Recuperación diferencial: $r_{\rm obs}=\frac{ru}{ru+(1-r)v}$ para recuperaciones u y v.
+- Penetrancia: posterior de genotipo g proporcional a $p_gs_g$ con F o $p_g(1-s_g)$ sin F; dividir por suma de pesos. Detector calibrado transforma $s_g$ en $ms_g+a(1-s_g)$, m sensibilidad y a falso positivo.
+- Varianza: $\operatorname{Var}(G+E)=\operatorname{Var}(G)+\operatorname{Var}(E)+2\operatorname{Cov}(G,E)$; una proporción poblacional no es una fracción individual.
 - Bayes: $P(G\mid E)=\frac{P(E\mid G)P(G)}{P(E)}$.
 - Binomial: $P(X=k)=\binom nk p^k(1-p)^{n-k}$, media $np$, varianza $np(1-p)$.
 - Modelo de amplificación: $N_c=N_0(1+E)^c$, y, bajo eficiencias iguales e ideales, cambio relativo $2^{-\Delta\Delta Cq}$. No inferir abundancia sin calibración y controles.

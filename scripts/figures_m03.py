@@ -221,7 +221,7 @@ ax.set(xlabel='Rondas de división',ylabel='Fracción marcada',xticks=rounds,yli
 ax.legend(frameon=False,fontsize=12,loc='center right');ax.grid(alpha=.16)
 fig.tight_layout();finish(fig,'methylation_dilution')
 # Punnett
-fig,ax=canvas(7,5)
+fig,ax=canvas(5.8,4.8)
 for x,l in [(4,'A'),(6,'a')]:ax.text(x,4.22,l,ha='center',weight='bold')
 for y,l in [(3.0,'A'),(1.65,'a')]:ax.text(2.25,y,l,ha='center',weight='bold')
 for x,y,l,c in [(3.15,2.45,'AA',TEAL),(5.15,2.45,'Aa',BLUE),(3.15,1.1,'Aa',BLUE),(5.15,1.1,'aa',GOLD)]:
@@ -231,7 +231,7 @@ ax.text(.8,2.35,'Gametos\ndel otro',ha='center',va='center',fontsize=11)
 ax.text(5,.45,'Genotipos esperados: ¼ AA, ½ Aa, ¼ aa',ha='center',fontsize=12)
 finish(fig,'mendel')
 # pedigree no overlay labels
-fig,ax=canvas(9,4.6)
+fig,ax=canvas(5.8,4.5)
 def person(x,y,kind,fill=False):
     fc=TEAL if fill else 'white'
     if kind=='square':ax.add_patch(Rectangle((x-.32,y-.32),.64,.64,ec=INK,fc=fc,lw=2,zorder=2))
@@ -242,8 +242,18 @@ ax.plot([5,5],[4,2.85],color=INK,lw=1.8);ax.plot([2.1,7.9],[2.85,2.85],color=INK
 for x,l,k,fill in [(2.1,'AA','square',False),(5,'Aa','circle',False),(7.9,'aa','square',True)]:
     ax.plot([x,x],[2.85,2.12],color=INK,lw=1.8);person(x,1.8,k,fill);ax.text(x,1.2,l,ha='center')
 ax.text(3.8,4.55,'Aa',ha='center');ax.text(6.2,4.55,'Aa',ha='center')
-ax.text(5,.55,'Relleno: fenotipo recesivo en este modelo ficticio',ha='center',fontsize=12)
+ax.text(5,.55,'Relleno: fenotipo recesivo\nModelo ficticio',ha='center',fontsize=13)
 finish(fig,'pedigree')
+# Relative likelihood for 40 recombinants among 200 independent offspring.
+r=np.linspace(.001,.5,500)
+rel=np.exp(40*np.log(r/.2)+160*np.log((1-r)/.8))
+fig,ax=plt.subplots(figsize=(5.2,4.2))
+ax.plot(r,rel,color=TEAL,lw=2.6)
+ax.scatter([.2],[1.0],color=BLUE,zorder=3)
+ax.axvline(.2,color=BLUE,ls=':',lw=1.5)
+ax.set(xlim=(0,.5),ylim=(0,1.06),xlabel='Fracción recombinante, r',ylabel='Verosimilitud relativa')
+ax.set_xticks([0,.1,.2,.3,.4,.5])
+ax.grid(alpha=.18);fig.tight_layout();finish(fig,'linkage_likelihood')
 # qPCR model
 x=np.arange(0,19);fig,ax=plt.subplots(figsize=(7.4,4.4))
 for n,c in [(10,TEAL),(100,BLUE)]:ax.plot(x,n*1.8**x,label=f'N₀ = {n}',color=c,lw=2.5)
