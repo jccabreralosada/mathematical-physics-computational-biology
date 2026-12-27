@@ -15,7 +15,7 @@ title: "Herramientas moleculares y proyecto integrador"
 - [PCR, cuantificación y controles moleculares](L01.qmd) (180 min)
 - [CRISPR, evidencia funcional y anotación de genes](L02.qmd) (180 min)
 
-Reconstruye mecanismos, deducciones y controles sin apuntes; contrasta las limitaciones.
+Contrasta cuantificación relativa con eficiencias distintas, cotas de identificación de categorías inciertas y evidencia molecular independiente de función. Reconstruye mecanismos, deducciones y controles sin apuntes; contrasta las limitaciones.
 
 [Resumen](../review.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
 

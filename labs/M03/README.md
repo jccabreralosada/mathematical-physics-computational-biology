@@ -10,3 +10,5 @@ U03: processing equilibrium and flux conservation, two-isoform calibrated signal
 U04: finite-factor 1:1 binding balance, exclusive states, passive dilution, zero-rate memory control, synthetic C/T calibration and molecular mixture. No biological measurements or clinical interpretation.
 
 U05: independent testcross likelihood, differential recovery, three-genotype posterior and binary observation calibration; all examples synthetic, no clinical interpretation.
+
+U06: abstract efficiency-calibrated relative contrast and finite-set classification bounds; compare exact controls and missing categories without biological sequences or intervention design.
