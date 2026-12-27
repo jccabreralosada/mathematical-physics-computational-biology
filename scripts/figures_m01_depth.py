@@ -59,3 +59,24 @@ for eps,color,ls in [(4,"#176d73","-"),(20,"#3176af","--")]:
 a.scatter([.1,.14],[164.98585595341632,117.84703996672594],color="#173746",zorder=3)
 a.set(xlabel="Radio efectivo (nm)",ylabel="Contribución (kJ/mol)",ylim=(0,240))
 a.legend(frameon=False,fontsize=10);a.grid(alpha=.15);save(f,"born_transfer")
+
+# Complete acid equilibria in pure water, same ideal model as the lab.
+import sys
+sys.path.insert(0,str(P.parents[1]/"labs/M01"))
+from model import weak_acid_with_water, weak_acid, pc_chain_pairs, pc_mass
+f,a=plt.subplots(figsize=(5.1,4.0))
+c=np.logspace(-10,-2,220);ka=1e-5
+a.semilogx(c,[-np.log10(weak_acid_with_water(ka,v)) for v in c],color="#176d73",lw=2.6,label="Con agua")
+a.semilogx(c,[-np.log10(weak_acid(ka,v)) for v in c],color="#bb493e",ls="--",lw=2.3,label="Sin agua")
+a.axhline(7,color="#555",ls=":",label="Neutralidad (25 °C)")
+a.set(xlabel="Concentración formal (mol/L)",ylabel="pH ideal",ylim=(3,10.4))
+a.legend(fontsize=10,frameon=False);a.grid(alpha=.17);save(f,"acid_water")
+# Equal masses, independent structural candidates; schematic, not spectra.
+f,a=plt.subplots(figsize=(4.5,4.0));a.set(xlim=(0,1),ylim=(0,1));a.axis("off")
+for i,pair in enumerate(pc_chain_pairs(34,1)):
+    y=.88-i*.18
+    a.text(.06,y," + ".join(f"{n}:{d}" for n,d in pair),ha="left",va="center",fontsize=13,color="#173746")
+    a.annotate("",xy=(.58,.61),xytext=(.43,y),arrowprops={"arrowstyle":"->","color":"#176d73","lw":1.5})
+a.text(.77,.61,f"PC 34:1\n{pc_mass(34,1)[1]:.4f}\nm/z (+1)",ha="center",va="center",fontsize=13,bbox={"boxstyle":"round,pad=.45","fc":"#e8f5f4","ec":"#176d73"})
+a.text(.5,.12,"Misma masa, distinta composición de cadenas",ha="center",fontsize=11)
+save(f,"pc_ambiguity")

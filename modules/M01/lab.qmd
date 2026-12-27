@@ -35,6 +35,11 @@ Cada actividad tiene una celda ejecutable y salidas de control en el notebook. L
 1. Usa `standard_addition` con 0,50 mM de adición, señales 130 y 190, blanco 10 y fracción de muestra 0,20. Verifica sensibilidad 120 u. a./mM y concentración original 5 mM. Repite con 1 mM y señal 250. Comprueba que el estándar externo de pendiente 200 daría 3 mM y explica el error de matriz; prueba blanco erróneo y señal que no crece (modelo inválido).
 2. Usa `born_transfer` con carga unitaria (en unidades elementales), radios efectivos 0,10 y 0,14 nm, permitividades relativas 80 y 4. Verifica costes 165,0 y 117,8 kJ/mol. Prueba medios iguales, sentido inverso, carga cero y carga doble. Comprueba tendencia inversa con radio. Interpreta por qué esos resultados no son predicción de selectividad de un canal ni valores de hidratación medidos.
 
+**Controles cuantitativos U02.**
+
+1. Ejecuta `weak_acid_with_water` para $K_a=10^{-5}$ y $C=0,01;10^{-6};10^{-8};0$ M. Verifica pH 3,507; 6,033; 6,979; 7,000 y compara la cuadrática sin agua. Comprueba carga y masa en cada caso; el blanco recupera neutralidad. No confundas un medio biológico con agua pura.
+2. Ejecuta `pc_chain_pairs(34,1)`: deben aparecer cuatro pares no ordenados en el universo de longitudes indicado. `pc_mass(34,1)` debe devolver 759,577806 Da y 760,585082 de m/z protonado. Compara 34:2, diferencia 2,015650. Explica por qué no se deduce posición *sn*, geometría ni abundancia de una masa. Registra qué evidencia experimental faltaría.
+
 Entrega posterior: notebook ejecutado, cálculos con unidades, comprobaciones y limitaciones. No constituye evaluación formal. Contrasta estructuras en [PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/5793) y rutas en [Reactome](https://reactome.org/content/detail/R-HSA-71403); las observaciones del laboratorio son sintéticas.
 
 [Módulo](index.qmd)

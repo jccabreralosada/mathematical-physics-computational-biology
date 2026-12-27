@@ -15,6 +15,8 @@ title: "Equilibrio y biomoléculas"
 - [Ácidos, bases, equilibrio y tampones](L01.qmd) (150 min)
 - [Química del carbono, carbohidratos y lípidos](L02.qmd) (180 min)
 
+Controles reproducibles: balance completo de un ácido diluido y ambigüedad estructural en una señal lipídica.
+
 [Resumen y fórmulas](../review.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
 
 <!-- study-navigation:start -->

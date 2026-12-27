@@ -18,6 +18,8 @@ Adición estándar con fracción de muestra f: $I-I_b=s_m(fc_0+x)$ y $c_0=(I_0-I
 ## U02
 Equilibrio dinámico no implica ausencia de reacciones. $\mathrm{pH}=-\log_{10}a_{H^+}$; en solución ideal diluida, $\mathrm{pH}=\mathrm{p}K_a+\log_{10}\left(\frac{[A^-]}{[HA]}\right)$. La fracción desprotonada es $\frac{1}{1+10^{pK_a-\mathrm{pH}}}$. Identifica hidroxilo, carboxilo, amino y fosfato; distingue enlaces glucosídicos, lípidos y autoorganización. Un tampón se agota: no extrapoles la fórmula.
 
+Para el ácido monoprótico sin sales, resuelve $h-K_w/h-CK_a/(K_a+h)=0$ con $h>0$; la raíz debe recuperar $\sqrt{K_w}$ al diluir. Para PC diacilo con $n$ carbonos y $d$ dobles enlaces de cadena, la fórmula ideal es $C_{n+8}H_{16+2n-2d}NO_8P$. Masa idéntica no implica estructura idéntica: informa únicamente el nivel respaldado.
+
 ## U03
 Enlace peptídico, plegamiento, nucleótido y enlace fosfodiéster. Proteína no equivale a transcrito. Para estado cuasiestacionario y velocidad inicial, $v=\frac{V_{\max}[S]}{K_m+[S]}$, $K_m=\frac{k_{-1}+k_{cat}}{k_1}$. Comprueba $v(0)=0$, $v(K_m)=\frac{V_{\max}}{2}$ y saturación.
 

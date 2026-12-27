@@ -31,6 +31,8 @@ Material de referencia en desarrollo. No habilita el inicio formal del programa 
 
 En U01, reproduce un caso de calibración con matriz y un modelo electrostático de hidratación; los cálculos no son datos clínicos.
 
+En U02, compara la aproximación de ácido débil con el equilibrio completo y enumera candidatos lipídicos compatibles con una misma masa.
+
 En este módulo se estudia la química normal y modelos sintéticos. Las aplicaciones de enfermedad requieren fisiología, inmunología, fisiopatología, datos y modelos según las puertas del programa.
 
 <!-- study-navigation:start -->
