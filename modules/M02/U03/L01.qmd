@@ -9,7 +9,7 @@ levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M02.U02.L02"]
 objectives: [{"id": "M02.U03.L01.O01", "level": "fundamental", "critical": true, "description": "Relacionar organelos, organización y función"}, {"id": "M02.U03.L01.O02", "level": "rigorous", "critical": false, "description": "Explicar tráfico, motores y modelo de transporte y recambio"}, {"id": "M02.U03.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar evidencia de localización de proteínas"}]
 sources: ["bio2", "klug2006", "hpa_cell"]
-assets: ["assets/m02/organelles.png", "assets/m02/traffic.png"]
+assets: ["assets/m02/organelles.png", "assets/m02/traffic.png", "assets/m02/endosomal_fates.png"]
 labs: ["M02.LAB01"]
 disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
@@ -68,7 +68,7 @@ Una proteína secretada entra al lumen del RE; al brotar vesícula en su membran
 
 Transporte vesicular implica selección de carga, curvatura, escisión, desplazamiento, reconocimiento y fusión. Cubiertas como COPII se asocian típicamente a salida de RE hacia Golgi; COPI a rutas retrógradas/reciclaje y tráfico intra-Golgi; clatrina a determinadas rutas endocíticas y de clasificación. Rab GTPasas y factores de anclaje ayudan a especificidad; SNAREs participan en aproximar y fusionar membranas. La hidrólisis de nucleótidos y trabajo de motores permiten ciclos direccionales; el estado estacionario depende de recambio y regulación, no de una formación irreversible de todos los organelos.
 
-![Ruta vesicular simplificada. Las flechas sólidas muestran el flujo secretor; las discontinuas muestran recuperación y tráfico endocítico. Sus puntas indican el destino de la carga.](../../../assets/m02/traffic.png){fig-alt="RE hacia Golgi por COPII y retorno Golgi hacia RE por COPI en dos carriles separados; Golgi hacia membrana y exterior, membrana hacia endosoma y retorno, endosoma hacia Golgi y lisosoma."}
+![Ruta vesicular simplificada. Las flechas sólidas muestran el flujo secretor; las discontinuas muestran recuperación y tráfico endocítico. Sus puntas indican el destino de la carga.](../../../assets/m02/traffic.png){fig-alt="Ruta vertical RE hacia Golgi por COPII y retorno por COPI en carriles separados; Golgi hacia membrana y exterior, membrana hacia endosoma y retorno, endosoma hacia Golgi y lisosoma."}
 
 La flecha discontinua **Golgi → RE** representa recuperación selectiva de componentes del retículo endoplasmático, como proteínas residentes que llegaron al Golgi y deben regresar; no representa una inversión de toda la secreción. La flecha opuesta RE → Golgi representa la salida anterógrada asociada a COPII. Desde la membrana, la endocitosis dirige carga a endosomas: parte puede reciclarse a la membrana, retornar al Golgi o seguir hacia degradación lisosomal. El esquema omite compartimentos intermedios y no implica que todas las moléculas recorran todas las rutas.
 
@@ -98,9 +98,27 @@ La inmunofluorescencia y microscopía en vivo pueden seguir marcadores de organe
 
 Un macrófago normal fagocita partículas: actina remodela membrana, se internaliza carga y el compartimento madura hacia degradación. Carga derivada puede procesarse y participar en presentación antigénica según contexto; el mecanismo de MHC, linajes y tolerancia se estudiará en B02. Secreción de moléculas señalizadoras depende de tránsito por organelos en rutas pertinentes. Alteraciones de tráfico pueden modificar exposición de proteínas o recambio, pero una asociación clínica necesita fisiopatología específica y evidencias. No deducir lupus, vasculitis o infección a partir de localización de un único marcador.
 
+**Caso aplicado: clasificación de una cohorte endosomal.** Un pulso corto de marcador unido a receptores de superficie, seguido de lavado y seguimiento (pulso-persecución, *pulse-chase*), permite separar la entrada inicial de los destinos de la cohorte. Tomemos 1000 moléculas marcadas ya internalizadas en endosomas al tiempo cero. Supongamos que cada una puede alcanzar de forma irreversible, durante la ventana de observación, un destino de reciclaje o uno de degradación. Definimos $E$ como cantidad endosomal y $C$ y $G$ como cantidades acumuladas que han salido hacia reciclaje y degradación, no concentraciones instantáneas de superficie y lisosoma. Sean $k_c$ y $k_g$ tasas efectivas en min⁻¹, constantes y no negativas. Sin entrada nueva de marcador ni otra pérdida:
+
+$$\frac{dE}{dt}=-(k_c+k_g)E,$$
+$$\frac{dC}{dt}=k_c E,\qquad \frac{dG}{dt}=k_g E.$$
+
+Sumar las tres ecuaciones da derivada cero: $E+C+G=E_0$. Al separar variables de la primera, $E=E_0 e^{-kt}$, con $k=k_c+k_g>0$. Integrar las otras desde cantidades iniciales nulas da
+
+$$C=\frac{k_c}{k}(E_0-E),$$
+$$G=\frac{k_g}{k}(E_0-E).$$
+
+Las probabilidades finales de destino en este modelo son las fracciones $k_c/k$ y $k_g/k$. Si ambas tasas son cero, no hay salida ni reparto definido. No suponemos que una molécula se destruye instantáneamente al entrar en la ruta hacia degradación.
+
+Ejemplo sintético con $k_c=0,12$ min⁻¹ y $k_g=0,08$ min⁻¹: tras 5 min, quedan $1000e^{-1}=367,9$ moléculas de media en endosomas; se acumulan 379,3 hacia reciclaje y 252,8 hacia degradación. Al duplicar ambas tasas, los destinos finales 600 y 400 no cambian, pero a los 5 min quedan sólo 135,3 en endosomas. Al intercambiar tasas, la curva endosomal es idéntica y los destinos se intercambian. Por tanto, medir exclusivamente la desaparición endosomal identifica la suma de tasas, no cada ruta.
+
+![Curvas calculadas para una cohorte de 1000, con tasas 0,12 y 0,08 por minuto. La curva endosomal disminuye; los acumulados de salida crecen hasta 600 y 400.](../../../assets/m02/endosomal_fates.png){fig-alt="E desciende de 1000 a cero; reciclaje y degradación acumulados se aproximan a 600 y 400. El total permanece en 1000."}
+
+**Contraste experimental.** Medir en varios tiempos el marcador accesible de nuevo en superficie y la carga que alcanza compartimentos lisosomales, con marcadores de identidad, ensayo de integridad de carga y control de fotoblanqueo. Calibrar fondo y recuperación, verificar el lavado del marcador exterior y repetir en cultivos independientes. La fluorescencia puede desaparecer por cambio de pH o degradación del fluoróforo sin haber cambiado de compartimento; colocalización no equivale a flujo. La hipótesis de destinos absorbentes es aproximada a tiempos cortos o con un protocolo que registra el primer destino; el reciclaje puede reinternalizar carga. En macrófagos la selección de carga y la maduración del compartimento dependen además del tipo de receptor y partícula; estas tasas ilustrativas no modelan la presentación antigénica ni un paciente.
+
 ### 9. Aplicación interdisciplinaria
 
-Redes de distribución distinguen almacenes, rutas, tasas y stocks. La analogía permite diseñar balances y detectar cuellos de botella, pero la direccionalidad de motores depende de maquinaria, ATP y filamentos; las rutas de una ciudad obedecen otras restricciones. Una arista de un grafo de localización no representa necesariamente un flujo.
+Redes de distribución distinguen almacenes, rutas, tasas y stocks. La analogía permite diseñar balances y detectar cuellos de botella, pero la direccionalidad de motores depende de maquinaria, ATP y filamentos; las rutas de una ciudad obedecen otras restricciones. Una arista de un grafo de localización no representa necesariamente un flujo. Si un almacén tiene 500 paquetes y recibe 100/min, su salida estacionaria debe ser 100/min, sea una o varias rutas. Si dos destinos reciben 60 y 40/min, el stock no revela esa distribución sin medir salidas. La conservación de paquetes se parece a la de un marcador conservado, pero la degradación molecular y la especificidad de motores no tienen equivalencia directa.
 
 ### 10. Lecturas
 
@@ -131,7 +149,7 @@ Una proteína de membrana tiene dominio A luminal en RE y B citosólico. Tras tr
 
 ### 13. Laboratorio
 
-Actividad 7: tiempos de difusión y transporte dirigido, recambio y mapa de tráfico.
+Actividad 7: tiempos de difusión y transporte dirigido, recambio y mapa de tráfico. Reproduce la clasificación de cohorte con los controles U03 del [laboratorio](../lab.qmd), incluidas tasas intercambiadas y balance de marcador.
 
 ### 14. Evaluación formal
 

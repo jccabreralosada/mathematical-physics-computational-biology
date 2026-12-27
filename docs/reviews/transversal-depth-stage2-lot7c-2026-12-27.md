@@ -1,0 +1,17 @@
+# Auditoría transversal — lote 7c, M02 U03 (2026-12-27)
+
+Base main: PR #57 squash cb3562cb4a821bdbff196d6d3d690d028cf7678d; workflow 52092568778 siete jobs satisfactorios, incluido deploy. Pages HTTP 200 en laboratorio M02, encabezado Controles cuantitativos U02, 40,54 y closed_diffusion_step verificados. Sin PR abierto al inicio. Se aplican los criterios de gobierno y revisión transversal; issue #39 no asigna reto adicional a esta unidad.
+
+## Evidencia individual
+
+| ID | Revisión, aplicación y controles |
+|---|---|
+| M02.U03.L01 | Conserva estructura-función, compartimentos, topología, cubiertas, motores, difusión frente a transporte activo, derivación de MSD mono/tridimensional, escala de cruce, recambio y condiciones de validez. Completa caso de pulso-persecución endosomal: define cantidades y diferencia destinos acumulados de cantidades instantáneas, deriva balance cerrado y solución exponencial, caso 1000 moléculas con tasas 0,12 y 0,08 min⁻¹ y salidas a 5 min 367,9/379,3/252,8; intercambio y duplicación de tasas, tasa nula, identificabilidad y controles de fluorescencia, lavado, pH y réplicas. Conecta aplicación inmunológica normal sin interpretación clínica; analogía de inventario con límites. Curva original, esquema celular y mapa de tráfico reajustados para móvil. |
+| M02.U03.L02 | Conserva clases de receptores, transducción, acción de masas, balance de ligando finito, Hill y dinámica de mensajero, fosforilación y retroalimentación. Corrige notación incorrecta K₁/₂ y dos fracciones mal puntuadas. Deriva cinética de unión a ligando libre constante, lavado y estimación de tasas bajo hipótesis; compara misma KD=2 nM con tasas distintas, pulso 2 min 0,2753/0,0739 y lavado 0,1846/0,0682; caso equilibrio, t=0, dominio inválido, balance finito con raíz estable, límites y controles de medición. Distingue ocupación y señal, no extrapola a datos clínicos. Comparación de sensores de primer orden, curva original y esquema vertical de transducción. |
+
+## Materiales y fuentes
+
+- Índices, formulario, laboratorio, README, notebook, código, pruebas, tracker y registro de activos (dos figuras nuevas calculadas y cuatro regeneradas, misma convención de licencia, pendiente de definición). Inspección aislada a 310 px de seis figuras, ajuste de tamaño de etiquetas y dirección de flechas; no equivale a revisión visual del sitio.
+- Cotejo focalizado OpenStax Biology 2e §§4.4–4.5 y 9.1–9.3 (extractos de endomembranas, citoesqueleto, receptores, transducción y respuesta); revisión Ligand binding assays at equilibrium: validation and interpretation (PMC3000649, extracto de cinética y condiciones de equilibrio); NCBI Bookshelf Protein Targeting (NBK576370, extracto sobre cubiertas y fusión SNARE). No se afirma lectura íntegra ni recuperación de capítulos privados de Klug y Essential Cell Biology. Derivaciones, modelos y valores originales, no datos biológicos reales.
+- 132 pruebas locales, 130 satisfactorias y dos omitidas por dependencias ajenas al lote; seis celdas ejecutadas secuencialmente (no kernel Jupyter). Fuente, seguridad, navegación, diff y Pandoc HTML5/MathJax de siete páginas sin delimitadores literales. Quarto y navegador 360/390/768/1280 pendientes de CI.
+- Tras publicación: 130/142 primeras ampliaciones, doce restantes (cuatro M02 y ocho M01). No es cierre académico global ni revisión independiente. V3.1, IDs, horas, objetivos, puertas, evaluación, proyectos, licencias y progreso intactos; M13/M14 no iniciados.

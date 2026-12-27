@@ -33,6 +33,9 @@ title: "Repaso y formulario M02"
 - RC en paralelo: $G=\sum_j g_j$, $V_*=\frac{\sum_j g_j E_j}{G}$ y $\tau=C/G$ si $G>0$; corriente total cero no implica corrientes individuales cero. Euler converge si $0<\Delta t<2\tau$ en modelo lineal.
 - Unión de ligando libre: $\theta=\frac{L}{K_D+L}$.
 - Recambio de primer orden: $x(t)=x_*+(x_0-x_*)e^{-kt}$.
+- Cohorte endosomal: $E=E_0 e^{-kt}$, $k=k_c+k_g>0$; $C=k_c(E_0-E)/k$, $G=k_g(E_0-E)/k$. Conservación $E+C+G=E_0$; medir sólo E no identifica tasas separadas.
+- Cinética de ocupación a ligando libre fijo: $\lambda=k_{\mathrm{on}}L+k_{\mathrm{off}}$, $\theta_* = L/(L+K_D)$ y $\theta=\theta_*+(\theta_0-\theta_*)e^{-\lambda t}$. Tras lavado ideal cae con $k_{\mathrm{off}}$, no necesariamente con la tasa de desaparición de respuesta.
+
 - Crecimiento: $N=N_0e^{(b-d)t}$, duplicación $\frac{\ln 2}{b-d}$ si tasa positiva.
 - Meiosis ideal: $2^n$ combinaciones de origen sin recombinación.
 - Homeostasis diferenciadas: $D_*=\frac{q}{\mu_D}$ con entrada constante.
