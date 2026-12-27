@@ -161,3 +161,35 @@ def pc_mass(total_c,total_db):
     h=16+2*total_c-2*total_db
     neutral=12*(total_c+8)+1.00782503223*h+14.00307400443+8*15.99491461957+30.97376199842
     return neutral,neutral+1.00727646662
+
+def peptide_charge(pH, basic_pka, acidic_pka):
+    """Mean charge (elementary units) of independent, monovalent sites."""
+    finite(pH,*basic_pka,*acidic_pka)
+    return sum(fraction(k,pH) for k in basic_pka)-sum(fraction(pH,k) for k in acidic_pka)
+
+def peptide_pi(basic_pka,acidic_pka):
+    """Zero of the independent-site charge; requires both types of site."""
+    if not basic_pka or not acidic_pka: raise ValueError('both site types required')
+    finite(*basic_pka,*acidic_pka)
+    lo=min(*basic_pka,*acidic_pka)-20
+    hi=max(*basic_pka,*acidic_pka)+20
+    for _ in range(100):
+        mid=lo+(hi-lo)/2
+        if mid==lo or mid==hi: break
+        if peptide_charge(mid,basic_pka,acidic_pka)>0: lo=mid
+        else: hi=mid
+    return lo+(hi-lo)/2
+
+def assay_rate(times,signal,blank,calibration):
+    """OLS slope of paired blank-subtracted signal, in concentration/time."""
+    if not len(times)==len(signal)==len(blank) or len(times)<2:
+        raise ValueError('paired time series required')
+    finite(*times,*signal,*blank,calibration)
+    if calibration<=0 or any(b<=a for a,b in zip(times,times[1:])):
+        raise ValueError('positive calibration and increasing time required')
+    mean=sum(times)/len(times)
+    net=[s-b for s,b in zip(signal,blank)]
+    slope=sum((t-mean)*y for t,y in zip(times,net))/sum((t-mean)**2 for t in times)
+    intercept=sum(net)/len(net)-slope*mean
+    residual=max(abs(y-(intercept+slope*t)) for t,y in zip(times,net))
+    return slope/calibration,residual

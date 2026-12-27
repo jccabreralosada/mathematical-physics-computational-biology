@@ -33,6 +33,8 @@ En U01, reproduce un caso de calibración con matriz y un modelo electrostático
 
 En U02, compara la aproximación de ácido débil con el equilibrio completo y enumera candidatos lipídicos compatibles con una misma masa.
 
+En U03, calcula carga media de péptidos y convierte señal óptica en velocidad inicial, con controles y límites de interpretación.
+
 En este módulo se estudia la química normal y modelos sintéticos. Las aplicaciones de enfermedad requieren fisiología, inmunología, fisiopatología, datos y modelos según las puertas del programa.
 
 <!-- study-navigation:start -->

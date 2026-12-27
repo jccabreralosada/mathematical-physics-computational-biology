@@ -40,6 +40,11 @@ Cada actividad tiene una celda ejecutable y salidas de control en el notebook. L
 1. Ejecuta `weak_acid_with_water` para $K_a=10^{-5}$ y $C=0,01;10^{-6};10^{-8};0$ M. Verifica pH 3,507; 6,033; 6,979; 7,000 y compara la cuadrática sin agua. Comprueba carga y masa en cada caso; el blanco recupera neutralidad. No confundas un medio biológico con agua pura.
 2. Ejecuta `pc_chain_pairs(34,1)`: deben aparecer cuatro pares no ordenados en el universo de longitudes indicado. `pc_mass(34,1)` debe devolver 759,577806 Da y 760,585082 de m/z protonado. Compara 34:2, diferencia 2,015650. Explica por qué no se deduce posición *sn*, geometría ni abundancia de una masa. Registra qué evidencia experimental faltaría.
 
+**Controles cuantitativos U03.**
+
+1. Con `peptide_charge` y `peptide_pi`, calcula DDA, KKA y AAA con los pKa de la lección U03.L01. Comprueba cargas −2,089; +1,909; −0,091 a pH 7 y cero en cada pI. Selecciona signo de la fase estacionaria; explica por qué no se predice recuperación.
+2. Con `assay_rate`, usa tiempos 0, 1, 2 min; señal 0,200, 0,225, 0,250; blanco 0,100, 0,105, 0,110; calibración 0,005 por μM. Recupera 4 μM/min, frente a 5 si ignoras deriva. Extrapola sólo el modelo a 20 mM: competitiva 10,00 y acompetitiva 5,71 μM/min. Perturba el punto final y observa el residuo; interpreta alcance del control y qué evidencia falta.
+
 Entrega posterior: notebook ejecutado, cálculos con unidades, comprobaciones y limitaciones. No constituye evaluación formal. Contrasta estructuras en [PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/5793) y rutas en [Reactome](https://reactome.org/content/detail/R-HSA-71403); las observaciones del laboratorio son sintéticas.
 
 [Módulo](index.qmd)

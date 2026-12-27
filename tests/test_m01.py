@@ -69,3 +69,19 @@ class M01Tests(unittest.TestCase):
         self.assertAlmostEqual(m.pc_mass(34,1)[1]-m.pc_mass(34,2)[1],2.01565006446)
         for fn,args in [(m.weak_acid_with_water,(ka,-1)),(m.pc_mass,(34,-1)),(m.pc_chain_pairs,(34,1.2))]:
             with self.assertRaises(ValueError):fn(*args)
+    def test_u03_charge_and_assay(self):
+        for basic,acidic,charge,pi in [
+            ((8,),(3.1,3.9,3.9),-2.089195819,3.288541960),
+            ((8,10.5,10.5),(3.1,),1.908584530,10.502721056),
+            ((8,),(3.1,),-.090783214,5.55)]:
+            self.assertAlmostEqual(m.peptide_charge(7,basic,acidic),charge,places=8)
+            self.assertAlmostEqual(m.peptide_pi(basic,acidic),pi,places=8)
+            self.assertAlmostEqual(m.peptide_charge(pi,basic,acidic),0,places=7)
+            self.assertAlmostEqual(m.peptide_charge(-100,basic,acidic),len(basic))
+            self.assertAlmostEqual(m.peptide_charge(100,basic,acidic),-len(acidic))
+        rate,residual=m.assay_rate([0,1,2],[.2,.225,.25],[.1,.105,.11],.005)
+        self.assertAlmostEqual(rate,4);self.assertAlmostEqual(residual,0)
+        self.assertAlmostEqual(m.assay_rate([0,1,2],[.2,.225,.25],[0,0,0],.005)[0],5)
+        self.assertGreater(m.assay_rate([0,1,2],[.2,.225,.26],[.1,.105,.11],.005)[1],0)
+        with self.assertRaises(ValueError):m.assay_rate([0,0],[1,2],[0,0],.005)
+        with self.assertRaises(ValueError):m.peptide_pi((),(3.1,))

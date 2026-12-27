@@ -4,3 +4,5 @@ Datos sintéticos, no pacientes. Python 3.11+; model.py depende sólo de bibliot
 U01 controls: synthetic standard addition with matched dilution and known background; ideal Born electrostatic transfer across uniform media. No instrument or real biology data needed.
 
 U02 controls: ideal monoprotic acid charge balance including water; enumerate candidate diacyl phosphatidylcholines and calculate neutral monoisotopic mass and protonated m/z. Synthetic examples only.
+
+U03 controls: independent titratable-site charge/pI and blank-corrected optical initial rate with residuals. Synthetic peptides and assay; do not interpret as actual purification or enzyme measurements.

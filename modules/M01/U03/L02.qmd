@@ -9,7 +9,7 @@ levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M01.U03.L01"]
 objectives: [{"id": "M01.U03.L02.O01", "level": "fundamental", "critical": true, "description": "Derivar Michaelis–Menten y verificar unidades"}, {"id": "M01.U03.L02.O02", "level": "rigorous", "critical": false, "description": "Distinguir catálisis, equilibrio y regulación"}, {"id": "M01.U03.L02.O03", "level": "advanced", "critical": false, "description": "Ajustar datos sintéticos e identificar límites"}]
 sources: ["bio2", "babrahamkinetics", "khanenz"]
-assets: ["assets/m01/kinetics.png", "assets/m01/identifiability.png"]
+assets: ["assets/m01/kinetics.png", "assets/m01/identifiability.png", "assets/m01/assay_progress.png"]
 labs: ["M01.LAB01"]
 disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
@@ -139,6 +139,38 @@ En el estado normal, las enzimas responden a concentraciones, cofactores, pH, mo
 En un experimento normal, la enzima puede medirse por velocidad de aparición de producto con absorbancia, fluorescencia o identificación química. Si absorbancia es proporcional a concentración sólo dentro de cierto rango de calibración, transformar pendiente a velocidad requiere usar dicha calibración, volumen y unidades. Un blanco sin enzima permite detectar reacción espontánea o deriva; un control de sustrato y enzima activos comprueba que el sistema funciona. Una diferencia en señal bruta entre muestras también puede deberse a interferencia óptica, cantidad de células o preparación.
 
 Si proteínas totales difieren, normalizar por masa total genera actividad específica de mezcla, no necesariamente actividad por mol de enzima purificada. Para comparar muestras inmunes se necesita conocer composición de poblaciones y estado de activación normal. El modelo elemental permite plantear qué mediciones distinguirían una reducción en enzima disponible de un cambio en afinidad aparente o en sustrato. No establece el diagnóstico de una enfermedad ni sustituye estudios bioquímicos controlados.
+
+#### Caso trabajado: transformar señal óptica en actividad y discriminar hipótesis
+
+Un ensayo sintético de una enzima soluble sigue un producto que absorbe luz. La pregunta es si una condición experimental que reduce la velocidad a $S=2$ mM es compatible con inhibición competitiva o acompetitiva ideal. Primero convertimos señal a concentración; no inferimos actividad de una intensidad aislada.
+
+A longitud de onda y recorrido óptico fijos, un calibrado lineal de producto tiene pendiente $c_A=0,005$ unidades de absorbancia por μM. Se supone que ese rango fue verificado, que el producto es la única contribución variable salvo el blanco y que la estequiometría es un producto por sustrato. Los datos de ejemplo a 2 mM son:
+
+| Tiempo (min) | Condición tratada | Blanco sin enzima |
+|---:|---:|---:|
+| 0 | 0,200 | 0,100 |
+| 1 | 0,225 | 0,105 |
+| 2 | 0,250 | 0,110 |
+
+La señal neta tiene pendiente $0,020$ por min, no $0,025$. En una recta con intercepto libre, si $y_i=A_i-A_{b,i}$, las ecuaciones de mínimos cuadrados (derivar la suma de residuos cuadrados con respecto a intercepto y pendiente) dan
+
+$$m=\frac{\sum_i(t_i-\bar t)y_i}{\sum_i(t_i-\bar t)^2},\qquad
+v=\frac{m}{c_A}.$$
+
+Por tanto $v=4$ μM/min; ignorar la deriva del blanco habría dado 5, un exceso del 25 %. Para concentraciones de sustrato inicial 2 mM, los 8 μM de producto de la ventana de 2 min representan 0,4 % de conversión atribuida a la enzima; una pequeña conversión es necesaria pero no suficiente para régimen inicial. Revisa también transitorio, linealidad, consumo no enzimático y estabilidad del reactivo. El intercepto neto no se interpreta como producto recién formado.
+
+![Absorbancias simuladas a tres tiempos: muestra tratada, blanco sin enzima y señal neta. La pendiente neta es menor que la pendiente bruta.](../../../assets/m01/assay_progress.png){fig-alt="Tres rectas con pendientes 0,025, 0,005 y 0,020 por minuto; la diferencia entre las dos primeras da la señal neta."}
+
+La referencia sin tratamiento tiene $V_{max}=12$ μM/min y $K_M=2$ mM. Si $\alpha=2,\alpha'=1$ (competitiva) o $\alpha=1,\alpha'=2$ (acompetitiva), ambas dan 4 a 2 mM, pero divergen a 20 mM:
+
+| Sustrato (mM) | Referencia | Competitiva | Acompetitiva |
+|---:|---:|---:|---:|
+| 2 | 6,00 | 4,00 | 4,00 |
+| 20 | 10,91 | 10,00 | 5,71 |
+
+Las tres últimas columnas son predicciones μM/min. Con igual calibración y deriva, a 20 mM una pendiente bruta de 0,055/min correspondería a 10 μM/min, compatible con competitiva en este ejemplo. Una de 0,03357/min correspondería a 5,71, compatible con acompetitiva. Son alternativas de diseño, no observaciones de un fármaco. Un resultado intermedio o un patrón de residuos exige más modelos y datos; la clasificación no se demuestra mediante dos puntos.
+
+**Controles.** Usa `assay_rate` en el notebook para estimar pendiente y residuo máximo. Repite blanco por condición y por concentración, controla temperatura/pH, calibración en la misma matriz y cantidad de enzima; verifica linealidad temporal, proporcionalidad con enzima, replicación y ausencia de interferencia óptica del tratamiento. Un blanco sin sustrato puede detectar señal independiente de la reacción. Si al agregar tiempo la curva se desvía de recta, recorta la ventana sólo por evidencia del régimen (no para obtener una hipótesis deseada). El [Assay Guidance Manual, Basics of Enzymatic Assays for HTS](https://www.ncbi.nlm.nih.gov/books/NBK92007/) explica cómo seleccionar experimentalmente una ventana inicial. La tasa estimada no cuantifica por sí sola proteína activa ni identifica un mecanismo molecular.
 
 ### 9. Aplicación interdisciplinaria
 Saturaciones se observan en modelos de tráfico, economía y transporte; una función hiperbólica similar no significa que exista un complejo enzima-sustrato. Contrastar unidades, conservación y mecanismos.
