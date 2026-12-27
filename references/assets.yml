@@ -1,4 +1,12 @@
 assets:
+  - path: assets/m01/standard_addition.png
+    lesson: M01.U01.L01
+    source: original, generado mediante scripts/figures_m01_depth.py
+    license: pendiente de definición
+  - path: assets/m01/born_transfer.png
+    lesson: M01.U01.L02
+    source: original, generado mediante scripts/figures_m01_depth.py
+    license: pendiente de definición
   - path: assets/m01/polarity.png
     lesson: M01.U01.L02
     source: original, generado mediante scripts/figures_m01.py

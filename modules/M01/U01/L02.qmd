@@ -9,7 +9,7 @@ levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M01.U01.L01"]
 objectives: [{"id": "M01.U01.L02.O01", "level": "fundamental", "critical": true, "description": "Explicar Lewis, geometría y polaridad"}, {"id": "M01.U01.L02.O02", "level": "rigorous", "critical": false, "description": "Relacionar interacciones con agua y estructura"}, {"id": "M01.U01.L02.O03", "level": "advanced", "critical": false, "description": "Explicar límites del modelo de enlace"}]
 sources: ["chem2", "bio2"]
-assets: ["assets/m01/polarity.png", "assets/m01/energy_well.png"]
+assets: ["assets/m01/polarity.png", "assets/m01/energy_well.png", "assets/m01/born_transfer.png"]
 labs: ["M01.LAB01"]
 disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
@@ -137,6 +137,33 @@ Un ion Na⁺ y uno K⁺ tienen la misma carga pero tamaños e hidratación difer
 
 Para un anticuerpo normal y su antígeno, la forma del sitio de unión, las cargas locales, el desplazamiento de agua y la movilidad conformacional contribuyen a la energía libre de asociación. Un ensayo que detecta unión no necesariamente mide una constante de equilibrio: tiempos de incubación, superficies y multivalencia afectan la respuesta. M02 y B02 establecerán estructuras y contextos funcionales antes de discutir enfermedad. Los fundamentos de fuerzas son útiles para proponer hipótesis, no para sustituir esas mediciones.
 
+**Caso cuantitativo: coste electrostático de transferir un ion a otro medio.** Para pasar de la hidratación a una hipótesis física comprobable, aproximamos un ion como una esfera de radio efectivo $a$ y carga total $q=ze$ distribuida sobre su superficie. El medio exterior es un continuo homogéneo, lineal, de permitividad $\varepsilon_0\varepsilon_r$. No es un modelo atómico de un canal: sólo aísla la contribución electrostática de polarización.
+
+Imaginemos cargar gradualmente la esfera desde carga cero, manteniendo radio y medio. Con carga provisional $q'$, el potencial superficial es
+
+$$\phi(q')=\frac{q'}{4\pi\varepsilon_0\varepsilon_r a}.$$
+
+Agregar una cantidad diferencial de carga $dq'$ requiere trabajo $\phi(q')dq'$. Integrar de 0 a q produce el trabajo reversible electrostático en este modelo:
+
+$$W(q)=\frac{q^2}{8\pi\varepsilon_0\varepsilon_r a}.$$
+
+El factor un medio proviene de que el potencial aumenta durante la carga; no es la energía de interacción de dos iones. Multiplicamos por $N_A$ y restamos el medio de origen 1 al de destino 2:
+
+$$\Delta G_{\rm elec}=\frac{N_A z^2e^2}{8\pi\varepsilon_0 a}\left(\frac{1}{\varepsilon_2}-\frac{1}{\varepsilon_1}\right).$$
+
+Esta contribución del modelo de Born tiene unidades J/mol (convertir a kJ/mol dividiendo por 1000); no es la energía libre total de transferencia, que se estudiará en U04. Con aproximaciones $\varepsilon_1=80$ y $\varepsilon_2=4$ (medio hipotético poco polarizable), $|z|=1$:
+
+| Radio efectivo ilustrativo (nm) | ΔG electrostática (kJ/mol) |
+|---:|---:|
+| 0,10 | +165,0 |
+| 0,14 | +117,8 |
+
+Para el radio menor, el coste es mayor por el factor inverso de radio. Con radios idénticos, un catión y un anión de igual magnitud de carga dan el mismo término; el modelo no distingue hidratación real de cationes y aniones. Si la carga se duplica, el coste se cuadruplica; si los medios son iguales, se anula; al invertir sentido de transferencia, cambia el signo.
+
+![Curvas de transferencia electrostática calculadas para un medio de origen 80 y destinos 4 y 20, con carga unitaria y radios efectivos ilustrativos.](../../../assets/m01/born_transfer.png){fig-alt="Coste positivo decreciente al aumentar el radio; la curva para permitividad destino 4 queda por encima de la de 20. No son datos experimentales."}
+
+**Interpretación en un canal normal.** Este cálculo permite entender por qué la pérdida de hidratación puede resultar costosa, pero no demuestra selectividad Na⁺/K⁺: ni los radios elegidos son mediciones de esos iones ni la permitividad del interior de la proteína es una constante universal. Un canal puede compensar el coste con interacciones de coordinación; geometría, fluctuaciones, apantallamiento por otros iones y energía del agua modifican el resultado. Para contrastar una hipótesis comparar permeabilidad medida bajo concentraciones y voltajes controlados, medir o normalizar número de canales y evaluar estructura y función por separado. No convertir el coste de Born en una tasa de transporte. Un modelo de solvente explícito o datos de hidratación puede mostrar fallos del continuo. El desarrollo del modelo se consulta en [Tokmakoff, §6.3](https://chem.libretexts.org/Bookshelves/Biological_Chemistry/Concepts_in_Biophysical_Chemistry_%28Tokmakoff%29/01%3A_Water_and_Aqueous_Solutions/06%3A_Electrical_Properties_of_Water_and_Aqueous_Solutions/6.03%3A_Free_Energy_of_Ions_in_Solution).
+
 ### 9. Comparación interdisciplinaria
 En física, el modelo de cargas puntuales es el de Coulomb. Los análogos en redes sociales con una fuerza de atracción no son potenciales electrostáticos medidos y no deben interpretarse como tales.
 
@@ -174,7 +201,7 @@ NH₃: $5+3=8$ electrones; tres enlaces consumen seis, restan dos no enlazantes.
 </details>
 
 ### 13. Laboratorio
-Inspecciona el esquema de polaridad y reproduce sus cálculos vectoriales con calculadora. No modela una nube electrónica o un experimento.
+Inspecciona el esquema de polaridad y reproduce los cálculos vectoriales. En los controles U01 del [laboratorio](../lab.qmd), contrasta el modelo de transferencia de Born con radios, cargas y permitividades diferentes; no modela una nube electrónica ni un canal real.
 
 ### 14. Evaluación
 Justificar estructura, carga y geometría; explicar límite del modelo. Sin banco formal público.

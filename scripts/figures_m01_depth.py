@@ -13,7 +13,7 @@ def save(fig,name):
 def plot():
     fig,ax=plt.subplots(figsize=(6.5,3.5));ax.grid(alpha=.18);return fig,ax
 # Dimensionless harmonic and Morse model, not data; r/r0.
-f,a=plot();x=np.linspace(.65,2.15,300);u=(1-np.exp(-3*(x-1)))**2-1
+f,a=plt.subplots(figsize=(5.3,4.1));a.grid(alpha=.18);x=np.linspace(.65,2.15,300);u=(1-np.exp(-3*(x-1)))**2-1
 a.plot(x,u,color="#176d73",lw=2.6,label="Potencial con disociación")
 xlocal=np.linspace(.78,1.23,70);a.plot(xlocal,-1+9*(xlocal-1)**2,"--",color="#b77b20",lw=2.4,label="Aproximación local")
 a.scatter([1],[-1],color="#173746",zorder=4);a.set(xlabel="Separación relativa r/r₀", ylabel="Energía relativa U/D",ylim=(-1.15,2.3));a.axhline(0,color="#999",ls=":");a.legend(fontsize=10)
@@ -35,3 +35,27 @@ for ph,c,ls in [(0,"#3176af","--"),(.5,"#176d73","-"),(1,"#bb493e",":")]:
     a.plot(1000*psi,(-R*T*np.log(10)*ph+F*psi)/1000,color=c,lw=2.4,ls=ls,label=f"ΔpH = {ph:g}")
 a.axhline(0,color="#666",lw=1);a.set(xlabel="Δψ matriz − exterior (mV)",ylabel="Δμ H⁺ (kJ/mol)");a.legend(fontsize=10,loc="upper left")
 save(f,"proton_energy")
+
+# Standard additions at matched matrix and dilution (synthetic).
+f,a=plt.subplots(figsize=(5.4,4.2))
+x=np.linspace(-1,0,100)
+a.plot(x,120*(1+x),color="#176d73",lw=2,ls=":",label="Extrapolación")
+x=np.linspace(0,1.05,100)
+a.plot(x,120*(1+x),color="#176d73",lw=2.3,label="Adición estándar")
+a.scatter([0,.5,1],[120,180,240],color="#176d73",zorder=3)
+x=np.linspace(0,1.05,100)
+a.plot(x,200*x,color="#3176af",ls="--",lw=2.1,label="Externa (referencia)")
+a.axhline(0,color="#555",lw=1)
+a.axvline(0,color="#555",lw=1,ls=":")
+a.scatter([-1],[0],color="#173746",zorder=4)
+a.set(xlabel="Estándar añadido (mM)",ylabel="Señal corregida (u. a.)",xlim=(-1.12,1.1),ylim=(-12,260))
+a.legend(frameon=False,fontsize=10);a.grid(alpha=.15);save(f,"standard_addition")
+# Ideal Born contribution for illustrative radii, not measured ion data.
+f,a=plt.subplots(figsize=(5.4,4.2))
+r=np.linspace(.075,.25,200)
+factor=8.9875517923e9*1.602176634e-19**2*6.02214076e23/(2*r*1e-9*1000)
+for eps,color,ls in [(4,"#176d73","-"),(20,"#3176af","--")]:
+    a.plot(r,factor*(1/eps-1/80),color=color,ls=ls,lw=2.4,label=f"Destino: εᵣ = {eps}")
+a.scatter([.1,.14],[164.98585595341632,117.84703996672594],color="#173746",zorder=3)
+a.set(xlabel="Radio efectivo (nm)",ylabel="Contribución (kJ/mol)",ylim=(0,240))
+a.legend(frameon=False,fontsize=10);a.grid(alpha=.15);save(f,"born_transfer")

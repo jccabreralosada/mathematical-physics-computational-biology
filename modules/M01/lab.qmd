@@ -30,6 +30,11 @@ Cada actividad tiene una celda ejecutable y salidas de control en el notebook. L
 7. **Capacidad y especiación.** Con concentraciones totales 0,020 y 0,100 M a $\mathrm{pH}=\mathrm{p}K_{a}$, calcula capacidades 0,01151 y 0,05756 M/unidad pH. Para aminoácido con pKa 2 y 10, a pH 6 obtén las fracciones aproximadamente 0,00010; 0,99980; 0,00010. Verifica que suman uno y la carga media es cero. Cambia pH a 2 y 10 y explica la diferencia. El algoritmo escala los pesos antes de elevar a 10 para evitar desbordamiento.
 8. **Transitorio y energía.** Para $k1=2$ mM⁻¹s⁻¹, $k-1=1$ s⁻¹, kcat=3 s⁻¹ y sustrato fijo 3 mM, evalúa ES/Et a 0, 0,1, 0,3 y 1 s; se acerca a 0,6. Compara energía para $Q=0,01$, 1 y 10 con energía estándar +5 kJ/mol a 298 K. En el balance $u=6$ μmol/min, $k=3$ min⁻¹, x inicial cero, el estacionario es 2 μmol y a $t=1$ min $x\approx 1,9004$ μmol. Verifica signo, unidades y límites. Estos ejercicios usan las fórmulas derivadas en U02–U04, no modelos validados para una muestra real.
 
+**Controles cuantitativos U01.** Datos sintéticos, sin reactivos ni paquetes de terceros.
+
+1. Usa `standard_addition` con 0,50 mM de adición, señales 130 y 190, blanco 10 y fracción de muestra 0,20. Verifica sensibilidad 120 u. a./mM y concentración original 5 mM. Repite con 1 mM y señal 250. Comprueba que el estándar externo de pendiente 200 daría 3 mM y explica el error de matriz; prueba blanco erróneo y señal que no crece (modelo inválido).
+2. Usa `born_transfer` con carga unitaria (en unidades elementales), radios efectivos 0,10 y 0,14 nm, permitividades relativas 80 y 4. Verifica costes 165,0 y 117,8 kJ/mol. Prueba medios iguales, sentido inverso, carga cero y carga doble. Comprueba tendencia inversa con radio. Interpreta por qué esos resultados no son predicción de selectividad de un canal ni valores de hidratación medidos.
+
 Entrega posterior: notebook ejecutado, cálculos con unidades, comprobaciones y limitaciones. No constituye evaluación formal. Contrasta estructuras en [PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/5793) y rutas en [Reactome](https://reactome.org/content/detail/R-HSA-71403); las observaciones del laboratorio son sintéticas.
 
 [Módulo](index.qmd)

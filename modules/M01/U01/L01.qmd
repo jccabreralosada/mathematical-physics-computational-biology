@@ -9,7 +9,7 @@ levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: []
 objectives: [{"id": "M01.U01.L01.O01", "level": "fundamental", "critical": true, "description": "Conservar átomos y carga; calcular cantidad y concentración"}, {"id": "M01.U01.L01.O02", "level": "rigorous", "critical": false, "description": "Interpretar isótopos y señal instrumental"}, {"id": "M01.U01.L01.O03", "level": "advanced", "critical": false, "description": "Distinguir medida directa de inferencia"}]
 sources: ["chem2", "pubchemglucose", "vega2020"]
-assets: []
+assets: ["assets/m01/standard_addition.png"]
 labs: ["M01.LAB01"]
 disease_gates: []
 review: {"academic": "pending", "technical": "pending", "accessibility": "pending"}
@@ -83,7 +83,7 @@ $$q=Ze-n_e e=(Z-n_e)e.$$
 
 Así $Na^+$ ($Z=11$) tiene $n_e=10$; $Cl^-$ ($Z=17$) tiene 18. No significa que un núcleo haya perdido protones.
 
-El mol contiene exactamente $N_A=6.02214076\times10^{23}$ entidades especificadas. Si cada mol tiene masa $M$, la proporcionalidad da $m=nM$ y, despejando:
+Un mol contiene exactamente $6.02214076\times10^{23}$ entidades especificadas; la constante de Avogadro es ese número en mol⁻¹. Si cada mol tiene masa $M$, la proporcionalidad da $m=nM$ y, despejando:
 
 $$n=\frac m M,\qquad N=nN_A,\qquad c=\frac n V.$$
 
@@ -91,7 +91,7 @@ Con $n$ en mol y $V$ en litros, $c$ tiene unidades mol/L (M). Para diluir sin p�
 
 La media isotópica de un elemento es una media ponderada. Si $f_i$ es la fracción de átomos del isótopo de masa $m_i$ y $\sum_i f_i=1$, una muestra de $N$ átomos tiene masa total $\sum_i (N f_i)m_i$; al dividir entre $N$, $\bar m=\sum_i f_i m_i$. Las fracciones no son porcentajes: 1% es 0,01.
 
-La reacción $CH_4+2O_2\rightarrow CO_2+2H_2O$ conserva C, H y O porque los vectores de conteo a ambos lados son (1,4,4). Los coeficientes, no los subíndices, se ajustan al balancear. Este principio anticipa las matrices estequiométricas del metabolismo.
+La reacción $CH_4+2O_2\rightarrow CO_2+2H_2O$ conserva C, H y O porque los vectores de conteo a ambos lados son $(1,4,4)$. Los coeficientes, no los subíndices, se ajustan al balancear. Este principio anticipa las matrices estequiométricas del metabolismo.
 
 **Cómo balancear una reacción desde cero.** Para $aCH_4+bO_2\rightarrow cCO_2+dH_2O$, igualamos por separado cada elemento: C exige $a=c$; H exige $4a=2d$; O exige $2b=2c+d$. Elegimos $a=1$ (escala arbitraria), entonces $c=1$, $d=2$ y $2b=4$, es decir $b=2$. Sustituimos para comprobar los recuentos. Se aplica igual a ecuaciones iónicas, pero se exige también conservar la carga: $H^++OH^-\rightarrow H_2O$ tiene carga total cero y conserva H y O. Las cantidades molares siguen las mismas proporciones. Si un mol de metano reacciona con sólo un mol de oxígeno, este último es el reactivo limitante: la extensión máxima de reacción es $\frac{1}{2}$ mol, se forman 0,5 mol de CO₂ y sobra 0,5 mol de metano en el modelo de conversión completa, sin reacciones paralelas.
 
@@ -141,6 +141,26 @@ Imagine una muestra en la que el compuesto neutro tiene masa exacta monoisotópi
 
 Un espectro contiene señales en m/z e intensidad. En cromatografía acoplada también se incorpora tiempo de retención. Para cuantificar, se necesita relacionar respuesta con cantidad mediante estándares: un modelo sencillo es $I=a c+b$. Aquí $a$ tiene unidades de intensidad por concentración y $b$ intensidad residual del blanco. Si $a=200$ unidades/mM, $b=10$ y la señal es 410, se estima $\frac{410-10}{200}=2$ mM **sólo** en el rango de calibración, con matriz y condiciones adecuadas. Si cambia la eficiencia de ionización, dos cantidades iguales pueden dar señales distintas. Blanco, estándar interno, réplicas y verificación de linealidad preceden a comparaciones. M13 desarrollará identificación y cuantificación con incertidumbre; M01 establece la diferencia entre cantidad de sustancia, observable y estimando [@vega2020, pp. 83–85].
 
+**Caso aplicado: recuperación de concentración con adición estándar.** Una mezcla de metabolitos de un cultivo normal puede atenuar la señal de un analito respecto de los estándares preparados en disolvente puro. Supongamos que queremos estimar la concentración de glucosa en un medio sintético, y que ya verificamos identidad de la especie mediante un estándar. Trabajamos en mM y mL: conservando cantidad y usando el mismo volumen final, preparamos tres alícuotas de 2,00 mL con volumen final 10,00 mL. Agregamos a cada una 0, 0,50 o 1,00 mL de estándar de glucosa 10 mM, completando con disolvente; así la fracción de muestra original es siempre 0,20 y las concentraciones añadidas $x$ son 0, 0,50 y 1,00 mM. La concentración original desconocida es $c_0$.
+
+En el modelo lineal, con fondo instrumental conocido $I_b$ y sensibilidad en matriz $s_m$,
+
+$$I-I_b=s_m(0,20c_0+x).$$
+
+La pendiente respecto a $x$ es $s_m$. La ordenada del gráfico corregido por fondo es $s_m(0,20c_0)$. Si se mantiene la misma matriz, el corte extrapolado con el eje horizontal es $-0,20c_0$.
+
+| Añadido $x$ (mM) | Señal $I$ (u. a.) |
+|---:|---:|
+| 0 | 130 |
+| 0,50 | 190 |
+| 1,00 | 250 |
+
+Con blanco de 10 u. a., pendiente $(250-130)/(1-0)=120$ u. a./mM. El punto medio verifica el modelo: 130+60=190. En la alícuota sin adición, $(130-10)/120=1,00$ mM; corregir la dilución da 5,00 mM en la muestra original. Si se usara la pendiente en disolvente puro, 200 u. a./mM, se obtendría 3,00 mM: error relativo −40 % pese a medir correctamente la señal. En moles, la alícuota original de 2 mL contiene $0,005$ mol/L por 0,002 L, es decir 10 µmol; los 10 mL finales contienen los mismos 10 µmol antes de añadir estándar.
+
+![Curvas calculadas de calibración externa y adición estándar. Eje horizontal: estándar agregado en mezcla final; señal corregida por blanco. La extrapolación negativa identifica la concentración diluida de muestra.](../../../assets/m01/standard_addition.png){fig-alt="La recta de adición estándar de pendiente 120 pasa por 120, 180 y 240 unidades a 0, 0,5 y 1 mM; cruza el eje horizontal en −1 mM. La referencia externa de pendiente 200 pasa por cero."}
+
+**Controles e interpretación.** El fondo de 10 se supone conocido de un blanco adecuado; una interferencia aditiva desconocida que se superpone a la señal no se separa con este método. Mantener el volumen final y las alícuotas de muestra, corregir blanco, comprobar linealidad con más adiciones, recuperación de una cantidad conocida y réplicas independientes; usar identidad, tiempo de retención y estándar interno cuando proceda. El tercer punto comprueba consistencia en el ejemplo sin ruido, no demuestra precisión ni linealidad universal. Si el estándar no responde como el analito nativo o cambia la matriz al añadirlo, falla el modelo. Las cifras son inventadas para contrastar método externo y adición estándar; no son valores clínicos ni resultados experimentales. Consulta [Harvey, Analytical Chemistry 2.1, §5.3](https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_by_David_Harvey/Analytical_Chemistry_2.1_%28Harvey%29/05%3A_Standardizing_Analytical_Methods/5.03%3A_Determining_the_Sensitivity).
+
 ### 9. Aplicación interdisciplinaria
 
 Un balance de masa es análogo a un balance de inventario (entradas − salidas = cambio de cantidad). En economía se conservan unidades contables definidas, no átomos; el mecanismo físico es distinto.
@@ -183,7 +203,7 @@ Para $2H_2+O_2\to2H_2O$, los límites son $\frac{0,30}{2}=0,15$ y $\frac{0,20}{1
 </details>
 
 ### 13. Laboratorio
-Usa el ejercicio de soluciones e identificación de unidades del [laboratorio](../lab.qmd) y repite con 25 mL. No se requieren reactivos.
+Usa el ejercicio de soluciones e identificación de unidades del [laboratorio](../lab.qmd) y repite con 25 mL. Ejecuta los controles U01 de adición estándar, balance de cantidad, blanco y pendiente. No se requieren reactivos.
 
 ### 14. Evaluación
 Se evalúan conservación de átomos y carga, unidades e interpretación de mediciones; las preguntas formales permanecen privadas.

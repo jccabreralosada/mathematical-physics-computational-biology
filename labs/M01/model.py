@@ -108,3 +108,21 @@ def approach_steady_state(t,inp,k,x0):
     if t<0 or inp<0 or k<=0 or x0<0: raise ValueError('invalid flow parameters')
     x,_=steady_state(inp,k)
     return x+(x0-x)*math.exp(-k*t)
+
+def standard_addition(added, unspiked, spiked, blank, sample_fraction):
+    """Two-point linear standard addition at matched final volume."""
+    finite(added,unspiked,spiked,blank,sample_fraction)
+    if added<=0 or not 0<sample_fraction<=1 or unspiked<blank or spiked<=unspiked:
+        raise ValueError('invalid calibration observations')
+    slope=(spiked-unspiked)/added
+    return slope,(unspiked-blank)/(slope*sample_fraction)
+
+def born_transfer(z,radius_nm,eps_from,eps_to):
+    """Electrostatic continuum transfer contribution, kJ/mol."""
+    finite(z,radius_nm,eps_from,eps_to)
+    if min(radius_nm,eps_from,eps_to)<=0:
+        raise ValueError('positive radius and permittivities required')
+    k=8.9875517923e9
+    e=1.602176634e-19
+    avogadro=6.02214076e23
+    return k*(z*e)**2*avogadro/(2*radius_nm*1e-9*1000)*(1/eps_to-1/eps_from)
