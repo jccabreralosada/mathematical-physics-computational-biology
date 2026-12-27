@@ -149,6 +149,18 @@ class M03Tests(unittest.TestCase):
     def test_measurement(self):
         self.assertEqual(amplification(100,1,5),3200)
         self.assertEqual(relative_cq(-2),4)
+    def test_u06_calibration_and_classification(self):
+        self.assertAlmostEqual(relative_cq_calibrated(3,1,.8,.95),1.8**3/1.95)
+        self.assertAlmostEqual(relative_cq_calibrated(3,1,1,1),relative_cq(-2))
+        self.assertEqual(relative_cq_calibrated(2,2,.8,.8),1)
+        self.assertEqual(relative_cq_calibrated(0,0,.8,.95),1)
+        with self.assertRaises(ValueError): relative_cq_calibrated(1,1,0,.95)
+        self.assertEqual(classification_bounds(25,15,100),(.25,.4))
+        self.assertEqual(classification_bounds(30,5,100),(.3,.35))
+        self.assertEqual(classification_bounds(20,0,100),(.2,.2))
+        self.assertEqual(classification_bounds(0,100,100),(0,1))
+        with self.assertRaises(ValueError): classification_bounds(90,15,100)
+        with self.assertRaises(ValueError): classification_bounds(0,0,0)
     def test_notebook(self):
         nb=json.loads((Path(__file__).parents[1]/"labs/M03/M03.ipynb").read_text())
         self.assertEqual(sum(c["cell_type"]=="code" for c in nb["cells"]),7)

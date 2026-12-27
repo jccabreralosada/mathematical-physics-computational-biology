@@ -272,3 +272,15 @@ def amplification(initial, efficiency, cycles):
 
 def relative_cq(delta_delta):
     return 2**(-delta_delta)
+
+def relative_cq_calibrated(dt, dr, et, er):
+    """Abstract normalized ratio with constant calibrated efficiencies."""
+    if not all(isfinite(v) for v in (dt,dr,et,er)) or not (0 < et <= 1 and 0 < er <= 1):
+        raise ValueError("Contrastes o eficiencias inválidos")
+    return exp(dt*log1p(et)-dr*log1p(er))
+
+def classification_bounds(b, uncertain, total):
+    """Finite-set bounds assuming classifications outside uncertain are correct."""
+    if not all(isinstance(v,int) for v in (b,uncertain,total)) or total <= 0 or min(b,uncertain)<0 or b+uncertain>total:
+        raise ValueError("Conteos inválidos")
+    return b/total, (b+uncertain)/total

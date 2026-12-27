@@ -42,7 +42,8 @@ title: "Repaso y formulario M03"
 - Varianza: $\operatorname{Var}(G+E)=\operatorname{Var}(G)+\operatorname{Var}(E)+2\operatorname{Cov}(G,E)$; una proporción poblacional no es una fracción individual.
 - Bayes: $P(G\mid E)=\frac{P(E\mid G)P(G)}{P(E)}$.
 - Binomial: $P(X=k)=\binom nk p^k(1-p)^{n-k}$, media $np$, varianza $np(1-p)$.
-- Modelo de amplificación: $N_c=N_0(1+E)^c$, y, bajo eficiencias iguales e ideales, cambio relativo $2^{-\Delta\Delta Cq}$. No inferir abundancia sin calibración y controles.
+- Cotas de identificación para b observaciones B, u inciertas y n total: $[b/n;(b+u)/n]$ si el resto está clasificado correctamente. No es intervalo de confianza.
+- Modelo de amplificación: $N_c=N_0(1+E)^c$, y, bajo eficiencias iguales e ideales, cambio relativo $2^{-\Delta\Delta Cq}$. Para eficiencias diferentes, $Q=\frac{(1+E_T)^{d_T}}{(1+E_R)^{d_R}}$, con contrastes B menos A de Cq; respuesta constante por ensayo y referencia estable. No inferir abundancia sin calibración y controles.
 
 ## Repaso activo
 

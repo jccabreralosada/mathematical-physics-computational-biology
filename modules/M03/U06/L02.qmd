@@ -48,13 +48,24 @@ CRISPR designa arreglos repetitivos y espaciadores presentes en sistemas de defe
 Si un producto proteico participa en proceso normal, una perturbación puede modificar abundancia o actividad; medir fenotipo antes/después y comparar con controles ayuda a evaluar su papel. Perturbar secuencia en una CDS puede alterar marco, pero también quedar sin cambio o afectar procesamiento. Una perturbación de regulación puede cambiar expresión sin cortar ADN. La identidad de secuencia objetivo y el estado real de los productos deben verificarse independientemente. La inferencia se complica por cambios no previstos, respuestas a daño, compensación, población mixta y selección de células. Los controles conceptuales incluyen comparación apropiada sin perturbación objetivo y evidencia independiente del mecanismo; un solo ensayo no demuestra causalidad. Rescate de función en investigación, cuando es posible y seguro, aporta evidencia adicional, pero puede alterar dosis o introducir artefactos. No se dan procedimientos experimentales.
 
 ### 4. Fracción de resultados e incertidumbre
-Se considera un ejemplo ficticio de clasificación de lecturas donde 60 son clase A conservada, 25 B alterada y 15 C no clasificada. Proporción B sobre todas 0,25; entre clasificadas $\frac{25}{60+25}=0,2941$. Estas son cantidades diferentes; excluir C cambia denominador y puede sesgar si C no es aleatoria. Para n lecturas independientes con probabilidad p de resultado B, K suma indicadores, E[K]=np, $\operatorname{Var}[K]=np(1-p)$; $\operatorname{Var}[K/n]=\frac{p(1-p)}{n}$. Con $p=0,25,n=100$, desviación ≈0,0433. Las lecturas de una molécula no son independientes y clases pueden confundirse. El cálculo no evalúa eficacia real, seguridad, tipo de cambio, ni permite diseñar intervenciones.
+Se considera un ejemplo ficticio de clasificación de lecturas donde 60 son clase A conservada, 25 B alterada y 15 C no clasificada. Proporción B sobre todas 0,25; entre clasificadas $\frac{25}{60+25}=0,2941$. Estas son cantidades diferentes; excluir C cambia denominador y puede sesgar si C no es aleatoria. Para n lecturas independientes con probabilidad p de resultado B, K suma indicadores, $\mathbb E[K]=np$, $\operatorname{Var}[K]=np(1-p)$; $\operatorname{Var}[K/n]=\frac{p(1-p)}{n}$. Con $p=0,25,n=100$, desviación ≈0,0433. Las lecturas de una molécula no son independientes y clases pueden confundirse. El cálculo no evalúa eficacia real, seguridad, tipo de cambio, ni permite diseñar intervenciones.
+
+**Aplicación cuantitativa: separar falta de clasificación de incertidumbre de muestreo.** El conjunto anterior es puramente simbólico, con tres categorías y sin secuencias biológicas. Para interpretar una diferencia en una medición, si las 15 observaciones inciertas podrían pertenecer a A o B y las 85 clasificadas son correctas, el número verdadero de B está entre 25 y 40. El intervalo de identificación de la proporción en ese conjunto finito es
+
+$$
+\frac{25}{100}\le p_{\rm conjunto}
+\le\frac{25+15}{100},
+$$
+
+es decir, [0,25; 0,40]. Si C=0, ambos límites coinciden; si todas son C, los límites son 0 y 1. No es un intervalo de confianza: incluso con el conjunto observado completo persiste ambigüedad por clasificación. La proporción 0,2941 entre clasificadas puede representar la totalidad si la falta de clasificación es independiente de la categoría, hipótesis que debe justificarse.
+
+Como contraste, imagina dos conjuntos ficticios con 100 observaciones cada uno. El primero tiene 25 B y 15 C; el segundo 30 B y 5 C. Bajo clasificación correcta del resto, sus intervalos respectivos son [0,25; 0,40] y [0,30; 0,35]. La diferencia B segundo menos B primero puede variar desde $0,30-0,40=-0,10$ hasta $0,35-0,25=0,10$. Ni siquiera se identifica el signo. Aumentar las lecturas de los mismos originales no convierte las lecturas en réplicas biológicas independientes. Este análisis de categorías abstractas no permite concluir un efecto de intervención ni comparar tecnologías, y no prescribe cómo modificar organismos. Conviene informar el conteo no clasificado y conservar los denominadores; la inferencia estadística de población se desarrollará en M05.
 
 ### 5. De genotipo a función: un modelo de mezcla
-Supón población ficticia formada por dos estados, con fracción f del estado alterado y actividad media A1 por célula, resto A0. Promedio $\bar A=fA_1+(1-f)A_0$ si pesos por célula iguales. Para $f=0,4$, $A1=2$, $A0=10$, media 6,8. Un cambio medio no determina f o A1 separadamente. Si observamos 6,8 y conocemos $A0=10$, ecuación $f(A_1-10)=-3,2$. Con $f=0,8$, $A1=6$ también da 6,8. Identificabilidad requiere medir composición y actividad específica. Si f se estima por lecturas alélicas no se equivale automáticamente a fracción de células portadoras; número de copias y distribución influyen (U02.L02).
+Supón población ficticia formada por dos estados, con fracción f del estado alterado y actividad media A1 por célula, resto A0. Promedio $\bar A=fA_1+(1-f)A_0$ si pesos por célula iguales. Para $f=0,4$, $A_1=2$, $A_0=10$, media 6,8. Un cambio medio no determina f o A1 separadamente. Si observamos 6,8 y conocemos $A_0=10$, ecuación $f(A_1-10)=-3,2$. Con $f=0,8$, $A_1=6$ también da 6,8. Identificabilidad requiere medir composición y actividad específica. **Transferencia a abundancia y actividad.** Dos mezclas sintéticas pueden tener la misma media 6,8 y distintas composiciones, por lo que una medición agregada no demuestra un mecanismo. Si ambas poblaciones tuvieran actividad idéntica de 10 unidades por célula, la media sería 10 para cualquier f: incluso una fracción conocida no identificaría un cambio funcional inexistente. Las mediciones de proteína, abundancia de ARN y actividad son observables diferentes y pueden tener escalas distintas. Si f se estima por lecturas alélicas no equivale automáticamente a fracción de células portadoras; número de copias y distribución influyen (U02.L02).
 
 ### 6. Reproducibilidad y anotación
-Una relación gen-proteína requiere identificadores inequívocos: organismo, ensamblaje, cromosoma, hebra, gen, transcrito, CDS, versión y proteína. Para HBB consulta NCBI Gene ID 3043; revisa ubicación, tres exones, transcritos RefSeq y producto anotado. Anota fecha de consulta y versión de cada registro; no copies libros ni datos personales. Una secuencia FASTA comienza con cabecera y líneas de bases; para esta práctica las secuencias del notebook son inventadas (no guías ni objetivo de edición). Traducción de una CDS requiere orientación, marco y tabla genética; no concatenar gen completo. Si comparas variantes inventadas, declara referencia y convención, calcula únicamente cambio de codón bajo modelo. No se realiza edición ni se proponen dianas.
+Una relación gen-proteína requiere identificadores inequívocos: organismo, ensamblaje, cromosoma, hebra, gen, transcrito, CDS, versión y proteína. Para HBB consulta [NCBI Gene ID 3043](https://www.ncbi.nlm.nih.gov/gene/3043); revisa ubicación, tres exones, transcritos RefSeq y producto anotado. Contrasta el cálculo de intervalos y los ensamblajes de [U01.L02](../U01/L02.qmd); conserva las versiones de referencia y no confundas el intervalo genómico con la CDS. Anota fecha de consulta y versión de cada registro; no copies libros ni datos personales. Una secuencia FASTA comienza con cabecera y líneas de bases; para esta práctica las secuencias del notebook son inventadas (no guías ni objetivo de edición). Traducción de una CDS requiere orientación, marco y tabla genética; no concatenar gen completo. Si comparas variantes inventadas, declara referencia y convención, calcula únicamente cambio de codón bajo modelo. No se realiza edición ni se proponen dianas.
 
 **Qué significa una observación funcional.** Si un gen participa en producción molecular normal, una alteración de secuencia puede cambiar cantidad de ARN, composición de isoformas, estabilidad de proteína o actividad. Las cuatro observaciones no son intercambiables. Un fenotipo celular puede aparecer por pérdida directa del producto, respuesta general a daño, cambios de composición o adaptación; se requiere un mapa explícito: mecanismo propuesto → variable observable → instrumento → control → interpretación. Ejemplo sin intervención real: en una comparación ficticia donde la abundancia de ARN se reduce a la mitad, comprobar que la proteína no cambia pondría en cuestión una hipótesis de efecto proporcional inmediato; no descartaría otros efectos. Registrar una anotación pública es distinto de identificar una intervención: el objetivo del proyecto es comprender estructura y referencia, ensamblaje y producto. No se usan datos privados, guías de ARN, parámetros operativos ni objetivos de modificación.
 
@@ -80,13 +91,15 @@ Sobre total, $\frac{24}{120}=0,20$. Sobre clasificadas, total $84+24=108$, $\fra
 </details>
 
 ### 11. Ejercicios independientes
-1. Si $f=0,25$, $A0=12,A1=4$, calcula actividad media.
-2. Un fragmento sintético CDS 5′-ATGGAATAA-3′. Compara con 5′-ATGGAGTAA-3′.
+1. Si $f=0,25$, $A_0=12$, $A_1=4$, calcula actividad media.
+2. Si de 100 observaciones simbólicas 20 son B y 50 inciertas, ¿cuáles son los límites de identificación de B?
+3. Un fragmento sintético CDS 5′-ATGGAATAA-3′. Compara con 5′-ATGGAGTAA-3′.
 <details>
 <summary>Soluciones</summary>
 
 1. $0,25\times 4+0,75\times 12=10$. No se deduce unívocamente f de media sin A0 y A1.
-2. AUG GAA UAA y AUG GAG UAA: M E stop en ambos con código estándar; sustitución sinónima. No prueba igualdad de ARN, estabilidad o función.
+2. Entre 20/100 y (20+50)/100, es decir [0,20; 0,70]. No es un intervalo de confianza; con errores también entre clasificadas, estas cotas no bastan.
+3. AUG GAA UAA y AUG GAG UAA: M E stop en ambos con código estándar; sustitución sinónima. No prueba igualdad de ARN, estabilidad o función.
 </details>
 
 ### 12. Integración
@@ -98,13 +111,15 @@ Puede existir compensación por traducción, degradación, isoformas o reserva p
 </details>
 
 ### 13. Laboratorio
-Completa el [proyecto integrador](../lab.qmd) con registro público y secuencias inventadas. No requiere laboratorio, credenciales, datos personales ni servicios pagos.
+Comprueba el intervalo de identificación y sus extremos en el notebook; completa el [proyecto integrador](../lab.qmd) con registro público y secuencias inventadas. No requiere laboratorio, credenciales, datos personales ni servicios pagos.
 
 ### 14. Evaluación
 Reconstruye reconocimiento y reparación en términos conceptuales, calcula proporciones, distingue evidencia causal y documenta un gen humano.
 
 ### 15. Cierre
 *Genome editing, CRISPR, repair outcome, gene annotation, functional evidence*. Repasa M03 antes de iniciar evolución; el estudio formal permanece pendiente hasta autorización.
+
+Marco conceptual y ético: [NHGRI, What is genome editing?](https://www.genome.gov/about-genomics/policy-issues/what-is-Genome-Editing).
 
 Fuentes de fundamentación: [@bio2] [@nhgri_editing] [@ncbi_hbb].
 

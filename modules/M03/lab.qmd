@@ -110,6 +110,12 @@ Para un detector calibrado, recupera $p=\frac{r-a}{s-a}$ usando la tasa teórica
 
 **Interpretación:** separa transmisión, supervivencia, penetrancia y observación. Las diferencias no demuestran mecanismos únicos sin controles.
 
+**Controles cuantitativos U06.** Sólo análisis de números ficticios, no procedimientos experimentales.
+
+1. Usa `relative_cq_calibrated` con contrastes 3 y 1, eficiencias 0,8 y 0,95 (en ese orden); verifica 2,9908 frente a 4 bajo duplicación ideal. Iguala los factores y los contrastes para recuperar Q=1. Explica el efecto de una referencia inestable.
+2. Usa `classification_bounds` con b=25, u=15, n=100 y luego b=30, u=5, n=100. Comprueba intervalos [0,25; 0,40] y [0,30; 0,35]. Resta extremo inferior del segundo menos superior del primero y viceversa: [−0,10; 0,10]. No se identifica el signo de la diferencia. Contrasta ninguna observación incierta y todas inciertas.
+3. Relaciona el control de medición con la ficha pública de HBB: ensamblaje y referencia deben coincidir antes de interpretar cualquier anotación; distingue variables agregadas de moléculas o células independientes. No utilices una secuencia biológica para diseñar intervenciones.
+
 ## Proyecto integrador: anotación de un gen humano de referencia
 
 Consulta [NCBI Gene HBB, ID 3043](https://www.ncbi.nlm.nih.gov/gene/3043). Registra referencia GRCh38.p14, cromosoma 11, `NC_000011.10`, intervalo 5225464–5227071 y hebra negativa; comprueba la versión vigente. Calcula longitud 1608 bases, convierte a intervalo 0-based [5225463,5227071). Distingue longitud genómica, longitud de transcrito y CDS; identifica los tres exones anotados y documenta qué anotación específica estás leyendo. No descargues datos de pacientes. Explica la función normal de beta globina en hemoglobina y por qué orientación, isoformas y procesamiento importan para medir expresión. No interpretes variantes clínicas.
