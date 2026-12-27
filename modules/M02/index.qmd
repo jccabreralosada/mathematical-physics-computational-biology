@@ -26,6 +26,8 @@ Material de referencia en desarrollo. No habilita el inicio formal del programa 
 
 En U01, compara capacidad de intercambio y demanda volumétrica, y calibra segmentación sintética con una referencia conocida.
 
+En U02, comprueba conservación y positividad de difusión discreta, volumen osmóticamente activo y equilibrio de corrientes en un circuito RC de dos ramas.
+
 ## Material de estudio
 - [Laboratorio y mapa celular](lab.qmd).
 - [Repaso y formulario](review.qmd).

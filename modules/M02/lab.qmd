@@ -39,6 +39,13 @@ title: "Laboratorio y proyecto M02"
 2. Usa `mask_metrics` sobre la imagen y referencia de [L02](U01/L02.qmd), tamaño de píxel 0,25 µm y umbrales 2, 5, 7. Reconstruye las cuatro clases y comprueba área estimada 0,50, 0,25, 0,125 µm² e IoU 0,5, 1, 0,5. Con referencia y máscara vacías, IoU no se define.
 3. Control de transferencia: introduce un FP y un FN en una máscara inicialmente correcta; puede conservar área y perder coincidencia espacial. Distingue resolución óptica, píxel calibrado y contorno medido; no extrapoles el umbral a otras imágenes.
 
+**Controles cuantitativos U02.** Modelos ficticios con unidades consistentes.
+
+1. En el notebook, usa `closed_diffusion_step` con perfil inicial (0, 0, 10, 0, 0) y alfa 0,4. Verifica perfiles de [L01](U02/L01.qmd) y conservación de suma 10. Contrasta un campo uniforme y alfa nula. Para alfa 0,8, el paso no está permitido en la función: calcula a mano el centro −6 y explica la diferencia entre conservación y positividad.
+2. Usa `osmotic_volume_ratio` con concentraciones 300 y 400 y fracción inactiva 0 y 0,2. Resultados 0,75 y 0,80. No confundir volumen activo y total.
+3. Usa `parallel_rc` con C=20 pF, conductancias 3 y 1 nS, reversión −90 y +60 mV, V inicial −20 mV. A 5 ms obtén −40,54 mV, punto fijo −52,5 mV y tiempo 5 ms. Comprueba corrientes opuestas de ±112,5 pA. Reduce conductancia de Na a 0,5 nS, contrasta punto fijo −68,57 mV y tiempo 5,714 ms. Cero conductancias conserva V, sin punto fijo único.
+4. Contrasta Euler con `rc_euler`: paso 0,005 ms, 1000 pasos, error absoluto menor que 0,01 mV frente a la solución exacta a 5 ms. Con paso 15 ms y dos iteraciones, obtienes 77,5 mV: inestabilidad numérica, no fisiológica.
+
 ## Proyecto integrador · mapa celular comparado
 
 Selecciona dos tipos celulares normales (por ejemplo, epitelial intestinal y neurona). Construye fichas con origen e identidad, barreras, organelos, organización espacial, mecanismo de transporte, señalización, división y recambio. Utiliza imágenes de referencia del [Human Protein Atlas](https://www.proteinatlas.org/humanproteome/subcellular) como consulta, cita tejido, método y proteína; no copies imágenes sin verificar autorización. Explica qué se observa directamente y qué se infiere, y propone controles para al menos dos mediciones. Modela una magnitud con unidades y datos explícitamente sintéticos. Compara predicciones y explica límites; no diagnostiques ni simules un paciente.
