@@ -1,5 +1,5 @@
 """Synthetic models for M02; standard library, no clinical data."""
-from math import pi, exp, expm1, log, sqrt, isfinite
+from math import pi, exp, expm1, log, log1p, sqrt, isfinite
 from itertools import product
 from random import Random
 
@@ -138,3 +138,35 @@ def finite_binding(receptor, ligand, kd):
     r,l,k=receptor/scale,ligand/scale,kd/scale
     b=r+l+k
     return min(receptor,ligand)*(2*max(r,l)/(b+sqrt((r-l)**2+2*k*(r+l)+k*k)))
+
+def cycle_age_boundary(fraction, period):
+    """Deterministic cycle, balanced exponential population."""
+    if not isfinite(period) or period<=0 or not 0<=fraction<=1:
+        raise ValueError("invalid domain")
+    return -period*log1p(-fraction/2)/log(2)
+
+def cycle_age_fraction(age, period):
+    if not isfinite(period) or period<=0 or not 0<=age<=period:
+        raise ValueError("invalid domain")
+    return -2*expm1(-log(2)*age/period)
+
+def tetrad_counts(no_exchange, single_exchange):
+    """AB, ab, Ab, aB: zero or one reciprocal exchange."""
+    if any(type(n) is not int or n<0 for n in (no_exchange,single_exchange)):
+        raise ValueError("invalid counts")
+    p=2*no_exchange+single_exchange
+    return p,p,single_exchange,single_exchange
+
+def tetrad_uncertainty(m, q):
+    """Model SD of mean recombinant fraction; naive independent SD comparator."""
+    if type(m) is not int or m<=0 or not 0<=q<=1:
+        raise ValueError("invalid domain")
+    r=q/2
+    return sqrt(q*(1-q)/(4*m)),sqrt(r*(1-r)/(4*m))
+
+def simulate_tetrads(m,q,repeats=2000,seed=42):
+    if type(repeats) is not int or repeats<2:
+        raise ValueError("invalid repeats")
+    tetrad_uncertainty(m,q)
+    rng=Random(seed)
+    return [sum(rng.random()<q for _ in range(m))/(2*m) for _ in range(repeats)]

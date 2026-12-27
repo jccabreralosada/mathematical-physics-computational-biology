@@ -6,3 +6,5 @@ U01: spherical maximum influx versus volumetric demand; synthetic 4×4 segmentat
 U02: conservative finite-cell diffusion with reflecting boundaries, osmotic active-volume correction, parallel RC and Euler versus exact relaxation. Synthetic values, not clinical measurements.
 
 U03: conservative endosomal first-exit cohort, exact binding kinetics for a pulse and washout, and finite-total equilibrium checked against mass action. All values synthetic.
+
+U04: inverse age distribution of a balanced deterministic cell cycle; complete tetrad counts and grouped-versus-independent uncertainty, with seeded simulation. Synthetic examples only.

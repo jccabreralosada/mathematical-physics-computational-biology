@@ -30,6 +30,8 @@ En U02, comprueba conservación y positividad de difusión discreta, volumen osm
 
 En U03, contrasta destinos endosomales conservando la cohorte y explica por qué la misma afinidad puede corresponder a cinéticas diferentes.
 
+En U04, interpreta citometría mediante un modelo de edades y conserva la identidad de cada meiosis al contar recombinantes.
+
 ## Material de estudio
 - [Laboratorio y mapa celular](lab.qmd).
 - [Repaso y formulario](review.qmd).
