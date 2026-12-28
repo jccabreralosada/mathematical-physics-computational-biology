@@ -26,6 +26,8 @@ title: "Diseño, medición y datos públicos"
 
 ## Transferencia
 
+Distingue unidad experimental y corrida; calcula tasas de asignación global y condicional con denominadores explícitos, y comprueba balance por lote.
+
 Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u01) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
 
 <!-- study-navigation:start -->

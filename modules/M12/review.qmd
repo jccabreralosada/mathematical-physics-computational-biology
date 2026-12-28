@@ -13,7 +13,7 @@ title: "Repaso y formulario M12"
 ## Por unidad
 
 - U01: distancia $d_{ij}=\|\mathbf r_i-\mathbf r_j\|$; equilibrio plegado $p_F=1/(1+e^{\Delta G/(RT)})$ bajo modelo de dos estados.
-- U02: masa-carga $m/z=M/z+m_p$; péptido neutro suma residuos y agua. DDA selecciona precursores; DIA fragmenta ventanas.
+- U02: masa-carga $m/z=M/z+m_p$ para ion positivo protonado de carga entera $z>0$; péptido neutro suma residuos y agua. DDA selecciona precursores; DIA fragmenta ventanas.
 - U03: error $10^6(o-m)/m$ ppm; FDR docente $\min(1,(D+1)/\max(T,1))$, q-value mínimo sobre umbrales que incluyen hit. Distinto de BH diferencial.
 - U04: contraste log2 $\bar y_1-\bar y_0$, razón $2^{\widehat\delta}$; SE Welch $\sqrt{s_1^2/n_1+s_0^2/n_0}$. Faltante no equivale a cero.
 - U05: RMSD tras alineación; PAE incertidumbre de posición relativa; pLDDT confianza local predicha. No equivalen a probabilidad de función.
@@ -28,13 +28,13 @@ Para ion positivo protonado, $M=z(m/z-m_p)$; los fragmentos b e y de carga unita
 
 Para error de masa, tolerancia e ppm implica $|o-m|\le em/10^6$. El conteo máximo de pares de picos no permite reutilizar picos. La matriz de incidencia péptido–proteína describe candidatos; una cobertura mínima no prueba exclusividad biológica.
 
-Para grupos independientes, $v_j=s_j^2/n_j$, SE $=\sqrt{v_0+v_1}$ y grados Welch:
+Para grupos independientes de al menos dos observaciones cada uno y denominador Welch positivo, $v_j=s_j^2/n_j$, SE $=\sqrt{v_0+v_1}$ y grados Welch:
 
 $$
 \nu=\frac{(v_0+v_1)^2}{v_0^2/(n_0-1)+v_1^2/(n_1-1)}.
 $$
 
-Con diseño de intercepto, condición y lote, $\widehat\beta=(X^\top X)^{-1}X^\top y$ si rango completo, y $\widehat\sigma^2=\|y-X\widehat\beta\|^2/(n-3)$. BH compara $p_{(i)}$ con $iq/m$, no q de identificación.
+Con diseño de intercepto, condición y lote, $\widehat\beta=(X^\top X)^{-1}X^\top y$ si rango completo y n mayor que tres, y $\widehat\sigma^2=\|y-X\widehat\beta\|^2/(n-3)$. BH compara $p_{(i)}$ con $iq/m$, no q de identificación.
 
 PAE es error de posición esperado de un residuo al alinear en otro; puede ser asimétrica. RMSD observado para pares previamente alineados, $\sqrt{\sum_i\|\mathbf r_i-\mathbf r'_i\|^2/n}$, no equivale a pLDDT ni PAE. Informar cobertura, correspondencias y orientación de ejes.
 
@@ -54,6 +54,17 @@ PAE es error de posición esperado de un residuo al alinear en otro; puede ser a
 | FDR | Tasa esperada de falsos descubrimientos |
 | PAE / pLDDT | Error relativo predicho / confianza local |
 | RMSD | Desviación cuadrática media de coordenadas |
+
+## Caso de transferencia: péptido compartido y cambio proteico oculto
+
+Dos isoformas A y B ficticias generan un péptido compartido cuya señal es proporcional a la suma de cantidades. Otro péptido es exclusivo de A. Se idealiza una respuesta igual a uno, lineal y estable, sin faltantes. En condición 0 se observan señales (compartido 100, exclusivo 80), y en condición 1 (100, 20). Calcula cantidades y cambio logarítmico por isoforma.
+
+<details>
+<summary>Resolución y controles</summary>
+
+Con $S=A+B$ y $U=A$, la solución es $A=U$, $B=S-U$. Las cantidades son (80,20) y (20,80); los cambios log2 son −2 y +2. El péptido compartido no cambia y no detecta la redistribución. Control: $U>S$ no es físicamente compatible con este modelo; si el péptido exclusivo falta, sólo se identifica la suma, no las dos cantidades. Si las respuestas o la digestión difieren, la resta directa deja de estar calibrada. La exclusividad se refiere a una base de secuencias y a la especificidad del PSM; un q-value bajo no garantiza cuantificación comparable ni identificación de toda proteoforma. En datos reales se requieren péptidos discriminantes, controles de respuesta y réplicas por condición. Relaciona [U02.L01](U02/L01.qmd), [U03.L01](U03/L01.qmd) y [U04.L02](U04/L02.qmd).
+
+</details>
 
 ## Autoevaluación
 

@@ -31,6 +31,8 @@ Prerrequisitos curriculares: [M10](../M10/index.qmd) (M10-g); A13-g clustering (
 
 **Pregunta conductora:** ¿cómo distinguir composición, expresión dentro de un tipo, efectos de medición y estados aparentes sin tratar células como réplicas ni inferir causalidad de un mapa? Usa identidad y escalas de medición (U01–U03), grafos y anotación (U04), inferencia por donante (U05), integración y orden (U06) y síntesis de evidencia (U07).
 
+El caso del formulario contrasta composición verdadera y captura diferencial; exige controles de medición antes de interpretar abundancia.
+
 ## Material de estudio
 
 - [Laboratorio y proyecto](lab.qmd): PBMC sintéticas: QC, vecindad, anotación, pseudobulk por donante.

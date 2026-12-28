@@ -93,6 +93,8 @@ Fuentes bibliográficas y documentación pública para fundamentar las explicaci
 ::: {#refs}
 :::
 
+**Recotejo focalizado del formulario (28-12-2026).** [Systematic assessment of tissue dissociation and storage biases (2020), comparación scRNA-seq y snRNA-seq, fig. 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC7265231/), extractos sobre diferencias en proporciones detectadas. El modelo del formulario es sintético, no reproduce sus datos ni supone eficiencias conocidas experimentalmente. Se consultaron los extractos indicados, no lectura íntegra ni nuevo acceso a capítulos privados.
+
 <!-- study-navigation:start -->
 
 ::: {.study-navigation}

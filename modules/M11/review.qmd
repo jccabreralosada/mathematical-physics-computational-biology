@@ -14,9 +14,9 @@ title: "Repaso y formulario M11"
 
 - U01: captura y mezcla; $\mu=\sum_c p_c\mu_c$, multiplete condicional $1-\lambda/(e^\lambda-1)$; códigos UMI esperados $B[1-(1-1/B)^m]$.
 - U02: densidad $z/(ng)$; QC $s_i=\sum_gx_{ig}$, fracción mitocondrial $\sum_{g\in M}x_{ig}/s_i$ si total positivo.
-- U03: log-normalización $\log(1+ax_{ig}/s_i)$; PCA maximiza $v^TCv$ con norma 1; t-SNE/UMAP preservan relaciones locales aproximadamente.
+- U03: log-normalización $\log(1+ax_{ig}/s_i)$ si total positivo y a positivo; PCA maximiza $v^TCv$ con norma 1; t-SNE/UMAP preservan relaciones locales aproximadamente.
 - U04: modularidad compara aristas internas con expectativa por grado; margen de marcador separa etiqueta segura y desconocida; no prueba tipo.
-- U05: pseudobulk $K_{dcg}=\sum_{i\in(d,c)}x_{ig}$; varianza intradonante $\tau^2+\sigma^2/m$; proporción por donante frente a pool.
+- U05: pseudobulk $K_{dcg}=\sum_{i\in(d,c)}x_{ig}$; varianza de la media de un donante $\tau^2+\sigma^2/m$; proporción por donante frente a pool.
 - U06: condición y lote colineales no son separables; distancia de grafo desde raíz no es reloj.
 - U07: score de ligando-receptor es compatible con hipótesis, no mecanismo; conservar conteos y unidad de análisis.
 
@@ -25,7 +25,7 @@ title: "Repaso y formulario M11"
 
 - Captura de tipo c: $P(C=c\mid Q)=p_cq_c/\sum_jp_jq_j$. Si la captura depende del tipo, las proporciones observadas no son prevalencia.
 - Mezcla: varianza total = varianza media dentro de tipos más varianza entre medias de tipos.
-- UMI: $E[D]=B[1-(1-1/B)^m]$; probabilidad de alguna colisión es $1-\prod_{k=0}^{m-1}(1-k/B)$ cuando $m\le B$.
+- UMI: $E[D]=B[1-(1-1/B)^m]$; probabilidad de alguna colisión es $1-\prod_{k=0}^{m-1}(1-k/B)$ cuando $m\le B$; es uno si m supera B.
 - CSR: $8z+4(n+1)$ bytes con valores e índices de 4 bytes, frente a $4ng$ para matriz densa; no incluye sobrecargos.
 - Contaminación ambiental: $t_g=(p_g-\rho a_g)/(1-\rho)$, si $\rho<1$ y el resultado es no negativo y suma uno; el modelo no identifica contaminación por sí solo.
 - Proporción bajo multinomial: varianza $p(1-p)/s$; normalizar no iguala la precisión. HVG depende de la escala y variante.
@@ -63,6 +63,17 @@ title: "Repaso y formulario M11"
 | Batch | Lote de procesamiento |
 | Pseudotiempo | Orden inferido, no tiempo medido |
 | RNA velocity | Modelo de dirección inferida desde ARN |
+
+## Caso de transferencia: abundancia observada y captura diferencial
+
+Dos condiciones ficticias tienen la misma composición verdadera: 40 % del tipo A y 60 % del tipo B. En condición 0 las probabilidades de captura son 0,4 y 0,8; en condición 1, 0,8 y 0,8. Obtén las proporciones observadas esperadas. Si las probabilidades se conocieran por calibración independiente, ¿podrías recuperar la composición verdadera?
+
+<details>
+<summary>Resolución y controles</summary>
+
+Condición 0: pesos no normalizados 0,16 y 0,48; proporción A observada 0,25. Condición 1: pesos 0,32 y 0,48; proporción A 0,4. Aparece un aumento de 15 puntos porcentuales sin cambio verdadero. Si dividimos cada proporción observada por su probabilidad de captura y normalizamos la suma, en ambas condiciones recuperamos A=0,4, B=0,6. Control: captura igual y positiva de ambos tipos conserva composición; con captura de A igual a cero, no se identifica su prevalencia mediante la inversión. Con probabilidades desconocidas, múltiples composiciones y eficiencias explican los mismos datos; más células no corrigen sesgo sistemático. No se infiere abundancia absoluta ni diferencia poblacional a partir de estos dos vectores esperados. Se requieren controles de preparación/anotación, calibración y réplicas independientes por condición. Relaciona [U01.L02](U01/L02.qmd), [U02.L02](U02/L02.qmd) y [U05.L02](U05/L02.qmd).
+
+</details>
 
 ## Autoevaluación
 

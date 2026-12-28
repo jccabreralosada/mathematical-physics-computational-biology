@@ -26,6 +26,8 @@ title: "Genomas y estrategias de ensamblaje"
 
 ## Transferencia
 
+Reconstruye dos cadenas desde el mismo multiconjunto de palabras y comprueba cuándo cambiar k elimina (o conserva) ambigüedad; distingue referencia, haplotipo y ensamblaje.
+
 Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u01) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
 
 <!-- study-navigation:start -->

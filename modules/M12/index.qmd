@@ -29,6 +29,8 @@ Prerrequisitos curriculares: [M01](../M01/index.qmd) (M01-g); [M03](../M03/index
 
 La ruta distingue identidad (PSM y grupos proteicos), abundancia (contraste por donante) y estructura (evidencia experimental frente a predicción). El proyecto final evalúa controles de cada etapa por separado.
 
+En el formulario, comprueba que el péptido compartido puede ocultar cambios opuestos de isoformas; distingue identidad y señal cuantificada.
+
 ## Material de estudio
 
 - [Laboratorio y proyecto](lab.qmd): Proteómica sintética: identificación, FDR, cuantificación y confianza estructural.

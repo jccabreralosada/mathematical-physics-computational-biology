@@ -81,6 +81,8 @@ Fuentes bibliográficas y documentación pública para fundamentar las explicaci
 ::: {#refs}
 :::
 
+**Recotejo focalizado del formulario (28-12-2026).** [Nesvizhskii y Aebersold (2005), protein inference problem, resumen](https://pubmed.ncbi.nlm.nih.gov/16009968/), ambigüedad de péptidos compartidos y cuantificación relativa de isoformas. El sistema lineal del formulario es un ejemplo original de respuesta ideal, no método empírico validado. Se consultaron los extractos indicados, no lectura íntegra ni nuevo acceso a capítulos privados.
+
 <!-- study-navigation:start -->
 
 ::: {.study-navigation}

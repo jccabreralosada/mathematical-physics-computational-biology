@@ -26,6 +26,8 @@ title: "Pangenoma de genes y grafos de secuencias"
 
 ## Transferencia
 
+Calcula núcleo y accesorio para un conjunto de genomas; añade una ruta no observada y explica el riesgo de inferir fase desde la topología.
+
 Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u04) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
 
 <!-- study-navigation:start -->

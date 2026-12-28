@@ -26,6 +26,8 @@ title: "Grafos y calidad de ensamblaje"
 
 ## Transferencia
 
+Verifica balance de grados y conectividad antes del recorrido euleriano; compara N50/NG50 antes y después de dividir una unión falsa, declarando denominador.
+
 Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u02) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
 
 <!-- study-navigation:start -->
