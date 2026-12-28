@@ -17,7 +17,7 @@ title: "Repaso y formulario M06"
 | U01 | $\bar x=\frac{1}{n}\sum_i x_i$ | Entrada no vacía, finita; kernel limpio |
 | U02 | $N_{\mathrm{inner}}=\sum_k a_kb_k$ | Claves explícitas, revisar huérfanos |
 | U03 | $Xv$; $B_{\mathrm{CSR}}=12s+4(n+1)$ | Ejes compatibles; anchos 8/4 bytes |
-| U03 | $\frac{\|x-\hat x\|}{\|x\|}\le\kappa(A)\frac{\|r\|}{\|b\|}$ | Matriz invertible, normas compatibles |
+| U03 | $\frac{\|x-\hat x\|}{\|x\|}\le\kappa(A)\frac{\|r\|}{\|b\|}$ | Matriz invertible, normas compatibles, x y b no nulos |
 | U04 | $h_j=\frac{n_j}{nw_j}$; $q_{ij}=10^6c_{ij}/L_i$ | Ancho y total positivos |
 | U04 | $z_{ij}=\frac{x_{ij}-\mu_j}{s_j}$ | Estadísticos de entrenamiento, dispersión positiva |
 | U05 | $f_{GC}=\frac{n_G+n_C}{n_A+n_C+n_G+n_T}$; $A=X^T$ | Bases conocidas; ejes etiquetados |
@@ -44,6 +44,17 @@ title: "Repaso y formulario M06"
 - Permutación y transposición: $(PXQ^T)^T=QX^TP^T$. Identidad de eje y capa, no sólo forma o suma.
 - Prueba de fuga: separación por donante, ajuste de parámetros dentro de cada fold, baseline y matriz de confusión; equilibrio de condición/lote no se deduce de exactitud.
 - Reproducibilidad: $|v-r|\le a+b|r|$ para números finitos y tolerancias fijadas; IDs y conteos exactos. Hash de bytes no es hash semántico ni validación clínica.
+
+## Caso de transferencia: imputación y centrado reproducibles
+
+Una variable sintética de entrenamiento tiene valores 2, 4, 6 y uno ausente; en prueba hay 10 y uno ausente. Ajusta una imputación por media observada seguida de centrado por media (sin escalado). ¿Qué cambia si el ajuste utiliza indebidamente las seis filas?
+
+<details>
+<summary>Resolución y controles</summary>
+
+Con entrenamiento, la media observada es 4; imputar 4 conserva esa media, y los valores centrados son (−2, 0, 2, 0). Prueba transformada con el mismo ajuste: (6, 0). Si se ajusta sobre ambas particiones, se obtiene 5,5; entrenamiento transformado (−3,5; −1,5; 0,5; 0) y prueba (4,5; 0). La representación que aprende el predictor cambia aunque no se hayan consultado etiquetas. Control: sustituir el 10 de prueba por 1000 no debe cambiar ningún valor transformado de entrenamiento válido. Si todos los valores de entrenamiento son ausentes no existe media observada: se requiere una política explícita aprendida sin prueba. No implica que el error de predicción siempre disminuya por fuga; la comparación de rendimiento requiere un modelo y particiones independientes por donante. Registra IDs, parámetros ajustados, máscara y versiones; enlaza [U04.L02](U04/L02.qmd), [U06.L01](U06/L01.qmd) y [U06.L02](U06/L02.qmd).
+
+</details>
 
 ## Recuperación activa
 

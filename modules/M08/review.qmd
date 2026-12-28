@@ -40,6 +40,17 @@ Modelo Poisson de inicios independientes uniformes, sin sesgo ni error, no resol
 - U04: **mapeo** asignación plausible a referencia; **seed** semilla de búsqueda; **k-mer** palabra de longitud k; **FM-index** índice comprimido; **MAPQ** calidad de mapeo; **CIGAR** operaciones de alineamiento; **FLAG** banderas binarias; **BAI/CSI** índices de alineamiento.
 - U05: **workflow** flujo de trabajo; **DAG** grafo dirigido acíclico; **hash** huella de bytes; **wrapper** interfaz de herramienta en una plataforma; **control negativo** caso diseñado sin señal objetivo; **sensibilidad** variación de resultados al cambiar supuestos o parámetros.
 
+## Caso de transferencia: profundidad por lectura y por fragmento
+
+En una referencia ficticia de 12 bases (coordenadas de inicio cero), las dos lecturas de un fragmento cubren [1,6) y [4,9); una lectura de otro fragmento cubre [7,11). Todas las bases son elegibles y sus posiciones son observadas (sin huecos). Calcula profundidad media y amplitudes a uno y dos, contando primero lecturas, luego a lo sumo una observación por fragmento y posición.
+
+<details>
+<summary>Resolución y controles</summary>
+
+Por lecturas el vector es (0,1,1,1,2,2,1,2,2,1,1,0): suma 14, media 14/12, amplitudes 10/12 y 4/12. Por fragmentos reemplazamos las dos observaciones del mismo par en posiciones 4 y 5 por una: suma 12, media 1, amplitudes 10/12 y 2/12. Ambas políticas retienen la misma amplitud a uno, pero distinta a dos. Control: si no hay intersección entre mates, las métricas coinciden; dos fragmentos independientes no deben colapsarse por solapamiento. En datos reales se necesitan flags, identidad de par, política de calidad y CIGAR; un fragmento no es necesariamente molécula única si hay duplicados. El manual de samtools depth distingue remoción de solapamiento y tratamiento de deleciones: no confundir intervalo con bases observadas. Relaciona [U02.L01](U02/L01.qmd), [U02.L02](U02/L02.qmd), [U04.L02](U04/L02.qmd).
+
+</details>
+
 ## Recuperación activa
 
 1. Dibuja la cadena de medición. ¿Por qué un rendimiento alto no prueba representatividad?

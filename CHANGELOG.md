@@ -1,5 +1,9 @@
 # Cambios
 
+## Auditoría complementaria M05–M08
+
+- Casos de transferencia de diseño agrupado, fuga por preprocesamiento, E-value y profundidad por fragmento; índices, precisión de dominios y cotejo focalizado de fuentes. Sin modificación de horas, evaluación, proyectos ni retos optativos.
+
 ## Auditoría complementaria M01–M04
 
 - Índices, laboratorios, formularios y recursos: cuatro casos de transferencia con cálculo, controles e interpretación; orientación de qPCR, límites de fórmulas, rutas y cotejo focalizado. Conserva proyectos, horas, V3.1 y evaluación; notebooks ejecutados por Python estándar.

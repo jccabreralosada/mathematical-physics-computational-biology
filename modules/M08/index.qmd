@@ -25,6 +25,8 @@ Material en desarrollo. No habilita el inicio formal del programa ni sustituye l
 - [Mapeo a referencia y archivos de alineamiento](U04/index.qmd) — 5 h
 - [Flujos reproducibles y proyecto integrador](U05/index.qmd) — 5 h
 
+El formulario compara profundidad por lectura y por fragmento; identifica qué cambia al retirar solapamientos de mates sin perder posiciones cubiertas.
+
 ## Material de estudio
 
 - [Laboratorio y proyecto](lab.qmd): comparación de políticas de procesamiento.

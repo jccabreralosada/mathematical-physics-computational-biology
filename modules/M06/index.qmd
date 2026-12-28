@@ -26,6 +26,8 @@ Material en desarrollo. No habilita el inicio formal del programa ni sustituye l
 - [Secuencias y contenedores de datos ómicos](U05/index.qmd) — 5 h
 - [Aprendizaje automático y proyecto reproducible](U06/index.qmd) — 5 h
 
+El formulario conecta preprocesamiento y fuga: una transformación aprendida debe conservar los parámetros de entrenamiento incluso si cambia la prueba.
+
 ## Material de estudio
 
 - [Laboratorio y proyecto](lab.qmd): análisis de señales ómicas sintéticas con R y Python.

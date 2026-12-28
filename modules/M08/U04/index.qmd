@@ -17,7 +17,7 @@ title: "Mapeo a referencia y archivos de alineamiento"
 
 ## Síntesis y transferencia
 
-Distinguir alineamiento exacto, heurística e índice; Derivar costo de búsqueda y candidatos en ambas hebras; Interpretar MAPQ, repetición y referencias; Interpretar banderas y CIGAR; Derivar profundidad de posiciones observadas; Distinguir orden, índice y métricas de alineamiento. Verifica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+Distinguir alineamiento exacto, heurística e índice; Derivar costo de búsqueda y candidatos en ambas hebras; Interpretar MAPQ, repetición y referencias; Interpretar banderas y CIGAR; Derivar profundidad de posiciones observadas; Distinguir orden, índice y métricas de alineamiento. Reconstruye las posiciones observadas a partir de CIGAR; compara amplitud con y sin solapamiento entre mates y declara la política de recuento. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
 <!-- study-navigation:start -->
 

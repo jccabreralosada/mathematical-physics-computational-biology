@@ -78,6 +78,8 @@ Fuentes oficiales o abiertas consultadas para orientar los ejemplos originales; 
 
 El currículo V3.1 señala material de R de la Universitat de València como lectura complementaria. No se certifica una nueva consulta de esa colección privada en esta fase; las explicaciones se sustentan en las fuentes públicas anteriores.
 
+**Recotejo focalizado del formulario (28-12-2026).** [scikit-learn, Common pitfalls, §12.2](https://scikit-learn.org/stable/common_pitfalls.html), separación y transformaciones aprendidas sólo con entrenamiento. El caso de imputación y centrado es original; no se atribuyen resultados de rendimiento a la documentación. Se consultó el extracto indicado, no el documento íntegro ni nuevos capítulos de la colección privada.
+
 <!-- study-navigation:start -->
 
 ::: {.study-navigation}

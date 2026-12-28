@@ -14,7 +14,7 @@ title: "Repaso y formulario M07"
 
 | Concepto | Expresión | Condición |
 |---|---|---|
-| Phred | $Q=-10\log_{10}p$ | Probabilidad calibrada, positiva |
+| Phred | $Q=-10\log_{10}p$ | Probabilidad calibrada, mayor que cero y a lo sumo uno |
 | Error esperado | $\sum_i10^{-Q_i/10}$ | No requiere independencia |
 | Al menos un error | $1-\prod_i(1-10^{-Q_i/10})$ | Independencia y calibración |
 | GFF → BED | $[a-1,b)$ | Región no vacía, referencia común |
@@ -42,7 +42,7 @@ v_t(j)&=b_j(x_t)\max_i[v_{t-1}(i)a_{ij}].
 \end{aligned}
 $$
 
-Forward suma caminos; Viterbi reconstruye máximo. Si se escala cada vector forward por su suma $c_t$, el logaritmo de verosimilitud es $\sum_t\log c_t$; no eliminar los factores. La posterior del estado final es el vector normalizado y no el camino Viterbi. RMSD tras centrar elimina traslación, pero no optimiza rotación. No olvidar la distribución inicial ni estados silenciosos en perfiles reales.
+Forward suma caminos; Viterbi reconstruye máximo. Si se escala cada vector forward por su suma positiva $c_t$, el logaritmo de verosimilitud es $\sum_t\log c_t$; no eliminar los factores. Si alguna suma es cero, la secuencia tiene verosimilitud cero y la posterior normalizada no está definida. La posterior del estado final es el vector normalizado y no el camino Viterbi. RMSD tras centrar elimina traslación, pero no optimiza rotación. No olvidar la distribución inicial ni estados silenciosos en perfiles reales.
 
 ## Vocabulario por unidad
 
@@ -53,6 +53,17 @@ Forward suma caminos; Viterbi reconstruye máximo. Si se escala cada vector forw
 - U05: **BLAST** búsqueda heurística de similitud local; **seed** semilla o palabra; **hit** candidato; **E-value** número esperado de coincidencias fortuitas con score igual o superior; **MSA** alineamiento múltiple; **SP** suma de pares.
 - U06: **Motivo** patrón corto; **dominio** región estructural/funcional; **PSSM** matriz posicional log-odds; **pseudoconteo** suavizado; **HMM** modelo oculto de Markov; **forward** marginalización; **Viterbi** mejor camino.
 - U07: **PDB** Protein Data Bank; **PDBx/mmCIF** representación estructural; **RMSD** desviación cuadrática media; **pLDDT** confianza local predicha; **PAE** error de alineamiento predicho.
+
+## Caso de transferencia: puntuación, cobertura y tamaño de búsqueda
+
+Dos alineamientos locales artificiales tienen 30 bits y 100 % de identidad en las columnas alineadas. Uno cubre 15 de 100 bases de la consulta y otro 80 de 100. Para el cálculo ilustrativo de E-value, usa longitud efectiva de consulta 100 y base efectiva de 100 000; después multiplica el tamaño de base por 20, manteniendo fijos score y longitud efectiva de consulta. ¿Qué evidencia cambia?
+
+<details>
+<summary>Resolución y controles</summary>
+
+La cobertura es 15 % y 80 %. Con la aproximación $E=mn\,2^{-S'}$, ambos tienen $E\approx0,00931$ en el primer espacio y 0,18626 en el segundo. Un umbral 0,01 los admitiría en el primero, no en el segundo. Para 100 consultas con iguales parámetros y bajo el modelo nulo, la esperanza de coincidencias fortuitas agregada es aproximadamente 0,931 en el primer escenario (la linealidad de esperanza no requiere independencia). No equivale a probabilidad de homología ni a FDR. Control: duplicar tamaño efectivo duplica E; aumentar un bit lo divide por dos. Los valores son parámetros ficticios, no resultados de BLAST y no garantizan que las dos coberturas produzcan esos scores bajo un sistema real. Con score y cobertura conserva programa, matriz, base y versión; comprueba regiones repetidas y evidencia funcional independiente. Revisa [U04.L02](U04/L02.qmd) y [U05.L01](U05/L01.qmd).
+
+</details>
 
 ## Recuperación activa
 

@@ -31,7 +31,7 @@ Este formulario no sustituye las demostraciones. Para cada resultado, reconstruy
 
 ### Dominio, proyección y estimando
 
-- Calibración saturante $f(c)=Vc/(K+c)$ con $c\ge0$; inversa $c=Ky/(V-y)$ para $0\le y<V$. Su derivada inversa es $KV/(V-y)^2$: verificar propagación exacta en extremos cuando hay saturación.
+- Calibración saturante $f(c)=Vc/(K+c)$ con $c\ge0$, $V>0$ y $K>0$; inversa $c=Ky/(V-y)$ para $0\le y<V$. Su derivada inversa es $KV/(V-y)^2$: verificar propagación exacta en extremos cuando hay saturación.
 - Proyección de y sobre columnas independientes de X: las ecuaciones normales son $X^TX\hat\beta=X^Ty$, condición equivalente a residuo ortogonal a cada columna. Colinealidad impide identificar coeficientes únicos. Un rango pequeño no equivale a señal causal.
 - Varianza muestral de datos centrados: divisor $n-1$ con $n>1$; Pearson sólo existe para dos varianzas positivas. El promedio por células pondera donantes por su número de observaciones; no sustituye el promedio de medias por donante. [Controles U01/U02](lab.qmd#controles-cuantitativos-u01).
 
@@ -54,6 +54,17 @@ Este formulario no sustituye las demostraciones. Para cada resultado, reconstruy
 - Para n extracciones independientes uniformes con reemplazo, probabilidad de al menos una colisión $1-\prod_{k=0}^{n-1}(1-\frac{k}{m})$ si $n\le m$, uno si $n>m$; la esperanza del número de parejas es $\frac{\binom n2}{m}$, no la probabilidad.
 - Varianza de media para n donantes independientes con m células: $\frac{\sigma_u^2}{n}+\frac{\sigma_e^2}{nm}$. El contraste dentro de lote elimina efecto aditivo de lote, no interacción.
 - SE Monte Carlo para indicador es a lo sumo $\frac{1}{2\sqrt B}$; intervalo Wilson puntual y control analítico. [Reto de aplicación](lab.qmd#colisiones-optativas).
+
+## Caso de transferencia: número de donantes frente a número de células
+
+Para estimar la media de una señal sintética, dispones de 160 mediciones celulares. Compara 8 donantes con 20 células cada uno y 16 donantes con 10. Supón efectos independientes entre donantes, varianza entre donantes 4 UA² y varianza residual independiente 9 UA². ¿Qué diseño reduce el error estándar?
+
+<details>
+<summary>Resolución y controles</summary>
+
+La media de todas las células en este diseño balanceado coincide con la media de medias de donante. La varianza es $4/n+9/(nm)$: 0,55625 frente a 0,30625 UA²; errores estándar 0,746 y 0,553 UA. Si se ignora agrupación, se obtiene $\sqrt{13/160}\approx0,285$ UA en ambos. La correlación intradonante es $\rho=4/13$; el cociente de varianzas respecto al modelo independiente es $1+(m-1)\rho$, 6,846 y 3,769. Con varianza entre donantes cero ambos diseños coinciden; con m=1 no hay inflación. Es un cálculo bajo varianzas conocidas, no potencia real ni recomendación de tamaño muestral; costes por donante, pérdidas, asignación y estimación de varianzas requieren otro diseño. Relaciona [U03.L02](U03/L02.qmd), [U05.L02](U05/L02.qmd) y [U07.L01](U07/L01.qmd).
+
+</details>
 
 ## Preguntas de recuperación
 
