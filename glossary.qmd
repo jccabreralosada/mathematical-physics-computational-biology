@@ -1,4 +1,67 @@
 ---
 title: "Glosario"
 ---
-El glosario se construirá junto con las lecciones y se revisará científicamente antes del inicio del estudio. No hay entradas académicas aprobadas todavía.
+
+Guía de consulta transversal en revisión. Cada término conduce a la lección donde se desarrolla su fundamento, evidencia y límites. No reemplaza la bibliografía; las entradas se han redactado a partir del contenido del programa, no constituyen una validación académica independiente.
+
+## Fundamentos químicos y biológicos
+
+**Actividad (activity).** Concentración efectiva adimensional en una expresión termodinámica, relativa a un estado estándar; en disolución ideal diluida puede aproximarse mediante concentración relativa. No es la velocidad de una enzima. Véase [M01.U02.L01](modules/M01/U02/L01.qmd).
+
+**Constante de Michaelis (Michaelis constant).** En la cinética simple de Michaelis–Menten, concentración de sustrato a la que la velocidad inicial alcanza la mitad de la velocidad máxima. No debe identificarse en general con la constante de disociación del complejo. [M01.U03.L02](modules/M01/U03/L02.qmd).
+
+**Ósmosis (osmosis).** Flujo neto de solvente a través de membrana selectiva debido a diferencias de potencial químico; la tonicidad depende de solutos efectivamente no permeantes. [M02.U02.L01](modules/M02/U02/L01.qmd).
+
+**Potencial electroquímico (electrochemical potential).** Energía libre molar de una especie cargada que combina contribución química y eléctrica; determina el sentido espontáneo del transporte cuando se comparan compartimentos. No equivale sólo a voltaje. [M02.U02.L02](modules/M02/U02/L02.qmd).
+
+**Variante genómica (genomic variant).** Diferencia en secuencia respecto a una referencia especificada; no implica enfermedad ni efecto funcional por sí sola. [M03.U02.L02](modules/M03/U02/L02.qmd).
+
+**Epigenética (epigenetics).** Estudio de estados de regulación asociados a mecanismos como metilación del ADN o modificaciones de cromatina; una marca no demuestra por sí sola memoria celular heredable. [M03.U04.L02](modules/M03/U04/L02.qmd).
+
+**Deriva genética (genetic drift).** Cambio aleatorio de frecuencias alélicas debido a muestreo finito entre generaciones; puede perder diversidad incluso sin selección. [M04.U02.L01](modules/M04/U02/L01.qmd).
+
+**Homología (homology).** Relación de ascendencia común entre entidades biológicas; similitud de secuencia puede sustentar la hipótesis, pero no es sinónimo de homología ni se expresa como porcentaje de homología. [M04.U03.L01](modules/M04/U03/L01.qmd).
+
+## Matemáticas, medición y cómputo
+
+**Unidad experimental (experimental unit).** Entidad a la que se asigna independientemente una condición; varias mediciones de la misma entidad pueden estar correlacionadas. No confundir tamaño de muestra biológico con número de observaciones técnicas. [M05.U07.L01](modules/M05/U07/L01.qmd).
+
+**Tasa de descubrimientos falsos (false discovery rate, FDR).** Esperanza de la proporción de rechazos falsos entre rechazos, con proporción cero si no hay rechazos. No es la probabilidad individual de que cada resultado declarado positivo sea falso. [M05.U06.L02](modules/M05/U06/L02.qmd).
+
+**Fuga de información (data leakage).** Uso de información no disponible al momento de predicción en entrenamiento o selección; por ejemplo, ajustar el escalado usando datos de prueba. Sesga la evaluación. [M06.U06.L01](modules/M06/U06/L01.qmd).
+
+**Reproducibilidad computacional (computational reproducibility).** Capacidad de volver a generar resultados mediante datos, código, dependencias y entorno documentados. Una semilla facilita repetir aleatoriedad, pero no garantiza identidad entre versiones ni verdad biológica. [M06.U06.L02](modules/M06/U06/L02.qmd).
+
+**Alineamiento global/local (global/local alignment).** El primero considera secuencias completas bajo una función de puntuación; el segundo busca subregiones de máxima puntuación. La puntuación depende del modelo de sustituciones y penalización de huecos. [M07.U04.L01](modules/M07/U04/L01.qmd), [M07.U04.L02](modules/M07/U04/L02.qmd).
+
+**Accesión (accession).** Identificador asignado a un registro de repositorio de datos; puede requerir versión y metadatos para recuperar exactamente el contenido usado. No constituye permiso de redistribución. [M07.U01.L02](modules/M07/U01/L02.qmd).
+
+**Phred.** Escala logarítmica de calidad de base: Q30 representa probabilidad de error estimada de 0,001 si la puntuación está calibrada. No es una garantía individual. [M08.U02.L02](modules/M08/U02/L02.qmd).
+
+**Profundidad y amplitud (depth/breadth of coverage).** Profundidad: número de observaciones por posición; amplitud: fracción de posiciones de una región que alcanzan un umbral de profundidad. La misma media puede corresponder a amplitudes distintas. [M08.U02.L02](modules/M08/U02/L02.qmd).
+
+## Genómica y datos ómicos
+
+**Pangenoma (pangenome).** Representación de diversidad genómica de un conjunto; puede definirse por familias génicas o secuencias y grafos. Núcleo y accesorio dependen de las muestras y del criterio de agrupación. [M09.U04.L01](modules/M09/U04/L01.qmd), [M09.U04.L02](modules/M09/U04/L02.qmd).
+
+**Desequilibrio de ligamiento (linkage disequilibrium, LD).** Asociación no independiente de alelos en loci distintos; no demuestra por sí sola proximidad física ni causalidad de una variante. [M09.U06.L01](modules/M09/U06/L01.qmd).
+
+**TPM (transcripts per million).** Abundancia relativa obtenida tras corregir por longitud y normalizar la suma a un millón; no es un número absoluto de moléculas por célula ni conteos crudos para un modelo discreto. [M10.U03.L01](modules/M10/U03/L01.qmd).
+
+**Confusión por lote (batch confounding).** Asociación del factor técnico con condición biológica que impide o dificulta separar sus efectos; en confusión perfecta las columnas correspondientes del diseño son dependientes. [M10.U04.L01](modules/M10/U04/L01.qmd).
+
+**UMI (unique molecular identifier).** Etiqueta molecular para identificar moléculas originales antes de amplificación; las colisiones y errores pueden afectar conteo. [M11.U01.L02](modules/M11/U01/L02.qmd).
+
+**Pseudobulk.** Agregación de conteos por unidad biológica y grupo celular, preservando replicación entre donantes. No convierte células de un solo donante en réplicas independientes. [M11.U05.L01](modules/M11/U05/L01.qmd).
+
+**Relación masa/carga (mass-to-charge ratio).** Cociente que mide el espectrómetro para un ion; distintas masas y estados de carga pueden dar valores iguales, por lo que no basta para identificar una proteína. [M12.U02.L01](modules/M12/U02/L01.qmd).
+
+**pLDDT (predicted local distance difference test).** Indicador local de confianza de una predicción estructural; no prueba por sí solo la conformación activa, afinidad ni correcta orientación relativa entre dominios. [M12.U05.L01](modules/M12/U05/L01.qmd).
+
+## Contexto experimental
+
+**In vivo / in vitro / ex vivo.** En organismo vivo; en condiciones experimentales fuera de él, como un cultivo; o en tejido/células extraídos que se estudian fuera del organismo manteniendo características del contexto original, respectivamente. Ex vivo e in vitro pueden solaparse. La distinción ayuda a delimitar qué mecanismos y relaciones se pueden extrapolar. [M06.U02.L01](modules/M06/U02/L01.qmd), [M11.U07.L01](modules/M11/U07/L01.qmd).
+
+**Verdad sintética (synthetic ground truth).** Propiedad declarada por el generador (por ejemplo, condición sin efecto, origen de una lectura o tipo celular). Permite medir recuperación y error bajo hipótesis explícitas, no sustituye evidencia empírica. [M06.U06.L02](modules/M06/U06/L02.qmd), [M10 laboratorio](modules/M10/lab.qmd), [M11 laboratorio](modules/M11/lab.qmd).
+
+[Volver a la guía de estudio](study-guide.qmd) · [Consultar bibliografía](bibliography.qmd)

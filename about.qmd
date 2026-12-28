@@ -7,3 +7,9 @@ Programa de formación personal, no acreditación universitaria ni entrenamiento
 1. Ningún modelo matemático se estudiará exclusivamente desde su formalismo ni ninguna herramienta computacional se estudiará exclusivamente desde su implementación.
 2. Ningún modelo matemático de una enfermedad se estudiará sin comprender previamente la fisiología normal del sistema biológico que representa, los mecanismos fisiopatológicos implicados y las limitaciones de los datos empleados para modelarlo.
 3. Herramientas gratuitas, preferentemente de código abierto; cualquier gasto adicional requiere autorización expresa.
+
+## Alcance y estado editorial
+
+V3.1 comprende 40 módulos y 2.975 horas orientativas. El [programa](curriculum.qmd) indica los módulos accesibles en revisión y los planificados; disponibilidad técnica no implica validación académica, acreditación ni inicio de formación. El plan de estudios preserva los objetivos y puertas; las prácticas optativas de descubrimiento amplían experiencias sin reemplazar actividades obligatorias.
+
+Los ejemplos originales sintéticos permiten estudiar mecanismos, métodos y límites sin reutilizar información clínica sensible. Se distingue hipótesis, modelo, asociación, predicción y evidencia causal. Las soluciones de práctica son formativas; las evaluaciones formales y el seguimiento individual permanecen privados.
