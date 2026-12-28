@@ -82,6 +82,26 @@ Por lote, el efecto T del fixture es +0,1169 y +0,1204; control técnico HOUSE2 
 
 Informe con tabla QC por donante, PCA, panel de marcadores, proporciones por donante, validación de pseudobulk y análisis de sensibilidad. Registrar versiones, semilla, diseño y limitaciones. Criterios críticos: unidad experimental correcta, conteos crudos conservados, comparación por donante y etiquetas inciertas explícitas. PBMC 3k de Seurat/Scanpy es extensión pública orientativa; un único donante no permite inferencia entre condiciones.
 
+## Reto optativo: descubrimiento de grupos frente a lote {#descubrimiento-clusters}
+
+**60–90 min adicionales**, fuera de horas obligatorias y evaluación. Prerrequisitos: U03/U04, M05 (distancia, media y varianza), M06 y [reto M10](../M10/lab.qmd#descubrimiento-omics). ¿Puede un agrupamiento recuperar el lote técnico en lugar del tipo celular aunque ambos tipos existan en todos los donantes? Formula predicción antes de ver el gráfico.
+
+Descarga el mismo [`discovery_omics.py`](../../labs/M10/discovery_omics.py), ejecuta con semilla 42, 100 réplicas y carpeta nueva usando las instrucciones de M10. Selecciona experiment=cells. En cada réplica 12 donantes, seis por lote, aportan 10 células de cada uno de dos tipos sintéticos: 240 células. Cada donante comparte un desplazamiento de −1, 0 o 1 unidades de media en los dos marcadores. Los marcadores tienen medias 8 y 2 según el tipo, intercambiadas para el otro tipo, más dicho desplazamiento. Un tercer gen técnico tiene media $3+\gamma B$, independiente del tipo, con $\gamma$ igual a 0 o 15. Conteos Poisson independientes condicionalmente al donante y tipo.
+
+- Implementación: agrupa los vectores $(Y_A,Y_B,wY_{\rm técnico})$ por k-means de dos centros (inicialización aleatoria, distancia euclídea cuadrática, actualización por media). Cambia $w$ entre 0, 0,5, 1 y 2. Se devuelve vacío si un grupo queda vacío o no converge en 100 iteraciones; no se oculta ese fracaso.
+- Tras agrupar, compara etiquetas con tipo y lote por separado. Como los nombres de los grupos no identifican tipos, usa $\max(a,1-a)$, donde $a$ es la fracción que coincide con etiquetas 0/1. Sólo válido aquí como concordancia binaria con clases equilibradas; no es ARI, prueba estadística ni validación clínica.
+- Calcula medias y EE entre réplicas válidas y registra los fallos (n1/n2). Grafica ambas concordancias frente a $w$ con barras de 1,96 EE. Repite con 500 réplicas y semilla 43; conserva todos los resultados, incluidos controles sin efecto de lote. Prueba idénticos puntos: la inicialización degenerada no puede generar dos grupos identificables.
+
+![Concordancia media del agrupamiento con tipo y lote, efecto de lote 15 conteos, según peso de gen técnico. Barras de incertidumbre Monte Carlo.](../../assets/m11/discovery_clusters.png)
+
+::: {.callout-tip collapse="true"}
+## Solución orientativa
+
+Con $\gamma=15$ y $w=0$, concordancia media con tipo 0,977 y lote 0,507. Con $w=1$, 0,521 y 0,966 respectivamente. Con $w=2$, 0,506 y 0,985. Sin lote y $w=0$ se obtuvo concordancia de tipo 0,971 sobre 99/100 réplicas; la restante falló de forma explícita. La distancia cuadrática amplifica una dimensión reescalada por $w^2$: el gen técnico puede dominar las diferencias entre centros incluso sin asociación con tipo. Color por lote y validación contra marcadores son diagnósticos, no una justificación para borrar señales biológicas. Elegir $w$ tras inspeccionar la verdad simulada es optimización sobre el benchmark; exigir nuevos datos independientes para evaluación.
+:::
+
+**Entrega y transferencia.** CSV, gráfico con fracciones y EE, fracasos, versión y semilla; propón cambiar proporciones reales de tipo por donante y medir sensibilidad ante clases raras con métricas por tipo. En datos reales no conocemos el tipo verdadero, y las células del mismo donante no son réplicas independientes: las barras aquí resumen experimentos completos simulados, no pruebas de diferencias entre células. No sustituye Leiden/UMAP del laboratorio, no es Harmony/scVI ni una corrección de lote. Revisa [Single-cell best practices, Annotation](https://www.sc-best-practices.org/cellular-structure/annotation/) para contrastar marcadores y agrupamientos con evidencia independiente.
+
 <!-- study-navigation:start -->
 
 ::: {.study-navigation}

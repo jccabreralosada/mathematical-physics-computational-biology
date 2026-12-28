@@ -1,2 +1,4 @@
 # M10 — synthetic bulk RNA-seq
 Python 3.10+, standard library. Run `python model.py` and M10.ipynb from a clean Jupyter kernel. For the real R methods run `python model.py --export toy_input` and `Rscript analysis.R toy_input toy_results` with R, DESeq2, edgeR and limma already installed from Bioconductor. Output directories must not exist. All data are artificial, simulated using gamma-Poisson counts, seed 42. The descriptive Python estimation is not differential expression inference. R writes contrasts, PCA, diagnostics and versions. Check design rank, groups, filtering, assumptions and NA values; not a performance benchmark or clinical analysis.
+
+Optional: python discovery_omics.py --seed 42 --reps 100 --out reto42 (new directory, standard library, synthetic, no inference). Shared M10/M11 batch and clustering challenge; CSV per replicate, summary and manifest.
