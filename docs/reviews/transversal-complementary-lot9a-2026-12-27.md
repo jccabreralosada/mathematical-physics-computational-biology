@@ -20,3 +20,8 @@ Cotejo focalizado: EMBL-EBI Training, [Pairwise sequence alignment](https://www.
 ## Validación y pendientes
 
 Python 3.12.16: ejecución del script y resultados arriba; 140 pruebas, 138 satisfactorias y 2 omitidas por dependencias. Validadores de fuente/seguridad y diff check satisfactorios. Render Quarto completo, viewport del nuevo head, checks remotos y publicación pendientes. El reto M03 ya tiene evidencia anterior (PR #51); M05 #43 y M06 #41 también. M10/M11 y las otras páginas complementarias, inspección visual, cotejo bibliográfico integral y fuentes privadas pendientes; A/B y módulos posteriores explícitamente diferidos. V3.1, horas obligatorias, IDs, evaluación, puertas, proyectos, progreso y alcance se preservan; M13/M14 no iniciados.
+
+### Corrección de CI (27-12-2026, Bogotá)
+
+En el head 1446802575fb6f1c9d704a7843b2ec872a66096c, workflow [52200888405](https://github.com/jccabreralosada/mathematical-physics-computational-biology/actions/runs/52200888405), cinco jobs aprobaron; Quarto renderizó 268 páginas, pero el job site-build 161422313633 falló en validate.py output: `unexpected output: labs/M07/discovery.py`. No se ejecutó responsive y no se fusionó. Se corrige el registro explícito de esa única descarga autorizada y se incorpora la comparación temprana entre recursos Quarto y la lista independiente de descargas para detectar desajustes antes del render. La validación de salida y las restricciones de privacidad se mantienen; no se admiten CSV generados ni otros archivos arbitrarios. Nuevo head, CI, viewport y Pages pendientes.
+Revalidación local de esta corrección: source, safety y diff check satisfactorios; 141 pruebas, 139 aprobadas y 2 omitidas por dependencias. Quarto local no disponible; se requiere nuevo CI completo.
