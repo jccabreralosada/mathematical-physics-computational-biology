@@ -42,7 +42,7 @@ REF es el alelo de la representación de referencia, no necesariamente el más f
 ### 2. VCF
 VCF (Variant Call Format) incluye CHROM, POS base 1, REF, ALT, QUAL, FILTER, INFO y FORMAT por muestra. GT 0/1 es heterocigoto sin fase; 0|1 con fase en contexto definido. DP profundidad y AD profundidades de alelos se interpretan según el emisor. Un sitio no informado no implica 0/0; ausencia de cobertura puede ser desconocimiento.
 
-![Log-verosimilitudes de tres genotipos con cinco lecturas de cada alelo.](../../../assets/m09/l09.png){fig-alt="Log-verosimilitudes de tres genotipos con cinco lecturas de cada alelo."}
+![Log-verosimilitudes de tres genotipos con cinco lecturas de cada alelo.](../../../assets/m09/l09.png){fig-alt="Cinco lecturas REF y cinco ALT: log-verosimilitudes aproximadamente −23,08 para ambos homocigotos y −6,93 para heterocigoto."}
 
 Un ejemplo artificial es el fragmento de campos `POS=10, REF=A, ALT=G, GT:DP:AD=0/1:20:12,8`. Describe 12 lecturas de referencia y 8 alternativas bajo el criterio de ese emisor; el genotipo es una inferencia basada en evidencia. La suma de AD no tiene por qué igualar DP para todo software. En VCF, el separador vertical registra fase relativa donde se ha establecido, y los puntos representan valores faltantes; 0/0 es llamado de dos REF, distinto de ./., que no determina genotipo. QUAL califica el sitio, mientras GQ (genotype quality) es una medida de confianza genotípica; no sustituir una por otra. Consultar formato y encabezado de campos [@hts_specs, VCF v4.3, sección 1.6].
 

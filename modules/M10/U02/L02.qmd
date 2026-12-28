@@ -42,7 +42,7 @@ Una característica es un intervalo anotado (feature) asociado a un identificado
 ### 2. Unidad
 En paired-end, ambos mates pertenecen a un fragmento. Se puede contar fragmentos, no sumar automáticamente dos lecturas por fragmento. Exones compartidos por isoformas pueden apoyar un gen sin identificar un transcrito único. Multi-mapping significa varias ubicaciones; multi-overlap significa una ubicación que intersecta varias características.
 
-![Asignación de fragmentos únicos y ambiguos en dos transcritos.](../../../assets/m10/l04.png){fig-alt="Asignación de fragmentos únicos y ambiguos en dos transcritos."}
+![Asignación de fragmentos únicos y ambiguos en dos transcritos.](../../../assets/m10/l04.png){fig-alt="Transcrito 1 tiene 30 fragmentos inequívocos y 15 del reparto supuesto; transcrito 2 tiene 10 y 5. Porción ambigua tramada."}
 
 ## Nivel riguroso
 

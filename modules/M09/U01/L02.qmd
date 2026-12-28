@@ -42,7 +42,7 @@ Un ensamblaje de novo no significa ausencia de información previa: sigue utiliz
 ### 2. Solapamiento
 En una colección ideal sin errores y con orientación conocida, une lecturas cuando sufijo de una coincide con prefijo de otra. Un algoritmo de solapamiento-grafo-consenso (OLC, overlap-layout-consensus) construye relaciones, selecciona conectividad y calcula consenso; no es la regla voraz por sí sola.
 
-![Solapamiento de tres lecturas y contig resultante.](../../../assets/m09/l02.png){fig-alt="Solapamiento de tres lecturas y contig resultante."}
+![Solapamiento de tres lecturas y contig resultante.](../../../assets/m09/l02.png){fig-alt="Lecturas AGTC, TCAA y AAGG con solapamientos TC y AA de dos bases; contig AGTCAAGG."}
 
 Para un ejemplo exacto, usa las lecturas AGTC, TCAA y AAGG. Las coincidencias de sufijo y prefijo TC y AA conducen a AGTCAAGG, como se ilustra en la figura. En OLC, se detectan solapamientos candidatos, se construye una disposición de lecturas compatibles y se calcula una secuencia consenso teniendo en cuenta errores y calidad. Si dos lecturas aportan bases distintas en una columna, no basta una regla de mayoría sin considerar dependencia, calidad y posibles alelos. En laboratorio, el solapamiento exacto sólo modela una pequeña parte del proceso, no implementa OLC completo.
 

@@ -48,7 +48,7 @@ $$
 
 Factor por muestra $s_j=\operatorname{mediana}_i(K_{ij}/g_i)$. El método clásico excluye filas con cero en algún j; hay variantes de estimación de DESeq2 para conteos dispersos. Si no queda ninguna fila positiva, el caso clásico no es aplicable.
 
-![Conteos antes y después del ajuste de escala en el caso proporcional.](../../../assets/m10/l06.png){fig-alt="Conteos antes y después del ajuste de escala en el caso proporcional."}
+![Conteos antes y después del ajuste de escala en el caso proporcional.](../../../assets/m10/l06.png){fig-alt="Muestra 1 cruda 10,20,40; muestra 2 cruda 20,40,80 (rayada); tras ajuste ambas 14,14; 28,28; 56,57 (punteada)."}
 
 ## Nivel riguroso
 

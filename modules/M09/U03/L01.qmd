@@ -42,7 +42,7 @@ La secuencia ensamblada es un sistema de coordenadas sobre el cual formulamos hi
 ### 2. Modelo de genes
 Un gen eucariota puede tener múltiples transcritos (isoformas), con exones compartidos y UTR, regiones no traducidas. CDS es región codificante; no toda secuencia exónica codifica proteína. En procariotas la organización puede incluir operones. GFF3 registra características jerárquicas y hebra.
 
-![Exones, intrón e intervalo genómico artificial.](../../../assets/m09/l05.png){fig-alt="Exones, intrón e intervalo genómico artificial."}
+![Exones, intrón e intervalo genómico artificial.](../../../assets/m09/l05.png){fig-alt="Exones inclusivos 3–7 y 10–12 separados por intrón 8–9; ocho bases exónicas dentro de intervalo total de diez."}
 
 ## Nivel riguroso
 

@@ -40,7 +40,7 @@ Filogenómica reconstruye relaciones evolutivas a partir de múltiples caracter�
 ### 2. Datos
 Selecciona ortólogos de copia única, revisa alineamiento y cobertura. MAFFT alinea secuencias múltiples; IQ-TREE estima árboles mediante modelos explícitos de sustitución. Concatenar genes exige declarar particiones y evaluar discordancia.
 
-![Matriz de distancias de tres secuencias alineadas.](../../../assets/m09/l13.png){fig-alt="Matriz de distancias de tres secuencias alineadas."}
+![Matriz de distancias de tres secuencias alineadas.](../../../assets/m09/l13.png){fig-alt="Matriz simétrica con diagonal cero y distancias A–B 0,25, A–C 0,75 y B–C 0,50."}
 
 ## Nivel riguroso
 

@@ -41,7 +41,7 @@ La variabilidad técnica surge de captura, transcripción inversa, profundidad y
 
 ### 2. Escalas
 CP10K expresa conteos por diez mil, log1p es logaritmo natural de uno más un valor. Los ceros permanecen cero. Los conteos crudos son entrada de modelos de conteo y pseudobulk.
-![Fracciones de conteos antes y después de un cambio composicional.](../../../assets/m11/l05.png){fig-alt="Dos barras de fracciones; el gen A pasa de 0,5 a 0,1 y el gen B de 0,5 a 0,9; no se muestran conteos absolutos."}
+![Fracciones de conteos antes y después de un cambio composicional.](../../../assets/m11/l05.png){fig-alt="Gen A sólido pasa de 0,5 a 0,1 y gen B tramado de 0,5 a 0,9; no se muestran conteos absolutos."}
 
 ## Nivel riguroso
 

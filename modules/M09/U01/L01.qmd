@@ -42,7 +42,7 @@ La secuencia genómica es información molecular escrita en una convención de o
 ### 2. De la molécula a la referencia
 Distingue cromosomas lineales, circulares, plásmidos (moléculas de ADN extracromosómico), secuencias repetidas y regiones no resueltas. Contig (secuencia contigua) no tiene huecos declarados; scaffold (andamio) ordena y orienta contigs, posiblemente con bases N indeterminadas. Un ensamblaje haploide de consenso puede ocultar heterocigosis. Fase (phasing) asigna variantes a la copia cromosómica de origen.
 
-![Longitud resuelta frente a hueco de un scaffold artificial.](../../../assets/m09/l01.png){fig-alt="Longitud resuelta frente a hueco de un scaffold artificial."}
+![Longitud resuelta frente a hueco de un scaffold artificial.](../../../assets/m09/l01.png){fig-alt="Scaffold de 16 posiciones: ocho resueltas, tres N desconocidas y cinco resueltas; 13 bases resueltas."}
 
 Un contig es una hipótesis de continuidad basada en solapamientos, caminos u otras evidencias. Un scaffold añade relaciones de orden y orientación entre contigs mediante información de enlace; las N pueden representar longitud estimada desconocida, no bases medidas. En la figura se distinguen bases resueltas y hueco. Si un segmento repetido está representado una vez cuando en realidad aparece dos, se habla de colapso de repetición. El caso inverso, representar por separado regiones alélicas que se pretendía condensar, puede aumentar la longitud reportada. No se deduce completitud del total sin conocer qué objeto debía reconstruirse.
 

@@ -46,7 +46,7 @@ $$
 
 Accesorio $A_n=P_n\setminus C_n$. Una familia de núcleo puede tener varias copias. Otros criterios de núcleo flexible usan umbral de frecuencia declarado.
 
-![Matriz artificial de presencia y ausencia de familias.](../../../assets/m09/l07.png){fig-alt="Matriz artificial de presencia y ausencia de familias."}
+![Matriz artificial de presencia y ausencia de familias.](../../../assets/m09/l07.png){fig-alt="Matriz binaria de siete familias y cuatro genomas; A y B en todos, D sólo en G1 y G sólo en G4."}
 
 ## Nivel riguroso
 

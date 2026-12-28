@@ -40,7 +40,7 @@ Una frecuencia alélica describe población o muestra definida, no probabilidad 
 ### 2. Muestreo
 Registra número de individuos con genotipo llamado, ancestralidad relevante al muestreo, parentesco, ploidía y fuente. Frecuencia menor (MAF) es mínimo entre frecuencias de ambos alelos en el caso bialélico.
 
-![Proporciones Hardy–Weinberg según frecuencia del alelo alternativo.](../../../assets/m09/l10.png){fig-alt="Proporciones Hardy–Weinberg según frecuencia del alelo alternativo."}
+![Proporciones Hardy–Weinberg según frecuencia del alelo alternativo.](../../../assets/m09/l10.png){fig-alt="Para frecuencia ALT p, curvas 0/0 continua (1−p)², 0/1 discontinua 2p(1−p), 1/1 trazo-punto p²; heterocigotos alcanzan 0,5 en p=0,5."}
 
 ## Nivel riguroso
 

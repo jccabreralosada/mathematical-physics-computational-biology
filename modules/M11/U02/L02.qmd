@@ -41,7 +41,7 @@ El control de calidad distingue cuatro situaciones: código sin célula, célula
 
 ### 2. Multipletes y ambiente
 Doublet es una gota con dos células; puede parecer tipo intermedio. ARN ambiental de células lisadas aparece en gotas vacías y ocupadas. Scrublet/DoubletFinder sugieren multipletes; SoupX o decontX modelan contaminación. Ninguno obtiene certeza por célula.
-![Fracción mitocondrial y total de conteos en perfiles sintéticos.](../../../assets/m11/l04.png){fig-alt="Dispersión de fracción mitocondrial frente a conteos, con umbrales docentes 0,25 y 12; perfiles dañados se superponen arriba de 0,8 y perfiles mixtos pasan los cortes."}
+![Fracción mitocondrial y total de conteos en perfiles sintéticos.](../../../assets/m11/l04.png){fig-alt="Fracción mitocondrial frente a conteos, umbrales docentes 0,25 y 12. Círculos normales, cruces dañadas (arriba de 0,8) y cuadrados mixtos, que pasan los cortes."}
 
 ## Nivel riguroso
 

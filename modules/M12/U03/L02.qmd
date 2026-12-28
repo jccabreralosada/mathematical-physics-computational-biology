@@ -42,7 +42,7 @@ Después de elegir el mejor candidato, una parte de los PSM puede ser incorrecta
 
 En competencia target-decoy concatenada, cada espectro compite por mejor objetivo y mejor señuelo; se retiene un ganador. Construir señuelos (p. ej. inversión o barajado condicionado) conservando características relevantes de candidatos y controlando solapamiento con objetivos. Bajo nulidad, si falsos objetivos y señuelos son intercambiables, tienen oportunidades iguales de ganar. No basta igual tamaño de bases: digestión, modificaciones, composición y calibración deben ser comparables. Evitar contar simultáneamente los dos ganadores o usar señuelos como resultados reales [@elias2007].
 
-![Curvas FDR y q-value frente a score mínimo del fixture; línea de referencia 1 %.](../../../assets/m12/l06.png){fig-alt="Eje horizontal score mínimo decreciente; FDR estimada inicialmente alta por pocos objetivos y corrección +1, baja al acumular objetivos y sube al entrar señuelos. q-value suavizado y línea discontinua al uno por ciento."}
+![Curvas FDR y q-value frente a score mínimo del fixture; línea de referencia 1 %.](../../../assets/m12/l06.png){fig-alt="Dos paneles de score mínimo decreciente. Escala completa: FDR estimada inicialmente alta, baja y luego sube por señuelos; detalle de 0 a 0,05: q-value discontinuo es mínimo acumulado inverso y línea punteada marca 1 por ciento. El detalle recorta valores mayores de 0,05."}
 
 No leer la curva como precisión del instrumento; representa conteos artificiales según el umbral.
 

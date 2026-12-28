@@ -49,7 +49,7 @@ $$
 
 Offset (término conocido sin coeficiente libre) es log del factor de escala. Un coeficiente beta de condición representa razón de medias relativas $e^\beta$ si no hay interacción.
 
-![Curvas media-varianza para dispersiones distintas.](../../../assets/m10/l09.png){fig-alt="Tres curvas de varianza frente a media de conteos: dispersión cero lineal, 0,02 y 0,1 convexas, con mayor crecimiento para la última."}
+![Curvas media-varianza para dispersiones distintas.](../../../assets/m10/l09.png){fig-alt="Varianza frente a media: dispersión cero lineal continua, 0,02 discontinua y 0,1 trazo-punto. Para media 100 dan 100, 300 y 1100."}
 
 ## Nivel riguroso
 

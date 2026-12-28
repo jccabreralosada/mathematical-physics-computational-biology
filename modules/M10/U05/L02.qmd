@@ -40,7 +40,7 @@ Expresión diferencial pregunta si una condición se asocia con cambio sistemát
 ### 2. Métodos
 DESeq2 ajusta modelo binomial negativo con factores de tamaño y dispersión moderada, permite pruebas Wald o razón de verosimilitud. edgeR usa modelos de conteo con normalización TMM y estimación/contraste de dispersión; flujo de cuasi-verosimilitud considera incertidumbre de dispersión. limma-voom estima relación media-varianza de log-CPM, asigna pesos de precisión y ajusta modelos lineales con moderación empírica. No son el mismo algoritmo.
 
-![Valores p originales y ajustados por BH.](../../../assets/m10/l10.png){fig-alt="Cuatro pares de barras ordenados; umbral horizontal 0,05; después de ajuste BH sólo la primera prueba queda bajo el umbral."}
+![Valores p originales y ajustados por BH.](../../../assets/m10/l10.png){fig-alt="Valores p originales 0,01; 0,03; 0,04; 0,8 y ajustados BH tramados 0,04; 0,0533; 0,0533; 0,8. Sólo el primero ajustado queda bajo 0,05."}
 
 **Cómo leer la figura.** Las cuatro pruebas muestran pares de barras de valor p original y ajustado; la línea discontinua marca 0,05. Las pruebas 2 y 3 son inferiores al umbral en crudo, pero superiores tras ajuste. La cuarta barra domina la escala vertical; calcula los valores exactos en vez de decidir por proximidad visual.
 

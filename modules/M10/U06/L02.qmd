@@ -40,7 +40,7 @@ El proyecto simula dos condiciones etiquetadas control y enfermedad, sin enferme
 ### 2. Datos
 12 donantes ficticios independientes, dos condiciones, dos lotes, tres por celda. 60 genes abstractos, cinco duplican efecto en condición 1, cinco reducen a la mitad, cinco tienen efecto de lote y 45 no tienen efecto sistemático. Profundidad artificial alterna factores 1 y 2; conteos simulados mediante mezcla gamma–Poisson, semilla 42 y dispersión entre 0,025 y 0,045. Una sola simulación no permite evaluar calibración.
 
-![Efectos relativos calculados del proyecto, sin p-valores.](../../../assets/m10/l12.png){fig-alt="Genes artificiales 0 a 4 con cambios positivos, 5 a 9 negativos; 10 a 14 con efecto sólo de lote, 15 a 59 sin efecto sistemático. Eje vertical de log2 cambio descriptivo."}
+![Efectos relativos calculados del proyecto, sin p-valores.](../../../assets/m10/l12.png){fig-alt="Genes artificiales 0 a 4 con cambios positivos (triángulos arriba), 5 a 9 negativos (triángulos abajo), 10 a 14 sólo lote (cuadrados), 15 a 59 sin efecto sistemático (círculos). Cambios log2 descriptivos."}
 
 **Lectura de la figura.** El eje horizontal identifica genes artificiales por índice 0–59; 0–4 aumentan, 5–9 disminuyen, 10–14 sólo tienen efecto de lote y 15–59 no tienen efecto sistemático. El eje vertical muestra el log2 de la razón descriptiva de medias normalizadas; cero indica razón uno. La separación refleja una realización concreta, con error aleatorio y factores estimados. No son genes descubiertos mediante prueba estadística. Las clases se conocen por el generador, no se asignaron tras observar el gráfico.
 
