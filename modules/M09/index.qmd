@@ -29,6 +29,8 @@ Prerrequisitos curriculares: [M04](../M04/index.qmd) (M04-g); [M08](../M08/index
 - [Desequilibrio de ligamiento y asociación](U06/index.qmd) — 5 h
 - [Filogenómica y proyecto integrador](U07/index.qmd) — 5 h
 
+En el formulario, verifica si el signo de una diferencia alélica es identificable con genotipos faltantes; no sustituye el análisis de asociación.
+
 ## Material de estudio
 
 - [Laboratorio y proyecto](lab.qmd): Ensamblaje, genotipado y análisis comparativo de genomas sintéticos.

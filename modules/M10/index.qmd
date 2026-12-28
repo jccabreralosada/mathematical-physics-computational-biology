@@ -28,6 +28,8 @@ Prerrequisitos curriculares: [M08](../M08/index.qmd) (M08-g); A11-g GLM/conteos 
 - [Modelos de conteo y expresión diferencial](U05/index.qmd) — 5 h
 - [Visualización y proyecto integrador](U06/index.qmd) — 5 h
 
+En el formulario, compara precisión relativa por profundidad y por réplica biológica bajo el modelo de conteos; la amplificación no crea sujetos nuevos.
+
 ## Material de estudio
 
 - [Laboratorio y proyecto](lab.qmd): Contraste control/enfermedad en RNA-seq bulk con donantes ficticios.

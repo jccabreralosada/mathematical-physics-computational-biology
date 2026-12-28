@@ -26,6 +26,8 @@ title: "Filogenómica y proyecto integrador"
 
 ## Transferencia
 
+Compara distancia p y JC69 dentro de dominio; registra soporte, sitios comparables y discordancia antes de elegir interpretación.
+
 Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u07) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
 
 <!-- study-navigation:start -->

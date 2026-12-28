@@ -26,6 +26,8 @@ title: "Desequilibrio de ligamiento y asociación"
 
 ## Transferencia
 
+Contrasta LD dentro de estratos y después de mezclarlos; identifica el papel de confusión y multiplicidad en una asociación.
+
 Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u06) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
 
 <!-- study-navigation:start -->

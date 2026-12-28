@@ -26,6 +26,8 @@ title: "Variantes y genética de poblaciones"
 
 ## Transferencia
 
+Calcula frecuencia sobre genotipos completos y cotas de identificación para los faltantes; comprueba si el signo del contraste se conserva.
+
 Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u05) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
 
 <!-- study-navigation:start -->

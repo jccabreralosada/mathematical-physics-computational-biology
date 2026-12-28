@@ -48,7 +48,7 @@ r^2&=\frac{D^2}{p_A(1-p_A)p_B(1-p_B)}.
 \end{aligned}
 $$
 
-Primera fórmula supone error binario e independencia; segunda usa genotipos diploides llamados; LD requiere marginales no monomórficas. GWAS: ajustar covariables, parentesco, estructura y multiplicidad; no causalidad automática.
+Primera fórmula es log-verosimilitud salvo constante independiente de g, con $0<p_g<1$, n lecturas independientes, a ALT; en los extremos se usan probabilidades binomiales o sus límites. Segunda fórmula usa n genotipos diploides completos llamados, n positivo; LD requiere marginales no monomórficas. GWAS: ajustar covariables, parentesco, estructura y multiplicidad; no causalidad automática.
 
 - Hardy–Weinberg: frecuencias $p^2$, $2p(1-p)$ y $(1-p)^2$ bajo apareamiento aleatorio; no equivale a prueba de selección.
 - Si hay $N$ individuos diploides, $m$ faltantes y $a$ alelos ALT observados, los límites para el conjunto completo son $a/(2N)$ y $(a+2m)/(2N)$.
@@ -71,6 +71,17 @@ $$
 Es una estimación bajo el modelo, en sustituciones por sitio; no tiene valor finito para $p\ge0.75$.
 
 Árbol con soporte no demuestra historia única; controla calidad, ortología, discordancia y modelos.
+
+## Caso de transferencia: faltantes y diferencia de frecuencia alélica
+
+Dos grupos ficticios de diez organismos diploides tienen un locus bialélico. En A se llaman seis genotipos completos con ocho alelos ALT; en B se llaman los diez con diez alelos ALT. Calcula la diferencia A menos B entre genotipos observados y el intervalo de diferencias compatible con los faltantes, sin imputar.
+
+<details>
+<summary>Resolución y controles</summary>
+
+La frecuencia observada en A es $8/12=2/3$ y en B $10/20=1/2$; diferencia $1/6$. Para los diez organismos de A, los ocho alelos no llamados pueden contener entre cero y ocho ALT: la frecuencia completa está entre 0,4 y 0,8. Restando 0,5, la diferencia está entre −0,1 y +0,3; su signo no se identifica sin supuestos. Los extremos se alcanzan si todos los faltantes son homocigotos REF o ALT, respectivamente. Control: sin faltantes las cotas coinciden con la frecuencia observada; con ningún llamado, la frecuencia observada no existe y el rango completo es [0,1]. Estas cotas son de identificación para la muestra, no intervalos de confianza poblacionales. Revisa cobertura, sesgo de referencia y faltantes por grupo antes de cualquier asociación; no atribuyas selección ni causalidad. Relaciona [U04.L02](U04/L02.qmd), [U05.L02](U05/L02.qmd) y [U06.L02](U06/L02.qmd).
+
+</details>
 
 ## Recuperación activa
 

@@ -88,6 +88,8 @@ Se consultó documentación pública y registros científicos para fundamentar l
 ::: {#refs}
 :::
 
+**Recotejo focalizado del formulario (28-12-2026).** [Bioconductor, DESeq2 manual, DESeq Details](https://bioconductor.org/packages/release/bioc/manuals/DESeq2/man/DESeq2.pdf#page=9), media por factor de tamaño y concentración relativa, distribución NB; [DESeq protocol, The Negative Binomial model](https://www.bioconductor.org/help/course-materials/2013/CSAMA2013/tuesday/afternoon/DESeq_protocol.pdf#page=39), varianza y dispersión. El caso del formulario deriva precisión bajo parámetros conocidos. Se consultaron los extractos indicados, no lectura íntegra ni nuevo acceso a capítulos privados.
+
 <!-- study-navigation:start -->
 
 ::: {.study-navigation}

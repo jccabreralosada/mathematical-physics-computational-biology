@@ -1,5 +1,9 @@
 # Cambios
 
+## Auditoría complementaria M09–M12
+
+- Casos de transferencia de genotipos faltantes, precisión de conteos, sesgo de captura y péptidos compartidos. Refuerza índices, dominios de fórmulas y fuentes focalizadas, preservando proyectos, evaluación y horas.
+
 ## Auditoría complementaria M05–M08
 
 - Casos de transferencia de diseño agrupado, fuga por preprocesamiento, E-value y profundidad por fragmento; índices, precisión de dominios y cotejo focalizado de fuentes. Sin modificación de horas, evaluación, proyectos ni retos optativos.

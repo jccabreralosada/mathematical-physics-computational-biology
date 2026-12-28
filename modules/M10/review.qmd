@@ -40,7 +40,7 @@ $$
 \end{aligned}
 $$
 
-Conjunto y unidades declarados, longitudes en kb. Mediana de cocientes: $s_j=\operatorname{mediana}_i(K_{ij}/g_i)$ con $g_i$ media geométrica positiva. Conservar conteos para respuesta de modelos.
+Conjunto y unidades declarados, longitudes positivas en kb; N y suma de RPK positivos para las expresiones correspondientes. Mediana de cocientes: $s_j=\operatorname{mediana}_i(K_{ij}/g_i)$ con $g_i$ media geométrica positiva. Conservar conteos para respuesta de modelos.
 
 TMM: $M_i$ es el log-cociente de proporciones de conteo y $A_i$ su promedio de log-abundancias; sobre conjunto H seleccionado tras recorte,
 
@@ -59,7 +59,7 @@ $$
 \operatorname{Var}(Z v)=v^T\frac{Z^TZ}{n-1}v
 $$
 
-para matriz centrada y dirección unitaria. No usar PCA como validación independiente si se seleccionaron genes por contraste.
+para matriz centrada, n mayor que uno y dirección unitaria, usando varianza muestral. No usar PCA como validación independiente si se seleccionaron genes por contraste.
 
 
 - Diseño con interacción: contraste de condición a lote b fijo $\beta_c+\beta_{cb}b$. En escala log natural, exponenciar para obtener razones.
@@ -90,6 +90,17 @@ DESeq2/edgeR usan modelos de conteos; limma-voom usa log-CPM con pesos de precis
 
 - MA docente: $M=\log_2(b/a)$ y $A=(\log_2 a+\log_2 b)/2$ para medias positivas. Inversa: $a=2^{A-M/2}$ y $b=2^{A+M/2}$. El eje de media de plotMA de DESeq2 es distinto.
 - FDP en una realización: $V/\max(R,1)$; sensibilidad observada: verdaderos positivos entre señales conocidas. En el proyecto se conoce verdad artificial; fuera de él no se deduce verdad de una lista de rechazos.
+
+## Caso de transferencia: profundidad frente a réplicas independientes
+
+Se desea estimar la abundancia relativa media de un gen ficticio bajo una condición. Compara cuatro donantes con conteo esperado 200 por donante y ocho donantes con conteo esperado 100. Las bibliotecas de cada diseño tienen igual tamaño efectivo entre sí; las del primer diseño tienen doble exposición. Supón binomial negativa con dispersión 0,08 constante y donantes independientes. Ambos diseños esperan 800 fragmentos del gen. ¿Cómo cambia la precisión relativa del promedio?
+
+<details>
+<summary>Resolución y controles</summary>
+
+Para n donantes con media de conteo común $\mu$, $\operatorname{Var}(\bar K)/\mu^2=(1/\mu+\alpha)/n$. La misma varianza relativa se obtiene al dividir todos los conteos del diseño por un factor de tamaño común conocido. En el diseño de cuatro donantes vale 0,02125 (CV 0,146); en el de ocho, 0,01125 (CV 0,106). Si la dispersión es cero, ambas varianzas relativas son 1/800. A profundidad creciente con n fijo queda el término $\alpha/n$; secuenciar más no elimina heterogeneidad entre donantes. El supuesto de igual dispersión y exposición conocida es didáctico. No estima potencia diferencial, coste ni tamaño recomendado; para contraste entre condiciones hacen falta ambas, dispersión estimada, diseño, normalización y control de multiplicidad. Revisa [U01.L01](U01/L01.qmd), [U03.L02](U03/L02.qmd) y [U05.L01](U05/L01.qmd).
+
+</details>
 
 ## Recuperación activa
 

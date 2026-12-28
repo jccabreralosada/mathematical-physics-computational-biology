@@ -26,6 +26,8 @@ title: "Alineamiento y cuantificación"
 
 ## Transferencia
 
+Reconstruye posiciones observadas de un CIGAR con intrón; comprueba que reparto de fragmentos ambiguos conserva el total y no garantiza identificabilidad.
+
 Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u02) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
 
 <!-- study-navigation:start -->

@@ -85,6 +85,8 @@ El currículo conserva las referencias de Lesk y Pevsner; cotejo de ediciones y 
 ::: {#refs}
 :::
 
+**Recotejo focalizado del formulario (28-12-2026).** [PLINK 2.0, Basic statistics: Allele frequency](https://www.cog-genomics.org/plink/2.0/basic_stats), frecuencia como conteo observado sobre el total observado. Las cotas del formulario se derivan para individuos diploides con genotipos completos llamados o totalmente faltantes, no son una salida de PLINK. Se consultaron los extractos indicados, no lectura íntegra ni nuevo acceso a capítulos privados.
+
 <!-- study-navigation:start -->
 
 ::: {.study-navigation}

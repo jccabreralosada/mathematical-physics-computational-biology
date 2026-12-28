@@ -26,6 +26,8 @@ title: "Abundancia y normalización"
 
 ## Transferencia
 
+Compara escalas por longitud y por biblioteca; calcula factores de tamaño y contrasta cambio composicional con abundancia absoluta.
+
 Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u03) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
 
 <!-- study-navigation:start -->

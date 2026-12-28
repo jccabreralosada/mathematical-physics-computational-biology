@@ -26,6 +26,8 @@ title: "Anotación y genómica comparativa"
 
 ## Transferencia
 
+Convierte coordenadas y verifica hebra y fase de CDS; contrasta presencia de familia con número de copias y evidencia de ortología.
+
 Realiza los problemas independientes de ambas lecciones, contrasta con el [laboratorio](../lab.qmd#u03) y explica el caso límite de cada procedimiento. [Formulario](../review.qmd).
 
 <!-- study-navigation:start -->
