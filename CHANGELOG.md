@@ -1,5 +1,9 @@
 # Cambios
 
+## Auditoría complementaria M07–M09 (issue #39)
+
+- Primera pasada de 142 lecciones publicada; inventario cruzado de evidencias y 1044 controles de viewport del main anterior. Reto optativo transversal de mutación, alineamiento, amplitud de cobertura y distancia con verdad sintética. Código, gráficos, ejemplos y pruebas; sin alterar la evaluación, horas ni V3.1. Cierre global todavía pendiente.
+
 ## Auditoría transversal M04 U05 (lote 5c)
 
 - Completa primera pasada de M04 con diversidad efectiva, sesgos de composición, identificación de tasas de recambio, Euler implícito y controles; laboratorio, notebook, figuras y evidencia individual sin modificar V3.1.

@@ -146,6 +146,26 @@ En Galaxy, crea opcionalmente un historial de práctica, carga solo los archivos
 
 Entrada y hashes, versión, políticas, resultados antes y después, tabla de estados por ID, perfil de profundidad, verificación del balance y reflexión sobre pérdida de contexto. No es evaluación formal. Explica qué evidencia adicional se necesitaría para datos reales.
 
+## Reto optativo: profundidad, amplitud y verdad sintética {#descubrimiento-cobertura}
+
+**45 min adicionales**, sin modificar horas, proyecto ni evaluación. Prerrequisitos: U02/U04, M05 y [reto M07](../M07/lab.qmd#descubrimiento-secuencias). Predice si a profundidad media 3× todas las posiciones estarán cubiertas. Usa el mismo [discovery.py](../../labs/M07/discovery.py) y [model.py de M07](../../labs/M07/model.py) en una carpeta separada del modelo M08. El experimento `coverage` mide amplitud contra coordenadas conocidas, no contra un alineador.
+
+Referencia circular de 100 bases; cada lectura tiene 10 bases, inicio uniforme independiente. Para $n$ lecturas, la profundidad media es exactamente $n/10$. Para una posición fija la probabilidad de no observarla es $(1-10/100)^n$; por linealidad de la esperanza, la amplitud esperada es $1-0,9^n$. Las posiciones no son independientes porque las lecturas son contiguas.
+
+- Reproduce 200 réplicas independientes para $n=0,10,30,60$. Compara media de amplitud y esperanza exacta con $1-e^{-n/10}$. Calcula EE entre réplicas, no tratando las 100 bases como independientes.
+- Registra semilla, versión, gráfico de amplitud frente a profundidad y control de conservación de $10n$ observaciones. Repite con lectura de longitud 100: una lectura basta para amplitud 1; cero lecturas da 0.
+- Desafío: limita los inicios a la mitad de la referencia; predice qué posiciones quedarán inaccesibles incluso aumentando $n$. Modifica una copia del generador, no el laboratorio obligatorio.
+
+![Amplitud simulada frente a profundidad media, con barras de 1,96 errores estándar de la media y esperanza exacta.](../../assets/m08/discovery_coverage.png)
+
+::: {.callout-tip collapse="true"}
+## Solución orientativa
+
+A 3×, la esperanza exacta es 0,9576; la aproximación Poisson es 0,9502. La media simulada es 0,9577 (EE 0,0026). Esto no garantiza que una réplica particular tenga amplitud 95,8 %. Si los inicios se restringen a 0–49, los índices alcanzables son 0–58, por lo que la amplitud máxima pasa a 0,59, no 1. El modelo carece de errores, duplicados, selección por GC y mapeo ambiguo. En experimentos reales las coordenadas de origen no se conocen.
+:::
+
+Entrega el CSV con la comparación teórica y un gráfico de sensibilidad. Distingue profundidad de amplitud, verdad simulada de observación y desviación Monte Carlo de sesgo de modelo.
+
 <!-- study-navigation:start -->
 
 ::: {.study-navigation}

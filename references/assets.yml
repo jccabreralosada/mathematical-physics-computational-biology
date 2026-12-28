@@ -675,3 +675,11 @@ assets:
     lesson: M12.U05.L02
     source: original, generado mediante scripts/figures_m11_m12.py
     license: pendiente de definición, ilustración original del proyecto
+  - path: assets/m07/discovery_mutation.png
+    lesson: M07.U04.L01
+    source: original, generado mediante scripts/figures_discovery.py
+    license: pendiente de definición
+  - path: assets/m08/discovery_coverage.png
+    lesson: M08.U02.L02
+    source: original, generado mediante scripts/figures_discovery.py
+    license: pendiente de definición

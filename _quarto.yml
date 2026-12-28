@@ -45,6 +45,7 @@ project:
     - labs/M06/report.qmd
     - labs/M07/M07.ipynb
     - labs/M07/model.py
+    - labs/M07/discovery.py
     - labs/M07/README.md
     - labs/M08/M08.ipynb
     - labs/M08/model.py
