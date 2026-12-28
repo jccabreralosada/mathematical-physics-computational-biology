@@ -40,7 +40,7 @@ Filogenética (phylogenetics) estudia relaciones de ascendencia entre linajes. U
 ### 2. Homología y comparación de secuencias
 Homología significa ascendencia común. Dos genes ortólogos divergen por especiación; parálogos derivan de duplicación génica. Pueden existir ortólogos múltiples si hay duplicaciones posteriores. La identidad es proporción de caracteres iguales en posiciones alineadas, no probabilidad de homología. Similitud puede incorporar sustituciones fisicoquímicamente conservadoras. No se dice "80 % homólogo": el porcentaje se refiere a identidad o similitud bajo una definición de puntuación. Una alineación organiza posiciones con hipótesis de correspondencia histórica; guiones representan inserciones/deleciones hipotéticas y tienen incertidumbre. Comparar dos regiones distintas o pseudogenes produce una historia equivocada.
 
-![Esquema de duplicación y especiación: ramas del mismo gen en dos especies son ortólogas; X frente a Y son parálogas. Longitud no a escala.](../../../assets/m04/homology.png){fig-alt="Esquema de duplicación y especiación: ramas del mismo gen en dos especies son ortólogas; X frente a Y son parálogas. Longitud no a escala."}
+![Esquema de duplicación y especiación: ramas del mismo gen en dos especies son ortólogas; X frente a Y son parálogas. Longitud no a escala.](../../../assets/m04/homology.png){fig-alt="Un ancestro se duplica en genes X e Y; cada copia se separa por especiación en A y B. X-A y X-B son ortólogos, X e Y son parálogos."}
 
 ## Nivel riguroso
 

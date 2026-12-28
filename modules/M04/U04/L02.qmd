@@ -40,7 +40,7 @@ Los virus poseen genoma de ADN o ARN asociado a estructuras proteicas y en algun
 ### 2. Arquitectura y estrategias de información
 Cápside protege genoma y tiene organización molecular; envoltura de algunos virus es bicapa asociada a proteínas, derivada en parte de membranas celulares. Hay virus con ADN mono o bicatenario, ARN mono o bicatenario; algunos tienen genomas segmentados. La clasificación de Baltimore organiza estrategias por ruta hacia ARN mensajero traducible: ADN, ARN de polaridad positiva/negativa, transcripción inversa y sus combinaciones. El significado de polaridad se refiere a relación del ARN con el mensajero, no carga eléctrica. Todos dependen de ribosomas del huésped; algunas funciones de replicación/transcripción las proporcionan proteínas virales y otras la célula. El esquema representa dependencias conceptuales, no pasos para manipular un virus específico.
  
-![Partículas esquemáticas: cápside verde, genoma ondulado naranja y envoltura azul oscuro cuando presente; no a escala.](../../../assets/m04/virus.png){fig-alt="Partículas esquemáticas: cápside verde, genoma ondulado naranja y envoltura azul oscuro cuando presente; no a escala."}
+![Partículas esquemáticas: cápside verde, genoma ondulado naranja y envoltura azul oscuro cuando presente; no a escala.](../../../assets/m04/virus.png){fig-alt="Cápside alrededor del genoma en ambos esquemas; la partícula envuelta añade una capa externa. Dibujos no a escala."}
 
 ## Nivel riguroso
 

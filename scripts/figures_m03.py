@@ -200,7 +200,7 @@ def duplex(x,y,label,marks,w=3.6):
         if i in marks:ax.add_patch(Circle((x+w/2,yy+.08),.067,fc=RED,ec=RED,zorder=5))
     ax.text(x+w/2,y+.79,label,ha='center',fontsize=12,weight='bold')
 duplex(3.2,4.02,'CpG simétrico',{0,1})
-arrow(ax,(5,3.94),(5,3.55));ax.text(5.25,3.75,'Copia',fontsize=12,va='center')
+arrow(ax,(5,3.94),(5,3.67));ax.text(5.25,3.81,'Copia',fontsize=12,va='center')
 duplex(3.2,2.68,'Una hija',{0})
 ax.text(5,2.48,'Hemimarcada',ha='center',fontsize=11)
 arrow(ax,(4.7,2.4),(2.25,1.80));arrow(ax,(5.3,2.4),(7.5,1.80))
@@ -257,7 +257,7 @@ ax.grid(alpha=.18);fig.tight_layout();finish(fig,'linkage_likelihood')
 # qPCR model
 x=np.linspace(0,18,200);fig,ax=plt.subplots(figsize=(5.4,4.5))
 for n,c in [(10,TEAL),(100,BLUE)]:
-    ax.plot(x,n*1.8**x,label=f'N₀ = {n}',color=c,lw=2.5)
+    ax.plot(x,n*1.8**x,label=f'N₀ = {n}',color=c,lw=2.5,ls='-' if n==10 else '-.')
     cq=np.log(1e5/n)/np.log(1.8)
     ax.scatter(cq,1e5,color=c,zorder=4)
 ax.axhline(1e5,ls='--',color=RED,label='Umbral sintético');ax.set(yscale='log',xlabel='Ciclo (modelo)',ylabel='Cantidad esperada',title='Modelo con E = 0,8');ax.legend(frameon=False,fontsize=10);ax.grid(alpha=.18);fig.tight_layout();finish(fig,'pcr')
