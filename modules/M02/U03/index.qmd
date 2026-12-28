@@ -17,7 +17,7 @@ title: "Compartimentos, movimiento y señales"
 
 Contrasta rutas y balances de marcador, distingue cantidades presentes de destinos acumulados y compara afinidad de equilibrio con cinética de unión utilizando dos pulsos sintéticos.
 
-Al finalizar, reconstruye el mecanismo y los balances sin apuntes; explica qué medición permitiría contrastarlos.
+Al finalizar, contrasta dos receptores con idéntica afinidad pero distinta cinética; indica qué medir durante la exposición y tras el lavado para distinguir ocupación y respuesta.
 
 [Resumen](../review.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
 

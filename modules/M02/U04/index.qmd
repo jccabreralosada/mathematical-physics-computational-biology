@@ -17,7 +17,7 @@ title: "Reproducción y transmisión cromosómica"
 
 Contrasta duración de fases con fracciones observadas, y diferencia la proporción de gametos recombinantes de la proporción de meiosis con intercambio.
 
-Al finalizar, reconstruye el mecanismo y los balances sin apuntes; explica qué medición permitiría contrastarlos.
+Al finalizar, reconstruye los conteos de cromosomas y ADN desde una célula diploide antes de replicación hasta cuatro productos meióticos; distingue homólogos y cromátidas.
 
 [Resumen](../review.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
 

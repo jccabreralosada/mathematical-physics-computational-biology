@@ -46,6 +46,17 @@ title: "Repaso y formulario M02"
 - Destinos discretos de madres: $\mathbb E[K]=p_1+2p_2$, $\mathrm{Var}(K)=p_1+4p_2-\mathbb E[K]^2$. Extinción clonal ideal: $e_{j+1}=p_0+p_1e_j+p_2e_j^2$, $e_0=0$.
 - Exposición celular: $H=N_0(e^{rt}-1)/r$ si $r\ne0$, $H=N_0t$ si $r=0$. Divisiones $bH$, pérdidas $dH$. Con ventana ideal de T días, razón marcada/viable $d(1-e^{-rT})/r$ (límite $dT$). No confundir con fracción incluyendo marcadas en denominador.
 
+## Caso de transferencia: tamaño celular e intercambio
+
+Dos compartimentos esféricos ficticios de radios 4 y 12 µm tienen permeabilidad idéntica $P=0,2$ µm/s para un soluto neutro. El exterior se mantiene a 10 mM y el interior empieza a 2 mM. Calcula tiempo característico y concentración interna a los 20 s; decide si mayor volumen implica equilibración más rápida.
+
+<details>
+<summary>Resolución y controles</summary>
+
+El balance $V\dot c_i=PA(c_o-c_i)$ da $\tau=r/(3P)$: 6,67 y 20 s. Las concentraciones son $10-8e^{-3}$ y $10-8e^{-1}$ mM, es decir, 9,60 y 7,06 mM. La esfera grande tiene nueve veces más área pero 27 veces más volumen: la evolución de concentración es más lenta. En ausencia de gradiente no hay cambio. Si $P=0$, el balance predice concentración constante; no hay tiempo finito de relajación. En la célula real pueden intervenir consumo, transporte activo, reservas y geometría variable; el modelo no predice viabilidad ni potencial de membrana. Para contrastarlo mide un transitorio de concentración con tamaño y permeabilidad controlados. Deriva desde [U01.L01](U01/L01.qmd) y [U02.L01](U02/L01.qmd); compara con el recambio de [U03.L01](U03/L01.qmd).
+
+</details>
+
 ## Repaso activo
 
 Explica por qué mayor superficie por volumen favorece intercambio; deriva Nernst sin memorizar signo; diferencia ligando libre y total; reconstruye 2n/2C → 2n/4C → n/2C → n/1C; distingue expresión de marcadores y evidencia de destino. Para cada tema revisa las pruebas y problemas resueltos en las lecciones correspondientes. Repasa las limitaciones antes de aplicar a datos ómicos.

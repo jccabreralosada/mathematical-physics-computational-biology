@@ -25,6 +25,14 @@ Material de referencia en desarrollo. No habilita el inicio formal del programa 
 - [Microbiología y virus](U04/index.qmd) — 4 h
 - [Microbiota, homeostasis y sistemas](U05/index.qmd) — 4 h
 
+En U01, distingue equilibrio de Hardy–Weinberg, composición de supervivientes y sesgo de genotipado.
+
+En U02, compara dispersión de trayectorias neutrales y estructura entre poblaciones; distingue solapamiento de una barrera reproductiva.
+
+En U03, reconstruye distancias y árboles, verifica residuos y examina cómo cambia el soporte al remuestrear sitios.
+
+En U04, distingue dinámica latente y señal medida; contrasta saturación e incertidumbre de calibración.
+
 En U05, compara abundancias absolutas y relativas con controles de calibración, y usa observaciones transitorias para distinguir tasas de recambio que comparten estado estacionario.
 
 ## Material de estudio

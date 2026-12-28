@@ -14,7 +14,7 @@ Las referencias permiten contrastar o ampliar lo explicado en el sitio. Ningún 
 
 ## Bibliografía por unidad
 
-| Unidad | Texto privado y secciones de interés | Recurso abierto |
+| Unidad | Textos y secciones de interés | Recurso abierto |
 |---|---|---|
 | U01 | Klug, Cummings y Spencer, *Conceptos de genética*, 8.ª ed. (2006), cap. 25, pp. 725–738; 25.1–25.6 | [OpenStax Biology 2e, 19.1](https://openstax.org/books/biology-2e/pages/19-1-population-evolution), [19.2](https://openstax.org/books/biology-2e/pages/19-2-population-genetics); [Understanding Evolution](https://evolution.berkeley.edu/evolution-101/mechanisms-the-processes-of-evolution/) |
 | U02 | Klug, cap. 25, pp. 738–744, secciones 25.6–25.9; cap. 26, pp. 751–765, 26.1–26.5 | [OpenStax 18](https://openstax.org/books/biology-2e/pages/18-introduction), [19.2](https://openstax.org/books/biology-2e/pages/19-2-population-genetics), Berkeley Evo 101 |
@@ -23,6 +23,8 @@ Las referencias permiten contrastar o ampliar lo explicado en el sitio. Ningún 
 | U05 | OpenStax *Microbiology*, 4.1; *Biology 2e*, 33.3 y 45 | [Microbiomas 4.1](https://openstax.org/books/microbiology/pages/4-1-prokaryote-habitats-relationships-and-microbiomes), [Homeostasis 33.3](https://openstax.org/books/biology-2e/pages/33-3-homeostasis) |
 
 Paginación impresa cotejada en las tablas de contenido privadas. Klug: páginas PDF = impresas +34, capítulos 25–26 completos como rango de consulta (PDF 759–808); se revisaron apartados seleccionados. Xiong: capítulos 3, 10–11, se verificó índice y se consultaron extractos de 10–11 sobre terminología y UPGMA. No se afirma lectura íntegra. Los libros privados no se redistribuyen. 
+
+**Recotejo focalizado del formulario (28-12-2026).** [Evolutionary Genetics, Population Subdivision, UniBS, diapositiva 24](https://www.gdc-docs.ethz.ch/UniBS/HS2020/PopGen/handouts/UniBS20_PopGen_08_PopulationSubdivision_Fstatistics.pdf#page=20) y [notas de genética de poblaciones, Universidad de Auckland, p. 128](https://www.math.auckland.ac.nz/class786/lectures/Fel_pop_gen.pdf#page=138): extractos del efecto Wahlund y mezcla ponderada antes de cruzamientos. El caso del formulario usa parámetros y cálculos propios. No se recuperaron los capítulos privados para recotejo actual; la evidencia anterior se conserva.
 
 ## Artículos, multimedia y bases
 

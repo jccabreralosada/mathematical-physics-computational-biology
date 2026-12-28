@@ -35,6 +35,8 @@ Las páginas de Klug corresponden a la paginación impresa de *Conceptos de gen�
 
 **Cotejo focalizado U04 (26-12-2026).** [OpenStax 16.2](https://openstax.org/books/biology-2e/pages/16-2-prokaryotic-gene-regulation), [16.3](https://openstax.org/books/biology-2e/pages/16-3-eukaryotic-epigenetic-gene-regulation) y [16.4](https://openstax.org/books/biology-2e/pages/16-4-eukaryotic-transcription-gene-regulation) para regulación y cromatina; [NHGRI Epigenomics Fact Sheet](https://www.genome.gov/about-genomics/fact-sheets/Epigenomics-Fact-Sheet) para marco conceptual; [revisión de métodos de metilación](https://pmc.ncbi.nlm.nih.gov/articles/PMC3960863/) para limitaciones de conversión (apartado de metilación no-CpG). Modelos y ejemplos originales; no se recotejaron los capítulos privados ni el artículo íntegro en este lote.
 
+**Recotejo focalizado del formulario (28-12-2026).** [Pfaffl (2001), ecuación 1 y texto asociado](https://www.gene-quantification.eu/pfaffl-nar-2001.pdf#page=3): el contraste control menos muestra se aplica por separado a objetivo y referencia; los factores de amplificación se elevan a esos contrastes. Se examinó ese extracto y el resumen público, no el artículo íntegro ni los capítulos privados.
+
 ## Artículo y recursos multimedia
 
 - Meselson y Stahl (1958), [The replication of DNA in Escherichia coli](https://pmc.ncbi.nlm.nih.gov/articles/PMC528642/). Reconstruye las predicciones de los modelos conservativo, dispersivo y semiconservativo; examina cómo las observaciones discriminan entre hipótesis. No es una guía experimental.

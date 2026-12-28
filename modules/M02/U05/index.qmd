@@ -17,7 +17,7 @@ title: "Identidad, muerte y desregulación"
 
 Contrasta medias de recambio y supervivencia de clones, y distingue tasas de pérdida, exposición acumulada y proporción de eventos detectados.
 
-Al finalizar, reconstruye el mecanismo y los balances sin apuntes; explica qué medición permitiría contrastarlos.
+Al finalizar, compara dos poblaciones con idéntico crecimiento neto pero distinta división y muerte; señala qué medición de recambio permite distinguirlas.
 
 [Resumen](../review.qmd) · [Laboratorio](../lab.qmd) · [Módulo](../index.qmd)
 

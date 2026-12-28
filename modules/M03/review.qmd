@@ -43,7 +43,18 @@ title: "Repaso y formulario M03"
 - Bayes: $P(G\mid E)=\frac{P(E\mid G)P(G)}{P(E)}$.
 - Binomial: $P(X=k)=\binom nk p^k(1-p)^{n-k}$, media $np$, varianza $np(1-p)$.
 - Cotas de identificación para b observaciones B, u inciertas y n total: $[b/n;(b+u)/n]$ si el resto está clasificado correctamente. No es intervalo de confianza.
-- Modelo de amplificación: $N_c=N_0(1+E)^c$, y, bajo eficiencias iguales e ideales, cambio relativo $2^{-\Delta\Delta Cq}$. Para eficiencias diferentes, $Q=\frac{(1+E_T)^{d_T}}{(1+E_R)^{d_R}}$, con contrastes B menos A de Cq; respuesta constante por ensayo y referencia estable. No inferir abundancia sin calibración y controles.
+- Modelo de amplificación: $N_c=N_0(1+E)^c$, y, bajo eficiencias iguales e ideales, cambio relativo $2^{-\Delta\Delta Cq}$. Para eficiencias diferentes, $Q=\frac{(1+E_T)^{d_T}}{(1+E_R)^{d_R}}$, que estima el cociente de objetivo normalizado por referencia en A dividido por el de B. Los contrastes $d_T$ y $d_R$ son Cq de B menos Cq de A para cada ensayo; respuesta constante por ensayo y referencia estable. No inferir abundancia sin calibración y controles.
+
+## Caso de transferencia: señal relativa y mecanismo de expresión
+
+En dos muestras ficticias A y B, los Cq del transcrito objetivo son 22 y 24; los de referencia, 18 y 19. Los factores de amplificación por ciclo son 1,80 y 1,95, respectivamente. Estima el cociente normalizado A/B y determina qué inferencia sobre transcripción es identificable.
+
+<details>
+<summary>Resolución y controles</summary>
+
+El cociente de objetivos es $1,80^2=3,24$; el de referencias es $1,95^1=1,95$. El normalizado A/B es $3,24/1,95\approx 1,662$; invertir A y B da aproximadamente 0,602 y el producto vale uno. Con factores 2 en ambos ensayos el mismo contraste daría 2: no es la corrección de eficiencia adecuada para los factores dados. Un Cq idéntico entre muestras en ambos ensayos da cociente uno. Si las referencias cambian biológicamente, la normalización puede inducir diferencias. Incluso si el cambio normalizado representa ARN estacionario, $m_*=\alpha/\gamma$ permite explicarlo por producción, degradación o ambas. Hacen falta mediciones temporales y controles independientes de referencia, calidad de ARN y especificidad; el cociente no predice directamente proteína. Revisa [U03.L01](U03/L01.qmd), [U03.L02](U03/L02.qmd) y [U06.L01](U06/L01.qmd).
+
+</details>
 
 ## Repaso activo
 
