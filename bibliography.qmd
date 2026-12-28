@@ -1,9 +1,16 @@
 ---
 title: "Bibliografía"
 ---
-Cada lección contará con referencias verificadas, localizadores de capítulos o páginas cuando proceda y recursos complementarios. Los libros y materiales de máster privados no se distribuirán en este sitio. Las imágenes y datos requerirán licencia compatible y atribución.
+Las lecciones M01–M12 contienen referencias y recursos temáticos. La auditoría mantiene el cotejo de fuentes en curso: no todas las ediciones, capítulos y localizadores privados han sido recotejados. Una cita presente no acredita por sí sola que su sección se haya leído o que respalde una afirmación.
 
-La bibliografía temática se incorporará durante el desarrollo académico. Este piloto no constituye una bibliografía completa.
+## Cómo utilizar las fuentes
+
+- Empieza por las explicaciones autónomas y la bibliografía de la lección. Usa las páginas por módulo para localizar referencias núcleo, complementarias y documentación de herramientas.
+- Distingue referencia identificada, metadatos comprobados y capítulo/sección realmente revisado. No atribuyas una demostración, figura o resultado a una fuente cuya sección pertinente no hayas consultado.
+- En libros, distingue edición, páginas impresas y del PDF. En artículos verifica DOI, método, población y límites. En documentación de software registra versión y fecha. Una referencia comercial inaccesible no es un requisito de pago: el material obligatorio debe ser autónomo.
+- Los libros y materiales privados de máster no se distribuyen aquí. Los datos y figuras requieren permisos, atribución y licencia compatible; una cita no autoriza reproducción. Los ejemplos sintéticos están identificados como tales.
+
+La bibliografía se amplía durante el desarrollo; todavía no constituye un catálogo validado completo de los 40 módulos.
 
 ## Bibliografía por módulo
 

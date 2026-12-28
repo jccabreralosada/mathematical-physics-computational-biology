@@ -1,5 +1,9 @@
 # Cambios
 
+## Auditoría complementaria de páginas raíz
+
+- Actualiza guía, bibliografía y estado editorial; glosario bilingüe con enlaces al fundamento de M01–M12. Corrige tres fórmulas mal renderizadas en plantilla técnica; amplía checks responsivos a las siete páginas raíz además de los 261 QMD de módulos. Sin cambios de V3.1, horas o progreso.
+
 ## Auditoría complementaria M10–M11 (issue #39)
 
 - Retos optativos de conteos sintéticos, contraste por lote e identificabilidad; sensibilidad de agrupamiento a gen técnico y comparación con etiquetas verdaderas. Código descargable, gráficos, pruebas y evidencia fuente; sin cambiar horas, evaluación ni V3.1.

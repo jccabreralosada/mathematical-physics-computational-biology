@@ -2,7 +2,7 @@
 title: "Plan de estudios V3.1"
 ---
 
-**Estado: en construcción.** 40 módulos, 2.975 horas orientativas; 0 módulos publicados. No iniciar aún el estudio formal. El orden de esta tabla es de identificación, no de prerrequisitos.
+**Estado: en construcción.** 40 módulos, 2.975 horas orientativas; 12 módulos disponibles en revisión (142 lecciones), 28 planificados y ninguno validado para comenzar el estudio formal. La publicación técnica del sitio no equivale a aprobación académica. El orden de esta tabla es de identificación, no de prerrequisitos.
 
 ## Formación base {#bloque-m}
 

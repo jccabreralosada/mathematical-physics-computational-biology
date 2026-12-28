@@ -1,10 +1,38 @@
 ---
 title: "Guía de estudio"
 ---
-El sitio contendrá teoría, demostraciones cuando correspondan, ejemplos, ejercicios con soluciones de práctica paso a paso, laboratorios reproducibles y referencias. Los niveles fundamental, riguroso y avanzado formarán una ruta integrada.
 
-El chat apoyará la evaluación y orientación. Los resultados individuales, evidencias y evaluaciones formales permanecerán privados. Los notebooks serán descargables para Jupyter local y, cuando sean compatibles, ejecutables en Colab gratuito.
+M01–M12 ya tienen materiales accesibles en estado **En revisión**. El programa formal comienza sólo después de completar y validar los 40 módulos y obtener la aprobación global. Esta guía orienta la lectura y permite inspeccionar el material sin registrar avance académico.
 
-La [vista previa de la plantilla académica](template-preview.qmd) muestra la estructura de lectura, niveles, demostraciones y soluciones desplegables. Es sólo un ejemplo de interfaz, no una lección.
+## Cómo recorrer una lección
 
-[M01: Química y bioquímica](modules/M01/index.qmd) · [M02: Biología celular](modules/M02/index.qmd) · [M03: Biología molecular y genética](modules/M03/index.qmd) · [M04: Evolución, microbiología y sistemas](modules/M04/index.qmd) · [M05: Matemáticas, probabilidad y bioestadística](modules/M05/index.qmd) · [M06: R y Python científico](modules/M06/index.qmd). Contenido en revisión; no inicia el estudio formal.
+1. Abre el índice del módulo y consulta sus requisitos, objetivos y unidades. El orden de IDs del [plan](curriculum.qmd) no sustituye los prerrequisitos.
+2. Lee los niveles fundamental, riguroso y avanzado como una ruta integrada. Identifica variables, unidades, hipótesis, mecanismos y evidencia antes de reproducir una derivación.
+3. Resuelve el ejemplo guiado y luego la práctica independiente sin mirar la solución desplegable. Compara los pasos, no sólo la respuesta; registra errores propios y revisa las condiciones de validez.
+4. En el laboratorio, conserva parámetros y semillas, reproduce el resultado de referencia, prueba un caso límite e interpreta discrepancias. Los notebooks son descargables para Jupyter local; Colab gratuito es opcional sólo cuando sea compatible. No instales paquetes de pago.
+5. Cierra con el repaso/formulario y las referencias. Comprueba si puedes transferir el razonamiento a un caso nuevo. La [vista previa de plantilla](template-preview.qmd) ilustra componentes técnicos, no una lección.
+
+## Rutas disponibles
+
+| Módulo | Índice, práctica y repaso |
+|---|---|
+| M01 · Química y bioquímica | [Índice](modules/M01/index.qmd) · [Laboratorio](modules/M01/lab.qmd) · [Repaso](modules/M01/review.qmd) |
+| M02 · Biología celular | [Índice](modules/M02/index.qmd) · [Laboratorio](modules/M02/lab.qmd) · [Repaso](modules/M02/review.qmd) |
+| M03 · Biología molecular y genética | [Índice](modules/M03/index.qmd) · [Laboratorio](modules/M03/lab.qmd) · [Repaso](modules/M03/review.qmd) |
+| M04 · Evolución, microbiología y sistemas | [Índice](modules/M04/index.qmd) · [Laboratorio](modules/M04/lab.qmd) · [Repaso](modules/M04/review.qmd) |
+| M05 · Matemáticas, probabilidad y bioestadística | [Índice](modules/M05/index.qmd) · [Laboratorio](modules/M05/lab.qmd) · [Repaso](modules/M05/review.qmd) |
+| M06 · R y Python científico | [Índice](modules/M06/index.qmd) · [Laboratorio](modules/M06/lab.qmd) · [Repaso](modules/M06/review.qmd) |
+| M07 · Fundamentos bioinformáticos | [Índice](modules/M07/index.qmd) · [Laboratorio](modules/M07/lab.qmd) · [Repaso](modules/M07/review.qmd) |
+| M08 · Secuenciación y procesamiento | [Índice](modules/M08/index.qmd) · [Laboratorio](modules/M08/lab.qmd) · [Repaso](modules/M08/review.qmd) |
+| M09 · Genómica y pangenómica | [Índice](modules/M09/index.qmd) · [Laboratorio](modules/M09/lab.qmd) · [Repaso](modules/M09/review.qmd) |
+| M10 · Bulk RNA-seq | [Índice](modules/M10/index.qmd) · [Laboratorio](modules/M10/lab.qmd) · [Repaso](modules/M10/review.qmd) |
+| M11 · scRNA-seq | [Índice](modules/M11/index.qmd) · [Laboratorio](modules/M11/lab.qmd) · [Repaso](modules/M11/review.qmd) |
+| M12 · Proteómica y biología estructural | [Índice](modules/M12/index.qmd) · [Laboratorio](modules/M12/lab.qmd) · [Repaso](modules/M12/review.qmd) |
+
+## Reproducibilidad y evidencia
+
+En los ejemplos sintéticos, distingue los parámetros generadores (verdad conocida) de las estimaciones. En material real, documenta procedencia, permiso, versión, unidad experimental, incertidumbre y confusores; no traslades automáticamente conclusiones de una simulación a una enfermedad. Para los casos patológicos se requieren, según corresponda, las puertas de fisiología (G-FIS), inmunología (G-INM), patología (G-PAT), datos (G-DAT) y modelo (G-MOD). Si falta una puerta, estudia el método con un ejemplo normal o sintético sin inferencia clínica.
+
+La evidencia de dominio es independiente de los ejemplos y prácticas formativas. Los retos optativos de descubrimiento no alteran las horas obligatorias ni sustituyen proyectos, objetivos o evaluaciones. El tutor apoya la evaluación formal; los resultados individuales, evidencias, notas y soluciones formales permanecen privados. La rúbrica vigente exige 90/100 y todos los objetivos críticos, además de las condiciones de retención y prerrequisitos; no se infiere dominio por acceder a una página.
+
+Consulta el [glosario](glossary.qmd) para desambiguar términos y la [bibliografía](bibliography.qmd) para localizar fuentes y sus límites de acceso.

@@ -21,9 +21,9 @@ La ficha de cada lección presenta objetivos verificables y conocimientos previo
 
 La definición formal incluirá dominio, variables, unidades y ejemplos o contraejemplos. Para comprobar la representación tipográfica se usa la identidad elemental:
 
-\[
+$$
 (a+b)^2 = a^2+2ab+b^2.
-\]
+$$
 :::
 
 ## Nivel riguroso
@@ -31,13 +31,13 @@ La definición formal incluirá dominio, variables, unidades y ejemplos o contra
 ::: {.proof-block}
 **Demostración — muestra de formato**
 
-\[
+$$
 \begin{aligned}
 (a+b)^2 &= (a+b)(a+b) \\
 &= a^2+ab+ba+b^2 \\
 &= a^2+2ab+b^2,
 \end{aligned}
-\]
+$$
 
 para números reales, usando distributividad y conmutatividad. El modelo de demostración de una lección real incluirá todas las hipótesis, dependencias y casos relevantes.
 :::
@@ -59,8 +59,8 @@ Los casos de enfermedad deberán presentar fisiología normal, mecanismos fisiop
 <summary>Ver solución paso a paso</summary>
 
 1. Sustituir a por 2 y b por 3.
-2. Calcular el lado izquierdo: \((2+3)^2=25\).
-3. Calcular el derecho: \(4+12+9=25\).
+2. Calcular el lado izquierdo: $(2+3)^2=25$.
+3. Calcular el derecho: $4+12+9=25$.
 4. Comparar: ambos lados coinciden. Esto verifica el caso particular, no demuestra la identidad general.
 
 </details>
