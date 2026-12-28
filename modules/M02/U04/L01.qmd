@@ -44,7 +44,7 @@ En una célula diploide típica, G1 comprende crecimiento, síntesis de componen
 
 ![Fases del ciclo y controles de transición.](../../../assets/m02/cycle.png){fig-alt="Cuatro etapas G1, S, G2 y M con flechas de progresión y controles antes de S y de segregación."}
 
-La mitosis se organiza en etapas útiles aunque la transición sea continua:
+La distinción entre duplicación en interfase y reparto nuclear/citoplasmático se fundamenta en [@klug2006, pp. 25–26]. La mitosis se organiza en etapas útiles aunque la transición sea continua:
 
 | Etapa | Mecanismo | Resultado |
 |---|---|---|
