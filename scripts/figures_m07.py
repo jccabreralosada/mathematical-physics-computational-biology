@@ -77,7 +77,7 @@ for n,x,y,local in [(7,'AC','AG',False),(8,'TAC','ACG',True)]:
     ax.text(.5,-.17,'Celdas del traceback en marco ocre',transform=ax.transAxes,ha='center',fontsize=10)
     save(f,n)
 f,ax=fig(9);b=np.arange(10,61)
-for n,c in [(1e6,TEAL),(1e7,BLUE)]:ax.semilogy(b,100*n*2.**(-b),label=f'Base efectiva {n:,.0f}',color=c)
+for n,c,ls in [(1e6,TEAL,"-"),(1e7,BLUE,"--")]:ax.semilogy(b,100*n*2.**(-b),label=f'Base efectiva {n:,.0f}',color=c,ls=ls)
 ax.set(xlabel='Bit score',ylabel='E-value aproximado',title='Consulta efectiva de 100 residuos');ax.legend();ax.grid(alpha=.2);save(f,9)
 f,ax=fig(10);setup(ax,6,4.5)
 msa=['ACGT','AC-T','ATGT']

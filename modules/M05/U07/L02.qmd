@@ -47,7 +47,7 @@ $$
 
 con $\varepsilon_{ig}\sim\mathcal N(0,\sigma^2)$ independientes en escenario base, $\delta_g=\delta$ para primeras $m_1$ y cero resto. Escala log-intensidad abstracta, con $\sigma$ conocida para aislar contraste. Balance $T$ y $B$ si $n$ par, mitad de cada grupo en cada lote. Bajo aditividad, diferencia media elimina efecto fijo de lote balanceado. Escenario confundido $T=B$: diferencia observada $\delta_g+\gamma_g$. No ajustar por lote si colineal; señalar no identificabilidad. El proyecto usa simulación de diferencias directamente equivalente al escenario gaussiano (el notebook también muestra una realización explícita a nivel muestra).
 
-![Potencia normal bilateral teórica según tamaño y efecto, α=0,05.](../../../assets/m05/power.png){fig-alt="Potencia normal bilateral teórica según tamaño y efecto, α=0,05."}
+![Potencia normal bilateral teórica según tamaño y efecto, α=0,05.](../../../assets/m05/power.png){fig-alt="Tres curvas de potencia creciente para efectos estandarizados 0,25 (continua), 0,5 (discontinua) y 1 (trazo y punto). El mayor efecto llega antes a potencia 0,8."}
 
 ## Nivel riguroso
 

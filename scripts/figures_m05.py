@@ -35,7 +35,7 @@ for ax,data,title in zip(axs,[[[4,4],[4,4]],[[8,0],[0,8]]],["Balanceado","Confun
         for j in range(2):ax.text(j,i,str(data[i][j]),ha="center",va="center",color="white" if data[i][j]>4 else "black")
 fig.colorbar(im,ax=axs,label="Unidades experimentales");save(fig,"design")
 fig,ax=plt.subplots(figsize=(5,4.1),layout="constrained");n=np.arange(2,101);Phi=lambda x: .5*math.erfc(-x/math.sqrt(2))
-for delta,c in [(.25,blue),(.5,gold),(1,teal)]:ax.plot(n,[Phi(-1.96-delta*math.sqrt(i/2))+Phi(delta*math.sqrt(i/2)-1.96) for i in n],color=c,label=f"δ/σ={delta}")
+for delta,c,ls in [(.25,blue,"-"),(.5,gold,"--"),(1,teal,"-.")]:ax.plot(n,[Phi(-1.96-delta*math.sqrt(i/2))+Phi(delta*math.sqrt(i/2)-1.96) for i in n],color=c,ls=ls,label=f"δ/σ={delta}")
 ax.axhline(.8,color="gray",ls=":");ax.set(xlabel="n por grupo",ylabel="Potencia bilateral",ylim=(0,1.03));ax.legend();save(fig,"power")
 fig,ax=plt.subplots(figsize=(4.7,4.2),layout="constrained");x=np.array([-2,0,2]);y=x/2;ax.scatter(x,y,color=teal,s=60,label="Datos centrados");ax.plot([-2.6,2.6],[-1.3,1.3],color=blue,label="PC1");ax.plot([-1,1],[2,-2],ls="--",color=gold,label="PC2");ax.set(xlim=(-3,3),ylim=(-2.3,2.3),aspect="equal",xlabel="Variable 1",ylabel="Variable 2");ax.legend(loc="lower right");save(fig,"pca")
 fig,ax=plt.subplots(figsize=(4.7,3.3),layout="constrained");x=[0,1,5,6];ax.scatter(x[:2],[0]*2,color=teal,s=60,label="Grupo 1");ax.scatter(x[2:],[0]*2,color=gold,s=60,label="Grupo 2");ax.scatter([.5,5.5],[0,0],marker="x",s=120,color=red,label="Centroides");ax.axvline(3,color="gray",ls="--",label="Frontera");ax.set(xlim=(-.5,6.5),ylim=(-.5,.5),yticks=[],xlabel="Coordenada");ax.legend(loc="upper center",ncol=2);save(fig,"cluster")

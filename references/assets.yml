@@ -691,3 +691,56 @@ assets:
     lesson: M11.U04.L01
     source: original, generado mediante scripts/figures_omics_discovery.py
     license: pendiente de definición
+
+  - path: assets/m06/u01.png
+    lesson: M06.U01.L01
+    source: original, generado mediante scripts/figures_m06.py
+    license: pendiente de definición
+  - path: assets/m06/u02.png
+    lesson: M06.U02.L02
+    source: original, generado mediante scripts/figures_m06.py
+    license: pendiente de definición
+  - path: assets/m06/u03.png
+    lesson: M06.U03.L01
+    source: original, generado mediante scripts/figures_m06.py
+    license: pendiente de definición
+  - path: assets/m06/u04.png
+    lesson: M06.U04.L02
+    source: original, generado mediante scripts/figures_m06.py
+    license: pendiente de definición
+  - path: assets/m06/u05.png
+    lesson: M06.U05.L02
+    source: original, generado mediante scripts/figures_m06.py
+    license: pendiente de definición
+  - path: assets/m06/u06.png
+    lesson: M06.U06.L01
+    source: original, generado mediante scripts/figures_m06.py
+    license: pendiente de definición
+  - path: assets/m06/u07.png
+    lesson: M06.U01.L02
+    source: original, generado mediante scripts/figures_m06.py
+    license: pendiente de definición
+  - path: assets/m06/u08.png
+    lesson: M06.U02.L01
+    source: original, generado mediante scripts/figures_m06.py
+    license: pendiente de definición
+  - path: assets/m06/u09.png
+    lesson: M06.U03.L02
+    source: original, generado mediante scripts/figures_m06.py
+    license: pendiente de definición
+  - path: assets/m06/u10.png
+    lesson: M06.U04.L01
+    source: original, generado mediante scripts/figures_m06.py
+    license: pendiente de definición
+  - path: assets/m06/u11.png
+    lesson: M06.U05.L01
+    source: original, generado mediante scripts/figures_m06.py
+    license: pendiente de definición
+  - path: assets/m06/u12.png
+    lesson: M06.U06.L02
+    source: original, generado mediante scripts/figures_m06.py
+    license: pendiente de definición
+  - path: assets/m06/u13.png
+    lesson: M06.U06.L02
+    source: original, generado mediante labs/M06/model.py (plot_collision_curve)
+    license: pendiente de definición

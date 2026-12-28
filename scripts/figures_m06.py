@@ -59,7 +59,7 @@ for ax,data,rows,cols,title in [(axs[0],X,["S1","S2"],["G1","G2","G3"],"AnnData:
     ax.imshow(data,cmap="Blues",vmin=0,vmax=7)
     ax.set(xticks=np.arange(len(cols)),xticklabels=cols,yticks=np.arange(len(rows)),yticklabels=rows,title=title)
     ax.title.set_fontsize(12)
-    for i,j in np.ndindex(data.shape):ax.text(j,i,str(data[i,j]),ha="center",va="center",fontsize=14)
+    for i,j in np.ndindex(data.shape):ax.text(j,i,str(data[i,j]),ha="center",va="center",fontsize=14,color="white" if data[i,j]>=5 else "black")
 fig.tight_layout(pad=1.2);save(fig,5)
 def vertical_flow(items,title,footer,n):
     fig,ax=plt.subplots(figsize=(4.2,5.4))
@@ -78,7 +78,7 @@ vertical_flow(["Validar donantes","Separar train / test","Ajustar sólo train","
 fig,ax=plt.subplots(figsize=(7,3))
 ax.imshow(np.array([[2,4,6],[1,3,5]]),cmap="Blues",vmin=0,vmax=8)
 ax.set(xticks=[0,1,2],xticklabels=["R: 1 / Py: 0","R: 2 / Py: 1","R: 3 / Py: 2"],yticks=[0,1],yticklabels=["S1","S2"],title="Matriz: muestra en fila, rasgo en columna")
-for i,j in np.ndindex((2,3)):ax.text(j,i,[[2,4,6],[1,3,5]][i][j],ha="center",va="center")
+for i,j in np.ndindex((2,3)):ax.text(j,i,[[2,4,6],[1,3,5]][i][j],ha="center",va="center",color="white" if [[2,4,6],[1,3,5]][i][j]>=5 else "black")
 fig.tight_layout();save(fig,7)
 fig,axs=plt.subplots(2,1,figsize=(4.5,5.4))
 for ax,title,data,col in [(axs[0],"Formato largo",[["S1","G1",10],["S1","G2",20],["S2","G1",30],["S2","G2",40]],["Muestra","Rasgo","Señal"]),(axs[1],"Formato ancho",[["S1",10,20],["S2",30,40]],["Muestra","G1","G2"])]:

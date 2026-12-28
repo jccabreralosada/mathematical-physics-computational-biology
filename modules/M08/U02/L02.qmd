@@ -52,7 +52,7 @@ Aumentar diez unidades de Q divide por diez la probabilidad estimada de error. Q
 
 No promedies Q para inferir directamente la tasa media de error. Dos bases con Q10 y Q30 tienen probabilidades 0,1 y 0,001. El promedio de probabilidades es 0,0505, mientras que el Q medio es 20 y su transformación es 0,01. Las operaciones no son equivalentes por la no linealidad del logaritmo.
 
-![Amplitud esperada bajo Poisson para profundidades mínimas distintas.](../../../assets/m08/l04.png){fig-alt="Curvas de amplitud esperada de umbrales uno, dos y tres frente a profundidad media ideal; aumentan a ritmos distintos."}
+![Amplitud esperada bajo Poisson para profundidades mínimas distintas.](../../../assets/m08/l04.png){fig-alt="Amplitud esperada de umbrales uno, dos y tres (trazos continuo, discontinuo y trazo-punto); a profundidad media fija, exigir mayor profundidad reduce amplitud."}
 
 La figura representa un modelo probabilístico ideal, no calidades Phred ni una medición experimental de un genoma.
 
