@@ -103,6 +103,32 @@ Para cada método, lee contrasts.csv por identificador del gen; con criterio de 
 
 Manifiesto, diseño y rango, QC, factores, tabla de contrastes, gráfico de muestras y de efectos, resumen de incertidumbre y sensibilidad. Entregar únicamente datos sintéticos y scripts. Interpretación de enfermedad real requiere puertas G-FIS/G-PAT/G-INM/G-DAT/G-MOD pertinentes. Este ejercicio no es evaluación formal.
 
+## Reto optativo: conteos, lote y contraste identificable {#descubrimiento-omics}
+
+**60–90 min adicionales**, no incluidos en horas obligatorias ni evaluación. Prerrequisitos: M05 (esperanza, varianza, incertidumbre), M06 (semilla, reproducibilidad), [U04](U04/index.qmd) y U05. ¿Puede una diferencia de cinco conteos aparecer sin efecto de condición? Predice la dirección del sesgo antes de ejecutar.
+
+Utiliza el generador original [`discovery_omics.py`](../../labs/M10/discovery_omics.py), en una carpeta nueva, con Python 3.10+ (biblioteca estándar, sin red).
+
+~~~bash
+python discovery_omics.py --seed 42 --reps 100 --out reto42
+~~~
+
+Los archivos CSV contienen resultados por réplica y resumen; manifest.json registra semilla, réplicas y versión. En cada réplica hay 12 donantes independientes y un gen artificial; todos tienen igual exposición. Su conteo $Y$ es Poisson con media $20+\beta C+\gamma B$, donde $C,B$ son condición y lote binarios, $\beta$ es 0 o 5 conteos y $\gamma$ es 0 o 15. No es un modelo NB ni un análisis DESeq2. Los tamaños por combinación $(C,B)=(0,0),(0,1),(1,0),(1,1)$ son 3,3,3,3; 4,2,2,4; o 6,0,0,6.
+
+1. Deduce la esperanza de la diferencia agrupada $\bar Y_{C=1}-\bar Y_{C=0}$. Compárala con el promedio de dos diferencias internas por lote; explica qué supuesto permite interpretar este último como $\beta$.
+2. Ejecuta 100 experimentos independientes por escenario. En omics-summary.csv, experiment=bulk, mean1 es contraste agrupado y mean2 es estratificado; se1/se2 son errores estándar Monte Carlo, n1/n2 números de réplicas válidas. Un campo vacío no es cero. Grafica ambos estimadores y línea de verdad para $\beta=5,\gamma=15$.
+3. Repite semilla 43, 500 réplicas (directorio distinto) y compara error Monte Carlo. Comprueba nulidad de efecto, ausencia de lote y confusión perfecta. No informes p-valores ni FDR: son contrastes descriptivos, no tests de hipótesis.
+
+![Contrastes medios sintéticos para tres diseños; barras de 1,96 EE y verdad conocida de 5 conteos, sin valor estratificado bajo confusión completa.](../../assets/m10/discovery_batch.png)
+
+::: {.callout-tip collapse="true"}
+## Solución razonada
+
+Sea $q_c$ la fracción del lote 1 entre donantes de condición $c$. La esperanza agrupada es $\beta+\gamma(q_1-q_0)$. En diseño balanceado $q_1=q_0=1/2$; desbalanceado $q_1-q_0=1/3$; confundido $q_1-q_0=1$. Para $\beta=5,\gamma=15$, las tres esperanzas son 5, 10 y 20 conteos; las medias simuladas son 4,790; 9,813 y 20,013. Al estratificar, ambas diferencias tienen esperanza 5 si hay soporte en ambos lotes y efecto aditivo constante; se obtienen 4,790 y 4,824. En confusión completa no hay comparación dentro de lote: se devuelve vacío. En el caso nulo desbalanceado se obtiene 4,778 sin ajuste y −0,233 con estratos; el sesgo esperado sin ajuste es 5. Los EE de la simulación no son intervalos sobre un donante ni evidencias de enfermedad.
+:::
+
+**Entrega y transferencia.** Tabla con esperanza, sesgo y EE, gráfico, diseño, versión y semilla. Propón ampliar el generador a gamma–Poisson con exposición desigual; declara qué estimando cambia y qué normalización se necesita. Consulta [DESeq2, Model matrix not full rank](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html#model-matrix-not-full-rank) para distinguir identificabilidad del ajuste; no reemplaza el proyecto R. El reto [M11](../M11/lab.qmd#descubrimiento-clusters) usa los mismos principios de verdad sintética y lote en agrupamiento.
+
 <!-- study-navigation:start -->
 
 ::: {.study-navigation}

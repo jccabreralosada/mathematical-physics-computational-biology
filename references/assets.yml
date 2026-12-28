@@ -683,3 +683,11 @@ assets:
     lesson: M08.U02.L02
     source: original, generado mediante scripts/figures_discovery.py
     license: pendiente de definición
+  - path: assets/m10/discovery_batch.png
+    lesson: M10.U04.L01
+    source: original, generado mediante scripts/figures_omics_discovery.py
+    license: pendiente de definición
+  - path: assets/m11/discovery_clusters.png
+    lesson: M11.U04.L01
+    source: original, generado mediante scripts/figures_omics_discovery.py
+    license: pendiente de definición

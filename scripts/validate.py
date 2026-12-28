@@ -17,6 +17,7 @@ PAGES += tuple(str(f.relative_to(ROOT).with_suffix('')) for mid in DEVELOPED for
 DOWNLOADS = {f'labs/{mid}/{name}' for mid in DEVELOPED for name in (mid+'.ipynb','model.py','README.md')}
 DOWNLOADS |= {f'labs/M06/{name}' for name in ('analysis.R','requirements.txt','report.qmd')}
 DOWNLOADS.add('labs/M10/analysis.R')
+DOWNLOADS.add('labs/M10/discovery_omics.py')
 DOWNLOADS.add('labs/M07/discovery.py')
 GOV = ('project_instructions','technical_architecture','academic_standard','bibliography_protocol','assessment_protocol','development_workflow','curriculum','content_development_roadmap')
 BASE = '/mathematical-physics-computational-biology/'

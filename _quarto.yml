@@ -55,6 +55,7 @@ project:
     - labs/M09/README.md
     - labs/M10/M10.ipynb
     - labs/M10/model.py
+    - labs/M10/discovery_omics.py
     - labs/M10/README.md
     - labs/M10/analysis.R
     - labs/M11/M11.ipynb

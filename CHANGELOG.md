@@ -1,5 +1,9 @@
 # Cambios
 
+## Auditoría complementaria M10–M11 (issue #39)
+
+- Retos optativos de conteos sintéticos, contraste por lote e identificabilidad; sensibilidad de agrupamiento a gen técnico y comparación con etiquetas verdaderas. Código descargable, gráficos, pruebas y evidencia fuente; sin cambiar horas, evaluación ni V3.1.
+
 ## Auditoría complementaria M07–M09 (issue #39)
 
 - Primera pasada de 142 lecciones publicada; inventario cruzado de evidencias y 1044 controles de viewport del main anterior. Reto optativo transversal de mutación, alineamiento, amplitud de cobertura y distancia con verdad sintética. Código, gráficos, ejemplos y pruebas; sin alterar la evaluación, horas ni V3.1. Cierre global todavía pendiente.
