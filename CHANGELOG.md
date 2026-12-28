@@ -1,5 +1,9 @@
 # Cambios
 
+## Auditoría complementaria M01–M04
+
+- Índices, laboratorios, formularios y recursos: cuatro casos de transferencia con cálculo, controles e interpretación; orientación de qPCR, límites de fórmulas, rutas y cotejo focalizado. Conserva proyectos, horas, V3.1 y evaluación; notebooks ejecutados por Python estándar.
+
 ## Auditoría complementaria de páginas raíz
 
 - Actualiza guía, bibliografía y estado editorial; glosario bilingüe con enlaces al fundamento de M01–M12. Corrige tres fórmulas mal renderizadas en plantilla técnica; amplía checks responsivos a las siete páginas raíz además de los 261 QMD de módulos. Sin cambios de V3.1, horas o progreso.

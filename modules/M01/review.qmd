@@ -66,6 +66,17 @@ Un reservorio de cantidad P constante con flujo J y fuente con enriquecimiento $
 - Equilibrio químico: $K=e^{-\Delta_rG^\circ/(RT)}$; no confundir Q con K.
 - Equilibrio de transporte para H⁺: $\Delta\psi=(RT\ln10/F)\Delta \mathrm{pH}$ con destino menos origen.
 
+## Caso de transferencia: pH y dirección de una reacción
+
+Dos soluciones ideales de igual volumen tienen un par tampón con $\mathrm{p}K_a=6$ y proporción base/ácido 1. Sus concentraciones totales son 20 y 100 mM. Se añade a cada una una cantidad de ácido fuerte equivalente a 2 mM, sin cambio apreciable de volumen. Calcula el pH y el cambio de energía libre de una reacción ficticia que consume un protón por evento, si las actividades restantes no varían, a 298 K.
+
+<details>
+<summary>Resolución y controles</summary>
+
+Por balance, la primera cambia de 10/10 a 8/12 mM y la segunda de 50/50 a 48/52 mM (base/ácido). Los pH resultan 5,824 y 5,965. En la reacción que consume H⁺, el cociente de reacción es inversamente proporcional a su actividad: $\Delta(\Delta_r G)=RT\ln(10)\Delta\mathrm{pH}$. Por tanto, el cambio es −1,00 y −0,20 kJ/mol, respectivamente. El signo indica una contribución más favorable a la reacción, no que su energía libre total sea negativa ni que se acelere. Control sin adición: pH 6 y cambio cero; con base agotada, el cálculo por cociente deja de ser válido. Para inferir una velocidad necesitaríamos además una medición cinética y controlar la actividad de la enzima. Reconstruye los balances en [U02.L01](U02/L01.qmd), [U03.L02](U03/L02.qmd) y [U04.L01](U04/L01.qmd).
+
+</details>
+
 ## Recuperación sin apuntes
 Reconstruye de memoria las derivaciones de pH, cinética, energía y balance. Compara con las lecciones; justifica hipótesis y unidades. Dibuja estructura y función de cada biomolécula. Explica por qué un dato ómico aislado no prueba mecanismo ni diagnóstico.
 

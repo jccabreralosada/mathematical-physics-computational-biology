@@ -31,11 +31,11 @@ En U02, contrasta predicciones semiconservativas y fidelidad con detectores sint
 
 En U03, distingue producción, degradación y procesamiento de ARN, reconstruye isoformas con medidas calibradas y contrasta el desfase ARN–proteína y la ocupación frente al flujo de traducción.
 
-En U06, distingue eficiencia calibrada, normalización y medición; calcula cotas de identificación con categorías inciertas y conecta evidencia molecular con el proyecto de anotación de referencia.
+En U04, distingue factor libre y total, ocupación y producción; contrasta mantenimiento epigenético, transición continua, calibración y mezcla de poblaciones.
 
 En U05, estima ligamiento con fase conocida, controla recuperación diferencial y actualiza genotipos bajo penetrancia y medición imperfectas.
 
-En U04, distingue factor libre y total, ocupación y producción; contrasta mantenimiento epigenético, transición continua, calibración y mezcla de poblaciones.
+En U06, distingue eficiencia calibrada, normalización y medición; calcula cotas de identificación con categorías inciertas y conecta evidencia molecular con el proyecto de anotación de referencia.
 
 ## Material de estudio
 

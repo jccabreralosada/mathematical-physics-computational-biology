@@ -25,22 +25,33 @@ title: "Repaso y formulario M04"
 - Frecuencia A: $p=\frac{2n_{AA}+n_{Aa}}{2N}$; Hardy–Weinberg: $p^2,2pq,q^2$, $q=1-p$.
 - Heterocigosis potencial: $H=2pq$; si $H>0$, déficit relativo $1-H_{obs}/H$. Para prueba exacta, condicionar $K=2n_{AA}+n_{Aa}$ y contar las asignaciones de las copias entre $2N$ posiciones; no confundir el valor p de prueba con frecuencia alélica.
 - Selección: $\bar w=p^2w_{AA}+2pqw_{Aa}+q^2w_{aa}$; $p'=\frac{p^2w_{AA}+pqw_{Aa}}{\bar w}$.
-- Mutación: $p'=p(1-u)+(1-p)v$; equilibrio $\frac{v}{u+v}$.
+- Mutación: $p'=p(1-u)+(1-p)v$; equilibrio $\frac{v}{u+v}$ si $u+v>0$.
 - Wright–Fisher: $K\mid p\sim\mathrm{Bin}(2N,p)$; $p'=\frac{K}{2N}$; varianza $\frac{pq}{2N}$; $E[H_t]=H_0(1-\frac{1}{2N})^t$.
 - Varianza entre trayectorias neutrales: $\operatorname{Var}(p_t)=p_0(1-p_0)-E[H_t]/2$. Distinguir absorción a tiempo finito y fijación eventual.
 - Solapamiento de distribuciones normalizadas: $O=\sum_i\min(a_i,b_i)$; no es una probabilidad de cruzamiento.
 - Flujo: $p'=(1-m)p+mp_m$; intercambio simétrico $D'=(1-2m)D$.
 - Estructura: $F_{ST}=\frac{H_T-H_S}{H_T}$ para definición ideal y $H_T>0$.
-- Hamming: $d_H=\sum I(x_i\ne y_i)$; p-distancia $\frac{d_H}{L}$; Jukes–Cantor $d=\frac{-3\ln(1-\frac{4p}{3})}{4}$ con $p<0,75$.
-- UPGMA: distancia de unión ponderada por tamaños; altura $\frac{d}{2}$.
+- Hamming: $d_H=\sum I(x_i\ne y_i)$; p-distancia $\frac{d_H}{L}$; Jukes–Cantor $d=\frac{-3\ln(1-\frac{4p}{3})}{4}$ con $0\le p<0,75$.
+- UPGMA: distancia de unión ponderada por tamaños; altura $\frac{d}{2}$; presupone distancias ultramétricas para reconstruirlas exactamente.
 - Crecimiento: $N=N_0e^{rt}$; logística $N=\frac{K}{[1+(\frac{K}{N_0}-1)e^{-rt}]}$.
 - Bootstrap de clado: fracción de árboles reconstruidos que contienen el clado al remuestrear columnas; no probabilidad posterior de verdad. Jukes–Cantor: sensibilidad $dd/dp=1/(1-4p/3)$; no usar el modelo de cuatro nucleótidos para proteínas.
 - Medición: $r=v+(u-v)f$; identificabilidad si $u\ne v$.
 - Error estándar de fracción corregida con calibración fija: $\frac{\sqrt{r(1-r)/n}}{|u-v|}$. La estimación de u,v añade incertidumbre; saturación instrumental no implica equilibrio de población.
-- Composición: $p_i=\frac{x_i}{\sum x_j}$; Shannon $H=-\sum p_i\ln p_i$; Simpson concentración $\sum p_i^2$; Bray–Curtis $B=\frac{\sum_i|x_i-y_i|}{\sum_i(x_i+y_i)}$.
+- Composición: $p_i=\frac{x_i}{\sum x_j}$; Shannon $H=-\sum p_i\ln p_i$; Simpson concentración $\sum p_i^2$; con $0\ln 0=0$ por continuidad; Bray–Curtis $B=\frac{\sum_i|x_i-y_i|}{\sum_i(x_i+y_i)}$ para abundancias no negativas y denominador positivo.
 - Diversidad efectiva: $\exp(H)$ y $1/\sum_i p_i^2$; sus unidades son número efectivo de categorías. No detección: $(1-q)^n$ bajo extracciones independientes. Composición observada $q_i=\frac{b_i x_i}{\sum_j b_j x_j}$, con eficiencias positivas; corregir normalizando $q_i/b_i$ no recupera carga absoluta.
 - Euler implícito para $\dot e=-\lambda e$: $e_{n+1}=\frac{e_n}{1+h\lambda}$; estabilidad no equivale a exactitud. En relajación transitoria $k=-\frac{1}{t}\ln\frac{x(t)-x_*}{x_0-x_*}$, si el cociente está entre cero y uno; no identificable en equilibrio.
 - Balance: $\dot x=J-kx$; $x_*=\frac{J}{k}$ y $x(t)=x_*+(x_0-x_*)e^{-kt}$; $\tau =\frac{1}{k}$. Euler estable en relajación si $0<hk<2$.
+
+## Caso de transferencia: heterocigosis y estructura
+
+Se combinan dos grupos de 100 organismos diploides, cada uno en proporciones de Hardy–Weinberg; las frecuencias de A son 0,2 y 0,8. Calcula las proporciones combinadas antes de que haya cruzamientos entre grupos. ¿El déficit de heterocigotos demuestra selección?
+
+<details>
+<summary>Resolución y controles</summary>
+
+Los conteos ideales son (4,32,64) y (64,32,4) para AA, Aa, aa. La mezcla contiene (68,64,68), con frecuencia A de 0,5 y heterocigosis 0,32. Para una única población con unión aleatoria y esa frecuencia esperaríamos (50,100,50) y heterocigosis 0,5. El déficit relativo es 0,36: la estructura basta para producirlo (efecto Wahlund). En general, con pesos normalizados, $2\bar p(1-\bar p)-\sum_i w_i 2p_i(1-p_i)=2\operatorname{Var}_w(p_i)$. Control de igual frecuencia en ambos grupos: diferencia cero. Si se desconoce procedencia o hay errores de clasificación no podemos atribuir el déficit exclusivamente a estructura; requerimos estratos, controles de genotipado y muestreo independiente. La comparación es determinista de proporciones esperadas, no una prueba de significación. Revisa [U01.L01](U01/L01.qmd), [U02.L01](U02/L01.qmd) y [U02.L02](U02/L02.qmd).
+
+</details>
 
 ## Repaso activo
 
