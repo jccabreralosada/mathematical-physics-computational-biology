@@ -17,6 +17,7 @@ PAGES += tuple(str(f.relative_to(ROOT).with_suffix('')) for mid in DEVELOPED for
 DOWNLOADS = {f'labs/{mid}/{name}' for mid in DEVELOPED for name in (mid+'.ipynb','model.py','README.md')}
 DOWNLOADS |= {f'labs/M06/{name}' for name in ('analysis.R','requirements.txt','report.qmd')}
 DOWNLOADS.add('labs/M10/analysis.R')
+DOWNLOADS.add('labs/M07/discovery.py')
 GOV = ('project_instructions','technical_architecture','academic_standard','bibliography_protocol','assessment_protocol','development_workflow','curriculum','content_development_roadmap')
 BASE = '/mathematical-physics-computational-biology/'
 DENY = re.compile(r'(^|/)(\.env(?:\..*)?|events|assessments|evidence|snapshots|catalog|\.git|\.ssh)(/|$)|\.(pdf|zip|pem|key|docx|pptx)$',re.I)
@@ -63,7 +64,12 @@ def source():
             require(total==60*u['hours'],u['id']+' workload')
         require(objectives==module['required_objectives'] and ids==[i for u in module['units'] for i in u['lesson_ids']],'module alignment')
         require(all(set(c['lesson_ids'])<=set(ids) for c in module['coverage']),'coverage')
-    require(all((ROOT/d).exists() for d in DOWNLOADS),'downloads')
+    # Keep explicit public download allowlist independent of Quarto's resources.
+    # Detect drift before the expensive site render; never auto-allow resources.
+    configured = set(re.findall(r'^    - (labs/[^\s]+)$', (ROOT/'_quarto.yml').read_text(), re.M))
+    require(configured == DOWNLOADS,
+            f'download allowlist mismatch: missing={sorted(configured-DOWNLOADS)}, extra={sorted(DOWNLOADS-configured)}')
+    require(all((ROOT/d).is_file() for d in DOWNLOADS),'downloads')
     print(f'40 modules; 2975 hours; {len(DEVELOPED)} in review; {40-len(DEVELOPED)} planned')
 def safety():
     for p in ROOT.rglob('*'):

@@ -82,6 +82,26 @@ Con score local ≥ 8, semilla k=3 recupera tres de los tres candidatos relevant
 
 La evaluación formal independiente conserva la rúbrica general y mínimo 90/100; este laboratorio no equivale a acreditación.
 
+## Reto optativo: mutación, alineamiento y verdad conocida {#descubrimiento-secuencias}
+
+**60 min adicionales**, no evaluados ni incluidos en las horas obligatorias. Prerrequisitos: M03 (mutación), M05.U04 (distribuciones), M06 (semillas), [U04](U04/index.qmd). ¿La distancia que devuelve un alineamiento reproduce la historia que generó las cadenas? Predice antes de ejecutar qué pasa al elevar la probabilidad de sustitución.
+
+Descarga [discovery.py](../../labs/M07/discovery.py) junto a [model.py](../../labs/M07/model.py). Ejecuta `python discovery.py` con Python 3.10+ sin conexión; produce `discovery-replicates.csv` con observaciones y scores, y `discovery.csv` con media, error estándar, esperanza y parámetros. El generador fija una cadena de 12 bases y sustituye cada posición independientemente con probabilidad $p$, eligiendo equiprobablemente una de las tres bases distintas. Sin inserciones, deleciones o recurrencia. En este diseño la identidad posicional es conocida, incluso cuando el algoritmo elige huecos.
+
+1. Deriva la esperanza de la fracción de diferencias $D=K/12$, con $K$ binomial de parámetros 12 y $p$. Computa su varianza y predice el score de la alineación sin huecos $24-3K$.
+2. Ejecuta 200 réplicas por valor de $p$; inspecciona `experiment()` y sus tuplas (experimento, parámetro, distancia, esperanza, score óptimo). Compara el score óptimo con el score de la historia sin huecos; no supongas que el óptimo recupera esa historia.
+3. Grafica la media de $D$ frente a $p$ con barras de 1,96 errores estándar, y la diagonal teórica. Cambia la semilla a 43 y el número de réplicas a 1000; registra tiempo y versión. Compara la dispersión de las medias; no escales la programación dinámica cuadrática a secuencias reales sin perfilar recursos.
+
+![Experimento sintético: fracción de diferencias frente a probabilidad de sustitución; media e intervalo normal aproximado frente a diagonal teórica.](../../assets/m07/discovery_mutation.png)
+
+::: {.callout-tip collapse="true"}
+## Solución orientativa (práctica no evaluada)
+
+$E[D]=p$ y $\operatorname{Var}(D)=p(1-p)/12$. A $p=0,3$ se espera 0,3; con 200 réplicas, error estándar teórico 0,00935. La corrida de semilla 42 devuelve 0,2996 y EE 0,0101. El score óptimo no puede quedar por debajo de $24-36D$, porque el alineamiento posicional es una ruta admisible. Los empates y los desplazamientos impiden identificar historia única. En los extremos 0 y 1, el generador tiene varianza nula, aunque a 1 la comparación óptima aún puede introducir huecos. Las barras representan incertidumbre de Monte Carlo de la media, no variabilidad biológica.
+:::
+
+**Entrega y transferencia.** CSV, gráfico, parámetros, comparación de score con la ruta conocida y dos casos límite. Propón un modelo con indels y cómo guardarías coordenadas antes de comparar; no interpretes el score como homología. Continúa en [M08](../M08/lab.qmd#descubrimiento-cobertura) y [M09](../M09/lab.qmd#descubrimiento-distancias) sólo al cumplir sus prerrequisitos.
+
 <!-- study-navigation:start -->
 
 ::: {.study-navigation}

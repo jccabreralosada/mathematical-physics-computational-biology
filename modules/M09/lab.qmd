@@ -134,6 +134,24 @@ Las interfaces y entradas se describen en [recursos](resources.qmd). Las herrami
 
 En entorno gratuito previamente instalado, los manuales describen comandos como `mafft --auto homologs.fa > aligned.fa` e `iqtree -s aligned.fa` (el ejecutable puede llamarse iqtree2 o iqtree3 según versión). BCFtools distingue generación de evidencia por mpileup, llamada, normalización y filtros; PLINK 2 usa asociación mediante `--glm`. No ejecutar en secuencias de pacientes. No copiar datasets grandes al repositorio. Las prácticas de Python permiten cumplir el núcleo matemático sin estos recursos; experiencia operacional externa sigue como trabajo académico pendiente.
 
+## Reto optativo: distancia observada y modelo evolutivo {#descubrimiento-distancias}
+
+**45 min adicionales**, fuera de la evaluación y horas obligatorias. Prerrequisitos: [U07](U07/index.qmd), [reto M07](../M07/lab.qmd#descubrimiento-secuencias), [M08](../M08/lab.qmd#descubrimiento-cobertura). ¿La corrección por sustituciones múltiples identifica el número real de eventos incluso si el generador sólo permite una sustitución por posición? Predice antes de calcular.
+
+En una copia de los archivos M07 ejecuta `discovery.py`. Usa las fracciones de diferencias de la parte de mutación (verdad conocida: cero o una sustitución por posición), y compara $D$ con la corrección JC69 de U07: $d=-\tfrac34\log(1-4D/3)$, definida para $0\le D<0,75$. No son métricas equivalentes: JC69 supone sustituciones recurrentes homogéneas y frecuencias estacionarias iguales. Aquí esa hipótesis no se cumple.
+
+1. Toma las medias $D$ del CSV; calcula $d$ donde sea finita. Dibuja las dos curvas frente a $p$; marca los casos fuera del dominio, sin recortarlos. Repite con `discovery-replicates.csv` y contabiliza cuántas quedan sin valor definido; no confundas corrección de la media con promedio de correcciones.
+2. Verifica $D=0$ y $D=1$, y compara con la verdad $p$. Puedes reutilizar `jc69_distance` del [modelo M09](../../labs/M09/model.py) en una carpeta distinta, evitando importar accidentalmente el homónimo de M07. Calcula dispersión por semilla y explica el sesgo al excluir observaciones saturadas.
+3. Transferencia: diseña dos ramas con sustitución independiente y conserva cadena ancestral y número de eventos; compara la distancia entre hojas con la suma de cambios reales. No infieras tiempo ni raíz a partir del ejemplo.
+
+::: {.callout-tip collapse="true"}
+## Solución orientativa
+
+Para $D=0,3$, $d=-0,75\log(0,6)=0,3831$; el modelo generador admite sólo 0,3 eventos esperados por base. Para $D=0,6$, $d=1,2071$, muy por encima de 0,6. A $D=1$ no existe corrección real finita; ello no significa que haya ocurrido un número infinito de cambios. En secuencias cortas, con la semilla 42, 50 de 200 réplicas de $p=0,6$ y 1 de 200 de $p=0,3$ alcanzan o superan 0,75. El promedio condicionado a valores válidos selecciona observaciones y no es un estimador general de los eventos.
+:::
+
+Entrega tabla con unidades (diferencias o sustituciones por sitio según la hipótesis), gráfico, número de valores no definidos, semilla, versión y límites. Las figuras del reto M07/M08 muestran los datos de partida y su incertidumbre; esto no es una reconstrucción de una filogenia real.
+
 <!-- study-navigation:start -->
 
 ::: {.study-navigation}
