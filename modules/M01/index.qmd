@@ -35,6 +35,8 @@ En U02, compara la aproximación de ácido débil con el equilibrio completo y e
 
 En U03, calcula carga media de péptidos y convierte señal óptica en velocidad inicial, con controles y límites de interpretación.
 
+En U04, compara recambio con concentración y separa contribuciones respiratorias mediante diferencias de consumo de oxígeno.
+
 En este módulo se estudia la química normal y modelos sintéticos. Las aplicaciones de enfermedad requieren fisiología, inmunología, fisiopatología, datos y modelos según las puertas del programa.
 
 <!-- study-navigation:start -->

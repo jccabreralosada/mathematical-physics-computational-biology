@@ -85,3 +85,21 @@ class M01Tests(unittest.TestCase):
         self.assertGreater(m.assay_rate([0,1,2],[.2,.225,.26],[.1,.105,.11],.005)[1],0)
         with self.assertRaises(ValueError):m.assay_rate([0,0],[1,2],[0,0],.005)
         with self.assertRaises(ValueError):m.peptide_pi((),(3.1,))
+    def test_u04_tracer_and_ocr(self):
+        for j in (1,5):
+            f=m.tracer_fraction(2,10,j,.8)
+            self.assertGreater(f,0);self.assertLess(f,.8)
+            self.assertAlmostEqual(m.tracer_flux(2,10,.8,f),j)
+            self.assertAlmostEqual(m.tracer_fraction(math.log(2)*10/j,10,j,.8),.4)
+        self.assertEqual(m.tracer_fraction(4,10,0,.8,.1),.1)
+        self.assertAlmostEqual(m.tracer_fraction(1000,10,5,.8),.8)
+        with self.assertRaises(ValueError):m.tracer_flux(2,10,.8,.8)
+        with self.assertRaises(ValueError):m.tracer_fraction(0,0,1,.8)
+        for vals,expected in [((100,40,150,15),(60,25,135,50)),((100,70,120,15),(30,55,105,20))]:
+            d=m.respiration_metrics(*vals)
+            self.assertEqual(d['mito_basal'],85)
+            self.assertEqual(tuple(d[k] for k in ('atp_linked','leak','maximum','reserve')),expected)
+            self.assertEqual(d['atp_linked']+d['leak'],d['mito_basal'])
+            self.assertAlmostEqual(d['coupling'],expected[0]/85)
+        with self.assertRaises(ValueError):m.respiration_metrics(15,15,30,15)
+        self.assertEqual(m.respiration_metrics(100,40,90,15)['reserve'],-10)

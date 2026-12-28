@@ -30,7 +30,7 @@ a.plot(s,20*s/(4+s),color="#bb493e",ls="--",lw=2.5,label="V = 20, Km = 4")
 a.set(xlabel="Sustrato (mM)",ylabel="Velocidad (μM/min)");a.legend(loc="lower right",fontsize=10);a.axvspan(0,.5,color="#b77b20",alpha=.14)
 save(f,"identifiability")
 # Electrochemical axes: matrix minus outside, protons inward.
-f,a=plot();psi=np.linspace(-.18,.08,250);T=310;R=8.314462618;F=96485.33212
+f,a=plt.subplots(figsize=(5.1,4.1));a.grid(alpha=.18);psi=np.linspace(-.18,.08,250);T=310;R=8.314462618;F=96485.33212
 for ph,c,ls in [(0,"#3176af","--"),(.5,"#176d73","-"),(1,"#bb493e",":")]:
     a.plot(1000*psi,(-R*T*np.log(10)*ph+F*psi)/1000,color=c,lw=2.4,ls=ls,label=f"ΔpH = {ph:g}")
 a.axhline(0,color="#666",lw=1);a.set(xlabel="Δψ matriz − exterior (mV)",ylabel="Δμ H⁺ (kJ/mol)");a.legend(fontsize=10,loc="upper left")
@@ -95,3 +95,21 @@ for y,col,ls,m,label in [(sample,'#176d73','-','o','Muestra'),(blank,'#bb493e','
     a.plot(t,y,color=col,ls=ls,lw=2.2,marker=m,label=label)
 a.set(xlabel='Tiempo (min)',ylabel='Absorbancia (u. a.)',xticks=t,ylim=(.085,.275))
 a.grid(alpha=.15);a.legend(frameon=False,fontsize=10);save(f,'assay_progress')
+
+# Isotope step labeling of one well-mixed pool, calculated, no empirical data.
+from model import tracer_fraction, respiration_metrics
+f,a=plt.subplots(figsize=(5.1,4.1));ts=np.linspace(0,20,240)
+for J,col,ls in [(1,'#176d73','-'),(5,'#bb493e','--')]:
+    a.plot(ts,[tracer_fraction(t,10,J,.8) for t in ts],color=col,ls=ls,lw=2.5,label=f'J = {J} μmol/min')
+    a.scatter([2],[tracer_fraction(2,10,J,.8)],color=col,zorder=5)
+a.axhline(.8,color='#555',ls=':',label='Enriquecimiento 0,8')
+a.set(xlabel='Tiempo (min)',ylabel='Fracción marcada',ylim=(0,.86))
+a.grid(alpha=.15);a.legend(frameon=False,fontsize=10,loc='lower right');save(f,'tracer_turnover')
+# Operational OCR decomposition; hatched bars are residual, not ATP.
+f,a=plt.subplots(figsize=(5.1,4.2));data=[respiration_metrics(100,40,150,15),respiration_metrics(100,70,120,15)]
+x=np.arange(2);bas=np.zeros(2)
+for vals,c,h,label in [([d['atp_linked'] for d in data],'#176d73','','Asociado a ATP'),([d['leak'] for d in data],'#d9ad55','//','Asociado a fuga'),([15,15],'#bfcad0','..','Residual')]:
+    a.bar(x-.18,vals,bottom=bas,width=.33,color=c,edgecolor='#173746',hatch=h,label=label);bas+=vals
+a.bar(x+.18,[150,120],width=.28,facecolor='none',edgecolor='#bb493e',lw=2,label='Máximo total')
+a.set(xticks=x,xticklabels=['A','B'],ylabel='OCR (pmol O₂/min/u.)',ylim=(0,180))
+a.legend(frameon=False,fontsize=9,loc='upper center',ncol=2);a.grid(axis='y',alpha=.15);save(f,'ocr_partition')

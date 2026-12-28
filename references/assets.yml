@@ -43,6 +43,14 @@ assets:
     lesson: M01.U03.L02
     source: original, generado mediante scripts/figures_m01.py
     license: pendiente de definición
+  - path: assets/m01/tracer_turnover.png
+    lesson: M01.U04.L01
+    source: original, generado mediante scripts/figures_m01_depth.py
+    license: pendiente de definición
+  - path: assets/m01/ocr_partition.png
+    lesson: M01.U04.L02
+    source: original, generado mediante scripts/figures_m01_depth.py
+    license: pendiente de definición
   - path: assets/m01/glycolysis.png
     lesson: M01.U04.L01
     source: original, generado mediante scripts/figures_m01.py

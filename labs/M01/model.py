@@ -193,3 +193,29 @@ def assay_rate(times,signal,blank,calibration):
     intercept=sum(net)/len(net)-slope*mean
     residual=max(abs(y-(intercept+slope*t)) for t,y in zip(times,net))
     return slope/calibration,residual
+
+def tracer_fraction(t,pool,flux,enrichment,initial=0):
+    """One well-mixed constant pool with one source and isotope-neutral loss."""
+    finite(t,pool,flux,enrichment,initial)
+    if t<0 or pool<=0 or flux<0 or not 0<=enrichment<=1 or not 0<=initial<=1:
+        raise ValueError('invalid tracer model')
+    return initial+(enrichment-initial)*(-math.expm1(-flux*t/pool))
+
+def tracer_flux(t,pool,enrichment,observed):
+    """Invert one-pool tracer fraction from initially unlabeled material."""
+    finite(t,pool,enrichment,observed)
+    if t<=0 or pool<=0 or not 0<=observed<enrichment<=1:
+        raise ValueError('need positive time, pool and unsaturated enrichment')
+    return -pool/t*math.log1p(-observed/enrichment)
+
+def respiration_metrics(basal,atp_block,uncoupled,residual):
+    """Operational OCR differences, not direct ATP or proton flux measurements."""
+    finite(basal,atp_block,uncoupled,residual)
+    if not 0<=residual<=atp_block<=basal or basal<=residual or uncoupled<residual:
+        raise ValueError('invalid ideal OCR sequence')
+    mito=basal-residual
+    linked=basal-atp_block
+    leak=atp_block-residual
+    maximum=uncoupled-residual
+    return dict(mito_basal=mito,atp_linked=linked,leak=leak,maximum=maximum,
+                reserve=maximum-mito,coupling=linked/mito)
