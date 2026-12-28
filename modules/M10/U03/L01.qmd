@@ -59,7 +59,7 @@ $$
 
 En práctica FPKM requiere conteo de fragmentos; RPKM cuenta lecturas. Salmon usa longitudes efectivas que incorporan compatibilidad con tamaños de fragmento.
 
-![Comparación CPM, FPKM y TPM de dos genes.](../../../assets/m10/l05.png){fig-alt="Comparación CPM, FPKM y TPM de dos genes."}
+![Comparación CPM, FPKM y TPM de dos genes.](../../../assets/m10/l05.png){fig-alt="En millones de unidades de cada métrica: CPM 0,5 y 0,5; FPKM 0,5 y 0,25; TPM 0,667 y 0,333. Gen 2 tramado; las métricas no son intercambiables."}
 
 ## Nivel riguroso
 

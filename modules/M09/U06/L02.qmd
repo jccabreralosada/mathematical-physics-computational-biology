@@ -40,7 +40,7 @@ GWAS (genome-wide association study) contrasta asociaciones entre variantes y ra
 ### 2. Diseño
 Define rasgo continuo o binario, población, criterios de muestra, calidad de genotipos, covariables predefinidas, parentesco y faltantes. Una cohorte con grupo de casos de un origen y controles de otro puede generar asociaciones espurias.
 
-![Asociación espuria por estructura en dos grupos sintéticos.](../../../assets/m09/l12.png){fig-alt="Asociación espuria por estructura en dos grupos sintéticos."}
+![Asociación espuria por estructura en dos grupos sintéticos.](../../../assets/m09/l12.png){fig-alt="Grupo A en círculos: rasgo bajo, dosis ALT 0 o 1; grupo B en cuadrados: rasgo alto, dosis 1 o 2. El grupo confunde la asociación marginal."}
 
 ## Nivel riguroso
 

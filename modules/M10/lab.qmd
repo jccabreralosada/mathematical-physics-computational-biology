@@ -119,7 +119,7 @@ Los archivos CSV contienen resultados por réplica y resumen; manifest.json regi
 2. Ejecuta 100 experimentos independientes por escenario. En omics-summary.csv, experiment=bulk, mean1 es contraste agrupado y mean2 es estratificado; se1/se2 son errores estándar Monte Carlo, n1/n2 números de réplicas válidas. Un campo vacío no es cero. Grafica ambos estimadores y línea de verdad para $\beta=5,\gamma=15$.
 3. Repite semilla 43, 500 réplicas (directorio distinto) y compara error Monte Carlo. Comprueba nulidad de efecto, ausencia de lote y confusión perfecta. No informes p-valores ni FDR: son contrastes descriptivos, no tests de hipótesis.
 
-![Contrastes medios sintéticos para tres diseños; barras de 1,96 EE y verdad conocida de 5 conteos, sin valor estratificado bajo confusión completa.](../../assets/m10/discovery_batch.png)
+![Contrastes medios sintéticos para tres diseños; barras de 1,96 EE y verdad conocida de 5 conteos, sin valor estratificado bajo confusión completa.](../../assets/m10/discovery_batch.png){fig-alt="Efecto verdadero 5 conteos. Sin estratificar, contraste cercano a 5, 10 y 20 en diseños balanceado, desbalanceado y confundido; dentro de lote cerca de 5 en los dos primeros y no identificable en el último."}
 
 ::: {.callout-tip collapse="true"}
 ## Solución razonada

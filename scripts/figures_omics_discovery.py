@@ -21,9 +21,9 @@ ax.legend(fontsize=8,loc="upper left");ax.grid(axis="y",alpha=.2)
 fig.savefig("assets/m10/discovery_batch.png",dpi=160);plt.close(fig)
 r=[x for x in rows if x[:3]==("cells",0,15)]
 fig,ax=plt.subplots(figsize=(4.3,3.4),layout="constrained")
-for col,color,label in [(5,"#146a8a","Tipo verdadero"),(8,"#963b18","Lote")]:
+for col,color,label,marker,ls in [(5,"#146a8a","Tipo verdadero","o","-"),(8,"#963b18","Lote","s","--")]:
     ax.errorbar([float(x[3]) for x in r],[x[col] for x in r],
-                yerr=[1.96*x[col+1] for x in r],marker="o",capsize=3,
+                yerr=[1.96*x[col+1] for x in r],marker=marker,ls=ls,capsize=3,
                 color=color,label=label)
 ax.set(xlabel="Peso del gen técnico",ylabel="Concordancia (fracción)",ylim=(.45,1.03))
 ax.legend(fontsize=8);ax.grid(alpha=.2)

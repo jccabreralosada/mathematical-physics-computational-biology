@@ -42,7 +42,7 @@ Sea una secuencia lineal $s=s_1\cdots s_L$ con $2\le k\le L$. Su espectro es el 
 ### 2. Ejemplo
 ACGTA con k=3 produce ACG, CGT, GTA. Vértices AC, CG, GT, TA; aristas AC→CG→GT→TA. Un camino que utiliza cada arista una sola vez se llama recorrido euleriano (Eulerian trail); admite aristas paralelas según multiplicidad.
 
-![Grafo dirigido de palabras de longitud tres.](../../../assets/m09/l03.png){fig-alt="Grafo dirigido de palabras de longitud tres."}
+![Grafo dirigido de palabras de longitud tres.](../../../assets/m09/l03.png){fig-alt="Nodos AC, CG, GT y TA, aristas dirigidas ACG, CGT y GTA; el camino reconstruye ACGTA."}
 
 ## Nivel riguroso
 

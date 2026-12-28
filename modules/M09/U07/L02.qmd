@@ -40,7 +40,7 @@ Integra preguntas de reconstrucción, diversidad y variantes. El proyecto usa ca
 ### 2. Diseño
 Cuatro conjuntos de familias y una cadena de cinco bases conocida; referencia de longitud esperada 20 unidades para métricas de contigs. Mantener separados experimentos de calidad, familias y genotipado, pues no derivan de un único organismo real.
 
-![Curva de acumulación reproducible del proyecto.](../../../assets/m09/l14.png){fig-alt="Curva de acumulación reproducible del proyecto."}
+![Curva de acumulación reproducible del proyecto.](../../../assets/m09/l14.png){fig-alt="Al agregar G1 a G4, unión de familias 4, 5, 6, 7 y núcleo 4, 3, 2, 2."}
 
 ## Nivel riguroso
 

@@ -40,7 +40,7 @@ LD (linkage disequilibrium) es asociación estadística entre alelos de loci dis
 ### 2. Tabla
 Para haplotipos AB, Ab, aB y ab con probabilidades $p_{AB},p_{Ab},p_{aB},p_{ab}$ que suman uno, marginales $p_A=p_{AB}+p_{Ab}$ y $p_B=p_{AB}+p_{aB}$. Bajo independencia, frecuencia conjunta es producto.
 
-![Tabla de frecuencias haplotípicas con LD positivo.](../../../assets/m09/l11.png){fig-alt="Tabla de frecuencias haplotípicas con LD positivo."}
+![Tabla de frecuencias haplotípicas con LD positivo.](../../../assets/m09/l11.png){fig-alt="Matriz AB y ab 0,40 cada uno; Ab y aB 0,10 cada uno; D=0,15."}
 
 ## Nivel riguroso
 

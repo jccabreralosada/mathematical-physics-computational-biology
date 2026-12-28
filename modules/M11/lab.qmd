@@ -92,7 +92,7 @@ Descarga el mismo [`discovery_omics.py`](../../labs/M10/discovery_omics.py), eje
 - Tras agrupar, compara etiquetas con tipo y lote por separado. Como los nombres de los grupos no identifican tipos, usa $\max(a,1-a)$, donde $a$ es la fracción que coincide con etiquetas 0/1. Sólo válido aquí como concordancia binaria con clases equilibradas; no es ARI, prueba estadística ni validación clínica.
 - Calcula medias y EE entre réplicas válidas y registra los fallos (n1/n2). Grafica ambas concordancias frente a $w$ con barras de 1,96 EE. Repite con 500 réplicas y semilla 43; conserva todos los resultados, incluidos controles sin efecto de lote. Prueba idénticos puntos: la inicialización degenerada no puede generar dos grupos identificables.
 
-![Concordancia media del agrupamiento con tipo y lote, efecto de lote 15 conteos, según peso de gen técnico. Barras de incertidumbre Monte Carlo.](../../assets/m11/discovery_clusters.png)
+![Concordancia media del agrupamiento con tipo y lote, efecto de lote 15 conteos, según peso de gen técnico. Barras de incertidumbre Monte Carlo.](../../assets/m11/discovery_clusters.png){fig-alt="Con mayor peso del gen técnico, concordancia con tipo verdadero (círculos, continuo) baja de aproximadamente 0,98 a 0,50, mientras la concordancia con lote (cuadrados, discontinuo) sube de 0,50 a 0,98. Medias e incertidumbre Monte Carlo."}
 
 ::: {.callout-tip collapse="true"}
 ## Solución orientativa

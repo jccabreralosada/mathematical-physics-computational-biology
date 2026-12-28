@@ -40,7 +40,7 @@ Un grafo pangenómico de secuencias representa alternativas de haplotipos median
 ### 2. Rutas
 En dos haplotipos artificiales ACGT y ATGT, divide prefijo A, alternativa C/T y sufijo GT. En este grafo de una sola burbuja, las dos rutas corresponden a combinaciones observadas. Aristas por sí solas no conservan fase entre burbujas distantes; las rutas deben registrar combinaciones originales.
 
-![Burbuja de secuencias y dos rutas haplotípicas.](../../../assets/m09/l08.png){fig-alt="Burbuja de secuencias y dos rutas haplotípicas."}
+![Burbuja de secuencias y dos rutas haplotípicas.](../../../assets/m09/l08.png){fig-alt="Desde A salen rutas vía C o T que convergen en GT; secuencias ACGT y ATGT."}
 
 Una ruta se especifica como secuencia ordenada de identificadores de nodos y sus orientaciones; una arista autoriza contigüidad, no la frecuencia observada. Un haplotipo es una ruta registrada para una copia cromosómica. En la figura solo hay una burbuja, de modo que sus dos rutas coinciden con los dos haplotipos introducidos; con dos burbujas, hay combinaciones no necesariamente observadas. La iniciativa HPRC distingue ensamblajes de haplotipos, grafo de alineamiento y coordenadas compatibles como componentes relacionados [@hprc2022, figura 3]. No existe una convención universal de nodos aplicable a todos los formatos.
 

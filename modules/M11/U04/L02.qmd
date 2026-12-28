@@ -39,7 +39,7 @@ Anotar es asignar hipótesis de identidad mediante expresión, referencias y con
 
 ### 2. PBMC
 CD3D y CD3E orientan a linfocitos T; MS4A1 y CD79A a linfocitos B; LST1 y S100A8 pueden orientar a grupos mieloides/monocitos. Dependen de estado y contexto; no presuponer expresión universal ni especificidad absoluta. CD3D/E participan en complejo de señalización del receptor T, MS4A1 codifica CD20 y CD79A forma parte del complejo receptor B; no abarcan todas sus etapas de diferenciación. Por ejemplo, una célula secretora de anticuerpo puede tener expresión baja de MS4A1. S100A8 también aparece en otros contextos mieloides. Combina marcadores positivos y negativos, fracción detectada, expresión conjunta y conocimiento de tejido. Un perfil con marcadores incompatibles puede deberse a multiplete o ARN ambiental, no necesariamente transición.
-![Puntuaciones artificiales de dos perfiles: el primero favorece T claramente; el segundo apenas distingue T de B.](../../../assets/m11/l08.png){fig-alt="Perfil 1: T 5, B 1, monocito 0,5. Perfil 2: T 2,2, B 2,1, monocito 0,5."}
+![Puntuaciones artificiales de dos perfiles: el primero favorece T claramente; el segundo apenas distingue T de B.](../../../assets/m11/l08.png){fig-alt="Perfil 1 sólido: T 5, B 1, monocito 0,5. Perfil 2 tramado: T 2,2, B 2,1, monocito 0,5."}
 
 ## Nivel riguroso
 

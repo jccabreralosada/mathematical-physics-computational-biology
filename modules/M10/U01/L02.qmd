@@ -44,7 +44,7 @@ La unidad de inferencia es la entidad biológica que recibió una condición o f
 ### 2. Trazabilidad
 Preparar tabla con ID biológico, biblioteca, corrida, condición, lote, plataforma, referencia, anotación, formato, acceso y checksum disponible. Una muestra puede tener varias corridas; sumar lecturas de la misma biblioteca requiere comprobar compatibilidad, nunca contar cada corrida como nuevo donante.
 
-![Embudo de fragmentos de una biblioteca artificial.](../../../assets/m10/l02.png){fig-alt="Embudo de fragmentos de una biblioteca artificial."}
+![Embudo de fragmentos de una biblioteca artificial.](../../../assets/m10/l02.png){fig-alt="De 1000 fragmentos de entrada se mapean 900 y se asignan 720; no son denominadores equivalentes."}
 
 Ejemplo de manifiesto **sintético** (IDs inventados, no accesos reales):
 

@@ -42,7 +42,7 @@ Un árbol de especies describe relaciones ancestrales entre linajes; un árbol d
 ### 2. Árbol de genes
 Una duplicación anterior a la separación de especies produce familias X y Y presentes en ambas especies; X de especie A y X de B son ortólogos, X e Y en A parálogos. Si duplicación ocurre después, hay relaciones uno-a-varios.
 
-![Árbol esquemático de especiación y duplicación.](../../../assets/m09/l06.png){fig-alt="Árbol esquemático de especiación y duplicación."}
+![Árbol esquemático de especiación y duplicación.](../../../assets/m09/l06.png){fig-alt="Duplicación ancestral en X e Y antes de especiación A/B; A-X y B-X son ortólogos y A-X y A-Y parálogos."}
 
 En el árbol de la figura, sigue cada rama desde sus hojas hasta el primer nodo compartido: si corresponde a separación de especies, son ortólogos; si a duplicación, parálogos. Si un gen ancestral se duplica después de separar A de B, las dos copias A1 y A2 son parálogas entre sí y cada una es ortóloga de B1. La ortología puede ser uno-a-varios; no es una relación transitiva porque A1 y B1, y B1 y A2, son ortólogos, pero A1 y A2 no lo son. Distinguir este caso de dos duplicaciones anteriores a la divergencia seguidas de pérdida diferencial.
 

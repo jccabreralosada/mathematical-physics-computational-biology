@@ -43,7 +43,7 @@ Distingue donante (unidad independiente para un contraste entre personas), muest
 
 ### 2. Medición
 Cada célula aporta un perfil de ARN recuperado, no un inventario exacto del proteoma. Tipo celular (identidad relativamente estable) y estado (por ejemplo respuesta transitoria) no son sinónimos. Disociación, supervivencia, captura y profundidad cambian la población observada.
-![Cambio de mezcla de tipos con medias intracelulares constantes.](../../../assets/m11/l01.png){fig-alt="Barras apiladas de media ponderada: con tipo 2 al 25 por ciento total 4; con tipo 2 al 75 por ciento total 8; medias dentro de tipos constantes."}
+![Cambio de mezcla de tipos con medias intracelulares constantes.](../../../assets/m11/l01.png){fig-alt="Barras apiladas: con tipo 2 al 25 por ciento total 4; con tipo 2 al 75 por ciento total 8; tipo 2 tramado. Medias dentro de tipos constantes."}
 
 ## Nivel riguroso
 

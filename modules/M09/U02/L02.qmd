@@ -42,7 +42,7 @@ Se evalúan objetos distintos. La continuidad expresa tamaño de fragmentos reco
 ### 2. Orden de longitudes
 N50 se calcula sobre contigs ordenados en longitud decreciente. L50 es número de contigs requeridos para alcanzar ese umbral. NG50 usa una longitud genómica esperada externa; si no se llega a la mitad de esa longitud, queda no definido.
 
-![Longitudes ordenadas y umbrales N50/NG50.](../../../assets/m09/l04.png){fig-alt="Longitudes ordenadas y umbrales N50/NG50."}
+![Longitudes ordenadas y umbrales N50/NG50.](../../../assets/m09/l04.png){fig-alt="Acumulación de contigs de longitud 8, 5 y 3: 8, 13 y 16. Umbral N50 8 y NG50 10 para referencia de longitud 20; N50 8, NG50 5."}
 
 ## Nivel riguroso
 

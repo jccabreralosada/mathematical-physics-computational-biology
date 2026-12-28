@@ -46,7 +46,7 @@ La cadena comienza con extracción de ARN, que captura un conjunto de moléculas
 
 Los pasos de QC y procesamiento verifican calidad y adaptadores. Después, la alineación a una referencia o la cuantificación respecto a un transcriptoma asigna evidencia a genes o transcritos. El resultado puede ser una matriz de conteos con genes en filas y muestras en columnas, más metadatos. La abundancia física de ARN no se observa directamente: longitud, profundidad, selección de moléculas, eficiencia y composición afectan la señal [@rnaseq_workflow]. La normalización de M10.U03 trata parte de estos problemas; no convierte automáticamente lecturas en actividad de proteína ni en velocidad instantánea de transcripción.
 
-![Composición celular y expresión agregada sin cambio intracelular.](../../../assets/m10/l01.png){fig-alt="Composición celular y expresión agregada sin cambio intracelular."}
+![Composición celular y expresión agregada sin cambio intracelular.](../../../assets/m10/l01.png){fig-alt="Con expresión por tipo fija en 10 y 2, aumentar proporción de A de 20 a 60 por ciento eleva expresión agregada de 3,6 a 6,8."}
 La figura visualiza el ejemplo de mezcla que se deriva a continuación. Las barras representan la media agregada bajo pesos celulares distintos, mientras que la producción por célula de cada tipo es fija.
 
 ## Nivel riguroso

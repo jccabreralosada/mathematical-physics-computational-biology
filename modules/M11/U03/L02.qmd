@@ -41,7 +41,7 @@ La geometría inicial depende de qué genes se incluyeron, su escala y la métri
 
 ### 2. Flujo
 Normalizar, seleccionar genes, calcular PCA y construir vecinos en espacio informativo. t-SNE (t-distributed stochastic neighbor embedding) y UMAP (uniform manifold approximation and projection) se usan habitualmente para visualizar.
-![PCA de perfiles PBMC sintéticos, coloreados por tipo artificial.](../../../assets/m11/l06.png){fig-alt="Puntuaciones PC1 y PC2 de perfiles simulados; T, B, monocitos y desconocidos coloreados por verdad artificial. No muestra distancia física."}
+![PCA de perfiles PBMC sintéticos, coloreados por tipo artificial.](../../../assets/m11/l06.png){fig-alt="PC1 y PC2 de perfiles simulados; T círculos, B cuadrados, monocitos triángulos y desconocidos cruces. Etiquetas de verdad artificial; no son distancias físicas."}
 
 ## Nivel riguroso
 

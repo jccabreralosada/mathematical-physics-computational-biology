@@ -42,7 +42,7 @@ El pre-ARN mensajero (pre-mRNA) se transcribe a partir del ADN; durante maduraci
 ### 2. Referencias
 STAR (Spliced Transcripts Alignment to a Reference) y HISAT2 emplean estrategias de búsqueda para alineamientos con empalme. Requieren genoma, índice y, cuando se usa, anotación compatible. Diferencian uniones conocidas de nuevas evidencias; no concluyen función de isoforma.
 
-![Lectura que cruza unión exónica, salto intrónico no medido.](../../../assets/m10/l03.png){fig-alt="Lectura que cruza unión exónica, salto intrónico no medido."}
+![Lectura que cruza unión exónica, salto intrónico no medido.](../../../assets/m10/l03.png){fig-alt="Lectura de siete bases con CIGAR 4M6N3M: cuatro y tres bases observadas, seis de salto en referencia; consume 13 posiciones de referencia."}
 
 ## Nivel riguroso
 
