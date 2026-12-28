@@ -42,7 +42,7 @@ En bacterias, membrana plasmática delimita citoplasma y mantiene gradientes ele
 
 Arqueas poseen membranas con lípidos unidos por enlaces éter a glicerol de estereoquímica característica; no tienen peptidoglucano bacteriano típico; maquinaria de información presenta similitudes con eucariotas. Eucariotas microscópicos incluyen hongos unicelulares y diversos protistas; contienen núcleo y organelos, con formas de nutrición y reproducción diversas. Hongos suelen poseer pared de glucanos y quitina; protistas no constituyen un único linaje natural. Ni arqueas ni bacterias son «inferiores» a eucariotas: cada linaje tiene historia.
 
-![Cortes esquemáticos típicos; colores indican capas, no a escala. Espacios separan capas para visualizar, no representan todos los componentes.](../../../assets/m04/microbes.png){fig-alt="Cortes esquemáticos típicos; colores indican capas, no a escala. Espacios separan capas para visualizar, no representan todos los componentes."}
+![Cortes esquemáticos típicos; colores indican capas, no a escala. Espacios separan capas para visualizar, no representan todos los componentes.](../../../assets/m04/microbes.png){fig-alt="Grampositiva: peptidoglucano grueso y membrana citoplasmática. Gramnegativa: membrana externa, peptidoglucano fino en periplasma y membrana citoplasmática."}
 
 ## Nivel riguroso
 

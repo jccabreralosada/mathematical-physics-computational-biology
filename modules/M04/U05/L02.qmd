@@ -40,7 +40,7 @@ Homeostasis (homeostasis) es mantenimiento de variables de un organismo dentro d
 ### 2. Elementos y convenciones
 Una variable regulada x posee unidad (por ejemplo temperatura o cantidad de señal). Un sensor responde a x, centro de control integra información, efector modifica flujos, perturbación d modifica sistema. Una referencia $x_*$ es valor deseado idealizado, no necesariamente constante; varios rangos se ajustan con sueño, actividad, ambiente y desarrollo. Retroalimentación negativa (negative feedback) contrarresta desviación; positiva amplifica una perturbación, no es intrínsecamente mala y puede participar en procesos limitados por otros mecanismos. Feedforward anticipa perturbación mediante señal previa y no requiere que x ya se haya desviado. Un lazo de realimentación implica causalidad dinámica recíproca, no simple correlación de dos mediciones.
 
-![Flechas representan influencias o señales; naranja: referencia y perturbación; retorno verde contrarresta desviación.](../../../assets/m04/feedback.png){fig-alt="Flechas representan influencias o señales; naranja: referencia y perturbación; retorno verde contrarresta desviación."}
+![Flechas representan influencias o señales; naranja: referencia y perturbación; retorno verde contrarresta desviación.](../../../assets/m04/feedback.png){fig-alt="Variable x alimenta sensor/control, que recibe referencia y activa efector; este retorna sobre x contrarrestando desvíos. Una perturbación entra directamente en x."}
 
 ## Nivel riguroso
 

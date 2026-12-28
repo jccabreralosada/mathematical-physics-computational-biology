@@ -57,7 +57,7 @@ $$\Delta p=\frac{pq[p(w_{AA}-w_{Aa})+q(w_{Aa}-w_{aa})]}{\bar w}.$$
 
 Si todas w son iguales el corchete se anula. Si $p=0$ o 1 no aparecen nuevos alelos. Multiplicar todas w por una constante positiva escala igualmente numerador y denominador: aptitudes relativas.
 
-![Curvas calculadas con wAA=0,9, wAa=1, waa=0,7; horizontal discontinua: equilibrio 0,75.](../../../assets/m04/selection.png){fig-alt="Curvas calculadas con wAA=0,9, wAa=1, waa=0,7; horizontal discontinua: equilibrio 0,75."}
+![Curvas calculadas con wAA=0,9, wAa=1, waa=0,7; horizontal discontinua: equilibrio 0,75.](../../../assets/m04/selection.png){fig-alt="Desde 0,1 y 0,9, las frecuencias A convergen hacia 0,75 desde lados opuestos; equilibrio indicado con línea horizontal discontinua."}
 
 El momento de medida importa. Si las aptitudes son probabilidades de sobrevivir hasta la reproducción y todos los supervivientes aportan gametos por igual, el modelo describe la frecuencia de esos gametos. Si son contribuciones reproductivas esperadas, incluyen además fecundidad. Los adultos seleccionados no tienen por qué conservar proporciones Hardy–Weinberg; los cigotos sí las recuperan en expectativa por unión aleatoria con frecuencias iguales en ambos conjuntos de gametos.
 

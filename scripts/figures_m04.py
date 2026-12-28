@@ -32,7 +32,7 @@ f,a=plt.subplots(figsize=(4.7,3.6),layout="constrained");a.set(title="Ventaja de
 for start,c in [(.1,C),(.9,O)]:
     vals=[start]
     for _ in range(35): vals.append(selection(vals[-1],.9,1,.7))
-    a.plot(vals,label=f"p inicial={start}",color=c,lw=2)
+    a.plot(vals,label=f"p inicial={start}",color=c,lw=2,ls="-" if start==.1 else "-.")
 a.axhline(.75,color=B,ls="--",label="Equilibrio 0,75");a.set_ylim(0,1);a.legend();save(f,"selection")
 f,axes=plt.subplots(2,1,figsize=(4.7,6.2),sharey=True,layout="constrained")
 for ax,N in zip(axes,(20,200)):
@@ -103,7 +103,7 @@ f,axs=plt.subplots(2,1,figsize=(4.7,5.9),layout="constrained")
 for ax,ys,title,ylab in [(axs[0],[[100,100],[100,300]],"Cantidades absolutas","Unidades"),(axs[1],[[.5,.5],[.25,.75]],"Composición","Fracción")]:
     first=[y[0] for y in ys];second=[y[1] for y in ys]
     ax.bar(["A","B"],first,color=C,label="Taxón 1",width=.55)
-    ax.bar(["A","B"],second,bottom=first,color=O,label="Taxón 2",width=.55)
+    ax.bar(["A","B"],second,bottom=first,color=O,label="Taxón 2",width=.55,hatch="//",edgecolor="#71401f",linewidth=.4)
     for j,(x,y) in enumerate(ys):
         ax.text(j,x/2,f"{x:g}".replace(".",","),color="white",ha="center",va="center",weight="bold")
         ax.text(j,x+y/2,f"{y:g}".replace(".",","),color="white",ha="center",va="center",weight="bold")
@@ -116,7 +116,7 @@ box(a,2.0,5.3,2.8,.8,"Variable x")
 box(a,2.0,3.3,2.8,.9,"Sensor y control")
 box(a,2.0,1.3,2.8,.8,"Efector")
 arrow(a,3.4,5.25,3.4,4.25);arrow(a,3.4,3.25,3.4,2.15)
-a.plot([2,0.9,.9],[1.7,1.7,5.7],color=C,lw=1.8)
+a.plot([1.94,0.9,.9],[1.7,1.7,5.7],color=C,lw=1.8)
 arrow(a,.9,5.7,1.93,5.7,C)
 a.text(.58,3.7,"Contrarresta desvío",rotation=90,ha="center",va="center",fontsize=10)
 arrow(a,6.6,5.7,4.87,5.7,O);a.text(5.72,5.98,"Perturbación",ha="center",fontsize=10)

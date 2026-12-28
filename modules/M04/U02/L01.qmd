@@ -54,7 +54,7 @@ $$\operatorname{Var}(p_{t+1}\mid p_t)=\frac{p_t(1-p_t)}{2N}.$$
 
 Es promedio sobre trayectorias posibles, no conservación exacta en una. Desviación típica $p=0,5$ $N=20$ es $\sqrt{0,25/40}=0,0791$; $N=200$ es 0,025. Tamaño efectivo $N_e$ resume intensidad de deriva bajo un modelo; varía con desigualdad reproductiva, estructura e historia y no necesariamente igual a censo.
 
-![Seis trayectorias simuladas por panel, semillas 20–25; cada color una realización; N=20 frente a N=200.](../../../assets/m04/drift.png){fig-alt="Seis trayectorias simuladas por panel, semillas 20–25; cada color una realización; N=20 frente a N=200."}
+![Seis trayectorias simuladas por panel, semillas 20–25; cada color una realización; N=20 frente a N=200.](../../../assets/m04/drift.png){fig-alt="En seis trayectorias con N=20 las fluctuaciones son mayores y una llega a cero; con N=200 las seis permanecen en torno a 0,5 sin alcanzar fijación en 35 generaciones."}
 
 ### 4. Pérdida esperada de diversidad
 Heterocigosis potencial $H_t=2p_t(1-p_t)$ es probabilidad de dos copias independientes distintas. Condicionando en p y usando $E[p_{t+1}^2]=\operatorname{Var}(p_{t+1})+p_t^2$,

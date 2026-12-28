@@ -67,7 +67,7 @@ El punto de control del ensamblaje del huso retrasa la anafase ante cinetocoros 
 ### 4. Contabilidad cromosómica
 Definimos $n$ como número de cromosomas de un juego haploide y $C$ como cantidad de ADN nuclear de ese juego sin replicar. Para un organismo modelo con $2n=6$, en G1 hay seis cromosomas, seis cromátidas y $2C$ de ADN. Si cada cromosoma replica su ADN se forman dos cromátidas por cromosoma pero los homólogos siguen siendo dos juegos: G2 tiene seis cromosomas, doce cromátidas, $4C$. Cada cromátida separada se cuenta como un cromosoma en anafase; transitoriamente se cuentan doce cromosomas en la célula aún no dividida, seis destinados a cada polo. Tras citocinesis cada hija tiene seis cromosomas y $2C$. No digas que S duplica ploidía.
 
-![Contenido relativo de ADN en fases del ciclo.](../../../assets/m02/dna_content.png){fig-alt="Histograma sintético con picos 2C y 4C y una distribución intermedia S; no corresponde a datos experimentales."}
+![Contenido relativo de ADN en fases del ciclo.](../../../assets/m02/dna_content.png){fig-alt="Curva de densidad ilustrativa, no histograma observado: dos máximos en 2C y 4C y señal intermedia S. No corresponde a datos experimentales."}
 
 ### 5. Ejemplo cuantitativo: crecimiento
 Si una población homogénea no pierde células y la tasa de incremento por célula es constante, se propone $\frac{dN}{dt}=rN$. Separando variables para $N>0$, $\frac{dN}{N}=r\,dt$ e integrando entre 0 y $t$,
