@@ -42,7 +42,7 @@ BLAST (Basic Local Alignment Search Tool) compara una consulta con una base de s
 
 blastn compara nucleótidos con nucleótidos, blastp proteína con proteína; blastx traduce consulta nucleotídica para buscar proteínas, tblastn compara proteína con traducciones de base nucleotídica, tblastx traduce ambas. Se buscan palabras cortas de coincidencia o puntuación suficiente (semillas), se extienden candidatas y se informa segmentos con score alto. Los algoritmos concretos y filtros dependen del programa.
 
-![Curvas de E-value según bit score y tamaño efectivo de base.](../../../assets/m07/l09.png){fig-alt="Curvas de E-value según bit score y tamaño efectivo de base."}
+![Curvas de E-value según bit score y tamaño efectivo de base.](../../../assets/m07/l09.png){fig-alt="En escala logarítmica E-value decrece con bit score; para el mismo score, la base efectiva de diez millones (discontinua) da diez veces el E-value de la base de un millón (continua)."}
 
 ## Nivel riguroso
 

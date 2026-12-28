@@ -48,7 +48,7 @@ $$
 
 Densidad tiene unidad inversa a x; puede exceder 1, el área no. Para uniforme [0,2], $f=\frac{1}{2}$ y P(0,5<X<1,5)=longitud 1·1/2=0,5; F(x)=0 si x<0, x/2 si 0≤x≤2, 1 si x>2. Para distribución de tres conteos 0,1,2 con masas 1/4,1/2,1/4, F salta en los valores, $P(X\ge 1)=\frac{3}{4}$. Medición redondeada de continuo genera datos discretizados. Un histograma aproxima densidad si usa anchura, no es la densidad verdadera.
 
-![CDF discreta frente a uniforme continua; saltos y áreas tienen significado distinto.](../../../assets/m05/cdf.png){fig-alt="CDF discreta frente a uniforme continua; saltos y áreas tienen significado distinto."}
+![CDF discreta frente a uniforme continua; los saltos son masas puntuales y las diferencias de alturas dan probabilidades de intervalos.](../../../assets/m05/cdf.png){fig-alt="CDF discreta frente a uniforme continua; los saltos son masas puntuales y las diferencias de alturas dan probabilidades de intervalos."}
 
 ## Nivel riguroso
 

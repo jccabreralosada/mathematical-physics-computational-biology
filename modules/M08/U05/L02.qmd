@@ -46,7 +46,7 @@ El conjunto inicial contiene cinco lecturas diseñadas para separar situaciones:
 
 La referencia contiene regiones repetidas y flancos distintivos. Una repetición puede coincidir en posiciones distintas o en diferentes orientaciones. El flanco aporta contexto y puede romper la ambigüedad. Al recortar, comprueba si la lectura sigue siendo suficientemente larga y si sus coincidencias cambiaron. Compara una política sin recorte con la limpieza controlada; conserva también las eliminadas en el registro aunque ya no estén en FASTQ procesado.
 
-![Comparación de categorías de mapeo y amplitud en el proyecto sintético.](../../../assets/m08/l10.png){fig-alt="Comparación de categorías de mapeo y amplitud en el proyecto sintético."}
+![Comparación de categorías de mapeo y amplitud en el proyecto sintético.](../../../assets/m08/l10.png){fig-alt="Original sólido frente a recortado tramado: mapeo único aumenta de una a tres lecturas y sin coincidencia baja de tres a una; amplitud a profundidad mínima uno aumenta de aproximadamente 0,16 a 0,48."}
 La figura resume conteos de categorías y fracción de referencia cubierta. Cada barra debe interpretarse junto con su política, denominador y número de lecturas descartadas: más proporción de unicidad no implica necesariamente más cobertura.
 
 ## Nivel riguroso
