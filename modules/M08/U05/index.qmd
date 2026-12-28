@@ -17,7 +17,7 @@ title: "Flujos reproducibles y proyecto integrador"
 
 ## Síntesis y transferencia
 
-Organizar etapas como grafo de dependencias; Conservar versiones, hashes y controles; Auditar métricas y fallos sin perder trazabilidad; Diseñar proyecto sintético con controles; Integrar QC, recorte, mapeo y profundidad verificables; Interpretar métricas, sensibilidad y límites. Verifica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+Organizar etapas como grafo de dependencias; Conservar versiones, hashes y controles; Auditar métricas y fallos sin perder trazabilidad; Diseñar proyecto sintético con controles; Integrar QC, recorte, mapeo y profundidad verificables; Interpretar métricas, sensibilidad y límites. Repite el flujo con otra política sin sobrescribir originales; compara hashes, estados de lectura y métricas de cobertura con el control negativo. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
 <!-- study-navigation:start -->
 

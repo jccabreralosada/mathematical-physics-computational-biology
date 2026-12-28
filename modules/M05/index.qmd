@@ -28,6 +28,8 @@ Material de referencia en desarrollo. No habilita el inicio formal del programa 
 - [Diseño experimental y simulación](U07/index.qmd) — 5 h
 - [Análisis multivariante](U08/index.qmd) — 4 h
 
+En el formulario, contrasta el error estándar de dos diseños con el mismo total de células pero distinto número de donantes; el reto optativo de colisiones conserva su propio espacio.
+
 ## Material de estudio
 
 - [Laboratorio y proyecto](lab.qmd): simulación de un experimento con verdad conocida.

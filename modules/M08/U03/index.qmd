@@ -17,7 +17,7 @@ title: "Control de calidad y procesamiento de lecturas"
 
 ## Síntesis y transferencia
 
-Interpretar perfiles de calidad, GC, N y adaptadores; Calcular métricas con denominadores explícitos; Comparar informes sin exclusiones automáticas; Distinguir recorte y exclusión de registros; Calcular retención y cambio de error esperado; Evaluar decisiones y sesgo de selección. Verifica con otra entrada. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
+Interpretar perfiles de calidad, GC, N y adaptadores; Calcular métricas con denominadores explícitos; Comparar informes sin exclusiones automáticas; Distinguir recorte y exclusión de registros; Calcular retención y cambio de error esperado; Evaluar decisiones y sesgo de selección. Contrasta Q30 ponderado y retención de bases; identifica el cambio de denominador al excluir lecturas y comprueba los estados por ID. [Repaso](../review.qmd) · [Laboratorio](../lab.qmd).
 
 <!-- study-navigation:start -->
 

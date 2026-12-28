@@ -49,6 +49,8 @@ bibliography: "../../references/references.bib"
 ::: {#refs}
 :::
 
+**Recotejo focalizado del formulario (28-12-2026).** [NCBI BLAST Help, FAQ: Expect value](https://blast.ncbi.nlm.nih.gov/doc/blast-help/FAQ.html), interpretación de coincidencias fortuitas y dependencia del espacio de búsqueda. Los parámetros efectivos del caso de formulario son ficticios; no se ejecutó BLAST. Se consultó el extracto indicado, no el documento íntegro ni nuevos capítulos de la colección privada.
+
 <!-- study-navigation:start -->
 
 ::: {.study-navigation}
