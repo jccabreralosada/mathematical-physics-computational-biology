@@ -158,3 +158,18 @@ class TestM06Scientific(unittest.TestCase):
             self.assertEqual((a.layers["counts"]!=b.layers["counts"]).nnz,0)
             self.assertEqual((a.X!=b.X).nnz,0)
             self.assertEqual(list(a.obs.batch),list(b.obs.batch))
+
+    def test_project_design_rank_and_frozen_transform(self):
+        m=self.m
+        for confounded in (False,True):
+            d,tr,te,pipe,metrics=m.project(seed=42,confounded=confounded)
+            design=m.np.column_stack([m.np.ones(len(d)),
+                d.condition.to_numpy(dtype=float),d.batch.eq("B1").to_numpy(dtype=float)])
+            self.assertEqual(m.np.linalg.matrix_rank(design),2 if confounded else 3)
+            self.assertTrue(set(tr.donor).isdisjoint(te.donor))
+            before=tuple(a.copy() for a in (pipe[0].statistics_,pipe[1].mean_,pipe[2].coef_))
+            shifted=te[m.FEATURES].copy()
+            shifted["marker_a"]+=100
+            pipe.predict(shifted)
+            after=(pipe[0].statistics_,pipe[1].mean_,pipe[2].coef_)
+            self.assertTrue(all(m.np.array_equal(a,b) for a,b in zip(before,after)))

@@ -143,3 +143,10 @@ predict_nearest <- function(train,test) {
 }
 stopifnot(mean(predict_nearest(1:4,1:4)==y)==1,
           mean(predict_nearest(c(1,4),c(2,3))==y[c(2,3)])==0)
+
+# Project transfer: rank of the generator design, not predictive accuracy.
+design_balanced <- model.matrix(~ condition + batch, data=donors)
+design_confounded <- transform(donors, batch=condition)
+stopifnot(qr(design_balanced)$rank==3L,
+          qr(model.matrix(~ condition + batch, data=design_confounded))$rank==2L)
+cat("R project design rank checks passed\n")

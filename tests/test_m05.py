@@ -148,3 +148,14 @@ class TestM05(unittest.TestCase):
         self.assertEqual(m.bipartition_optimum(points),(4.,(0,1,0,1)))
         self.assertEqual(m.bipartition_optimum([(x,y/10) for x,y in points]),(1.,(0,0,1,1)))
         self.assertEqual(m.bipartition_optimum([(x+8,y-3) for x,y in points]),(4.,(0,1,0,1)))
+
+    def test_project_individual_power_calibration(self):
+        from statistics import NormalDist
+        for n in (8,16,64):
+            result=m.simulate(n=n,m=100,m1=20,reps=500)
+            for method,q in (("raw",.05),("bonferroni",.05/100)):
+                critical=NormalDist().inv_cdf(1-q/2)
+                theory=m.power(n,1,critical=critical)
+                estimate,se=result[method]["power"]
+                self.assertLess(abs(estimate-theory),4*se+.002)
+        self.assertAlmostEqual(m.power(16,0),.05)

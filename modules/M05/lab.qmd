@@ -315,6 +315,33 @@ Se fija gamma=0 para balanceado. En confusión gamma=0,7 en la diferencia aun pa
 
 Bajo nulo global teórico FWER sin ajuste=1−0,95¹⁰⁰≈0,99408; el código encontró 500/500, no certeza del 100% (ver Wilson para límite). BH 0,052 es compatible con 0,05 dentro de error Monte Carlo. Bajo mezcla independiente, límite teórico $\frac{m_{0}q}{m}=0,04$, comportamiento compatible. FWER puede ser superior a 0,05 con BH pues no es lo que controla. En la confusión, la columna FDR representa fracción falsa respecto a δ biológico; p prueba diferencia total y no es válido para ese nulo. Potencia elevada allí es engañosa. Aumentar n no corrige confusión ni mala definición del estimando.
 
+### Calibración individual y límites de la dependencia
+
+En los escenarios de mezcla independientes, bajo el contraste z con varianza conocida, la potencia individual sin ajustar es $\Pr(|Z|>c)$ con $Z\sim\mathcal N(\delta/\mathrm{SE},1)$ y $c=\Phi^{-1}(1-q/2)$. Para Bonferroni se sustituye $q$ por $q/m$. El umbral de BH depende de todos los p-valores, por lo que no se sustituye por un único crítico fijo para calcular potencia. Con $m=100$, $q=0,05$, $\delta=1$ y $\sigma=1$:
+
+| n por grupo | Potencia individual sin ajuste | Potencia individual Bonferroni |
+|---:|---:|---:|
+| 8 | 0,516005 | 0,069336 |
+| 16 | 0,807430 | 0,257094 |
+| 64 | 0,999891 | 0,985226 |
+
+El modelo comprueba estas referencias como control de transferencia:
+
+~~~python
+from statistics import NormalDist
+from model import power, simulate
+for n in (8, 16, 64):
+    result = simulate(n=n, m=100, m1=20, reps=500)
+    for method, q_test in [("raw",.05),("bonferroni",.05/100)]:
+        c = NormalDist().inv_cdf(1-q_test/2)
+        theory = power(n,1,critical=c)
+        estimate, se = result[method]["power"]
+        print(n, method, theory, estimate, se)
+        assert abs(estimate-theory) < 4*se + .002
+~~~
+
+La tolerancia es un control didáctico fijo para estas semillas, no un intervalo de confianza ni criterio de validación de toda simulación. Bajo independencia y p-valores continuos válidos, el nulo global tiene FWER sin ajuste igual a $1-(1-q)^m$; BH controla FDR según [Benjamini y Hochberg (1995)](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x), teorema 1. [Benjamini y Yekutieli (2001)](https://doi.org/10.1214/aos/1013699998), teoremas 1.2 y 1.3, delimitan el caso de dependencia positiva PRDS sobre los nulos verdaderos y la corrección por suma armónica para dependencia general, respectivamente. La implementación de referencia de [R stats, p.adjust](https://search.r-project.org/R/refmans/stats/help/p.adjust.html) distingue BH de BY. No se deduce PRDS automáticamente de que los estadísticos z tengan correlación positiva: usarlos bilateralmente transforma cada valor por su magnitud. La simulación correlacionada aquí es evidencia del escenario concreto, no prueba de control para una clase arbitraria de dependencias. Tampoco se garantiza control del nulo biológico si la confusión invalida el contraste.
+
 ### Entregable de estudio
 
 1. Describe el generador con unidades, parámetros, hipótesis y verdad conocida; declara límites de normalidad y σ conocida.

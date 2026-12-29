@@ -173,6 +173,27 @@ Ratón  IALNDNFVKLISWYDNEYGYSNRVVDLMAYMASKE
 
 ```
 
+### Verificación de procedencia y sensibilidad del alineamiento
+
+Recotejo del 29-12-2026: la consulta directa de los registros UniProtKB [P04406](https://rest.uniprot.org/uniprotkb/P04406.json) (versión de entrada 282, secuencia 3) y [P16858](https://rest.uniprot.org/uniprotkb/P16858.json) (entrada 235, secuencia 2) confirma estado revisado, especie y correspondencia exacta con las secuencias incorporadas al laboratorio. Ambas entradas anotan EC 1.2.1.12 y [Rhea 10300](https://www.rhea-db.org/rhea/10300), la reacción reversible de oxidación y fosforilación del gliceraldehído-3-fosfato con NAD como aceptor electrónico. No implica igualdad de velocidades, afinidad, localización o regulación. El [registro de ortólogos de NCBI Datasets](https://api.ncbi.nlm.nih.gov/datasets/v2/gene/id/2597/orthologs?taxon_filter=10090) devuelve el gen murino 14433 para la consulta del humano 2597. El cotejo de [NCBI Gene ESummary](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gene&id=2597,14433&retmode=json) devuelve coordenadas de índice inicial cero e inclusivas; sumar uno a cada extremo para la convención de la tabla y conservar la hebra. No se ha inferido la ortología a partir de identidad sola.
+
+Ejecuta desde la carpeta del laboratorio, sin descargar secuencias nuevas:
+
+~~~python
+from model import HUMAN, MOUSE, align
+for penalty, expected in [(-1,293),(-2,291),(-4,287)]:
+    score, x, y = align(HUMAN, MOUSE, gap=penalty)
+    matches = sum(a == b for a,b in zip(x,y))
+    gaps = sum("-" in (a,b) for a,b in zip(x,y))
+    assert (score, len(x), matches, gaps) == (expected,335,314,2)
+    assert score == matches - (len(x)-matches-gaps) + penalty*gaps
+    assert x.replace("-","") == HUMAN and y.replace("-","") == MOUSE
+assert align(HUMAN,HUMAN)[0] == len(HUMAN)
+assert align("", "AC") == (-4, "--", "AC")
+~~~
+
+En estas tres parametrizaciones se conserva la identidad, pero cambia la puntuación; no son tres réplicas biológicas ni tres pruebas independientes. En otras parejas las penalizaciones pueden modificar la alineación. Un control de secuencia vacía verifica el borde matemático del algoritmo, no una proteína. Para inferencia de divergencia más amplia se necesitarán modelos de sustitución, alineamientos múltiples y evidencias de ortología, no sólo esta comparación global. La referencia anotada permite contrastar mecanismo; el proyecto no determina actividad experimental.
+
 La evaluación formal se gestionará por chat después de autorización del estudio.
 
 <!-- study-navigation:start -->

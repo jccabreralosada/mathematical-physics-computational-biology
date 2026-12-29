@@ -163,6 +163,31 @@ Es un resultado pequeño y dependiente del generador, no garantiza exactitud en 
 
 **Controles cuantitativos U06.** Ejecuta `donor_leakage_demo()`: exactitud 1,0 al dividir las réplicas idénticas de cuatro donantes, 0,0 al separar D1,D4 de D2,D3 y baseline 0,5 en los dos últimos. El caso construido demuestra posibilidad de memorización, no estima magnitud real de fuga. En el proyecto reproduce la semilla 42, luego cambia sólo el diseño a lote confundido sin elegir de nuevo el modelo ni la partición. En la ejecución de referencia ambos dieron 1,0: la exactitud no detecta por sí sola confusión, revisa la tabla condición por lote (balanceado: 10 por celda; confundido: 20 en diagonal y cero fuera). Con semilla 43 se observó igualmente 1,0 en ambas configuraciones. Reporta estos resultados aunque no coincidan con la predicción de una caída de exactitud. Contrasta hashes derivados, configuración y conteos, y modifica una señal de la copia para verificar cambio de hash. El informe Quarto registra semilla/configuración, digest de código y tabla serializada; no equivale a una reproducción independiente de evidencia biológica. No seleccionar modelo usando este test. El informe ejecutable Quarto constituye una plantilla de entrega reproducible, no valida inferencia clínica.
 
+### Control de identificabilidad y separación operacional
+
+Para explicar por qué una predicción correcta no resuelve una confusión, inspecciona la matriz de diseño del generador, no los coeficientes del clasificador. Con una columna de unos, condición y lote binario, el diseño balanceado tiene rango tres y el confundido tiene rango dos. En el segundo, las columnas condición y lote coinciden; separar efectos requiere datos o supuestos adicionales, no otro umbral de predicción. En la misma partición verifica que transformar una copia de prueba no modifica parámetros aprendidos, y conserva el original.
+
+~~~python
+import numpy as np
+from model import project, FEATURES
+for confounded in (False, True):
+    d, tr, te, pipe, metrics = project(seed=42,confounded=confounded)
+    design = np.column_stack([np.ones(len(d)),
+        d.condition.to_numpy(dtype=float),
+        d.batch.eq("B1").to_numpy(dtype=float)])
+    assert np.linalg.matrix_rank(design) == (2 if confounded else 3)
+    assert set(tr.donor).isdisjoint(te.donor)
+    before = tuple(a.copy() for a in
+        (pipe[0].statistics_,pipe[1].mean_,pipe[2].coef_))
+    shifted = te[FEATURES].copy()
+    shifted["marker_a"] += 100
+    pipe.predict(shifted)  # no fit, no selección del modelo
+    after = (pipe[0].statistics_,pipe[1].mean_,pipe[2].coef_)
+    assert all(np.array_equal(a,b) for a,b in zip(before,after))
+~~~
+
+El control de desplazamiento comprueba que no se reajusta sobre prueba; no es prueba de robustez o desempeño bajo desplazamiento real. Registra la partición de donantes, no sólo las filas. Si en otra tarea no agregas por donante, usa particiones de grupo que impidan reutilizar su información en entrenamiento y prueba; consulta [scikit-learn, Common pitfalls, §12.2](https://scikit-learn.org/stable/common_pitfalls.html) y [Cross-validation, grupos de observaciones](https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data). Si ajustas hiperparámetros, el conjunto de prueba final debe quedar fuera de la selección. En el proyecto pequeño, la matriz perfecta en doce donantes no cuantifica generalización clínica ni desconfunde el estimando. En R se puede verificar la misma propiedad algebraica con qr del diseño binario, aunque el generador sea distinto.
+
 ### Entregables y criterios
 
 Código reproducible, tabla de calidad, gráfico con leyenda y unidades, matriz de confusión y baseline, pruebas de duplicados y separación, versiones, hash, interpretación y límites. Defiende ausencia de fuga; un resultado aparentemente perfecto no exime controles. R reproduce operaciones de tabla, cálculo, gráfico y contenedor, además de un proyecto paralelo con generador propio y logística regularizada mediante optim. No se exigen números idénticos porque cambian el generador y la implementación. Evaluación formal separada con rúbrica general.
