@@ -54,8 +54,8 @@ jobs:
         run: |
           for module in M01 M02 M03 M04 M05; do
             (
-              cd "labs/$module"
-              jupyter nbconvert --to notebook --execute "$module.ipynb" --output-dir /tmp --ExecutePreprocessor.timeout=120
+              cd "labs/$module" &&
+              jupyter nbconvert --to notebook --execute "$module.ipynb" --output-dir /tmp --ExecutePreprocessor.timeout=120 &&
               test -s "/tmp/$module.ipynb"
             ) || exit 1
           done
