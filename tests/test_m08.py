@@ -34,6 +34,25 @@ class M08Tests(unittest.TestCase):
         self.assertEqual(m.cigar_positions(3,'2M1D2M'),dict(bed=(2,7),query=4,observed=[2,3,5,6]))
         self.assertEqual(m.cigar_positions(5,'2S3M1I2M1D')['query'],8)
         with self.assertRaises(ValueError):m.cigar_positions(1,'3Mfoo')
+    def test_project_input_identity_and_cigar_accounting(self):
+        with self.assertRaises(ValueError):m.evaluate(m.REF,[m.READS[0],m.READS[0]])
+        with self.assertRaises(ValueError):m.evaluate('',[])
+        r=m.READS[0]
+        x=m.evaluate(m.REF,[r,m.Read('distinct',r.seq,r.q)])
+        self.assertEqual(x['counts'],{'unique':2})
+        self.assertEqual(x['mapped_bases'],10)
+        for minimum,expected in [(4,(5,3,0,16)),(6,(2,1,3,6)),(10,(0,0,5,0))]:
+            out=m.evaluate(m.REF,m.READS,dict(suffix='CCC',min_tail_q=20,min_len=minimum))
+            c=out['counts']
+            self.assertEqual(sum(c.values()),5)
+            self.assertEqual((out['qc']['reads'],c.get('unique',0),c.get('discarded',0),
+                              out['mapped_bases']),expected)
+            self.assertEqual(sum(out['coverage']['depth']),out['mapped_bases'])
+        self.assertIsNone(out['unique_rate'])
+        self.assertEqual(out['coverage']['breadth1'],0)
+        self.assertEqual(m.cigar_positions(5,'2H3S4M1I2=1X2D3N1M2S1H'),
+                         dict(bed=(4,17),query=14,observed=[4,5,6,7,8,9,10,16]))
+
     def test_project(self):
         p=m.project();a,b=p['before'],p['after']
         self.assertEqual((a['qc']['bases'],b['qc']['bases']),(32,27))

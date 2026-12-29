@@ -1,5 +1,9 @@
 # Cambios
 
+## Auditoría reproducible de proyectos M07–M09
+
+- Contrasta sensibilidad de puntuaciones y tamaño de búsqueda, contabilidad de lecturas e identidad de registros, CIGAR, reconstrucción no única y escala de verosimilitud de genotipos. Corrige colisiones de identificadores en el modelo M08 y añade tres pruebas persistentes; se preservan proyectos, horas, objetivos, puertas, evaluación y retos optativos.
+
 ## Auditoría reproducible de proyectos M04–M06
 
 - Coteja anotaciones de referencia y ortología, sensibilidad de alineamiento, potencia y límites de multiplicidad, rango de diseño y separación de entrenamiento y prueba. Añade controles persistentes Python y R; conserva horas, evaluación, objetivos, puertas y retos optativos.

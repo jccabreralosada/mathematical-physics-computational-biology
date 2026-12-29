@@ -51,6 +51,18 @@ class M09Tests(unittest.TestCase):
         self.assertAlmostEqual(d,.15); self.assertAlmostEqual(rr,.36)
         self.assertAlmostEqual(g.ld([10,40,40,10])[0],-.15)
         self.assertIsNone(g.ld([0,0,10,10])[1])
+    def test_project_nonunique_graph_and_relative_likelihoods(self):
+        from math import log
+        graph=g.edges(['ACAGA'],2)
+        self.assertEqual(graph,g.edges(['AGACA'],2))
+        self.assertEqual(g.euler_spell(graph,'A'),'ACAGA')
+        self.assertNotEqual(g.edges(['ACAGA'],3),g.edges(['AGACA'],3))
+        order=('0/0','0/1','1/1')
+        ll=g.genotype_likelihood(5,5,.01)
+        self.assertEqual([round(10*(max(ll.values())-ll[k])/log(10)) for k in order],[70,0,70])
+        zero=g.genotype_likelihood(0,0,.01)
+        self.assertEqual({k for k in order if zero[k]==max(zero.values())},set(order))
+
     def test_distances_association(self):
         self.assertEqual(g.slope([0,1,2],[1,3,5]),2)
         self.assertEqual(g.p_distance('ACGT','ACGA'),.25)

@@ -109,6 +109,11 @@ READS=[Read('clean','ACGTT',(35,)*5),Read('adapter','ACCATGCCC',(35,)*9),
        Read('tail','GGAATCC',(35,)*5+(8,8)),Read('ambiguous','AGGCT',(35,)*5),
        Read('control','AAAAAA',(35,)*6)]
 def evaluate(ref,reads,policy=None):
+    reads=list(reads)
+    if not ref or any(c not in 'ACGTN' for c in ref):
+        raise ValueError('Invalid reference')
+    if len({r.name for r in reads})!=len(reads):
+        raise ValueError('Duplicate IDs')
     retained=[];states={};depth=[0]*len(ref);mapped_bases=0
     for r in reads:
         rr=trim(r,**policy) if policy is not None else r
