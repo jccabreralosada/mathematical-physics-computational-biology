@@ -106,3 +106,15 @@ class M04Tests(unittest.TestCase):
         nb=json.loads((Path(__file__).parents[1]/"labs/M04/M04.ipynb").read_text())
         self.assertEqual(sum(c["cell_type"]=="code" for c in nb["cells"]),7)
         self.assertTrue(all(c["execution_count"] for c in nb["cells"] if c["cell_type"]=="code"))
+
+    def test_project_alignment_sensitivity(self):
+        for penalty,expected in [(-1,293),(-2,291),(-4,287)]:
+            score,x,y=align(HUMAN,MOUSE,gap=penalty)
+            matches=sum(a==b for a,b in zip(x,y))
+            gaps=sum("-" in (a,b) for a,b in zip(x,y))
+            self.assertEqual((score,len(x),matches,gaps),(expected,335,314,2))
+            self.assertEqual(score,matches-(len(x)-matches-gaps)+penalty*gaps)
+            self.assertEqual(x.replace("-",""),HUMAN)
+            self.assertEqual(y.replace("-",""),MOUSE)
+        self.assertEqual(align(HUMAN,HUMAN)[0],len(HUMAN))
+        self.assertEqual(align("","AC"),(-4,"--","AC"))
