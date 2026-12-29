@@ -35,7 +35,7 @@ bibliography: "../../../references/references.bib"
 ## Nivel fundamental
 
 ### 1. Motivación
-Una frecuencia alélica describe población o muestra definida, no probabilidad personal de enfermedad. En individuos diploides bialélicos, dosis 0,1,2 cuenta copias ALT; un faltante no equivale a dosis cero.
+La relación entre frecuencias de alelos y genotipos bajo unión aleatoria se fundamenta en [@klug2006, pp. 726–727]. Una frecuencia alélica describe población o muestra definida, no probabilidad personal de enfermedad. En individuos diploides bialélicos, dosis 0,1,2 cuenta copias ALT; un faltante no equivale a dosis cero.
 
 ### 2. Muestreo
 Registra número de individuos con genotipo llamado, ancestralidad relevante al muestreo, parentesco, ploidía y fuente. Frecuencia menor (MAF) es mínimo entre frecuencias de ambos alelos en el caso bialélico.

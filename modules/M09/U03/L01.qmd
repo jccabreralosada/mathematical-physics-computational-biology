@@ -35,7 +35,7 @@ bibliography: "../../../references/references.bib"
 ## Nivel fundamental
 
 ### 1. Motivación
-Un ensamblaje es una secuencia; anotación estructural identifica regiones (genes, exones, regiones codificantes CDS); anotación funcional propone funciones, dominios o relaciones a partir de evidencia. Una predicción no es validación experimental.
+La separación entre predicción de regiones génicas y asignación funcional, con varias líneas de evidencia, se fundamenta en [@xiong2006, pp. 250, 252]. Un ensamblaje es una secuencia; anotación estructural identifica regiones (genes, exones, regiones codificantes CDS); anotación funcional propone funciones, dominios o relaciones a partir de evidencia. Una predicción no es validación experimental.
 
 La secuencia ensamblada es un sistema de coordenadas sobre el cual formulamos hipótesis de estructura y función. La anotación estructural combina modelos de señales de inicio/terminación, sitios de empalme (splicing, corte y unión de ARN), evidencia de ARN transcrito y alineamiento de proteínas conocidas. La anotación funcional integra similitud de secuencia, dominios, literatura y evidencia experimental; no convierte automáticamente una predicción estructural en una función confirmada. Xiong (2006), cap. 17, pp. 250–251, describe históricamente la separación entre predicción de genes y asignación funcional y el uso de vocabularios controlados [@xiong2006, pp. 250–251]. Sus herramientas de época no se tratan como instrucciones operativas actuales.
 

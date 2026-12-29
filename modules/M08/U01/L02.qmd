@@ -38,7 +38,7 @@ bibliography: "../../../references/references.bib"
 
 El problema físico de la secuenciación es inferir símbolos de una cadena molecular que no vemos directamente como texto. Se obtiene una señal medible y se aplica un modelo de inferencia. Sanger, Illumina, PacBio y Nanopore difieren en la señal, la entidad cuya señal se mide, la longitud y la dependencia de sus errores. NGS (next-generation sequencing, secuenciación de nueva generación) designa históricamente plataformas de lectura masivamente paralela; no una reacción química única.
 
-El trabajo de Sanger, Nicklen y Coulson (1977) establece un método de terminación de cadenas [@sanger1977]. La historia ayuda a entender dos preguntas que siguen vigentes: qué base produjo una señal y cómo unir muchas observaciones parciales para reconstruir secuencias extensas [@xiong2006, pp. 245-249].
+El trabajo de Sanger, Nicklen y Coulson (1977) establece un método de terminación de cadenas [@sanger1977]. La historia ayuda a entender dos preguntas que siguen vigentes: qué base produjo una señal y cómo unir muchas observaciones parciales para reconstruir secuencias extensas [@xiong2006, pp. 245–246, 248].
 
 ### 2. Principios de lectura
 
