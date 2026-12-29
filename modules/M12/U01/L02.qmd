@@ -8,7 +8,7 @@ study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M12.U01.L01"]
 objectives: [{"id": "M12.U01.L02.O01", "level": "fundamental", "critical": true, "description": "Explicar plegamiento, estabilidad y proteoforma"}, {"id": "M12.U01.L02.O02", "level": "rigorous", "critical": true, "description": "Calcular equilibrio de dos estados y cambio de masa"}, {"id": "M12.U01.L02.O03", "level": "advanced", "critical": false, "description": "Reconocer límites de modelos y PTM"}]
-sources: ["pdb101", "uniprot_kb", "ebi_prot", "robic2010", "smith2013proteoform", "unimod21", "unimod35"]
+sources: ["pdb101", "uniprot_kb", "ebi_prot", "robic2010", "smith2013proteoform", "unimod21", "unimod35", "vega2020"]
 assets: ["assets/m12/l02.png"]
 labs: ["M12.LAB01"]
 disease_gates: []
@@ -35,7 +35,7 @@ bibliography: "../../../references/references.bib"
 ## Nivel fundamental
 
 ### 1. Motivación
-El plegamiento es la organización espacial que resulta de las interacciones entre grupos de la cadena y el medio. No es una conversión irreversible hacia una estructura rígida: las proteínas fluctúan y algunas contienen regiones intrínsecamente desordenadas. Distingue estabilidad termodinámica (poblaciones en equilibrio), estabilidad cinética (barreras y tiempos), solubilidad (permanencia en solución) y función (capacidad en un contexto químico/celular). Una estructura estable puede estar inactiva, y una proteína flexible puede ser funcional [@robic2010].
+El plegamiento es la organización espacial que resulta de las interacciones entre grupos de la cadena y el medio. Los contactos hidrofóbicos, puentes de hidrógeno e interacciones electrostáticas contribuyen a la organización terciaria [@vega2020, p. 145]; su enumeración no determina por sí sola la energía libre de plegamiento. No es una conversión irreversible hacia una estructura rígida: las proteínas fluctúan y algunas contienen regiones intrínsecamente desordenadas. Distingue estabilidad termodinámica (poblaciones en equilibrio), estabilidad cinética (barreras y tiempos), solubilidad (permanencia en solución) y función (capacidad en un contexto químico/celular). Una estructura estable puede estar inactiva, y una proteína flexible puede ser funcional [@robic2010].
 
 PTM (post-translational modification, modificación postraduccional) es un cambio químico de la proteína durante o después de su maduración. Una proteoforma identifica una forma molecular concreta producto de un gen, considerando variación en secuencia y modificaciones combinadas [@smith2013proteoform]. Dos proteoformas pueden compartir secuencia primaria y diferir en sitios modificados. Una conformación distinta de la misma composición no es por ello otra proteoforma. Recupera termodinámica de M01 y síntesis/traducción de M03.
 
