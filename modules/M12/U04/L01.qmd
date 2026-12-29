@@ -8,7 +8,7 @@ study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M12.U03.L02"]
 objectives: [{"id": "M12.U04.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir cuantificación relativa y absoluta"}, {"id": "M12.U04.L01.O02", "level": "rigorous", "critical": true, "description": "Calcular log-ratios y ajuste multiplicativo"}, {"id": "M12.U04.L01.O03", "level": "advanced", "critical": false, "description": "Auditar faltantes y resumen de péptidos"}]
-sources: ["ebi_prot", "pride_db", "diann_docs", "lazar2016"]
+sources: ["ebi_prot", "pride_db", "diann_docs", "lazar2016", "vega2020"]
 assets: ["assets/m12/l07.png"]
 labs: ["M12.LAB04"]
 disease_gates: []
@@ -36,9 +36,9 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación
 
-La cuantificación proteica estima cantidades relativas o absolutas de proteínas a partir de observaciones experimentales. En métodos proteómicos basados en espectrometría de masas (M12.U02), frecuentemente se mide la señal de péptidos derivados de proteínas y luego se resume para estimar abundancia proteica. LFQ (label-free quantification, cuantificación sin marcaje) compara señales de corridas distintas sin utilizar etiquetas específicas para cada muestra. Una corrida es una adquisición instrumental individual; no equivale necesariamente a una unidad biológica.
+La cuantificación proteica estima cantidades relativas o absolutas de proteínas a partir de observaciones experimentales. En métodos proteómicos basados en espectrometría de masas (M12.U02), frecuentemente se mide la señal de péptidos derivados de proteínas y luego se resume para estimar abundancia proteica. LFQ (label-free quantification, cuantificación sin marcaje) compara señales de corridas distintas sin utilizar etiquetas específicas para cada muestra. El recuento de espectros y las intensidades son dos observables usados en estrategias sin marcaje [@vega2020, p. 108]; no son intercambiables ni medidas directas de concentración. Una corrida es una adquisición instrumental individual; no equivale necesariamente a una unidad biológica.
 
-Los métodos con marcaje isotópico o isobárico distinguen señales de muestras mediante etiquetas y permiten comparaciones relativas según el diseño. La cuantificación absoluta requiere calibración y estándares apropiados, además de controlar el rendimiento de medición. No confundir una intensidad instrumental con número directamente observado de moléculas. La proteómica permite estudiar abundancia, modificaciones, localización e interacciones, aspectos que no se deducen directamente de un transcriptoma [@ebi_prot].
+El marcaje isotópico explota diferencias de masa entre especies químicamente similares [@vega2020, p. 110]. Los métodos con marcaje isotópico o isobárico distinguen señales de muestras mediante etiquetas y permiten comparaciones relativas según el diseño. La cuantificación absoluta requiere calibración y estándares apropiados, además de controlar el rendimiento de medición. No confundir una intensidad instrumental con número directamente observado de moléculas. La proteómica permite estudiar abundancia, modificaciones, localización e interacciones, aspectos que no se deducen directamente de un transcriptoma [@ebi_prot].
 
 ### 2. Señal
 

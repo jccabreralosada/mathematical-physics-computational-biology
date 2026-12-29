@@ -8,7 +8,7 @@ study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M12.U04.L02"]
 objectives: [{"id": "M12.U05.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir estructuras experimentales y predicciones"}, {"id": "M12.U05.L01.O02", "level": "rigorous", "critical": true, "description": "Interpretar pLDDT, PAE y alineación"}, {"id": "M12.U05.L01.O03", "level": "advanced", "critical": false, "description": "Examinar limitaciones de dominios y complejos"}]
-sources: ["alpha_faq", "pdb101", "chimerax_docs", "jumper2021", "mariani2013"]
+sources: ["alpha_faq", "pdb101", "chimerax_docs", "jumper2021", "mariani2013", "xiong2006", "vega2020"]
 assets: ["assets/m12/l09.png"]
 labs: ["M12.LAB05"]
 disease_gates: []
@@ -36,7 +36,7 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación
 
-Las estructuras experimentales se infieren de mediciones (difracción, cryo-EM o NMR, entre otras), con incertidumbre, condiciones y resolución propias. Una estructura en el PDB no es una fotografía perfecta: examinar método, cobertura, validación, cadenas, ligandos, estado y condiciones. AlphaFold2 predice coordenadas a partir de secuencia e información aprendida, empleando representaciones de relaciones entre residuos y, en su configuración clásica, alineamientos múltiples y posibles plantillas. Su desempeño fue evaluado frente a estructuras experimentales en CASP14 [@jumper2021]; no equivale a integración explícita de dinámica molecular ni a prueba de que toda proteína adopte una estructura única. AlphaFold DB distribuye modelos, no convierte sus coordenadas en mediciones experimentales. Recupera estructura, dominios, RMSD y plegamiento de U01.
+Las estructuras experimentales se infieren de mediciones (difracción, cryo-EM o NMR, entre otras), con incertidumbre, condiciones y resolución propias. La difracción permite reconstruir densidad electrónica y ajustar un modelo [@xiong2006, p. 181]. Una estructura en el PDB no es una fotografía perfecta: examinar método, cobertura, validación, cadenas, ligandos, estado y condiciones. La predicción basada en secuencia ya se distinguía de la caracterización experimental antes de AlphaFold [@vega2020, pp. 247–248]. AlphaFold2 predice coordenadas a partir de secuencia e información aprendida, empleando representaciones de relaciones entre residuos y, en su configuración clásica, alineamientos múltiples y posibles plantillas. Su desempeño fue evaluado frente a estructuras experimentales en CASP14 [@jumper2021]; no equivale a integración explícita de dinámica molecular ni a prueba de que toda proteína adopte una estructura única. AlphaFold DB distribuye modelos, no convierte sus coordenadas en mediciones experimentales. Recupera estructura, dominios, RMSD y plegamiento de U01.
 
 ### 2. pLDDT
 
