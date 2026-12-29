@@ -8,7 +8,7 @@ study_minutes: 120
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M05.U07.L02"]
 objectives: [{"id": "M05.U08.L01.O01", "level": "fundamental", "critical": true, "description": "Explicar centrado, escalado y scores"}, {"id": "M05.U08.L01.O02", "level": "rigorous", "critical": false, "description": "Demostrar máxima varianza y reconstrucción óptima"}, {"id": "M05.U08.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar alta dimensión, lote y estabilidad"}]
-sources: ["strang2010", "isl2021", "msmb2019"]
+sources: ["strang2010", "isl2021", "msmb2019", "torres_esperanza_ugr"]
 assets: ["assets/m05/pca.png"]
 labs: ["M05.LAB01"]
 disease_gates: []
@@ -67,7 +67,7 @@ $$
 s_t^2=\frac{t^Tt}{n-1}=v^TCv.
 $$
 
-Maximizamos sobre $\|v\|=1$. Por teorema espectral $C=Q\Lambda Q^T$, con $\lambda_1\ge\cdots\ge\lambda_p\ge0$. En coordenadas $a=Q^Tv$, $\sum_i a_i^2=1$. Entonces
+La identidad poblacional $\operatorname{Var}(v^TX)=v^T\Sigma v$ se obtiene de la regla de covarianza de transformaciones lineales [@torres_esperanza_ugr, p. 3]; aquí $C$ y $s_t^2$ son cantidades muestrales observadas, no parámetros conocidos de esa población. Maximizamos sobre $\|v\|=1$. Por teorema espectral $C=Q\Lambda Q^T$, con $\lambda_1\ge\cdots\ge\lambda_p\ge0$. En coordenadas $a=Q^Tv$, $\sum_i a_i^2=1$. Entonces
 
 $$
 \operatorname{Var}(t)=\sum_i\lambda_i a_i^2\le\lambda_1,
