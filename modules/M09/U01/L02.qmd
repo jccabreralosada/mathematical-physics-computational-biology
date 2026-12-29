@@ -8,7 +8,7 @@ study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M09.U01.L01"]
 objectives: [{"id": "M09.U01.L02.O01", "level": "fundamental", "critical": true, "description": "Diferenciar estrategias de ensamblaje"}, {"id": "M09.U01.L02.O02", "level": "rigorous", "critical": true, "description": "Reconstruir una cadena por solapamientos"}, {"id": "M09.U01.L02.O03", "level": "advanced", "critical": false, "description": "Interpretar ambigüedad y referencia incompleta"}]
-sources: ["spades_docs", "quast_docs", "pevzner_graph"]
+sources: ["spades_docs", "quast_docs", "pevzner_graph", "xiong2006"]
 assets: ["assets/m09/l02.png"]
 labs: ["M09.LAB01"]
 disease_gates: []
@@ -40,7 +40,7 @@ Ensamblar de novo (desde cero) busca reconstruir secuencia sin imponer una refer
 Un ensamblaje de novo no significa ausencia de información previa: sigue utilizando hipótesis sobre longitud, errores, cobertura, orientación y tipo de moléculas. La diferencia es que no obliga a las lecturas a seguir un orden fijado por una referencia. Una estrategia guiada puede reducir ambigüedad si la referencia es adecuada, pero no puede aportar evidencia medida sobre segmentos inexistentes en ella. En ambos casos se debe distinguir secuencia reconstruida sustentada por lecturas de bases copiadas o inferidas sin observación propia.
 
 ### 2. Solapamiento
-En una colección ideal sin errores y con orientación conocida, une lecturas cuando sufijo de una coincide con prefijo de otra. Un algoritmo de solapamiento-grafo-consenso (OLC, overlap-layout-consensus) construye relaciones, selecciona conectividad y calcula consenso; no es la regla voraz por sí sola.
+El principio histórico de unir lecturas solapadas para reconstruir contigs se describe en [@xiong2006, pp. 246, 248]. En una colección ideal sin errores y con orientación conocida, une lecturas cuando sufijo de una coincide con prefijo de otra. Un algoritmo de solapamiento-grafo-consenso (OLC, overlap-layout-consensus) construye relaciones, selecciona conectividad y calcula consenso; no es la regla voraz por sí sola.
 
 ![Solapamiento de tres lecturas y contig resultante.](../../../assets/m09/l02.png){fig-alt="Lecturas AGTC, TCAA y AAGG con solapamientos TC y AA de dos bases; contig AGTCAAGG."}
 

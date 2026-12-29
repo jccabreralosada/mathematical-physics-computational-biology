@@ -8,7 +8,7 @@ study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M08.U05.L02"]
 objectives: [{"id": "M09.U01.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir genoma, cromosoma, haplotipo y ensamblaje"}, {"id": "M09.U01.L01.O02", "level": "rigorous", "critical": true, "description": "Calcular longitud y complementación de secuencias"}, {"id": "M09.U01.L01.O03", "level": "advanced", "critical": false, "description": "Evaluar representación y sesgo de una referencia"}]
-sources: ["spades_docs", "ncbi_gff", "hprc2023"]
+sources: ["spades_docs", "ncbi_gff", "hprc2023", "xiong2006"]
 assets: ["assets/m09/l01.png"]
 labs: ["M09.LAB01"]
 disease_gates: []
@@ -40,7 +40,7 @@ Un genoma es el material genético de un organismo o virus; una referencia es un
 La secuencia genómica es información molecular escrita en una convención de orientación, mientras que la referencia es un objeto informático construido mediante evidencia y decisiones de representación. En una célula diploide, los cromosomas homólogos contienen loci correspondientes pero pueden diferir en bases, inserciones y estructura. En un conjunto de lecturas cortas se observa un subconjunto de fragmentos sin etiqueta de origen cromosómico. El problema de reconstrucción es inverso: se busca una o más secuencias que expliquen las observaciones mediante un modelo de muestreo y error (M08). Si más de una reconstrucción explica los mismos datos, el problema no es identificable sin observaciones adicionales.
 
 ### 2. De la molécula a la referencia
-Distingue cromosomas lineales, circulares, plásmidos (moléculas de ADN extracromosómico), secuencias repetidas y regiones no resueltas. Contig (secuencia contigua) no tiene huecos declarados; scaffold (andamio) ordena y orienta contigs, posiblemente con bases N indeterminadas. Un ensamblaje haploide de consenso puede ocultar heterocigosis. Fase (phasing) asigna variantes a la copia cromosómica de origen.
+La reconstrucción jerárquica de contigs y scaffolds tiene un antecedente histórico en [@xiong2006, pp. 246, 248]; aquí no se adoptan las longitudes típicas ni la exigencia de solapamiento entre contigs de aquella tecnología. Distingue cromosomas lineales, circulares, plásmidos (moléculas de ADN extracromosómico), secuencias repetidas y regiones no resueltas. Contig (secuencia contigua) no tiene huecos declarados; scaffold (andamio) ordena y orienta contigs, posiblemente con bases N indeterminadas. Un ensamblaje haploide de consenso puede ocultar heterocigosis. Fase (phasing) asigna variantes a la copia cromosómica de origen.
 
 ![Longitud resuelta frente a hueco de un scaffold artificial.](../../../assets/m09/l01.png){fig-alt="Scaffold de 16 posiciones: ocho resueltas, tres N desconocidas y cinco resueltas; 13 bases resueltas."}
 

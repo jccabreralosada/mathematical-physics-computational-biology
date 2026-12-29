@@ -8,7 +8,7 @@ study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M09.U03.L02"]
 objectives: [{"id": "M09.U04.L01.O01", "level": "fundamental", "critical": true, "description": "Definir núcleo, accesorio y prevalencia"}, {"id": "M09.U04.L01.O02", "level": "rigorous", "critical": true, "description": "Derivar crecimiento y similitud entre conjuntos"}, {"id": "M09.U04.L01.O03", "level": "advanced", "critical": false, "description": "Evaluar incertidumbre por muestreo y anotación"}]
-sources: ["panaroo_docs", "orthofinder_docs", "hprc2023", "panaroo2020"]
+sources: ["panaroo_docs", "orthofinder_docs", "hprc2023", "panaroo2020", "xiong2006"]
 assets: ["assets/m09/l07.png"]
 labs: ["M09.LAB04"]
 disease_gates: []
@@ -35,7 +35,7 @@ bibliography: "../../../references/references.bib"
 ## Nivel fundamental
 
 ### 1. Motivación
-El pangenoma de familias reúne el repertorio génico observado en un conjunto de genomas. Núcleo (core genome) son familias presentes en todos bajo criterio estricto; accesorio las presentes en al menos uno pero no en todos. No es un inventario absoluto de una especie.
+La búsqueda histórica de genes compartidos entre genomas se describe en [@xiong2006, p. 257]. El pangenoma de familias reúne el repertorio génico observado en un conjunto de genomas. Núcleo (core genome) son familias presentes en todos bajo criterio estricto; accesorio las presentes en al menos uno pero no en todos. No es un inventario absoluto de una especie.
 
 ### 2. Conjuntos
 Para genomas representados por conjuntos de familias $G_1,\ldots,G_n$, definimos
