@@ -57,6 +57,36 @@ Entrega posterior: notebook ejecutado, cálculos con unidades, comprobaciones y 
 ## Proyecto M01.P01: estructuras y rutas
 Construye una lámina propia con las estructuras de glucosa, un aminoácido y un fosfolípido (identifica grupos, enlaces y polaridad), y un mapa desde glucosa hasta CO₂ con compartimentos, balance de átomos y equivalentes reductores. Contrasta la identidad con PubChem y las rutas con Reactome; distingue datos de su interpretación. Entrega lámina y referencias, junto con el notebook y discusión de supuestos. La evaluación y defensa se harán en chat.
 
+### Control de identidad y balance reproducible
+
+Antes de elaborar la lámina, fija una especie química concreta para cada clase. En la consulta del 29-12-2026 se cotejaron las fichas de [D-glucosa, CID 5793](https://pubchem.ncbi.nlm.nih.gov/compound/5793), [glicina, CID 750](https://pubchem.ncbi.nlm.nih.gov/compound/750) y [dipalmitoil-sn-glicerofosfocolina, CID 452110](https://pubchem.ncbi.nlm.nih.gov/compound/452110). Proporcionan, respectivamente, las fórmulas C₆H₁₂O₆, C₂H₅NO₂ y C₄₀H₈₀NO₈P. Dibuja las estructuras de manera propia; diferencia la forma molecular registrada de su estado de protonación en solución. En la PC 32:0 elegimos dos cadenas 16:0; no todo isómero de PC 32:0 tiene necesariamente esas dos cadenas. Su masa promedio de ficha (734,0 g/mol) no es la masa monoisotópica neutra calculada por el modelo (733,5622 Da).
+
+Para el mapa metabólico, separa compartimentos y balances. Las rutas públicas consultadas son [glucólisis R-HSA-70171](https://reactome.org/content/detail/R-HSA-70171), [PDH R-HSA-9861559](https://reactome.org/content/detail/R-HSA-9861559) y [ciclo TCA R-HSA-71403](https://reactome.org/content/detail/R-HSA-71403). La ficha de glucólisis de Reactome describe la conversión desde glucosa-6-fosfato; para contar desde glucosa libre incluye su fosforilación inicial. Contrasta el balance de glucosa con [Glycolysis, sección Introduction y Fundamentals](https://www.ncbi.nlm.nih.gov/books/NBK482303/?report=classic). Por mol de glucosa oxidada completamente:
+
+| Etapa | Carbono de entrada → salida | NADH | Equivalentes FADH₂ | ATP/GTP neto a nivel de sustrato |
+|---|---|---:|---:|---:|
+| Glucólisis (citosol) | 6 C → 2 × 3 C | 2 | 0 | 2 |
+| PDH (matriz mitocondrial) | 2 × 3 C → 2 × 2 C + 2 CO₂ | 2 | 0 | 0 |
+| Dos vueltas TCA (matriz) | 2 × 2 C → 4 CO₂ netos | 6 | 2 | 2 |
+
+El balance neto no afirma que en la primera vuelta salgan exactamente los carbonos recién incorporados como acetilo. Los 12 pares electrónicos equivalen a 24 electrones y requieren 6 O₂ para su reducción completa. Con rendimientos didácticos 2,5 y 1,5, las dos lanzaderas representan 32 y 30 ATP equivalentes, no un rendimiento universal. Contrasta [la revisión de metabolismo oxidativo cerebral, discusión de lanzaderas](https://pmc.ncbi.nlm.nih.gov/articles/PMC5445183/).
+
+Desde la carpeta del laboratorio ejecuta:
+
+~~~python
+from model import metabolic_balance, atp_estimate, pc_mass
+b = metabolic_balance(1)
+assert 3*b["pyruvate"] == b["co2"] == 6
+assert 2*(b["nadh_cytosol"] + b["nadh_matrix"] + b["fad_equiv"]) == 24
+assert atp_estimate(1, "malate_aspartate") == 32
+assert atp_estimate(1, "glycerol_phosphate") == 30
+assert metabolic_balance(0)["co2"] == 0
+assert metabolic_balance(2)["co2"] == 12
+print(pc_mass(32, 0))
+~~~
+
+El último resultado es (733,5622; 734,5694) aproximadamente en Da y m/z para ion positivo monoprotonado. Prueba también entrada de glucosa negativa: debe rechazarse. Explica en la entrega qué datos permitirían distinguir oxidación completa de flujo a otras rutas; no uses el mapa como medida experimental de respiración o como estimación clínica.
+
 <!-- study-navigation:start -->
 
 ::: {.study-navigation}

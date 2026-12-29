@@ -1,5 +1,9 @@
 # Cambios
 
+## Auditoría reproducible de proyectos M01–M03
+
+- Verifica fuentes públicas específicas, balances y controles de dominio; amplía las tres secciones de proyecto con ejemplos reproducibles sin modificar objetivos, horas, evaluación, puertas ni retos optativos. Registra evidencia de ejecución completa de laboratorios en main y mantiene la auditoría global abierta.
+
 ## Auditoría complementaria M09–M12
 
 - Casos de transferencia de genotipos faltantes, precisión de conteos, sesgo de captura y péptidos compartidos. Refuerza índices, dominios de fórmulas y fuentes focalizadas, preservando proyectos, evaluación y horas.

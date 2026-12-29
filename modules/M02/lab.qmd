@@ -72,6 +72,25 @@ Selecciona dos tipos celulares normales (por ejemplo, epitelial intestinal y neu
 
 Entrega un cuaderno reproducible y una breve discusión: pregunta, mecanismo normal, supuestos, cálculo, evidencia, controles, limitaciones y referencias. La evaluación formal se administrará por chat según protocolo, únicamente después de autorizar el estudio.
 
+### Referencias de tejido y control de transferencia
+
+Como ejemplo de consulta reproducible de los dos tipos normales, utiliza las anotaciones agregadas (no datos individuales) del Human Protein Atlas, sección **Tissue**: [SLC5A1 en intestino delgado](https://www.proteinatlas.org/ENSG00000100170-SLC5A1/tissue/small%2Bintestine) y [RBFOX3 en corteza cerebral](https://www.proteinatlas.org/ENSG00000167281-RBFOX3/tissue/cerebral%2Bcortex), cotejadas el 29-12-2026. La primera ficha distingue microvellosidades de enterocitos (categoría alta con HPA055106) de otras anotaciones; la segunda indica categoría alta en células neuronales con HPA030790 y HPA075862. Ambas son puntuaciones de inmunohistoquímica, no mediciones directas de transporte o recambio. No mezcles la sección subcelular de líneas celulares con tejido humano; registra la procedencia del panel, método, tipo celular, localización y anticuerpo. La categoría «no detectado» no demuestra abundancia cero. No reproduzcas imágenes ni identificadores de muestras; la consulta de las imágenes y su interpretación visual forman parte de la entrega y no se sustituyen por la anotación textual.
+
+Para cuantificar una hipótesis limitada de geometría (no comparar dimensiones reales de neuronas y enterocitos), representa dos esferas ficticias de radio 4 y 12 µm con flujo superficial máximo de 2 unidades/µm²/s y demanda volumétrica de 1 unidad/µm³/s. El modelo da oferta por volumen $3j/r$ y razón oferta/demanda. Desde el laboratorio:
+
+~~~python
+from model import flux_capacity
+for radius in (4, 6, 12):
+    cap, ratio = flux_capacity(radius, 2, 1)
+    print(radius, cap, ratio)
+assert flux_capacity(4, 2, 1) == (1.5, 1.5)
+assert flux_capacity(6, 2, 1) == (1, 1)
+assert flux_capacity(12, 2, 1) == (.5, .5)
+assert flux_capacity(4, 0, 1) == (0, 0)
+~~~
+
+El umbral de suficiencia de este modelo es 6 µm. Un radio nulo debe producir un error. El tejido real tiene polaridad, membrana no esférica, transportadores, gradientes y regulación; no traduzcas esta razón a captación real. Propón dos controles distintos: especificidad del marcador y una medida funcional de transporte con unidad, condición y referencia; una tinción de proteína no sustituye esa medida. Documenta por qué una comparación de área/volumen puede ser útil aun sin asumir forma esférica real.
+
 <!-- study-navigation:start -->
 
 ::: {.study-navigation}
