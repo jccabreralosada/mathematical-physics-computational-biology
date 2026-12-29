@@ -36,7 +36,7 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: una secuencia no es una conclusión
 
-Una base biológica es una colección organizada de registros con identificadores, secuencias y anotaciones. Un gen es una región genómica vinculada a un producto funcional; un transcrito es ARN producido y procesado; una proteína es un producto traducido cuando corresponde. Una misma región puede tener varias isoformas (formas alternativas de ARN o proteína). Un identificador de gen no equivale a una secuencia de proteína.
+La redundancia, las anotaciones incorrectas y su propagación entre bases se analizan en [@xiong2006, pp. 17–18]; para identificadores y políticas actuales se usan las documentaciones oficiales citadas al final. Una base biológica es una colección organizada de registros con identificadores, secuencias y anotaciones. Un gen es una región genómica vinculada a un producto funcional; un transcrito es ARN producido y procesado; una proteína es un producto traducido cuando corresponde. Una misma región puede tener varias isoformas (formas alternativas de ARN o proteína). Un identificador de gen no equivale a una secuencia de proteína.
 
 ### 2. Mapa de recursos
 

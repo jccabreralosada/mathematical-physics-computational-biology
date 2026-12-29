@@ -36,7 +36,7 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: patrón local de una familia
 
-Un motivo es patrón recurrente corto de secuencia o estructura; un dominio es región de organización estructural/funcional más extensa; una familia agrupa moléculas relacionadas según evidencia. Una expresión regular representa restricciones de letras; una matriz posicional puede asignar evidencias graduales. No todo motivo es funcional ni todo dominio requiere motivo único.
+La distinción entre patrones y perfiles y la construcción de scores logarítmicos se discuten en [@xiong2006, pp. 75–77, 85, 88]; el cociente de verosimilitudes no es una probabilidad posterior. Un motivo es patrón recurrente corto de secuencia o estructura; un dominio es región de organización estructural/funcional más extensa; una familia agrupa moléculas relacionadas según evidencia. Una expresión regular representa restricciones de letras; una matriz posicional puede asignar evidencias graduales. No todo motivo es funcional ni todo dominio requiere motivo único.
 
 ### 2. Patrones e incertidumbre
 

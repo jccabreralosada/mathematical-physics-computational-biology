@@ -36,7 +36,7 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: pregunta y estimando
 
-Pregunta: ¿cómo cambian score, identidad y cobertura al comparar fragmentos artificiales bajo diferentes criterios? El objetivo es verificar un procedimiento, no identificar genes de enfermedad. Define consulta, conjunto de candidatos, alfabeto, orientación y parámetros antes de observar resultados.
+La distinción entre criterios global y local de comparación se fundamenta en [@xiong2006, pp. 34–35]. Pregunta: ¿cómo cambian score, identidad y cobertura al comparar fragmentos artificiales bajo diferentes criterios? El objetivo es verificar un procedimiento, no identificar genes de enfermedad. Define consulta, conjunto de candidatos, alfabeto, orientación y parámetros antes de observar resultados.
 
 ### 2. Diseño de entradas
 

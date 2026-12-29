@@ -36,7 +36,7 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: familias de secuencias
 
-MSA (multiple sequence alignment, alineamiento múltiple) establece correspondencias de residuos entre tres o más secuencias. Permite explorar sitios conservados y variables. La conservación puede deberse a función, estructura, historia compartida o sesgo de muestreo. No toda columna de un alineamiento automático es fiable.
+La construcción del alineamiento múltiple y la suma de scores por parejas se describen en [@xiong2006, pp. 63–65]. MSA (multiple sequence alignment, alineamiento múltiple) establece correspondencias de residuos entre tres o más secuencias. Permite explorar sitios conservados y variables. La conservación puede deberse a función, estructura, historia compartida o sesgo de muestreo. No toda columna de un alineamiento automático es fiable.
 
 ### 2. Ejemplo original
 
