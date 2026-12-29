@@ -73,6 +73,32 @@ El control comparte una sola base local en el alineamiento óptimo, sin semilla 
 
 Con score local ≥ 8, semilla k=3 recupera tres de los tres candidatos relevantes por ese criterio; k=5 recupera 1/3. Declara que la relevancia se define por score, no homología. Con k=3 y criterio ≥ 2, recupera tres de cuatro. Comprueba el control negativo AAAA/CCCC por separado. Compara RMSD crudo y `centered_rmsd` para los dos puntos: 0,707 y 0,5 Å; traslación pura tiene RMSD centrado 0. No se optimizó la rotación.
 
+### Control de puntuación, empates y tamaño de búsqueda
+
+Repite el proyecto variando sólo la penalización lineal de hueco. Las puntuaciones global y local del candidato con deleción y del candidato local se separan:
+
+| Hueco | Deleción global | Deleción local | Candidato local, global | Candidato local, local |
+|---:|---:|---:|---:|---:|
+| −1 | 9 | 9 | 4 | 8 |
+| −2 | 8 | 8 | 2 | 8 |
+| −4 | 6 | 6 | −2 | 8 |
+
+~~~python
+from model import project, align, alignment_score, evalue_example
+for gap in (-1, -2, -4):
+    rows = {r["candidate"]: r for r in project(gap=gap)["results"]}
+    print(gap, [(r["global_score"], r["local_score"])
+                for r in (rows["deletion"], rows["local"])])
+a = align("A", "AA")
+assert a.score == alignment_score("A-", "AA") == alignment_score("-A", "AA") == 0
+e = evalue_example(20, 100, 10_000)
+assert evalue_example(20, 100, 100_000) == 10*e
+~~~
+
+Incluso con score óptimo comprobado, las dos rutas del empate no identifican la posición histórica de una inserción. El desempate determinista es una convención del programa, no evidencia de historia evolutiva. El candidato local conserva cuatro coincidencias contiguas (score 8) sin importar los tres costes probados, mientras el criterio global cambia: documenta qué pregunta contesta cada puntuación.
+
+**Cotejo de significación.** La [documentación NCBI sobre E-value](https://www.nlm.nih.gov/ncbi/workshops/2023-08_BLAST_evol/e_value.html) explica la relación entre tamaño de búsqueda y número de coincidencias esperadas por azar. Con score de bits ya calibrado $B=20$ y longitudes efectivas hipotéticas de 100 y 10 000, $E=100\cdot10\,000\cdot2^{-20}=0{,}95367$; multiplicar el espacio de búsqueda por diez lleva a 9,53674. No sustituir el score bruto de nuestra programación dinámica por bits, ni interpretar $E$ como probabilidad de homología. No se estiman los parámetros estadísticos de BLAST en este proyecto.
+
 ### Entregables y límites
 
 1. Entrada, hash, versiones, parámetros y tabla de resultados.

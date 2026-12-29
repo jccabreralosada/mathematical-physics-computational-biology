@@ -99,6 +99,16 @@ class M07Tests(unittest.TestCase):
             relevant=[r for r in rows if r['local_score']>=8]
             self.assertEqual(sum(bool(r['seeds']) for r in relevant),expected)
 
+    def test_project_alignment_sensitivity_and_ties(self):
+        for gap,expected in [(-1,(9,9,4,8)),(-2,(8,8,2,8)),(-4,(6,6,-2,8))]:
+            rows={r['candidate']:r for r in m.project(gap=gap)['results']}
+            self.assertEqual(tuple(rows[n][s] for n in ('deletion','local')
+                                   for s in ('global_score','local_score')),expected)
+        self.assertEqual(m.align('A','AA').score,0)
+        self.assertEqual(m.alignment_score('A-','AA'),m.alignment_score('-A','AA'))
+        self.assertEqual(m.evalue_example(20,100,100000),10*m.evalue_example(20,100,10000))
+        with self.assertRaises(ValueError):m.evalue_example(20,0,10000)
+
     def test_project(self):
         r=m.project()['results'];self.assertEqual(r[0]['global_score'],12);self.assertEqual(r[1]['global_score'],8)
         self.assertEqual(m.align('AAAA','CCCC',True).score,0)

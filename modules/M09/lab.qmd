@@ -116,6 +116,29 @@ La primera prueba acota la frecuencia ALT del conjunto completo sin hacer imputa
 
 Entrega una tabla de resultados con supuestos, denominadores y casos de fallo. Repite retirando B de un genoma y aumentando tamaño esperado de referencia. Explica por qué son ejercicios separados, no evidencia de un organismo.
 
+### Control de no unicidad y escala de verosimilitud
+
+La sección Box 2 de [Compeau, Pevzner y Tesler (2011), p. 990](https://doi.org/10.1038/nbt.2023) describe cómo las multiplicidades, repeticiones, errores y cobertura incompleta condicionan los grafos de ensamblaje. Aun con multiplicidades exactas y sin error, un recorrido posible no implica reconstrucción única. Las cadenas lineales artificiales ACAGA y AGACA tienen comienzo y fin idénticos y las mismas cuatro aristas para $k=2$. Al fijar inicio A, el algoritmo con orden lexicográfico devuelve ACAGA, pero AGACA consume exactamente las mismas aristas.
+
+~~~python
+from model import edges, euler_spell, genotype_likelihood
+from math import log
+graph = edges(["ACAGA"], 2)
+assert graph == edges(["AGACA"], 2)
+assert euler_spell(graph, "A") == "ACAGA"
+assert edges(["ACAGA"], 3) != edges(["AGACA"], 3)
+ll = genotype_likelihood(5, 5, .01)
+order = ("0/0", "0/1", "1/1")
+pl = [round(10*(max(ll.values())-ll[g])/log(10)) for g in order]
+assert pl == [70, 0, 70]
+no_data = genotype_likelihood(0, 0, .01)
+assert len({g for g in order if no_data[g] == max(no_data.values())}) == 3
+~~~
+
+El determinismo no equivale a certeza. Aumentar $k$ distingue este par concreto, siempre que se conozcan los nuevos fragmentos. No garantiza resolver todos los casos de repetición y baja cobertura.
+
+La [especificación VCF 4.5, §1.6.2, GL y PL](https://samtools.github.io/hts-specs/VCFv4.5.pdf) ordena las verosimilitudes diploides bialélicas como 0/0, 0/1, 1/1. El modelo usa logaritmo natural $\ell_g=\log L_g$; GL emplea logaritmo decimal. Para expresar la verosimilitud relativa en escala Phred se calcula y redondea $10(\max_h\ell_h-\ell_g)/\log(10)$. El ejemplo da 70, 0, 70; no son tres probabilidades ni calidades de bases. Con cero observaciones, las tres verosimilitudes coinciden: una rutina que devuelva el primer máximo escogería arbitrariamente 0/0. Debe declararse ausencia de evidencia (no llamada; `./.` como GT diploide faltante), no homocigosis de referencia. El ejemplo omite probabilidades previas, calidad por lectura, alelos adicionales y filtros de un llamador real. No generar VCF clínicos con este modelo.
+
 ### Herramientas reales (extensión optativa)
 
 Las interfaces y entradas se describen en [recursos](resources.qmd). Las herramientas externas no se ejecutan en el modelo Python ni han sido instaladas para esta práctica; los ejemplos son orientaciones, no equivalencias exactas ni benchmark. Para practicar con datos públicos autorizados, selecciona un conjunto de enseñanza de Galaxy o secuencias no clínicas apropiadas y registra acceso, versión, checksum, licencia, recursos y controles. Las cadenas minúsculas del modelo no son entradas adecuadas para parámetros predeterminados.
