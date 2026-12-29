@@ -50,6 +50,15 @@ jobs:
         run: |
           python -c "import numpy, pandas, scipy, sklearn, Bio, anndata"
           python -m unittest discover -s tests -p test_m06.py -v
+      - name: Execute M01-M05 notebooks from clean kernels
+        run: |
+          for module in M01 M02 M03 M04 M05; do
+            (
+              cd "labs/$module" &&
+              jupyter nbconvert --to notebook --execute "$module.ipynb" --output-dir /tmp --ExecutePreprocessor.timeout=120 &&
+              test -s "/tmp/$module.ipynb"
+            ) || exit 1
+          done
       - name: Run notebook from clean kernel
         working-directory: labs/M06
         run: jupyter nbconvert --to notebook --execute M06.ipynb --output-dir /tmp --ExecutePreprocessor.timeout=120
