@@ -8,7 +8,7 @@ study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M05.U04.L01"]
 objectives: [{"id": "M05.U04.L02.O01", "level": "fundamental", "critical": true, "description": "Interpretar densidad normal y estandarización"}, {"id": "M05.U04.L02.O02", "level": "rigorous", "critical": false, "description": "Derivar normalización, momentos y TCL con generadora"}, {"id": "M05.U04.L02.O03", "level": "advanced", "critical": false, "description": "Distinguir lognormal y distribución muestral"}]
-sources: ["ross2010", "openintro2019", "nist_dlmf_erf"]
+sources: ["ross2010", "openintro2019", "nist_dlmf_erf", "torres_normal_ugr"]
 assets: ["assets/m05/normal.png"]
 labs: ["M05.LAB01"]
 disease_gates: []
@@ -123,7 +123,7 @@ $$
 M_X(t)=e^{\mu t+\sigma^2t^2/2}.
 $$
 
-Producto de M independientes (factorizar esperanza) demuestra que sumas independientes normales son normales, usando unicidad de función generadora cuando existe cerca de 0. No toda suma de dependientes normales marginales es normal.
+Producto de M independientes (factorizar esperanza) demuestra que sumas independientes normales son normales, usando unicidad de función generadora cuando existe cerca de 0. No toda suma de dependientes normales marginales es normal. Si el vector es conjuntamente normal con covarianza definida positiva, una transformación lineal no singular conserva la ley normal multivariante y transforma la covarianza a $A\Sigma A^T$; con covarianza diagonal, las componentes son independientes [@torres_normal_ugr, pp. 3–5, teoremas 1.1.1–1.1.2]. La propiedad de independencia por covarianza cero es particular de la normal conjunta, no de marginales normales aisladas.
 
 ### 5. Teorema central del límite: caso con generadora
 

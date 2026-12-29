@@ -8,7 +8,7 @@ study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M05.U03.L01"]
 objectives: [{"id": "M05.U03.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir masa, densidad y acumulada"}, {"id": "M05.U03.L02.O02", "level": "rigorous", "critical": false, "description": "Derivar momentos y varianza condicional"}, {"id": "M05.U03.L02.O03", "level": "advanced", "critical": false, "description": "Interpretar dependencia y réplicas"}]
-sources: ["ross2010", "msmb2019"]
+sources: ["ross2010", "msmb2019", "torres_esperanza_ugr"]
 assets: ["assets/m05/cdf.png"]
 labs: ["M05.LAB01"]
 disease_gates: []
@@ -76,7 +76,7 @@ $$
 \end{aligned}
 $$
 
- Expandir cuadrado de suma centrada:
+Para un vector aleatorio $X$ de dimensión $p$ con covarianza $\Sigma$ y una matriz constante $A$ de tamaño $q\times p$, al centrar $AX$ se obtiene $A(X-\mathbb E[X])$; por tanto $\operatorname{Cov}(AX)=A\Sigma A^T$. Para una sola fila $a^T$, la varianza es $a^T\Sigma a$ [@torres_esperanza_ugr, pp. 1–3]. Esto no exige independencia de las componentes. Expandir cuadrado de suma centrada:
 
 $$
 \operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y).

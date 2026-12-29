@@ -8,7 +8,7 @@ study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M05.U02.L01"]
 objectives: [{"id": "M05.U02.L02.O01", "level": "fundamental", "critical": true, "description": "Identificar unidad, variables y resúmenes"}, {"id": "M05.U02.L02.O02", "level": "rigorous", "critical": false, "description": "Derivar propiedades de media, varianza y correlación"}, {"id": "M05.U02.L02.O03", "level": "advanced", "critical": false, "description": "Explicar mezcla y error de observación"}]
-sources: ["openintro2019", "msmb2019"]
+sources: ["openintro2019", "msmb2019", "torres_esperanza_ugr"]
 assets: ["assets/m05/descriptive.png"]
 labs: ["M05.LAB01"]
 disease_gates: []
@@ -94,7 +94,7 @@ $$
 s_{xy}=\frac{1}{n-1}\sum_{i=1}^n(x_i-\bar x)(y_i-\bar y).
 $$
 
-Es positiva cuando las desviaciones tienden a coincidir y negativa cuando se oponen. La correlación de Pearson es
+No confundir el estimador muestral con el parámetro poblacional $\operatorname{Cov}(X,Y)=\mathbb E[(X-\mathbb E[X])(Y-\mathbb E[Y])]$ (momentos segundos finitos), que no contiene un divisor muestral. La matriz poblacional de covarianzas reúne estos parámetros [@torres_esperanza_ugr, pp. 1–3]. La covarianza muestral es positiva cuando las desviaciones tienden a coincidir y negativa cuando se oponen. La correlación de Pearson es
 
 $$
 r=\frac{s_{xy}}{s_xs_y}.
