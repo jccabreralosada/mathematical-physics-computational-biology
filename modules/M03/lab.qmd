@@ -124,7 +124,7 @@ Entrega una ficha con fuente, ensamblaje, coordenadas, hebra, esquema de la orga
 
 ### Ficha de control de la anotación y modelo
 
-La consulta del 29-12-2026 comprobó el locus de [NCBI Gene 3043](https://www.ncbi.nlm.nih.gov/gene/3043) y los registros RefSeq [NM_000518.5](https://www.ncbi.nlm.nih.gov/nuccore/NM_000518.5) y [NP_000509.1](https://www.ncbi.nlm.nih.gov/protein/NP_000509.1). El registro GenBank de la versión NM_000518.5 (fecha de registro 06-09-2026) contiene 628 nucleótidos, tres intervalos exónicos en coordenadas del transcrito 1..142, 143..365 y 366..628, y CDS 51..494. No son coordenadas cromosómicas. El CDS tiene 444 nucleótidos incluyendo el codón de terminación y corresponde a la secuencia proteica de referencia de 147 aminoácidos. No confundir la proteína traducida con la cadena procesada o un complejo de hemoglobina. El locus de referencia informado por Gene permanece NC_000011.10:5225464–5227071, hebra negativa. No se redistribuye ninguna secuencia.
+La consulta del 29-12-2026 comprobó el locus de [NCBI Gene 3043](https://www.ncbi.nlm.nih.gov/gene/3043) y los registros RefSeq [`NM_000518.5`](https://www.ncbi.nlm.nih.gov/nuccore/NM_000518.5) y [`NP_000509.1`](https://www.ncbi.nlm.nih.gov/protein/NP_000509.1). El registro GenBank de la versión `NM_000518.5` (fecha de registro 06-09-2026) contiene 628 nucleótidos, tres intervalos exónicos en coordenadas del transcrito 1..142, 143..365 y 366..628, y CDS 51..494. No son coordenadas cromosómicas. El CDS tiene 444 nucleótidos incluyendo el codón de terminación y corresponde a la secuencia proteica de referencia de 147 aminoácidos. No confundir la proteína traducida con la cadena procesada o un complejo de hemoglobina. El locus de referencia informado por Gene permanece `NC_000011.10:5225464–5227071`, hebra negativa. No se redistribuye ninguna secuencia.
 
 Desde el laboratorio, valida las convenciones y una hipótesis de expresión de síntesis/degradación puramente artificial:
 
@@ -144,7 +144,7 @@ assert isclose(relaxation(40, 20, .5, 2), 40)
 print(x, relaxation(0, 40, .5, 2))
 ~~~
 
-El modelo $dx/dt=alpha-kx$ usa horas, 20 unidades de ARN/h y tasa de pérdida 0,5/h, sin valores medidos del gen. En dos horas produce unas 25,285 unidades; duplicar sólo la producción da 50,570. Equilibrio de referencia 40 unidades. Los intervalos invertidos y tasa de pérdida nula no pertenecen al dominio de estas funciones. En la entrega distingue mRNA, CDS, genoma y proteína mediante versiones y unidades; para convertir exones del transcrito a cromosoma hace falta el alineamiento anotado con orientación negativa. No interpretes el modelo como expresión de HBB medida ni infieras función a partir de conteos de ARN.
+El modelo $\frac{dx}{dt}=\alpha-kx$ usa horas, 20 unidades de ARN/h y tasa de pérdida 0,5/h, sin valores medidos del gen. En dos horas produce unas 25,285 unidades; duplicar sólo la producción da 50,570. Equilibrio de referencia 40 unidades. Los intervalos invertidos y tasa de pérdida nula no pertenecen al dominio de estas funciones. En la entrega distingue mRNA, CDS, genoma y proteína mediante versiones y unidades; para convertir exones del transcrito a cromosoma hace falta el alineamiento anotado con orientación negativa. No interpretes el modelo como expresión de HBB medida ni infieras función a partir de conteos de ARN.
 
 <!-- study-navigation:start -->
 
