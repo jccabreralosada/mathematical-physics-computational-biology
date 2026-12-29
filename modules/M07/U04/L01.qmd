@@ -48,7 +48,7 @@ Sean $x=x_1\ldots x_m$, $y=y_1\ldots y_n$. Cada columna recibe $s(a,b)$ para dos
 
 ### 3. Recurrencia
 
-Definimos $F_{ij}$ como mejor puntuación de alineamiento de prefijos de longitudes $i,j$. La inicialización asigna $F_{00}=0$, $F_{i0}=ig$, $F_{0j}=jg$.
+La construcción matricial, el traceback y las penalizaciones se describen en [@xiong2006, pp. 37–39]. Definimos $F_{ij}$ como mejor puntuación de alineamiento de prefijos de longitudes $i,j$. La inicialización asigna $F_{00}=0$, $F_{i0}=ig$, $F_{0j}=jg$.
 
 $$
 F_{ij}=\max\begin{cases}

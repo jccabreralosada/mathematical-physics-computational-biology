@@ -36,7 +36,7 @@ bibliography: "../../../references/references.bib"
 
 ### 1. Motivación: estados que no se observan
 
-HMM (hidden Markov model, modelo oculto de Markov) describe observaciones generadas por una secuencia de estados latentes (no observados directamente). En una secuencia podríamos hipotetizar regiones de distinta composición; las letras son observadas, el estado no. No confundir estado estadístico con estado físico demostrado.
+Los modelos con transiciones y emisiones y la arquitectura de perfiles con estados de inserción y deleción se describen en [@xiong2006, pp. 79–82]. HMM (hidden Markov model, modelo oculto de Markov) describe observaciones generadas por una secuencia de estados latentes (no observados directamente). En una secuencia podríamos hipotetizar regiones de distinta composición; las letras son observadas, el estado no. No confundir estado estadístico con estado físico demostrado.
 
 ### 2. Parámetros y distribución
 

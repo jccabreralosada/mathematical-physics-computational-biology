@@ -64,7 +64,7 @@ $$
 \operatorname{RMSD}=\sqrt{\frac1N\sum_{i=1}^N\|r_i-s_i\|^2}.
 $$
 
-Para comparar forma independientemente de traslación/rotación, minimizar sobre rotaciones propias y traslaciones. La traslación óptima al fijar rotación alinea centroides: expandir suma de cuadrados respecto a traslación; término cruzado centrado es cero como en M05. El algoritmo Kabsch usa SVD para rotación; aquí solo calculamos RMSD con correspondencia y alineación ya fijadas.
+El enfoque de superposición por minimización de distancias se describe en [@xiong2006, pp. 190–191]. Para comparar forma independientemente de traslación/rotación, minimizar sobre rotaciones propias y traslaciones. La traslación óptima al fijar rotación alinea centroides: expandir suma de cuadrados respecto a traslación; término cruzado centrado es cero como en M05. El algoritmo Kabsch usa SVD para rotación; aquí solo calculamos RMSD con correspondencia y alineación ya fijadas.
 
 ### 5. Ejemplo
 

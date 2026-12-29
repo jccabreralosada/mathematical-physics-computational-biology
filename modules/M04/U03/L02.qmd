@@ -43,7 +43,7 @@ Para un árbol enraizado ((A,B),C), A y B comparten ancestro más reciente entre
 ## Nivel riguroso
 
 ### 3. UPGMA: promedio de distancias
-UPGMA agrupa secuencialmente por mínima distancia media. Cada grupo comienza con una hoja. Si grupos A y B se unen, distancia al tercero C es promedio de todos pares entre A∪B y C. Sean tamaños a,b,c; suma original se divide en ac y bc pares. Por definición,
+UPGMA agrupa secuencialmente por mínima distancia media; el supuesto de reloj molecular y el procedimiento están descritos en [@xiong2006, pp. 143–144]. Cada grupo comienza con una hoja. Si grupos A y B se unen, distancia al tercero C es promedio de todos pares entre A∪B y C. Sean tamaños a,b,c; suma original se divide en ac y bc pares. Por definición,
 
 $$d(A\cup B,C)=\frac{ac\,d(A,C)+bc\,d(B,C)}{(a+b)c}$$
 $$=\frac{a\,d(A,C)+b\,d(B,C)}{a+b}.$$
