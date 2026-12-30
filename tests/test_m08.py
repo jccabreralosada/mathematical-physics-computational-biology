@@ -62,3 +62,36 @@ class M08Tests(unittest.TestCase):
         self.assertAlmostEqual(b['coverage']['breadth1'],15/31)
         self.assertAlmostEqual(b['coverage']['breadth2'],1/31)
         self.assertEqual(p,m.project())
+
+    def test_discrete_and_finite_domains(self):
+        checks=[
+            lambda:m.Read('x','A',(True,)),
+            lambda:m.pair_geometry(6.5,3,4),
+            lambda:m.n50([2,1.5]),
+            lambda:m.n50([1,float('nan')]),
+            lambda:m.depth_stats([0,float('inf')]),
+            lambda:m.depth_stats([1,.25]),
+            lambda:m.circular_depth(10,True,2),
+            lambda:m.circular_depth(10,2,1.5),
+            lambda:m.trim(m.READS[0],min_len=2.5),
+            lambda:m.trim(m.READS[0],min_tail_q=True),
+            lambda:m.cigar_positions(4.5,'1M'),
+            lambda:m.cigar_positions(True,'1M'),
+            lambda:m.cigar_positions(1,'3I'),
+            lambda:m.poisson_breadth(float('nan')),
+            lambda:m.poisson_breadth(float('inf')),
+            lambda:m.poisson_breadth(3,True),
+            lambda:m.majority_error(float('nan')),
+            lambda:m.selected_fraction(True,.5,.5),
+        ]
+        for check in checks:
+            with self.subTest(check=check),self.assertRaises(ValueError):check()
+
+    def test_poisson_tail_numerical_stability(self):
+        from math import expm1
+        self.assertAlmostEqual(m.poisson_breadth(1e-12),-expm1(-1e-12),places=25)
+        self.assertAlmostEqual(m.poisson_breadth(1e-6,2),4.999996666667916e-13,places=24)
+        self.assertAlmostEqual(m.poisson_breadth(1000,1001),.491590632831494,places=10)
+        self.assertAlmostEqual(m.poisson_breadth(1000,1000),.504205244180216,places=10)
+        self.assertEqual(m.poisson_breadth(0,3),0)
+        self.assertGreater(m.poisson_breadth(20,19),m.poisson_breadth(20,20))

@@ -76,7 +76,7 @@ $$
 j_*=\min\left\{j:\sum_{i=1}^{j} L_{(i)}\geq\frac{B}{2}\right\}.
 $$
 
-Definimos N50 como $L_{(j_*)}$. El algoritmo ordena, suma longitudes hasta alcanzar el umbral y devuelve la última longitud incorporada. No está definido para una colección vacía.
+Definimos N50 como $L_{(j_*)}$. El algoritmo ordena, suma longitudes hasta alcanzar el umbral y devuelve la última longitud incorporada. No está definido para una colección vacía. En este modelo las longitudes y los índices de base son enteros positivos; no se redondean mediciones fraccionarias ni se admiten booleanos como conteos.
 
 Ejemplo:
 
