@@ -88,6 +88,21 @@ class M11Tests(unittest.TestCase):
         self.assertEqual(q['unknown'],28)
         self.assertAlmostEqual(e18['T'],.1184321524940633)
 
+    def test_project_qc_attrition(self):
+        summary,rows,pb,props,effects=s.project(min_total=55)
+        self.assertEqual((summary['input_donors'],summary['donors'],summary['retained']),(12,11,33))
+        self.assertEqual(len(summary['zero_retained_donors']),1)
+        self.assertEqual(sum(v['input'] for v in summary['donor_qc'].values()),756)
+        self.assertEqual(sum(v['retained'] for v in summary['donor_qc'].values()),33)
+        self.assertTrue(summary['conserved'])
+        summary,rows,pb,props,effects=s.project(min_total=10000)
+        self.assertEqual((summary['input_donors'],summary['donors'],summary['retained']),(12,0,0))
+        self.assertEqual(len(summary['zero_retained_donors']),12)
+        self.assertIsNone(summary['normal_accuracy'])
+        self.assertEqual((rows,pb,props),([],{},{}))
+        self.assertTrue(all(v is None for v in effects.values()))
+        with self.assertRaises(ValueError):s.project(max_mito=1.1)
+
     def test_project(self):
         summary,rows,pb,proportions,effects=s.project()
         self.assertEqual((summary['raw'],summary['retained'],summary['donors'],summary['unknown'],summary['pseudobulk_groups']),(756,732,12,12,48))
@@ -161,6 +176,15 @@ class M12Tests(unittest.TestCase):
         q2,stats2=p.qvalues([(2.,False),(2.,True),(3.,False)])
         self.assertEqual(stats1,stats2)
         self.assertEqual(q1,list(reversed(q2)))
+
+    def test_target_decoy_boundary(self):
+        for n,expected in [(99,0),(100,100),(101,101)]:
+            q,table=p.qvalues([(1.,False)]*n)
+            self.assertEqual(len(table),1)
+            self.assertEqual(sum(x<=.01 for x in q),expected)
+            self.assertAlmostEqual(q[0],1/n)
+        q,_=p.qvalues([(1.,True)]*100)
+        self.assertTrue(all(x==1 for x in q))
 
     def test_fdr(self):
         q,table=p.qvalues(p.fixture()[0])

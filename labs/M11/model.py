@@ -195,18 +195,25 @@ def donor_lr_scores(pairs):
     return scores,mean(scores),mean(a for a,b in pairs)*mean(b for a,b in pairs)
 
 def project(seed=42,min_total=12,max_mito=.25,margin=.6):
+    if type(min_total) is not int or min_total<0 or not isfinite(max_mito) or not 0<=max_mito<=1 or not isfinite(margin) or margin<0:
+        raise ValueError('invalid QC or annotation thresholds')
     all_rows=fixture(seed); rows=[]
+    donor_qc={d:{'input':0,'retained':0} for d in sorted({r['donor'] for r in all_rows})}
+    for r in all_rows: donor_qc[r['donor']]['input']+=1
     for r in all_rows:
         if retain(r['counts'],min_total,max_mito):
             label,gap=annotate(r['counts'],margin)
             rows.append(dict(r,label=label,margin=gap))
+            donor_qc[r['donor']]['retained']+=1
     pb=pseudobulk(rows)
     before=[sum(r['counts'][i] for r in rows) for i in range(len(GENES))]
     after=[sum(v[i] for v in pb.values()) for i in range(len(GENES))]
     assert before==after
     proportions={d:{c:sum(r['label']==c for r in rows if r['donor']==d)/sum(r['donor']==d for r in rows) for c in (*TYPES,'unknown')} for d in sorted({r['donor'] for r in rows})}
+    normal=[r['label']==r['truth'] for r in rows if r['artifact']=='none']
     summary={'raw':len(all_rows),'retained':len(rows),'donors':len(proportions),'unknown':sum(r['label']=='unknown' for r in rows),
-             'normal_accuracy':mean(r['label']==r['truth'] for r in rows if r['artifact']=='none'),
+             'input_donors':len(donor_qc),'zero_retained_donors':[d for d,v in donor_qc.items() if not v['retained']],
+             'donor_qc':donor_qc,'normal_accuracy':mean(normal) if normal else None,
              'pseudobulk_groups':len(pb),'conserved':before==after}
     effects={}
     for c in TYPES:

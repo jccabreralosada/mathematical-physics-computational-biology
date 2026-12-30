@@ -99,6 +99,14 @@ El laboratorio empieza en conteos sintéticos. Para práctica opcional sobre lec
 
 Para cada método, lee contrasts.csv por identificador del gen; con criterio de FDR 0,05, forma conjunto de rechazos sin convertir NA en cero. Calcula sensibilidad y FDP observadas con la verdad del generador (g000–g009 tienen efecto de condición). Los genes g010–g014 sólo tienen efecto de lote y son nulos para el contraste de condición. Compara conjuntos mediante Jaccard (intersección sobre unión, no definido si ambos conjuntos están vacíos). Explica por qué esta tabla no estima calibración, potencia ni FDR de un procedimiento a partir de una sola realización. Registra también tamaño del universo filtrado y genes con p no disponible.
 
+### Control de disponibilidad y universo de contrastes
+
+El script conserva dos archivos adicionales: `eligibility.csv` registra los 60 genes del generador, cuáles superaron el prefiltro y cuáles tienen efecto de condición; `truth_summary.csv` informa por método el universo elegible, el número con p y ajuste disponibles, los rechazados y la recuperación en la simulación. Un efecto verdadero que queda fuera por filtro no equivale a un efecto nulo; un p o ajuste ausente tampoco equivale a uno o cero.
+
+Para el control artificial de tres genes elegibles a, b, c, supongamos que a y b tienen efecto, y un cuarto gen d con efecto quedó fuera del prefiltro. Si a se rechaza, b tiene prueba indisponible y c no se rechaza, hay un verdadero positivo y cero falsos positivos. Sensibilidad sobre elegibles con efecto: $1/2$; entre los que tienen resultado disponible: $1/1$. La segunda condiciona la medición a disponibilidad y puede ocultar pérdidas. El número de efectos verdaderos en el generador es tres; no reportar sensibilidad 100 % para todo el experimento. El script prueba este caso y otro sin efecto verdadero: FDP de cero rechazos se define como cero, sensibilidad sin verdaderos positivos posibles no está definida.
+
+Consulta [DESeq2, Independent filtering of results y Why are some p values set to NA?](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html#independent-filtering-of-results) para contrastar el tratamiento del ajuste. Aquí se desactiva el filtrado independiente sólo después de declarar el prefiltro común. No se alteran los ajustes devueltos por los tres métodos ni se recomienda desactivar filtros para datos reales. Contrasta los tres archivos con los p y FDR originales; una única realización no demuestra calibración.
+
 ### Entregable
 
 Manifiesto, diseño y rango, QC, factores, tabla de contrastes, gráfico de muestras y de efectos, resumen de incertidumbre y sensibilidad. Entregar únicamente datos sintéticos y scripts. Interpretación de enfermedad real requiere puertas G-FIS/G-PAT/G-INM/G-DAT/G-MOD pertinentes. Este ejercicio no es evaluación formal.

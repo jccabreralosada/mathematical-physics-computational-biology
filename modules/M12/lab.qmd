@@ -50,6 +50,39 @@ Pregunta: ¿cómo distinguir evidencia de identidad, cantidad y estructura? En i
 
 Registra por separado los controles de sensibilidad: nuevo señuelo, reordenación de empates, condición confundida con lote, cambio de semilla y traslación de coordenadas. No sustituir resultados del fixture base. Las seis proteínas seleccionadas coinciden con efectos artificiales P00–P05 en este fixture. No es estimación de FDR real ni potencia. El modelo lineal usa intensidades log2 completas simuladas; en práctica deben examinarse faltantes, residuos, heterocedasticidad y resumen proteico. No se ejecuta MaxQuant, FragPipe, DIA-NN, ChimeraX ni AlphaFold; se consultan como extensiones sujetas a condiciones de uso.
 
+### Control de frontera, multiplicidad y estimación
+
+El método TDC (competición objetivo-señuelo) requiere hipótesis sobre los signos de las coincidencias falsas y su relación con los scores. El [artículo sobre validación de FDR mediante entrapment, Methods, ecuación 5](https://doi.org/10.1038/s41592-025-02719-x) describe el estimador con corrección +1 y sus condiciones. La lista artificial de PSM no procede de búsqueda competitiva: sólo verifica aritmética, no controla experimentalmente FDR.
+
+~~~python
+from model import qvalues
+for n in (99, 100, 101):
+    q, table = qvalues([(1.,False)]*n)
+    print(n, q[0], sum(v <= .01 for v in q))
+assert qvalues([(1.,True)]*100)[0] == [1.]*100
+~~~
+
+Sin señuelos observados, un grupo empatado con 99 objetivos tiene q aproximado 0,01010 y no pasa el umbral 0,01; con 100 objetivos, q=0,01 y pasan todos. Con 101, q aproximado 0,00990. No es evidencia de que las 100 coincidencias sean correctas ni una probabilidad de error por PSM. No separar empates arbitrariamente para lograr más hallazgos.
+
+Para el contraste de P00 en el generador balanceado, el coeficiente ajustado por lote coincide con el promedio de las dos diferencias de medias caso–control dentro de lote: cada celda tiene el mismo número de donantes. Compruébalo con `analyze` y `fixture`:
+
+~~~python
+from model import analyze, fixture
+from statistics import mean
+for seed in (42,43):
+    _, samples, data = fixture(seed)
+    summary, result, _ = analyze(seed)
+    for row in result:
+        values = data[row["protein"]]
+        diffs = [mean(y for (_,c,b),y in zip(samples,values) if c==1 and b==lot)
+                - mean(y for (_,c,b),y in zip(samples,values) if c==0 and b==lot)
+                for lot in (0,1)]
+        assert abs(mean(diffs)-row["effect"]) < 1e-10
+    print(seed, next(r for r in result if r["protein"]=="P00"), summary["selected"])
+~~~
+
+En semilla 42, P00 tiene efecto 1,49037 y error estándar 0,07442; en 43, 1,38052 y 0,13020. El efecto verdadero es 1,4 en ambas. Una concordancia de seis rechazos no implica idéntico error estándar ni prueba de potencia; el control de identidad de PSM y el ajuste BH de las 24 comparaciones de abundancia son universos distintos. La igualdad del estimador al promedio de estratos no se generaliza automáticamente a un diseño desbalanceado, faltantes, interacción condición-lote o modelos ponderados.
+
 ### Entregable
 
 Informe con cálculo de masa, tabla FDR/q-value, distinción de péptidos compartidos, efectos e intervalos por proteína, análisis de lote, control de supuestos y mapa de contactos/PAE. Registra semilla, versiones, fuentes y limitaciones. Criterios críticos: niveles de FDR separados, unidad biológica correcta, evidencia estructural no confundida con predicción y conclusiones limitadas al fixture.

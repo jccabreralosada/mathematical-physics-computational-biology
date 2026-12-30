@@ -1,5 +1,9 @@
 # Cambios
 
+## Auditoría reproducible de proyectos M10–M12
+
+- Añade contabilidad de elegibilidad y disponibilidad en los contrastes R, pérdida de donantes y prueba H5AD por identidad de ejes, y fronteras de competición objetivo-señuelo y contraste balanceado. Corrige caso de filtrado total en M11; conserva horas, objetivos, puertas, evaluación y retos optativos.
+
 ## Auditoría reproducible de proyectos M07–M09
 
 - Contrasta sensibilidad de puntuaciones y tamaño de búsqueda, contabilidad de lecturas e identidad de registros, CIGAR, reconstrucción no única y escala de verosimilitud de genotipos. Corrige colisiones de identificadores en el modelo M08 y añade tres pruebas persistentes; se preservan proyectos, horas, objetivos, puertas, evaluación y retos optativos.
