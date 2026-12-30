@@ -1,10 +1,24 @@
 """Small synthetic, offline models; not a production genome analysis pipeline."""
 from collections import Counter
 from itertools import combinations, permutations
-from math import log, log1p, sqrt
+from math import log, log1p, sqrt, isfinite
+from numbers import Integral, Real
+from fractions import Fraction
+
+def _integer(x):
+    return isinstance(x, Integral) and not isinstance(x, bool)
+
+def _finite_real(x):
+    try:
+        return isinstance(x, Real) and not isinstance(x, bool) and isfinite(x)
+    except (TypeError, OverflowError):
+        return False
+
+def _dna(x):
+    return isinstance(x,str) and bool(x) and not set(x)-set("ACGT")
 
 def kmers(seq,k):
-    if not 2 <= k <= len(seq) or set(seq)-set("ACGT"):
+    if not _integer(k) or not _dna(seq) or not 2 <= k <= len(seq):
         raise ValueError("invalid DNA or k")
     return [seq[i:i+k] for i in range(len(seq)-k+1)]
 
@@ -12,15 +26,18 @@ def edges(reads,k):
     return Counter((w[:-1],w[1:]) for r in reads for w in kmers(r,k))
 
 def spell(words):
-    if not words or any(a[1:] != b[:-1] for a,b in zip(words,words[1:])):
+    if not words or any(not _dna(w) or len(w)<2 or len(w)!=len(words[0]) for w in words) or any(a[1:] != b[:-1] for a,b in zip(words,words[1:])):
         raise ValueError("non-overlapping path")
     return words[0]+''.join(w[-1] for w in words[1:])
 
 def euler_spell(graph,start):
     """Hierholzer on a *known* multiset of edge multiplicities, not raw read counts."""
-    if not graph or any(n<=0 or len(u)!=len(v) or u[1:]!=v[:-1] for (u,v),n in graph.items()):
+    if not graph or not _dna(start) or any(
+            not _integer(n) or n<=0 or not _dna(u) or not _dna(v)
+            or len(u)!=len(start) or len(v)!=len(start) or u[1:]!=v[:-1]
+            for (u,v),n in graph.items()):
         raise ValueError("invalid graph")
-    counts=Counter(graph); stack=[start]; out=[]
+    counts=Counter({edge:int(n) for edge,n in graph.items()}); stack=[start]; out=[]
     while stack:
         u=stack[-1]
         choices=sorted(v for (a,v),n in counts.items() if a==u and n>0)
@@ -32,19 +49,24 @@ def euler_spell(graph,start):
     return path[0]+''.join(x[-1] for x in path[1:])
 
 def nx(lengths, fraction=.5, genome_size=None):
-    if not lengths or any(x<=0 for x in lengths) or not 0<fraction<=1:
+    if not lengths or any(not _integer(x) or x<=0 for x in lengths) or not _finite_real(fraction) or not 0<fraction<=1:
         raise ValueError("invalid lengths/fraction")
-    total=sum(lengths) if genome_size is None else genome_size
-    if total<=0: raise ValueError("invalid genome size")
+    total=sum(int(x) for x in lengths) if genome_size is None else genome_size
+    if not _integer(total) or total<=0: raise ValueError("invalid genome size")
+    # Compare the represented fraction exactly, without rounding the base count.
+    try:
+        threshold=Fraction(fraction)
+    except TypeError:
+        threshold=Fraction(float(fraction))
     acc=0
     for length in sorted(lengths,reverse=True):
-        acc+=length
-        if acc>=fraction*total: return length
+        acc+=int(length)
+        if acc*threshold.denominator>=threshold.numerator*int(total): return int(length)
     return None
 
 def gff_to_bed(start,end):
-    if not 1<=start<=end: raise ValueError("invalid closed interval")
-    return start-1,end
+    if not _integer(start) or not _integer(end) or not 1<=start<=end: raise ValueError("invalid closed interval")
+    return int(start)-1,int(end)
 
 def pan(genomes):
     if not genomes or any(not isinstance(g,set) for g in genomes):
@@ -61,47 +83,52 @@ def jaccard(a,b):
     return len(a&b)/len(a|b)
 
 def genotype_likelihood(ref,alt,error):
-    if min(ref,alt)<0 or not 0<error<.5: raise ValueError("invalid counts/error")
+    if not all(_integer(x) and x>=0 for x in (ref,alt)) or not _finite_real(error) or not 0<error<.5: raise ValueError("invalid counts/error")
     # Binary observation simplification; symmetric error between two alleles.
-    return {g:ref*log(1-p)+alt*log(p) for g,p in [('0/0',error),('0/1',.5),('1/1',1-error)]}
+    # Avoid rounding (1-error) to 1 and then taking log(0) for 1/1.
+    ref,alt=int(ref),int(alt)
+    le,lc=log(error),log1p(-error)
+    return {'0/0':ref*lc+alt*le, '0/1':(ref+alt)*log(.5), '1/1':ref*le+alt*lc}
 
 def allele_frequency(genotypes):
     called=[g for g in genotypes if g is not None]
-    if not called or any(g not in (0,1,2) for g in called): raise ValueError("invalid diploid dosage")
-    return sum(called)/(2*len(called))
+    if not called or any(not _integer(g) or g not in (0,1,2) for g in called): raise ValueError("invalid diploid dosage")
+    return sum(int(g) for g in called)/(2*len(called))
 
 def ld(haps):
-    if len(haps)!=4 or any(n<0 for n in haps) or not sum(haps):
-        raise ValueError("counts AB,Ab,aB,ab required")
-    ab,Ab,aB,small=haps; n=sum(haps)
-    pa=(ab+Ab)/n; pb=(ab+aB)/n; d=ab/n-pa*pb
-    den=pa*(1-pa)*pb*(1-pb)
-    return d,d*d/den if den else None
+    if len(haps)!=4 or any(not _integer(n) or n<0 for n in haps) or not any(haps):
+        raise ValueError("integer counts AB,Ab,aB,ab required")
+    AB,Ab,aB,ab=map(int,haps)
+    n=AB+Ab+aB+ab; na=AB+Ab; nb=AB+aB
+    # Form D and r^2 from exact integer products before converting to float.
+    numerator=AB*n-na*nb
+    den=na*(n-na)*nb*(n-nb)
+    return numerator/(n*n),numerator*numerator/den if den else None
 
 def slope(x,y):
-    if len(x)!=len(y) or len(x)<2: raise ValueError("paired values required")
+    if len(x)!=len(y) or len(x)<2 or any(not _finite_real(v) for v in (*x,*y)): raise ValueError("paired values required")
     mx=sum(x)/len(x); my=sum(y)/len(y)
     den=sum((v-mx)**2 for v in x)
     if not den: raise ValueError("constant predictor")
     return sum((a-mx)*(b-my) for a,b in zip(x,y))/den
 
 def p_distance(a,b):
-    if len(a)!=len(b): raise ValueError("aligned sequences required")
+    if not isinstance(a,str) or not isinstance(b,str) or len(a)!=len(b) or set(a+b)-set("ACGTRYSWKMBDHVN-"): raise ValueError("aligned DNA/IUPAC symbols required")
     pairs=[(x,y) for x,y in zip(a,b) if x in "ACGT" and y in "ACGT"]
     if not pairs: raise ValueError("no comparable sites")
     return sum(x!=y for x,y in pairs)/len(pairs)
 
 def allele_frequency_bounds(genotypes):
     """Worst-case ALT bounds, assuming diploidy even for missing calls."""
-    if not genotypes or any(g not in (0,1,2,None) for g in genotypes):
+    if not genotypes or any(g is not None and (not _integer(g) or g not in (0,1,2)) for g in genotypes):
         raise ValueError("invalid diploid dosage")
-    alt=sum(g for g in genotypes if g is not None)
+    alt=sum(int(g) for g in genotypes if g is not None)
     missing=genotypes.count(None)
     return alt/(2*len(genotypes)), (alt+2*missing)/(2*len(genotypes))
 
 def within_group_slope(x,y,groups):
     """Slope after removing group means; no inferential p-values."""
-    if len(x)!=len(y) or len(x)!=len(groups) or len(x)<2:
+    if len(x)!=len(y) or len(x)!=len(groups) or len(x)<2 or any(not _finite_real(v) for v in (*x,*y)):
         raise ValueError("paired group data required")
     dx=[]; dy=[]
     for group in dict.fromkeys(groups):
@@ -116,7 +143,7 @@ def within_group_slope(x,y,groups):
 
 def jc69_distance(p):
     """Corrected substitutions/site under JC69; no finite estimate at saturation."""
-    if not 0<=p<=1: raise ValueError("invalid mismatch proportion")
+    if not _finite_real(p) or not 0<=p<=1: raise ValueError("invalid mismatch proportion")
     return -.75*log1p(-4*p/3) if p<.75 else None
 
 GENOMES=[set("ABCD"),set("ABCE"),set("ABEF"),set("ABFG")]

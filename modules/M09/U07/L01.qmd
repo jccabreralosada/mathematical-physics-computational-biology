@@ -47,7 +47,7 @@ Selecciona ortólogos de copia única, revisa alineamiento y cobertura. MAFFT al
 Un alineamiento múltiple (MSA, multiple sequence alignment) propone equivalencias entre posiciones homólogas. Un gap (hueco) representa ausencia de carácter en esa columna bajo ese alineamiento, no necesariamente un evento único. Una topología especifica relaciones de ramificación, longitudes de ramas pueden medir sustituciones esperadas por sitio y una raíz aporta orientación temporal. Un árbol sin raíz describe separaciones, no cuál linaje es ancestral; las especies actuales no son antecesoras unas de otras por tener ramas cortas. En la figura, la matriz de distancias es simétrica con diagonal cero y no representa en sí misma una filogenia orientada.
 
 ### 3. Distancia
-Con m sitios comparables (sin gaps o ambigüedad bajo una regla declarada), la distancia p es
+El comparador docente admite símbolos IUPAC de ADN en mayúscula y guion de hueco; únicamente A/C/G/T de ambas secuencias cuentan como observación comparable. Un carácter fuera de ese alfabeto se rechaza y no se oculta como dato faltante. Con m sitios comparables (sin gaps o ambigüedad bajo una regla declarada), la distancia p es
 
 $$
 d_p(x,y)=\frac{1}{m}\sum_{i=1}^m\mathbf 1_{\{x_i\ne y_i\}}.
