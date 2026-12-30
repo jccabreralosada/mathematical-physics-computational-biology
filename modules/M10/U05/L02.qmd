@@ -99,6 +99,8 @@ Comprueba perfiles por donante, controles, dispersión, sentido del contraste, i
 ### 9. Transferencia
 Verifica BH con cuatro p-valores sintéticos. Compara con exacta permutación docente sin lote; no reemplaza tres métodos profesionales.
 
+Para la prueba de permutación bilateral de diferencia de medias, si el total de todas las observaciones es $T$ y $S$ es la suma del primer grupo de tamaño $n_a$, con segundo grupo de tamaño $n_b$, entonces $|\bar x_a-\bar x_b|=|(n_a+n_b)S-n_aT|/(n_an_b)$. Al enumerar etiquetas con tamaños fijos, el denominador es común. El programa compara los numeradores racionales exactos de las entradas representadas, incluyendo empates, sin tolerancia absoluta que transforme una diferencia pequeña en empate. Los resultados para datos que sólo difieren por un factor de escala exacto son idénticos; por ejemplo, $1,2,3$ frente a $7,8,9$ y sus múltiplos por $10^{-15}$ conservan el valor 0,1 en este caso. No habilita permutar sujetos dependientes, bloques o etiquetas de un diseño confundido.
+
 ### 10. Lecturas y evidencia
 
 [@deseq_docs] · [@edger_docs] · [@limma_docs] · [@rnaseq_workflow]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.

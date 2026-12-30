@@ -19,9 +19,13 @@ def poisson(rng, mu):
         return 0
     limit = math.exp(-mu)
     k, product = 0, 1.
-    while product > limit:
+    # Always draw at least once: exp(-mu) may round to 1 for tiny positive mu.
+    # For all ordinary positive means this is the same sequence of draws.
+    while True:
         product *= rng.random()
         k += 1
+        if product <= limit:
+            break
     return k-1
 
 def contrasts(rows):

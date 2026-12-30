@@ -45,6 +45,8 @@ assert abs(norm[2][1]/norm[2][0]-8) < 1e-12
 
 Explica por qué la fracción asignada condicional es indefinida sin mapeos, cómo una emisión menos probable altera reparto entre transcritos y por qué la expresión relativa de A desciende al aumentar B. La mediana de cocientes conserva cambios relativos a genes de referencia, no garantiza escala absoluta. Estos controles verifican las ecuaciones docentes; no ejecutan STAR, featureCounts, Salmon ni edgeR.
 
+Los totales anidados de QC son conteos enteros no negativos; en cambio una expectativa de asignación puede ser fraccionaria. Prueba una entrada no finita y un denominador cero, y distingue dato inválido de tasa no definida. En la asignación condicional, el producto de dos probabilidades positivas muy pequeñas puede redondearse a cero aunque el fragmento sea compatible; el código calcula los cocientes con números racionales para el modelo pequeño y exige resultados flotantes representables. No incorpora un modelo del alineador.
+
 ## U04: diseño y PCA {#u04}
 
 Usa `full_rank` en diseño con intercepto y columnas independientes condición/lote; contrasta matriz con columnas idénticas. Calcula PCA manual para matriz centrada de U04.L02 y revisa en R el archivo pca.csv. Compara coloreado por condición y lote. No usar PCA de genes seleccionados por significación como confirmación independiente.

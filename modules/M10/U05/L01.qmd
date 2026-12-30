@@ -109,6 +109,8 @@ La dispersión en expresión agregada puede reflejar diversidad entre donantes, 
 ### 9. Transferencia
 Usa `nb_variance`, compara alpha=0 y varios valores. No declarar dominio A11-g con este puente; conserva puerta de conteos.
 
+La implementación rechaza media y dispersión negativas, no finitas o booleanas. La varianza se calcula antes de la conversión final al tipo flotante: con $\alpha=0$ debe devolver $\mu$, incluso si elevar $\mu$ al cuadrado por separado desbordaría. Si el resultado no es representable, se informa un error y no una varianza infinita. El muestreador por tiempos de espera del generador docente admite medias entre 0 y 100 000 para limitar el tiempo de cómputo; es una restricción del algoritmo, no de la distribución.
+
 ### 10. Lecturas y evidencia
 
 [@deseq_docs] · [@edger_docs] · [@rnaseq_workflow]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.

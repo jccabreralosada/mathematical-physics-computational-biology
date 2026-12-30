@@ -95,6 +95,8 @@ Ahora cambia la media del estímulo en lote 1 a 90: razones de estímulo 2 y 3. 
 ### 9. Transferencia
 Evalúa rango con `full_rank`, compara diseño equilibrado y confundido. A12-g permanece obligatorio.
 
+El comprobador docente determina el rango algebraico mediante eliminación con factores racionales de las entradas representadas; para las matrices pequeñas de indicadores 0/1 es exacto. No usa umbral absoluto para decidir si un pivote es cero. Una columna no nula de magnitud $10^{-12}$ no es automáticamente dependiente; tampoco implica que el diseño sea numéricamente bien condicionado. Las entradas decimales de punto flotante son sus aproximaciones binarias; la decisión numérica requiere evaluar escalas, singularidades y tolerancia (véase [R, qr, argumento tol](https://stat.ethz.ch/R-manual/R-patched/library/base/html/qr.html)). No sustituye el diagnóstico de los modelos R ni el requisito A12-g.
+
 ### 10. Lecturas y evidencia
 
 [@deseq_docs] · [@rnaseq_workflow] · [@hbc_dge]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.

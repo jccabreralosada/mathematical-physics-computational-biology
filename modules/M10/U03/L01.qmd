@@ -104,6 +104,8 @@ Contraejemplo de comparación entre genes: dos transcritos con 200 y 100 fragmen
 ### 9. Transferencia
 Ejecuta abundance y verifica sumas. Multiplica todos los conteos de una muestra por dos: CPM y TPM no cambian bajo modelo, ni FPKM si N se duplica.
 
+El modelo de abundancia acepta cantidades no negativas finitas, incluidas expectativas fraccionarias de asignación, y longitudes positivas finitas. No acepta booleanos ni NaN. Calcula cocientes de magnitudes antes de convertir el resultado a punto flotante, para evitar desbordar una suma de biblioteca; por ejemplo, los pesos iguales de dos cantidades de orden $10^{308}$ producen CPM iguales a 500 000. No implica que esos conteos sean mediciones reales. [Salmon, NumReads](https://salmon.readthedocs.io/en/latest/file_formats.html#quantification-file) es una estimación de asignación, no un recuento entero observado. La entrada de matriz directa de DESeq2 requiere conteos enteros; no introducir TPM, FPKM ni redondear una abundancia como sustituto de la importación documentada.
+
 ### 10. Lecturas y evidencia
 
 [@salmon_docs] · [@rnaseq_workflow] · [@hbc_dge]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.

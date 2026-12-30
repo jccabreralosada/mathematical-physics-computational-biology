@@ -100,6 +100,8 @@ Entre tejidos, composición transcriptómica distinta puede alterar factores. En
 ### 9. Transferencia
 Ejecuta `size_factors`, añade una fila excepcional y compara mediana con total de conteos. Prueba matriz con todos los genes con ceros.
 
+La implementación docente valida toda la matriz antes de excluir genes con cero, para no confundir un valor no finito con un cero. Calcula cada cociente como $\exp(\log K_{ij}-\overline{\log K_{i\cdot}})$, sin construir primero una media geométrica extrema; una cantidad que no pueda representarse como un resultado finito positivo produce error explícito. Los valores normalizados son cantidades reales, no conteos para la verosimilitud.
+
 ### 10. Lecturas y evidencia
 
 [@deseq_docs] · [@edger_docs] · [@rnaseq_workflow]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
