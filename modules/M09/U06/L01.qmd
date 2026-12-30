@@ -87,6 +87,12 @@ Genotipos sin fase no distinguen AB/ab de Ab/aB en doble heterocigoto. PLINK pue
 ### 6. Control
 Analiza por población y conjuntos de calidad; tamaño pequeño y faltantes afectan estimación. Reducir marcadores fuertemente correlacionados (LD pruning) puede ayudar a PCA de ancestría, no elimina causalidad ni confusión.
 
+Para evitar cancelación al estimar LD con frecuencias cercanas a cero o uno, el modelo usa directamente conteos enteros de haplotipos. Sean $n_A=n_{AB}+n_{Ab}$, $n_B=n_{AB}+n_{aB}$ y $N$ el total. Con $Q=Nn_{AB}-n_A n_B$,
+$$
+D=\frac{Q}{N^2},\qquad r^2=\frac{Q^2}{n_A(N-n_A)n_B(N-n_B)}.
+$$
+La expresión es equivalente a la definición anterior para loci polimórficos; el denominador nulo da $r^2$ no definido. No se redondean dosificaciones ni conteos de fase. El manual [PLINK 2, Linkage disequilibrium](https://www.cog-genomics.org/plink/2.0/ld) distingue el estadístico basado en haplotipos (`--r2-phased`) de la correlación al cuadrado de dosis no faseadas. Este código reproduce el primero para conteos conocidos, no el algoritmo de estimación de fase.
+
 ## Nivel avanzado
 
 ### 7. Generalización

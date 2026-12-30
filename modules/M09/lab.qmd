@@ -97,7 +97,7 @@ assert abs(jc69_distance(.25)-.30409883108112323) < 1e-12
 assert jc69_distance(.75) is None
 ~~~
 
-La primera prueba acota la frecuencia ALT del conjunto completo sin hacer imputación; la segunda compara pendiente marginal e intraestrato, que no es un efecto causal. La corrección JC69 estima sustituciones por sitio bajo un modelo homogéneo y simétrico, no tiempo cronológico. Comprueba el punto de saturación y el caso sin diferencias. Documenta por qué cada control modifica la interpretación del proyecto.
+La primera prueba acota la frecuencia ALT del conjunto completo sin hacer imputación; el modelo sólo acepta dosificaciones enteras 0, 1 y 2 o faltantes explícitos. Las regresiones docentes excluyen entradas no finitas, y la corrección JC69 exige una proporción real válida (no booleanos). La segunda compara pendiente marginal e intraestrato, que no es un efecto causal. La corrección JC69 estima sustituciones por sitio bajo un modelo homogéneo y simétrico, no tiempo cronológico. Comprueba el punto de saturación y el caso sin diferencias. Documenta por qué cada control modifica la interpretación del proyecto.
 
 ### Resultados de referencia
 

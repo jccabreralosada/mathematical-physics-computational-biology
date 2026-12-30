@@ -49,7 +49,7 @@ Un gen eucariota puede tener múltiples transcritos (isoformas), con exones comp
 El ADN (ácido desoxirribonucleico) de un gen codificante se transcribe primero a ARN precursor. En genes con intrones, el empalme crea moléculas maduras con exones concatenados; distintas decisiones de empalme generan isoformas. Las regiones UTR (untranslated regions) pueden participar en regulación, estabilidad y localización del ARN sin ser traducidas en aminoácidos. Los genes de ARN no codificante tampoco deben clasificarse por ausencia de una región codificante. La anotación de un gen, sus transcritos y cada CDS (coding sequence) responde a niveles diferentes de organización. El esquema anterior es un caso artificial de coordenadas, no una representación universal de estructura génica.
 
 ### 3. Coordenadas
-GFF3 usa extremos inclusivos, base 1; BED usa inicio base 0 y extremo exclusivo. Para $1\le a\le b$:
+Para características lineales no vacías, GFF3 usa posiciones enteras positivas con extremos inclusivos, base 1; BED usa inicio base 0 y extremo exclusivo. El conversor docente no es un parser de anotación universal: GFF3 representa sitios de longitud cero mediante una convención especial y puede describir características que cruzan el origen circular (véase [GFF3, columnas 4–5](https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md)). No aplicar sin esa semántica la fórmula de región lineal a dichos casos. Para $1\le a\le b$:
 
 $$
 [a,b]_{1}\longmapsto[a-1,b)_{0}.
