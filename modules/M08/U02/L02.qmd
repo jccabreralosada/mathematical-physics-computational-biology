@@ -111,6 +111,8 @@ $$
 P(D\ge k)=1-e^{-c}\sum_{d=0}^{k-1}\frac{c^d}{d!}.
 $$
 
+En cómputo, evaluar directamente potencias y factoriales grandes puede desbordar, y restar una CDF casi unitaria pierde precisión en la cola. El código docente usa recurrencias de probabilidades desde el extremo de la cola, con logaritmos y log-gamma para el término inicial; para $k=1$ usa `-expm1(-c)`. Rechaza medias no finitas y umbrales no enteros. Para validación numérica especializada, véase [la función de supervivencia de Poisson de SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.poisson.html), `sf(k-1,c)`; no es dependencia de la práctica local. Las aproximaciones numéricas no sustituyen las hipótesis del modelo.
+
 Para $c=3$, el umbral 1 da $1-e^{-3}\approx0{,}9502$; el umbral 2 da $1-4e^{-3}\approx0{,}8009$. En el tercero se añade el término $9/2$ a la suma acumulada, y la amplitud baja aproximadamente a 0,5768. Observa en la figura que exigir más observaciones disminuye la fracción cubierta, manteniendo fija la media.
 
 Para $c=0$ la amplitud esperada es cero para cualquier umbral positivo. A profundidad media creciente, las curvas tienden a uno, pero describen un modelo sin sesgo. No modelan composición GC, límites lineales, amplificación desigual ni mapeabilidad variable.

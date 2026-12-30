@@ -2,12 +2,23 @@
 from dataclasses import dataclass
 from collections import Counter
 from hashlib import sha256
-from math import exp, factorial
+from math import exp, expm1, isfinite, lgamma, log
+from numbers import Integral, Real
 import json
 import random
 import re
 import argparse
 from pathlib import Path
+
+def _integer(value):
+    """Counts, base indices and Phred codes are integers, not booleans."""
+    return isinstance(value, Integral) and not isinstance(value, bool)
+
+def _finite_real(value):
+    try:
+        return isinstance(value, Real) and not isinstance(value, bool) and isfinite(value)
+    except (TypeError, OverflowError):
+        return False
 
 @dataclass(frozen=True)
 class Read:
@@ -17,7 +28,7 @@ class Read:
     def __post_init__(self):
         if not self.name or any(c.isspace() for c in self.name) or not self.seq or any(c not in 'ACGTN' for c in self.seq):
             raise ValueError('Invalid artificial read')
-        if len(self.q) != len(self.seq) or any(not isinstance(q,int) or not 0<=q<=93 for q in self.q):
+        if len(self.q) != len(self.seq) or any(not _integer(q) or not 0<=q<=93 for q in self.q):
             raise ValueError('Invalid Phred qualities')
 def parse_fastq(text):
     lines=text.splitlines()
@@ -32,29 +43,53 @@ def parse_fastq(text):
 def fastq(reads):
     return ''.join(f'@{r.name}\n{r.seq}\n+\n'+''.join(chr(q+33) for q in r.q)+'\n' for r in reads)
 def selected_fraction(p,ra,rb):
-    if not all(0<=v<=1 for v in (p,ra,rb)) or p*ra+(1-p)*rb==0: raise ValueError('Invalid selection')
+    if not all(_finite_real(v) and 0<=v<=1 for v in (p,ra,rb)) or p*ra+(1-p)*rb==0: raise ValueError('Invalid selection')
     return p*ra/(p*ra+(1-p)*rb)
 def majority_error(p):
-    if not 0<=p<=1: raise ValueError('Invalid probability')
+    if not _finite_real(p) or not 0<=p<=1: raise ValueError('Invalid probability')
     return 3*p*p*(1-p)+p**3
 def pair_geometry(f,l1,l2):
-    if not (0<l1<=f and 0<l2<=f): raise ValueError('Invalid fragment')
+    if not all(_integer(v) for v in (f,l1,l2)) or not (0<l1<=f and 0<l2<=f): raise ValueError('Invalid fragment')
     o=max(0,l1+l2-f)
     return {'overlap':o,'observed':l1+l2-o,'unobserved':f-l1-l2+o}
 def n50(lengths):
-    if not lengths or any(v<=0 for v in lengths): raise ValueError('Invalid lengths')
+    if not lengths or any(not _integer(v) or v<=0 for v in lengths): raise ValueError('Invalid lengths')
     s=0; total=sum(lengths)
     for l in sorted(lengths,reverse=True):
         s+=l
         if 2*s>=total: return l
 def poisson_breadth(c,k=1):
-    if c<0 or not isinstance(k,int) or k<1: raise ValueError('Invalid coverage')
-    return max(0,min(1,1-exp(-c)*sum(c**j/factorial(j) for j in range(k))))
+    if not _finite_real(c) or c<0 or not _integer(k) or k<1:
+        raise ValueError('Invalid coverage')
+    # Avoid powers/factorials and subtraction of a nearly unit CDF.
+    if c==0:return 0.0
+    if k==1:return -expm1(-c)
+    if k<=c:
+        j=k-1
+        term=exp(j*log(c)-c-lgamma(j+1))
+        lower=term
+        while j>0:
+            term*=j/c
+            j-=1
+            updated=lower+term
+            if updated==lower:break
+            lower=updated
+        return min(1.0,max(0.0,1-lower))
+    j=k
+    term=exp(j*log(c)-c-lgamma(j+1))
+    upper=term
+    while term:
+        j+=1
+        term*=c/j
+        updated=upper+term
+        if updated==upper:break
+        upper=updated
+    return min(1.0,max(0.0,upper))
 def depth_stats(depth):
-    if not depth or any(d<0 for d in depth): raise ValueError('Invalid depth')
+    if not depth or any(not _integer(d) or d<0 for d in depth): raise ValueError('Invalid depth')
     return {'mean':sum(depth)/len(depth),'breadth1':sum(d>=1 for d in depth)/len(depth),'breadth2':sum(d>=2 for d in depth)/len(depth),'depth':depth}
 def circular_depth(g,n,l,seed=42):
-    if not (g>0 and 0<l<=g and n>=0): raise ValueError('Invalid dimensions')
+    if not all(_integer(v) for v in (g,n,l)) or not (g>0 and 0<l<=g and n>=0): raise ValueError('Invalid dimensions')
     rng=random.Random(seed);d=[0]*g
     for _ in range(n):
         s=rng.randrange(g)
@@ -71,7 +106,7 @@ def qc(reads):
             'expected_errors':sum(10**(-v/10) for v in q),'gc_known':sum(c in 'GC' for c in s)/known if known else None,
             'n_fraction':s.count('N')/len(s) if s else None,'positions':positions}
 def trim(read,suffix='',min_tail_q=0,min_len=1):
-    if min_len<1 or not 0<=min_tail_q<=93 or any(c not in 'ACGT' for c in suffix):raise ValueError('Invalid policy')
+    if not _integer(min_len) or min_len<1 or not _integer(min_tail_q) or not 0<=min_tail_q<=93 or any(c not in 'ACGT' for c in suffix):raise ValueError('Invalid policy')
     end=len(read.seq)
     if suffix and read.seq.endswith(suffix):end-=len(suffix)
     while end and read.q[end-1]<min_tail_q:end-=1
@@ -94,7 +129,7 @@ def hits(ref,seq):
     if 'N' in seq:return []
     return [(i,strand) for strand,query in (('+',seq),('-',revcomp(seq))) for i in range(len(ref)-len(query)+1) if ref[i:i+len(query)]==query]
 def cigar_positions(pos,cigar):
-    if pos<1:raise ValueError('POS is 1-based')
+    if not _integer(pos) or pos<1:raise ValueError('POS is a positive 1-based integer')
     ops=re.findall(r'([1-9][0-9]*)([MIDNSHP=X])',cigar)
     if not ops or ''.join(a+b for a,b in ops)!=cigar:raise ValueError('Invalid CIGAR')
     r=pos-1;q=0;observed=[]
@@ -103,6 +138,7 @@ def cigar_positions(pos,cigar):
         if op in 'M=X':observed.extend(range(r,r+a))
         if op in 'MDN=X':r+=a
         if op in 'MIS=X':q+=a
+    if r==pos-1:raise ValueError('Mapped teaching interval must consume reference')
     return {'bed':(pos-1,r),'query':q,'observed':observed}
 REF='ACGTTAGGCTACCATGGAATAGGCTGCTTAC'
 READS=[Read('clean','ACGTT',(35,)*5),Read('adapter','ACCATGCCC',(35,)*9),
