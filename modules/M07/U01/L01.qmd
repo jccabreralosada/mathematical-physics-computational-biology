@@ -67,7 +67,7 @@ grep -c '^>' ejemplo.fa
 grep '^>' ejemplo.fa | cut -c2-
 ```
 
-El ancla ^ de una expresión regular exige inicio de línea; no representa exponenciación en este contexto. pipefail hace que una etapa fallida del flujo produzca estado no cero, incluso si la última termina bien. grep devuelve 1 cuando no encuentra coincidencias, y 2 ante un error habitual de ejecución o lectura. Un archivo vacío y uno inexistente no deben convertirse indistintamente en cero registros.
+El ancla ^ de una expresión regular exige inicio de línea; no representa exponenciación en este contexto. pipefail hace que una etapa fallida del flujo produzca estado no cero, incluso si la última termina bien. grep devuelve 1 cuando no encuentra coincidencias, y 2 ante un error habitual de ejecución o lectura. Un archivo vacío y uno inexistente no deben convertirse indistintamente en cero registros. Para este uso sin `-q`, distinguir el estado 1 (ausencia de coincidencias) del error; `pipefail` no distingue su semántica ni sustituye ese tratamiento explícito. Véanse [@bash_manual, secs. 3.2.3 y 4.3.1] y el [manual GNU grep, sec. 2.3](https://www.gnu.org/software/grep/manual/html_node/Exit-Status.html).
 
 ### 4. Filtrar sin cambiar semántica
 

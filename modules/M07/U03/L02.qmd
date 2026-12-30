@@ -40,7 +40,7 @@ No todo problema bioinformático es una cadena de ADN. Espectrometría de masas 
 
 ### 2. mzML
 
-mzML (mass spectrometry markup language, formato XML de espectrometría de masas) puede representar espectros, cromatogramas, metadatos e instrumentos mediante vocabulario controlado. Un espectro contiene pares m/z (razón masa/carga) e intensidad; cromatograma relaciona señal con tiempo. MS1 registra iones antes de su fragmentación; MS2 registra productos de fragmentación de precursores seleccionados según método. m/z depende de masa y estado de carga; no es automáticamente masa neutra. Las intensidades dependen del instrumento y procesamiento. mzML registra arreglos binarios codificados y sus metadatos en XML; no supongas que son texto numérico. Un pico no implica automáticamente identificación molecular.
+mzML (mass spectrometry markup language, formato XML de espectrometría de masas) puede representar espectros, cromatogramas, metadatos e instrumentos mediante vocabulario controlado. Un espectro contiene pares m/z (razón masa/carga) e intensidad; cromatograma relaciona señal con tiempo. MS1 registra iones antes de su fragmentación; MS2 registra productos de fragmentación de precursores seleccionados según método. m/z depende de masa y estado de carga; no es automáticamente masa neutra. Las intensidades dependen del instrumento y procesamiento. mzML registra arreglos binarios codificados y sus metadatos en XML; no supongas que son texto numérico. Un pico no implica automáticamente identificación molecular. La estructura y el vocabulario se describen en [@martens2011mzml, fig. 1 y descripción del formato; @mzml_specs].
 
 ![Ejemplos de espectro, matriz anotada y árbol con ramas.](../../../assets/m07/l06.png){fig-alt="Ejemplos de espectro, matriz anotada y árbol con ramas."}
 
@@ -58,11 +58,11 @@ Una diferencia de 0,001 respecto a 500 es 2 ppm. No deducir identidad solo por e
 
 ### 4. H5AD
 
-H5AD almacena AnnData mediante HDF5 (Hierarchical Data Format 5, estructura jerárquica binaria). X tiene observaciones por variables; obs y var contienen anotaciones, layers matrices del mismo tamaño, obsm representaciones por observación. Preservar conteos, tipos, categorías y etiquetas. Una matriz con forma correcta puede tener metadatos desordenados. X puede ser dispersa o densa; la representación dispersa guarda principalmente entradas no nulas e índices (puede contener ceros explícitos), sin cambiar el significado de los ceros. `raw` conserva una representación anterior de X y var, no garantiza conteos brutos. Documenta el contenido de cada capa.
+H5AD almacena AnnData mediante HDF5 (Hierarchical Data Format 5, estructura jerárquica binaria). X tiene observaciones por variables; obs y var contienen anotaciones, layers matrices del mismo tamaño, obsm representaciones por observación. Preservar conteos, tipos, categorías y etiquetas. Una matriz con forma correcta puede tener metadatos desordenados. X puede ser dispersa o densa; la representación dispersa guarda principalmente entradas no nulas e índices (puede contener ceros explícitos), sin cambiar el significado de los ceros. `raw` conserva una representación anterior de X y var, no garantiza conteos brutos. Documenta el contenido de cada capa. Véase AnnData, apartados Notes y atributos [@anndata_docs], y la [especificación de almacenamiento](https://anndata.scverse.org/en/stable/fileformat-prose.html).
 
 ### 5. Newick
 
-Newick expresa topología de árbol mediante paréntesis anidados, comas, etiquetas y punto y coma final. Ejemplo `((A:0.1,B:0.2):0.3,C:0.4);` describe A y B como vecinos en ese agrupamiento; números tras dos puntos son longitudes de ramas. La unidad depende del método (p. ej., sustituciones por sitio), no necesariamente años. El orden de hermanos no cambia topología. El texto por sí solo no siempre especifica la interpretación enraizada.
+Newick expresa topología de árbol mediante paréntesis anidados, comas, etiquetas y punto y coma final. Ejemplo `((A:0.1,B:0.2):0.3,C:0.4);` describe A y B como vecinos en ese agrupamiento; números tras dos puntos son longitudes de ramas. La unidad depende del método (p. ej., sustituciones por sitio), no necesariamente años. El orden de hermanos no cambia topología. El texto por sí solo no siempre especifica la interpretación enraizada (Newick, apartado Introduction [@newick_specs]).
 
 ### 6. Cálculos
 
