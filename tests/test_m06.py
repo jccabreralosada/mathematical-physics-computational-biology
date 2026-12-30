@@ -93,7 +93,12 @@ class TestM06Scientific(unittest.TestCase):
     def test_normalize(self):
         m=self.m;q=m.normalize_counts([[10,30],[20,60]])
         self.assertTrue(m.np.allclose(q.sum(axis=1),1e6));self.assertTrue(m.np.allclose(q[0],q[1]))
-        for bad in [[[0,0]],[[1,-1]],[[float("nan"),1]]]:
+        large = m.normalize_counts([[2e302,1e302]])
+        self.assertTrue(m.np.isfinite(large).all())
+        self.assertTrue(m.np.allclose(large, [[2e6/3,1e6/3]]))
+        self.assertTrue(m.np.allclose(large.sum(axis=1),1e6))
+        for bad in [[[0,0]],[[1,-1]],[[float("nan"),1]],
+                    [[float("inf"),1]],[[1.2e308,1.2e308]]]:
             with self.assertRaises(ValueError):m.normalize_counts(bad)
     def test_gc(self):
         m=self.m

@@ -43,10 +43,13 @@ def normalize_counts(x):
     x = np.asarray(x, dtype=float)
     if x.ndim != 2 or not np.isfinite(x).all() or (x < 0).any():
         raise ValueError("Expected finite nonnegative 2D counts")
-    totals = x.sum(axis=1, keepdims=True)
+    with np.errstate(over="ignore"):
+        totals = x.sum(axis=1, keepdims=True)
+    if not np.isfinite(totals).all():
+        raise ValueError("Library total outside finite float range")
     if (totals <= 0).any():
         raise ValueError("Zero library")
-    return 1e6 * x / totals
+    return (x / totals) * 1e6
 
 def gc_bounds(seq):
     seq = seq.upper()
