@@ -1,6 +1,7 @@
 import unittest
 from math import log, log1p, isfinite
 from collections import Counter
+from fractions import Fraction
 from labs.M09 import model as g
 
 class M09DomainTests(unittest.TestCase):
@@ -47,3 +48,5 @@ class M09DomainTests(unittest.TestCase):
         self.assertEqual(g.p_distance('ANR-','ATGA'),0)
         self.assertEqual(g.nx([2**53,2**53,1]),2**53)
         self.assertIsNone(g.nx([2**53],genome_size=2**54+1))
+        self.assertEqual(g.nx([1],Fraction(1,10),10),1)
+        self.assertIsNone(g.nx([1],.1,10))

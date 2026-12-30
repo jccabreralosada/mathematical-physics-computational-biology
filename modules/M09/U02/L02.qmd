@@ -53,7 +53,7 @@ $$
 j=\min\left\{r:\sum_{i=1}^{r}l_i\ge \frac{T}{2}\right\}.
 $$
 
-Entonces N50 es $l_j$ y L50 es $j$. Sustituir T por tamaño genómico estimado define NG50. El mínimo existe para N50 porque la suma final es T. En el código docente las longitudes son conteos enteros de bases, incluido el tamaño externo; si se expresan inicialmente en kilobases, convertir a bases antes del cálculo. Comparar acumulado y umbral sin redondear a un conteo fraccionario; el modelo trabaja con fracciones en (0,1], no reproduce todas las opciones de QUAST (manual, sección 3: Nx/NGx).
+Entonces N50 es $l_j$ y L50 es $j$. Sustituir T por tamaño genómico estimado define NG50. El mínimo existe para N50 porque la suma final es T. En el código docente las longitudes son conteos enteros de bases, incluido el tamaño externo; si se expresan inicialmente en kilobases, convertir a bases antes del cálculo. Comparar acumulado y umbral sin redondear a un conteo fraccionario; el modelo trabaja con fracciones en (0,1]; para un porcentaje decimal exacto usar, por ejemplo, `Fraction(1,10)` para 10 %, ya que un literal de punto flotante representa una aproximación binaria. No reproduce todas las opciones de QUAST (manual, sección 3: Nx/NGx).
 
 ### 4. Ejemplo cuantitativo
 Para 8, 5 y 3 unidades, T=16, mitad 8: N50=8 y L50=1. Si tamaño externo es 20, mitad 10: NG50=5. Una duplicación artificial de un contig puede mejorar alguna métrica de continuidad sin mejorar representación.
