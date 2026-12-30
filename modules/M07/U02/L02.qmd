@@ -40,7 +40,7 @@ Una anotación genómica asocia un elemento (gen, exón, transcrito) a una regi�
 
 ### 2. Dos convenciones
 
-BED (Browser Extensible Data) usa inicio basado en cero e intervalo semiabierto: extremo final excluido. GFF3 (Generic Feature Format) y GTF (Gene Transfer Format) representan posiciones basadas en uno, ambos extremos incluidos. Ejemplo: bases 3, 4, 5 en referencia de diez bases corresponden a BED [2,5) y GFF 3–5. La hebra negativa cambia orientación biológica, no la regla de ordenar inicio y fin.
+BED (Browser Extensible Data) usa inicio basado en cero e intervalo semiabierto: extremo final excluido. GFF3 (Generic Feature Format) y GTF (Gene Transfer Format) representan posiciones basadas en uno, ambos extremos incluidos. Ejemplo: bases 3, 4, 5 en referencia de diez bases corresponden a BED [2,5) y GFF 3–5. La hebra negativa cambia orientación biológica, no la regla de ordenar inicio y fin. Véanse BEDv1, secs. 1.3 y 1.5, en [@hts_specs], y las columnas 4–5 de GFF3 [@gff_specs].
 
 ![Coordenadas de una misma región en BED y GFF, con límites explícitos.](../../../assets/m07/l04.png){fig-alt="Coordenadas de una misma región en BED y GFF, con límites explícitos."}
 
@@ -54,7 +54,7 @@ $$
 \ell=b-a+1=b-(a-1).
 $$
 
-La transformación inversa para un BED no vacío $[s,e)$ es $[s+1,e]$. Un intervalo BED vacío no tiene equivalencia como región GFF inclusiva no vacía. GFF3 admite una convención especial para características de longitud cero (sitio inmediatamente después de la base indicada, inicio igual a fin); no aplicar automáticamente la conversión de región a tales sitios de inserción.
+La transformación inversa para un BED no vacío $[s,e)$ es $[s+1,e]$. Un intervalo BED vacío no tiene equivalencia como región GFF inclusiva no vacía. GFF3 admite una convención especial para características de longitud cero (sitio inmediatamente después de la base indicada, inicio igual a fin); no aplicar automáticamente la conversión de región a tales sitios de inserción. Las fórmulas aquí suponen intervalos lineales; GFF3 también contempla características que cruzan el origen de una referencia circular, que requieren tratamiento específico de esa referencia [@gff_specs, columnas 4 y 5].
 
 ### 4. Intersección
 
@@ -68,7 +68,7 @@ Derivación: el inicio común debe estar después de ambos inicios y el fin ante
 
 ### 5. Campos y jerarquía
 
-BED mínimo: contig, chromStart y chromEnd. GFF3 incluye nueve columnas, entre ellas origen, tipo, inicio, fin, puntuación, hebra, fase y atributos. ID y Parent conectan entidades. GTF usa atributos como `gene_id` y `transcript_id`; no tratar sintaxis GTF y GFF3 como intercambiable. La fase de CDS (coding sequence, secuencia codificante) vale 0, 1 o 2 e indica cuántas bases desde el comienzo biológico del segmento se pasan para llegar al siguiente codón completo; en hebra negativa se cuenta desde el extremo de coordenada mayor. No es el resto de dividir la coordenada genómica por tres, ni significa eliminar esas bases de un CDS concatenado.
+BED mínimo: contig, chromStart y chromEnd. GFF3 incluye nueve columnas, entre ellas origen, tipo, inicio, fin, puntuación, hebra, fase y atributos. ID y Parent conectan entidades. GTF usa atributos como `gene_id` y `transcript_id`; no tratar sintaxis GTF y GFF3 como intercambiable. La fase de CDS (coding sequence, secuencia codificante) vale 0, 1 o 2 e indica cuántas bases desde el comienzo biológico del segmento se pasan para llegar al siguiente codón completo; en hebra negativa se cuenta desde el extremo de coordenada mayor. No es el resto de dividir la coordenada genómica por tres, ni significa eliminar esas bases de un CDS concatenado. Localizadores: GFF3, columnas 8–9 [@gff_specs]; GTF/GFF, descripción de campos y atributos [@ensembl_format].
 
 ### 6. Ejemplo con código
 

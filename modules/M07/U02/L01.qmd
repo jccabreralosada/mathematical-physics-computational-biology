@@ -63,7 +63,7 @@ $$
 Q=-10\log_{10}p,\qquad p=10^{-Q/10}.
 $$
 
-Q20 corresponde a 0,01 y Q30 a 0,001. Para Phred+33 se obtiene Q restando 33 al código ASCII del carácter. I tiene código 73, por eso Q40. No deducir calibración real solo del carácter.
+Q20 corresponde a 0,01 y Q30 a 0,001. Para Phred+33 se obtiene Q restando 33 al código ASCII del carácter. I tiene código 73, por eso Q40. No deducir calibración real solo del carácter. La codificación Sanger Phred+33 y su diferencia respecto de variantes históricas se documentan en [@fastq_paper, tabla 1 y sección Sanger FASTQ format].
 
 ### 4. Error esperado
 
@@ -87,7 +87,7 @@ Para ACGNN, vale dos tercios si se excluyen ambiguas. Sobre longitud total la fr
 
 ### 6. Implementación
 
-El laboratorio utiliza parser FASTA y FASTQ propios para entradas pequeñas: comprueba encabezados únicos, alfabeto, caracteres y longitudes. Una biblioteca como Biopython se recomienda para formatos más generales. Una lectura vacía o calidad desigual se rechaza. Nunca corregir símbolos silenciosamente.
+El laboratorio utiliza parser FASTA y FASTQ propios para entradas pequeñas: comprueba encabezados únicos, alfabeto, caracteres y longitudes. Una biblioteca como Biopython se recomienda para formatos más generales (documentación de SeqIO, sección Parsing or Reading Sequences [@biopython_docs]). Una lectura vacía o calidad desigual se rechaza. Nunca corregir símbolos silenciosamente.
 
 ## Nivel avanzado
 
