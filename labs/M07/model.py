@@ -1,7 +1,8 @@
 """Original small, offline examples; not production parsers or clinical tools."""
 from dataclasses import dataclass
 from collections import Counter
-from math import log2, log, sqrt, prod
+from math import log2, log, sqrt, prod, isfinite, dist, hypot
+from numbers import Real
 from hashlib import sha256
 import itertools
 import json
@@ -64,16 +65,21 @@ def gc_summary(s):
     s=sequence(s); c=Counter(s); g=c['G']+c['C']; n=len(s)-c['N']
     return {'known':g/n if n else None,'bounds':(g/len(s),(g+c['N'])/len(s))}
 
+def _integer_coordinates(*values):
+    # Indices of discrete bases, not real-valued positions or booleans.
+    return all(type(v) is int for v in values)
+
 def gff_to_bed(a,b):
-    if not isinstance(a,int) or not isinstance(b,int) or not 1<=a<=b: raise ValueError("Invalid GFF interval")
+    if not _integer_coordinates(a,b) or not 1<=a<=b: raise ValueError("Invalid GFF interval")
     return a-1,b
 
 def bed_to_gff(s,e):
-    if not 0<=s<e: raise ValueError("Invalid nonempty BED interval")
+    if not _integer_coordinates(s,e) or not 0<=s<e: raise ValueError("Invalid nonempty BED interval")
     return s+1,e
 
 def overlap(a,b):
-    if any(not 0<=s<=e for s,e in (a,b)): raise ValueError("Invalid BED")
+    if any(not _integer_coordinates(s,e) or not 0<=s<=e for s,e in (a,b)):
+        raise ValueError("Invalid BED")
     return max(0,min(a[1],b[1])-max(a[0],b[0]))
 
 def union_overlap(query, intervals):
@@ -104,7 +110,8 @@ def cigar_consumption(cigar):
 
 def sam_interval(pos,cigar):
     _,r=cigar_consumption(cigar)
-    if pos<1 or r<1: raise ValueError("Requires mapped nonempty reference span")
+    if not _integer_coordinates(pos) or pos<1 or r<1:
+        raise ValueError("Requires integer mapped position and nonempty reference span")
     return pos-1,pos-1+r
 
 def ppm(obs,ref):
@@ -255,13 +262,23 @@ def scaled_forward(obs,pi=PI,trans=TRANS,emit=EMIT):
 
 def rmsd(a,b):
     if not a or len(a)!=len(b) or any(len(x)!=3 for x in [*a,*b]): raise ValueError("3D correspondence required")
-    return sqrt(sum(sum((x-y)**2 for x,y in zip(r,s)) for r,s in zip(a,b))/len(a))
+    try:
+        if any(isinstance(v,bool) or not isinstance(v,Real) or not isfinite(v)
+               for r in [*a,*b] for v in r):
+            raise ValueError("Finite real 3D coordinates required")
+        # Normalize distances before taking their norm; avoids squaring large coordinates.
+        result=hypot(*(dist(r,s)/sqrt(len(a)) for r,s in zip(a,b)))
+    except (OverflowError,TypeError) as exc:
+        raise ValueError("Coordinates outside finite numeric range") from exc
+    if not isfinite(result):
+        raise ValueError("RMSD outside finite numeric range")
+    return result
 
 def centered_rmsd(a,b):
     """Translation-only optimal RMSD with correspondence fixed."""
-    rmsd(a,b)  # validate shape
+    rmsd(a,b)  # validate correspondence and finite coordinates
     def center(points):
-        mean=[sum(r[j] for r in points)/len(points) for j in range(3)]
+        mean=[sum(r[j]/len(points) for r in points) for j in range(3)]
         return [tuple(v-c for v,c in zip(r,mean)) for r in points]
     return rmsd(center(a),center(b))
 

@@ -54,7 +54,7 @@ QNAME es nombre; FLAG campo de bits (banderas combinables), RNAME referencia, PO
 
 ### 3. CIGAR y coordenadas
 
-CIGAR (Compact Idiosyncratic Gapped Alignment Report) describe longitudes y operaciones. M consume lectura y referencia (puede incluir discrepancias); = coincidencia exacta y X discrepancia; I consume lectura, D y N referencia; S consume lectura (recorte suave); H y P no consumen ninguna. En 3M1I2M1D2M se consumen ocho bases de lectura y ocho de referencia. Si POS=10, BED [9,17). N puede indicar región saltada en alineamientos de ARN. Desglosa el ejemplo de la figura; los intervalos son BED y los índices de lectura comienzan en cero.
+CIGAR (Compact Idiosyncratic Gapped Alignment Report) describe longitudes y operaciones. M consume lectura y referencia (puede incluir discrepancias); = coincidencia exacta y X discrepancia; I consume lectura, D y N referencia; S consume lectura (recorte suave); H y P no consumen ninguna. En 3M1I2M1D2M se consumen ocho bases de lectura y ocho de referencia. Si POS=10, BED [9,17). POS de un alineamiento mapeado debe ser un entero positivo y el tramo de referencia no vacío; no redondear posiciones fraccionarias ni interpretar POS=0 como intervalo mapeado. N puede indicar región saltada en alineamientos de ARN. Desglosa el ejemplo de la figura; los intervalos son BED y los índices de lectura comienzan en cero.
 
 | Operación | Lectura | Referencia |
 |---|---|---|
