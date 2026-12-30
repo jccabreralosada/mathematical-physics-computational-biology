@@ -23,6 +23,21 @@ class M07Tests(unittest.TestCase):
         self.assertAlmostEqual(m.ppm(500.001,500),2)
         self.assertTrue(m.validate_axes([[1,2],[3,4]],['s1','s2'],['g1','g2']))
         self.assertFalse(m.validate_axes([[1,2],[3,4]],['s1','s1'],['g1','g2']))
+    def test_discrete_coordinates_and_finite_geometry(self):
+        for bad in (4.25, True, float("inf"), float("nan")):
+            with self.assertRaises(ValueError): m.gff_to_bed(bad,7)
+            with self.assertRaises(ValueError): m.bed_to_gff(bad,7)
+            with self.assertRaises(ValueError): m.overlap((bad,7),(3,9))
+            with self.assertRaises(ValueError): m.sam_interval(bad,"5M")
+        self.assertEqual(m.gff_to_bed(8,8),(7,8))
+        self.assertEqual(m.sam_interval(8,"5M"),(7,12))
+        self.assertEqual(m.overlap((4,4),(3,9)),0)
+        for bad in (float("inf"), float("nan"), "?", True):
+            with self.assertRaises(ValueError): m.rmsd([(1,2,3)],[(1,bad,3)])
+            with self.assertRaises(ValueError): m.centered_rmsd([(1,2,3)],[(1,bad,3)])
+        self.assertEqual(m.rmsd([(0,0,0)],[(1e200,0,0)]),1e200)
+        with self.assertRaises(ValueError): m.rmsd([(1e308,0,0)],[(-1e308,0,0)])
+
     def test_controlled_formats(self):
         self.assertEqual(m.parse_fastq('@r\nAC\n+\n@+')['r'][1],[31,10])
         self.assertAlmostEqual(m.expected_errors([10,30]),.101)

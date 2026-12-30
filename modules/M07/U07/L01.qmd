@@ -93,7 +93,7 @@ Para una rotación dada, el único mínimo en traslación es $t=\bar s-R\bar r$.
 
 ### 7. Control de datos
 
-En una superposición estructural, comprobar residuos correspondientes, cadenas, inserciones, átomos faltantes y unidades. No rellenar coordenadas ausentes con cero. Un RMSD pequeño sobre tres residuos no demuestra igualdad de dominios; reportar cobertura y distribución local de diferencias.
+En una superposición estructural, comprobar residuos correspondientes, cadenas, inserciones, átomos faltantes y unidades. No rellenar coordenadas ausentes con cero. Las coordenadas utilizadas deben ser reales y finitas; un NaN o infinito no representa una distancia válida. El cálculo docente rechaza esos valores y también resultados fuera del rango numérico finito; en su lugar, documenta y justifica la selección de pares válidos, la cobertura y las unidades. Un RMSD pequeño sobre tres residuos no demuestra igualdad de dominios; reportar cobertura y distribución local de diferencias.
 
 ### 8. Aplicación biológica
 

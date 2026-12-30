@@ -75,7 +75,7 @@ BED mínimo: contig, chromStart y chromEnd. GFF3 incluye nueve columnas, entre e
 
 ```python
 def gff_to_bed(a,b):
-    if not 1 <= a <= b:
+    if type(a) is not int or type(b) is not int or not 1 <= a <= b:
         raise ValueError('invalid interval')
     return a-1,b
 assert gff_to_bed(3,5) == (2,5)
@@ -87,7 +87,7 @@ Al cruzar intervalos, exige referencia y contig iguales; declara si se exige heb
 
 ### 7. Validación
 
-Controlar longitudes, contig existente, final dentro de la referencia, orientación y duplicados. Una región con igual coordenada en ensamblajes distintos no necesariamente representa la misma región; conversiones de ensamblaje requieren mapeo con evidencia, no sumar un desplazamiento fijo.
+Controlar longitudes, contig existente, final dentro de la referencia, orientación y duplicados. Los límites son índices enteros de bases: el código docente rechaza valores fraccionarios, booleanos y no finitos (sin redondear ni truncar silenciosamente). Un intervalo BED vacío tiene longitud cero; su conversión a un intervalo cerrado GFF no está definida en este ejemplo. Una región con igual coordenada en ensamblajes distintos no necesariamente representa la misma región; conversiones de ensamblaje requieren mapeo con evidencia, no sumar un desplazamiento fijo.
 
 ### 8. Aplicación biológica
 
