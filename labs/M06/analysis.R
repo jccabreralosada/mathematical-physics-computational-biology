@@ -21,9 +21,22 @@ stopifnot(nrow(joined)==4L)
 A <- matrix(c(2,1,1,3),nrow=2)
 stopifnot(isTRUE(all.equal(as.vector(solve(A,c(5,5))),c(2,1))))
 stopifnot(abs(integrate(function(t)t^2,0,1)$value-1/3)<1e-10)
+normalize_counts <- function(x) {
+  stopifnot(is.matrix(x), is.numeric(x), all(is.finite(x)), all(x>=0))
+  totals <- rowSums(x)
+  stopifnot(all(is.finite(totals)), all(totals>0))
+  sweep(x,1,totals,"/")*1e6
+}
 counts <- matrix(c(10,20,30,60),nrow=2)
-q <- sweep(counts,1,rowSums(counts),"/")*1e6
+q <- normalize_counts(counts)
 stopifnot(all(abs(rowSums(q)-1e6)<1e-8))
+large <- normalize_counts(matrix(c(2e302,1e302),nrow=1))
+stopifnot(all(is.finite(large)),
+          isTRUE(all.equal(as.vector(large),c(2e6/3,1e6/3))),
+          abs(sum(large)-1e6)<1e-8)
+for (bad in list(c(0,0),c(1,-1),c(NA_real_,1),c(Inf,1),c(1.2e308,1.2e308))) {
+  stopifnot(inherits(try(normalize_counts(matrix(bad,nrow=1)),silent=TRUE),"try-error"))
+}
 stopifnot(mean(c(2,4,NA),na.rm=TRUE)==3)
 S <- Matrix::Matrix(matrix(c(0,3,2,0,0,0),nrow=2),sparse=TRUE)
 stopifnot(all(Matrix::rowSums(S)==c(2,3)))
