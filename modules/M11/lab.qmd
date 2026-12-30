@@ -78,6 +78,27 @@ La regla acierta 720/720 perfiles no dañados ni mezclados retenidos, porque el 
 
 Por lote, el efecto T del fixture es +0,1169 y +0,1204; control técnico HOUSE2 en T: fracciones medias 0,1130 y 0,1763; proporción T 20/61 por sujeto en ambas condiciones. Con semilla 43 el efecto T es +0,1181 y los controles B/monocito cambian de signo. Son resultados descriptivos; conserva todas las sensibilidades, no sólo las más favorables.
 
+### Control de pérdida de donantes y persistencia de datos
+
+Un filtrado puede conservar algunas células de un donante y ninguna de otro. El reporte `donor_qc` incluye todos los donantes de entrada, incluso los de cero perfiles retenidos. Los efectos siguen siendo descriptivos y se calculan sólo para los grupos disponibles; no rellenar observaciones ausentes con ceros.
+
+~~~python
+from model import project
+base,*_ = project()
+assert base["input_donors"] == base["donors"] == 12
+strict,*_ = project(min_total=55)
+assert (strict["retained"], strict["donors"], strict["input_donors"]) == (33,11,12)
+assert len(strict["zero_retained_donors"]) == 1
+empty, rows, pb, props, effects = project(min_total=10000)
+assert empty["donors"] == 0 and empty["input_donors"] == 12
+assert empty["normal_accuracy"] is None and not rows and not pb and not props
+assert all(v is None for v in effects.values())
+~~~
+
+Con el umbral extremo se conservan cero conteos por una suma vacía; esto no significa que exista evidencia válida. No ejecutar PCA, vecinos ni contraste sin perfiles suficientes. Con umbral 55 la pérdida de un donante altera el soporte y el balance: antes de contrastar, verificar el diseño para cada etiqueta y registrar grupos sin datos.
+
+La [documentación AnnData, Notes y layers](https://anndata.scverse.org/en/stable/generated/anndata.AnnData.html) especifica los ejes de observaciones y variables y sus subconjuntos alineados. El notebook comprueba igualdad elemento a elemento de la capa de conteos después de la normalización, nombres y orden de ambos ejes, selección reordenada por ID, escritura y lectura temporal de H5AD, metadatos de donante y coordenadas UMAP. Conservar sólo la suma por gen no detectaría una permutación incorrecta de las células; se comprueba identidad y contenido, no sólo totales. No se exportan datos reales ni se confunde un H5AD válido con una anotación biológica validada.
+
 ### Entregable
 
 Informe con tabla QC por donante, PCA, panel de marcadores, proporciones por donante, validación de pseudobulk y análisis de sensibilidad. Registrar versiones, semilla, diseño y limitaciones. Criterios críticos: unidad experimental correcta, conteos crudos conservados, comparación por donante y etiquetas inciertas explícitas. PBMC 3k de Seurat/Scanpy es extensión pública orientativa; un único donante no permite inferencia entre condiciones.
