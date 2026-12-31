@@ -51,7 +51,7 @@ Para total positivo $s_i$ y escala $a$:
 $$
 y_{ig}=\log\left(1+a\frac{x_{ig}}{s_i}\right).
 $$
-Multiplicar todos los conteos por un factor positivo no cambia proporciones. Para (1,3) y escala 100, valores $\log(26)$ y $\log(76)$.
+Multiplicar todos los conteos por un factor positivo no cambia proporciones. Evalúa la razón antes de aplicar la escala o mediante cocientes exactos en ejemplos pequeños; multiplicar primero por una escala grande puede desbordar aunque el valor final sea finito. Para (1,3) y escala 100, valores $\log(26)$ y $\log(76)$.
 
 Supón un vector de conteos X por célula y total s fijo. Bajo modelo multinomial ideal, $E[X_g\mid s]=sp_g$ y $\operatorname{Var}(X_g\mid s)=sp_g(1-p_g)$. La proporción $X_g/s$ tiene varianza $p_g(1-p_g)/s$: menor profundidad produce más dispersión de proporciones aun si p no cambia. Los genes tienen covarianza negativa por la suma fija, no necesariamente regulación antagonista. Transformar después por logaritmo comprime valores grandes; la derivada de $\log(1+u)$ respecto de u es $1/(1+u)$, por lo que un incremento igual cambia menos la escala cuando u es grande. No garantiza varianza constante en todos los genes.
 

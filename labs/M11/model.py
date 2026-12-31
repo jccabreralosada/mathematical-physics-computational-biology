@@ -1,6 +1,7 @@
 """Synthetic PBMC teaching model. No real cell data or clinical inference."""
 from collections import defaultdict
-from math import exp, expm1, log1p, sqrt, isfinite
+from math import exp, expm1, log1p, sqrt, isfinite, fsum
+from fractions import Fraction
 from random import Random
 from statistics import mean
 from heapq import heappush, heappop
@@ -10,29 +11,60 @@ GENES=('CD3D','CD3E','MS4A1','CD79A','LST1','S100A8','SIM_EFFECT','HOUSE1','HOUS
 MARKERS={'T':(0,1),'B':(2,3),'Mono':(4,5)}
 TYPES=tuple(MARKERS)
 
+def finite_number(x):
+    """Real int/float inputs, excluding boolean measurements."""
+    try:
+        return type(x) in (int,float) and isfinite(x)
+    except OverflowError:
+        return False
+
+def checked_float(x):
+    try:
+        y=float(x)
+    except OverflowError as e:
+        raise ValueError('result outside finite float range') from e
+    if not isfinite(y):
+        raise ValueError('result outside finite float range')
+    return y
+
 def multiplet(lam):
-    if not isfinite(lam) or lam<=0: raise ValueError('positive rate required')
+    if not finite_number(lam) or lam<=0: raise ValueError('positive finite rate required')
+    # Series of 1 - lambda/expm1(lambda), avoiding subtracting nearly equal values.
+    if lam<1e-3: return lam*(.5-lam/12+lam**3/720)
     return 1-lam/expm1(lam) if lam<700 else 1.
 
 def umi_distinct(m,b):
     if type(m) is not int or type(b) is not int or m<0 or b<1: raise ValueError('invalid counts')
-    return b*(1-(1-1/b)**m)
+    if not m: return 0.
+    if b==1: return 1.
+    mf,bf=checked_float(m),checked_float(b)
+    return -bf*expm1(mf*log1p(-1/bf))
 
 def captured_proportions(proportions, capture):
     """Conditional type probabilities in an ideal capture model."""
-    if not proportions or len(proportions)!=len(capture) or any(not 0<=x<=1 for x in (*proportions,*capture)) or abs(sum(proportions)-1)>1e-10:
+    if not proportions or len(proportions)!=len(capture) or any(not finite_number(x) or not 0<=x<=1 for x in (*proportions,*capture)) or abs(fsum(proportions)-1)>1e-10:
         raise ValueError('valid proportions and capture probabilities required')
-    weights=[p*q for p,q in zip(proportions,capture)]
-    if sum(weights)==0: raise ValueError('no captured population')
-    return [w/sum(weights) for w in weights]
+    weights=[Fraction(p)*Fraction(q) for p,q in zip(proportions,capture)]
+    total=sum(weights)
+    if total==0: raise ValueError('no captured population')
+    return [float(w/total) for w in weights]
 
 def collision_probability(m,b):
-    """Probability of at least one collision for iid uniform UMI assignment."""
+    """Probability of any collision for iid uniform UMI assignment (small fixture)."""
     if type(m) is not int or type(b) is not int or m<0 or b<1:
         raise ValueError('invalid counts')
     if m>b: return 1.
-    from math import prod
-    return 1-prod(1-k/b for k in range(m))
+    if m<2: return 0.
+    # P(no collision) <= exp(-m(m-1)/(2b)); at exponent >=40
+    # the difference from 1 is below half a float ulp at 1.
+    if m*(m-1)>=80*b: return 1.
+    # For extremely rare collisions, the union bound S exceeds the exact
+    # probability by at most S**2/2 (Bonferroni for pair collisions).
+    # At S <= 2^-53 this approximation is within float relative resolution.
+    rare=Fraction(m*(m-1),2*b)
+    if rare<=Fraction(1,2**53): return float(rare)
+    if m>1_000_000: raise ValueError('collision teaching calculation exceeds 1000000 draws')
+    return -expm1(fsum(log1p(-k/b) for k in range(m)))
 
 def csr_arrays(matrix):
     """Canonical row-wise representation for a small dense count matrix."""
@@ -49,7 +81,7 @@ def csr_arrays(matrix):
 
 def ambient_profile(observed,ambient,rho):
     """Exact inversion under a known mixture; rejects impossible profiles."""
-    if not observed or len(observed)!=len(ambient) or not 0<=rho<1 or any(not 0<=x<=1 for x in (*observed,*ambient)) or any(abs(sum(x)-1)>1e-10 for x in (observed,ambient)):
+    if not observed or len(observed)!=len(ambient) or not finite_number(rho) or not 0<=rho<1 or any(not finite_number(x) or not 0<=x<=1 for x in (*observed,*ambient)) or any(abs(fsum(x)-1)>1e-10 for x in (observed,ambient)):
         raise ValueError('valid distributions and fraction required')
     result=[(p-rho*a)/(1-rho) for p,a in zip(observed,ambient)]
     if any(x< -1e-12 or x>1+1e-12 for x in result):
@@ -59,39 +91,47 @@ def ambient_profile(observed,ambient,rho):
 
 def gaussian_affinities(distances,sigma):
     """One normalized row of t-SNE high-dimensional affinities, no self."""
-    if not distances or not isfinite(sigma) or sigma<=0 or any(not isfinite(x) or x<0 for x in distances):
+    if not distances or not finite_number(sigma) or sigma<=0 or any(not finite_number(x) or x<0 for x in distances):
         raise ValueError('finite nonnegative distances and positive scale required')
-    logs=[-.5*(x/sigma)**2 for x in distances]
-    peak=max(logs); weights=[exp(x-peak) for x in logs]
-    return [w/sum(weights) for w in weights]
+    # Subtract the smallest squared distance before dividing. Exact represented
+    # rationals avoid squared overflow and preserve exact ties in this small row.
+    q=[Fraction(x) for x in distances]
+    low=min(q); den=2*Fraction(sigma)**2
+    gaps=[(x-low)*(x+low)/den for x in q]
+    weights=[0. if g>746 else exp(-float(g)) for g in gaps]
+    total=fsum(weights)
+    return [w/total for w in weights]
 
 def fuzzy_union(u,v):
-    if not (0<=u<=1 and 0<=v<=1): raise ValueError('memberships must be in [0,1]')
-    return u+v-u*v
+    if not (finite_number(u) and finite_number(v) and 0<=u<=1 and 0<=v<=1): raise ValueError('memberships must be in [0,1]')
+    return u+(1-u)*v
 
 def qc(row,mito=(9,)):
     if not row or any(type(x) is not int or x<0 for x in row): raise ValueError('nonnegative counts required')
-    if len(set(mito))!=len(mito) or any(not 0<=i<len(row) for i in mito): raise ValueError('mito indexes')
+    if len(set(mito))!=len(mito) or any(type(i) is not int or not 0<=i<len(row) for i in mito): raise ValueError('mito indexes')
     total=sum(row)
     return total,sum(x>0 for x in row),sum(row[i] for i in mito)/total if total else None
 
 def normalize(row,scale=10000):
     total,_,_=qc(row,())
-    if total==0 or not isfinite(scale) or scale<=0: raise ValueError('positive total and scale required')
-    return [log1p(scale*x/total) for x in row]
+    if total==0 or not finite_number(scale) or scale<=0: raise ValueError('positive total and scale required')
+    return [log1p(float(Fraction(scale)*x/total)) for x in row]
 
 def annotate(row,margin=0.6):
-    if len(row)!=len(GENES) or margin<0: raise ValueError('invalid profile')
+    if len(row)!=len(GENES) or not finite_number(margin) or margin<0: raise ValueError('invalid profile')
     values=normalize(row)
     scores=sorted(((mean(values[i] for i in inds),t) for t,inds in MARKERS.items()),reverse=True)
     gap=scores[0][0]-scores[1][0]
     return (scores[0][1] if gap>=margin and gap>0 else 'unknown'),gap
 
 def poisson(rng,lam):
+    if not finite_number(lam) or lam<0 or lam>700:
+        raise ValueError('Poisson product sampler requires 0 <= rate <= 700')
+    if lam==0: return 0
     p=1.; n=0; limit=exp(-lam)
-    while p>limit:
+    while True:
         n+=1; p*=rng.random()
-    return n-1
+        if p<=limit: return n-1
 
 def fixture(seed=42):
     rng=Random(seed); rows=[]
@@ -118,6 +158,8 @@ def fixture(seed=42):
     return rows
 
 def retain(row,min_total=12,max_mito=.25):
+    if type(min_total) is not int or min_total<0 or not finite_number(max_mito) or not 0<=max_mito<=1:
+        raise ValueError('invalid QC thresholds')
     total,_,mito=qc(row)
     return total>=min_total and mito is not None and mito<=max_mito
 
@@ -132,6 +174,7 @@ def pseudobulk(rows):
     return dict(acc)
 
 def modularity(edges,labels,gamma=1):
+    if not finite_number(gamma) or gamma<0: raise ValueError('nonnegative finite resolution required')
     degree=defaultdict(int); edges=[tuple(e) for e in edges]
     if not edges or len({frozenset(e) for e in edges})!=len(edges) or any(a==b or a not in labels or b not in labels for a,b in edges): raise ValueError('simple graph required')
     for a,b in edges: degree[a]+=1; degree[b]+=1
@@ -150,8 +193,8 @@ def proportion_summary(counts):
 
 def design_effect(m,rho):
     """Equal cluster sizes and nonnegative exchangeable intraclass correlation."""
-    if type(m) is not int or m<1 or not 0<=rho<=1: raise ValueError('invalid size or correlation')
-    return 1+(m-1)*rho
+    if type(m) is not int or m<1 or not finite_number(rho) or not 0<=rho<=1: raise ValueError('invalid size or correlation')
+    return checked_float(1+(m-1)*Fraction(rho))
 
 def annotation_metrics(total,accepted,correct):
     """Coverage, conditional accuracy (undefined if no labels), overall correct."""
@@ -163,7 +206,8 @@ def distances(edges,root,nodes=()):
     """Nonnegative undirected path costs, with optional explicit isolated nodes."""
     graph=defaultdict(list,{node:[] for node in nodes})
     for a,b,w in edges:
-        if not isfinite(w) or w<0:raise ValueError('nonnegative finite distances required')
+        if not finite_number(w) or w<0:raise ValueError('nonnegative finite distances required')
+        w=Fraction(w)
         graph[a].append((b,w));graph[b].append((a,w))
     if root not in graph: raise ValueError('root missing')
     d={a:float('inf') for a in graph};d[root]=0;counter=count();h=[(0,next(counter),root)]
@@ -172,30 +216,31 @@ def distances(edges,root,nodes=()):
         if x!=d[a]:continue
         for b,w in graph[a]:
             if x+w<d[b]:d[b]=x+w;heappush(h,(x+w,next(counter),b))
-    return d
+    return {a:checked_float(v) if v!=float('inf') else v for a,v in d.items()}
 
 def velocity_spliced(unspliced,spliced,beta,gamma):
     """One-gene ideal kinetic rate, not a fitted RNA velocity algorithm."""
-    if any(not isfinite(x) or x<0 for x in (unspliced,spliced,beta,gamma)):
+    if any(not finite_number(x) or x<0 for x in (unspliced,spliced,beta,gamma)):
         raise ValueError('nonnegative finite amounts and rates required')
-    return beta*unspliced-gamma*spliced
+    return checked_float(Fraction(beta)*Fraction(unspliced)-Fraction(gamma)*Fraction(spliced))
 
 def bound_fraction(ligand,kd):
     """Ideal one-to-one occupancy for free ligand and positive dissociation constant."""
-    if not isfinite(ligand) or ligand<0 or not isfinite(kd) or kd<=0:
+    if not finite_number(ligand) or ligand<0 or not finite_number(kd) or kd<=0:
         raise ValueError('nonnegative free ligand and positive Kd required')
-    return ligand/(ligand+kd)
+    return float(Fraction(ligand)/(Fraction(ligand)+Fraction(kd)))
 
 def donor_lr_scores(pairs):
     """Scores within donor; product of across-donor means is a comparison, not inference."""
-    if not pairs:raise ValueError('paired donors required')
-    if any(not isfinite(x) or x<0 for pair in pairs for x in pair):
+    if not pairs or any(len(pair)!=2 for pair in pairs):raise ValueError('paired donors required')
+    if any(not finite_number(x) or x<0 for pair in pairs for x in pair):
         raise ValueError('nonnegative finite expression required')
+    pairs=[(Fraction(a),Fraction(b)) for a,b in pairs]
     scores=[a*b for a,b in pairs]
-    return scores,mean(scores),mean(a for a,b in pairs)*mean(b for a,b in pairs)
+    return [checked_float(s) for s in scores],checked_float(mean(scores)),checked_float(mean(a for a,b in pairs)*mean(b for a,b in pairs))
 
 def project(seed=42,min_total=12,max_mito=.25,margin=.6):
-    if type(min_total) is not int or min_total<0 or not isfinite(max_mito) or not 0<=max_mito<=1 or not isfinite(margin) or margin<0:
+    if type(min_total) is not int or min_total<0 or not finite_number(max_mito) or not 0<=max_mito<=1 or not finite_number(margin) or margin<0:
         raise ValueError('invalid QC or annotation thresholds')
     all_rows=fixture(seed); rows=[]
     donor_qc={d:{'input':0,'retained':0} for d in sorted({r['donor'] for r in all_rows})}
@@ -223,6 +268,13 @@ def project(seed=42,min_total=12,max_mito=.25,margin=.6):
 
 def scientific(rows):
     """Actual PCA and kNN; no claim to Leiden, UMAP or an integration algorithm."""
+    if len(rows)<11: raise ValueError('PCA/kNN fixture requires at least 11 retained cells')
+    if any(len(r['counts'])!=len(GENES) for r in rows): raise ValueError('gene dimension')
+    for r in rows:
+        qc(r['counts'])
+    # A nonnegative grand total bounds all row/column/subset sums used by
+    # CSR and the notebook; per-element checks alone miss accumulator overflow.
+    if sum(sum(r['counts']) for r in rows)>2**63-1: raise ValueError('CSR int64 sum range exceeded')
     import numpy as np
     from scipy.sparse import csr_matrix
     from sklearn.decomposition import PCA

@@ -47,12 +47,12 @@ Normalizar, seleccionar genes, calcular PCA y construir vecinos en espacio infor
 
 
 ### 3. PCA
-Para matriz centrada $Z$, covarianza $C=Z^TZ/(n-1)$; maximizar varianza $v^TCv$ sujeto a $v^Tv=1$. En base de autovectores, se ponderan autovalores con cuadrados que suman uno; máximo es $\lambda_1$.
+Para matriz de $n>1$ observaciones centrada por columnas $Z$, covarianza muestral $C=Z^TZ/(n-1)$; maximizar varianza $v^TCv$ sujeto a $v^Tv=1$. En base de autovectores, se ponderan autovalores con cuadrados que suman uno; máximo es $\lambda_1$.
 $$
 t=Zv,\qquad \operatorname{Var}(t)=v^TCv.
 $$
 
-La traza de C suma varianzas de genes; la varianza total también es suma de autovalores. Para el eje k, la fracción explicada es $\lambda_k/\operatorname{tr}(C)$ con traza positiva. Si hay un empate de autovalores, el eje de ese subespacio no es único. En Díaz Monroy y Morales Rivera (2012), sección 7.4, pp. 281–283, se deriva la maximización de varianza y el efecto de estandarizar variables [@diaz2012multi]. La figura muestra PC1 y PC2 de perfiles retenidos del fixture, coloreados por tipo conocido artificial, no por un algoritmo de anotación. Las agrupaciones parciales también pueden depender de ceros, lote y construcción de los marcadores. Las unidades de los ejes son puntuaciones de la transformación; no distancias físicas ni porcentajes de expresión.
+La traza de C suma varianzas de genes; la varianza total también es suma de autovalores. Para el eje k, la fracción explicada es $\lambda_k/\operatorname{tr}(C)$ con traza positiva. Si hay un empate de autovalores, el eje de ese subespacio no es único. La convención descriptiva con divisor $n$ multiplica todos los autovalores por $(n-1)/n$ respecto de la muestral, sin cambiar los ejes ni las proporciones explicadas. El cambio de escala por gen sí modifica la matriz y puede cambiar los ejes: estandarizar columnas de varianza positiva conduce a analizar correlaciones en lugar de covarianzas; una columna constante no se puede estandarizar de este modo. En Díaz Monroy y Morales Rivera (2012), sección 7.4, pp. 281–283, se deriva la maximización de varianza y el efecto de estandarizar variables [@diaz2012multi]. La figura muestra PC1 y PC2 de perfiles retenidos del fixture, coloreados por tipo conocido artificial, no por un algoritmo de anotación. Las agrupaciones parciales también pueden depender de ceros, lote y construcción de los marcadores. Las unidades de los ejes son puntuaciones de la transformación; no distancias físicas ni porcentajes de expresión.
 
 ### 4. t-SNE
 Define afinidad local gaussiana condicional en datos, simetriza y compara con afinidad de cola pesada en mapa. Minimiza divergencia $\sum_{i\ne j}p_{ij}\log(p_{ij}/q_{ij})$. Perplexity controla escala efectiva de vecindad; no es número de clusters.
@@ -68,7 +68,14 @@ $$
 q_{ij}=\frac{(1+\lVert y_i-y_j\rVert^2)^{-1}}
 {\sum_{k\ne l}(1+\lVert y_k-y_l\rVert^2)^{-1}}.
 $$
-Ambas distribuciones conjuntas suman uno sobre pares ordenados distintos. Minimizar la divergencia KL anterior penaliza asignar q pequeña a un par de p grande; la cola pesada facilita representar separaciones que no caben en una escala gaussiana simple. Perplejidad es $\exp[-\sum_j p_{j\mid i}\ln p_{j\mid i}]$, número efectivo de vecinos que guía $\sigma_i$, no número de clusters. Van der Maaten y Hinton (2008), secciones 2 y 3, ecuaciones 1–5, exponen estas distribuciones [@tsne2008]. Ejemplo: dos vecinos a distancias 1 y 2 y escala 1 tienen pesos $e^{-1/2}$ y $e^{-2}$, por lo que sus afinidades condicionales son aproximadamente 0,818 y 0,182. Aumentar escala hace menos desigual la asignación.
+Ambas distribuciones conjuntas suman uno sobre pares ordenados distintos. Minimizar la divergencia KL anterior penaliza asignar q pequeña a un par de p grande; la cola pesada facilita representar separaciones que no caben en una escala gaussiana simple. Perplejidad es $\exp[-\sum_j p_{j\mid i}\ln p_{j\mid i}]$, número efectivo de vecinos que guía $\sigma_i$, no número de clusters. Van der Maaten y Hinton (2008), secciones 2 y 3, ecuaciones 1–5, exponen estas distribuciones [@tsne2008]. Ejemplo: dos vecinos a distancias 1 y 2 y escala 1 tienen pesos $e^{-1/2}$ y $e^{-2}$, por lo que sus afinidades condicionales son aproximadamente 0,818 y 0,182. Aumentar escala hace menos desigual la asignación. Para calcular una fila de forma estable, resta el cuadrado de la distancia mínima $d_0$ en cada exponente; el factor común se cancela:
+
+$$
+p_j=\frac{\exp[-(d_j^2-d_0^2)/(2\sigma^2)]}
+{\sum_k\exp[-(d_k^2-d_0^2)/(2\sigma^2)]}.
+$$
+
+Al menos un peso es uno. En el modelo pequeño se obtiene la diferencia por producto $(d_j-d_0)(d_j+d_0)$ con racionales de los flotantes representados; se evitan cuadrados desbordados y se preservan empates exactos. No es una implementación de t-SNE a gran escala.
 
 ### 5. UMAP
 Construye grafo de vecindad ponderado con distancias locales y busca mapa que preserve relaciones difusas. Parámetros de vecinos y distancia mínima cambian forma. No convierte vecindad en parentesco.
