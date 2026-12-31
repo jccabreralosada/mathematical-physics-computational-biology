@@ -67,7 +67,7 @@ $$
 con $T_d$ condición y $B_d$ lote. Bajo la binomial negativa, $\operatorname{Var}(K)=\mu+\alpha\mu^2$; $e^{\beta_{1g}}$ es razón de medias relativas ajustada en ese modelo. El offset no es una covariable libre. Verifica rango del diseño, réplicas y supuesto de normalización; una comparación de fracciones sólo es descriptiva. Parejas antes/después requieren un término de sujeto y variación de condición dentro de sujeto.
 
 ### 6. Control
-Exigir cantidad suficiente de células por donante/tipo según dispersión, revisar representación, exclusiones y diseño. Comparar análisis con criterios alternativos predefinidos.
+Exigir cantidad suficiente de células por donante/tipo según dispersión, revisar representación, exclusiones y diseño. En Squair et al. (2021), figura 3, se permutó la identidad de réplica al formar pseudo-réplicas y se observó reducción de la variación estimada entre réplicas; en figura 4 se simularon contrastes sin perturbación real y reaparecieron detecciones espurias al ignorar la estructura de réplicas [@squair2021, figs. 3–4]. Es evidencia de ese diseño comparativo, no una garantía universal de control de FDR con cualquier pseudobulk. Comparar análisis con criterios alternativos predefinidos.
 ## Nivel avanzado
 
 
