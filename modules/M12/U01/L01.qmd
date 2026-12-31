@@ -102,6 +102,16 @@ $$
 $$
 La unidad es la misma que la de las coordenadas. Un valor grande después de alinear una cadena completa puede deberse a movimiento entre dominios, mientras que cada dominio por separado conserva su estructura. Comparar RMSD global y por dominio, número de pares, residuos ausentes y método. Una reflexión también conserva distancias, pero puede invertir quiralidad; no se admite como rotación física para superponer proteínas. El RMSD requiere correspondencia entre átomos y alineación rígida sin reflexión, no simplemente restar las filas de dos archivos. En este módulo se calculan desplazamientos de coordenadas ya alineadas; una alineación óptima exige minimizar sobre rotaciones y traslaciones, no la implementa el modelo docente. La guía PDB y los textos de estructura fundamentan el análisis, pero no permiten inferir función sólo de un valor de RMSD [@xiong2006, pp. 190-192; @vega2020, pp. 247-248].
 
+Para calcular distancias y RMSD de forma estable, escribe $d_{ij}$ para la diferencia de coordenada $j$ del par $i$ y define $c=\max_{i,j}|d_{ij}|$. Si $c=0$, la discrepancia es cero. En otro caso, factorizando $c^2$ antes de extraer la raíz,
+
+$$
+\operatorname{RMSD}=
+c\sqrt{\frac{1}{n}\sum_{i=1}^{n}\sum_{j=1}^{3}
+\left(\frac{d_{ij}}{c}\right)^2}.
+$$
+
+Cada cociente tiene magnitud menor o igual a uno, aunque las diferencias originales sean grandes. Así se evitan cuadrados intermedios que desborden; el modelo pequeño conserva diferencias racionales de las coordenadas representadas y rechaza resultados cuya conversión a magnitud positiva finita no sea posible. Para contactos, compara directamente sumas de cuadrados exactas del modelo con el umbral al cuadrado. Estos controles son aritméticos, no evidencia estructural ni algoritmos para proteínas grandes.
+
 ### 8. Aplicación
 
 **Aplicación: cambio conformacional de un receptor tras unirse a un ligando.** Consideremos un receptor esquemático con dos dominios conectados por una región flexible. Un dominio reconoce el ligando y el otro participa en interacciones con otras moléculas. En la conformación libre, los dominios tienen cierta posición relativa; tras la unión, pueden rotar o desplazarse. El motivo de interés no es que la proteína deba «desplegarse», sino que la geometría relativa de regiones ya plegadas puede alterar superficies de interacción y transmisión de señal.
