@@ -45,3 +45,16 @@ class M11DomainTests(unittest.TestCase):
         with self.assertRaises(ValueError):s.annotate([1]*10,float('nan'))
         with self.assertRaises(ValueError):s.retain([1]*10,max_mito=float('nan'))
         with self.assertRaises(ValueError):s.scientific([])
+
+    def test_reject_accumulator_overflow_and_boolean_measurements(self):
+        # Individual nonnegative counts fit but row or column sums wrap.
+        repeated=[{'counts':[2**63-1,1]+[0]*8} for _ in range(11)]
+        with self.assertRaisesRegex(ValueError,'CSR int64 sum'):s.scientific(repeated)
+        disjoint=[{'counts':[2**63-2]+[0]*9}]+[{'counts':[1]+[0]*9} for _ in range(10)]
+        with self.assertRaisesRegex(ValueError,'CSR int64 sum'):s.scientific(disjoint)
+        for rho in (True,float('nan'),float('inf')):
+            with self.assertRaises(ValueError):s.design_effect(4,rho)
+            with self.assertRaises(ValueError):s.ambient_profile([.2,.8],[.5,.5],rho)
+        with self.assertRaises(ValueError):s.ambient_profile([True,0],[0,1],0)
+        self.assertEqual(s.design_effect(10**330,0),1.)
+        with self.assertRaises(ValueError):s.design_effect(10**330,.5)

@@ -81,7 +81,7 @@ def csr_arrays(matrix):
 
 def ambient_profile(observed,ambient,rho):
     """Exact inversion under a known mixture; rejects impossible profiles."""
-    if not observed or len(observed)!=len(ambient) or not 0<=rho<1 or any(not 0<=x<=1 for x in (*observed,*ambient)) or any(abs(sum(x)-1)>1e-10 for x in (observed,ambient)):
+    if not observed or len(observed)!=len(ambient) or not finite_number(rho) or not 0<=rho<1 or any(not finite_number(x) or not 0<=x<=1 for x in (*observed,*ambient)) or any(abs(fsum(x)-1)>1e-10 for x in (observed,ambient)):
         raise ValueError('valid distributions and fraction required')
     result=[(p-rho*a)/(1-rho) for p,a in zip(observed,ambient)]
     if any(x< -1e-12 or x>1+1e-12 for x in result):
@@ -193,8 +193,8 @@ def proportion_summary(counts):
 
 def design_effect(m,rho):
     """Equal cluster sizes and nonnegative exchangeable intraclass correlation."""
-    if type(m) is not int or m<1 or not 0<=rho<=1: raise ValueError('invalid size or correlation')
-    return 1+(m-1)*rho
+    if type(m) is not int or m<1 or not finite_number(rho) or not 0<=rho<=1: raise ValueError('invalid size or correlation')
+    return checked_float(1+(m-1)*Fraction(rho))
 
 def annotation_metrics(total,accepted,correct):
     """Coverage, conditional accuracy (undefined if no labels), overall correct."""
@@ -272,7 +272,9 @@ def scientific(rows):
     if any(len(r['counts'])!=len(GENES) for r in rows): raise ValueError('gene dimension')
     for r in rows:
         qc(r['counts'])
-        if any(v>2**63-1 for v in r['counts']): raise ValueError('CSR int64 range exceeded')
+    # A nonnegative grand total bounds all row/column/subset sums used by
+    # CSR and the notebook; per-element checks alone miss accumulator overflow.
+    if sum(sum(r['counts']) for r in rows)>2**63-1: raise ValueError('CSR int64 sum range exceeded')
     import numpy as np
     from scipy.sparse import csr_matrix
     from sklearn.decomposition import PCA
