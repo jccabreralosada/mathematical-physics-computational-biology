@@ -4,3 +4,5 @@ Python 3.10+, standard library. Run `python model.py` and M10.ipynb from a clean
 Optional: python discovery_omics.py --seed 42 --reps 100 --out reto42 (new directory, standard library, synthetic, no inference). Shared M10/M11 batch and clustering challenge; CSV per replicate, summary and manifest.
 
 Numerical domain: raw nested QC counts must be nonnegative integers; abundance and conditional allocations may be fractional. NaN/infinity and boolean inputs are not measurements. Exact represented rational arithmetic is used for small algebraic rank and permutation examples, not a numerical rank diagnostic or large-scale method; check scaling/conditioning with the R design. The toy waiting-time sampler deliberately limits its mean to 100,000.
+
+The PCA plot has a separate legend strip and four distinct symbols for condition × batch cells; color is redundant. The MA-like plot labels log10(mean normalized count + 1) and log2 fold change explicitly.
