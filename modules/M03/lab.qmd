@@ -148,6 +148,10 @@ El modelo $\frac{dx}{dt}=\alpha-kx$ usa horas, 20 unidades de ARN/h y tasa de p�
 
 <!-- study-navigation:start -->
 
+## Control de dominio numérico
+
+En los controles aritméticos, CPM con numerador igual al total debe ser un millón; la ocupación de Hill con ligando igual a la constante debe ser 0,5; las razones extremas no deben anular una evidencia positiva por subdesbordamiento intermedio. Se rechazan coordenadas no enteras. Se usan fracciones exactas y exponenciales/logaritmos estables en los casos seleccionados; el resultado final se expresa en coma flotante. Los valores extremos son artificiales, no observaciones biológicas. La respuesta acoplada se comprueba en el instante inicial y en tasas cercanas; no se garantiza precisión para todas las combinaciones extremas.
+
 ::: {.study-navigation}
 [← Anterior: L02 · CRISPR, evidencia funcional y anotación de genes](U06/L02.qmd)
 

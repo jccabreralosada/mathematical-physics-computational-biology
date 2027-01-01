@@ -1,6 +1,51 @@
 """M04 reproducible mathematical models; no biological experiments."""
-from math import exp, log, log1p, sqrt, isfinite
+from math import exp, expm1, log, log1p, sqrt, isfinite
 from random import Random
+from fractions import Fraction
+from decimal import Decimal, localcontext
+
+def _finite(*xs):
+    try:
+        ok=all(type(x) in (int,float) and isfinite(x) for x in xs)
+    except OverflowError:
+        ok=False
+    if not ok: raise ValueError("Finite real inputs required")
+
+def _float(q):
+    try:
+        y=float(q)
+    except OverflowError as exc:
+        raise ValueError("Result outside floating-point range") from exc
+    if not isfinite(y): raise ValueError("Result outside floating-point range")
+    return y
+
+def _dec(q):
+    return Decimal(q.numerator)/Decimal(q.denominator)
+
+def _decay(q):
+    """Complementary survival and exit weights for nonnegative exact exposure."""
+    if q==0: return Fraction(1),Fraction(0)
+    if q>1500: return Fraction(0),Fraction(1)
+    x=float(q)
+    if x<=.5:
+        lost=Fraction(-expm1(-x)) if x>=1e-300 else q
+        return 1-lost,lost
+    if x>700:
+        with localcontext() as ctx:
+            ctx.prec=80
+            survive=Fraction((-_dec(q)).exp())
+    else:
+        survive=Fraction(exp(-x))
+    return survive,1-survive
+
+def _log_ratio(a,b):
+    q=(a-b)/b
+    if abs(q)<=Fraction(1,2):
+        return log1p(float(q))
+    # Compute on exact quotient to avoid overflow/underflow in the ratio.
+    ratio=a/b
+    return log(ratio.numerator)-log(ratio.denominator)
+
 
 def prob(p):
     if not 0 <= p <= 1:
@@ -18,13 +63,14 @@ def hardy(p):
     return p*p, 2*p*q, q*q
 
 def selection(p, wAA, wAa, waa):
-    aa, ab, bb = hardy(p)
-    if min(wAA,wAa,waa)<0:
-        raise ValueError("Negative fitness")
-    total = aa*wAA+ab*wAa+bb*waa
-    if not total:
-        raise ValueError("Zero mean fitness")
-    return (aa*wAA+ab*wAa/2)/total
+    _finite(p,wAA,wAa,waa)
+    prob(p)
+    if min(wAA,wAa,waa)<0: raise ValueError("Negative fitness")
+    p=Fraction(p);q=1-p
+    a=p*p*Fraction(wAA);b=2*p*q*Fraction(wAa);c=q*q*Fraction(waa)
+    total=a+b+c
+    if not total: raise ValueError("Zero mean fitness")
+    return _float((a+b/2)/total)
 
 def mutation(p,u,v):
     return prob(p)*(1-prob(u))+(1-p)*prob(v)
@@ -48,12 +94,13 @@ def expected_heterozygosity(p,N,t):
 
 def fst(ps):
     if not ps: raise ValueError("Empty groups")
-    values=[prob(p) for p in ps]
+    _finite(*ps)
+    values=[Fraction(prob(p)) for p in ps]
     mean=sum(values)/len(values)
     ht=2*mean*(1-mean)
     if ht==0: raise ValueError("No total diversity")
-    hs=sum(2*p*(1-p) for p in values)/len(values)
-    return (ht-hs)/ht
+    variance=sum((p-mean)**2 for p in values)/len(values)
+    return _float(2*variance/ht)
 
 def hamming(a,b):
     if not a or len(a)!=len(b):
@@ -61,8 +108,10 @@ def hamming(a,b):
     return sum(x!=y for x,y in zip(a,b))
 
 def jc(p):
+    _finite(p)
     if not 0<=p<.75: raise ValueError("Jukes-Cantor domain [0,.75)")
-    return -.75*log1p(-4*p/3)
+    q=Fraction(p)*4/3
+    return -.75*log1p(-float(q)) if q<=Fraction(1,2) else -.75*_log_ratio(1-q,Fraction(1))
 
 def align(a,b,match=1,mismatch=-1,gap=-2):
     """Global alignment; tie order diagonal, up, left. Linear gap cost."""
@@ -101,7 +150,7 @@ def upgma(labels, matrix):
             for j in groups:
                 if i<j:
                     a,b=groups[i][0],groups[j][0]
-                    d=sum(matrix[u][v] for u in a for v in b)/(len(a)*len(b))
+                    d=_float(sum(Fraction(matrix[u][v]) for u in a for v in b)/(len(a)*len(b)))
                     candidates.append((d,i,j))
         d,i,j=min(candidates)
         a,sa,ha=groups.pop(i);b,sb,hb=groups.pop(j);h=d/2
@@ -111,21 +160,37 @@ def upgma(labels, matrix):
     return next(iter(groups.values()))[1]+';', joins
 
 def exponential(n0,r,t):
+    _finite(n0,r,t)
     if n0<0 or t<0: raise ValueError("Nonnegative N and time")
-    return n0*exp(r*t)
+    if n0==0 or t==0 or r==0: return n0
+    q=Fraction(r)*Fraction(t)
+    if q>1500: raise ValueError("Result outside floating-point range")
+    if q < -1500: return 0.
+    with localcontext() as ctx:
+        ctx.prec=80
+        return _float(_dec(Fraction(n0))*_dec(q).exp())
 
 def logistic(n0,r,K,t):
+    _finite(n0,r,K,t)
     if n0<0 or r<=0 or K<=0 or t<0: raise ValueError("Invalid parameters")
-    return 0. if n0==0 else K/(1+(K/n0-1)*exp(-r*t))
+    if n0==0 or t==0 or n0==K: return n0
+    survival,exit_weight=_decay(Fraction(r)*Fraction(t))
+    n,k=Fraction(n0),Fraction(K)
+    return _float(k*n/(k*survival+n*exit_weight))
 
 def marker_fraction(r,u,v):
     prob(r);prob(u);prob(v)
     if u==v: raise ValueError("Not identifiable")
     return (r-v)/(u-v)  # intentionally not clipped
 
-def composition(xs):
+def _composition_exact(xs):
     if not xs or any(x<0 for x in xs) or sum(xs)<=0: raise ValueError("Nonempty nonnegative vector")
-    return [x/sum(xs) for x in xs]
+    total=sum(xs)
+    return [_float(x/total) for x in xs]
+
+def composition(xs):
+    _finite(*xs)
+    return _composition_exact([Fraction(x) for x in xs])
 
 def shannon(xs):
     return -sum(p*log(p) for p in composition(xs) if p)
@@ -134,19 +199,26 @@ def simpson(xs):
     return sum(p*p for p in composition(xs))
 
 def bray(x,y):
-    if len(x)!=len(y) or any(v<0 for v in [*x,*y]) or sum(x)+sum(y)==0:
+    _finite(*x,*y)
+    if len(x)!=len(y) or any(v<0 for v in [*x,*y]):
         raise ValueError("Comparable nonnegative vectors")
-    return sum(abs(a-b) for a,b in zip(x,y))/(sum(x)+sum(y))
+    a,b=list(map(Fraction,x)),list(map(Fraction,y))
+    total=sum(a)+sum(b)
+    if total==0: raise ValueError("Positive total required")
+    return _float(sum(abs(u-v) for u,v in zip(a,b))/total)
 
 def relaxation(e0,rate,t,d=0):
+    _finite(e0,rate,t,d)
     if rate<=0 or t<0: raise ValueError("Positive rate, nonnegative time")
-    eq=d/rate
-    return eq+(e0-eq)*exp(-rate*t)
+    survival,exit_weight=_decay(Fraction(rate)*Fraction(t))
+    return _float(Fraction(e0)*survival+Fraction(d)*exit_weight/Fraction(rate))
 
 def euler(e0,rate,h,steps):
-    if rate<=0 or h<=0 or steps<0: raise ValueError("Invalid parameters")
+    _finite(e0,rate,h)
+    if rate<=0 or h<=0 or type(steps) is not int or steps<0: raise ValueError("Invalid parameters")
+    factor=1-Fraction(rate)*Fraction(h)
     vals=[e0]
-    for _ in range(steps): vals.append((1-rate*h)*vals[-1])
+    for _ in range(steps): vals.append(_float(factor*Fraction(vals[-1])))
     return vals
 
 # Reference canonical protein sequences; UniProt P04406, P16858 (UniRef100_P16858).
@@ -247,7 +319,7 @@ def weighted_composition(counts, efficiencies):
         raise ValueError("Comparable nonempty vectors required")
     if any(not isfinite(x) or x < 0 for x in counts) or any(not isfinite(b) or b <= 0 for b in efficiencies):
         raise ValueError("Finite nonnegative counts, positive efficiencies")
-    return composition([x*b for x,b in zip(counts,efficiencies)])
+    return _composition_exact([Fraction(x)*Fraction(b) for x,b in zip(counts,efficiencies)])
 
 def corrected_composition(readings, efficiencies):
     """Known-response correction; not an estimate of absolute total."""
@@ -255,28 +327,29 @@ def corrected_composition(readings, efficiencies):
         raise ValueError("Comparable nonempty vectors required")
     if any(not isfinite(x) or x < 0 for x in readings) or any(not isfinite(b) or b <= 0 for b in efficiencies):
         raise ValueError("Finite nonnegative readings, positive efficiencies")
-    return composition([x/b for x,b in zip(readings,efficiencies)])
+    return _composition_exact([Fraction(x)/Fraction(b) for x,b in zip(readings,efficiencies)])
 
 def zero_detection(q,n):
     """Probability of no hits under independent constant-probability draws."""
     prob(q)
     if type(n) is not int or n <= 0:
         raise ValueError("Positive integer number of draws")
-    return (1-q)**n
+    if q==1: return 0.
+    exposure=-Fraction(log1p(-q))*n
+    return _float(_decay(exposure)[0])
 
 def inferred_relaxation_rate(x0,xt,xstar,t):
     """Exact scalar model inversion when the stationary reference is known."""
-    if any(not isfinite(v) for v in (x0,xt,xstar,t)) or t<=0 or x0==xstar:
-        raise ValueError("Finite nonstationary initial state and positive time")
-    ratio=(xt-xstar)/(x0-xstar)
-    if not 0<ratio<1:
-        raise ValueError("Not consistent with strict finite-time relaxation")
-    return -log(ratio)/t
+    _finite(x0,xt,xstar,t)
+    if t<=0 or x0==xstar: raise ValueError("Finite nonstationary initial state and positive time")
+    ratio=(Fraction(xt)-Fraction(xstar))/(Fraction(x0)-Fraction(xstar))
+    if not 0<ratio<1: raise ValueError("Not consistent with strict finite-time relaxation")
+    return _float(-Fraction(_log_ratio(ratio,Fraction(1)))/Fraction(t))
 
 def backward_euler(e0,rate,h,steps):
-    if not isfinite(e0) or not isfinite(rate) or not isfinite(h) or rate<=0 or h<=0 or type(steps) is not int or steps<0:
-        raise ValueError("Finite state, positive rate and step, nonnegative integer steps")
+    _finite(e0,rate,h)
+    if rate<=0 or h<=0 or type(steps) is not int or steps<0: raise ValueError("Invalid parameters")
+    factor=1+Fraction(rate)*Fraction(h)
     vals=[e0]
-    for _ in range(steps):
-        vals.append(vals[-1]/(1+rate*h))
+    for _ in range(steps): vals.append(_float(Fraction(vals[-1])/factor))
     return vals

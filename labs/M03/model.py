@@ -1,6 +1,51 @@
 """Modelos didácticos, secuencias ficticias y anotación pública; no protocolos."""
 from math import log, exp, expm1, log1p, comb, isclose, sqrt, isfinite
 from random import Random
+from fractions import Fraction
+from decimal import Decimal, localcontext
+
+def _finite(*xs):
+    try:
+        ok=all(type(x) in (int,float) and isfinite(x) for x in xs)
+    except OverflowError:
+        ok=False
+    if not ok: raise ValueError("Finite real inputs required")
+
+def _float(q):
+    try:
+        y=float(q)
+    except OverflowError as exc:
+        raise ValueError("Result outside floating-point range") from exc
+    if not isfinite(y): raise ValueError("Result outside floating-point range")
+    return y
+
+def _dec(q):
+    return Decimal(q.numerator)/Decimal(q.denominator)
+
+def _decay(q):
+    """Complementary survival and exit weights for nonnegative exact exposure."""
+    if q==0: return Fraction(1),Fraction(0)
+    if q>1500: return Fraction(0),Fraction(1)
+    x=float(q)
+    if x<=.5:
+        lost=Fraction(-expm1(-x)) if x>=1e-300 else q
+        return 1-lost,lost
+    if x>700:
+        with localcontext() as ctx:
+            ctx.prec=80
+            survive=Fraction((-_dec(q)).exp())
+    else:
+        survive=Fraction(exp(-x))
+    return survive,1-survive
+
+def _log_ratio(a,b):
+    q=(a-b)/b
+    if abs(q)<=Fraction(1,2):
+        return log1p(float(q))
+    # Compute on exact quotient to avoid overflow/underflow in the ratio.
+    ratio=a/b
+    return log(ratio.numerator)-log(ratio.denominator)
+
 
 def dna(s):
     s = s.upper()
@@ -18,10 +63,10 @@ def gc(s):
 def transcript(s, template=False):
     return (reverse_complement(s) if template else dna(s)).replace("T", "U")
 
-def interval(a, b):
-    if a < 1 or b < a:
-        raise ValueError("Intervalo cerrado inválido")
-    return a-1, b
+def interval(a,b):
+    if type(a) is not int or type(b) is not int or a<1 or b<a:
+        raise ValueError("Intervalo cerrado entero inválido")
+    return a-1,b
 
 def overlap(x, y):
     return max(0, min(x[1], y[1])-max(x[0], y[0]))
@@ -58,10 +103,10 @@ def exonic_overlap(exons, query):
         raise ValueError("Exones solapados o desordenados")
     return sum(overlap(e, query) for e in exons)
 
-def counts_per_million(count, total):
-    if total <= 0 or not 0 <= count <= total:
-        raise ValueError("Conteos inválidos")
-    return 1e6 * count / total
+def counts_per_million(count,total):
+    _finite(count,total)
+    if total<=0 or not 0<=count<=total: raise ValueError("Conteos inválidos")
+    return _float(1000000*Fraction(count)/Fraction(total))
 
 def translate(s, frame=0):
     """Traducción de marco dado, código estándar; termina en primer stop."""
@@ -124,21 +169,21 @@ def vaf(weights, alternatives, copies):
         raise ValueError("Sin copias")
     return sum(w*a for w,a in zip(weights,alternatives))/total
 
-def relaxation(x0, production, decay, t):
-    if min(x0,production,t)<0 or decay<=0:
-        raise ValueError("Parámetros inválidos")
-    eq = production/decay
-    return eq+(x0-eq)*exp(-decay*t)
+def relaxation(x0,production,decay,t):
+    _finite(x0,production,decay,t)
+    if min(x0,production,t)<0 or decay<=0: raise ValueError("Parámetros inválidos")
+    survival,exit_weight=_decay(Fraction(decay)*Fraction(t))
+    return _float(Fraction(x0)*survival+Fraction(production)*exit_weight/Fraction(decay))
 
-def processing_equilibrium(alpha, k, loss_pre, loss_mature):
+def processing_equilibrium(alpha,k,loss_pre,loss_mature):
     """Steady precursor, mature count and fluxes; rates per unit time."""
-    if not all(isfinite(v) and v >= 0 for v in (alpha,k,loss_pre,loss_mature)):
+    _finite(alpha,k,loss_pre,loss_mature)
+    if min(alpha,k,loss_pre)<0 or loss_mature<=0:
         raise ValueError("Parámetros inválidos")
-    if k+loss_pre <= 0 or loss_mature <= 0:
-        raise ValueError("No hay equilibrio único con estos parámetros")
-    pre=alpha/(k+loss_pre)
-    flux=k*pre
-    return pre, flux/loss_mature, flux, loss_pre*pre
+    a,k,l,d=map(Fraction,(alpha,k,loss_pre,loss_mature))
+    if k+l==0: raise ValueError("No hay equilibrio único con estos parámetros")
+    pre=a/(k+l);flux=k*pre
+    return _float(pre),_float(flux/d),_float(flux),_float(l*pre)
 
 def calibrated_isoforms(shared, unique):
     """Two isoforms and unit calibrated response; reject incompatible data."""
@@ -150,6 +195,7 @@ def coupled_step(alpha,gamma,k,delta,t):
     """RNA and protein after a constant input, both initially zero."""
     if not all(isfinite(v) for v in (alpha,gamma,k,delta,t)) or min(alpha,k,t)<0 or min(gamma,delta)<=0:
         raise ValueError("Parámetros inválidos")
+    if t==0 or alpha==0: return 0.,0.
     rna=alpha/gamma*(-expm1(-gamma*t))
     # Series avoids loss of precision when both rate*time products are small.
     if max(gamma,delta)*t < 1e-4:
@@ -168,9 +214,14 @@ def completed_flux(occupancy,residence):
     return occupancy/residence
 
 def hill(L,K,h=1):
-    if L<0 or K<=0 or h<=0:
-        raise ValueError("Parámetros inválidos")
-    return L**h/(K**h+L**h)
+    _finite(L,K,h)
+    if L<0 or K<=0 or h<=0: raise ValueError("Parámetros inválidos")
+    if L==0: return 0.
+    x=Fraction(h)*Fraction(_log_ratio(Fraction(L),Fraction(K)))
+    if x>=0:
+        return 1/(1+(_float(_decay(x)[0])))
+    e=_float(_decay(-x)[0])
+    return e/(1+e)
 
 def finite_site_complex(total_factor,total_sites,kd):
     """Concentration of 1:1 complex; all values in the same concentration units."""
@@ -180,7 +231,7 @@ def finite_site_complex(total_factor,total_sites,kd):
     scale=max(total_factor,total_sites,kd)
     r,d,k=total_factor/scale,total_sites/scale,kd/scale
     disc=(r-d)**2+k*(2*(r+d)+k)
-    return scale*(2*r*d/(r+d+k+sqrt(disc)))
+    return min(total_factor,total_sites)*(2*max(r,d)/(r+d+k+sqrt(disc)))
 
 def competitive_states(a,r):
     """Empty, activator-bound, repressor-bound; weights are nonnegative ratios."""
@@ -196,12 +247,13 @@ def methylation_dilution(initial,maintenance,rounds):
         raise ValueError("Parámetros inválidos")
     return initial*((1+maintenance)/2)**rounds
 
-def methylation(x0, gain, loss, t):
-    if not 0<=x0<=1 or not all(isfinite(v) and v>=0 for v in (gain,loss,t)):
-        raise ValueError("Parámetros inválidos")
-    if gain==loss==0:
-        return x0
-    return relaxation(x0,gain,gain+loss,t)
+def methylation(x0,gain,loss,t):
+    _finite(x0,gain,loss,t)
+    if not 0<=x0<=1 or min(gain,loss,t)<0: raise ValueError("Parámetros inválidos")
+    gain,loss=Fraction(gain),Fraction(loss)
+    if gain+loss==0: return x0
+    survival,exit_weight=_decay((gain+loss)*Fraction(t))
+    return _float(Fraction(x0)*survival+gain/(gain+loss)*exit_weight)
 
 def methylation_mixture(weight, first, second):
     """Molecular contribution weight, not necessarily cell fraction."""
@@ -242,23 +294,23 @@ def observed_recombination(r, recombinant_recovery, parental_recovery):
         raise ValueError("Sin observaciones")
     return a/(a+b)
 
-def phenotype_posterior(priors, penetrances, present=True):
+def phenotype_posterior(priors,penetrances,present=True):
     """Posterior over an exhaustive mutually exclusive genotype partition."""
-    if not priors or len(priors)!=len(penetrances) or not isclose(sum(priors),1) or not all(0 <= x <= 1 for x in (*priors,*penetrances)):
+    _finite(*priors,*penetrances)
+    if not priors or len(priors)!=len(penetrances) or not isclose(sum(priors),1) or not all(0<=x<=1 for x in (*priors,*penetrances)):
         raise ValueError("Probabilidades inválidas")
-    weights=[p*(s if present else 1-s) for p,s in zip(priors,penetrances)]
+    weights=[Fraction(p)*(Fraction(s) if present else 1-Fraction(s)) for p,s in zip(priors,penetrances)]
     total=sum(weights)
-    if total == 0:
-        raise ValueError("Evidencia imposible")
-    return [w/total for w in weights]
+    if total==0: raise ValueError("Evidencia imposible")
+    return [_float(w/total) for w in weights]
 
-def bayes(prior, likelihood, other):
-    if any(not 0<=x<=1 for x in (prior,likelihood,other)):
-        raise ValueError("Probabilidad inválida")
-    den=prior*likelihood+(1-prior)*other
-    if den==0:
-        raise ValueError("Evento de probabilidad cero")
-    return prior*likelihood/den
+def bayes(prior,likelihood,other):
+    _finite(prior,likelihood,other)
+    if any(not 0<=x<=1 for x in (prior,likelihood,other)): raise ValueError("Probabilidad inválida")
+    p,l,o=map(Fraction,(prior,likelihood,other))
+    a=p*l;b=(1-p)*o
+    if a+b==0: raise ValueError("Evento de probabilidad cero")
+    return _float(a/(a+b))
 
 def binomial(n,k,p):
     if not 0<=k<=n or not 0<=p<=1:

@@ -1,5 +1,12 @@
 # Cambios
 
+## 2027-01-01 — auditoría M03/M04: recotejo focalizado y dominios numéricos
+
+- Cinco lecciones con recotejos públicos de anotación, arqueas, virus, composicionalidad y homeostasis, con localizadores y límites de alcance.
+- Modelos y cuadernos sincronizados, 27 pruebas (21 previas y seis grupos nuevos), siete celdas de cada cuaderno ejecutadas secuencialmente, nueve QMD procesados con Pandoc MathJax/citeproc sin avisos. No sustituye la revisión visual Quarto ni la ejecución en kernel limpio.
+- Continuidad: #96 fusionado en bc8d377377f5434ac05521e940d04ee041e300b6; workflow 53129802582 siete jobs exitosos; ocho lecciones M02, recursos, laboratorio y tres descargas comprobados en Pages. La auditoría Fase 1 sigue abierta, sin cambios de currículo ni estado del aprendizaje.
+
+
 ## 2027-01-01 — auditoría M02: recotejos U01–U03/U05 y estabilidad numérica
 
 - Ocho lecciones recotejadas de manera focalizada, nueve referencias públicas y precisiones científicas sobre protocélulas, localización, FRAP, circuitos, destino lisosomal, cinética, recambio clonal y lectura de marcadores de muerte. Se preservan los objetivos, horas, puertas y estado en revisión.

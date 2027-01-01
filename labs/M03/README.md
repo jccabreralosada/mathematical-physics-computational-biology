@@ -12,3 +12,5 @@ U04: finite-factor 1:1 binding balance, exclusive states, passive dilution, zero
 U05: independent testcross likelihood, differential recovery, three-genotype posterior and binary observation calibration; all examples synthetic, no clinical interpretation.
 
 U06: abstract efficiency-calibrated relative contrast and finite-set classification bounds; compare exact controls and missing categories without biological sequences or intervention design.
+
+Control de dominio numérico: En los controles aritméticos, CPM con numerador igual al total debe ser un millón; la ocupación de Hill con ligando igual a la constante debe ser 0,5; las razones extremas no deben anular una evidencia positiva por subdesbordamiento intermedio. Se rechazan coordenadas no enteras. Se usan fracciones exactas y exponenciales/logaritmos estables en los casos seleccionados; el resultado final se expresa en coma flotante. Los valores extremos son artificiales, no observaciones biológicas. La respuesta acoplada se comprueba en el instante inicial y en tasas cercanas; no se garantiza precisión para todas las combinaciones extremas.

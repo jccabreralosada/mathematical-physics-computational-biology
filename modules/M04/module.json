@@ -99,12 +99,15 @@
     "bio2",
     "gapdh_human",
     "gapdh_mouse",
+    "gloor2017",
     "hhmi_phylo",
     "hmp2012",
     "klug2006",
+    "mcfarland2016",
     "microbiology",
     "uniprot_gapdh_human",
     "uniprot_gapdh_mouse",
+    "vandeputte2017",
     "xiong2006"
   ],
   "project_ids": [
