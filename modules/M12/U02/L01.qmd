@@ -55,6 +55,8 @@ M=z((m/z)-m_p).
 $$
 El pico monoisotópico corresponde a composición isotópica monoisotópica; un pico adyacente por sustitución de carbono ligero por carbono pesado aumenta aproximadamente 1,00335 Da. En un sobre isotópico de un mismo precursor con carga $z$, el espaciado aproximado es $1,00335/z$: 0,50168 para z=2 y 0,33445 para z=3. Para deducir carga no basta un pico aislado; comprobar patrón de varios isótopos, posibles aductos y resolución. El modelo aplica a protonación positiva sin aductos, no a todos los iones.
 
+En código, la forma $M/z+m_p$ evita multiplicar la carga por la masa del protón antes de dividir. Si el resultado positivo no se distingue del valor del protón por redondeo, el modelo rechaza la conversión: no podría recuperar una masa neutra estrictamente positiva con la fórmula inversa. De modo análogo, si la masa inversa excede el rango finito se rechaza. Es una restricción de representación numérica, distinta de la resolución experimental.
+
 ### 4. Masa de péptido
 Sumar masas de residuos (aminoácidos en cadena) y añadir agua 18,010565 Da para péptido lineal neutro sin modificaciones. Si $m_a^{\mathrm{libre}}$ es la masa de aminoácido libre, al formar $n-1$ enlaces el balance formal de átomos resta $(n-1)$ aguas; no describe mecanismo ribosomal. Cada masa de residuo $r_a=m_a^{\mathrm{libre}}-m_{\mathrm{H_2O}}$, luego
 $$

@@ -1,5 +1,10 @@
 # Cambios
 
+## 2026-12-31 — auditoría M12: dominios, cuaderno y fuentes
+
+- Corrige casos límite numéricos en masa, plegamiento, adquisición, coincidencias y geometría; refuerza siete lecciones, laboratorio, tres figuras del cuaderno y recursos. Añade tres grupos de pruebas de dominio (23/23 M11/M12 local), cotejos focalizados y evidencia. M12 sigue en revisión; conserva V3.1, horas, objetivos y puertas.
+- Continuidad: #92 M11 publicado y verificado, Actions 52906236786 (7/7), cinco lecciones y laboratorio con contenido actualizado y dos descargas idénticas al commit de main 845b5184798707b6a6d977936ece25a585f7a4c8.
+
 ## Auditoría reproducible de proyectos M10–M12
 
 - Añade contabilidad de elegibilidad y disponibilidad en los contrastes R, pérdida de donantes y prueba H5AD por identidad de ejes, y fronteras de competición objetivo-señuelo y contraste balanceado. Corrige caso de filtrado total en M11; conserva horas, objetivos, puertas, evaluación y retos optativos.

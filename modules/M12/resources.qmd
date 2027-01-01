@@ -23,7 +23,7 @@ Fuentes bibliográficas y documentación pública para fundamentar las explicaci
 
 - [@robic2010], resumen y sección 2 indexada: estabilidad y modelos de plegamiento (consulta parcial, no texto íntegro).
 - [@smith2013proteoform], definición en material suplementario.
-- Unimod [fosforilación](https://www.unimod.org/modifications_view.php?editid1=21) [@unimod21] y [oxidación](https://www.unimod.org/modifications_view.php?editid1=35) [@unimod35]: incrementos monoisotópicos.
+- Unimod [fosforilación](https://www.unimod.org/modifications_view.php?editid1=21) [@unimod21] y [oxidación](https://www.unimod.org/modifications_view.php?editid1=35) [@unimod35], campos Composition, Monoisotopic y Specificity Definition: recotejo directo, 31-12-2026. El registro 21 se identifica como verificado y el 35 no, según los campos de la base; no confundimos registro de masa con validación experimental de un sitio.
 - [@xiong2006], pp. 190–192 y [@vega2020], pp. 247–248 (cotejo previo de estructura).
 
 ### U02 · Espectrometría de masas y adquisición
@@ -62,6 +62,7 @@ Fuentes bibliográficas y documentación pública para fundamentar las explicaci
 ### U05 · Modelos estructurales y proyecto
 
 - [AlphaFold Protein Structure Database FAQ](https://alphafold.ebi.ac.uk/faq) [@alpha_faq].
+- Curso EMBL-EBI AlphaFold2, apartados [@ebi_alphafold_pae] (definición y figura 16; integración con confianza local) y [@ebi_alphafold_plddt] (escala, confianza local y dos motivos de puntuación baja), cotejados el 31-12-2026. No se ejecuta AlphaFold ni se reutilizan figuras del curso.
 - [ChimeraX user guide](https://www.cgl.ucsf.edu/chimerax/docs/user/) [@chimerax_docs].
 - [Proteomics: an introduction](https://www.ebi.ac.uk/training/online/courses/proteomics-an-introduction/) [@ebi_prot].
 - [PDB-101: Guide to Understanding PDB Data](https://pdb101.rcsb.org/learn/guide-to-understanding-pdb-data/) [@pdb101].
@@ -71,6 +72,10 @@ Fuentes bibliográficas y documentación pública para fundamentar las explicaci
 - [@jumper2021], resumen y evaluación CASP14; [@mariani2013], resumen sobre lDDT sin superposición.
 - [Phenix, guía de modelos predichos](https://www.phenix-online.org/version_docs/1.21rc1-5063/reference/process_predicted_model.html), explicación de umbrales de lDDT; FAQ AlphaFold DB, secciones de confianza local y posiciones relativas.
 - [@pride_px], documentación de accesiones PXD y acceso a datos publicados.
+
+## Control numérico
+
+- [@python312_fractions], constructor de fracciones desde flotante o cadena decimal; [@python312_float], sección Representation error. Aritmética exacta de operandos representados y límites del punto flotante, no precisión biofísica.
 
 ## Lectura complementaria
 
