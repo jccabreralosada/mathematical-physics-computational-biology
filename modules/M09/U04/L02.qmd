@@ -85,6 +85,8 @@ Dibuja la burbuja de ACGT/ATGT y escribe rutas. A08-g permanece como prerrequisi
 
 [@hprc2023] · [@hprc2022] · [@pevzner_graph]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
 
+En el [artículo HPRC de 2023, Discussion](https://doi.org/10.1038/s41586-023-05896-x) [@hprc2023], se reconocen limitaciones de representación poblacional y errores estructurales y de bases en los ensamblajes que componen el borrador. Una ruta representada no se convierte por ello en una observación verificada independiente. Un control docente puede comparar dos conjuntos sintéticos de rutas: si el conjunto A contiene dos haplotipos conocidos y B incluye esos dos y una ruta adicional no observada, ambos recuperan los dos haplotipos, pero B tiene una ruta sin respaldo en ese conjunto de verdad. No confundir cobertura de variantes con exactitud de rutas ni extrapolar una métrica agregada a todos los loci.
+
 ## Práctica y cierre
 
 ### 11. Práctica guiada

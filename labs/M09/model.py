@@ -88,7 +88,13 @@ def genotype_likelihood(ref,alt,error):
     # Avoid rounding (1-error) to 1 and then taking log(0) for 1/1.
     ref,alt=int(ref),int(alt)
     le,lc=log(error),log1p(-error)
-    return {'0/0':ref*lc+alt*le, '0/1':(ref+alt)*log(.5), '1/1':ref*le+alt*lc}
+    try:
+        result = {'0/0':ref*lc+alt*le, '0/1':(ref+alt)*log(.5), '1/1':ref*le+alt*lc}
+    except OverflowError as exc:
+        raise ValueError("counts exceed finite log-likelihood range") from exc
+    if not all(isfinite(v) for v in result.values()):
+        raise ValueError("counts exceed finite log-likelihood range")
+    return result
 
 def allele_frequency(genotypes):
     called=[g for g in genotypes if g is not None]
@@ -105,12 +111,35 @@ def ld(haps):
     den=na*(n-na)*nb*(n-nb)
     return numerator/(n*n),numerator*numerator/den if den else None
 
+def _rational(v):
+    try:
+        return Fraction(v)
+    except TypeError:
+        return Fraction(float(v))
+
+def _center(values):
+    # Exact arithmetic on represented inputs for small synthetic examples.
+    values = [_rational(v) for v in values]
+    mean = sum(values) / len(values)
+    return [v - mean for v in values]
+
+def _centered_slope(dx, dy, message):
+    den = sum(v*v for v in dx)
+    if not den:
+        raise ValueError(message)
+    exact = sum(a*b for a,b in zip(dx,dy)) / den
+    try:
+        result = float(exact)
+    except OverflowError as exc:
+        raise ValueError("slope outside representable range") from exc
+    if not isfinite(result) or (exact and not result):
+        raise ValueError("slope outside representable range")
+    return result
+
 def slope(x,y):
-    if len(x)!=len(y) or len(x)<2 or any(not _finite_real(v) for v in (*x,*y)): raise ValueError("paired values required")
-    mx=sum(x)/len(x); my=sum(y)/len(y)
-    den=sum((v-mx)**2 for v in x)
-    if not den: raise ValueError("constant predictor")
-    return sum((a-mx)*(b-my) for a,b in zip(x,y))/den
+    if len(x)!=len(y) or len(x)<2 or any(not _finite_real(v) for v in (*x,*y)):
+        raise ValueError("paired values required")
+    return _centered_slope(_center(x), _center(y), "constant predictor")
 
 def p_distance(a,b):
     if not isinstance(a,str) or not isinstance(b,str) or len(a)!=len(b) or set(a+b)-set("ACGTRYSWKMBDHVN-"): raise ValueError("aligned DNA/IUPAC symbols required")
@@ -130,16 +159,15 @@ def within_group_slope(x,y,groups):
     """Slope after removing group means; no inferential p-values."""
     if len(x)!=len(y) or len(x)!=len(groups) or len(x)<2 or any(not _finite_real(v) for v in (*x,*y)):
         raise ValueError("paired group data required")
+    if any(not ((isinstance(g,str) and g.strip()) or _finite_real(g)) for g in groups):
+        raise ValueError("group labels must be nonempty strings or finite real numbers")
     dx=[]; dy=[]
     for group in dict.fromkeys(groups):
         indices=[i for i,g in enumerate(groups) if g==group]
-        mx=sum(x[i] for i in indices)/len(indices)
-        my=sum(y[i] for i in indices)/len(indices)
-        dx.extend(x[i]-mx for i in indices)
-        dy.extend(y[i]-my for i in indices)
-    den=sum(a*a for a in dx)
-    if not den: raise ValueError("no within-group variation")
-    return sum(a*b for a,b in zip(dx,dy))/den
+        dx.extend(_center([x[i] for i in indices]))
+        dy.extend(_center([y[i] for i in indices]))
+    return _centered_slope(dx, dy, "no within-group variation")
+
 
 def jc69_distance(p):
     """Corrected substitutions/site under JC69; no finite estimate at saturation."""

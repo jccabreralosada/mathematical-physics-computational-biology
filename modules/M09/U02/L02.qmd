@@ -93,6 +93,8 @@ Repite nx con referencia de tamaño 40: no alcanza mitad, resultado None. En apl
 
 [@quast_docs] · [@busco_docs] · [@spades_docs]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
 
+El [manual de QUAST 5.3.0, §3.1.1](https://quast.sourceforge.net/docs/manual.html) [@quast_docs] distingue métricas referidas a contigs y bloques alineados y explicita el filtrado por longitud. Si los contigs suman 16 bases y el tamaño de referencia es 40, NG50 no está definido porque ni todos los contigs alcanzan 20; no informar cero como longitud observada. La [guía BUSCO v6.1.0, Interpreting the results](https://busco.ezlab.org/busco_userguide.html) [@busco_docs], advierte que un marcador no detectado puede resultar tanto de ausencia real como del proceso de búsqueda o predicción. Comparar linaje, versión, modo y conjunto de contigs; una discrepancia no demuestra por sí sola pérdida genética.
+
 ## Práctica y cierre
 
 ### 11. Práctica guiada

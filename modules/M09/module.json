@@ -154,11 +154,15 @@
     "orthofinder_docs",
     "panaroo2020",
     "panaroo_docs",
+    "pevzner2001_euler",
     "pevzner_graph",
+    "plink2_ld_stats",
+    "plink2_strat",
     "plink_docs",
     "plink_ld",
     "quast_docs",
     "spades_docs",
+    "vcf45_spec",
     "xiong2006"
   ],
   "project_ids": [

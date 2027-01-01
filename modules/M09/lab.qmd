@@ -175,6 +175,12 @@ Para $D=0,3$, $d=-0,75\log(0,6)=0,3831$; el modelo generador admite sólo 0,3 ev
 
 Entrega tabla con unidades (diferencias o sustituciones por sitio según la hipótesis), gráfico, número de valores no definidos, semilla, versión y límites. Las figuras del reto M07/M08 muestran los datos de partida y su incertidumbre; esto no es una reconstrucción de una filogenia real.
 
+## Control de dominio numérico
+
+Para comprobar el modelo sintético, repite `slope([1e200, 2e200], [1, 2])` y `slope([1e-200, 2e-200], [1, 2])`: las pendientes son aproximadamente 1e-200 y 1e200, respectivamente. El centrado y los productos se calculan con fracciones exactas de los valores representados; sólo se convierte al final a un real de punto flotante. Esto evita confundir subdesbordamiento del denominador con un predictor constante. Se rechaza una pendiente fuera del rango representable, incluso cuando una pendiente no nula se redondearía a cero.
+
+Comprueba que un predictor constante y las etiquetas de grupo ausentes (None, NaN o cadena vacía) producen ValueError; las etiquetas deben ser cadenas no vacías o números reales finitos. Los conteos que no permiten log-verosimilitudes finitas también producen ValueError. Este contrato es para ejemplos pequeños, no una estrategia de regresión escalable ni un método de imputación. No se define una inferencia poblacional a partir de estas pruebas.
+
 <!-- study-navigation:start -->
 
 ::: {.study-navigation}
