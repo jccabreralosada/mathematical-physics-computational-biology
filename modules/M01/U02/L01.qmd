@@ -8,7 +8,7 @@ study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M01.U01.L02"]
 objectives: [{"id": "M01.U02.L01.O01", "level": "fundamental", "critical": true, "description": "Derivar Henderson–Hasselbalch y calcular pH"}, {"id": "M01.U02.L01.O02", "level": "rigorous", "critical": false, "description": "Distinguir equilibrio, actividad y capacidad"}, {"id": "M01.U02.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar aproximaciones con controles"}]
-sources: ["chem2"]
+sources: ["chem2", "iupac_ph"]
 assets: ["assets/m01/buffer.png", "assets/m01/acid_water.png"]
 labs: ["M01.LAB01"]
 disease_gates: []
@@ -46,7 +46,7 @@ Una reacción reversible se representa con dos flechas porque ambas direcciones 
 
 Un ácido de Brønsted cede protones a una base. En agua, $HA$ puede transferir H a una molécula de agua; el par conjugado $HA/A^-$ tiene la misma conectividad restante. El agua es anfiprótica: acepta protones de ácidos más fuertes y cede a bases más fuertes. La fuerza se refiere al equilibrio de transferencia, no a la cantidad: una solución concentrada de ácido débil puede tener más actividad de protones que una solución muy diluida de ácido fuerte. Un ácido poliprótico presenta varios equilibrios sucesivos. Por ejemplo, fosfato puede estar distribuido entre formas con distinta carga; cerca de cada pKa cambiará la composición de manera diferente. En células, esta distribución afecta unión a proteínas y balances de carga.
 
-En idealidad se toma actividad $a_i=\frac{[i]}{c^\circ}$ con $c^\circ=1$ mol/L. En general $a_i=\frac{\gamma_i[i]}{c^\circ}$, donde $\gamma_i$ es un coeficiente adimensional que recoge desviaciones respecto al comportamiento ideal. Si la solución es salina, las moléculas y los iones no son independientes. El pH obtenido a partir de un instrumento es una magnitud operacional calibrada con patrones; no consiste en contar protones individuales ni determina por sí solo la cantidad total de ácido titulable [@chem2, §§14.2–14.3].
+En idealidad se toma actividad $a_i=\frac{[i]}{c^\circ}$ con $c^\circ=1$ mol/L. En general $a_i=\frac{\gamma_i[i]}{c^\circ}$, donde $\gamma_i$ es un coeficiente adimensional que recoge desviaciones respecto al comportamiento ideal. Si la solución es salina, las moléculas y los iones no son independientes. El pH obtenido a partir de un instrumento es una magnitud operacional calibrada con patrones; no consiste en contar protones individuales ni determina por sí solo la cantidad total de ácido titulable. La definición convencional de IUPAC utiliza actividad en escala molal (mol/kg de disolvente), y la actividad de un ion aislado no se determina independientemente por medida directa. Aquí usamos la escala molar para el modelo diluido, no una identidad exacta entre escalas en disoluciones concentradas [@chem2, §§14.2–14.3; @iupac_ph, definición y notas 1–2].
 
 ## Nivel riguroso
 
@@ -84,7 +84,7 @@ En lugar de resolver el polinomio, despeja la especie conjugada del balance de m
 
 $$g(h)=h-\frac{K_w}{h}-\frac{CK_a}{K_a+h}=0$$
 
-es única para $h>0$: $g'(h)=1+K_w/h^2+CK_a/(K_a+h)^2>0$. El intervalo $[\sqrt{K_w},\sqrt{K_w}+C]$ encierra la raíz: en el extremo inferior $g\leq0$; en el superior $h-K_w/h\ge C$ y $[A^-]\le C$. Si $C=0$, ambos extremos coinciden. Biseca el intervalo, conserva el subintervalo con cambio de signo y repite hasta alcanzar precisión numérica. Comprueba masa, carga, especies no negativas y la recuperación de la neutralidad al diluir.
+es única para $h>0$: $g'(h)=1+K_w/h^2+CK_a/(K_a+h)^2>0$. El intervalo $[\sqrt{K_w},\sqrt{K_w}+C]$ encierra la raíz: en el extremo inferior $g\leq0$; en el superior $h-K_w/h\ge C$ y $[A^-]\le C$. Si $C=0$, ambos extremos coinciden. Usa el punto medio geométrico $h_m=\sqrt{h_{\min}h_{\max}}$ para resolver en escala logarítmica: si $g(h_m)>0$, reemplaza el extremo superior por $h_m$; si $g(h_m)<0$, reemplaza el inferior; si es cero, ya tienes la raíz. La anchura logarítmica se reduce a la mitad en cada iteración ideal. Detén al alcanzar la precisión relativa o cuando la aritmética ya no distinga extremos. Comprueba masa, carga, especies no negativas y la recuperación de la neutralidad al diluir.
 
 #### Capacidad amortiguadora diferencial
 
@@ -113,7 +113,7 @@ Calcular curva con pH-pKa en una malla de −3 a 3. En los extremos $f\to0$ o $1
 ## Nivel avanzado
 
 ### 7. Implementación
-En pseudocódigo: recibir pKa y pH; calcular r=10**(pH-pKa); calcular $f=\frac{r}{1+r}$; verificar $0\le f\le 1$; graficar. Para valores extremos se puede usar la forma equivalente $\frac{1}{1+10^{\mathrm{p}K_{a}-\mathrm{pH}}}$ con cuidado de overflow. La medida de pH usa calibración, temperatura y condiciones de muestra; no se sustituye por intensidad de espectrometría.
+En pseudocódigo: recibir pKa y pH finitos; definir $d=\mathrm{pH}-\mathrm{p}K_a$. Para $d\ge0$, calcular $f=1/(1+10^{-d})$; para $d<0$, calcular $r=10^d$ y $f=r/(1+r)$. Así ninguna potencia tiene exponente positivo; se evita desbordamiento por la potencia, aunque valores extremos pueden redondearse a 0 o 1. Verificar $0\le f\le 1$, $f(0)=1/2$ como función de $d$, y monotonía. El laboratorio implementa esta rama de cálculo. La medida de pH usa calibración, temperatura y condiciones de muestra; no se sustituye por intensidad de espectrometría.
 
 ### 8. Aplicación médica y biológica
 El equilibrio bicarbonato/CO2 es parte de la homeostasis ácido-base normal; un sistema abierto con ventilación y regulación renal no se describe completamente por un tampón cerrado. La respiración y el riñón se estudian en B01 y B03. Otro ejemplo: el pH de compartimentos celulares afecta la protonación de residuos; el cambio de carga puede alterar estructura y actividad. No usar este módulo para interpretar pruebas clínicas individuales.

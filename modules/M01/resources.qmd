@@ -29,6 +29,8 @@ title: "M01 · Bibliografía y recursos"
 
 **Recotejo focalizado U01 (31-12-2026).** BIPM, [SI base unit: mole](https://www.bipm.org/en/si-base-units/mole) y SI Brochure 9.ª ed., p. 130 (definición y masa molar), OpenStax §§7.3–7.4 (Lewis y resonancia), §7.6 figura 7.27 (geometría y dipolos), Harvey §5.3 Standard Additions (fig. 5.3.4, ecuación 5.8) y Tokmakoff §6.3 (integral de carga y energía de transferencia). Cotejo directo focalizado; los cálculos y diagramas docentes siguen siendo originales. No se recuperó Lehninger ni nuevos capítulos privados en este lote.
 
+**Recotejo focalizado U02–U04 (01-01-2027).** IUPAC [Gold Book, pH](https://goldbook.iupac.org/terms/view/P04524), definición y notas; [Liebisch et al.](https://doi.org/10.1194/jlr.S120001025), tabla 4B (nivel de identificación lipídica); [Brooks et al.](https://www.ncbi.nlm.nih.gov/books/NBK92007/), sección sobre velocidad inicial y [guía de ensayos de mecanismo](https://www.ncbi.nlm.nih.gov/books/NBK92001/), diseño; [Jang et al.](https://doi.org/10.1016/j.cell.2018.03.055), figura 6A–C (flujo y marcaje); [Brand y Nicholls](https://doi.org/10.1042/BJ20110162), figura 3A y apartados de consumo de oxígeno (control respiratorio). Los cinco casos cuantitativos se recalcularon con el modelo del laboratorio; no son datos experimentales. Las limitaciones previas de fuentes complementarias siguen pendientes.
+
 ## Herramientas y videos
 - PubChem: [glucosa](https://pubchem.ncbi.nlm.nih.gov/compound/5793), [ATP](https://pubchem.ncbi.nlm.nih.gov/compound/5957).
 - Reactome: [glucólisis](https://reactome.org/content/detail/R-HSA-70171), [TCA](https://www.reactome.org/content/detail/R-HSA-71403), [respiración](https://www.reactome.org/content/detail/R-HSA-1428517).
