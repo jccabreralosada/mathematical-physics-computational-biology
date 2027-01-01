@@ -8,7 +8,7 @@ study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M02.U02.L02"]
 objectives: [{"id": "M02.U03.L01.O01", "level": "fundamental", "critical": true, "description": "Relacionar organelos, organización y función"}, {"id": "M02.U03.L01.O02", "level": "rigorous", "critical": false, "description": "Explicar tráfico, motores y modelo de transporte y recambio"}, {"id": "M02.U03.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar evidencia de localización de proteínas"}]
-sources: ["bio2", "klug2006", "hpa_cell"]
+sources: ["bio2", "klug2006", "hpa_cell", "coutinho2012"]
 assets: ["assets/m02/organelles.png", "assets/m02/traffic.png", "assets/m02/endosomal_fates.png"]
 labs: ["M02.LAB01"]
 disease_gates: []
@@ -140,7 +140,7 @@ Una proteína de membrana tiene dominio A luminal en RE y B citosólico. Tras tr
 <details>
 <summary>Solución razonada</summary>
 
-1. Síntesis de proteína con señales pertinentes en RE, plegamiento, clasificación en Golgi, tráfico endosomal y destino lisosomal. En mamíferos muchas hidrolasas reciben señales de manosa-6-fosfato para clasificación; no son todas. Secreción conduce a exterior; el lisosoma mantiene enzimas para degradar carga interna. Puede haber rutas alternativas.
+1. Síntesis de proteína con señales pertinentes en RE, plegamiento, clasificación en Golgi, tráfico endosomal y destino lisosomal. En mamíferos muchas hidrolasas solubles reciben manosa-6-fosfato en glicanos N-ligados; los receptores de esa marca las reconocen por su lado luminal en la red trans-Golgi y conectan con maquinaria de clasificación por el lado citosólico. Así se distingue la identidad de la carga de la identidad del receptor de tráfico. La ruta es mayoritaria, no universal [@coutinho2012, resumen]. Secreción conduce a exterior; el lisosoma mantiene enzimas para degradar carga interna. Puede haber rutas alternativas.
 2. Difusión $\frac{L^{2}}{2D}=\frac{400}{1}=400$ s; motor $\frac{L}{v}=25$ s. Cruce $\frac{2D}{v}=1,25$ µm. No son tiempos de búsqueda exactos.
 3. $N=1000e^{-1}=367,9$ de media; $t½=\frac{\ln 2}{0,1}=6,93$ min. En células individuales los conteos son enteros.
 4. Podría aumentar entrada, disminuir salida o degradación, aumentar tamaño o cambiar epítopo. Medir dinámica de salida, entrada, síntesis, normalización y marcadores de compartimento antes de inferir flujo.

@@ -10,3 +10,5 @@ U03: conservative endosomal first-exit cohort, exact binding kinetics for a puls
 U04: inverse age distribution of a balanced deterministic cell cycle; complete tetrad counts and grouped-versus-independent uncertainty, with seeded simulation. Synthetic examples only.
 
 U05: discrete stem-daughter fate variance, clone extinction recursion and seeded simulation; integrated viable-cell exposure, event counts and ideal detection-window ratio. Synthetic models; not calibrated to tissues or patients.
+
+Numéricamente, los controles focalizados U01–U02 incluyen datos artificiales extremos: rechazo de NaN y resultados no representables, cocientes calculados sin desbordamiento intermedio y relajación con escalas muy pequeñas o grandes. No se interpretan como valores fisiológicos. Los controles U03/U05 incluyen ocupación con sumas o productos intermedios fuera de rango, balances de cohorte, cambios pequeños de señal y exposición acumulada estable. Se preservan condiciones iniciales y se rechazan resultados que desbordan. El resto de dominios se audita por separado.

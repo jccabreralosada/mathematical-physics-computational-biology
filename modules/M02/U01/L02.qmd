@@ -8,7 +8,7 @@ study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M02.U01.L01"]
 objectives: [{"id": "M02.U01.L02.O01", "level": "fundamental", "critical": true, "description": "Comparar procariotas y eucariotas y su organización"}, {"id": "M02.U01.L02.O02", "level": "rigorous", "critical": false, "description": "Interpretar resolución, escala y endosimbiosis"}, {"id": "M02.U01.L02.O03", "level": "advanced", "critical": false, "description": "Vincular estructura con observables celulares"}]
-sources: ["bio2", "klug2006", "hpa_cell"]
+sources: ["bio2", "klug2006", "hpa_cell", "hpa_imaging"]
 assets: ["assets/m02/cell_types.png", "assets/m02/segmentation.png"]
 labs: ["M02.LAB01"]
 disease_gates: []
@@ -121,6 +121,8 @@ Las tres IoU son respectivamente 0,5; 1; 0,5. Si ambas máscaras están vacías,
 ### 7. Implementación y medición
 
 El [Human Protein Atlas](https://www.proteinatlas.org/humanproteome/subcellular) presenta perfiles de localización subcelular por inmunofluorescencia en líneas celulares, con información metodológica y de confianza. Entra a la ficha de una proteína (p. ej. histona o tubulina), identifica tipo celular, método, patrón y anotación. Consulta también su [resumen metodológico de imagen y anotación](https://www.proteinatlas.org/humanproteome/subcellular/method/imaging). No importes imágenes ni datos al sitio sin revisar licencias y versión. Una observación de una línea celular no generaliza automáticamente a tejidos humanos ni a todas las condiciones. Una proteína puede localizarse en varios compartimentos y cambiar durante el ciclo.
+
+El método del Atlas [@hpa_imaging, apartado Reliability score] distingue cuatro grados de confianza de las anotaciones de localización; la clasificación considera, entre otros criterios, concordancia entre anticuerpos, otras evidencias y perturbación del gen diana. Para una ficha, registra por separado la localización, la línea celular, el anticuerpo y la categoría de confianza. Una anotación con mayor respaldo no es una probabilidad calibrada de presencia en cualquier célula. Compara réplicas y evidencia independiente; una señal ausente puede deberse a sensibilidad, preparación o expresión insuficiente.
 
 ### 8. Aplicación biomédica: tipos celulares y muestras
 

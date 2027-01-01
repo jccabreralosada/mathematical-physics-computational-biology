@@ -10,6 +10,8 @@ title: "Bibliografía y recursos M02"
 
 <!-- study-location:end -->
 
+**Recotejo focalizado U03/U05 (01-01-2027).** [Coutinho et al.](https://doi.org/10.1016/j.ymgme.2011.12.012) (resumen; clasificación lisosomal), [Hoare](https://www.ncbi.nlm.nih.gov/books/NBK569501/) (figura 3 y recuadro 1; cinética), [Snippert et al.](https://doi.org/10.1016/j.cell.2010.09.016) (resumen; recambio clonal en ratón), [Galluzzi et al.](https://doi.org/10.1038/s41418-017-0012-4) (recuadro 1, apartado Extrinsic apoptosis) y [guía de citometría](https://pmc.ncbi.nlm.nih.gov/articles/PMC9165548/) (§8.4; controles de muerte). Los contrastes son focalizados y no reemplazan la revisión pendiente de fuentes y objetivos.
+
 ## Lecturas organizadas
 
 - **U01:** [OpenStax Biology 2e, 4.1–4.3](https://openstax.org/books/biology-2e/pages/4-1-studying-cells), y [23.1](https://openstax.org/books/biology-2e/pages/23-1-eukaryotic-origins). Szostak, Bartel y Luisi (2001), [Synthesizing life](https://doi.org/10.1038/35053176), artículo conceptual sobre protocélulas.
@@ -33,6 +35,8 @@ OpenStax y los recursos educativos enlazados permiten estudiar sin coste. Essent
 ## Estrategia
 
 Reconstruye primero el mecanismo y sus magnitudes; lee las secciones correspondientes para contrastar; después resuelve los ejercicios sin desplegar las soluciones y documenta dudas. Para imágenes externas registra fuente, licencia, método y condiciones de adquisición.
+
+**Recotejo focalizado U01–U02 (01-01-2027).** [Joyce y Szostak (2018), §2.3](https://doi.org/10.1101/cshperspect.a034801), crecimiento y división de vesículas; [Human Protein Atlas, Reliability score](https://www.proteinatlas.org/humanproteome/subcellular/method/imaging), confianza por localización; [Sprague et al. (2004)](https://doi.org/10.1529/biophysj.103.026765), resumen e introducción sobre difusión y unión en FRAP; [Axon Guide, cap. 1](https://courses.cit.cornell.edu/bionb4910/labresources/AxonGuideCh01.pdf), pp. 3 y 10–13, conductancias y capacitancia. Los ejemplos siguen siendo sintéticos.
 
 <!-- study-navigation:start -->
 

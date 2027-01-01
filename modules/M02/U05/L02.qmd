@@ -8,7 +8,7 @@ study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M02.U05.L01"]
 objectives: [{"id": "M02.U05.L02.O01", "level": "fundamental", "critical": true, "description": "Explicar apoptosis normal y mecanismos de control de crecimiento"}, {"id": "M02.U05.L02.O02", "level": "rigorous", "critical": false, "description": "Relacionar pérdida de regulación y modelo de proliferación/muerte"}, {"id": "M02.U05.L02.O03", "level": "advanced", "critical": false, "description": "Distinguir indicadores, mecanismos y datos de cáncer"}]
-sources: ["bio2", "klug2006", "apoptosis_alberts", "hhmi_cycle"]
+sources: ["bio2", "klug2006", "apoptosis_alberts", "hhmi_cycle", "galluzzi2018", "cossarizza2017"]
 assets: ["assets/m02/apoptosis.png", "assets/m02/growth.png", "assets/m02/turnover_events.png"]
 labs: ["M02.LAB01"]
 disease_gates: []
@@ -51,9 +51,9 @@ Durante apoptosis, fosfatidilserina puede exponerse en cara externa de membrana,
 ## Nivel riguroso
 
 ### 3. Muerte y evidencia experimental
-La muerte accidental por lesión extrema puede producir pérdida rápida de integridad y liberación de contenido (morfología necrótica). Existen además modalidades reguladas con ruptura de membrana, como necroptosis, piroptosis y ferroptosis; los mecanismos son distintos y no se clasifican simplemente como apoptosis o accidente. La clasificación requiere evidencia mecanística y temporal, no una sola imagen.
+La muerte accidental por lesión extrema puede producir pérdida rápida de integridad y liberación de contenido (morfología necrótica). Existen además modalidades reguladas con ruptura de membrana, como necroptosis, piroptosis y ferroptosis; los mecanismos son distintos y no se clasifican simplemente como apoptosis o accidente. La clasificación requiere evidencia mecanística y temporal, no una sola imagen. Las definiciones operacionales de NCCD distinguen inducción y mecanismo ejecutor: una característica morfológica por sí sola no define modalidad regulada; en la vía extrínseca descrita, MOMP puede participar pero no es un requisito universal [@galluzzi2018, recuadro 1 y apartado Extrinsic apoptosis].
 
-Anexina V puede unirse a fosfatidilserina expuesta en condiciones apropiadas de calcio; colorantes impermeantes a membrana intacta como propidio permiten detectar permeabilidad. Anexina positiva y propidio negativo es compatible con una fase de apoptosis, pero no demuestra causalidad ni exclusividad. Doble positividad puede ocurrir en pérdida avanzada de integridad u otros procesos. Ensayos de actividad o corte de caspasas, morfología y seguimiento temporal aportan evidencia. Controles sin tinción, tinciones individuales, compensación espectral, control de viabilidad y perturbaciones de mecanismo son relevantes. Una medida puntual de porcentaje no identifica una tasa de muerte.
+Anexina V puede unirse a fosfatidilserina expuesta en condiciones apropiadas de calcio; colorantes impermeantes a membrana intacta como propidio permiten detectar permeabilidad. Anexina positiva y propidio negativo es compatible con una fase de apoptosis, pero no demuestra causalidad ni exclusividad. Doble positividad puede ocurrir en pérdida avanzada de integridad u otros procesos. Ensayos de actividad o corte de caspasas, morfología y seguimiento temporal aportan evidencia. Controles sin tinción, tinciones individuales, compensación espectral, control de viabilidad y perturbaciones de mecanismo son relevantes. Una medida puntual de porcentaje no identifica una tasa de muerte. El procesamiento de la muestra puede eliminar selectivamente células alteradas, por ejemplo al descartar fracciones desprendidas; además, la unión de anexina depende del calcio y es reversible, de modo que las condiciones y el intervalo hasta la lectura deben ser comparables [@cossarizza2017, §8.4].
 
 ### 4. Balance de proliferación y pérdida
 Sea $N(t)$ el número de células viables de una población ideal, con tasa de división $b$ y tasa de pérdida $d$, constantes por célula y por tiempo. En intervalo pequeño $\Delta t$, el incremento medio es $bN\Delta t-dN\Delta t+o(\Delta t)$. Al dividir por $\Delta t$ y tomar límite obtenemos
