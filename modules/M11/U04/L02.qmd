@@ -8,7 +8,7 @@ study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M11.U04.L01"]
 objectives: [{"id": "M11.U04.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir marcadores, tipos, estados y anotación"}, {"id": "M11.U04.L02.O02", "level": "rigorous", "critical": true, "description": "Calcular puntuación y margen de clasificación"}, {"id": "M11.U04.L02.O03", "level": "advanced", "critical": false, "description": "Auditar incertidumbre y referencias"}]
-sources: ["osca_basic", "seurat_pbmc", "sc_best"]
+sources: ["osca_basic", "seurat_pbmc", "sc_best", "osca_annotation18"]
 assets: ["assets/m11/l08.png"]
 labs: ["M11.LAB04"]
 disease_gates: []
@@ -78,6 +78,8 @@ Conservar etiqueta, regla, margen, versión de referencia y casos inciertos. Dif
 ### 10. Lecturas y evidencia
 
 [@osca_basic] · [@seurat_pbmc] · [@sc_best]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+**Control de alcance.** [OSCA Basic §7.2.1](https://bioconductor.org/books/3.18/OSCA.basic/cell-type-annotation.html) [@osca_annotation18]. Una anotación por referencia depende de sus etiquetas y del dominio de aplicación. Si una referencia sólo contiene A y B, una célula del tipo C ausente podría recibir la etiqueta del perfil más cercano aun si ambas similitudes son bajas. Es preferible conservar una categoría incierta con un criterio calibrado en datos independientes. Compara marcadores positivos y negativos, concordancia por donante y posibles estados activados; no confundir clasificación con validación experimental.
 
 ## Práctica y cierre
 

@@ -91,6 +91,8 @@ El laboratorio construye un grafo docente y ejecuta Leiden de Scanpy como compar
 
 [@osca_basic] · [@scanpy_pbmc] · [@sc_best] · [@newman2010net] · [@traag2019]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
 
+**Control de alcance.** [Traag, Waltman y van Eck (2019), resumen e introducción](https://doi.org/10.1038/s41598-019-41695-z) [@traag2019]. El análisis de Louvain y Leiden demuestra una diferencia de conectividad de las comunidades obtenidas en el grafo. Para una comunidad propuesta de cuatro nodos con aristas internas únicamente A–B y C–D, hay dos componentes; el control de conectividad la rechaza aunque todos tengan la misma etiqueta. La garantía de Leiden bajo las condiciones del algoritmo es topológica: no valida el grafo de vecinos, la resolución ni la identidad biológica.
+
 ## Práctica y cierre
 
 

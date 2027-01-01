@@ -58,3 +58,18 @@ class M11DomainTests(unittest.TestCase):
         with self.assertRaises(ValueError):s.ambient_profile([True,0],[0,1],0)
         self.assertEqual(s.design_effect(10**330,0),1.)
         with self.assertRaises(ValueError):s.design_effect(10**330,.5)
+
+
+    def test_iterables_and_exact_nonzero_underflow(self):
+        rows=[(1,2),(2,3)]
+        self.assertEqual(s.proportion_summary(iter(rows)),s.proportion_summary(rows))
+        self.assertEqual(s.donor_lr_scores(iter([(2,3),(4,5)])),s.donor_lr_scores([(2,3),(4,5)]))
+        self.assertEqual(s.qc([1,0,3],iter([2])),(4,2,.75))
+        for empty in ([],iter([])):
+            with self.assertRaises(ValueError):s.proportion_summary(empty)
+        with self.assertRaises(ValueError):s.donor_lr_scores(iter([]))
+        with self.assertRaises(ValueError):s.qc([1,0,3],iter([2,2]))
+        with self.assertRaises(ValueError):s.velocity_spliced(5e-324,0,.5,0)
+        with self.assertRaises(ValueError):s.donor_lr_scores([(5e-324,.5)])
+        self.assertEqual(s.velocity_spliced(5e-324,5e-324,.5,.5),0.)
+        self.assertEqual(s.donor_lr_scores([(0,.5)]),([0.],0.,0.))

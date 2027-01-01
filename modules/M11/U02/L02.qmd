@@ -8,7 +8,7 @@ study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M11.U02.L01"]
 objectives: [{"id": "M11.U02.L02.O01", "level": "fundamental", "critical": true, "description": "Interpretar métricas QC sin umbrales universales"}, {"id": "M11.U02.L02.O02", "level": "rigorous", "critical": true, "description": "Calcular fracciones y modelo de mezcla"}, {"id": "M11.U02.L02.O03", "level": "advanced", "critical": false, "description": "Distinguir filtros y correcciones probabilísticas"}]
-sources: ["osca_basic", "sc_best"]
+sources: ["osca_basic", "sc_best", "osca_doublets22"]
 assets: ["assets/m11/l04.png"]
 labs: ["M11.LAB02"]
 disease_gates: []
@@ -90,6 +90,8 @@ Guarda matriz intacta y tabla booleana de QC. El laboratorio incluye células no
 ### 10. Lecturas y evidencia
 
 [@osca_basic] · [@sc_best]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+**Control de alcance.** [OSCA Advanced §§8.1–8.2](https://bioconductor.org/books/3.22/OSCA.advanced/doublet-detection.html) [@osca_doublets22]. Un doblete puede parecer una célula de transición. Para dos perfiles artificiales (8, 0) y (0, 8), su suma (8, 8) normalizada a total 1 da (0,5; 0,5), igual que una célula hipotética (4, 4). La mezcla por sí sola no permite distinguir esos casos. Revisa tamaño de biblioteca, carga, marcación experimental si existe y otros genes; no elimines una población intermedia sólo porque su perfil sea mixto.
 
 ## Práctica y cierre
 
