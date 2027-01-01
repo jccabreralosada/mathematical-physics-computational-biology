@@ -50,3 +50,21 @@ class M09DomainTests(unittest.TestCase):
         self.assertIsNone(g.nx([2**53],genome_size=2**54+1))
         self.assertEqual(g.nx([1],Fraction(1,10),10),1)
         self.assertIsNone(g.nx([1],.1,10))
+
+    def test_extreme_scales_and_group_labels(self):
+        self.assertEqual(g.slope([1e200,2e200],[1,2]),1e-200)
+        self.assertEqual(g.slope([1e-200,2e-200],[1,2]),1e200)
+        self.assertEqual(g.within_group_slope([1e200,2e200],[1,2],["A","A"]),1e-200)
+        self.assertEqual(g.within_group_slope([1e-200,2e-200],[1,2],[0,0]),1e200)
+        for fn in (
+            lambda:g.slope([1e308,1e308],[2,3]),
+            lambda:g.slope([0,1e-308],[0,1e308]),
+            lambda:g.slope([0,1e308],[0,1e-308]),
+            lambda:g.genotype_likelihood(10**400,1,.01),
+            lambda:g.genotype_likelihood(10**308,0,.01),
+            lambda:g.within_group_slope([0,1,2],[0,1,2],[float("nan"),"A","A"]),
+            lambda:g.within_group_slope([0,1],[0,1],[None,None]),
+            lambda:g.within_group_slope([0,1],[0,1],["",""]),
+        ):
+            with self.subTest(fn=fn), self.assertRaises(ValueError):
+                fn()

@@ -8,7 +8,7 @@ study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M09.U01.L02"]
 objectives: [{"id": "M09.U02.L01.O01", "level": "fundamental", "critical": true, "description": "Construir un grafo dirigido a partir de palabras"}, {"id": "M09.U02.L01.O02", "level": "rigorous", "critical": true, "description": "Demostrar la reconstrucción por un camino de aristas"}, {"id": "M09.U02.L01.O03", "level": "advanced", "critical": false, "description": "Diferenciar multiplicidad genómica y cobertura de lecturas"}]
-sources: ["pevzner_graph", "spades_docs"]
+sources: ["pevzner_graph", "spades_docs", "pevzner2001_euler"]
 assets: ["assets/m09/l03.png"]
 labs: ["M09.LAB02"]
 disease_gates: []
@@ -94,6 +94,8 @@ Usa `edges` y `euler_spell` con ACGTA, k=3. Verifica aristas y reconstrucción; 
 ### 10. Lecturas y evidencia
 
 [@pevzner_graph] · [@spades_docs]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+El artículo histórico de Pevzner, Tang y Waterman (2001), [resumen e introducción, pp. 9748–9753](https://doi.org/10.1073/pnas.171285098) [@pevzner2001_euler], plantea una variante del problema euleriano, no la mera elección de cualquier recorrido compatible. En un ejemplo artificial con k=2, AACA y ACAA tienen el mismo multiconjunto de palabras AA, AC y CA. Se pueden consumir todas las aristas y conservar el espectro sin recuperar unívocamente el orden. La evidencia de contexto más largo puede discriminar recorridos; no se deduce de la existencia de un camino euleriano una garantía de reconstrucción biológica.
 
 ## Práctica y cierre
 

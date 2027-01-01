@@ -8,7 +8,7 @@ study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M09.U04.L02"]
 objectives: [{"id": "M09.U05.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir alelos, variantes y genotipos"}, {"id": "M09.U05.L01.O02", "level": "rigorous", "critical": true, "description": "Derivar verosimilitud binaria de genotipo"}, {"id": "M09.U05.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar filtros y sesgo de llamada"}]
-sources: ["bcftools_call", "hts_specs"]
+sources: ["bcftools_call", "hts_specs", "vcf45_spec"]
 assets: ["assets/m09/l09.png"]
 labs: ["M09.LAB05"]
 disease_gates: []
@@ -84,6 +84,8 @@ El código distingue conteos discretos de probabilidades reales. En el modelo bi
 ### 10. Lecturas y evidencia
 
 [@bcftools_call] · [@hts_specs]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+En [VCF v4.5, campos FORMAT GL, PL y GP y §2.1](https://samtools.github.io/hts-specs/VCFv4.5.pdf) [@vcf45_spec], GL y PL codifican verosimilitud (escalas logarítmica decimal y Phred), mientras GP codifica probabilidad posterior. Para tres verosimilitudes relativas 1, 0,1 y 0,001 en el orden diploide bialélico, restar la mayor log-verosimilitud y escalar a Phred produce PL 0, 10 y 30. Con prior uniforme las probabilidades posteriores son aproximadamente 0,9083; 0,0908; 0,0009, no 1, 0,1, 0,001. Con prior diferente cambian las posteriores pero no las verosimilitudes. Un campo ausente no constituye evidencia de homocigosis.
 
 ## Práctica y cierre
 

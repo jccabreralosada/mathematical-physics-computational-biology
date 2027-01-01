@@ -1,2 +1,4 @@
 # M09 — synthetic comparative genomics
 Python 3.10+, standard library. Run `python model.py` then open M09.ipynb and Run All from a clean kernel. No real genomes or external dependencies. Inputs are artificial strings, abstract gene-family sets and allele-count arrays. See the lab page for each task, controls and limitations. External tools are optional references, not executed by the model.
+
+Domain checks: centered slopes use exact rational arithmetic on represented inputs and return a finite float; constant predictors, missing group labels, and overflow or nonzero underflow of the final slope raise ValueError. Group labels are nonempty strings or finite real numbers. Counts with nonfinite log-likelihoods raise ValueError. These choices are for small synthetic fixtures, not scalable statistical analysis.

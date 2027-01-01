@@ -8,7 +8,7 @@ study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M09.U05.L02"]
 objectives: [{"id": "M09.U06.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir haplotipo y desequilibrio de ligamiento"}, {"id": "M09.U06.L01.O02", "level": "rigorous", "critical": true, "description": "Derivar D y r cuadrado"}, {"id": "M09.U06.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar estructura y marcadores correlacionados"}]
-sources: ["plink_ld", "hprc2023"]
+sources: ["plink_ld", "hprc2023", "plink2_ld_stats"]
 assets: ["assets/m09/l11.png"]
 labs: ["M09.LAB06"]
 disease_gates: []
@@ -111,6 +111,8 @@ Usa ld para 25,25,25,25 y para 50,0,0,50. Comprueba extremos.
 ### 10. Lecturas y evidencia
 
 [@plink_ld] · [@hprc2023]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+Según [PLINK 2, LD statistic reports](https://www.cog-genomics.org/plink/2.0/ld) [@plink2_ld_stats], la definición con frecuencias haplotípicas se distingue de la correlación de dosificaciones sin fase. Por ejemplo, si dos individuos tienen ambos haplotipos AB y ab, los cuatro haplotipos dan dos AB y dos ab: D=0,25 y r cuadrado=1. Sin embargo ambos individuos tienen dosis 1 en cada locus, sin varianza entre individuos; la correlación de dosis es indefinida. No convertir este faltante en cero ni asumir que ambas definiciones coinciden.
 
 ## Práctica y cierre
 

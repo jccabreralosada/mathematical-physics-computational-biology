@@ -25,6 +25,8 @@ Se consultó documentación pública y registros científicos para fundamentar l
 
 ### U02 · Grafos y calidad de ensamblaje
 
+- Pevzner, Tang y Waterman (2001), resumen e introducción, pp. 9748–9753 [@pevzner2001_euler]. QUAST §3.1.1 y BUSCO, Interpreting the results, complementan el control de calidad.
+
 - [BUSCO user guide](https://busco.ezlab.org/busco_userguide) [@busco_docs].
 - [How to apply de Bruijn graphs to genome assembly](https://doi.org/10.1038/nbt.2023) [@pevzner_graph].
 - [QUAST 5.3.0 manual](https://quast.sourceforge.net/docs/manual.html) [@quast_docs].
@@ -52,6 +54,8 @@ Se consultó documentación pública y registros científicos para fundamentar l
 
 ### U05 · Variantes y genética de poblaciones
 
+- VCF 4.5, §2.1 y campos FORMAT GL, PL, GP [@vcf45_spec].
+
 - Klug et al., *Conceptos de genética*, 8.ª ed. (2006), sección 25.2, pp. 727–728 impresas: equilibrio de Hardy–Weinberg [@klug2006].
 
 - [BCFtools variant calling how-to](https://samtools.github.io/bcftools/howtos/variant-calling.html) [@bcftools_call].
@@ -60,6 +64,8 @@ Se consultó documentación pública y registros científicos para fundamentar l
 - [PLINK 2.0: linkage disequilibrium tutorial](https://www.cog-genomics.org/plink/2.0/tutorials/qc2a) [@plink_ld].
 
 ### U06 · Desequilibrio de ligamiento y asociación
+
+- PLINK 2, LD statistic reports [@plink2_ld_stats], Association analysis [@plink_docs] y Population stratification [@plink2_strat].
 
 - [A draft human pangenome reference](https://doi.org/10.1038/s41586-023-05896-x) [@hprc2023].
 - [PLINK 2.0: association analysis](https://www.cog-genomics.org/plink/2.0/assoc) [@plink_docs].

@@ -1,5 +1,10 @@
 # Cambios
 
+## 2027-01-01 — auditoría M09: recotejo focalizado y dominio numérico
+
+- Seis lecciones contrastadas con localizadores específicos; cuatro claves BibTeX adicionales, recursos y registro de alcance.
+- Pendientes calculadas con centrado racional para ejemplos sintéticos, controles de grupos y log-verosimilitud; 18/18 pruebas M09/M10, diez celdas ejecutadas secuencialmente y ocho QMD convertidos con Pandoc MathJax/citeproc. Continúa en revisión; sin cierre integral ni acreditación visual.
+
 ## 2027-01-01 — auditoría M08: recotejo focalizado e identidad de registros
 
 - Seis lecciones con recotejo oficial y cuatro claves bibliográficas nuevas, recursos y matriz de alcance.

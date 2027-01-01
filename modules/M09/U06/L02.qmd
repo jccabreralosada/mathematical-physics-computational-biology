@@ -8,7 +8,7 @@ study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M09.U06.L01"]
 objectives: [{"id": "M09.U06.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir asociación genómica y causalidad"}, {"id": "M09.U06.L02.O02", "level": "rigorous", "critical": true, "description": "Interpretar un modelo aditivo de asociación"}, {"id": "M09.U06.L02.O03", "level": "advanced", "critical": false, "description": "Diseñar controles de estructura y multiplicidad"}]
-sources: ["plink_ld", "plink_docs", "hprc2023"]
+sources: ["plink_ld", "plink_docs", "hprc2023", "plink2_strat"]
 assets: ["assets/m09/l12.png"]
 labs: ["M09.LAB06"]
 disease_gates: []
@@ -97,6 +97,8 @@ Construye ejemplo donde dosis y rasgo difieren entre grupos pero no dentro de el
 ### 10. Lecturas y evidencia
 
 [@plink_ld] · [@plink_docs] · [@hprc2023]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+La documentación de [PLINK 2, Association analysis, Linear and logistic/Firth regression with covariates](https://www.cog-genomics.org/plink/2.0/assoc) [@plink_docs], indica que las dosis ausentes se excluyen en el modelo por variante. Si hay 20 individuos y dos variantes tienen respectivamente dos y cinco dosis faltantes, aun con fenotipo y covariables completos los tamaños máximos analizados son 18 y 15. Una diferencia de resultados puede reflejar muestras distintas y no sólo el efecto genético. La [guía Population stratification](https://www.cog-genomics.org/plink/2.0/strat) [@plink2_strat], advierte que los componentes principales pueden reflejar otros patrones, como lote, parentesco o duplicaciones. Examina estos patrones y conserva diagnósticos y denominadores; el ajuste no demuestra causalidad.
 
 ## Práctica y cierre
 
