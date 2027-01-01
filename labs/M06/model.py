@@ -21,12 +21,12 @@ FEATURES = ["marker_a", "marker_b"]
 FASTA = ">synthetic_a\nACGTAC\n>synthetic_b\nGGNN\n"
 
 def mean_signal(values):
-    if len(values) == 0 or not all(isinstance(v, Real) and not isinstance(v, bool) and isfinite(v) for v in values):
-        raise ValueError("Expected nonempty finite real values")
     try:
+        if len(values) == 0 or not all(isinstance(v, Real) and not isinstance(v, bool) and isfinite(v) for v in values):
+            raise ValueError("Expected nonempty finite real values")
         return fsum(values) / len(values)
     except OverflowError as exc:
-        raise ValueError("Sum exceeds numerical range") from exc
+        raise ValueError("Input or sum exceeds numerical range") from exc
 
 def join_metadata(measurements, metadata):
     if measurements["donor"].isna().any() or metadata["donor"].isna().any():
@@ -41,7 +41,7 @@ def join_metadata(measurements, metadata):
 
 def normalize_counts(x):
     x = np.asarray(x, dtype=float)
-    if x.ndim != 2 or not np.isfinite(x).all() or (x < 0).any():
+    if x.ndim != 2 or min(x.shape) == 0 or not np.isfinite(x).all() or (x < 0).any():
         raise ValueError("Expected finite nonnegative 2D counts")
     with np.errstate(over="ignore"):
         totals = x.sum(axis=1, keepdims=True)
@@ -150,6 +150,14 @@ def synthetic(seed=42, confounded=False):
     return pd.DataFrame(measurements),pd.DataFrame(meta)
 
 def aggregate(measurements,metadata):
+    if measurements["replicate"].isna().any():
+        raise ValueError("Null technical replicate key")
+    if metadata[["condition","batch"]].isna().any().any():
+        raise ValueError("Missing condition or batch")
+    if any(not pd.api.types.is_numeric_dtype(measurements[f]) or pd.api.types.is_bool_dtype(measurements[f]) for f in FEATURES):
+        raise ValueError("Markers must be numeric")
+    if np.isinf(measurements[FEATURES].to_numpy(dtype=float, na_value=np.nan)).any():
+        raise ValueError("Infinite marker value")
     if measurements.duplicated(["donor","replicate"]).any():
         raise ValueError("Duplicate technical measurement")
     merged=join_metadata(measurements,metadata)

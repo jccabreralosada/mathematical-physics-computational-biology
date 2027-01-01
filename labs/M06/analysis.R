@@ -5,9 +5,16 @@ library(ggplot2)
 library(SummarizedExperiment)
 mean_signal <- function(x) {
   stopifnot(is.numeric(x), length(x)>0, all(is.finite(x)))
-  sum(x)/length(x)
+  total <- sum(x)
+  stopifnot(is.finite(total))
+  total/length(x)
 }
-stopifnot(mean_signal(c(2,4,6))==4)
+stopifnot(mean_signal(c(2,4,6))==4,
+          inherits(try(mean_signal(c(1e308,1e308)), silent=TRUE),"try-error"))
+x_contract <- c(0,NA_real_,NaN,Inf)
+stopifnot(identical(which(is.na(x_contract)),c(2L,3L)),
+          identical(which(is.nan(x_contract)),3L),
+          identical(which(is.finite(x_contract)),1L))
 d <- tibble(sample=rep(c("S1","S2"),each=2),
             gene=rep(c("G1","G2"),2),value=c(10,20,30,40))
 summary <- d |> group_by(gene) |> summarise(avg=mean(value))
@@ -22,11 +29,12 @@ A <- matrix(c(2,1,1,3),nrow=2)
 stopifnot(isTRUE(all.equal(as.vector(solve(A,c(5,5))),c(2,1))))
 stopifnot(abs(integrate(function(t)t^2,0,1)$value-1/3)<1e-10)
 normalize_counts <- function(x) {
-  stopifnot(is.matrix(x), is.numeric(x), all(is.finite(x)), all(x>=0))
+  stopifnot(is.matrix(x), is.numeric(x), all(dim(x)>0), all(is.finite(x)), all(x>=0))
   totals <- rowSums(x)
   stopifnot(all(is.finite(totals)), all(totals>0))
   sweep(x,1,totals,"/")*1e6
 }
+stopifnot(inherits(try(normalize_counts(matrix(numeric(0),nrow=0,ncol=2)),silent=TRUE),"try-error"))
 counts <- matrix(c(10,20,30,60),nrow=2)
 q <- normalize_counts(counts)
 stopifnot(all(abs(rowSums(q)-1e6)<1e-8))

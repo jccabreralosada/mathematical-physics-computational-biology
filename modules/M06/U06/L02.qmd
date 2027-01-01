@@ -8,7 +8,7 @@ study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M06.U06.L01"]
 objectives: [{"id": "M06.U06.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir código, dependencias y artefactos"}, {"id": "M06.U06.L02.O02", "level": "rigorous", "critical": true, "description": "Construir pipeline verificable con pruebas e informe"}, {"id": "M06.U06.L02.O03", "level": "advanced", "critical": false, "description": "Defender decisiones, limitaciones y procedencia"}]
-sources: ["quarto_docs", "jupyter_docs", "r4ds", "python_docs"]
+sources: ["quarto_docs", "jupyter_docs", "r4ds", "python_docs", "quarto_execution"]
 assets: ["assets/m06/u12.png"]
 labs: ["M06.LAB06"]
 disease_gates: []
@@ -110,6 +110,8 @@ Defensa: explicar por qué cada fila es unidad, política de imputación, contro
 ### 10. Lecturas y evidencia
 
 [@quarto_docs]: Bloques ejecutables, Jupyter, render; [@jupyter_docs]: JupyterLab y notebooks; [@r4ds]: Capítulos 1–7, datos ordenados, joins, faltantes; [@python_docs]: Funciones, estructuras, módulos, errores y entornos. Las figuras, ejemplos y ejercicios son originales.
+
+**Recotejo focalizado (01-01-2027).** [Managing Execution, Quarto](https://quarto.org/docs/projects/code-execution.html) [@quarto_execution], apartados Freeze, Caching y Notebooks, distingue resultados congelados del proyecto y caché de cálculo. Un cambio de un CSV externo no modifica necesariamente el texto del bloque: el hash de entrada debe verificarse por separado. La opción `--cache-refresh` recalcula caché; la opción `--execute` pide ejecutar un notebook al renderizarlo, porque por defecto puede conservar salidas antiguas. Para el informe final, controla además freeze, entorno, versiones, semillas, archivos de entrada y resultados; una página HTML actualizada no prueba que se hayan recomputado las celdas. Estas instrucciones no acreditan una ejecución real de Quarto en el entorno del lector.
 
 ## Práctica y cierre
 

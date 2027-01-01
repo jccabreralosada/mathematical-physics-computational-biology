@@ -106,6 +106,8 @@ Reproduce media y conteo de U01.L01 en R y Python. Comprueba que el dato ausente
 
 [@r_intro]: Vectores, matrices, funciones y data frames; [@r4ds]: Capítulos 2–7, 16, 18 y 19: flujo, datos ordenados, factores, faltantes y uniones; [@rstudio_docs]: IDE y edición gratuita. Las figuras, ejemplos y ejercicios son originales.
 
+**Recotejo focalizado (01-01-2027).** [@r_intro, §§2.4–2.5]. El [manual oficial de R, §2.4–2.5](https://cran.r-project.org/doc/manuals/r-release/R-intro.html#Missing-values) diferencia ausencia de dato de una operación indefinida. Para `x <- c(0, NA_real_, NaN, Inf)`, `is.na(x)` marca las posiciones 2 y 3; `is.nan(x)` sólo la 3; `is.finite(x)` sólo la 1. No usar `x == NA` como máscara. Si el contrato admite mediciones finitas, cero sigue siendo una medición válida, pero no es intercambiable con una ausencia; documentar el denominador y comprobar cuántas observaciones excluye cada máscara.
+
 ## Práctica y cierre
 
 ### 11. Práctica guiada

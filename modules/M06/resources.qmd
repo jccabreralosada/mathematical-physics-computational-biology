@@ -25,6 +25,8 @@ Fuentes oficiales o abiertas consultadas para orientar los ejemplos originales; 
 
 - [Python: aritmética en coma flotante](https://docs.python.org/3/tutorial/floatingpoint.html), sección 15; [R Intro](https://cran.r-project.org/doc/manuals/r-release/R-intro.html), secciones 2.2, 2.5, 4 y 5.4.
 
+- [Python math.isclose](https://docs.python.org/3/library/math.html#math.isclose): tolerancias relativa y absoluta, control cerca de cero.
+
 ### U02 · Tablas, claves y transformación de datos
 
 - [R for Data Science (2e)](https://r4ds.hadley.nz/): Capítulos 2–7, 16, 18–19: flujo, tidy data, factores, faltantes y uniones.

@@ -30,6 +30,8 @@ Genera 40 donantes, 3 réplicas técnicas (mediciones repetidas de cada donante,
 
 ### Controles de sensibilidad U01/U02
 
+**Control de dominio numérico.** El contrato de la media rechaza entradas o sumas fuera del rango representable; no garantiza recuperar toda media real finita. Una matriz sin filas o columnas no representa una biblioteca válida. En Python una réplica sin identificador, condición/lote ausentes y marcadores infinitos o no numéricos se rechazan antes de agregar; los marcadores ausentes intencionales siguen permitidos. En R contrasta las máscaras de cero, NA, NaN e Inf; el script verifica el rechazo de suma desbordada y matriz vacía.
+
 En Python o R reproduce los ejemplos de señal neta y grupos de tamaños desiguales. Comprueba que la media por célula sea 4 UA y la media por donante 3,5 UA. Registra conteo de filas y de unidades biológicas. Con tres señales (2,4,12), duplica D03 en metadatos y elimina D01: un join interno sin controles conserva tres filas pero la media cambia de 6 a 28/3 UA. Verifica que la función `join_metadata` rechaza ambos defectos por separado. Repite con los IDs permutados.
 
 ## U03: cálculo y dispersión {#u03}
