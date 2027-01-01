@@ -99,6 +99,8 @@ Calcula PCA manual del ejemplo y compara con un caso con genes en direcciones co
 
 [@rnaseq_workflow] · [@deseq_docs] · [@hbc_dge]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
 
+Según [DESeq2, Blind dispersion estimation](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html) [@deseq_docs], VST y rlog permiten estimar la tendencia de dispersión sin usar grupos o con el diseño. Imagina un estímulo que mueve de forma coordinada la mayoría de genes: atribuir toda esa diferencia a ruido con una estimación ciega puede contraer demasiado los valores transformados. Para QC exploratorio ciego y visualización posterior documenta objetivos distintos, la elección de `blind`, genes seleccionados y metadatos; ninguna de las dos opciones elimina automáticamente lote ni reemplaza el contraste sobre el modelo de conteo.
+
 ## Práctica y cierre
 
 ### 11. Práctica guiada

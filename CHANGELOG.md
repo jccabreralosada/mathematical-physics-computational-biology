@@ -1,5 +1,10 @@
 # Cambios
 
+## 2027-01-01 — auditoría M10: recotejo focalizado y dominio numérico
+
+- Nueve lecciones con localizadores específicos, recursos y dos claves BibTeX nuevas.
+- QC de iterables y estabilidad de logaritmos de razones positivas; controles sintéticos Python y ejecución R de DESeq2, edgeR y limma-voom. El alcance es focalizado; auditoría integral pendiente.
+
 ## 2027-01-01 — auditoría M09: recotejo focalizado y dominio numérico
 
 - Seis lecciones contrastadas con localizadores específicos; cuatro claves BibTeX adicionales, recursos y registro de alcance.

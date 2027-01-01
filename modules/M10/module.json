@@ -129,6 +129,7 @@
     "edger_docs",
     "fastqc_docs",
     "featurecounts_docs",
+    "galaxy_ref_rna",
     "galaxy_rna",
     "geo_seq",
     "hbc_dge",
@@ -146,7 +147,8 @@
     "sra_metadata",
     "star_docs",
     "star_manual",
-    "tmm2010"
+    "tmm2010",
+    "zhao2020tpm"
   ],
   "project_ids": [
     "M10.P01"

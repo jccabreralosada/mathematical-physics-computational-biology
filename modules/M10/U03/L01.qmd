@@ -8,7 +8,7 @@ study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M10.U02.L02"]
 objectives: [{"id": "M10.U03.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir abundancias y conteos"}, {"id": "M10.U03.L01.O02", "level": "rigorous", "critical": true, "description": "Derivar CPM, FPKM y TPM"}, {"id": "M10.U03.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar composición y comparaciones válidas"}]
-sources: ["salmon_docs", "rnaseq_workflow", "hbc_dge"]
+sources: ["salmon_docs", "rnaseq_workflow", "hbc_dge", "zhao2020tpm"]
 assets: ["assets/m10/l05.png"]
 labs: ["M10.LAB03"]
 disease_gates: []
@@ -109,6 +109,8 @@ El modelo de abundancia acepta cantidades no negativas finitas, incluidas expect
 ### 10. Lecturas y evidencia
 
 [@salmon_docs] · [@rnaseq_workflow] · [@hbc_dge]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+Zhao, Ye y Stanton (2020), [Caution on RPKM and TPM comparison across samples with varying mRNA levels y Discussions and conclusions, pp. 906–907](https://pmc.ncbi.nlm.nih.gov/articles/PMC7373998/) [@zhao2020tpm], destacan el efecto de composición y protocolos. Ejemplo con longitudes efectivas iguales: abundancias artificiales (10, 90) y (10, 190) producen TPM del primer gen de 100 000 y 50 000, aunque su cantidad no cambie. Una duplicación uniforme de toda la población de ARN tampoco cambia las proporciones. Contrasta fracciones de especies dominantes, aislamiento y orientación de bibliotecas; para cantidades por célula se necesitaría una escala externa validada.
 
 ## Práctica y cierre
 

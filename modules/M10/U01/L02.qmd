@@ -108,6 +108,8 @@ Construye manifiesto de IDs artificiales con corrida repetida y detecta duplicid
 
 [@geo_seq] · [@sra_counts] · [@galaxy_rna] · [@fastqc_docs] · [@multiqc_docs]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
 
+La [guía de metadatos SRA, Anatomy of the SRA data y SRA metadata: EXPERIMENT](https://www.ncbi.nlm.nih.gov/sra/docs/submitmeta/) [@sra_metadata] muestra que el identificador experimental representa una combinación de biblioteca y tecnología. Un BioSample con dos experimentos y tres corridas no determina por sí mismo tres unidades independientes. Ejemplo sintético: un tubo del donante A tiene dos preparaciones de biblioteca, y una de ellas dos corridas; la tabla puede tener tres filas de corrida, dos preparaciones y un donante. La comprobación de identificadores debe realizarse antes de unir la matriz de conteos y el fenotipo. No deducir autorización de acceso a partir del prefijo.
+
 ## Práctica y cierre
 
 ### 11. Práctica guiada
