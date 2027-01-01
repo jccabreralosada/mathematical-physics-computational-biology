@@ -8,7 +8,7 @@ study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M06.U05.L02"]
 objectives: [{"id": "M06.U06.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir entrenamiento, validación y prueba"}, {"id": "M06.U06.L01.O02", "level": "rigorous", "critical": true, "description": "Construir pipeline de imputación, escalado y modelo"}, {"id": "M06.U06.L01.O03", "level": "advanced", "critical": false, "description": "Evaluar por donante con baseline y métricas"}]
-sources: ["sklearn_docs", "pyds", "r4ds"]
+sources: ["sklearn_docs", "pyds", "r4ds", "sklearn_groupkfold"]
 assets: ["assets/m06/u06.png"]
 labs: ["M06.LAB06"]
 disease_gates: []
@@ -136,6 +136,8 @@ Para laboratorio, agregaremos réplicas al nivel de donante antes de ajustar mod
 ### 10. Lecturas y evidencia
 
 [@sklearn_docs]: Preprocesamiento, fuga y aleatoriedad; [@pyds]: Jupyter, NumPy, pandas, visualización y aprendizaje; [@r4ds]: Capítulos 1–7, datos ordenados, joins, faltantes. Las figuras, ejemplos y ejercicios son originales.
+
+**Recotejo focalizado (01-01-2027).** La documentación oficial de scikit-learn, [Common pitfalls, Data leakage](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage) y [GroupKFold](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html) [@sklearn_groupkfold], exige ajustar transformaciones aprendidas sólo con entrenamiento y usar grupos disjuntos por fold. Con cuatro donantes y dos folds, cada donante aparece en prueba una vez; con cinco folds el diseño no es válido. El número de filas ni la presencia de ambas clases garantizan que haya suficientes donantes independientes. GroupKFold no impone balance de clases: inspecciona el conteo por clase y donante en cada fold y, si no hay clase positiva, declara la sensibilidad no estimable en ese fold. La disjunción no prueba ausencia de otras fugas, por ejemplo selección de rasgos antes de la partición.
 
 ## Práctica y cierre
 

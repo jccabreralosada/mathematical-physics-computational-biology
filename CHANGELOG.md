@@ -1,5 +1,12 @@
 # Cambios
 
+## 2027-01-01 — auditoría M06: recotejos U01/U06 y contratos de dominio
+
+- Cuatro lecciones con recotejo documental focalizado: tolerancias, faltantes de R, partición por grupos, caché y ejecución de informes; localizadores y tres claves BibTeX adicionales.
+- Correcciones de dominio numérico y claves de agregación, pruebas Python (15/15, Bio y AnnData incluidos), doce celdas ejecutadas secuencialmente y script R completo con Bioconductor y proyecto. No equivalen a validación científica o visual integral.
+- Continuidad: #97 fusionado en e51992d47ff2fac62ccefa08ef871af8484d5408; workflow 53142812471 7/7 exitoso y Pages comprobado en cinco lecciones, dos laboratorios y seis descargas exactas. Dos páginas de recursos M03/M04 conservan la versión anterior; su actualización sigue pendiente.
+
+
 ## 2027-01-01 — auditoría M03/M04: recotejo focalizado y dominios numéricos
 
 - Cinco lecciones con recotejos públicos de anotación, arqueas, virus, composicionalidad y homeostasis, con localizadores y límites de alcance.

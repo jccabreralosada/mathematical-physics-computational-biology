@@ -31,6 +31,30 @@ class TestM06Scientific(unittest.TestCase):
         x,r,v,e=m.numeric_controls()
         self.assertTrue(m.np.allclose(x,[2,1]));self.assertLess(r,1e-10)
         self.assertTrue(isclose(v,1/3,abs_tol=1e-10))
+    def test_contract_edges_and_group_folds(self):
+        m=self.m
+        self.assertFalse(isclose(1e-12,0))
+        self.assertTrue(isclose(1e-12,0,abs_tol=1e-10))
+        with self.assertRaises(ValueError):m.mean_signal([10**400])
+        for shape in ((0,2),(2,0)):
+            with self.assertRaises(ValueError):m.normalize_counts(m.np.empty(shape))
+        a,b=m.synthetic()
+        bad=a.copy();bad.loc[0,"replicate"]=m.np.nan
+        with self.assertRaises(ValueError):m.aggregate(bad,b)
+        bad=a.copy();bad.loc[0,"marker_a"]=m.np.inf
+        with self.assertRaises(ValueError):m.aggregate(bad,b)
+        bad=b.copy();bad.loc[0,"batch"]=None
+        with self.assertRaises(ValueError):m.aggregate(a,bad)
+        self.assertEqual(m.aggregate(a,b).marker_b.isna().sum(),2)
+        from sklearn.model_selection import GroupKFold
+        g=m.np.repeat(m.np.arange(4),2)
+        X=m.np.zeros((8,1))
+        seen=[]
+        for train,test in GroupKFold(2).split(X,groups=g):
+            self.assertTrue(set(g[train]).isdisjoint(g[test]))
+            seen.extend(set(g[test]))
+        self.assertEqual(sorted(seen),list(range(4)))
+        with self.assertRaises(ValueError):list(GroupKFold(5).split(X,groups=g))
     def test_cardinality(self):
         m=self.m;a,b=m.synthetic()
         self.assertEqual(len(m.join_metadata(a,b)),120)

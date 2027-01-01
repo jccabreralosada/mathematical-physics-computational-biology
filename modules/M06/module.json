@@ -126,7 +126,10 @@
     "bioc_docs",
     "anndata_docs",
     "sklearn_docs",
-    "quarto_docs"
+    "quarto_docs",
+    "python_math_isclose",
+    "sklearn_groupkfold",
+    "quarto_execution"
   ],
   "project_ids": [
     "M06.P01"
