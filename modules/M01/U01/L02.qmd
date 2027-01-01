@@ -8,7 +8,7 @@ study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M01.U01.L01"]
 objectives: [{"id": "M01.U01.L02.O01", "level": "fundamental", "critical": true, "description": "Explicar Lewis, geometría y polaridad"}, {"id": "M01.U01.L02.O02", "level": "rigorous", "critical": false, "description": "Relacionar interacciones con agua y estructura"}, {"id": "M01.U01.L02.O03", "level": "advanced", "critical": false, "description": "Explicar límites del modelo de enlace"}]
-sources: ["chem2", "bio2"]
+sources: ["chem2", "bio2", "tokmakoff_born"]
 assets: ["assets/m01/polarity.png", "assets/m01/energy_well.png", "assets/m01/born_transfer.png"]
 labs: ["M01.LAB01"]
 disease_gates: []
@@ -65,7 +65,7 @@ Para NH₃ contamos cinco electrones del N y tres de H, total ocho. Tres enlaces
 | NH₃ | 4 | Piramidal trigonal | No nulo |
 | H₂O | 4 | Angular | No nulo |
 
-La simetría, no una simple comparación de electronegatividades, decide si los vectores se cancelan. La electronegatividad es una magnitud de escalas empíricas, dependiente del enlace y el entorno; no equivale a carga formal. En el nitrato $NO_3^-$, por ejemplo, una representación de Lewis con un doble enlace y dos sencillos da carga formal +1 al N y −1 a dos O. Tres estructuras equivalentes desplazan el doble enlace entre los tres O; experimentalmente los enlaces son equivalentes en el ion ideal. La resonancia no significa alternancia temporal entre tres moléculas [@chem2, §7.3].
+La simetría, no una simple comparación de electronegatividades, decide si los vectores se cancelan. La electronegatividad es una magnitud de escalas empíricas, dependiente del enlace y el entorno; no equivale a carga formal. En el nitrato $NO_3^-$, por ejemplo, una representación de Lewis con un doble enlace y dos sencillos da carga formal +1 al N y −1 a dos O. Tres estructuras equivalentes desplazan el doble enlace entre los tres O; en el ion ideal, las tres distribuciones equivalentes representan la misma simetría de enlaces, no persistencia de un enlace doble en una posición particular. La resonancia no significa alternancia temporal entre tres moléculas [@chem2, §§7.3–7.4]. Véase también [ejemplo de nitrato y equivalencia de enlaces](https://chem.libretexts.org/Ancillary_Materials/Reference/Organic_Chemistry_Glossary/Resonance_Theory); los estados electrónicos reales requieren un tratamiento más allá de la contabilidad formal.
 
 ## Nivel riguroso
 
@@ -158,7 +158,7 @@ Esta contribución del modelo de Born tiene unidades J/mol (convertir a kJ/mol d
 | 0,10 | +165,0 |
 | 0,14 | +117,8 |
 
-Para el radio menor, el coste es mayor por el factor inverso de radio. Con radios idénticos, un catión y un anión de igual magnitud de carga dan el mismo término; el modelo no distingue hidratación real de cationes y aniones. Si la carga se duplica, el coste se cuadruplica; si los medios son iguales, se anula; al invertir sentido de transferencia, cambia el signo.
+Para el radio menor, el coste es mayor por el factor inverso de radio. Con radios idénticos, un catión y un anión de igual magnitud de carga dan el mismo término; el modelo no distingue hidratación real de cationes y aniones. Si la carga se duplica, el coste se cuadruplica; si los medios son iguales, se anula; al invertir sentido de transferencia, cambia el signo. En esta expresión ambas permitividades son relativas y adimensionales; Tokmakoff escribe la ecuación de transferencia con permitividades absolutas, por lo que aparece un factor adicional de la permitividad del vacío al expresar las nuestras en forma relativa [@tokmakoff_born, §6.3].
 
 ![Curvas de transferencia electrostática calculadas para un medio de origen 80 y destinos 4 y 20, con carga unitaria y radios efectivos ilustrativos.](../../../assets/m01/born_transfer.png){fig-alt="Coste positivo decreciente al aumentar el radio; la curva para permitividad destino 4 queda por encima de la de 20. No son datos experimentales."}
 
