@@ -8,7 +8,7 @@ study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M08.U04.L02"]
 objectives: [{"id": "M08.U05.L01.O01", "level": "fundamental", "critical": true, "description": "Organizar etapas como grafo de dependencias"}, {"id": "M08.U05.L01.O02", "level": "rigorous", "critical": true, "description": "Conservar versiones, hashes y controles"}, {"id": "M08.U05.L01.O03", "level": "advanced", "critical": false, "description": "Auditar métricas y fallos sin perder trazabilidad"}]
-sources: ["galaxy_qc", "galaxy_mapping", "multiqc_docs", "samtools_docs"]
+sources: ["galaxy_qc", "galaxy_mapping", "multiqc_docs", "samtools_docs", "galaxy_workflow_run", "galaxy_workflow_report"]
 assets: ["assets/m08/l09.png"]
 labs: ["M08.LAB05"]
 disease_gates: []
@@ -67,6 +67,8 @@ El contrato debe identificar el tipo y las condiciones que debe cumplir el produ
 Un historial conserva datasets y ejecuciones; un workflow puede extraerse o construirse con nodos configurados y ejecutarse sobre entradas equivalentes. Práctica opcional: exclusivamente archivos artificiales del módulo, sin datos privados ni servicios de pago. Registra servidor, wrapper (envoltorio de herramienta), versión y parámetros.
 
 En Galaxy, seleccionar el dataset correcto y comprobar el tipo asignado, establecer parámetros y ejecutar herramientas. El historial muestra productos vinculados a ejecuciones; un workflow permite definir conexiones entre herramientas y repetirlas en otros datasets. Al exportar el flujo, registrar la versión del envoltorio y de herramientas, referencia, parámetros y datos artificiales disponibles localmente. Un enlace al historial no sustituye a descargar el flujo ni garantiza acceso futuro. La práctica de QC y mapeo de Galaxy se usa como complemento de interfaz [@galaxy_qc; @galaxy_mapping], no como requisito de estudio.
+
+Las guías de Galaxy [Running a workflow](https://training.galaxyproject.org/training-material/faqs/galaxy/workflows_run.html) y [Viewing a workflow report](https://training.galaxyproject.org/training-material/faqs/galaxy/workflows_report_view.html) distinguen la definición del flujo, su invocación y el informe asociado [@galaxy_workflow_run; @galaxy_workflow_report]. La reutilización de ejecuciones equivalentes puede ahorrar trabajo, pero no acredita por sí sola reproducibilidad independiente. Si dos invocaciones comparten la definición del DAG pero difieren en una entrada, versión o huella de referencia, son ejecuciones distintas. El informe debe identificar los productos pertinentes; conserva además un manifiesto local con versiones, parámetros e identificadores de entradas para verificar la correspondencia.
 
 ### 6. Ejecución local
 

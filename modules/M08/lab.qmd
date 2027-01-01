@@ -66,6 +66,8 @@ for min_len in (4, 6):
 
 Con longitud mínima 4 quedan cinco registros y 27 bases; con 6 quedan dos registros y 12 bases, una coincidencia única, una sin coincidencia y tres descartadas. La tasa única condicional pasa de 3/5 a 1/2, y la amplitud de 15/31 a 6/31; sobre las cinco entradas originales, una única equivale a 1/5. El ejemplo muestra por qué un Q30 de 100% no significa que las políticas sean equivalentes.
 
+**Control de identidad y soporte.** Repite el QC de una colección tanto como lista como mediante un iterador (objeto consumible una sola vez): todas las métricas deben coincidir, incluidas las posiciones. El modelo materializa la colección una vez para no consumirla en un primer recorrido y perder información en los siguientes. Rechaza identificadores duplicados en QC y pares repetidos aun cuando ambos mates se descarten. Dos IDs distintos pueden tener la misma secuencia; no se eliminan por ese motivo. El informe no estima MAPQ.
+
 ## U04: mapeo y CIGAR {#u04}
 
 La palabra artificial AGGCT está en dos posiciones; verifica que no se cuenta para profundidad única. Prueba reverso complementario de una lectura y caso palindrómico. Para POS 3, CIGAR 2M1D2M, confirma intervalo BED [2,7), cuatro bases de lectura y observaciones en índices 2,3,5,6 (no 4). Compara el cálculo con profundidad de intervalo completo.

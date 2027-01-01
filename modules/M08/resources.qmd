@@ -38,6 +38,16 @@ bibliography: "../../references/references.bib"
 - [Sequence Analysis: Mapping and Quality Control](https://training.galaxyproject.org/training-material/topics/sequence-analysis/) [@galaxy_mapping].
 - FASTQ y especificaciones SAM/BAM/CRAM [@fastq_paper; @hts_specs], ya introducidas en M07.
 
+### Recotejo focalizado U01–U05 (01-01-2027)
+
+- U01.L01: [Galaxy QC, Sequence Duplication Levels](https://training.galaxyproject.org/topics/sequence-analysis/tutorials/quality-control/tutorial.html), redundancia técnica frente a abundancia real [@galaxy_qc].
+- U02.L01: [iSeq, especificaciones y nota de longitud de lectura](https://www.illumina.com/systems/sequencing-platforms/iseq/specifications.html) [@illumina_iseq_specs].
+- U03.L01–L02: FastQC, Summary y Warning [@fastqc_perbase]; fastp, sección input/output [@fastp_docs]. Distinguir soporte y salidas pareadas/huérfanas.
+- U04.L01: [SAM v1, §1.4, campo 5](https://samtools.github.io/hts-specs/SAMv1.pdf#page=8), MAPQ ausente [@hts_specs].
+- U05.L01: definición, invocación e informe de Galaxy [@galaxy_workflow_run; @galaxy_workflow_report].
+
+Consultas focalizadas de documentación abierta, no lectura íntegra ni cierre de objetivos.
+
 ## Referencias
 
 ::: {#refs}

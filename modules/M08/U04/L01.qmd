@@ -80,6 +80,8 @@ Empate en repeticiones pone en duda unicidad. Los valores dependen del alineador
 
 Una MAPQ de 20 representa, en el modelo ideal y si está calibrada, $p_{\rm map}=10^{-2}$; 30 representa $10^{-3}$. Una lectura con todas sus bases Q35 puede mapear ambiguamente en dos copias idénticas. A la inversa, una lectura con un error de identificación puede mapear de manera única gracias a su contexto. Son eventos distintos. Para calibrar MAPQ se requiere un conjunto con origen conocido o simulación realista, agrupar por calidad estimada y comparar frecuencias empíricas de asignaciones incorrectas. Si hay dos candidatos equiprobables bajo un modelo que solo admite esos dos, elegir uno implica error 1/2, MAPQ ideal 3,01; no se debe atribuir este valor a un software específico. La especificación SAM reserva 255 cuando MAPQ no está disponible [@hts_specs].
 
+En [SAM v1, §1.4, campo 5 MAPQ](https://samtools.github.io/hts-specs/SAMv1.pdf#page=8), 255 es un valor reservado para ausencia de estimación [@hts_specs]. Por tanto, un conjunto con MAPQ 20, 30 y 255 contiene dos estimaciones (probabilidades ideales 0,01 y 0,001) y una ausencia, no tres estimaciones. Si se resume la probabilidad ideal de los valores disponibles, la media es 0,0055 con soporte dos; no asignar a 255 la probabilidad obtenida por inversión de la escala.
+
 ## Nivel avanzado
 
 ### 7. Elegir alineador

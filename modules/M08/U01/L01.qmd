@@ -98,6 +98,8 @@ La amplificación produce copias de una molécula. Imagina 10 moléculas origina
 
 Las coordenadas idénticas pueden indicar duplicación técnica o fragmentos biológicos coincidentes. En un ensayo de alta abundancia, la coincidencia por azar no es excepcional. Una etiqueta molecular puede aportar evidencia adicional, con riesgo de colisiones. Por ejemplo, si dos moléculas reciben uniformemente alguna de $m$ etiquetas de modo independiente, la probabilidad de que coincidan es $1/m$. Es un modelo idealizado; no incorpora errores de etiqueta ni sesgo de síntesis. Antes de eliminar duplicados, debe declararse qué objeto se pretende contar y cómo se identifica.
 
+La sección [Sequence Duplication Levels de Galaxy Training Network](https://training.galaxyproject.org/topics/sequence-analysis/tutorials/quality-control/tutorial.html) distingue redundancia técnica de abundancia esperable [@galaxy_qc]. Si 60 de 100 registros contienen exactamente la misma secuencia, el 60% describe registros, no moléculas originales: es compatible tanto con 60 moléculas de igual secuencia observadas una vez como con 60 observaciones de una sola molécula. La distribución de secuencias por sí sola no identifica cuál escenario ocurrió; son necesarios el diseño del ensayo y evidencia adicional.
+
 ### 6. Procedencia
 
 Demultiplexar (demultiplex) consiste en asociar registros a bibliotecas usando sus etiquetas e información del instrumento. Se necesita una tabla de correspondencia entre el identificador de biblioteca y su muestra de origen. Una etiqueta equivocada, poco confiable o intercambiada puede producir asignación errónea.

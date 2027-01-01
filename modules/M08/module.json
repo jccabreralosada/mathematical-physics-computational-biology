@@ -113,7 +113,11 @@
     "samtools_docs",
     "sanger1977",
     "trimmomatic_docs",
-    "xiong2006"
+    "xiong2006",
+    "illumina_iseq_specs",
+    "fastqc_perbase",
+    "galaxy_workflow_run",
+    "galaxy_workflow_report"
   ],
   "project_ids": [
     "M08.P01"

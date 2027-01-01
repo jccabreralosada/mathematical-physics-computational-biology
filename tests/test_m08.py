@@ -26,6 +26,18 @@ class M08Tests(unittest.TestCase):
         p,o,d=m.trim_pairs([(a,b)],min_tail_q=20)
         self.assertEqual((p,o,d),([],[a],0))
         with self.assertRaises(ValueError):m.trim_pairs([(b,a)])
+    def test_qc_iterable_and_pair_identity(self):
+        self.assertEqual(m.qc(iter(m.READS)),m.qc(m.READS))
+        self.assertEqual(m.qc(iter([])),m.qc([]))
+        r=m.READS[0]
+        with self.assertRaises(ValueError):m.qc([r,r])
+        distinct=m.Read('distinct',r.seq,r.q)
+        self.assertEqual(m.qc([r,distinct])['bases'],2*len(r.seq))
+        a=m.Read('p/1','A',(30,));b=m.Read('p/2','A',(30,))
+        with self.assertRaises(ValueError):m.trim_pairs([(a,b),(a,b)])
+        with self.assertRaises(ValueError):m.trim_pairs([(a,b),(a,b)],min_len=2)
+        c=m.Read('q/1','A',(30,));d=m.Read('q/2','A',(30,))
+        self.assertEqual(m.trim_pairs(iter([(a,b),(c,d)])),([(a,b),(c,d)],[],0))
     def test_exact_hits_cigar(self):
         self.assertEqual(m.hits('AAGC','GCTT'),[(0,'-')])
         self.assertEqual(len(m.hits(m.REF,'AGGCT')),2)
