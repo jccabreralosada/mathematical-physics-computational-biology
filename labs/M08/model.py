@@ -96,6 +96,8 @@ def circular_depth(g,n,l,seed=42):
         for j in range(l):d[(s+j)%g]+=1
     return d
 def qc(reads):
+    reads=list(reads)  # consume an iterable once; reuse the same observations
+    if len({r.name for r in reads})!=len(reads):raise ValueError('Duplicate IDs')
     q=[q for r in reads for q in r.q];s=''.join(r.seq for r in reads)
     known=sum(c in 'ACGT' for c in s)
     positions=[]
@@ -112,9 +114,11 @@ def trim(read,suffix='',min_tail_q=0,min_len=1):
     while end and read.q[end-1]<min_tail_q:end-=1
     return Read(read.name,read.seq[:end],read.q[:end]) if end>=min_len else None
 def trim_pairs(pairs,**kwargs):
-    paired=[];orphans=[];dropped=0
+    paired=[];orphans=[];dropped=0;seen=set()
     for a,b in pairs:
         if not (a.name.endswith('/1') and b.name.endswith('/2') and a.name[:-2]==b.name[:-2]):raise ValueError('Mismatched mates in teaching convention')
+        if a.name[:-2] in seen:raise ValueError('Duplicate pair ID')
+        seen.add(a.name[:-2])
         x,y=trim(a,**kwargs),trim(b,**kwargs)
         if x and y:paired.append((x,y))
         elif x or y:orphans.append(x or y)

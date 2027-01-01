@@ -80,6 +80,8 @@ fastp integra informes y tratamiento FASTQ; Trimmomatic permite configurar opera
 
 fastp ofrece operaciones y reportes integrados; Trimmomatic permite secuencias de operaciones como recorte de adaptadores y ventanas de calidad con salidas pareadas y no pareadas [@fastp_docs; @trimmomatic_docs]. La equivalencia de nombres de parámetros no establece equivalencia semántica: una ventana móvil evalúa varias posiciones, mientras un recorte terminal simple comprueba bases desde el final. Para comparar ambos se necesita un conjunto pequeño con resultados esperados, incluyendo adaptador parcial, lectura totalmente descartada y mate huérfano. No se recomienda usar los parámetros ficticios de este módulo en una biblioteca experimental real.
 
+La documentación de fastp, sección [input and output](https://github.com/OpenGene/fastp), distingue productos pareados de productos no pareados y señala que los mates no pareados se descartan por defecto si no se solicita su salida [@fastp_docs]. En un balance artificial de diez pares, siete quedan completos, dos tienen un solo mate sobreviviente y uno queda vacío: son 14 registros pareados y dos huérfanos. Se conserva el 70% de los pares completos; el 80% de registros originales si se incluyen huérfanos, o el 70% si se descartan. Los denominadores deben declararse y las salidas comprobadas; este ejemplo aritmético no prescribe una política de filtrado.
+
 ### 6. Contaminación y controles
 
 Control en blanco es entrada sin muestra objetivo bajo un diseño; puede detectar parte de fuentes de señal imprevistas. Comparar señales con controles y metadatos, evitando asignar origen por coincidencia corta. Se mide un control sintético conocido, no identificación de agentes biológicos.

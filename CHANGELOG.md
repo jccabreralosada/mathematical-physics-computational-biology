@@ -1,5 +1,10 @@
 # Cambios
 
+## 2027-01-01 — auditoría M08: recotejo focalizado e identidad de registros
+
+- Seis lecciones con recotejo oficial y cuatro claves bibliográficas nuevas, recursos y matriz de alcance.
+- QC de iterables y rechazo de identificadores repetidos en registros y pares, 10/10 pruebas; seis celdas ejecutadas secuencialmente, no kernel Jupyter limpio. Ocho QMD Pandoc MathJax/citeproc; revisión integral y visual pendientes.
+
 ## 2027-01-01 — auditoría M06: recotejos U01/U06 y contratos de dominio
 
 - Cuatro lecciones con recotejo documental focalizado: tolerancias, faltantes de R, partición por grupos, caché y ejecución de informes; localizadores y tres claves BibTeX adicionales.

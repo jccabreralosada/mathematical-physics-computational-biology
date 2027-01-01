@@ -8,7 +8,7 @@ study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M08.U02.L02"]
 objectives: [{"id": "M08.U03.L01.O01", "level": "fundamental", "critical": true, "description": "Interpretar perfiles de calidad, GC, N y adaptadores"}, {"id": "M08.U03.L01.O02", "level": "rigorous", "critical": true, "description": "Calcular métricas con denominadores explícitos"}, {"id": "M08.U03.L01.O03", "level": "advanced", "critical": false, "description": "Comparar informes sin exclusiones automáticas"}]
-sources: ["fastqc_docs", "fastqc_adapter", "multiqc_docs", "galaxy_qc"]
+sources: ["fastqc_docs", "fastqc_adapter", "multiqc_docs", "galaxy_qc", "fastqc_perbase"]
 assets: ["assets/m08/l05.png"]
 labs: ["M08.LAB03"]
 disease_gates: []
@@ -78,6 +78,8 @@ $$
 $$
 
 Es la media ponderada por soporte porque cada base pertenece a exactamente una posición de lectura. No equivale a la media de los porcentajes por posición, salvo si todos los soportes son iguales o se produce coincidencia accidental. Para dos posiciones con soporte 100 y 10 y fracciones 0,9 y 0,1, la fracción de bases Q30 es $(90+1)/110\approx0{,}8273$, no 0,5. Si no existen bases, no se puede definir el cociente. Un resultado vacío debe marcarse como tal, no interpretarse como calidad cero ni perfecta.
+
+La ayuda de FastQC, [Per Base Sequence Quality, Summary y Warning](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/2%20Per%20Base%20Sequence%20Quality.html), describe resúmenes de calidad y criterios de alerta [@fastqc_perbase]. Las posiciones pueden agruparse cuando las lecturas son largas. El porcentaje de observaciones con Q30 no es la mediana de Q ni el porcentaje de registros que superan un criterio en toda su extensión. Por ejemplo, en una posición con dos observaciones, una Q30 y otra Q10, la fracción Q30 es 1/2; en otra con cien observaciones, 50 Q30 y 50 Q10, es también 1/2, pero el soporte es distinto. La misma fracción no acredita la misma precisión.
 
 ### 4. Calibración y transformación
 

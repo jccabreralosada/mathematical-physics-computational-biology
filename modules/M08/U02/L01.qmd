@@ -8,7 +8,7 @@ study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M08.U01.L02"]
 objectives: [{"id": "M08.U02.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir lectura simple, par, fragmento y orientación"}, {"id": "M08.U02.L01.O02", "level": "rigorous", "critical": true, "description": "Calcular bases, solapamiento y N50"}, {"id": "M08.U02.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar distribuciones de longitud y dependencia"}]
-sources: ["illumina_sbs", "galaxy_mapping", "hts_specs", "xiong2006"]
+sources: ["illumina_sbs", "galaxy_mapping", "hts_specs", "xiong2006", "illumina_iseq_specs"]
 assets: ["assets/m08/l03.png"]
 labs: ["M08.LAB02"]
 disease_gates: []
@@ -67,6 +67,8 @@ V=L_1+L_2-O=\min(F,L_1+L_2).
 $$
 
 Las bases no observadas son $F-V$. Para $F=250$ y ambas lecturas de 150 bases, $O=50$, $V=250$ y no hay espacio central. Si $F=350$, las mismas lecturas no se solapan y quedan 50 bases centrales sin observar. Si $F=L_1+L_2$, se tocan sus límites y no comparten ninguna base. Si una lectura es más larga que el inserto, estas fórmulas requieren adaptar el modelo: podrían existir bases técnicas ajenas al inserto.
+
+La nota de longitud de lectura en las [especificaciones de iSeq](https://www.illumina.com/systems/sequencing-platforms/iseq/specifications.html) distingue dos extremos de un fragmento de una única lectura [@illumina_iseq_specs]. En el ejemplo ideal de cien fragmentos con pares completos hay 200 registros, pero sólo cien fragmentos observados; el solapamiento tampoco incrementa el número de posiciones distintas del fragmento. No usar 200 como tamaño muestral biológico ni asumir independencia entre mates.
 
 ### 4. Distribución de longitudes
 
