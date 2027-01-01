@@ -115,6 +115,8 @@ La implementación rechaza media y dispersión negativas, no finitas o booleanas
 
 [@deseq_docs] · [@edger_docs] · [@rnaseq_workflow]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
 
+La sección [The DESeq2 model, Theory behind DESeq2](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html) [@deseq_docs] especifica media dependiente de escala y diseño y dispersión por gen. Si el factor de escala se duplica y la abundancia subyacente se conserva, una media de 10 pasa a 20, y con dispersión 0,2 las varianzas pasan de 30 a 100. El cambio de conteo esperado no es cambio biológico; el coeficiente de condición controla la abundancia bajo el modelo, no la escala. Revisar los factores estimados y el ajuste de dispersión, sin interpretar ésta como una fracción literal de ruido técnico.
+
 ## Práctica y cierre
 
 ### 11. Práctica guiada

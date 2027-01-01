@@ -78,7 +78,7 @@ El contraste dentro del lote 0 es $\beta_c$ y dentro del lote 1 es $\beta_c+\bet
 Si donante aporta ambas condiciones, incluir donante como bloque cuando identificable; se estima comparación dentro de donante. Si cada donante solo tiene una condición, introducir un indicador para cada donante junto con condición puede producir rango deficiente. Un modelo mixto puede requerir teoría A11.
 
 ### 6. Práctica computacional
-En R, model.matrix construye diseño y qr da rango. En Python el modelo docente usa eliminación gaussiana con tolerancia. Comprobar rango antes del ajuste; también revisar grados de libertad, replicación y colinealidad aproximada.
+En R, model.matrix construye diseño y qr da rango. En Python el modelo docente usa eliminación exacta racional de las entradas representadas; no es un diagnóstico de condición numérica. Comprobar rango antes del ajuste; también revisar grados de libertad, replicación y colinealidad aproximada.
 
 ## Nivel avanzado
 
@@ -100,6 +100,8 @@ El comprobador docente determina el rango algebraico mediante eliminación con f
 ### 10. Lecturas y evidencia
 
 [@deseq_docs] · [@rnaseq_workflow] · [@hbc_dge]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+La viñeta [DESeq2, Model matrix not full rank, Linear combinations](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html) [@deseq_docs] distingue dependencia de columnas y niveles sin observación. Para cuatro muestras con intercepto 1, condición (0,0,1,1) y lote (0,0,1,1), sólo se identifica la suma de ambos coeficientes. Añadir más corridas con el mismo patrón no aumenta el rango; una nueva unidad independiente con condición 0 y lote 1 permite separar columnas en el diseño aditivo, pero no garantiza suficiente precisión ni identifica una interacción. Quitar lote del modelo no demuestra ausencia de efecto de lote.
 
 ## Práctica y cierre
 

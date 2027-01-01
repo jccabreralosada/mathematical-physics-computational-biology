@@ -91,6 +91,8 @@ Toma resultados sintéticos de R y genera MA/volcano con ejes correctos; resulta
 
 [@hbc_dge] · [@rnaseq_workflow] · [@deseq_docs]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
 
+La viñeta [DESeq2, Exploring and exporting results, MA-plot](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html) [@deseq_docs] emplea la media de conteos normalizados y el efecto estimado para un contraste. Para dos muestras con conteos normalizados 4 y 64, la media aritmética es 34 y la geométrica es 16: el eje horizontal de un MA docente de log-media geométrica vale 4, pero no es el eje de `plotMA`. Si se visualizan efectos moderados con `lfcShrink`, indicar el estimador y contraste. El color de significación no prueba relevancia biológica ni reemplaza el intervalo de incertidumbre.
+
 ## Práctica y cierre
 
 ### 11. Práctica guiada

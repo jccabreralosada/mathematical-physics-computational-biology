@@ -1,5 +1,5 @@
 """Synthetic bulk RNA-seq teaching model; not DESeq2/edgeR/limma."""
-from math import exp, log, log2, sqrt, isfinite
+from math import exp, log, log1p, log2, sqrt, isfinite
 from numbers import Integral, Real
 from fractions import Fraction
 from statistics import median, mean
@@ -37,6 +37,7 @@ def _counts(values):
 
 def qc_rates(runs):
     """Aggregate strict nested integer fragment counts (eligible, mapped, assigned)."""
+    runs=list(runs)  # one pass: retain records for aggregate denominators
     if not runs or any(not all(_integer(v) for v in (n,m,a)) or not 0<=a<=m<=n for n,m,a in runs):
         raise ValueError("nested nonnegative integer fragment counts required")
     n,m,a=(sum(map(int,col)) for col in zip(*runs))
@@ -63,6 +64,17 @@ def abundance(counts,lengths):
                 fpkm=[_as_float(10**6*x/n) for x in rpk],
                 cpm=[_as_float(10**6*c/n) for c in counts])
 
+def _log2_ratio(ratio):
+    """Log2 of a positive exact ratio without rounding it to a subnormal float."""
+    if Fraction(1,2) <= ratio <= 2:
+        # Retain small relative changes near unity before conversion.
+        delta = ratio-1
+        return _as_float(log1p(_as_float(delta))/log(2)) if delta else 0.0
+    n,d=ratio.numerator,ratio.denominator
+    shift=n.bit_length()-d.bit_length()
+    scaled=Fraction(n,d<<shift) if shift>=0 else Fraction(n<<(-shift),d)
+    return shift+log2(float(scaled))
+
 def size_factors(matrix):
     """Rows genes, columns samples; classic median-ratio on positive rows."""
     if not matrix or not matrix[0] or any(len(r)!=len(matrix[0]) for r in matrix):
@@ -71,10 +83,12 @@ def size_factors(matrix):
     ratios=[[] for _ in matrix[0]]
     for row in matrix:
         if min(row)>0:
-            logs=list(map(log,row)); center=mean(logs)
+            # Relative to one sample: the shared log reference cancels on centering.
+            exact=list(map(_fraction,row)); logs=[_log2_ratio(v/exact[0]) for v in exact]
+            center=mean(logs)
             for j,value in enumerate(logs):
                 try:
-                    ratio=exp(value-center)
+                    ratio=2.0**(value-center)
                 except OverflowError as e:
                     raise ValueError("size factor outside float range") from e
                 if ratio==0: raise ValueError("size factor outside float range")
@@ -92,14 +106,7 @@ def fold(a,b):
     _counts(a); _counts(b)
     ma=mean(map(_fraction,a)); mb=mean(map(_fraction,b))
     if min(ma,mb)<=0: raise ValueError("positive group means required")
-    ratio=mb/ma
-    # Avoid forcing an enormous or tiny ratio into a float before taking its logarithm.
-    try:
-        f=float(ratio)
-        if 0<f< float("inf"): return log2(f)
-    except OverflowError:
-        pass
-    return log2(ratio.numerator)-log2(ratio.denominator)
+    return _log2_ratio(mb/ma)
 
 def full_rank(matrix):
     """Algebraic full column rank of a small finite, represented rational design."""

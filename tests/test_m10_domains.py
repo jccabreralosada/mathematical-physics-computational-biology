@@ -2,7 +2,7 @@
 import random
 import unittest
 from fractions import Fraction
-from math import log2, isfinite
+from math import log, log2, isfinite
 from labs.M10 import model as m
 from labs.M10 import discovery_omics as challenge
 
@@ -54,3 +54,18 @@ class M10DomainTests(unittest.TestCase):
         self.assertEqual(m.permutation_p([1,1],[1,1]),1)
         self.assertEqual(m.poisson(random.Random(4),0),0)
         self.assertEqual(challenge.poisson(random.Random(4),1e-20),0)
+
+    def test_iterables_and_small_log_ratios(self):
+        rows=[(10,8,5),(10,9,6)]
+        self.assertEqual(m.qc_rates(iter(rows)),m.qc_rates(rows))
+        self.assertEqual(m.qc_rates(iter([(0,0,0)])),(None,None,None))
+        with self.assertRaises(ValueError): m.qc_rates(iter([]))
+        # Ratio 3 * 2^-1075 cannot be represented without rounding,
+        # but its logarithm is representable.
+        self.assertAlmostEqual(m.fold([2],[3*5e-324]),log2(3)-1075,places=11)
+        tiny=Fraction(1,2**54)
+        self.assertGreater(m.fold([1],[1+tiny]),0)
+        self.assertAlmostEqual(m.fold([1],[1+tiny])/float(tiny),1/log(2),places=12)
+        sf=m.size_factors([[Fraction(1,10**400),1]])
+        self.assertAlmostEqual(log2(sf[0]),-200*log2(10),places=10)
+        self.assertAlmostEqual(log2(sf[1]),200*log2(10),places=10)

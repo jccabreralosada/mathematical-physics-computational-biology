@@ -8,7 +8,7 @@ study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M08.U05.L02"]
 objectives: [{"id": "M10.U01.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir transcriptoma agregado, muestra y unidad experimental"}, {"id": "M10.U01.L01.O02", "level": "rigorous", "critical": true, "description": "Formular estimando y diseño con réplicas"}, {"id": "M10.U01.L01.O03", "level": "advanced", "critical": false, "description": "Identificar composición, confusión y límites de interpretación"}]
-sources: ["galaxy_rna", "geo_seq", "hbc_dge", "rnaseq_workflow"]
+sources: ["galaxy_rna", "geo_seq", "hbc_dge", "rnaseq_workflow", "galaxy_ref_rna"]
 assets: ["assets/m10/l01.png"]
 labs: ["M10.LAB01"]
 disease_gates: []
@@ -122,6 +122,8 @@ Dibuja diseño de 12 donantes artificiales, dos condiciones y dos lotes (tres po
 ### 10. Lecturas y evidencia
 
 [@galaxy_rna] · [@geo_seq] · [@hbc_dge] · [@rnaseq_workflow]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+En el [tutorial de Galaxy sobre RNA-seq con referencia, sección de réplicas](https://training.galaxyproject.org/training-material/topics/transcriptomics/tutorials/ref-based/tutorial.html) [@galaxy_ref_rna], se distingue repetir la secuenciación de una biblioteca de repetir la unidad biológica. Supón cuatro donantes por condición y dos corridas de cada biblioteca: hay 16 corridas y ocho donantes. Si las corridas pertenecen a la misma biblioteca y se ha comprobado compatibilidad, puede consolidarse el conteo por biblioteca antes de ajustar el modelo; si se prepararon bibliotecas por separado o hubo tratamientos distintos, no se debe sumar a ciegas. Conserva la correspondencia y la información de cada corrida para el QC.
 
 ## Práctica y cierre
 

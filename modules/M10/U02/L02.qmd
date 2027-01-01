@@ -102,6 +102,8 @@ Compara conteo único estricto y asignación probabilística en ejemplo. Describ
 
 [@featurecounts_docs] · [@salmon_docs] · [@galaxy_rna] · [@rnaseq_workflow]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
 
+En [featureCounts, Example commands](https://subread.sourceforge.net/featureCounts.html) [@featurecounts_docs], la opción actual para contar fragmentos en entrada pareada combina `-p` con `--countReadPairs`. Si seis fragmentos completos se asignan sin ambigüedad y cada uno aporta dos mates, el contador de fragmentos informa seis eventos, no doce. La asignación puede cambiar con orientación, anotación y filtros; registra versión y opciones y comprueba el denominador. En [Salmon 1.12.0, Quantification File](https://salmon.readthedocs.io/en/latest/file_formats.html) [@salmon_formats], la longitud efectiva depende del modelo de muestreo y NumReads es una estimación; no interpretar la parte fraccionaria como un fragmento físicamente observado.
+
 ## Práctica y cierre
 
 ### 11. Práctica guiada

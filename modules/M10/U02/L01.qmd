@@ -88,6 +88,8 @@ Construye manualmente CIGAR para dos exones separados por intrón. Revisa M08 U0
 
 [@star_docs] · [@hisat_docs] · [@galaxy_rna]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
 
+En [SAM v1, §1.4, tabla CIGAR y notas](https://samtools.github.io/hts-specs/SAMv1.pdf#page=8) [@hts_specs], N avanza sólo la referencia y se interpreta como intrón en alineamientos de ARN mensajero contra genoma, no en cualquier clase de alineamiento. Con POS 10 y CIGAR 3M5N2M se consumen cinco bases de lectura y diez posiciones genómicas (10–19); las posiciones 13–17 no están cubiertas por bases observadas. Una variante dentro del salto no puede llamarse a partir de esa lectura. No atribuir certeza de empalme a un CIGAR aislado.
+
 ## Práctica y cierre
 
 ### 11. Práctica guiada

@@ -139,6 +139,8 @@ Sea $q_c$ la fracción del lote 1 entre donantes de condición $c$. La esperanza
 
 **Entrega y transferencia.** Tabla con esperanza, sesgo y EE, gráfico, diseño, versión y semilla. Propón ampliar el generador a gamma–Poisson con exposición desigual; declara qué estimando cambia y qué normalización se necesita. Consulta [DESeq2, Model matrix not full rank](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html#model-matrix-not-full-rank) para distinguir identificabilidad del ajuste; no reemplaza el proyecto R. El reto [M11](../M11/lab.qmd#descubrimiento-clusters) usa los mismos principios de verdad sintética y lote en agrupamiento.
 
+**Control de dominio numérico.** Comprueba que entregar los registros de QC mediante un iterador finito produce las mismas tasas que la lista original. Para medias positivas, una razón puede quedar fuera del rango representable aunque su logaritmo sí exista: el ejemplo artificial de la última celda calcula logaritmos de razones racionales escaladas, con `log1p` cerca de uno. Los logaritmos y factores finales siguen siendo aproximaciones en coma flotante; se rechazan conversiones no nulas fuera de rango. No equivale a precisión arbitraria, a un algoritmo de DESeq2 ni a evidencia de expresión diferencial.
+
 <!-- study-navigation:start -->
 
 ::: {.study-navigation}
