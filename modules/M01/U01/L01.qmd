@@ -8,7 +8,7 @@ study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: []
 objectives: [{"id": "M01.U01.L01.O01", "level": "fundamental", "critical": true, "description": "Conservar átomos y carga; calcular cantidad y concentración"}, {"id": "M01.U01.L01.O02", "level": "rigorous", "critical": false, "description": "Interpretar isótopos y señal instrumental"}, {"id": "M01.U01.L01.O03", "level": "advanced", "critical": false, "description": "Distinguir medida directa de inferencia"}]
-sources: ["chem2", "pubchemglucose", "vega2020"]
+sources: ["chem2", "pubchemglucose", "vega2020", "bipm_mole"]
 assets: ["assets/m01/standard_addition.png"]
 labs: ["M01.LAB01"]
 disease_gates: []
@@ -83,7 +83,7 @@ $$q=Ze-n_e e=(Z-n_e)e.$$
 
 Así $Na^+$ ($Z=11$) tiene $n_e=10$; $Cl^-$ ($Z=17$) tiene 18. No significa que un núcleo haya perdido protones.
 
-Un mol contiene exactamente $6.02214076\times10^{23}$ entidades especificadas; la constante de Avogadro es ese número en mol⁻¹. Si cada mol tiene masa $M$, la proporcionalidad da $m=nM$ y, despejando:
+Un mol contiene exactamente $6.02214076\times10^{23}$ entidades especificadas; la constante de Avogadro es ese número en mol⁻¹. Es un valor exacto por definición del SI vigente, no una aproximación experimental [@bipm_mole]. La masa molar no pasa a ser exacta por ello: desde la redefinición del SI, la constante de masa molar se determina experimentalmente y es muy próxima a 1 g/mol; la correspondencia numérica entre masa de una entidad en u y masa molar en g/mol es una aproximación excelente en química de aula, no una identidad de definiciones. Véase SI Brochure, 9.ª ed., sección del mol, p. 130 de numeración inglesa [@bipm_mole]. Si cada mol tiene masa $M$, la proporcionalidad da $m=nM$ y, despejando:
 
 $$n=\frac m M,\qquad N=nN_A,\qquad c=\frac n V.$$
 
@@ -159,7 +159,7 @@ Con blanco de 10 u. a., pendiente $(250-130)/(1-0)=120$ u. a./mM. El punto medio
 
 ![Curvas calculadas de calibración externa y adición estándar. Eje horizontal: estándar agregado en mezcla final; señal corregida por blanco. La extrapolación negativa identifica la concentración diluida de muestra.](../../../assets/m01/standard_addition.png){fig-alt="La recta de adición estándar de pendiente 120 pasa por 120, 180 y 240 unidades a 0, 0,5 y 1 mM; cruza el eje horizontal en −1 mM. La referencia externa de pendiente 200 pasa por cero."}
 
-**Controles e interpretación.** El fondo de 10 se supone conocido de un blanco adecuado; una interferencia aditiva desconocida que se superpone a la señal no se separa con este método. Mantener el volumen final y las alícuotas de muestra, corregir blanco, comprobar linealidad con más adiciones, recuperación de una cantidad conocida y réplicas independientes; usar identidad, tiempo de retención y estándar interno cuando proceda. El tercer punto comprueba consistencia en el ejemplo sin ruido, no demuestra precisión ni linealidad universal. Si el estándar no responde como el analito nativo o cambia la matriz al añadirlo, falla el modelo. Las cifras son inventadas para contrastar método externo y adición estándar; no son valores clínicos ni resultados experimentales. Consulta [Harvey, Analytical Chemistry 2.1, §5.3](https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_by_David_Harvey/Analytical_Chemistry_2.1_%28Harvey%29/05%3A_Standardizing_Analytical_Methods/5.03%3A_Determining_the_Sensitivity).
+**Controles e interpretación.** El fondo de 10 se supone conocido de un blanco adecuado; una interferencia aditiva desconocida que se superpone a la señal no se separa con este método. Mantener el volumen final y las alícuotas de muestra, corregir blanco, comprobar linealidad con más adiciones, recuperación de una cantidad conocida y réplicas independientes; usar identidad, tiempo de retención y estándar interno cuando proceda. El tercer punto comprueba consistencia en el ejemplo sin ruido, no demuestra precisión ni linealidad universal. Si el estándar no responde como el analito nativo o cambia la matriz al añadirlo, falla el modelo. Las cifras son inventadas para contrastar método externo y adición estándar; no son valores clínicos ni resultados experimentales. Consulta [Harvey, Analytical Chemistry 2.1, §5.3, Standard Additions, figura 5.3.4 y ecuación 5.8](https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_by_David_Harvey/Analytical_Chemistry_2.1_%28Harvey%29/05%3A_Standardizing_Analytical_Methods/5.03%3A_Determining_the_Sensitivity).
 
 ### 9. Aplicación interdisciplinaria
 

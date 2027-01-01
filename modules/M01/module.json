@@ -71,6 +71,7 @@
   ],
   "source_ids": [
     "babrahamkinetics",
+    "bipm_mole",
     "bio2",
     "chem2",
     "khanenz",
@@ -83,6 +84,7 @@
     "reactomeglycolysis",
     "reactomeresp",
     "reactometca",
+    "tokmakoff_born",
     "vega2020"
   ],
   "project_ids": [

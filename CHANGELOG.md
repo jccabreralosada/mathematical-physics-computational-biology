@@ -1,5 +1,10 @@
 # Cambios
 
+## 2027-01-01 — auditoría M01: fuentes focalizadas y dominios
+
+- Recotejo de U01.L01 y U01.L02; precisiones SI, adición estándar, resonancia y modelo de Born. Corrección del modelo Python y cuaderno autocontenido para dominios y estabilidad numérica, pruebas locales 24/24 y diez celdas ejecutadas secuencialmente; pendientes kernel CI, revisión visual y publicación. Mantiene V3.1, horas, objetivos, puertas y estado en revisión.
+- Continuidad: #93 M12 publicado y verificado (main e9984048c8a7f81a67fe9f9738812fc30fcd8f84; Actions 53092448291 7/7, nueve páginas y dos descargas exactas).
+
 ## 2026-12-31 — auditoría M12: dominios, cuaderno y fuentes
 
 - Corrige casos límite numéricos en masa, plegamiento, adquisición, coincidencias y geometría; refuerza siete lecciones, laboratorio, tres figuras del cuaderno y recursos. Añade tres grupos de pruebas de dominio (23/23 M11/M12 local), cotejos focalizados y evidencia. M12 sigue en revisión; conserva V3.1, horas, objetivos y puertas.
