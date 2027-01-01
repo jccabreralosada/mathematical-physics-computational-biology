@@ -146,6 +146,10 @@ print(x, relaxation(0, 40, .5, 2))
 
 El modelo $\frac{dx}{dt}=\alpha-kx$ usa horas, 20 unidades de ARN/h y tasa de pérdida 0,5/h, sin valores medidos del gen. En dos horas produce unas 25,285 unidades; duplicar sólo la producción da 50,570. Equilibrio de referencia 40 unidades. Los intervalos invertidos y tasa de pérdida nula no pertenecen al dominio de estas funciones. En la entrega distingue mRNA, CDS, genoma y proteína mediante versiones y unidades; para convertir exones del transcrito a cromosoma hace falta el alineamiento anotado con orientación negativa. No interpretes el modelo como expresión de HBB medida ni infieras función a partir de conteos de ARN.
 
+## Control de dominio numérico
+
+En los controles aritméticos, CPM con numerador igual al total debe ser un millón; la ocupación de Hill con ligando igual a la constante debe ser 0,5; las razones extremas no deben anular una evidencia positiva por subdesbordamiento intermedio. Se rechazan coordenadas no enteras. Se usan fracciones exactas y exponenciales/logaritmos estables en los casos seleccionados; el resultado final se expresa en coma flotante. Los valores extremos son artificiales, no observaciones biológicas. La respuesta acoplada se comprueba en el instante inicial y en tasas cercanas; no se garantiza precisión para todas las combinaciones extremas.
+
 <!-- study-navigation:start -->
 
 ::: {.study-navigation}

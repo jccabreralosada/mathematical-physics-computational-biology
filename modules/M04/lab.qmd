@@ -196,6 +196,10 @@ En estas tres parametrizaciones se conserva la identidad, pero cambia la puntuac
 
 La evaluación formal se gestionará por chat después de autorización del estudio.
 
+## Control de dominio numérico
+
+En los controles aritméticos, dos pesos iguales deben dar proporciones (0,5; 0,5), dos perfiles disjuntos Bray–Curtis igual a uno y el modelo logístico conservar exactamente el valor inicial cuando el tiempo es cero. Se comprueba el cambio pequeño de una relajación sin cancelarlo y se distingue un resultado no representable de un dominio inválido. Se usan fracciones exactas y funciones exponenciales/logarítmicas estables en casos seleccionados; los resultados finales siguen limitados por coma flotante. Los valores extremos son artificiales, no parámetros biológicos.
+
 <!-- study-navigation:start -->
 
 ::: {.study-navigation}
