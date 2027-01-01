@@ -1,5 +1,11 @@
 # Cambios
 
+## 2027-01-01 — auditoría M02: recotejos U01–U03/U05 y estabilidad numérica
+
+- Ocho lecciones recotejadas de manera focalizada, nueve referencias públicas y precisiones científicas sobre protocélulas, localización, FRAP, circuitos, destino lisosomal, cinética, recambio clonal y lectura de marcadores de muerte. Se preservan los objetivos, horas, puertas y estado en revisión.
+- Laboratorio Python y cuaderno autocontenido: correcciones de dominios, estabilidad, balances y casos límite; 19/19 pruebas locales, seis celdas ejecutadas secuencialmente y diez QMD procesados con Pandoc MathJax/citeproc sin avisos. No equivalen a revisión independiente ni nuevo control visual Quarto a cuatro anchuras.
+- Continuidad: #95 integrado en b8530b5f2f533c452d2f90d6dd081961c219dcef; Actions main 53117292654 con siete jobs exitosos; cinco lecciones y recursos comprobados en Pages con HTTP 200 y marcadores específicos. Pendientes controles del nuevo candidato, despliegue y auditoría restante.
+
 ## 2027-01-01 — auditoría M01: recotejos U02–U04
 
 - Cinco lecciones con cotejo focalizado público y precisiones de actividad del pH, nomenclatura lipídica, regresión y ventana de cinética, sensibilidad de flujo isotópico y control respiratorio. Cinco localizadores en BibTeX y recálculos reproducidos; 24/24 pruebas del modelo sin cambios. Estado en revisión, publicación y controles del candidato pendientes.

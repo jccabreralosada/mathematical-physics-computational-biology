@@ -8,7 +8,7 @@ study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M01.U04.L02"]
 objectives: [{"id": "M02.U01.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir propiedades de la vida y evidencias de su origen"}, {"id": "M02.U01.L01.O02", "level": "rigorous", "critical": false, "description": "Explicar hipótesis de protocélulas y escala superficie-volumen"}, {"id": "M02.U01.L01.O03", "level": "advanced", "critical": false, "description": "Distinguir evidencias, hipótesis y límites de medición"}]
-sources: ["bio2", "szostak2001", "alberts6"]
+sources: ["bio2", "szostak2001", "alberts6", "joyce2018"]
 assets: ["assets/m02/scale.png", "assets/m02/flux_capacity.png"]
 labs: ["M02.LAB01"]
 disease_gates: []
@@ -60,6 +60,8 @@ Separar cuatro preguntas: (i) de dónde surgieron moléculas orgánicas; (ii) c�
 - **Mundo de ARN.** El ARN puede almacenar información por secuencia y ciertos ARN catalizan reacciones (ribozimas). Ello motiva la hipótesis de una etapa en la que moléculas de ARN cumplían funciones de herencia y catálisis. Requiere explicar disponibilidad de precursores, enlaces, replicación suficientemente fiel y funcionamiento en un entorno químico concreto. No significa que el ARN moderno se haya formado de una vez.
 - **Metabolismo primero y acoplamiento.** Redes de reacciones en superficies minerales, gradientes y ambientes geoquímicos ofrecen hipótesis de transformación de energía y síntesis. Deben explicar cómo aparece herencia y cómo las redes persisten bajo dilución y reacciones laterales.
 - **Protocélulas.** Moléculas anfipáticas pueden formar vesículas que encierran solutos por autoorganización. Una vesícula es un modelo de frontera, no una célula viva completa. La integración de compartimento, replicación y crecimiento sigue siendo una pregunta de investigación [@szostak2001].
+
+**Contraste experimental.** La revisión [@joyce2018, §2.3] describe vesículas de ácidos grasos que, al adquirir material de membrana, cambian de forma y pueden separarse en vesículas hijas. La geometría cambia porque área y volumen no evolucionan necesariamente a la misma velocidad. Es evidencia de que una frontera química puede crecer y dividirse por mecanismos físicos; para demostrar un ciclo de herencia haría falta además comprobar replicación de información, transmisión y diferencias reproducibles de descendencia entre variantes. Distingue número de vesículas antes/después, carga retenida y composición: un aumento del número no excluye rotura ni pérdida de contenido. El experimento no reconstruye una secuencia histórica única.
 
 El último ancestro común universal (LUCA) es un ancestro inferido de los linajes celulares actuales, no necesariamente el primer ser vivo. Las semejanzas moleculares compartidas informan reconstrucciones evolutivas, pero no constituyen una película del pasado. Evidencias geológicas, químicas y filogenéticas tienen escalas y limitaciones distintas. Son hipótesis que se contrastan, no una afirmación de que toda transición histórica esté resuelta.
 

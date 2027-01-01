@@ -99,11 +99,20 @@
   "source_ids": [
     "alberts6",
     "apoptosis_alberts",
+    "axon_guide",
     "bio2",
+    "cossarizza2017",
+    "coutinho2012",
+    "galluzzi2018",
     "hhmi_cycle",
+    "hoare2021",
     "hpa_cell",
+    "hpa_imaging",
+    "joyce2018",
     "klug2006",
     "nih_stem",
+    "snippert2010",
+    "sprague2004",
     "szostak2001"
   ],
   "project_ids": [

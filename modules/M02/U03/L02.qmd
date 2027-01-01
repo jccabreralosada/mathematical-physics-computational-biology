@@ -8,7 +8,7 @@ study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M02.U03.L01"]
 objectives: [{"id": "M02.U03.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir señales, receptores y respuestas"}, {"id": "M02.U03.L02.O02", "level": "rigorous", "critical": false, "description": "Derivar unión receptor-ligando y dinámica de señal simple"}, {"id": "M02.U03.L02.O03", "level": "advanced", "critical": false, "description": "Analizar especificidad, regulación y datos de señalización"}]
-sources: ["bio2", "alberts6"]
+sources: ["bio2", "alberts6", "hoare2021"]
 assets: ["assets/m02/signaling.png", "assets/m02/occupancy.png", "assets/m02/binding_pulse.png"]
 labs: ["M02.LAB01"]
 disease_gates: []
@@ -54,7 +54,7 @@ La fosforilación es modificación covalente de un sustrato por quinasa con tran
 
 ### 3. Unión receptor-ligando: afinidad y ocupación
 
-Modelo de un receptor R y ligando libre L, unión reversible $R+L\rightleftharpoons RL$. Acción de masas: $\frac{d[RL]}{dt}=k_{on}[R][L]-k_{off}[RL]$. En equilibrio dígase $K_D=\frac{k_{\mathrm{off}}}{k_{\mathrm{on}}}$, con unidad concentración si kon en M⁻¹s⁻¹ y koff s⁻¹. De igualdad de tasas se obtiene $[RL]=\frac{[R][L]}{K_D}$. Conservación $R_T=[R]+[RL]$. Sustituir $[R]=R_T-[RL]$ y despejar:
+Modelo de un receptor R y ligando libre L, unión reversible $R+L\rightleftharpoons RL$. Acción de masas: $\frac{d[RL]}{dt}=k_{on}[R][L]-k_{off}[RL]$. Para constantes positivas de asociación y disociación, en equilibrio $K_D=\frac{k_{\mathrm{off}}}{k_{\mathrm{on}}}$, con unidad concentración si kon en M⁻¹s⁻¹ y koff s⁻¹. De igualdad de tasas se obtiene $[RL]=\frac{[R][L]}{K_D}$. Conservación $R_T=[R]+[RL]$. Sustituir $[R]=R_T-[RL]$ y despejar:
 
 $$K_D[RL]=(R_T-[RL])[L],$$
 $$[RL](K_D+[L])=R_T[L],$$
@@ -117,7 +117,7 @@ Ambos tienen $K_D=2$ nM. A 2 nM libres ambos alcanzarían ocupación 0,5 en equi
 
 ![Curvas calculadas de ocupación con pulso hasta 2 minutos, lavado ideal posterior; ambos modelos tienen KD igual a 2 nM.](../../../assets/m02/binding_pulse.png){fig-alt="A crece más rápidamente antes del lavado y desciende más rápido después; B tiene ocupación menor a dos minutos y decae lentamente. Línea vertical a dos minutos."}
 
-**Diseño e interpretación.** Usar medición directa de unión, varios tiempos y concentraciones, fondo sin ligando y control de unión no específica, normalizar por receptor total y confirmar eliminación del ligando libre. Medir un segundo mensajero o fosfoproteína junto a proteína total en muestras independientes permite contrastar si la ocupación se traduce en respuesta; no se asume proporcionalidad. Una señal persistente puede deberse a re-unión, internalización o a transducción posterior. El modelo omite esos mecanismos, heterogeneidad, cooperatividad y depleción de ligando. Los números no son mediciones de receptores inmunitarios ni parámetros de intervención clínica. La revisión [Ligand binding assays at equilibrium: validation and interpretation](https://pmc.ncbi.nlm.nih.gov/articles/PMC3000649/) desarrolla condiciones de equilibrio y cinética.
+**Diseño e interpretación.** Usar medición directa de unión, varios tiempos y concentraciones, fondo sin ligando y control de unión no específica, normalizar por receptor total y confirmar eliminación del ligando libre. Medir un segundo mensajero o fosfoproteína junto a proteína total en muestras independientes permite contrastar si la ocupación se traduce en respuesta; no se asume proporcionalidad. Una señal persistente puede deberse a re-unión, internalización o a transducción posterior. El modelo omite esos mecanismos, heterogeneidad, cooperatividad y depleción de ligando. Los números no son mediciones de receptores inmunitarios ni parámetros de intervención clínica. El manual [@hoare2021, figura 3, recuadro 1 y ecuación 3] distingue la tasa observada $k_{obs}=k_{on}L+k_{off}$ de la constante bimolecular. Con varias concentraciones libres, la pendiente de $k_{obs}$ frente a $L$ estima $k_{on}$ y la ordenada ideal es $k_{off}$; conviene comprobar este último mediante disociación independiente. Su recomendación práctica de mantener la fracción de ligando unido por debajo del 10 % cuando sea posible limita la depleción: no es un umbral físico universal. Si no se cumple, se requiere un modelo que respete balances de ligando y receptor.
 
 ### 9. Aplicación interdisciplinaria
 

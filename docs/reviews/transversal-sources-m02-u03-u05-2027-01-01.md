@@ -1,0 +1,14 @@
+# Recotejo focalizado M02.U03 y U05 — 01-01-2027
+
+Candidato Fase 1, no cierre. Se amplía el preflight U01/U02, tras comprobar el squash de #95 b8530b5f2f533c452d2f90d6dd081961c219dcef; el workflow main 53117292654 completó siete jobs exitosos. Pages verificado el 01-01-2027 con HTTP 200 en M01.U02.L01, U02.L02, U03.L02, U04.L01, U04.L02 y recursos, con marcadores específicos de #95. Los 18 archivos del candidato se cotejaron con el árbol de ese squash antes de añadir el changelog.
+
+| Lección | Fuente pública y alcance efectivamente consultado | Precisión |
+|---|---|---|
+| M02.U03.L01 | [Coutinho et al. 2012](https://pubmed.ncbi.nlm.nih.gov/22266136/), resumen; [Ghosh et al. 2003](https://pubmed.ncbi.nlm.nih.gov/12612639/), resumen | Distinguir carga hidrolasa soluble, receptor de manosa-6-fosfato y maquinaria citosólica; vía mayoritaria, no universal. |
+| M02.U03.L02 | [Hoare 2021](https://www.ncbi.nlm.nih.gov/books/NBK569501/), figura 3, recuadro 1 y apartado de tasa observada | Separar tasa aparente de asociación de constante bimolecular; control de depleción de ligando y disociación independiente. |
+| M02.U05.L01 | [Snippert et al. 2010](https://pubmed.ncbi.nlm.nih.gov/20887898/), resumen; [Lopez-Garcia et al. 2010](https://pubmed.ncbi.nlm.nih.gov/20929733/), resumen | Homeostasis de población compatible con pérdida clonal; competencia espacial e independencia de hijas no equivalentes. No se declara lectura íntegra ni calibración de modelo. |
+| M02.U05.L02 | [NCCD 2018](https://doi.org/10.1038/s41418-017-0012-4), recuadro 1 y apartado Extrinsic apoptosis (PDF pp. 489 y 495); [Cossarizza et al. 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC9165548/), §8.4 | MOMP no obligatoria en vía extrínseca; separar modalidad de muerte y observable; selección de muestra y reversibilidad de tinción. |
+
+El modelo y el cuaderno autocontenido resuelven los cinco fallos de dominio identificados en el preflight U01/U02: ocupación 0,5 para ligando y Kd iguales a 1e308; cinética con producto de asociación desbordado evita NaN y conserva inicial a t=0; cohorte de 20 con dos tasas iguales de 1e308 conserva las 20 salidas; crecimiento desde cero permanece cero aun con exponente enorme; señal a t=1e-17 recupera cambio no nulo. Además se prueba recambio, ventana de detección, caminata, Euler y distribución de edades de ciclo a escalas artificiales. 19/19 pruebas locales (12 originales y 7 grupos nuevos); seis celdas de código del notebook ejecutadas secuencialmente con resultados regenerados, no kernel Jupyter. No se considera exhaustivo el espacio de dominios, ni estos extremos representan células.
+
+Pendientes: cotejar las afirmaciones por objetivo y fuentes restantes, recursos/proyecto y visualización a cuatro anchuras; ejecutar CI y comprobar publicación después de revisión de diff, archivos de base y preflight de privacidad. No se acredita revisión independiente, objetivos de aprendizaje ni cierre.

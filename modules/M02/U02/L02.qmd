@@ -8,7 +8,7 @@ study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M02.U02.L01"]
 objectives: [{"id": "M02.U02.L02.O01", "level": "fundamental", "critical": true, "description": "Distinguir canales, transportadores, bombas y vesículas"}, {"id": "M02.U02.L02.O02", "level": "rigorous", "critical": false, "description": "Derivar Nernst, energía de transporte acoplado y capacitancia"}, {"id": "M02.U02.L02.O03", "level": "advanced", "critical": false, "description": "Interpretar gradientes y límites de inferencia"}]
-sources: ["bio2", "alberts6"]
+sources: ["bio2", "alberts6", "axon_guide"]
 assets: ["assets/m02/transport.png", "assets/m02/nernst.png", "assets/m02/parallel_rc.png"]
 labs: ["M02.LAB01"]
 disease_gates: []
@@ -112,6 +112,8 @@ V_*&=\frac{\sum_j g_j E_j}{G}.
 $$
 
 La solución es la misma relajación RC anterior con $\tau=C/G$ y equilibrio $V_*$. La media ponderada se deriva de la cancelación de corrientes, no de promediar concentraciones. Véase [guía de Cornell sobre circuitos de membrana y conductancias en paralelo](https://courses.cit.cornell.edu/bionb4910/labresources/AxonGuideCh01.pdf).
+
+La guía Axon [@axon_guide, capítulo 1, pp. 3 y 10–13, figuras 1-3 y 1-11 a 1-14] distingue conductancias en paralelo, capacitancia y relajación exponencial. En nuestro sistema, $\tau=C/G$ sólo permite inferir $G$ si conocemos $C$ de forma independiente. Si $C$ y todas las conductancias se multiplican por el mismo factor positivo, tanto $V_*$ como $\tau$ permanecen iguales. Por tanto la curva de voltaje sin corriente impuesta no identifica las conductancias absolutas ni el tamaño celular. Una medición de capacitancia o una corriente controlada proporcionaría una restricción adicional; en realidad también deben comprobarse linealidad, estabilidad temporal y validez de la aproximación isopotencial.
 
 Caso sintético: dos ramas de K y Na con $E_K=-90$ mV, $E_{Na}=60$ mV, $g_K=3$ nS, $g_{Na}=1$ nS, $C=20$ pF. Así $G=4$ nS, $V_*=-52,5$ mV y $\tau=5$ ms. En ese punto $I_K=3(37,5)=112,5$ pA hacia fuera y $I_{Na}=1(-112,5)=-112,5$ pA: corriente total nula pero cada rama transporta carga. Se asume que mecanismos externos al circuito mantienen fijos los gradientes en la escala temporal del modelo. No es equilibrio termodinámico de cada ion.
 

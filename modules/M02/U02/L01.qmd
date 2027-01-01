@@ -8,7 +8,7 @@ study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M02.U01.L02"]
 objectives: [{"id": "M02.U02.L01.O01", "level": "fundamental", "critical": true, "description": "Explicar estructura y selectividad de membrana"}, {"id": "M02.U02.L01.O02", "level": "rigorous", "critical": false, "description": "Derivar difusión unidimensional y balance osmótico ideal"}, {"id": "M02.U02.L01.O03", "level": "advanced", "critical": false, "description": "Interpretar permeabilidad, tonicidad y mediciones"}]
-sources: ["bio2", "alberts6"]
+sources: ["bio2", "alberts6", "sprague2004"]
 assets: ["assets/m02/membrane.png", "assets/m02/diffusion.png", "assets/m02/diffusion_closed.png"]
 labs: ["M02.LAB01"]
 disease_gates: []
@@ -112,7 +112,11 @@ Como contraejemplo, si se usa $\alpha=0,8$ en el mismo esquema, un paso daría c
 
 ### 7. Implementación y evidencia experimental
 
-FRAP (recuperación de fluorescencia tras fotoblanqueo; véase [revisión de FRAP, difusión y unión](https://pmc.ncbi.nlm.nih.gov/articles/PMC2992103/)) permite estudiar movilidad de moléculas marcadas: una zona pierde fluorescencia y se observa su recuperación por redistribución. Recuperación depende de difusión, fracción móvil, unión y geometría; no es una medición directa universal de D. Un modelo de recuperación exponencial simple puede servir de aproximación, no identificar por sí solo mecanismos. En transporte, un ensayo de soluto marcado mide acumulación o tasa de cambio, y se requiere separar unión superficial de entrada. Mantén concentración externa, área o número de células, temperatura y tiempo de medición comparables.
+FRAP (recuperación de fluorescencia tras fotoblanqueo; véase [revisión de FRAP, difusión y unión](https://pmc.ncbi.nlm.nih.gov/articles/PMC2992103/)) permite estudiar movilidad de moléculas marcadas: una zona pierde fluorescencia y se observa su recuperación por redistribución. Recuperación depende de difusión, fracción móvil, unión y geometría; no es una medición directa universal de D. Un modelo de recuperación exponencial simple puede servir de aproximación, no identificar por sí solo mecanismos.
+
+**Control de escala.** En un modelo puramente difusivo con geometrías semejantes, la ecuación $\partial_t c=D\nabla^2c$ permite definir $x=w\hat x$ y $t=(w^2/D)\hat t$, siendo $w$ la longitud característica de la región aclarada. La recuperación normalizada depende de $Dt/w^2$ si no cambian las demás hipótesis. Si un radio se duplica, un mismo nivel de recuperación tarda cuatro veces más (por ejemplo, 2 y 8 s en un caso sintético). Si predomina una cinética local de unión con escala $1/k_{off}$, ese cociente de tiempos no es una predicción necesaria. Comparar tamaños de región, corregir fotoblanqueo de adquisición y examinar el ajuste a datos temporales ayuda a distinguir hipótesis; el estudio de Sprague et al. [@sprague2004, introducción y resumen] fundamenta que difusión y reacciones de unión deben contrastarse conjuntamente. No aplicar la escala cuadrática a experimentos con geometría, confinamiento o unión distintos.
+
+En transporte, un ensayo de soluto marcado mide acumulación o tasa de cambio, y se requiere separar unión superficial de entrada. Mantén concentración externa, área o número de células, temperatura y tiempo de medición comparables.
 
 ### 8. Aplicación médica y biológica
 
