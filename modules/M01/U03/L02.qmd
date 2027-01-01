@@ -8,7 +8,7 @@ study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M01.U03.L01"]
 objectives: [{"id": "M01.U03.L02.O01", "level": "fundamental", "critical": true, "description": "Derivar Michaelis–Menten y verificar unidades"}, {"id": "M01.U03.L02.O02", "level": "rigorous", "critical": false, "description": "Distinguir catálisis, equilibrio y regulación"}, {"id": "M01.U03.L02.O03", "level": "advanced", "critical": false, "description": "Ajustar datos sintéticos e identificar límites"}]
-sources: ["bio2", "babrahamkinetics", "khanenz"]
+sources: ["bio2", "babrahamkinetics", "khanenz", "brooks2012"]
 assets: ["assets/m01/kinetics.png", "assets/m01/identifiability.png", "assets/m01/assay_progress.png"]
 labs: ["M01.LAB01"]
 disease_gates: []
@@ -152,7 +152,16 @@ A longitud de onda y recorrido óptico fijos, un calibrado lineal de producto ti
 | 1 | 0,225 | 0,105 |
 | 2 | 0,250 | 0,110 |
 
-La señal neta tiene pendiente $0,020$ por min, no $0,025$. En una recta con intercepto libre, si $y_i=A_i-A_{b,i}$, las ecuaciones de mínimos cuadrados (derivar la suma de residuos cuadrados con respecto a intercepto y pendiente) dan
+La señal neta tiene pendiente $0,020$ por min, no $0,025$. En una recta con intercepto libre, si $y_i=A_i-A_{b,i}$, se minimiza $Q(b,m)=\sum_i(y_i-b-mt_i)^2$. Derivando respecto a los dos parámetros y dividiendo por $-2$ se obtiene
+
+$$
+\begin{aligned}
+0&=\sum_i(y_i-b-mt_i),\\
+0&=\sum_i t_i(y_i-b-mt_i).
+\end{aligned}
+$$
+
+La primera ecuación da $b=\bar y-m\bar t$. Sustituir en la segunda y usar $\sum_i(t_i-\bar t)=0$ da $\sum_i(t_i-\bar t)y_i=m\sum_i(t_i-\bar t)^2$. Si al menos dos tiempos son distintos, el denominador es positivo y la matriz de diseño tiene rango dos; la función cuadrática tiene un mínimo único. Por tanto
 
 $$m=\frac{\sum_i(t_i-\bar t)y_i}{\sum_i(t_i-\bar t)^2},\qquad
 v=\frac{m}{c_A}.$$
@@ -170,7 +179,7 @@ La referencia sin tratamiento tiene $V_{max}=12$ μM/min y $K_M=2$ mM. Si $\alph
 
 Las tres últimas columnas son predicciones μM/min. Con igual calibración y deriva, a 20 mM una pendiente bruta de 0,055/min correspondería a 10 μM/min, compatible con competitiva en este ejemplo. Una de 0,03357/min correspondería a 5,71, compatible con acompetitiva. Son alternativas de diseño, no observaciones de un fármaco. Un resultado intermedio o un patrón de residuos exige más modelos y datos; la clasificación no se demuestra mediante dos puntos.
 
-**Controles.** Usa `assay_rate` en el notebook para estimar pendiente y residuo máximo. Repite blanco por condición y por concentración, controla temperatura/pH, calibración en la misma matriz y cantidad de enzima; verifica linealidad temporal, proporcionalidad con enzima, replicación y ausencia de interferencia óptica del tratamiento. Un blanco sin sustrato puede detectar señal independiente de la reacción. Si al agregar tiempo la curva se desvía de recta, recorta la ventana sólo por evidencia del régimen (no para obtener una hipótesis deseada). El [Assay Guidance Manual, Basics of Enzymatic Assays for HTS](https://www.ncbi.nlm.nih.gov/books/NBK92007/) explica cómo seleccionar experimentalmente una ventana inicial. La tasa estimada no cuantifica por sí sola proteína activa ni identifica un mecanismo molecular.
+**Controles.** Usa `assay_rate` en el notebook para estimar pendiente y residuo máximo. Repite blanco por condición y por concentración, controla temperatura/pH, calibración en la misma matriz y cantidad de enzima; verifica linealidad temporal, proporcionalidad con enzima, replicación y ausencia de interferencia óptica del tratamiento. Un blanco sin sustrato puede detectar señal independiente de la reacción. Si al agregar tiempo la curva se desvía de recta, recorta la ventana sólo por evidencia del régimen (no para obtener una hipótesis deseada). El manual de ensayos [@brooks2012, sección What is initial velocity?] propone una conversión inferior a aproximadamente 10 % como criterio práctico inicial, junto con comprobar el régimen lineal; no es un umbral universal ni basta por sí solo. La ventana debe establecerse para cada condición en lugar de adoptar una duración fija. La tasa estimada no cuantifica por sí sola proteína activa ni identifica un mecanismo molecular.
 
 ### 9. Aplicación interdisciplinaria
 Saturaciones se observan en modelos de tráfico, economía y transporte; una función hiperbólica similar no significa que exista un complejo enzima-sustrato. Contrastar unidades, conservación y mecanismos.

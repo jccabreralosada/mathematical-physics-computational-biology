@@ -1,5 +1,10 @@
 # Cambios
 
+## 2027-01-01 — auditoría M01: recotejos U02–U04
+
+- Cinco lecciones con cotejo focalizado público y precisiones de actividad del pH, nomenclatura lipídica, regresión y ventana de cinética, sensibilidad de flujo isotópico y control respiratorio. Cinco localizadores en BibTeX y recálculos reproducidos; 24/24 pruebas del modelo sin cambios. Estado en revisión, publicación y controles del candidato pendientes.
+- Continuidad: #94 publicado y comprobado (main a7757d0531cfe4f0d0098d099b20b6e622b60480; Actions 53104777837, siete jobs exitosos; cuatro páginas M01 y tres descargas exactas).
+
 ## 2027-01-01 — auditoría M01: fuentes focalizadas y dominios
 
 - Recotejo de U01.L01 y U01.L02; precisiones SI, adición estándar, resonancia y modelo de Born. Corrección del modelo Python y cuaderno autocontenido para dominios y estabilidad numérica, pruebas locales 24/24 y diez celdas ejecutadas secuencialmente; pendientes kernel CI, revisión visual y publicación. Mantiene V3.1, horas, objetivos, puertas y estado en revisión.

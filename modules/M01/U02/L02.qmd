@@ -8,7 +8,7 @@ study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M01.U02.L01"]
 objectives: [{"id": "M01.U02.L02.O01", "level": "fundamental", "critical": true, "description": "Identificar grupos funcionales y estereoquímica"}, {"id": "M01.U02.L02.O02", "level": "rigorous", "critical": false, "description": "Relacionar carbohidratos y lípidos con función"}, {"id": "M01.U02.L02.O03", "level": "advanced", "critical": false, "description": "Distinguir identificación química de señal"}]
-sources: ["bio2", "pubchemglucose"]
+sources: ["bio2", "pubchemglucose", "liebisch2020"]
 assets: ["assets/m01/bilayer.png", "assets/m01/pc_ambiguity.png"]
 labs: ["M01.LAB01"]
 disease_gates: []
@@ -133,7 +133,7 @@ Si restringimos la búsqueda didáctica a cadenas de 14, 16, 18 y 20 carbonos y 
 
 El cálculo con `pc_chain_pairs` y `pc_mass` del [laboratorio](../lab.qmd) encuentra las cuatro combinaciones. PC 34:2 tiene dos H menos y m/z calculado 758,5694: diferencia 2,0157. Controla que cambiar la distribución de un doble enlace entre cadenas no cambia la masa. La lista no agota todas las estructuras: el universo se restringió a ciertas longitudes pares y especies diacilo no modificadas.
 
-**Interpretación de datos.** Si solo hay masa y evidencia de clase, informa PC 34:1, no PC 16:0/18:1. Si fragmentación aporta evidencia de ambas cadenas pero no distingue posiciones *sn* (numeración estereoespecífica del glicerol), informa `PC 16:0_18:1`; la barra indica posiciones respaldadas por evidencia, y la localización y geometría del doble enlace requieren pruebas adicionales. La intensidad depende de ionización y matriz; compara blancos, réplicas, estándares internos apropiados, señales de aductos e isótopos, separación y fragmentación. Ni masa exacta ni una diferencia de intensidad establece un mecanismo de membrana o una enfermedad. Véase el estándar de anotación [Liebisch et al. (2020)](https://doi.org/10.1194/jlr.S120001025).
+**Interpretación de datos.** Si solo hay masa y evidencia de clase, informa PC 34:1, no PC 16:0/18:1. Si fragmentación aporta evidencia de ambas cadenas pero no distingue posiciones *sn* (numeración estereoespecífica del glicerol), informa `PC 16:0_18:1`; la barra indica posiciones respaldadas por evidencia, y la localización y geometría del doble enlace requieren pruebas adicionales. La intensidad depende de ionización y matriz; compara blancos, réplicas, estándares internos apropiados, señales de aductos e isótopos, separación y fragmentación. Ni masa exacta ni una diferencia de intensidad establece un mecanismo de membrana o una enfermedad. Véase el estándar de anotación [@liebisch2020, tabla 4B, fila PC diacilo]. Si sólo se conoce masa exacta sin evidencia de clase, ni siquiera PC es una asignación inequívoca: primero hay que resolver candidatos de fórmula, aducto y clase. La anotación es una conclusión condicionada por los datos disponibles, no una estructura observada directamente.
 
 ### 9. Comparación interdisciplinaria
 En física estadística, autoorganización de moléculas anfifílicas corresponde a competencia energética y entrópica; el modelo de Ising no describe directamente una bicapa sin especificar grados de libertad y parámetros. En economía, analogías de agregación no implican interacciones moleculares.
