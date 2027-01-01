@@ -34,3 +34,5 @@ Candidato rebasado localmente sobre los ocho blobs exactos del squash M12 e99840
 
 ### Verificación de continuidad 01-01-2027
 #93 integrado por squash e9984048c8a7f81a67fe9f9738812fc30fcd8f84, Actions 53092448291 7/7; siete lecciones M12, laboratorio y recursos HTTP 200 con marcadores y dos descargas exactas a blobs. Se completa el candidato local M01 con evaluación del residuo de carga en precisión decimal (dominio numérico explícito de pKa), acotación de enumeración de cadenas y controles de tipo/rango adicionales. 24/24 pruebas locales; diez celdas ejecutadas secuencialmente, no kernel Jupyter independiente por restricción local ya indicada. No se ha ampliado el cotejo bibliográfico privado ni se acredita cierre de M01.
+
+CI inicial #94 (53099145351): content-quality y bootstrap rechazaron el bloque añadido después del pie generado. Se reordenó el laboratorio antes del pie de navegación exactamente según `scripts/navigation.py`; no se altera secuencia, títulos ni controles. Requiere revalidación del nuevo head antes de fusionar.

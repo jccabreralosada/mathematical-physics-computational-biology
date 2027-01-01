@@ -87,6 +87,13 @@ print(pc_mass(32, 0))
 
 El último resultado es (733,5622; 734,5694) aproximadamente en Da y m/z para ion positivo monoprotonado. Prueba también entrada de glucosa negativa: debe rechazarse. Explica en la entrega qué datos permitirían distinguir oxidación completa de flujo a otras rutas; no uses el mapa como medida experimental de respiración o como estimación clínica.
 
+
+## Control de dominio numérico
+
+Estos casos extremos son artificiales, no concentraciones, temperaturas ni flujos biológicos. Comprueba `dilution(1e308,1e308,1e308)` y `velocity(1e308,1e308,12)` (respectivamente, $10^{308}$ y 6); el resultado no justifica que la magnitud de entrada sea físicamente posible. Comprueba `weak_acid(1e-308,1e308)` (aproximadamente 1) y el caso con agua: la cancelación o el desbordamiento intermedios no deben reemplazar la ecuación de equilibrio. El intervalo con agua se divide geométricamente: $h_m=\sqrt{h_{\min}h_{\max}}$, para mantener escala relativa, y se conserva la mitad que contiene el cero del balance de carga. No cambia el modelo ideal. Comprueba `born_transfer(1e308,1,80,80)` (cero por ausencia de contraste dieléctrico) y el rechazo de `moles(1e308,1e-308)` cuyo resultado no cabe en un flotante. Distingue dominio matemático, representación numérica y validez científica. Registra además el control de regresión con tiempos grandes y el flujo transitorio de escala representable aun cuando el estacionario no lo sea.
+
+Para el punto isoeléctrico, `peptide_pi` utiliza precisión decimal y acepta pKa entre −100 y 100 como dominio **numérico** de este solver docente, no como intervalo físico de pKa. La función de carga de sitios independientes es continua y estrictamente decreciente si contiene sitios titulables. Aunque una resta de dos fracciones redondeadas produzca cero sobre un intervalo artificial, el cero matemático es único. Para un sitio básico con pKa 90 y uno ácido con pKa −70, el cero ideal es el promedio 10; ambas fracciones pueden redondearse a uno en buena parte del intervalo, de modo que el solver evita decidir el signo sólo con esa resta en precisión binaria. No atribuir estos pKa extremos a péptidos reales.
+
 <!-- study-navigation:start -->
 
 ::: {.study-navigation}
@@ -98,9 +105,3 @@ El último resultado es (733,5622; 734,5694) aproximadamente en Da y m/z para io
 :::
 
 <!-- study-navigation:end -->
-
-## Control de dominio numérico
-
-Estos casos extremos son artificiales, no concentraciones, temperaturas ni flujos biológicos. Comprueba `dilution(1e308,1e308,1e308)` y `velocity(1e308,1e308,12)` (respectivamente, $10^{308}$ y 6); el resultado no justifica que la magnitud de entrada sea físicamente posible. Comprueba `weak_acid(1e-308,1e308)` (aproximadamente 1) y el caso con agua: la cancelación o el desbordamiento intermedios no deben reemplazar la ecuación de equilibrio. El intervalo con agua se divide geométricamente: $h_m=\sqrt{h_{\min}h_{\max}}$, para mantener escala relativa, y se conserva la mitad que contiene el cero del balance de carga. No cambia el modelo ideal. Comprueba `born_transfer(1e308,1,80,80)` (cero por ausencia de contraste dieléctrico) y el rechazo de `moles(1e308,1e-308)` cuyo resultado no cabe en un flotante. Distingue dominio matemático, representación numérica y validez científica. Registra además el control de regresión con tiempos grandes y el flujo transitorio de escala representable aun cuando el estacionario no lo sea.
-
-Para el punto isoeléctrico, `peptide_pi` utiliza precisión decimal y acepta pKa entre −100 y 100 como dominio **numérico** de este solver docente, no como intervalo físico de pKa. La función de carga de sitios independientes es continua y estrictamente decreciente si contiene sitios titulables. Aunque una resta de dos fracciones redondeadas produzca cero sobre un intervalo artificial, el cero matemático es único. Para un sitio básico con pKa 90 y uno ácido con pKa −70, el cero ideal es el promedio 10; ambas fracciones pueden redondearse a uno en buena parte del intervalo, de modo que el solver evita decidir el signo sólo con esa resta en precisión binaria. No atribuir estos pKa extremos a péptidos reales.
