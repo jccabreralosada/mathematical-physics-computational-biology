@@ -8,7 +8,7 @@ study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M11.U06.L01"]
 objectives: [{"id": "M11.U06.L02.O01", "level": "fundamental", "critical": true, "description": "Explicar pseudotiempo frente a tiempo real"}, {"id": "M11.U06.L02.O02", "level": "rigorous", "critical": true, "description": "Calcular distancias de camino desde una raíz"}, {"id": "M11.U06.L02.O03", "level": "advanced", "critical": false, "description": "Identificar ambigüedad de dirección y bifurcaciones"}]
-sources: ["sc_best", "osca_basic", "osca_traj", "newman2010net", "lamanno2018"]
+sources: ["sc_best", "osca_basic", "osca_traj", "newman2010net", "lamanno2018", "osca_traj23"]
 assets: ["assets/m11/l12.png"]
 labs: ["M11.LAB06"]
 disease_gates: []
@@ -91,6 +91,8 @@ Usar grafo manual del laboratorio y distancias verificables, no ejecutar un mét
 ### 10. Lecturas y evidencia
 
 [@sc_best] · [@osca_basic] · [@osca_traj] · [@newman2010net] · [@lamanno2018]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+**Control de alcance.** [OSCA Advanced §10.2.1](https://www.bioconductor.org/books/3.23/OSCA.advanced/trajectory-analysis.html) [@osca_traj23]. Si tres células tienen posiciones 0, 0,3 y 1 sobre una trayectoria sin orientación, invertir el origen produce 1, 0,7 y 0 sin alterar el orden geométrico salvo su sentido. Ninguna de las dos escalas da horas ni velocidad. Las trayectorias ramificadas pueden tener valores no comparables entre ramas. La orientación necesita información externa como tiempos de muestreo o linaje; no basta el gradiente de expresión.
 
 ## Práctica y cierre
 

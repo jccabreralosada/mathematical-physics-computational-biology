@@ -88,6 +88,19 @@ Fuentes bibliográficas y documentación pública para fundamentar las explicaci
 
 - Dimitrov et al. (2022), [Comparison of methods and resources for cell-cell communication inference](https://doi.org/10.1038/s41467-022-30755-0), resumen y comparación de recursos, métodos y modalidades de validación [@dimitrov2022].
 
+## Recotejo focalizado por lección
+
+- M11.U01.L01 — [OSCA Introduction §3.2](https://bioconductor.org/books/3.20/OSCA.intro/getting-scrna-seq-datasets.html) [@osca_design20].
+- M11.U01.L02 — [OSCA Introduction §§3.1–3.3](https://bioconductor.org/books/3.20/OSCA.intro/getting-scrna-seq-datasets.html) [@osca_design20].
+- M11.U02.L02 — [OSCA Advanced §§8.1–8.2](https://bioconductor.org/books/3.22/OSCA.advanced/doublet-detection.html) [@osca_doublets22].
+- M11.U03.L01 — [OSCA Basic §3.2](https://bioconductor.org/books/3.22/OSCA.basic/feature-selection.html) [@osca_features22].
+- M11.U04.L01 — [Traag, Waltman y van Eck (2019), resumen e introducción](https://doi.org/10.1038/s41598-019-41695-z) [@traag2019].
+- M11.U04.L02 — [OSCA Basic §7.2.1](https://bioconductor.org/books/3.18/OSCA.basic/cell-type-annotation.html) [@osca_annotation18].
+- M11.U05.L02 — [OSCA Multisample §§6.1–6.2](https://bioconductor.org/books/3.22/OSCA.multisample/differential-abundance.html) [@osca_da22].
+- M11.U06.L01 — [OSCA Multisample §§1.2 y 1.4](https://bioconductor.org/books/3.21/OSCA.multisample/integrating-datasets.html) [@osca_integration21].
+- M11.U06.L02 — [OSCA Advanced §10.2.1](https://www.bioconductor.org/books/3.23/OSCA.advanced/trajectory-analysis.html) [@osca_traj23].
+- M11.U07.L01 — [Dimitrov et al. (2022), resumen](https://pubmed.ncbi.nlm.nih.gov/35680885/) [@dimitrov2022].
+
 ## Referencias
 
 ::: {#refs}

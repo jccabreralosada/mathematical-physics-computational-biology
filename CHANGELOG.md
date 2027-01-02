@@ -1,5 +1,10 @@
 # Cambios
 
+## 2027-01-01 — auditoría M11: recotejo focalizado y dominio numérico
+
+- Diez lecciones con localizadores específicos, recursos y siete claves BibTeX nuevas.
+- Controles de iterables finitos y subdesbordamiento exacto, 21 pruebas M11/M12, revisión focalizada y ejecución de controles sintéticos AnnData y reto optativo. Auditoría integral y visual pendientes.
+
 ## 2027-01-01 — auditoría M10: recotejo focalizado y dominio numérico
 
 - Nueve lecciones con localizadores específicos, recursos y dos claves BibTeX nuevas.

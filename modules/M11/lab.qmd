@@ -123,6 +123,8 @@ Con $\gamma=15$ y $w=0$, concordancia media con tipo 0,977 y lote 0,507. Con $w=
 
 **Entrega y transferencia.** CSV, gráfico con fracciones y EE, fracasos, versión y semilla; propón cambiar proporciones reales de tipo por donante y medir sensibilidad ante clases raras con métricas por tipo. En datos reales no conocemos el tipo verdadero, y las células del mismo donante no son réplicas independientes: las barras aquí resumen experimentos completos simulados, no pruebas de diferencias entre células. No sustituye Leiden/UMAP del laboratorio, no es Harmony/scVI ni una corrección de lote. Revisa [Single-cell best practices, Annotation](https://www.sc-best-practices.org/cellular-structure/annotation/) para contrastar marcadores y agrupamientos con evidencia independiente.
 
+**Control numérico y de denominadores.** Repite los resúmenes por donante y de pares ligando–receptor con listas e iteradores finitos; ambos deben producir los mismos resultados. QC acepta un iterador de índices mitocondriales, sin duplicados. Si un producto o una tasa cinética racional no nula queda fuera del rango representable y se redondea a cero, el modelo docente genera un error, no evidencia de ausencia de señal. Una cancelación exacta sí produce cero. Este control se refiere a las conversiones exactas del ejemplo pequeño, no a todos los algoritmos profesionales de célula única.
+
 <!-- study-navigation:start -->
 
 ::: {.study-navigation}

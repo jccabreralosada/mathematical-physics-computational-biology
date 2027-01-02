@@ -23,8 +23,8 @@ def checked_float(x):
         y=float(x)
     except OverflowError as e:
         raise ValueError('result outside finite float range') from e
-    if not isfinite(y):
-        raise ValueError('result outside finite float range')
+    if not isfinite(y) or (x != 0 and y == 0):
+        raise ValueError('result outside finite nonzero float range')
     return y
 
 def multiplet(lam):
@@ -107,6 +107,7 @@ def fuzzy_union(u,v):
     return u+(1-u)*v
 
 def qc(row,mito=(9,)):
+    mito=tuple(mito)  # one pass over finite index iterable
     if not row or any(type(x) is not int or x<0 for x in row): raise ValueError('nonnegative counts required')
     if len(set(mito))!=len(mito) or any(type(i) is not int or not 0<=i<len(row) for i in mito): raise ValueError('mito indexes')
     total=sum(row)
@@ -187,6 +188,7 @@ def modularity(edges,labels,gamma=1):
 
 def proportion_summary(counts):
     """Donor-macro and cell-pool proportions; undefined donors are rejected."""
+    counts=list(counts)
     if not counts or any(type(k) is not int or type(n) is not int or not 0<=k<=n or n==0 for k,n in counts):
         raise ValueError('positive donor totals and compatible integer counts required')
     return mean(k/n for k,n in counts),sum(k for k,n in counts)/sum(n for k,n in counts)
@@ -232,6 +234,7 @@ def bound_fraction(ligand,kd):
 
 def donor_lr_scores(pairs):
     """Scores within donor; product of across-donor means is a comparison, not inference."""
+    pairs=list(pairs)
     if not pairs or any(len(pair)!=2 for pair in pairs):raise ValueError('paired donors required')
     if any(not finite_number(x) or x<0 for pair in pairs for x in pair):
         raise ValueError('nonnegative finite expression required')

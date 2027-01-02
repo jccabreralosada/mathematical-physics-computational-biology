@@ -8,7 +8,7 @@ study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M11.U05.L01"]
 objectives: [{"id": "M11.U05.L02.O01", "level": "fundamental", "critical": true, "description": "Separar proporción capturada y expresión diferencial"}, {"id": "M11.U05.L02.O02", "level": "rigorous", "critical": true, "description": "Calcular proporciones por donante y contrastes"}, {"id": "M11.U05.L02.O03", "level": "advanced", "critical": false, "description": "Reconocer composición, faltantes y multiplicidad"}]
-sources: ["osca_multi", "sc_best"]
+sources: ["osca_multi", "sc_best", "osca_da22"]
 assets: ["assets/m11/l10.png"]
 labs: ["M11.LAB05"]
 disease_gates: []
@@ -85,6 +85,8 @@ Usa laboratorio con conteos por donante y tipo; contrasta media de proporciones 
 ### 10. Lecturas y evidencia
 
 [@osca_multi] · [@sc_best]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+**Control de alcance.** [OSCA Multisample §§6.1–6.2](https://bioconductor.org/books/3.22/OSCA.multisample/differential-abundance.html) [@osca_da22]. El ejemplo de edgeR del manual modela conteos de células por etiqueta y muestra, con exposición dada por el total de células recuperadas. Si la población A aporta 30 de 100 y luego 60 de 200 células, la fracción permanece 0,3 aunque el conteo recuperado se duplique. Una diferencia absoluta en el tejido exigiría una medición externa del total y del muestreo. La dispersión entre réplicas no se estima tratando las células como donantes independientes.
 
 ## Práctica y cierre
 

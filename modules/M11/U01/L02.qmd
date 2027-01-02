@@ -8,7 +8,7 @@ study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M11.U01.L01"]
 objectives: [{"id": "M11.U01.L02.O01", "level": "fundamental", "critical": true, "description": "Explicar captura por gotas y por pocillos"}, {"id": "M11.U01.L02.O02", "level": "rigorous", "critical": true, "description": "Calcular moléculas distintas y colisiones"}, {"id": "M11.U01.L02.O03", "level": "advanced", "critical": false, "description": "Comparar limitaciones tecnológicas"}]
-sources: ["osca_basic", "sc_best", "seurat_pbmc", "picelli2014"]
+sources: ["osca_basic", "sc_best", "seurat_pbmc", "picelli2014", "osca_design20"]
 assets: ["assets/m11/l02.png"]
 labs: ["M11.LAB01"]
 disease_gates: []
@@ -88,6 +88,8 @@ Contrasta con amplicones de M08 y conteo de fragmentos en M10; identifica qué u
 ### 10. Lecturas y evidencia
 
 [@osca_basic] · [@sc_best] · [@seurat_pbmc]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+**Control de alcance.** [OSCA Introduction §§3.1–3.3](https://bioconductor.org/books/3.20/OSCA.intro/getting-scrna-seq-datasets.html) [@osca_design20]. La cuantificación depende del protocolo: Smart-seq2 usa principalmente lecturas y los protocolos con UMI intentan reducir el efecto de amplificación. Si cuatro lecturas de un gen y de una célula tienen UMI A, A, B y B, el conteo idealizado tras deduplicar es dos. No deben fusionarse UMI idénticas de células distintas; los errores de secuenciación y las colisiones requieren reglas documentadas. Dos UMI no garantizan que se capturase todo el ARN original.
 
 ## Práctica y cierre
 

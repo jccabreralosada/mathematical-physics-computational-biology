@@ -8,7 +8,7 @@ study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M10.U06.L02"]
 objectives: [{"id": "M11.U01.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir muestra, célula y perfil de expresión"}, {"id": "M11.U01.L01.O02", "level": "rigorous", "critical": true, "description": "Derivar una mezcla de poblaciones"}, {"id": "M11.U01.L01.O03", "level": "advanced", "critical": false, "description": "Formular un diseño con donantes independientes"}]
-sources: ["osca_basic", "seurat_pbmc", "sc_best", "osca_multi"]
+sources: ["osca_basic", "seurat_pbmc", "sc_best", "osca_multi", "osca_design20"]
 assets: ["assets/m11/l01.png"]
 labs: ["M11.LAB01"]
 disease_gates: []
@@ -99,6 +99,8 @@ Construye la tabla de diseño de M10 y añade identificador de célula, conserva
 ### 10. Lecturas y evidencia
 
 [@osca_basic] · [@seurat_pbmc] · [@sc_best]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+**Control de alcance.** [OSCA Introduction §3.2](https://bioconductor.org/books/3.20/OSCA.intro/getting-scrna-seq-datasets.html) [@osca_design20]. El diseño debe separar el número de células de la replicación del organismo. En un ejemplo artificial, 500 células por cada uno de cuatro donantes de control y 1 000 por cada uno de cuatro donantes tratados dan 2 000 y 4 000 células, pero cuatro réplicas biológicas por condición. La captura de más células puede revelar estados escasos; no duplica el número de donantes. Compara la variación entre donantes y documenta el lote y los criterios de captura.
 
 ## Práctica y cierre
 

@@ -8,7 +8,7 @@ study_minutes: 150
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M11.U05.L02"]
 objectives: [{"id": "M11.U06.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir integración de corrección de conteo"}, {"id": "M11.U06.L01.O02", "level": "rigorous", "critical": true, "description": "Formular modelo de lote y confusión"}, {"id": "M11.U06.L01.O03", "level": "advanced", "critical": false, "description": "Evaluar conservación biológica y mezcla técnica"}]
-sources: ["osca_multi", "scvi_guide", "harmony2019", "sc_best"]
+sources: ["osca_multi", "scvi_guide", "harmony2019", "sc_best", "osca_integration21"]
 assets: ["assets/m11/l11.png"]
 labs: ["M11.LAB06"]
 disease_gates: []
@@ -114,6 +114,8 @@ Simula desplazamiento aditivo de lote, después caso confundido; no presentar ce
 ### 10. Lecturas y evidencia
 
 [@osca_multi] · [@scvi_guide] · [@harmony2019] · [@sc_best]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+**Control de alcance.** [OSCA Multisample §§1.2 y 1.4](https://bioconductor.org/books/3.21/OSCA.multisample/integrating-datasets.html) [@osca_integration21]. Antes de integrar, revisa el QC y selecciona variables por lote cuando sea pertinente. Si un estado X aparece sólo en el lote 1 y un estado Y sólo en el lote 2, el completo entremezclado de ambos no es un criterio de éxito: puede borrar una diferencia real o corregir un sesgo. Incluye poblaciones compartidas como controles y verifica preservación de marcadores y efectos entre donantes; con confusión perfecta no se identifica el origen de la separación.
 
 ## Práctica y cierre
 

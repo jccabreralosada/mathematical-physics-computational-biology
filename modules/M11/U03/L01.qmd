@@ -8,7 +8,7 @@ study_minutes: 180
 levels: ["fundamental", "rigorous", "advanced"]
 prerequisites: ["M11.U02.L02"]
 objectives: [{"id": "M11.U03.L01.O01", "level": "fundamental", "critical": true, "description": "Distinguir conteo y expresión transformada"}, {"id": "M11.U03.L01.O02", "level": "rigorous", "critical": true, "description": "Derivar normalización por total y varianza"}, {"id": "M11.U03.L01.O03", "level": "advanced", "critical": false, "description": "Identificar sesgos de composición y selección"}]
-sources: ["osca_basic", "scanpy_pbmc", "sc_best", "scanpy_hvg"]
+sources: ["osca_basic", "scanpy_pbmc", "sc_best", "scanpy_hvg", "osca_features22"]
 assets: ["assets/m11/l05.png"]
 labs: ["M11.LAB03"]
 disease_gates: []
@@ -88,6 +88,8 @@ Compara normalización por total con cocientes de medianas de M10; ambas hacen s
 ### 10. Lecturas y evidencia
 
 [@osca_basic] · [@scanpy_pbmc] · [@sc_best]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
+
+**Control de alcance.** [OSCA Basic §3.2](https://bioconductor.org/books/3.22/OSCA.basic/feature-selection.html) [@osca_features22]. Una tendencia media-varianza permite comparar la variación respecto a la abundancia; no toda variación logarítmica mide heterogeneidad biológica. Si dos genes tienen varianzas observadas de 3 y 2 y tendencias ajustadas de 2,8 y 0,5, los residuos son 0,2 y 1,5: el orden cambia frente a la varianza bruta. Es una ilustración de la descomposición, no una implementación de Scanpy ni prueba de significación; la tendencia depende de la población y del método.
 
 ## Práctica y cierre
 

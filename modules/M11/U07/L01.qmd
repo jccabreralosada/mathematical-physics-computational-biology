@@ -83,6 +83,8 @@ Conecta redes biológicas futuras M17 y transcriptómica espacial M15.
 
 [@sc_best] · [@osca_multi] · [@dimitrov2022]. Consulta localizadores en [recursos](../resources.qmd); las explicaciones y ejercicios son originales.
 
+**Control de alcance.** [Dimitrov et al. (2022), resumen](https://pubmed.ncbi.nlm.nih.gov/35680885/) [@dimitrov2022]. El estudio comparativo muestra que tanto el recurso de interacciones como el método afectan las predicciones. Si dos bases de conocimiento hipotéticas sugieren conjuntos de pares {a, b, c} y {b, c, d}, su similitud de Jaccard es 2/4 = 0,5; la intersección prioriza candidatos compartidos, no confirma contactos. Corrobora expresión proteica, localización espacial y perturbaciones apropiadas; la presencia de transcritos no prueba señalización.
+
 ## Práctica y cierre
 
 
