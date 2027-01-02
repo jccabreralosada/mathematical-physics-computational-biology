@@ -53,3 +53,34 @@ class DomainTests(unittest.TestCase):
         with self.assertRaises(ValueError): m.complement(123)
         with self.assertRaises(ValueError): m.atp_estimate(1,'unknown')
         self.assertEqual(m.respiration_metrics(1e308,1e308,1e308,0)['reserve'],0)
+
+    def test_independent_transfer_cases(self):
+        self.assertEqual(m.standard_addition(.5,92,132,12,.25),(80.,4.))
+        self.assertEqual(m.standard_addition(1,92,172,12,.25),(80.,4.))
+        h=m.weak_acid_with_water(1e-5,1e-9)
+        self.assertAlmostEqual(-math.log10(h),6.9978501417,places=9)
+        self.assertGreater(-math.log10(m.weak_acid(1e-5,1e-9)),9.)
+        self.assertTrue(math.isclose(h,1e-14/h+1e-9*1e-5/(1e-5+h),rel_tol=1e-12))
+        self.assertEqual(m.pc_chain_pairs(36,2),[
+            ((16,0),(20,2)),((16,1),(20,1)),((16,2),(20,0)),
+            ((18,0),(18,2)),((18,1),(18,1))])
+        self.assertAlmostEqual(m.pc_mass(36,2)[0],785.59345566673,places=8)
+        self.assertAlmostEqual(m.pc_mass(36,2)[1],786.60073213335,places=8)
+        s=[.1,.2,.4]; y=[.47619,.90909,1.66667]
+        rss=lambda km,vm: sum((m.velocity(x,km,vm)-v)**2 for x,v in zip(s,y))
+        self.assertAlmostEqual(rss(2,10),1.2164314762e-11,places=15)
+        self.assertAlmostEqual(rss(4,20),.0249648429989,places=12)
+        self.assertGreater(m.velocity(10,4,20)-m.velocity(10,2,10),5)
+
+    def test_independent_flux_and_ocr_sensitivity(self):
+        j=m.tracer_flux(4,8,.75,.45)
+        self.assertAlmostEqual(j,-2*math.log(.4),places=12)
+        self.assertAlmostEqual(m.tracer_fraction(4,8,j,.75),.45,places=12)
+        self.assertAlmostEqual(m.tracer_flux(4,8,1,.45),-2*math.log(.55),places=12)
+        self.assertAlmostEqual((8/(4*(.75-.74)))/(8/(4*(.75-.45))),30.)
+        with self.assertRaises(ValueError):m.tracer_flux(4,8,.75,.75)
+        r=m.respiration_metrics(90,52,130,12)
+        self.assertEqual([r[k] for k in ('mito_basal','atp_linked','leak','maximum','reserve')],[78,38,40,118,40])
+        self.assertAlmostEqual(r['coupling'],38/78)
+        self.assertEqual((90-18)-(52-12),32)
+        with self.assertRaises(ValueError):m.respiration_metrics(12,12,130,12)

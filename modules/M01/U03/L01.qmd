@@ -183,6 +183,20 @@ $pI=\frac{3+9}{2}=6$. Con $h=10^{-6}$, $K1=10^{-3}$ y $K2=10^{-9}$, los término
 
 </details>
 
+#### Transferencia independiente: del polímero a la evidencia
+
+1. Compara 5'–ACGU–3' de ARN y 5'–ACGT–3' de ADN. Identifica las diferencias químicas del azúcar y una base; explica por qué una letra no describe por sí sola una estructura tridimensional.
+2. En una simulación de identificación proteica, dos productos posibles presentan un péptido compartido P. Sólo el producto A tiene además un péptido exclusivo Q en la base de candidatos; se mide P y se predice un plegamiento de A. ¿Se ha demostrado que A esté presente, plegado y activo? Propón un control para cada conclusión.
+
+<details>
+<summary>Solución razonada</summary>
+
+El ARN contiene ribosa con OH en 2' y aquí uracilo; el ADN contiene 2'-desoxirribosa y timina. En ambos hay esqueleto fosfodiéster y orientación 5'→3'; las letras representan bases, no la geometría del esqueleto, estructura secundaria o entorno.
+
+P es compatible con A y el otro producto, no identifica específicamente A. Buscar Q con fragmentación, controles de identificación y base de candidatos adecuada: la exclusividad depende de esa base y del proceso de detección. Para estructura, comparar una predicción con observaciones estructurales apropiadas y sus incertidumbres (por ejemplo, restricciones de RMN o difracción). Para función, diseñar un ensayo con blanco, control positivo y condiciones definidas, cuantificando actividad y, si es posible, cantidad de proteína. Ni Q ni una predicción estructural prueban por sí solos actividad. Las observaciones son hipotéticas, no datos clínicos.
+
+</details>
+
 ### 13. Laboratorio
 Comprueba complementación y estequiometría en el notebook.
 

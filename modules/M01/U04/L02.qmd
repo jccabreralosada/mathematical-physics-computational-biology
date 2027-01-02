@@ -240,6 +240,25 @@ Convertir −120 $mV=-0,120$ V. Término químico $\frac{-8,314(310)\ln10(0,8)}{
 
 </details>
 
+#### Transferencia independiente: incertidumbre del fondo en respirometría
+
+Un ensayo hipotético muestra las siguientes tasas de consumo de O₂ en pmol/min: basal 90, tras bloqueo de ATP sintasa 52, máximo desacoplado 130 y residual tras bloqueo de cadena 12. Supón inicialmente fondo no mitocondrial constante.
+
+1. Calcula basal mitocondrial, componente asociado a ATP, residual mitocondrial bajo bloqueo de ATP sintasa, máximo, reserva y fracción asociada a ATP.
+2. En un análisis de sensibilidad, imagina que el fondo basal verdadero fuese 18 (no 12), mientras el fondo bajo bloqueo de ATP sintasa permaneciera en 12. ¿Cuánto cambiarían el basal mitocondrial, el componente asociado a ATP y su cociente? ¿Puede inferirse dicha variación del fondo sólo a partir de las cuatro tasas originales?
+3. ¿Qué sucede si el basal coincide con el fondo?
+
+<details>
+<summary>Solución razonada</summary>
+
+Bajo el fondo constante: basal mitocondrial $90-12=78$, componente asociado a ATP $90-52=38$, residual mitocondrial bajo bloqueo $52-12=40$, máximo $130-12=118$, reserva $118-78=40$ (todas en pmol/min); fracción asociada $38/78=0,48718$. La identidad $38+40=78$ es algebraica, no prueba física de acoplamiento.
+
+Con fondos hipotéticos distintos, basal corregido $90-18=72$, bajo bloqueo $52-12=40$, diferencia $72-40=32$ y fracción $32/72=0,44444$. El modelo anterior presupone fondo constante; las cuatro observaciones no identifican separadamente los fondos por estado. El análisis de sensibilidad no demuestra que el fondo haya variado. Requiere controles adicionales de consumo no mitocondrial por condición, normalización por células viables o proteína, control de oxígeno, temperatura y réplicas. El consumo de O₂ asociado a ATP es operacional, no una medición de producción de ATP.
+
+Si basal y fondo coinciden, el denominador del cociente es cero; `respiration_metrics` rechaza la entrada, no devuelve una eficiencia cero demostrada. No extrapolar el ejercicio a una recomendación clínica.
+
+</details>
+
 ### 13. Laboratorio
 Completa los escenarios de balances, gradientes y flujo. Presenta un informe corto con unidades, supuestos, comprobaciones y limitaciones.
 

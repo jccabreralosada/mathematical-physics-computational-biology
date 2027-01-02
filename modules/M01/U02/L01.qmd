@@ -177,6 +177,17 @@ En ambos $\mathrm{pH}=7+\log (1)=7$. Como $f=\frac{1}{2}$, $\beta=\frac{C_T\ln10
 
 </details>
 
+#### Transferencia independiente: un límite de la aproximación
+
+Un ácido monoprótico ideal en agua a 25 °C tiene $K_a=10^{-5}$, $K_w=10^{-14}$ y concentración formal $C=10^{-9}$ M. Calcula el pH con la cuadrática que omite el agua y con el balance completo. Explica cómo comprobar carga y el papel de un blanco sin ácido.
+
+<details>
+<summary>Solución razonada</summary>
+
+La cuadrática da $h\approx9,9990\times10^{-10}$ M, pH 9,00004. La solución de $h-K_w/h-CK_a/(K_a+h)=0$ da $h\approx1,0049625\times10^{-7}$ M, pH 6,99785 (reproduce con `weak_acid_with_water`). Se calculan $[OH^-]=K_w/h$ y $[A^-]=CK_a/(K_a+h)$; su suma debe coincidir con $h$ dentro de tolerancia numérica. El blanco $C=0$ produce $h=10^{-7}$ M y pH 7: el valor pH 9 es un artefacto del modelo incompleto, no evidencia de medio básico. En agua real, CO₂, impurezas, temperatura y calibración pueden superar el efecto del ácido; no extrapolar este cálculo a líquidos biológicos.
+
+</details>
+
 ### 13. Laboratorio
 Completa la sección de tampones del [laboratorio integrador](../lab.qmd).
 

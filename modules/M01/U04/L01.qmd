@@ -214,6 +214,22 @@ $RT=\frac{8,314(310)}{1000}=2,577$ kJ/mol. $K=\exp(4/2,577)\approx4,72$. Si $Q=1
 
 </details>
 
+#### Transferencia independiente: invertir el marcaje sin confundir precursor y flujo
+
+Un reservorio metabólico sintético y estacionario contiene 8 μmol. Inicialmente no está marcado; un precursor tiene fracción marcada constante $\varepsilon=0,75$. A 4 min se observa fracción marcada $f=0,45$ en el reservorio. Usa el modelo de un compartimento de §8.
+
+1. Estima el flujo $J$ en μmol/min. ¿Cuánto se inferiría erróneamente suponiendo precursor completamente marcado?
+2. Si se observara $f=0,74$ al mismo tiempo, calcula la sensibilidad local de $J$ a $f$ y compárala con la de $f=0,45$. ¿Qué ocurre en $f=\varepsilon$? Propón mediciones para contrastar el modelo.
+
+<details>
+<summary>Solución razonada</summary>
+
+De $f=\varepsilon(1-e^{-Jt/P})$ resulta $J=-\frac{P}{t}\ln(1-f/\varepsilon)$. Con los datos originales $J=-2\ln(0,4)=1,83258$ μmol/min. Si se impone $\varepsilon=1$, el resultado es $-2\ln(0,55)=1,19567$ μmol/min, aproximadamente 34,8 % menor que el obtenido con el precursor medido. No es una estimación de sesgo poblacional, sino una comparación entre dos hipótesis de este ejercicio.
+
+La derivada $P/[t(\varepsilon-f)]$ es 6,6667 μmol/min por unidad de fracción a $f=0,45$ y 200 a $f=0,74$. La amplificación local es 30 veces mayor cerca de la meseta. A $f=\varepsilon$ no hay inversión finita para un tiempo finito en el modelo; no informamos flujo infinito medido. Reproduce con `tracer_flux` y comprueba el resultado directo con `tracer_fraction`. Mide enriquecimiento del precursor, tamaño de reservorio, tiempos múltiples, blancos isotópicos y réplicas; contrasta si hay dilución, reciclaje u otras rutas. Un valor de $J$ de este modelo no identifica por sí solo una vía concreta ni un estado clínico.
+
+</details>
+
 ### 13. Laboratorio
 Completa balance y energía libre con escenarios sin duplicar NADH como ATP directo.
 
