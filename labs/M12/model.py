@@ -111,6 +111,7 @@ def match_peaks(theory,observed,tolerance):
 
 def qvalues(psms):
     """(score, is_decoy) rows, equal opportunity T/D assumption, +1; tie groups."""
+    psms = list(psms)
     groups=defaultdict(list)
     for i,(s,decoy) in enumerate(psms):
         if not finite_number(s) or type(decoy) is not bool:raise ValueError('invalid PSM')
@@ -127,6 +128,7 @@ def qvalues(psms):
     return out,table[::-1]
 
 def bh(p):
+    p = list(p)
     if any(not finite_number(x) or not 0<=x<=1 for x in p):raise ValueError('invalid p')
     q=1; n=len(p);out=[None]*n
     for k,i in reversed(list(enumerate(sorted(range(n),key=lambda i:p[i]),1))):
