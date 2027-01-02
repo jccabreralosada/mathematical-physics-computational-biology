@@ -202,6 +202,22 @@ Para $2H_2+O_2\to2H_2O$, los límites son $\frac{0,30}{2}=0,15$ y $\frac{0,20}{1
 
 </details>
 
+#### Transferencia independiente: inferencia a partir de una señal instrumental
+
+Una señal sintética de un analito en matriz acuosa vale 92, 132 y 172 unidades con adiciones finales de patrón de 0, 0,5 y 1,0 mmol/L, respectivamente. El blanco vale 12 unidades; en todas las preparaciones la fracción volumétrica de muestra es 0,25. En disolvente sin matriz, la pendiente de calibración externa es 100 unidades por mmol/L. Supón respuesta lineal y volumen final constante.
+
+1. Estima pendiente en matriz, concentración original y sesgo relativo de usar calibración externa.
+2. ¿Qué conclusión admite un pico con la misma razón masa/carga que dos candidatos? Diseña controles para distinguir identidad y cuantificación.
+
+<details>
+<summary>Solución razonada</summary>
+
+Las dos diferencias de 40 unidades por 0,5 mmol/L dan pendiente 80 unidades por mmol/L. El intercepto corregido por blanco es 80 unidades y satisface $80=80(0,25)c$, de donde $c=4$ mmol/L. Con pendiente externa se obtiene $80/(100\cdot0,25)=3,2$ mmol/L: sesgo relativo $(3,2-4)/4=-0,20$, un 20 % menos. Es un sesgo respecto del modelo sintético, no una estimación estadística del sesgo real. Sin réplicas no se calcula incertidumbre poblacional.
+
+El detector mide señal; concentración e identidad se infieren bajo hipótesis distintas. Un pico compatible con dos candidatos no demuestra identidad. Además del blanco, comprobar recuperación del patrón y linealidad en matriz, repetir mediciones y mantener volumen final; para identidad, emplear separación y fragmentos diagnósticos contrastados con patrones apropiados. Si la señal no es selectiva, la calibración no resuelve por sí sola el problema. Informar las limitaciones antes de atribuir un cambio a una molécula.
+
+</details>
+
 ### 13. Laboratorio
 Usa el ejercicio de soluciones e identificación de unidades del [laboratorio](../lab.qmd) y repite con 25 mL. Ejecuta los controles U01 de adición estándar, balance de cantidad, blanco y pendiente. No se requieren reactivos.
 

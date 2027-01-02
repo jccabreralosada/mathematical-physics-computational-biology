@@ -174,6 +174,20 @@ Seis unidades suman C36H72O36. Un árbol de seis nodos tiene cinco enlaces; rest
 
 </details>
 
+#### Transferencia independiente: conectividad e identificación
+
+1. Considera $CH_3CH(OH)CH_2CH_3$. Identifica el grupo funcional y explica si el carbono que porta el OH puede ser centro estereogénico. ¿Una fórmula sin cuñas determina configuración absoluta?
+2. En un modelo de PC diacilo de composición total 36:2, sólo se permiten cadenas de 14, 16, 18 y 20 carbonos. Enumera pares no ordenados (sin éteres ni anillos). Calcula masa neutra y razón masa/carga del ion protonado; distingue qué informar si a) sólo hay masa, b) evidencia de clase y c) fragmentos de las dos cadenas 16:1 y 20:1, sin evidencia de posiciones.
+
+<details>
+<summary>Solución razonada</summary>
+
+1. Es un alcohol secundario (butan-2-ol). El carbono unido a OH tiene cuatro sustituyentes distintos: hidroxilo, H, metilo y etilo; puede ser estereogénico. La fórmula de conectividad no fija R/S ni permite deducir el signo de rotación óptica.
+
+2. Los pares permitidos son 16:0 con 20:2; 16:1 con 20:1; 16:2 con 20:0; 18:0 con 18:2; y 18:1 con 18:1. El balance formal de glicerofosfocolina más dos ácidos grasos menos dos aguas da $C_{44}H_{84}NO_8P$. Con las masas de §8, masa neutra 785,59346 Da y para $[M+H]^+$, $m/z=786,60073$. Contrasta con `pc_chain_pairs(36,2)` y `pc_mass(36,2)`. Sólo masa: candidatos, sin clase inequívoca. Con clase y composición respaldadas: PC 36:2. Con evidencia de las dos cadenas sin orden: `PC 16:1_20:1` (el guion bajo indica cadenas sin asignación de posición). No usar barra ni indicar geometrías sin pruebas de posiciones. Controlar aductos, blancos, separación, estándares internos y fragmentación; cuantificación no implica mecanismo de membrana.
+
+</details>
+
 ### 13. Laboratorio
 Construye una ficha de tres sustancias a partir de fórmula y grupos funcionales; incluye una ambigüedad molecular y su control. Revisa [laboratorio](../lab.qmd).
 
