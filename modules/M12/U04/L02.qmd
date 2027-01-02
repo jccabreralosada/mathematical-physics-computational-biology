@@ -110,6 +110,8 @@ Reutiliza diseño y multiplicidad M05/M10, distinguiendo intensidad continua y c
 
 [@ebi_prot] · [@pride_db] · [@limma_docs] · [@ritchie2015]. En [recursos](../resources.qmd) se localizan fuentes; las derivaciones y casos son propios.
 
+**Control de dependencia y moderación.** Ritchie et al. (2015), [Blocking and random effects y Testing for DE](https://pmc.ncbi.nlm.nih.gov/articles/PMC4402510/) [@ritchie2015], distinguen el ajuste de correlación dentro de bloques mediante `duplicateCorrelation` del préstamo de información entre características mediante `eBayes`. Por ejemplo, tres donantes tienen intensidades log2 basales (8, 10, 12) y posteriores (9, 12, 13): diferencias (1, 2, 1), promedio 4/3 y SE de diferencias 1/3. El pareamiento elimina variabilidad basal entre personas del contraste; si cada muestra se inyecta dos veces no aparecen seis donantes. La moderación de varianzas no añade unidades biológicas ni corrige un diseño confundido. El artículo motiva el método general para microarrays y ARN; este ejemplo proteico es propio y no acredita un ajuste limma sobre intensidades ni valida los supuestos del bloque compartido.
+
 ## Práctica y cierre
 
 

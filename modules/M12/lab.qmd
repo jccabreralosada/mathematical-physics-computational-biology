@@ -89,6 +89,8 @@ for seed in (42,43):
 
 En semilla 42, P00 tiene efecto 1,49037 y error estándar 0,07442; en 43, 1,38052 y 0,13020. El efecto verdadero es 1,4 en ambas. Una concordancia de seis rechazos no implica idéntico error estándar ni prueba de potencia; el control de identidad de PSM y el ajuste BH de las 24 comparaciones de abundancia son universos distintos. La igualdad del estimador al promedio de estratos no se generaliza automáticamente a un diseño desbalanceado, faltantes, interacción condición-lote o modelos ponderados.
 
+**Control del flujo de registros.** Compara los mismos PSM y p-valores entregados como lista o como iterador finito: los resultados de q-value y BH deben conservar el orden y ser idénticos. Una entrada vacía devuelve una lista vacía (y una tabla vacía para q-value), no una FDR demostrada de cero. El tratamiento conjunto de empates no resuelve una base de candidatos objetivo/señuelo que se solapa.
+
 ### Entregable
 
 Informe con cálculo de masa, tabla FDR/q-value, distinción de péptidos compartidos, efectos e intervalos por proteína, análisis de lote, control de supuestos y mapa de contactos/PAE. Registra semilla, versiones, fuentes y limitaciones. Criterios críticos: niveles de FDR separados, unidad biológica correcta, evidencia estructural no confundida con predicción y conclusiones limitadas al fixture.

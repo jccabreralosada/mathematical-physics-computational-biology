@@ -47,3 +47,15 @@ class M12DomainTests(unittest.TestCase):
         self.assertEqual(m.contacts([zero,tiny],1e-200),{(0,1)})
         self.assertEqual(m.contacts([zero,tiny],5e-201),set())
         with self.assertRaises(ValueError):m.contacts([(True,0,0)],1.)
+
+    def test_one_pass_iterables(self):
+        rows = [(2., False), (1., True), (1., False)]
+        self.assertEqual(m.qvalues(iter(rows)), m.qvalues(rows))
+        self.assertEqual(m.qvalues(iter([])), ([], []))
+        p = [.01, .05, 1., 0.]
+        self.assertEqual(m.bh(iter(p)), m.bh(p))
+        self.assertEqual(m.bh(iter([])), [])
+        with self.assertRaises(ValueError):
+            m.qvalues(iter([(True, False)]))
+        with self.assertRaises(ValueError):
+            m.bh(iter([.01, float('nan')]))

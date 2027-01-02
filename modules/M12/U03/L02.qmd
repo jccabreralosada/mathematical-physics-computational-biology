@@ -102,6 +102,8 @@ Contrasta q-value de PSM con BH de M05/M10. Cambia un señuelo a score alto y re
 
 [@elias2007] · [@lin2022] · [@ebi_prot] · [@fragpipe_docs] · [@diann_docs]. Véase [recursos](../resources.qmd) para distinción entre el artículo original y la corrección docente.
 
+**Control de construcción y competencia.** Elias y Gygi (2007), [pp. 208 y 210–211, Assumption 1 y Concatenated database searches](https://doi.org/10.1038/nmeth1019) [@elias2007], contrastan el solapamiento de péptidos tras digestión virtual y la búsqueda conjunta frente a búsquedas separadas. En un universo artificial de 100 péptidos objetivo y 100 señuelo, si diez secuencias coinciden exactamente, un espectro correcto de una de ellas puede etiquetarse como señuelo aunque su identidad sea real. Verifica la intersección de candidatos tras aplicar reglas de digestión, modificaciones y equivalencias de masa (por ejemplo I/L); no basta contar proteínas de la base. Documenta el tratamiento de candidatos compartidos y empates antes de buscar. Un análisis que permite dos ganadores por espectro no satisface la competencia descrita. El trabajo histórico no demuestra la regla docente de +1 ni un control formal por proteína.
+
 ## Práctica y cierre
 
 

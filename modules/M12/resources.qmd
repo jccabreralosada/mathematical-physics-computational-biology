@@ -47,7 +47,7 @@ Fuentes bibliográficas y documentación pública para fundamentar las explicaci
 
 - [@xiong2006], pp. 284–285: digestión y búsqueda por masas/fragments en base teórica; ejemplos y herramientas históricas.
 - [@nesvizhskii2005], resumen sobre pérdida de identidad por péptidos compartidos.
-- [@elias2007], resumen y descripción de figuras 1–5 sobre competencia; [@lin2022], sec. 2.1.1 (corrección +1 y truncamiento) y resumen sobre niveles.
+- [@elias2007], pp. 208 y 210–211, Assumption 1 y Concatenated database searches (solapamiento tras digestión y competencia); [@lin2022], sec. 2.1.1 (corrección +1 y truncamiento) y resumen sobre niveles.
 
 ### U04 · Cuantificación y análisis diferencial
 
@@ -57,7 +57,7 @@ Fuentes bibliográficas y documentación pública para fundamentar las explicaci
 - [PRIDE Archive](https://www.ebi.ac.uk/pride/archive) [@pride_db].
 
 - [@lazar2016], resumen (mecanismo de faltantes, momento de agregación).
-- [@ritchie2015], sección Statistical principles (modelo lineal, factores técnicos y Bayes empírico); no implementación de limma en el fixture.
+- [@ritchie2015], secciones Blocking and random effects y Testing for DE (correlación por bloques y moderación de varianzas); no implementación de limma en el fixture.
 
 ### U05 · Modelos estructurales y proyecto
 

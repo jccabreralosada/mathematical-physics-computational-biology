@@ -1,5 +1,9 @@
 # Cambios
 
+## 2027-01-01 — auditoría M12: competencia y dependencia
+
+- Recotejos focalizados de FDR de identificación y abundancia diferencial con localizadores específicos; control de iterables de un solo paso en q-value y BH. No constituye cierre integral.
+
 ## 2027-01-01 — auditoría M11: recotejo focalizado y dominio numérico
 
 - Diez lecciones con localizadores específicos, recursos y siete claves BibTeX nuevas.
